@@ -5,17 +5,25 @@ SOURCE_REPO="furesat/tfv-dynamic-studio"
 DEST_REPO="furesat/tfv-nexus"
 SOURCE_COMMIT="dacc3ece16de344fe91baf8bae7867174e3c5a36"
 EXPECTED_TREE="6aadf3fbadbd2d054485483acc1305f12cd90900"
-DEST_BRANCH="migration/full-studio-snapshot"
+DEST_BRANCH="migration/complete-source-snapshot"
 SNAPSHOT_PATH="sources/tfv-dynamic-studio"
 for cmd in gh git tar mktemp; do
   command -v "$cmd" >/dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
-gh auth status >/dev/null || { echo "Run gh auth login first." >&2; exit 1; }
+gh auth status >/dev/null || { echo "Authenticate for destination repo with gh auth login (or GH_TOKEN)." >&2; exit 1; }
 temp="$(mktemp -d)"
 trap 'rm -rf "$temp"' EXIT
 echo "Cloning private Studio source read-only..."
-gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
-git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+if [[ -n "${TFV_NEXUS_SOURCE_READ_TOKEN:-}" ]]; then
+  GH_TOKEN="$TFV_NEXUS_SOURCE_READ_TOKEN" gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
+else
+  gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
+fi
+if [[ -n "${TFV_NEXUS_SOURCE_READ_TOKEN:-}" ]]; then
+  GH_TOKEN="$TFV_NEXUS_SOURCE_READ_TOKEN" git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+else
+  git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+fi
 git -C "$temp/source" cat-file -e "$SOURCE_COMMIT^{commit}" || {
   echo "Frozen source commit is not available; stopping." >&2; exit 1;
 }
@@ -31,7 +39,9 @@ rm -rf "$dest/$SNAPSHOT_PATH"
 mkdir -p "$dest/$SNAPSHOT_PATH"
 echo "Extracting all tracked source files, including binary assets..."
 git -C "$temp/source" archive "$SOURCE_COMMIT" | tar -x -C "$dest/$SNAPSHOT_PATH"
-git -C "$dest" add -A -- "$SNAPSHOT_PATH"
+# The original source may track paths ignored by its own .gitignore.
+# Force-add is necessary to preserve exact Git tree identity.
+git -C "$dest" add --force --all -- "$SNAPSHOT_PATH"
 tree="$(git -C "$dest" write-tree)"
 copied_tree="$(git -C "$dest" rev-parse "$tree:$SNAPSHOT_PATH")"
 [[ "$copied_tree" == "$source_tree" ]] || {

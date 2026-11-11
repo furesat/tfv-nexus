@@ -1,0 +1,153 @@
+{
+  "skill": "tfv-full-capability-operator@0.1.0",
+  "mode": "DISCOVER",
+  "scope": {
+    "environment": "reference_only",
+    "site_ids": [],
+    "resource_ids": [],
+    "repository": "furesat/tfv-dynamic-studio",
+    "branch": "chore/tfv-block-theme-architect-agent-skill-v1-20261111",
+    "task": "Design a future fully capable AI agent for WordPress and TFV. Do not integrate or grant actual account rights yet."
+  },
+  "capabilities": [
+    {
+      "category": "content",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "design",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "media",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "themes_plugins",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "multisite",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "github",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "deployment",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "maintenance",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "security",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    },
+    {
+      "category": "customer_handoff",
+      "connection_status": "NOT_CHECKED",
+      "verified_permissions": [],
+      "missing": [
+        "Actual credentials, site roles, tools and operational scopes must be verified at integration time."
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "read",
+      "intent": "Inventory real TFV tools and WordPress capabilities before authorizing operator",
+      "target": "Future connected WP environment",
+      "approval_required": false,
+      "status": "PROPOSED"
+    },
+    {
+      "type": "reversible_write",
+      "intent": "Use configured TFV abilities to create editable Gutenberg drafts after authorization",
+      "target": "Selected WordPress site/blog ID",
+      "approval_required": true,
+      "status": "PROPOSED"
+    },
+    {
+      "type": "production_publish",
+      "intent": "Publish only a specifically owner-approved production change",
+      "target": "Exact WP page or post ID",
+      "approval_required": true,
+      "status": "BLOCKED"
+    },
+    {
+      "type": "network_cutover",
+      "intent": "Make language-network changes only under a separate explicit owner instruction",
+      "target": "Exact blog ID / locale / redirect",
+      "approval_required": true,
+      "status": "BLOCKED"
+    },
+    {
+      "type": "merge",
+      "intent": "Merge code PR only after distinct explicit user instruction",
+      "target": "GitHub PR #35",
+      "approval_required": true,
+      "status": "BLOCKED"
+    }
+  ],
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null,
+    "allowed_action_types": []
+  },
+  "safety": {
+    "target_revision": null,
+    "preview_diff": null,
+    "backup": null,
+    "rollback": null,
+    "audit_log": null
+  },
+  "execution": {
+    "status": "PROPOSAL_ONLY",
+    "evidence": []
+  },
+  "unresolved": [
+    "A future operator can cover all categories, but current skill import gives it no access.",
+    "The intended admin identity/permissions and approved production scope require integration configuration.",
+    "Real TFV permission enforcement, preview/confirmation and customer Gutenberg editing tests are NOT_RUN.",
+    "No merge, deployment, WordPress change or administrative permission grant was made."
+  ]
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<ruleset name="TFV Dynamic Studio">
+	<description>WordPress Coding Standards for TFV Dynamic Studio.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<!-- Upstream packages and independent research prototypes are not TFV Dynamic Studio source. -->
+	<exclude-pattern>/research/*</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+	<exclude-pattern>*.js</exclude-pattern>
+	<exclude-pattern>*.mjs</exclude-pattern>
+	<exclude-pattern>*.css</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="tfv-dynamic-studio"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="tfv_studio"/>
+				<element value="TFV_STUDIO"/>
+				<element value="TFV\Studio"/>
+			</property>
+		</properties>
+		<!-- render.php and pattern files are included inside a function scope by WordPress; their $tfv_* variables are local. -->
+		<exclude-pattern>/src/blocks/*/render\.php</exclude-pattern>
+		<exclude-pattern>/patterns/*</exclude-pattern>
+		<exclude-pattern>/includes/presets\.php</exclude-pattern>
+	</rule>
+
+	<!-- The plugin uses a small PSR-4-like autoloader with class-*.php names in sub folders. -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<severity>0</severity>
+	</rule>
+</ruleset>

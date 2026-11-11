@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/timeline",
+	"version": "0.1.0",
+	"title": "Dynamic Timeline",
+	"category": "tfv-studio",
+	"icon": "excerpt-view",
+	"description": "Interactive timeline for travel itineraries and storytelling. Steps are edited by hand or pulled from the itinerary of a tour.",
+	"keywords": [ "timeline", "itinerary", "steps", "days", "history" ],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"source": { "type": "string", "default": "manual", "enum": [ "manual", "itinerary" ], "description": "manual = inner tfv/timeline-item blocks, itinerary = itinerary field of a tour." },
+		"postId": { "type": "number", "default": 0, "description": "Tour post ID for source itinerary. 0 = the post currently displayed." },
+		"layout": { "type": "string", "default": "vertical", "enum": [ "vertical", "horizontal" ] },
+		"marker": { "type": "string", "default": "number", "enum": [ "number", "icon", "dot" ] },
+		"expandable": { "type": "boolean", "default": false, "description": "Steps can be opened and closed." },
+		"exclusive": { "type": "boolean", "default": false, "description": "Only one step open at a time." },
+		"titleTag": { "type": "string", "default": "h3", "enum": [ "h2", "h3", "h4", "p" ] }
+	},
+	"providesContext": {
+		"tfv/timeline/expandable": "expandable",
+		"tfv/timeline/exclusive": "exclusive",
+		"tfv/timeline/marker": "marker",
+		"tfv/timeline/titleTag": "titleTag"
+	},
+	"usesContext": [ "postId", "postType" ],
+	"allowedBlocks": [ "tfv/timeline-item" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [ "tfv-studio-base", "file:./style-index.css" ],
+	"render": "file:./render.php"
+}

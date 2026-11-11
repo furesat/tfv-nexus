@@ -515,6 +515,20 @@ final class TFV_Guarded_Files {
         return true;
     }
 
+    /** Recheck after slow PHP lint and backup I/O, just before replacement. */
+    private static function unchanged_target( $relative, $path, $expected_sha256 ) {
+        clearstatcache( true );
+        $current = self::clean_path( $relative );
+        if ( is_wp_error( $current ) ) {
+            return $current;
+        }
+        if ( $current !== $path || ! is_writable( $current )
+            || ! hash_equals( $expected_sha256, (string) hash_file( 'sha256', $current ) ) ) {
+            return self::error( 'stale', 'File changed during validation; no write performed.' );
+        }
+        return true;
+    }
+
     private static function atomic_replace( $path, $content ) {
         $temp = tempnam( dirname( $path ), '.tfv-write-' );
         if ( false === $temp ) {
@@ -605,6 +619,10 @@ final class TFV_Guarded_Files {
             @unlink( $backup );
             return self::error( 'backup', 'Unable to store manifest; live file unchanged.' );
         }
+        $fresh = self::unchanged_target( $record['path'], $path, $record['before'] );
+        if ( is_wp_error( $fresh ) ) {
+            return $fresh;
+        }
         $outcome = self::atomic_replace( $path, $record['content'] );
         if ( is_wp_error( $outcome ) ) {
             return $outcome;
@@ -663,6 +681,10 @@ final class TFV_Guarded_Files {
         $valid = self::checked_content( $old, $path );
         if ( is_wp_error( $valid ) ) {
             return $valid;
+        }
+        $fresh = self::unchanged_target( $record['path'], $path, $record['after'] );
+        if ( is_wp_error( $fresh ) ) {
+            return $fresh;
         }
         $result = self::atomic_replace( $path, $old );
         if ( is_wp_error( $result ) || ! hash_equals( $record['before'], (string) hash_file( 'sha256', $path ) ) ) {

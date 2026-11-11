@@ -1,0 +1,224 @@
+/**
+ * TFV Dynamic Studio – animation runtime.
+ *
+ * Dependency-free. Reveals `[data-tfv-anim]` elements when they enter the
+ * viewport, applies stagger delays, drives subtle parallax and the scroll
+ * progress bar, and pauses background videos for users who prefer reduced
+ * motion. Without this script (or without JavaScript) all content stays
+ * visible: the hidden start state only applies under `html.tfv-js`.
+ */
+( function () {
+	'use strict';
+
+	var root = document.documentElement;
+	var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var small = window.matchMedia && window.matchMedia( '(max-width: 781px)' ).matches;
+
+	function showAll() {
+		var nodes = document.querySelectorAll( '[data-tfv-anim]' );
+		for ( var i = 0; i < nodes.length; i++ ) {
+			nodes[ i ].classList.add( 'is-inview' );
+		}
+	}
+
+	function staggerTargets( el ) {
+		var holder = el.querySelector( '[data-tfv-stagger-target]' ) || el;
+		return holder.children;
+	}
+
+	function prepareStagger( el ) {
+		var step = parseInt( el.getAttribute( 'data-tfv-stagger' ), 10 );
+		if ( ! step ) {
+			return;
+		}
+		var kids = staggerTargets( el );
+		var base = parseInt( getComputedStyle( el ).getPropertyValue( '--tfv-anim-delay' ), 10 ) || 0;
+		var type = el.getAttribute( 'data-tfv-anim' );
+		var trigger = el.getAttribute( 'data-tfv-trigger' );
+		for ( var i = 0; i < kids.length; i++ ) {
+			kids[ i ].setAttribute( 'data-tfv-anim', type );
+			kids[ i ].setAttribute( 'data-tfv-trigger', trigger );
+			kids[ i ].style.setProperty( '--tfv-anim-delay', base + Math.min( i, 12 ) * step + 'ms' );
+			if ( el.hasAttribute( 'data-tfv-replay' ) ) {
+				kids[ i ].setAttribute( 'data-tfv-replay', '1' );
+			}
+		}
+		// The container itself no longer animates; its children do.
+		el.removeAttribute( 'data-tfv-anim' );
+		el.classList.add( 'is-inview' );
+	}
+
+	function initReveal() {
+		var staggered = document.querySelectorAll( '[data-tfv-stagger]' );
+		for ( var s = 0; s < staggered.length; s++ ) {
+			prepareStagger( staggered[ s ] );
+		}
+
+		var nodes = document.querySelectorAll( '[data-tfv-anim][data-tfv-trigger="scroll"]' );
+		if ( ! nodes.length ) {
+			return;
+		}
+		if ( reduce || ! ( 'IntersectionObserver' in window ) ) {
+			showAll();
+			return;
+		}
+		var observer = new IntersectionObserver(
+			function ( entries ) {
+				entries.forEach( function ( entry ) {
+					var el = entry.target;
+					if ( entry.isIntersecting ) {
+						el.classList.add( 'is-inview' );
+						if ( ! el.hasAttribute( 'data-tfv-replay' ) ) {
+							observer.unobserve( el );
+						}
+					} else if ( el.hasAttribute( 'data-tfv-replay' ) ) {
+						el.classList.remove( 'is-inview' );
+					}
+				} );
+			},
+			{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+		);
+		for ( var i = 0; i < nodes.length; i++ ) {
+			if ( small && nodes[ i ].closest( '.tfv-anim-no-mobile' ) ) {
+				nodes[ i ].classList.add( 'is-inview' );
+				continue;
+			}
+			observer.observe( nodes[ i ] );
+		}
+	}
+
+	function initScrollEffects() {
+		var parallax = reduce || small ? [] : Array.prototype.slice.call( document.querySelectorAll( '[data-tfv-parallax]' ) );
+		var bars = Array.prototype.slice.call( document.querySelectorAll( '.tfv-scroll-progress__bar' ) );
+		var transforms = reduce ? [] : Array.prototype.slice.call( document.querySelectorAll( '[data-tfv-scroll-effect]' ) );
+		if ( ! parallax.length && ! bars.length && ! transforms.length ) {
+			return;
+		}
+		var ticking = false;
+
+		function update() {
+			ticking = false;
+			var vh = window.innerHeight;
+			for ( var i = 0; i < parallax.length; i++ ) {
+				var el = parallax[ i ];
+				var target = el.querySelector( '[data-tfv-parallax-target]' ) || el;
+				var rect = el.getBoundingClientRect();
+				if ( rect.bottom < 0 || rect.top > vh ) {
+					continue;
+				}
+				var strength = parseInt( el.getAttribute( 'data-tfv-parallax' ), 10 ) || 0;
+				var progress = ( rect.top + rect.height / 2 - vh / 2 ) / vh;
+				target.style.setProperty( '--tfv-parallax-y', ( -progress * strength * 4 ).toFixed( 1 ) + 'px' );
+			}
+			// Continuously map viewport scroll progress to one or more visual properties.
+			for ( var n = 0; n < transforms.length; n++ ) {
+				var node = transforms[ n ];
+				if ( small && node.closest( '.tfv-anim-no-mobile' ) ) {
+					continue;
+				}
+				var bounds = node.getBoundingClientRect();
+				var full = ( vh - bounds.top ) / Math.max( vh + bounds.height, 1 );
+				var start = ( parseInt( node.getAttribute( 'data-tfv-scroll-start' ), 10 ) || 0 ) / 100;
+				var end = ( parseInt( node.getAttribute( 'data-tfv-scroll-end' ), 10 ) || 100 ) / 100;
+				var amount = Math.max( 0, Math.min( 1, ( full - start ) / Math.max( 0.1, end - start ) ) );
+				var p = amount * amount * ( 3 - 2 * amount );
+				var intensity = Math.max( 0, Math.min( 100, parseInt( node.getAttribute( 'data-tfv-scroll-intensity' ), 10 ) || 0 ) ) / 100;
+				var effect = node.getAttribute( 'data-tfv-scroll-effect' );
+				var y = 0;
+				var scale = 1;
+				var rotation = 0;
+				var opacity = 1;
+				switch ( effect ) {
+					case 'zoom':
+						scale = 1 - 0.14 * intensity * ( 1 - p );
+						break;
+					case 'drift':
+						y = 120 * intensity * ( 1 - 2 * p );
+						break;
+					case 'rotate':
+						rotation = 14 * intensity * ( 2 * p - 1 );
+						break;
+					case 'fade':
+						opacity = 1 - 0.8 * intensity * ( 1 - p );
+						break;
+					case 'cinematic':
+						y = 80 * intensity * ( 1 - 2 * p );
+						scale = 1 - 0.13 * intensity * ( 1 - p );
+						opacity = 1 - 0.5 * intensity * ( 1 - p );
+						break;
+				}
+				node.style.setProperty( '--tfv-scroll-y', y.toFixed( 2 ) + 'px' );
+				node.style.setProperty( '--tfv-scroll-scale', scale.toFixed( 4 ) );
+				node.style.setProperty( '--tfv-scroll-rotation', rotation.toFixed( 2 ) + 'deg' );
+				node.style.setProperty( '--tfv-scroll-opacity', opacity.toFixed( 4 ) );
+			}
+			if ( bars.length ) {
+				var max = root.scrollHeight - vh;
+				var ratio = max > 0 ? Math.min( 1, Math.max( 0, window.scrollY / max ) ) : 0;
+				for ( var b = 0; b < bars.length; b++ ) {
+					bars[ b ].style.transform = 'scaleX(' + ratio.toFixed( 4 ) + ')';
+				}
+			}
+		}
+
+		function onScroll() {
+			if ( ! ticking ) {
+				ticking = true;
+				window.requestAnimationFrame( update );
+			}
+		}
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		window.addEventListener( 'resize', onScroll, { passive: true } );
+		update();
+	}
+
+	function initVideos() {
+		var heroes = document.querySelectorAll( '.tfv-hero' );
+		for ( var i = 0; i < heroes.length; i++ ) {
+			( function ( hero ) {
+				var video = hero.querySelector( '.tfv-hero__video' );
+				var button = hero.querySelector( '.tfv-hero__video-toggle' );
+				if ( ! video ) {
+					return;
+				}
+				function sync() {
+					if ( button ) {
+						button.classList.toggle( 'is-paused', video.paused );
+						button.setAttribute( 'aria-pressed', video.paused ? 'true' : 'false' );
+					}
+				}
+				if ( reduce ) {
+					video.removeAttribute( 'autoplay' );
+					video.pause();
+				}
+				if ( button ) {
+					button.hidden = false;
+					button.addEventListener( 'click', function () {
+						if ( video.paused ) {
+							video.play();
+						} else {
+							video.pause();
+						}
+					} );
+				}
+				video.addEventListener( 'play', sync );
+				video.addEventListener( 'pause', sync );
+				sync();
+			} )( heroes[ i ] );
+		}
+	}
+
+	function init() {
+		window.tfvAnimReady = true;
+		root.classList.add( 'tfv-js' );
+		initReveal();
+		initScrollEffects();
+		initVideos();
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
+	}
+} )();

@@ -1,0 +1,148 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/gallery",
+	"version": "0.1.0",
+	"title": "Interactive Gallery",
+	"category": "tfv-studio",
+	"icon": "format-gallery",
+	"description": "Image gallery as grid, masonry, slider or carousel with an accessible fullscreen lightbox, swipe and keyboard navigation.",
+	"keywords": [
+		"gallery",
+		"images",
+		"lightbox",
+		"slider",
+		"masonry",
+		"carousel"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"images": {
+			"type": "array",
+			"default": [],
+			"description": "Images. Prefer Media Library IDs; url is the fallback.",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"url": {
+						"type": "string"
+					},
+					"alt": {
+						"type": "string"
+					},
+					"caption": {
+						"type": "string"
+					}
+				}
+			},
+			"role": "content"
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"masonry",
+				"slider",
+				"carousel"
+			]
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"gap": {
+			"type": "number",
+			"default": 16
+		},
+		"ratio": {
+			"type": "string",
+			"default": "4/3",
+			"description": "Aspect ratio such as 4/3, or auto for original proportions."
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": true
+		},
+		"captions": {
+			"type": "string",
+			"default": "none",
+			"enum": [
+				"none",
+				"below",
+				"overlay"
+			]
+		},
+		"hover": {
+			"type": "string",
+			"default": "zoom",
+			"enum": [
+				"none",
+				"zoom"
+			]
+		},
+		"transition": {
+			"type": "string",
+			"default": "slide",
+			"enum": [
+				"slide",
+				"fade"
+			],
+			"description": "Slider transition."
+		},
+		"showArrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoplayDelay": {
+			"type": "number",
+			"default": 5000
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}

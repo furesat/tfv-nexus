@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tfv.studio/schema/blueprint-1.json",
+  "title": "TFV Site Blueprint",
+  "description": "One JSON document that describes a WordPress site: design, header, footer, menu and pages. tfv-studio/apply-blueprint turns it into normal WordPress content (block pages, a wp_navigation menu, header/footer template parts, design preset) that the customer edits in the block editor and Site Editor. Section patterns and their editable block paths come from tfv-studio/get-blueprint-schema (pattern_slots).",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "pages"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "description": "Format version."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Site or project name; also used for the menu name."
+    },
+    "description": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "description": "Content language, e.g. de, en, fr, hr, tr. Informational."
+    },
+    "design": {
+      "type": "object",
+      "description": "Site-wide design. The customer changes it later in TFV Studio → Design or in the Site Editor Styles panel.",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "alpine-luxury",
+            "mediterranean-travel",
+            "classic-heritage",
+            "modern-minimal",
+            "boutique-hotel",
+            "nordic-calm",
+            "desert-oasis",
+            "city-night",
+            "wellness-spa",
+            "riviera-deco"
+          ],
+          "description": "Preset slug. The live list is in get-blueprint-schema (presets can be added by kits)."
+        },
+        "tokens": {
+          "type": "object",
+          "description": "Overrides on top of the preset.",
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "$ref": "#/$defs/hex"
+            },
+            "on_primary": {
+              "$ref": "#/$defs/hex"
+            },
+            "accent": {
+              "$ref": "#/$defs/hex"
+            },
+            "surface": {
+              "$ref": "#/$defs/hex"
+            },
+            "surface_alt": {
+              "$ref": "#/$defs/hex"
+            },
+            "ink": {
+              "$ref": "#/$defs/hex"
+            },
+            "muted": {
+              "$ref": "#/$defs/hex"
+            },
+            "line": {
+              "$ref": "#/$defs/hex"
+            },
+            "heading_font": {
+              "type": "string",
+              "description": "A bundled font family name (see get-site-context)."
+            },
+            "body_font": {
+              "type": "string"
+            },
+            "heading_weight": {
+              "type": "integer",
+              "minimum": 300,
+              "maximum": 800
+            },
+            "heading_tracking": {
+              "type": "number",
+              "minimum": -0.06,
+              "maximum": 0.12
+            },
+            "heading_transform": {
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "heading_scale": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.3
+            },
+            "radius": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40
+            },
+            "button_radius": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "button_transform": {
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "shadow": {
+              "enum": [
+                "none",
+                "soft",
+                "lifted"
+              ]
+            },
+            "content_width": {
+              "type": "integer",
+              "minimum": 520,
+              "maximum": 960
+            },
+            "wide_width": {
+              "type": "integer",
+              "minimum": 960,
+              "maximum": 1680
+            },
+            "section_spacing": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.6
+            }
+          }
+        }
+      }
+    },
+    "component_styles": {
+      "type": "object",
+      "description": "Site-wide design settings for the parts of TFV blocks and the navigation (see list-component-styles): {\"components\": {\"card\": {\"radius\": \"11px\", \"mobile\": {...}}}, \"breakpoints\": {\"tablet\": 1024, \"mobile\": 600}}. The customer edits them in TFV Studio → Design → Components."
+    },
+    "block_styles": {
+      "type": "array",
+      "description": "Reusable block looks as theme.json style data (no custom CSS). Each becomes the class is-style-<name>; the customer edits it in Appearance → Editor → Styles → Blocks.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "blocks",
+          "style"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,40}$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "style": {
+            "type": "object",
+            "description": "color, typography, spacing, border, shadow, dimensions, background, outline; elements {link, heading, h1-h6, button, caption, cite}; blocks {\"core/heading\": {...}}."
+          }
+        }
+      }
+    },
+    "header": {
+      "$ref": "#/$defs/part"
+    },
+    "footer": {
+      "$ref": "#/$defs/part"
+    },
+    "menu": {
+      "type": "object",
+      "description": "Main menu. Without it, every page except the front page and pages with menu:false is listed in page order.",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "page": {
+                "type": "string",
+                "description": "Slug of a blueprint page or an existing page."
+              },
+              "url": {
+                "type": "string",
+                "description": "External or custom link."
+              }
+            }
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "title"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string",
+            "description": "Slug of an earlier page."
+          },
+          "front": {
+            "type": "boolean",
+            "description": "Use as the home page (one page only)."
+          },
+          "menu": {
+            "type": "boolean",
+            "default": true
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "publish"
+            ],
+            "default": "draft"
+          },
+          "template": {
+            "type": "string",
+            "description": "tfv-landing (default, full width), tfv-page, tfv-detail, tfv-canvas or a theme template."
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "seo": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/section"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "part": {
+      "type": "object",
+      "description": "Header or footer: a design slug (see list-theme-parts) or free block markup.",
+      "properties": {
+        "design": {
+          "type": "string",
+          "enum": [
+            "header-classic",
+            "header-sticky-dark",
+            "header-centered",
+            "header-topbar",
+            "header-minimal",
+            "footer-columns-dark",
+            "footer-cta",
+            "footer-centered",
+            "footer-minimal"
+          ],
+          "description": "Design slug; the live list is in get-blueprint-schema."
+        },
+        "blocks": {
+          "type": "string",
+          "description": "Serialized block markup; navigation blocks are wired to the blueprint menu."
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "description": "One section: a library pattern (with optional overrides) or free block markup.",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Pattern slug from pattern_slots."
+        },
+        "blocks": {
+          "type": "string",
+          "description": "Serialized block markup (core and tfv blocks). Avoid core/html: the customer cannot edit it visually."
+        },
+        "content": {
+          "type": "object",
+          "description": "Values per block path inside this section, e.g. {\"0\": {\"heading\": \"…\"}, \"1.0\": {\"text\": \"…\"}}. Settable keys per path are listed in pattern_slots: TFV blocks take their attributes, core/heading, core/paragraph and core/list-item take text, core/button text and url, core/image id, url and alt.",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "responsive": {
+          "type": "object",
+          "description": "Per-device settings per block path, e.g. {\"0\": {\"mobile\": {\"textAlign\": \"center\", \"hide\": false}}}. Keys: hide, paddingTop, paddingBottom, paddingLeft, paddingRight, marginTop, marginBottom, minHeight, maxWidth, textAlign, fontScale, order.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "desktop": {
+                "type": "object"
+              },
+              "tablet": {
+                "type": "object"
+              },
+              "mobile": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

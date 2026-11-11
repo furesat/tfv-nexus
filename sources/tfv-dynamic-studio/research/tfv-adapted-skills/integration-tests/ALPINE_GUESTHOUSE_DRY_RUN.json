@@ -1,0 +1,277 @@
+{
+  "case_id": "tfv-7-agent-alpine-guesthouse-2026-11-11",
+  "kind": "DETERMINISTIC_CONTRACT_DRY_RUN",
+  "disclaimer": "Fictional reference scenario assembled to test the seven written agent contracts, not a seven-model benchmark or an installed WordPress site. No real visitor data, production edits or staging UI E2E.",
+  "site": {
+    "name": "Berglicht Studio House (fictional)",
+    "blog_id": null,
+    "locale": "de_AT",
+    "plugin_version": null,
+    "customer_role": null,
+    "production": false
+  },
+  "routes": [
+    {
+      "key": "home",
+      "path": "/demo-home/",
+      "label": "Startseite",
+      "cta_target": "rooms"
+    },
+    {
+      "key": "rooms",
+      "path": "/demo-rooms/",
+      "label": "Zimmer",
+      "cta_target": "contact"
+    },
+    {
+      "key": "contact",
+      "path": "/demo-contact/",
+      "label": "Anfrage",
+      "cta_target": null
+    }
+  ],
+  "roles": {
+    "creative-art-director": {
+      "status": "PROPOSAL_ONLY",
+      "concepts": [
+        {
+          "name": "Alpine Journal",
+          "thesis": "Mountain light and hand-crafted materiality expressed through editorial image sequences, warm white space and quiet photo notes."
+        },
+        {
+          "name": "Topographic Modern",
+          "thesis": "Precise contour-line structure, compact landscape information and clear spatial hierarchy without invented mountain route facts."
+        }
+      ],
+      "selected": 0,
+      "asset_briefs": [
+        {
+          "slot": "hero",
+          "source_status": "PROPOSED",
+          "attachment_id": null,
+          "alt_guidance": "Describe only the future verified visible scene in German, no fictitious property claim"
+        },
+        {
+          "slot": "rooms",
+          "source_status": "PROPOSED",
+          "attachment_id": null,
+          "alt_guidance": "Describe verified real room image if licensed"
+        }
+      ]
+    },
+    "block-theme-architect": {
+      "status": "PROPOSAL_ONLY",
+      "theme_owner": "theme.json theme layer",
+      "user_global_styles_override": true,
+      "tokens": {
+        "primary": "#24392F",
+        "on_primary": "#F7F3EA",
+        "accent": "#8C5A2E",
+        "surface": "#F7F3EA",
+        "surface_alt": "#EBE4D6",
+        "ink": "#1C241F",
+        "muted": "#565F58",
+        "line": "#D9D0BF",
+        "heading_font": "cormorant-garamond",
+        "body_font": "dm-sans",
+        "heading_weight": 500,
+        "heading_tracking": -0.01,
+        "heading_transform": "none",
+        "radius": 4,
+        "button_radius": 2,
+        "button_transform": "uppercase",
+        "shadow": "soft",
+        "content_width": 720,
+        "wide_width": 1280,
+        "section_spacing": 1
+      }
+    },
+    "premium-gutenberg-pattern-designer": {
+      "status": "PROPOSAL_ONLY",
+      "layout_principles": [
+        "Varied editorial section rhythm, no repetitive default card kits",
+        "Keep copy, CTA labels, images, layouts and nav editable in native blocks",
+        "Use attachment IDs only after real media upload"
+      ],
+      "opaque_html": false
+    },
+    "native-interactive-block-architect": {
+      "status": "PROPOSAL_ONLY",
+      "interactions": [
+        {
+          "name": "rooms-carousel",
+          "block": "tfv/slider",
+          "nested_block": "tfv/slide",
+          "state": "index",
+          "autoplay": false,
+          "keyboard": "NEXT_PREV_TEST_REQUIRED",
+          "reduced_motion": "TEST_REQUIRED",
+          "no_js_fallback": "VERIFY_SCROLLABLE_TRACK",
+          "runtime_test": "NOT_RUN",
+          "component_id": "room-carousel"
+        },
+        {
+          "name": "faq-expand",
+          "block": "tfv/accordion",
+          "nested_block": "tfv/accordion-item",
+          "state": "expanded",
+          "autoplay": false,
+          "keyboard": "KEYBOARD_TEST_REQUIRED",
+          "reduced_motion": "NO_FORCED_MOTION",
+          "no_js_fallback": "VERIFY_HTML_DETAILS",
+          "runtime_test": "NOT_RUN",
+          "component_id": "faq"
+        },
+        {
+          "name": "inquiry",
+          "block": "tfv/inquiry-form",
+          "nested_block": null,
+          "state": "idle/submitting/success/error",
+          "autoplay": false,
+          "keyboard": "FORM_FOCUS_TEST_REQUIRED",
+          "reduced_motion": "NO_ESSENTIAL_MOTION",
+          "no_js_fallback": "VERIFY_SERVER_FORM",
+          "runtime_test": "NOT_RUN",
+          "component_id": "contact-form"
+        }
+      ]
+    },
+    "premium-experience-architect": {
+      "status": "PROPOSAL_ONLY",
+      "components": [
+        {
+          "id": "hero",
+          "route": "home",
+          "block": "tfv/hero",
+          "attributes": [
+            "heading",
+            "buttons",
+            "imageId"
+          ],
+          "editor_owner": "WordPress block attributes and Media Library",
+          "ui_path": "UNVERIFIED Gutenberg hero Inspector",
+          "editable_fields": [
+            "heading",
+            "CTA label and target",
+            "image ID and ALT"
+          ]
+        },
+        {
+          "id": "editorial-gallery",
+          "route": "home",
+          "block": "tfv/gallery",
+          "attributes": [
+            "images",
+            "lightbox"
+          ],
+          "editor_owner": "TFV gallery images and Media Library",
+          "ui_path": "UNVERIFIED Gutenberg gallery Inspector",
+          "editable_fields": [
+            "gallery image IDs",
+            "ALT and captions",
+            "lightbox toggle"
+          ]
+        },
+        {
+          "id": "room-grid",
+          "route": "rooms",
+          "block": "tfv/cards",
+          "attributes": [
+            "layout",
+            "columnsMobile"
+          ],
+          "editor_owner": "TFV cards attributes and nested tfv/card or collection fields",
+          "ui_path": "UNVERIFIED Gutenberg List View + cards Inspector",
+          "editable_fields": [
+            "cards",
+            "layout",
+            "mobile columns"
+          ]
+        },
+        {
+          "id": "room-carousel",
+          "route": "rooms",
+          "block": "tfv/slider",
+          "attributes": [
+            "showArrows",
+            "autoplay"
+          ],
+          "editor_owner": "TFV slider block attributes and nested tfv/slide",
+          "ui_path": "UNVERIFIED Gutenberg slider Inspector",
+          "editable_fields": [
+            "sliding cards",
+            "arrows",
+            "autoplay"
+          ]
+        },
+        {
+          "id": "faq",
+          "route": "contact",
+          "block": "tfv/accordion",
+          "attributes": [
+            "exclusive",
+            "faqSchema"
+          ],
+          "editor_owner": "TFV accordion and accordion-item blocks",
+          "ui_path": "UNVERIFIED Gutenberg accordion List View",
+          "editable_fields": [
+            "questions",
+            "answers",
+            "exclusive expansion"
+          ]
+        },
+        {
+          "id": "contact-form",
+          "route": "contact",
+          "block": "tfv/inquiry-form",
+          "attributes": [
+            "consentText",
+            "showGuests"
+          ],
+          "editor_owner": "TFV inquiry form block settings",
+          "ui_path": "UNVERIFIED Gutenberg inquiry-form Inspector",
+          "editable_fields": [
+            "labels",
+            "guest count option",
+            "consent"
+          ]
+        },
+        {
+          "id": "contact-cta",
+          "route": "home",
+          "block": "tfv/button",
+          "attributes": [],
+          "editor_owner": "TFV button block attributes",
+          "ui_path": "UNVERIFIED Gutenberg button Inspector",
+          "editable_fields": [
+            "link destination",
+            "CTA copy"
+          ]
+        }
+      ]
+    },
+    "customer-editability-auditor": {
+      "status": "PROPOSAL_ONLY",
+      "static_score": null,
+      "scanned_pages": 0,
+      "editor_roundtrip": "NOT_RUN",
+      "customer_role_verified": false,
+      "frontend_visual": "NOT_RUN",
+      "plugin_free_portability": "NOT_RUN"
+    },
+    "full-capability-operator": {
+      "status": "PROPOSAL_ONLY",
+      "environment": "reference_only",
+      "approval": "NOT_GRANTED",
+      "authorized_write_scope": [],
+      "executed_actions": [],
+      "rollback_id": null
+    }
+  },
+  "claims": {
+    "live_e2e_verified": false,
+    "production_deployed": false,
+    "real_customer_content": false
+  },
+  "expected_registry": "research/tfv-adapted-skills/integration-tests/LIVE_REGISTRY_SNAPSHOT.json"
+}

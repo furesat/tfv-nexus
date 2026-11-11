@@ -1,0 +1,640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fures.tech/schemas/tfv-premium-gutenberg-pattern-handoff-v0.1.json",
+  "title": "TFV Premium Gutenberg Pattern Designer: agent-only planning handoff",
+  "description": "Non-executable block composition proposal, not WordPress serialized blocks, plugin runtime code or permission to publish.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "status",
+    "target",
+    "design",
+    "block_tree",
+    "edit_map",
+    "media_manifest",
+    "quality_gates",
+    "approval",
+    "unresolved",
+    "verification"
+  ],
+  "properties": {
+    "skill": {
+      "const": "tfv-premium-gutenberg-pattern-designer@0.1.0"
+    },
+    "status": {
+      "enum": [
+        "PROPOSAL_ONLY",
+        "STAGING_VALIDATED"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_id",
+        "locale",
+        "page_id",
+        "revision",
+        "theme_slug",
+        "customer_role",
+        "registry_basis"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "locale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "theme_slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registry_basis": {
+          "type": "string",
+          "enum": [
+            "SOURCE_ONLY",
+            "LIVE_REGISTERED",
+            "STAGING_VERIFIED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "differentiator",
+        "design_thesis",
+        "tokens_owner",
+        "mobile_policy"
+      ],
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "differentiator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "design_thesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tokens_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mobile_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "block_tree": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "usage",
+          "evidence",
+          "children",
+          "reusable",
+          "responsive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "CORE_SOURCE_ONLY",
+              "TFV_SOURCE_ONLY",
+              "LIVE_REGISTERED",
+              "STAGING_VERIFIED",
+              "PROPOSED_NEW_BLOCK"
+            ]
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reusable": {
+            "type": "boolean"
+          },
+          "responsive": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "edit_map": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "property",
+          "owner",
+          "editor_ui",
+          "role",
+          "evidence",
+          "save_reopen"
+        ],
+        "properties": {
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "editor_ui": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "SOURCE_ONLY",
+              "LIVE_REGISTERED",
+              "STAGING_VERIFIED",
+              "UNVERIFIED",
+              "BLOCKED"
+            ]
+          },
+          "save_reopen": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN"
+            ]
+          }
+        }
+      }
+    },
+    "media_manifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "asset_status",
+          "attachment_id",
+          "rights",
+          "locale_alt",
+          "focal_policy"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_status": {
+            "type": "string",
+            "enum": [
+              "PROPOSED",
+              "LICENSE_VERIFIED",
+              "UPLOADED_VERIFIED"
+            ]
+          },
+          "attachment_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "rights": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locale_alt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "focal_policy": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "source_registry",
+        "runtime_registry",
+        "native_markup",
+        "edit_owner_coverage",
+        "customer_save_reopen",
+        "mobile_visual",
+        "accessibility",
+        "media_rights",
+        "multisite_scope",
+        "portability"
+      ],
+      "properties": {
+        "design": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "source_registry": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "runtime_registry": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "native_markup": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "edit_owner_coverage": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "customer_save_reopen": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "mobile_visual": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "accessibility": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "media_rights": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "multisite_scope": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "portability": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_GRANTED",
+            "SCOPED_GRANTED"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence envelope. Nulls/empty arrays are mandatory until an actual authorized customer-role staging or production verification exists. A schema checks presence, not authenticity.",
+      "required": [
+        "site_id",
+        "customer_role",
+        "test_run_id",
+        "editor_roundtrip_evidence",
+        "visual_evidence_refs",
+        "evidence_refs"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "editor_roundtrip_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visual_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "STAGING_VALIDATED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "registry_basis": {
+                "const": "STAGING_VERIFIED"
+              },
+              "site_id": {
+                "type": "integer"
+              },
+              "page_id": {
+                "type": "integer"
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "quality_gates": {
+            "properties": {
+              "design": {
+                "const": "PASS"
+              },
+              "runtime_registry": {
+                "const": "PASS"
+              },
+              "native_markup": {
+                "const": "PASS"
+              },
+              "edit_owner_coverage": {
+                "const": "PASS"
+              },
+              "customer_save_reopen": {
+                "const": "PASS"
+              },
+              "mobile_visual": {
+                "const": "PASS"
+              },
+              "accessibility": {
+                "const": "PASS"
+              },
+              "media_rights": {
+                "const": "PASS"
+              },
+              "multisite_scope": {
+                "const": "PASS"
+              }
+            }
+          },
+          "edit_map": {
+            "items": {
+              "properties": {
+                "save_reopen": {
+                  "const": "PASS"
+                },
+                "evidence": {
+                  "const": "STAGING_VERIFIED"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "STAGING_VALIDATED",
+              "LIVE_VALIDATED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "verification": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "test_run_id": {
+                "type": "string",
+                "minLength": 3
+              },
+              "editor_roundtrip_evidence": {
+                "type": "string",
+                "minLength": 5
+              },
+              "visual_evidence_refs": {
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

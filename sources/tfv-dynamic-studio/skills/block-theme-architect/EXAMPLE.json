@@ -1,0 +1,117 @@
+{
+  "skill": "tfv-block-theme-architect@0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "target": {
+    "site_id": null,
+    "locale": null,
+    "theme_slug": null,
+    "wp_version": null,
+    "customer_role": null,
+    "capabilities": [],
+    "revision": null
+  },
+  "design": {
+    "visual_direction": "Fictional alpine guesthouse: restrained evergreen + cream, warm editorial photos, broad natural whitespace and only one strong CTA. This is an aesthetic proposal, not a real client site.",
+    "proposed_tokens": {
+      "primary": "#284A3D",
+      "on_primary": "#FFFFFF",
+      "accent": "#9B7138",
+      "surface": "#FCFAF5",
+      "surface_alt": "#F1ECE2",
+      "ink": "#182621",
+      "muted": "#5C675F",
+      "line": "#D8DDCF",
+      "heading_font": null,
+      "body_font": null,
+      "heading_weight": 600,
+      "heading_tracking": 0,
+      "radius": 8,
+      "button_radius": 8,
+      "heading_transform": "none",
+      "button_transform": "none",
+      "shadow": "soft",
+      "content_width": 760,
+      "wide_width": 1280,
+      "section_spacing": 1.1,
+      "heading_scale": 1
+    },
+    "font_keys_verified": false
+  },
+  "ownership": [
+    {
+      "property": "Site-wide brand palette",
+      "layer": "tfv_theme_preset",
+      "object_id": null,
+      "user_override_wins": true
+    },
+    {
+      "property": "Customer changes to brand palette",
+      "layer": "wp_global_styles_user",
+      "object_id": null,
+      "user_override_wins": true
+    },
+    {
+      "property": "Header content and layout",
+      "layer": "wp_template_part",
+      "object_id": null,
+      "user_override_wins": true
+    },
+    {
+      "property": "Main navigation labels and destinations",
+      "layer": "wp_navigation",
+      "object_id": null,
+      "user_override_wins": true
+    }
+  ],
+  "edit_map": [
+    {
+      "property": "Colors, typography and spacing",
+      "ui_path": "UNVERIFIED: Appearance > Editor > Styles or TFV Studio > Design (requires authorized role)",
+      "required_capability": "edit_theme_options",
+      "test": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "property": "Header image and heading",
+      "ui_path": "UNVERIFIED: Appearance > Editor > Patterns > Template parts > Header, when present and user role permits",
+      "required_capability": "edit_theme_options",
+      "test": "NOT_RUN",
+      "evidence": null
+    },
+    {
+      "property": "Main navigation",
+      "ui_path": "UNVERIFIED: Appearance > Editor > Navigation or supported Navigation block UI, when role permits",
+      "required_capability": "edit_theme_options",
+      "test": "NOT_RUN",
+      "evidence": null
+    }
+  ],
+  "validation": {
+    "theme_json_schema": "NOT_RUN",
+    "customer_edit": "NOT_RUN",
+    "style_override_precedence": "NOT_RUN",
+    "responsive_accessibility": "NOT_RUN",
+    "portability": "NOT_RUN",
+    "multisite_safety": "NOT_RUN",
+    "rollback": "NOT_RUN"
+  },
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "unresolved": [
+    "Authoritative WordPress site ID, language, theme type and version are not known",
+    "The actual customer's permissions and Global Styles/customizations are not verified",
+    "Font keys must be selected from actual TFV Design_System::fonts() values before use",
+    "No layout/typography/interaction screenshot, editor save/reopen or contrast tests performed",
+    "No WordPress changes, theme export or code deployment authorized"
+  ],
+  "verification": {
+    "site_id": null,
+    "customer_role": null,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null,
+    "visual_evidence_refs": [],
+    "evidence_refs": []
+  }
+}

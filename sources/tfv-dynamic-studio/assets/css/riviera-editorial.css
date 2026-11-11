@@ -1,0 +1,205 @@
+/**
+ * Riviera Editorial | Original Mediterranean site kit.
+ * Every selector is scoped; styles never overwrite unrelated sites or blocks.
+ * Brand colors and typography remain controlled by TFV / Gutenberg tokens.
+ */
+:where(.tfv-riviera-section) {
+	padding-block: clamp(4.5rem, 8.5vw, 9.5rem);
+	position: relative;
+}
+:where(.tfv-riviera-section .is-style-tfv-eyebrow) {
+	letter-spacing: .22em;
+	font-size: .72rem;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+:where(.tfv-riviera-section .is-style-tfv-display) {
+	max-width: 17ch;
+	font-weight: var(--tfv-heading-weight, 400);
+	line-height: .99;
+	letter-spacing: var(--tfv-heading-tracking, -.035em);
+	text-wrap: balance;
+}
+:where(.tfv-riviera-section .is-style-tfv-display em) {
+	font-weight: inherit;
+	font-style: italic;
+}
+:where(.tfv-riviera-section .wp-block-buttons) {
+	margin-block-start: clamp(1.5rem, 2.5vw, 2.5rem);
+	gap: .75rem;
+}
+:where(.tfv-riviera-section .wp-block-button__link) {
+	padding: .95rem 1.6rem;
+	letter-spacing: .09em;
+	font-size: .76rem;
+}
+:where(.tfv-riviera-hero) {
+	padding-block: clamp(2rem, 5vw, 5rem);
+	overflow: clip;
+}
+:where(.tfv-riviera-hero-grid) {
+	gap: clamp(2rem, 6vw, 7rem);
+	align-items: center;
+}
+:where(.tfv-riviera-hero-copy) {
+	padding-block: 2rem;
+}
+:where(.tfv-riviera-hero .is-style-tfv-display) {
+	font-size: clamp(3.6rem, 7.7vw, 8.6rem);
+	letter-spacing: -.045em;
+	line-height: .94;
+}
+:where(.tfv-riviera-hero .is-style-tfv-lead) {
+	max-width: 35ch;
+}
+:where(.tfv-riviera-hero .wp-block-image) {
+	position: relative;
+	margin: 0;
+}
+:where(.tfv-riviera-hero .wp-block-image)::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	background: var(--tfv-color-surface-alt, #e7eee8);
+	inset: 7% -4% -5% 9%;
+	pointer-events: none;
+}
+:where(.tfv-riviera-hero .wp-block-image img) {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	max-height: 760px;
+	object-fit: cover;
+	border-radius: 0;
+}
+:where(.tfv-riviera-story-grid) {
+	gap: clamp(2rem, 7vw, 8rem);
+	align-items: center;
+}
+:where(.tfv-riviera-story .is-style-tfv-display) {
+	font-size: clamp(3.1rem, 6vw, 6.7rem);
+}
+:where(.tfv-riviera-story-grid .wp-block-column:last-child) {
+	max-width: 48ch;
+}
+:where(.tfv-riviera-stays) {
+	scroll-margin-top: 5rem;
+}
+:where(.tfv-riviera-stays .tfv-card) {
+	border-radius: 0;
+}
+:where(.tfv-riviera-stays .tfv-card:nth-child(2)) {
+	margin-top: clamp(1rem, 5vw, 6rem);
+}
+:where(.tfv-riviera-stays .tfv-card img, .tfv-riviera-moments .tfv-card img) {
+	object-fit: cover;
+}
+:where(.tfv-riviera-moments) {
+	scroll-margin-top: 5rem;
+}
+:where(.tfv-riviera-moments .tfv-card) {
+	border-radius: 0;
+}
+:where(.tfv-riviera-journal-grid) {
+	align-items: center;
+	gap: clamp(2rem, 7vw, 8rem);
+}
+:where(.tfv-riviera-journal .wp-block-image) {
+	margin: 0;
+}
+:where(.tfv-riviera-journal .wp-block-image img) {
+	width: 100%;
+	aspect-ratio: 5 / 4;
+	max-height: 580px;
+	object-fit: cover;
+	border-radius: 0;
+}
+:where(.tfv-riviera-journal-grid .wp-block-column:last-child) {
+	padding-block: 1.5rem;
+}
+:where(.tfv-riviera-manifesto) {
+	padding-block: clamp(5rem, 11vw, 11rem);
+	text-align: center;
+}
+:where(.tfv-riviera-manifesto .is-style-tfv-display) {
+	max-width: 18ch;
+	margin-inline: auto;
+	font-size: clamp(3.4rem, 7vw, 7rem);
+}
+:where(.tfv-riviera-manifesto .wp-block-paragraph:not(.is-style-tfv-eyebrow)) {
+	max-width: 56ch;
+	margin-inline: auto;
+}
+:where(.tfv-riviera-manifesto .wp-block-buttons) {
+	justify-content: center;
+}
+:where(.tfv-riviera-inquiry) {
+	scroll-margin-top: 5rem;
+}
+:where(.tfv-riviera-inquiry-grid) {
+	gap: clamp(2rem, 7vw, 8rem);
+}
+:where(.tfv-riviera-header) {
+	border-bottom: 1px solid var(--tfv-color-line, #c6d1cf);
+}
+:where(.tfv-riviera-header-row) {
+	align-items: center;
+	gap: 1.25rem 2.25rem;
+}
+:where(.tfv-riviera-header .wp-block-site-title) {
+	font-family: var(--tfv-font-heading, Georgia, serif);
+	font-weight: 400;
+	letter-spacing: -.025em;
+	font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+}
+:where(.tfv-riviera-header .wp-block-button__link) {
+	border-radius: 0;
+	font-size: .75rem;
+	letter-spacing: .12em;
+}
+:where(.tfv-riviera-footer h2, .tfv-riviera-footer h3, .tfv-riviera-footer a, .tfv-riviera-footer .wp-block-site-title) {
+	color: inherit;
+}
+:where(.tfv-riviera-footer h2) {
+	font-family: var(--tfv-font-heading, Georgia, serif);
+	font-size: clamp(2.5rem, 5vw, 5rem);
+	font-weight: 400;
+	letter-spacing: -.04em;
+}
+:where(.tfv-riviera-footer .wp-block-columns) {
+	gap: clamp(2rem, 6vw, 7rem);
+}
+@media (max-width: 781px) {
+	:where(.tfv-riviera-section) {
+		padding-block: clamp(3rem, 9vw, 5rem);
+	}
+	:where(.tfv-riviera-hero .is-style-tfv-display) {
+		font-size: clamp(3.15rem, 13vw, 5.8rem);
+	}
+	:where(.tfv-riviera-section .is-style-tfv-display) {
+		max-width: 100%;
+	}
+	:where(.tfv-riviera-hero-grid .wp-block-column, .tfv-riviera-story-grid .wp-block-column) {
+		flex-basis: 100% !important;
+	}
+	:where(.tfv-riviera-hero .wp-block-image img) {
+		max-height: 590px;
+		aspect-ratio: 5 / 4;
+	}
+	:where(.tfv-riviera-stays .tfv-card:nth-child(2)) {
+		margin-top: 0;
+	}
+	:where(.tfv-riviera-header-row) {
+		justify-content: space-between;
+	}
+	:where(.tfv-riviera-header .wp-block-buttons, .tfv-riviera-header .wp-block-button, .tfv-riviera-header .wp-block-button__link) {
+		width: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	:where(.tfv-riviera-section *) {
+		animation-duration: .01ms !important;
+		transition-duration: .01ms !important;
+	}
+}

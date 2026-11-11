@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/timeline-item",
+	"version": "0.1.0",
+	"title": "Timeline Step",
+	"category": "tfv-studio",
+	"parent": [
+		"tfv/timeline"
+	],
+	"icon": "marker",
+	"description": "A single step or day inside a Dynamic Timeline.",
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": "",
+			"description": "Small label, e.g. \"Tag 1\".",
+			"role": "content"
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"text": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0,
+			"role": "content"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"icon": {
+			"type": "string",
+			"default": "pin",
+			"description": "Icon slug used when the timeline marker is icon."
+		},
+		"open": {
+			"type": "boolean",
+			"default": false,
+			"description": "Initially open (expandable timelines)."
+		}
+	},
+	"usesContext": [
+		"tfv/timeline/expandable",
+		"tfv/timeline/exclusive",
+		"tfv/timeline/marker",
+		"tfv/timeline/titleTag"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

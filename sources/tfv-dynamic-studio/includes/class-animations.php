@@ -1,0 +1,183 @@
+<?php
+/**
+ * Animation Studio: one `tfvAnimation` attribute for every block.
+ *
+ * @package TFV\Studio
+ */
+
+namespace TFV\Studio;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * The editor stores a small settings object in the `tfvAnimation` attribute
+ * of any block (TFV, core or third-party such as Kadence). On render the
+ * settings are translated into classes, data attributes and CSS custom
+ * properties on the block's outermost element. A tiny dependency-free script
+ * (assets/js/animations.js, ~2 kB) reveals elements on scroll.
+ */
+final class Animations {
+
+	const ENTRANCES      = array( 'fade', 'slide-up', 'slide-left', 'slide-right', 'slide-down', 'scale', 'reveal', 'blur-in', 'wipe-left', 'wipe-right', 'zoom-out', 'flip-up', 'rotate-in', 'bounce-soft' );
+	const HOVERS         = array( 'lift', 'scale', 'zoom', 'glow', 'float', 'tilt', 'brighten', 'desaturate', 'outline', 'image-pan' );
+	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic' );
+	const EASINGS        = array(
+		'smooth' => 'cubic-bezier(.22,.61,.36,1)',
+		'gentle' => 'cubic-bezier(.4,0,.2,1)',
+		'expo'   => 'cubic-bezier(.16,1,.3,1)',
+		'linear' => 'linear',
+	);
+
+	/**
+	 * Registers hooks.
+	 */
+	public static function init() {
+		add_filter( 'register_block_type_args', array( __CLASS__, 'add_attribute' ), 10, 1 );
+		add_filter( 'render_block', array( __CLASS__, 'render' ), 10, 2 );
+		add_action( 'init', array( __CLASS__, 'register_script' ), 9 );
+	}
+
+	/**
+	 * Registers the frontend script.
+	 */
+	public static function register_script() {
+		wp_register_script(
+			'tfv-studio-animations',
+			TFV_STUDIO_URL . 'assets/js/animations.js',
+			array(),
+			TFV_STUDIO_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	/**
+	 * Adds the attribute to every block type so that server-rendered blocks
+	 * accept it too.
+	 *
+	 * @param array $args Block type args.
+	 * @return array
+	 */
+	public static function add_attribute( $args ) {
+		if ( ! isset( $args['attributes'] ) || ! is_array( $args['attributes'] ) ) {
+			$args['attributes'] = array();
+		}
+		if ( ! isset( $args['attributes']['tfvAnimation'] ) ) {
+			$args['attributes']['tfvAnimation'] = array( 'type' => 'object' );
+		}
+		return $args;
+	}
+
+	/**
+	 * Normalizes animation settings.
+	 *
+	 * @param mixed $raw Raw attribute value.
+	 * @return array|null Null when nothing is animated.
+	 */
+	public static function normalize( $raw ) {
+		if ( ! is_array( $raw ) ) {
+			return null;
+		}
+		$out              = array(
+			'entrance'        => isset( $raw['entrance'] ) && in_array( $raw['entrance'], self::ENTRANCES, true ) ? $raw['entrance'] : '',
+			'hover'           => isset( $raw['hover'] ) && in_array( $raw['hover'], self::HOVERS, true ) ? $raw['hover'] : '',
+			'duration'        => Render::int( isset( $raw['duration'] ) ? $raw['duration'] : 700, 100, 3000, 700 ),
+			'delay'           => Render::int( isset( $raw['delay'] ) ? $raw['delay'] : 0, 0, 3000, 0 ),
+			'easing'          => isset( $raw['easing'], self::EASINGS[ $raw['easing'] ] ) ? $raw['easing'] : 'smooth',
+			'trigger'         => isset( $raw['trigger'] ) && 'load' === $raw['trigger'] ? 'load' : 'scroll',
+			'replay'          => ! empty( $raw['replay'] ),
+			'mobile'          => ! isset( $raw['mobile'] ) || (bool) $raw['mobile'],
+			'stagger'         => Render::int( isset( $raw['stagger'] ) ? $raw['stagger'] : 0, 0, 600, 0 ),
+			'parallax'        => Render::int( isset( $raw['parallax'] ) ? $raw['parallax'] : 0, 0, 40, 0 ),
+			'distance'        => Render::int( isset( $raw['distance'] ) ? $raw['distance'] : 36, 0, 120, 36 ),
+			'blur'            => Render::int( isset( $raw['blur'] ) ? $raw['blur'] : 12, 0, 24, 12 ),
+			'hoverDuration'   => Render::int( isset( $raw['hoverDuration'] ) ? $raw['hoverDuration'] : 450, 100, 1500, 450 ),
+			'hoverStrength'   => Render::int( isset( $raw['hoverStrength'] ) ? $raw['hoverStrength'] : 50, 0, 100, 50 ),
+			'scrollEffect'    => isset( $raw['scrollEffect'] ) && in_array( $raw['scrollEffect'], self::SCROLL_EFFECTS, true ) ? $raw['scrollEffect'] : '',
+			'scrollIntensity' => Render::int( isset( $raw['scrollIntensity'] ) ? $raw['scrollIntensity'] : 60, 0, 100, 60 ),
+			'scrollStart'     => Render::int( isset( $raw['scrollStart'] ) ? $raw['scrollStart'] : 15, 0, 90, 15 ),
+			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
+		);
+		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
+		if ( '' === $out['entrance'] && '' === $out['hover'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+			return null;
+		}
+		return $out;
+	}
+
+	/**
+	 * Applies animation settings to rendered block markup.
+	 *
+	 * @param string $content Block HTML.
+	 * @param array  $block   Parsed block.
+	 * @return string
+	 */
+	public static function render( $content, $block ) {
+		if ( empty( $block['attrs']['tfvAnimation'] ) || '' === trim( (string) $content ) || ! Settings::get( 'animations_enabled' ) ) {
+			return $content;
+		}
+		$anim = self::normalize( $block['attrs']['tfvAnimation'] );
+		if ( ! $anim || ! class_exists( '\WP_HTML_Tag_Processor' ) ) {
+			return $content;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag() ) {
+			return $content;
+		}
+
+		$style = (string) $tags->get_attribute( 'style' );
+		if ( '' !== $style && ';' !== substr( rtrim( $style ), -1 ) ) {
+			$style .= ';';
+		}
+
+		if ( '' !== $anim['entrance'] ) {
+			$tags->set_attribute( 'data-tfv-anim', $anim['entrance'] );
+			$tags->set_attribute( 'data-tfv-trigger', $anim['trigger'] );
+			if ( $anim['replay'] ) {
+				$tags->set_attribute( 'data-tfv-replay', '1' );
+			}
+			if ( $anim['stagger'] > 0 ) {
+				$tags->set_attribute( 'data-tfv-stagger', (string) $anim['stagger'] );
+			}
+			$style .= '--tfv-anim-duration:' . $anim['duration'] . 'ms;--tfv-anim-delay:' . $anim['delay'] . 'ms;--tfv-anim-ease:' . self::EASINGS[ $anim['easing'] ] . ';--tfv-anim-distance:' . $anim['distance'] . 'px;--tfv-anim-blur:' . $anim['blur'] . 'px;';
+		}
+		if ( ! $anim['mobile'] ) {
+			$tags->add_class( 'tfv-anim-no-mobile' );
+		}
+		if ( '' !== $anim['hover'] ) {
+			$tags->add_class( 'tfv-hover-' . $anim['hover'] );
+			$strength = $anim['hoverStrength'];
+			$scale    = number_format( 1.01 + $strength * 0.0006, 3, '.', '' );
+			$tilt     = number_format( 1 + $strength * 0.05, 2, '.', '' );
+			$style   .= '--tfv-hover-duration:' . $anim['hoverDuration'] . 'ms;';
+			$style   .= '--tfv-hover-y:' . ( 2 + round( $strength * 0.12 ) ) . 'px;';
+			$style   .= '--tfv-hover-scale:' . $scale . ';--tfv-hover-tilt:' . $tilt . 'deg;';
+			$style   .= '--tfv-hover-pan:' . ( 2 + round( $strength * 0.12 ) ) . '%;';
+			$style   .= '--tfv-hover-ring:' . ( 1 + round( $strength * 0.04 ) ) . 'px;';
+			$style   .= '--tfv-hover-brightness:' . number_format( 1.02 + $strength * 0.0018, 3, '.', '' ) . ';';
+			$style   .= '--tfv-hover-gray:' . number_format( $strength / 100, 2, '.', '' ) . ';';
+		}
+		if ( '' !== $anim['scrollEffect'] ) {
+			$tags->set_attribute( 'data-tfv-scroll-effect', $anim['scrollEffect'] );
+			$tags->set_attribute( 'data-tfv-scroll-intensity', (string) $anim['scrollIntensity'] );
+			$tags->set_attribute( 'data-tfv-scroll-start', (string) $anim['scrollStart'] );
+			$tags->set_attribute( 'data-tfv-scroll-end', (string) $anim['scrollEnd'] );
+		}
+		if ( $anim['parallax'] > 0 ) {
+			$tags->set_attribute( 'data-tfv-parallax', (string) $anim['parallax'] );
+		}
+		if ( '' !== $style ) {
+			$tags->set_attribute( 'style', $style );
+		}
+
+		wp_enqueue_style( 'tfv-studio-base' );
+		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
+			wp_enqueue_script( 'tfv-studio-animations' );
+		}
+
+		return $tags->get_updated_html();
+	}
+}

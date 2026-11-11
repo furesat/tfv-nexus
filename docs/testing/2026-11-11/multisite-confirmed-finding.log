@@ -1,0 +1,51 @@
+PASS real WordPress Multisite boot and network plugin
+PASS six abilities registered in native registry
+PASS site-admin lacks Multisite permission
+PASS site-admin denied by native ability execute
+PASS editor lacks Multisite permission
+PASS editor denied by native ability execute
+PASS other super admin has permission
+PASS cookie login reaches real admin
+PASS frontend healthy before change
+PASS preview preserves source and flags network effect
+PASS apply without human approval refused
+PASS other site cannot read token
+PASS other actor cannot read token
+PASS approval UI renders exact SHA and escaped excerpt
+PASS invalid nonce approval refused
+PASS invalid nonce leaves preview unapproved
+PASS cross-site approval form hides foreign token
+PASS valid browser POST approves
+PASS wrong confirmation refused
+PASS approved apply writes exact bytes
+PASS durable backup and audit scope
+PASS private file permissions
+PASS token replay refused
+PASS history scoped to actor
+PASS history scoped to site
+PASS foreign actor rollback refused
+PASS foreign site rollback refused
+PASS rollback preserves intervening deployment
+PASS rollback restores original
+PASS rollback replay refused
+PASS rejected preview cannot apply
+PASS expired token unavailable to approval
+PASS stale preview preserves newer bytes
+PASS deny ../wp-config.php
+PASS deny plugins/nexus-fixture/link.css
+PASS deny plugins/tfv-guarded-files/tfv-guarded-files.php
+PASS deny plugins/nexus-fixture/.env
+PASS deny plugins/not-allowed/a.css
+PASS deny plugins/nexus-fixture/vendor/a.css
+PASS deny plugins/nexus-fixture/no.zip
+PASS invalid JSON refused
+PASS invalid PHP refused by real child CLI
+PASS valid PHP passes real lint
+PASS insecure backup permissions fail closed
+PASS independent PHP worker lock excludes apply
+PASS apply succeeds after competing lock releases
+PASS simultaneous apply has one winner
+PASS winner rollback restores original
+PASS frontend healthy after rollback
+FAIL deployment during PHP lint is preserved
+{"passed": 49, "failed": 1}

@@ -1,0 +1,179 @@
+.tfv-testimonials {
+	--tfv-cols: 3;
+	--tfv-gap: 28px;
+
+	box-sizing: border-box;
+	font-family: var(--tfv-font-body, inherit);
+	color: var(--tfv-color-ink, inherit);
+
+	&.has-text-color {
+		color: inherit;
+	}
+}
+
+.tfv-testimonials--grid .tfv-testimonials__track {
+	display: grid;
+	grid-template-columns: repeat(var(--tfv-cols), minmax(0, 1fr));
+	gap: var(--tfv-gap);
+
+	@media (max-width: 1024px) {
+		grid-template-columns: repeat(var(--tfv-cols-t, 2), minmax(0, 1fr));
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: repeat(var(--tfv-cols-m, 1), minmax(0, 1fr));
+	}
+}
+
+.tfv-testimonial {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+}
+
+.tfv-testimonial__rating {
+	display: flex;
+	gap: 0.15rem;
+	margin-bottom: 1.1rem;
+	color: var(--tfv-color-accent, currentColor);
+
+	.tfv-icon {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.is-filled {
+		fill: currentColor;
+	}
+
+	.is-empty {
+		opacity: 0.35;
+	}
+}
+
+.tfv-testimonial__quote {
+	flex: 1;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	border: 0;
+	font-family: var(--tfv-font-heading, Georgia, serif);
+	font-size: calc(clamp(1.1875rem, 1.7vw, 1.4375rem) * var(--tfv-title-scale, 1));
+	font-style: normal;
+	font-weight: var(--tfv-heading-weight, 500);
+	line-height: 1.45;
+
+	p {
+		margin: 0;
+	}
+
+	p::before {
+		content: "\201E";
+	}
+
+	p::after {
+		content: "\201C";
+	}
+
+	:lang(en) & p::before {
+		content: "\201C";
+	}
+
+	:lang(en) & p::after {
+		content: "\201D";
+	}
+}
+
+.tfv-testimonial__author {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.tfv-testimonial__photo {
+	flex: none;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 999px;
+	object-fit: cover;
+}
+
+.tfv-testimonial__meta {
+	display: grid;
+	gap: 0.15rem;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+.tfv-testimonial__name {
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+.tfv-testimonial__role {
+	font-size: 0.8125rem;
+	color: var(--tfv-color-muted, inherit);
+}
+
+.has-text-color .tfv-testimonial__role {
+	color: inherit;
+	opacity: 0.75;
+}
+
+/* ----- Variant: card ----- */
+
+.tfv-testimonials--variant-card .tfv-testimonial {
+	padding: clamp(1.75rem, 3vw, 2.5rem);
+	border-radius: var(--tfv-radius, 2px);
+	background: var(--tfv-color-surface, #fff);
+	color: var(--tfv-color-ink, #111);
+	box-shadow: var(--tfv-shadow, none), 0 0 0 1px color-mix(in srgb, var(--tfv-color-line, #ddd) 70%, transparent);
+}
+
+/* ----- Variant: plain ----- */
+
+.tfv-testimonials--variant-plain .tfv-testimonial {
+	padding-top: 1.75rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+/* ----- Variant: featured (one large quote) ----- */
+
+.tfv-testimonials--variant-featured {
+	--tfv-cols: 1;
+	--tfv-cols-t: 1;
+	--tfv-cols-m: 1;
+
+	.tfv-testimonial {
+		align-items: center;
+		max-width: 56rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.tfv-testimonial__quote {
+		font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+		line-height: 1.25;
+		text-wrap: balance;
+	}
+
+	.tfv-testimonial__author {
+		text-align: left;
+	}
+
+	.tfv-slider__controls {
+		justify-content: center;
+	}
+
+	.tfv-slider__arrows {
+		margin-left: 0;
+	}
+}
+
+.tfv-testimonials__empty {
+	margin: 0;
+	font-family: var(--tfv-font-heading, Georgia, serif);
+	font-size: clamp(1.1875rem, 1.7vw, 1.4375rem);
+	font-style: italic;
+	color: var(--tfv-color-muted, inherit);
+}

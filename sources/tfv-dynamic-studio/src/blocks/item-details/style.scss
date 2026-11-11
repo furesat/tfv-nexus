@@ -1,0 +1,102 @@
+.tfv-details {
+	box-sizing: border-box;
+	display: grid;
+	gap: 1.75rem;
+	margin-block: 2.5rem;
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border: 1px solid var(--tfv-color-line, rgba(0, 0, 0, 0.15));
+	border-radius: var(--tfv-radius, 2px);
+	background: var(--tfv-color-surface-alt, #f4f1ea);
+	color: var(--tfv-color-ink, inherit);
+	font-family: var(--tfv-font-body, inherit);
+
+	&.has-background {
+		border-color: transparent;
+	}
+}
+
+.tfv-details__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+	gap: 1.25rem 2rem;
+	margin: 0;
+}
+
+.tfv-details__fact {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.1rem 0.75rem;
+	align-items: start;
+
+	.tfv-icon {
+		grid-row: span 2;
+		margin-top: 0.15rem;
+		color: var(--tfv-color-accent, currentColor);
+	}
+
+	dt {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--tfv-color-muted, inherit);
+	}
+
+	dd {
+		margin: 0;
+		font-size: 1.0625rem;
+		line-height: 1.35;
+	}
+}
+
+.tfv-details__features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 0.6rem 2rem;
+	margin: 0;
+	padding: 1.5rem 0 0;
+	border-top: 1px solid var(--tfv-color-line, rgba(0, 0, 0, 0.15));
+	list-style: none;
+
+	li {
+		display: flex;
+		gap: 0.6rem;
+		align-items: baseline;
+		margin: 0;
+		line-height: 1.45;
+	}
+
+	.tfv-icon {
+		position: relative;
+		top: 0.2em;
+		width: 1.1em;
+		height: 1.1em;
+		color: var(--tfv-color-accent, currentColor);
+	}
+}
+
+.tfv-details__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem 2rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--tfv-color-line, rgba(0, 0, 0, 0.15));
+}
+
+.tfv-details__price {
+	margin: 0;
+	line-height: 1.15;
+}
+
+.tfv-details__price-value {
+	font-family: var(--tfv-font-heading, Georgia, serif);
+	font-size: calc(clamp(1.875rem, 3.5vw, 2.75rem) * var(--tfv-title-scale, 1));
+	font-weight: var(--tfv-heading-weight, 500);
+}
+
+.tfv-details__price-note {
+	font-size: 0.875rem;
+	color: var(--tfv-color-muted, inherit);
+}

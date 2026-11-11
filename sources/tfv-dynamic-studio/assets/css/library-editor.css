@@ -1,0 +1,6 @@
+/* TFV Gutenberg controls. All fields stay inside the selected block. */
+.tfv-component-editor{min-height:64px;padding:1rem;border:1px dashed var(--wp-admin-theme-color,#aaa);border-radius:9px;background:color-mix(in srgb,var(--wp-admin-theme-color,#777) 3%,transparent)}
+.tfv-component-editor>.block-editor-inner-blocks{margin:0}
+.tfv-component-editor .tfv-edit-title{font-size:1.15rem;line-height:1.4;margin:0 0 1rem}
+.tfv-component-editor .tfv-edit-field{margin-bottom:.8rem}.tfv-component-editor .tfv-edit-field>label{display:block;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;opacity:.7;margin-bottom:.35rem}.tfv-component-editor .tfv-edit-field>.block-editor-rich-text__editable{min-height:1.5rem;border-bottom:1px dashed #aaa}.tfv-component-editor .tfv-edit-preview{margin-top:1rem;pointer-events:none;max-width:100%;overflow:hidden}.tfv-component-editor .tfv-edit-preview :is(img,iframe){max-width:100%}
+.tfv-edit-media{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0 0 1rem}.tfv-edit-media>label{flex-basis:100%;font-weight:600}.tfv-edit-repeater{display:grid;gap:.5rem}.tfv-edit-repeater__row{padding:1rem;border:1px solid #ddd;border-radius:6px}.tfv-edit-repeater__actions{display:flex;align-items:center;gap:.2rem;margin-bottom:.5rem}

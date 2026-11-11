@@ -1,0 +1,105 @@
+/* TFV Dynamic Studio: recovered component editor. No bundler required. */
+(function (wp) {
+  'use strict';
+  if (!wp || !wp.blocks || !wp.element || !wp.blockEditor || !wp.components) return;
+  var h = wp.element.createElement;
+  var be = wp.blockEditor;
+  var c = wp.components;
+  var defs = window.tfvStudioLibrary || {};
+  var ServerSideRender = wp.serverSideRender && (wp.serverSideRender.default || wp.serverSideRender);
+  var ICONS = ['','pin','clock','calendar','people','bed','size','car','route','food','sun','star','tag','flag','quote','camera','boat','mountain','wine','heart','check','arrow-right','arrow-left','chevron-down','expand','play'];
+  var pairs = function(list) { return list.map(function (value) { return {label:value || 'None',value:value}; }); };
+  var toValue = function(v, fallback) { return v === undefined || v === null ? fallback : v; };
+  var GROUPS = {
+    'tfv/counter':['label'],
+    'tfv/pricing-plan':['name','price','period','description','buttonText'],
+    'tfv/button':['text'],
+    'tfv/icon-box':['title','text','linkText'],
+    'tfv/flip-card':['frontTitle','frontText','backTitle','backText','buttonText']
+  };
+  function renderer(field, value, change, tag) {
+    var key = field.key, label = field.label || key, type = field.type;
+    if (type === 'toggle') return h(c.ToggleControl,{key:key,label:label,checked:!!value,onChange:change});
+    if (type === 'select' || type === 'icon' || type === 'ratio') {
+      var options = type === 'icon' ? pairs(ICONS) : (type === 'ratio' ? pairs(['1/1','4/3','3/2','16/9','21/9','3/4','2/3','4/5']) : (field.options || []));
+      return h(c.SelectControl,{key:key,label:label,value:toValue(value,''),options:options,onChange:change});
+    }
+    if (type === 'range') return h(c.RangeControl,{key:key,label:label,value:Number(toValue(value,field.min || 0)),min:field.min === undefined ? 0 : field.min,max:field.max || 100,step:field.step || 1,onChange:change,allowReset:false});
+    if (type === 'number') return h(c.TextControl,{key:key,label:label,type:'number',value:toValue(value,0),onChange:function(v){change(v === '' ? 0 : Number(v));}});
+    if (type === 'textarea') return h(c.TextareaControl,{key:key,label:label,value:toValue(value,''),onChange:change});
+    if (type === 'lines') return h(c.TextareaControl,{key:key,label:label,help:'One entry per line.',value:Array.isArray(value)?value.join('\n'):toValue(value,''),onChange:function(v){change(v.split('\n').map(function(t){return t.trim();}).filter(Boolean));}});
+    if (type === 'link') return h(c.TextControl,{key:key,label:label,type:'url',value:toValue(value,''),onChange:change});
+    if (type === 'datetime') return h(c.TextControl,{key:key,label:label,type:'datetime-local',value:toValue(value,''),onChange:change});
+    if (type === 'image') {
+      return h('div',{className:'tfv-edit-media',key:key},h('label',{},label),
+        h(be.MediaUploadCheck,{},h(be.MediaUpload,{allowedTypes:['image'],value:Number(value)||0,onSelect:function(media){change(media.id || 0,media.url || '');},render:function(obj){return h(c.Button,{variant:'secondary',onClick:obj.open},value?'Replace image':'Choose image');}})),
+        value ? h(c.Button,{variant:'tertiary',isDestructive:true,onClick:function(){change(0,'');}},'Remove') : null);
+    }
+    if (type === 'gallery') {
+      return h('div',{className:'tfv-edit-media',key:key},h('label',{},label),
+        h(be.MediaUploadCheck,{},h(be.MediaUpload,{multiple:true,gallery:true,allowedTypes:['image'],value:(value||[]).map(function(img){return img.id;}).filter(Boolean),onSelect:function(media){change((Array.isArray(media)?media:[media]).map(function(m){return {id:m.id||0,url:m.url||'',alt:m.alt||''};}));},render:function(obj){return h(c.Button,{variant:'secondary',onClick:obj.open},'Select logos ('+(Array.isArray(value)?value.length:0)+')');}})),
+        h('p',{},'Images can be reordered in the media gallery.'));
+    }
+    if (type === 'repeater') {
+      var rows = Array.isArray(value) ? value : [];
+      return h('section',{key:key,className:'tfv-edit-repeater'},h('strong',{},label),
+        rows.map(function(row,i){return h('div',{key:i,className:'tfv-edit-repeater__row'},
+          h('div',{className:'tfv-edit-repeater__actions'},h('strong',{},'#'+(i+1)),
+            h(c.Button,{variant:'tertiary',disabled:i===0,onClick:function(){var r=rows.slice();r[i]=r[i-1];r[i-1]=row;change(r);}},'↑'),
+            h(c.Button,{variant:'tertiary',disabled:i===rows.length-1,onClick:function(){var r=rows.slice();r[i]=r[i+1];r[i+1]=row;change(r);}},'↓'),
+            h(c.Button,{variant:'tertiary',isDestructive:true,onClick:function(){change(rows.filter(function(_,idx){return idx!==i;}));}},'Remove')),
+          (field.fields || []).map(function(sub){return renderer(sub,row[sub.key],function(v){var next=rows.slice(); next[i]=Object.assign({},row,{[sub.key]:v});change(next);});}));}),
+        h(c.Button,{variant:'secondary',disabled:rows.length>=20,onClick:function(){change(rows.concat([Object.assign({},field.defaults || {})]));}},field.addLabel || 'Add item'));
+    }
+    return h(c.TextControl,{key:key,label:label,value:toValue(value,''),onChange:change});
+  }
+  function blockEdit(name,def) {
+    return function (props) {
+      var attrs=props.attributes, set=props.setAttributes;
+      function update(key,v,extra) {var obj={};obj[key]=v;if(extra && extra.key)obj[extra.key]=extra.value;set(obj);}
+      var panels=(def.controls || []).map(function(panel,i){
+        return h(c.PanelBody,{key:i,title:panel.title || 'Settings',initialOpen:i===0},
+          (panel.fields || []).map(function(field){
+            return renderer(field,attrs[field.key],function(v,url){
+              update(field.key,v,field.urlKey?{key:field.urlKey,value:url||''}:null);
+            });
+          }));
+      });
+      var inspector=h(be.InspectorControls,{},panels);
+      var body=[];
+      if (def.titleAttr) {
+        var k=def.titleAttr;
+        body.push(h(be.RichText,{key:'t',tagName:'h3',className:'tfv-edit-title',placeholder:def.titleHint || 'Title…',value:attrs[k]||'',allowedFormats:['core/bold','core/italic','core/link'],onChange:function(v){update(k,v);}}));
+      }
+      if (def.mode === 'custom') {
+        (GROUPS[name] || []).forEach(function(k){
+          body.push(h('div',{key:k,className:'tfv-edit-field'},h('label',{},k.replace(/([A-Z])/g,' $1')),
+            h(be.RichText,{tagName:k==='text'||k==='description'||k==='frontText'||k==='backText'?'p':'span',placeholder:'Type here…',value:attrs[k]||'',allowedFormats:['core/bold','core/italic','core/link'],onChange:function(v){update(k,v);}})));
+        });
+      }
+      if (def.mode === 'inner' || def.mode === 'pane') {
+        body.push(h(be.InnerBlocks,{key:'inner',allowedBlocks:def.allowed_blocks || undefined,template:def.template || undefined,templateLock:def.locked?'all':false,renderAppender:be.InnerBlocks.ButtonBlockAppender}));
+      } else if (ServerSideRender) {
+        body.push(h('div',{key:'preview',className:'tfv-edit-preview'},h(ServerSideRender,{block:name,attributes:attrs})));
+      } else {
+        body.push(h('div',{key:'fallback'},'Configure this component in the sidebar.'));
+      }
+      return h(wp.element.Fragment,{},inspector,h('div',Object.assign({},be.useBlockProps({className:'tfv-component-editor tfv-component-editor--'+name.replace('/','-')})),body));
+    };
+  }
+  Object.keys(defs).forEach(function (name) {
+    var d=defs[name];
+    if (wp.blocks.getBlockType(name)) return;
+    var settings={
+      apiVersion:3,title:d.title,description:d.description,icon:d.icon||'layout',category:'tfv-studio',
+      attributes:d.attributes||{},supports:d.supports||{},
+      edit:blockEdit(name,d),
+      save:function () {return d.mode === 'inner' || d.mode === 'pane' ? h(be.InnerBlocks.Content) : null;}
+    };
+    if (d.parent) settings.parent=d.parent;
+    if (d.allowed_blocks) settings.allowedBlocks=d.allowed_blocks;
+    if (d.provides_context) settings.providesContext=d.provides_context;
+    if (d.uses_context) settings.usesContext=d.uses_context;
+    wp.blocks.registerBlockType(name,settings);
+  });
+})(window.wp);

@@ -1,0 +1,42 @@
+name: Build plugin ZIP
+
+on:
+  push:
+    branches: [ main, 'claude/**' ]
+    paths-ignore:
+      - 'research/**'
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - 'research/**'
+      - 'docs/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: npm ci
+      - run: npm run lint:php
+      - run: npx wp-scripts lint-js src
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpcs
+      - name: Agent skill contracts
+        run: |
+          node research/tfv-adapted-skills/integration-tests/verify.mjs
+          python3 -m pip install --quiet jsonschema
+          python3 research/tfv-adapted-skills/integration-tests/validate-contracts.py
+      - run: npm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfv-dynamic-studio
+          path: dist/tfv-dynamic-studio.zip
+          if-no-files-found: error

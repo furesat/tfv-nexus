@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/item-details",
+	"version": "0.1.0",
+	"title": "Collection Item Details",
+	"category": "tfv-studio",
+	"icon": "list-view",
+	"description": "Shows price, key facts and features of a collection entry (room, tour, vehicle…). Updates automatically when the entry changes.",
+	"keywords": [ "details", "price", "facts", "room", "tour" ],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"postId": { "type": "number", "default": 0, "description": "Collection entry ID. 0 = the entry currently displayed." },
+		"showPrice": { "type": "boolean", "default": true },
+		"showFacts": { "type": "boolean", "default": true },
+		"showFeatures": { "type": "boolean", "default": true },
+		"showButton": { "type": "boolean", "default": true },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "", "description": "Overrides the entry's own button link, e.g. #anfrage." }
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"align": [ "wide" ],
+		"html": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "tfv-studio-base", "file:./style-index.css" ],
+	"render": "file:./render.php"
+}

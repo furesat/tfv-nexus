@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "test": "dedicated loopback Multisite",
+      "pass": true
+    },
+    {
+      "test": "browser test preview created",
+      "pass": true
+    },
+    {
+      "test": "Chrome cookie login",
+      "pass": true
+    },
+    {
+      "test": "Chrome renders exact file and SHA",
+      "pass": true
+    },
+    {
+      "test": "Chrome approval recorded",
+      "pass": true
+    },
+    {
+      "test": "Chrome-approved token applies",
+      "pass": true
+    },
+    {
+      "test": "browser smoke change rolled back",
+      "pass": true
+    },
+    {
+      "test": "frontend loads after browser workflow",
+      "pass": true
+    },
+    {
+      "test": "no browser JavaScript exceptions",
+      "pass": true
+    }
+  ]
+}

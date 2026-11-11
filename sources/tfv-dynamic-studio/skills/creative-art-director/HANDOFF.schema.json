@@ -1,0 +1,798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fures.tech/schemas/tfv-creative-art-director-handoff-v0.1.json",
+  "title": "TFV Creative Art Director: original agent-to-agent design handoff",
+  "description": "Non-executable creative plan; do NOT feed directly into TFV apply-blueprint or theme tools.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "status",
+    "brief",
+    "target",
+    "concepts",
+    "selected_concept",
+    "identity",
+    "page_story",
+    "asset_briefs",
+    "edit_map",
+    "quality_gates",
+    "approval",
+    "unresolved",
+    "verification"
+  ],
+  "properties": {
+    "skill": {
+      "const": "tfv-creative-art-director@0.1.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROPOSAL_ONLY",
+        "STAGING_VALIDATED"
+      ]
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "client_type",
+        "audience",
+        "goal",
+        "real_world_cues",
+        "facts_verified"
+      ],
+      "properties": {
+        "client_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "real_world_cues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "facts_verified": {
+          "type": "boolean"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_id",
+        "locale",
+        "theme_slug",
+        "plugin_version",
+        "customer_role"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "locale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "theme_slug": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "plugin_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "thesis",
+          "composition",
+          "typography",
+          "imagery",
+          "tradeoff"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "typography": {
+            "type": "string",
+            "minLength": 1
+          },
+          "imagery": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tradeoff": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "selected_concept": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "philosophy",
+        "selection_rationale",
+        "tokens",
+        "fonts_verified",
+        "style_rules",
+        "mobile_direction",
+        "motion_policy",
+        "contrast"
+      ],
+      "properties": {
+        "philosophy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tokens": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "on_primary": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "surface_alt": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "line": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "heading_font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "body_font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "heading_weight": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 800
+            },
+            "heading_tracking": {
+              "type": "number",
+              "minimum": -0.06,
+              "maximum": 0.12
+            },
+            "heading_transform": {
+              "type": "string",
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "button_transform": {
+              "type": "string",
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "shadow": {
+              "type": "string",
+              "enum": [
+                "none",
+                "soft",
+                "lifted"
+              ]
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 40
+            },
+            "button_radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "content_width": {
+              "type": "number",
+              "minimum": 520,
+              "maximum": 960
+            },
+            "wide_width": {
+              "type": "number",
+              "minimum": 960,
+              "maximum": 1680
+            },
+            "section_spacing": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.6
+            },
+            "heading_scale": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.3
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "fonts_verified": {
+          "type": "boolean"
+        },
+        "style_rules": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mobile_direction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "motion_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contrast": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "PASS",
+                "FAIL",
+                "NOT_RUN"
+              ]
+            },
+            "evidence": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "page_story": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section",
+          "job",
+          "content",
+          "block_candidate",
+          "edit_owner"
+        ],
+        "properties": {
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "job": {
+            "type": "string",
+            "minLength": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "block_candidate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edit_owner": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "asset_briefs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slot",
+          "purpose",
+          "composition",
+          "focal_mobile",
+          "source_status",
+          "source_rights",
+          "representation",
+          "alt_guidance",
+          "attachment_id"
+        ],
+        "properties": {
+          "slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "composition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "focal_mobile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_status": {
+            "type": "string",
+            "enum": [
+              "PROPOSED",
+              "VERIFIED_LICENSED",
+              "GENERATED_NOT_UPLOADED",
+              "UPLOADED_VERIFIED"
+            ]
+          },
+          "source_rights": {
+            "type": "string",
+            "minLength": 1
+          },
+          "representation": {
+            "type": "string",
+            "enum": [
+              "editorial_illustration",
+              "documentary_photo",
+              "concept_visual"
+            ]
+          },
+          "alt_guidance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attachment_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "edit_map": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "property",
+          "wp_owner",
+          "customer_ui",
+          "role",
+          "status"
+        ],
+        "properties": {
+          "property": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wp_owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "customer_ui": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "UNVERIFIED",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originality",
+        "brand_authority",
+        "typography_support",
+        "contrast",
+        "responsive",
+        "media_rights",
+        "gutenberg_editability",
+        "customer_role_roundtrip",
+        "portability"
+      ],
+      "properties": {
+        "originality": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "brand_authority": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "typography_support": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "contrast": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "responsive": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "media_rights": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "gutenberg_editability": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "customer_role_roundtrip": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "portability": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "NOT_GRANTED",
+            "SCOPED_GRANTED"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence envelope. Nulls/empty arrays are mandatory until an actual authorized customer-role staging or production verification exists. A schema checks presence, not authenticity.",
+      "required": [
+        "site_id",
+        "customer_role",
+        "test_run_id",
+        "editor_roundtrip_evidence",
+        "visual_evidence_refs",
+        "evidence_refs"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "editor_roundtrip_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visual_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "STAGING_VALIDATED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "quality_gates": {
+            "properties": {
+              "originality": {
+                "const": "PASS"
+              },
+              "typography_support": {
+                "const": "PASS"
+              },
+              "contrast": {
+                "const": "PASS"
+              },
+              "responsive": {
+                "const": "PASS"
+              },
+              "media_rights": {
+                "const": "PASS"
+              },
+              "gutenberg_editability": {
+                "const": "PASS"
+              },
+              "customer_role_roundtrip": {
+                "const": "PASS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "STAGING_VALIDATED",
+              "LIVE_VALIDATED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "verification": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "test_run_id": {
+                "type": "string",
+                "minLength": 3
+              },
+              "editor_roundtrip_evidence": {
+                "type": "string",
+                "minLength": 5
+              },
+              "visual_evidence_refs": {
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

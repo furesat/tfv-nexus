@@ -1,0 +1,21 @@
+.tfv-timeline.is-editor {
+
+	.tfv-timeline__list > .block-list-appender {
+		margin-left: 4.25rem;
+		list-style: none;
+	}
+
+	.tfv-timeline__image--empty {
+		display: grid;
+		place-items: center;
+		min-height: 120px;
+		border: 1px dashed currentColor;
+		border-radius: var(--tfv-radius, 2px);
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 0.8125rem;
+		opacity: 0.6;
+		cursor: pointer;
+	}
+}
