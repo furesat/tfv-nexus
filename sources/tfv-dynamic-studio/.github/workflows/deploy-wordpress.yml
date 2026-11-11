@@ -1,0 +1,163 @@
+name: Deploy TFV Dynamic Studio (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: WordPress environment to deploy
+        required: true
+        type: choice
+        default: staging
+        options:
+          - staging
+          - production
+      confirmation:
+        description: Type DEPLOY STAGING or DEPLOY PRODUCTION, matching the target
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tfv-studio-deploy-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and package
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((inputs.target == 'staging' && inputs.confirmation == 'DEPLOY STAGING') ||
+       (inputs.target == 'production' && inputs.confirmation == 'DEPLOY PRODUCTION'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: npm ci
+      - run: npm run lint:php
+      - run: npx wp-scripts lint-js src
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpcs
+      - run: npm run package
+      - name: Check packaged plugin
+        run: |
+          set -euo pipefail
+          unzip -tqq dist/tfv-dynamic-studio.zip
+          unzip -p dist/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | grep -q 'Plugin Name:'
+          sha256sum dist/tfv-dynamic-studio.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfv-studio-deployment
+          path: dist/tfv-dynamic-studio.zip
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to ${{ inputs.target }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfv-studio-deployment
+          path: dist
+      - name: Deploy with SSH, WP-CLI, and a code backup
+        env:
+          TFV_DEPLOY_ENABLED: ${{ vars.TFV_DEPLOY_ENABLED }}
+          WP_ROOT: ${{ vars.WP_ROOT }}
+          WP_SSH_PORT: ${{ vars.WP_SSH_PORT }}
+          WP_SSH_HOST: ${{ secrets.WP_SSH_HOST }}
+          WP_SSH_USER: ${{ secrets.WP_SSH_USER }}
+          WP_SSH_PRIVATE_KEY: ${{ secrets.WP_SSH_PRIVATE_KEY }}
+          WP_SSH_KNOWN_HOSTS: ${{ secrets.WP_SSH_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TFV_DEPLOY_ENABLED" == "true" ]] || { echo "Enable TFV_DEPLOY_ENABLED=true for this GitHub environment."; exit 1; }
+          : "${WP_ROOT:?Missing environment variable WP_ROOT}"
+          : "${WP_SSH_HOST:?Missing secret WP_SSH_HOST}"
+          : "${WP_SSH_USER:?Missing secret WP_SSH_USER}"
+          : "${WP_SSH_PRIVATE_KEY:?Missing secret WP_SSH_PRIVATE_KEY}"
+          : "${WP_SSH_KNOWN_HOSTS:?Missing secret WP_SSH_KNOWN_HOSTS}"
+          WP_SSH_PORT="${WP_SSH_PORT:-22}"
+
+          [[ "$WP_ROOT" =~ ^/[A-Za-z0-9_./-]+$ && "$WP_ROOT" != *".."* ]] || { echo "WP_ROOT must be an absolute path without spaces or '..'."; exit 1; }
+          [[ "$WP_SSH_PORT" =~ ^[0-9]+$ ]] || { echo "Invalid SSH port."; exit 1; }
+
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$WP_SSH_PRIVATE_KEY" > "$HOME/.ssh/id_tfv_deploy"
+          chmod 600 "$HOME/.ssh/id_tfv_deploy"
+          printf '%s\n' "$WP_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          version="$(unzip -p dist/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | sed -n -E 's/^[[:space:]]*\* Version:[[:space:]]*([0-9]+\.[0-9]+\.[0-9]+).*$/\1/p')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid packaged plugin version."; exit 1; }
+
+          ssh_opts=(-i "$HOME/.ssh/id_tfv_deploy" -p "$WP_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          scp_opts=(-i "$HOME/.ssh/id_tfv_deploy" -P "$WP_SSH_PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          remote="$WP_SSH_USER@$WP_SSH_HOST"
+          remote_temp="$(ssh "${ssh_opts[@]}" "$remote" 'mktemp -d /tmp/tfv-studio.XXXXXXXX')"
+          [[ "$remote_temp" =~ ^/tmp/tfv-studio\.[A-Za-z0-9]+$ ]] || { echo "Unexpected remote temporary path."; exit 1; }
+          scp "${scp_opts[@]}" dist/tfv-dynamic-studio.zip "$remote:$remote_temp/tfv-dynamic-studio.zip"
+
+          ssh "${ssh_opts[@]}" "$remote" "bash -s -- '$WP_ROOT' '$remote_temp/tfv-dynamic-studio.zip' '$version'" <<'REMOTE'
+          set -euo pipefail
+          root="$1"
+          archive="$2"
+          expected="$3"
+          command -v wp >/dev/null || { echo "WP-CLI is required on the host."; exit 1; }
+          command -v unzip >/dev/null || { echo "unzip is required on the host."; exit 1; }
+          [[ -f "$root/wp-config.php" ]] || { echo "WP_ROOT does not contain wp-config.php."; exit 1; }
+          unzip -tqq "$archive"
+
+          plugin_dir="$(wp --path="$root" --skip-plugins --skip-themes eval 'echo WP_PLUGIN_DIR . "/tfv-dynamic-studio";')"
+          [[ "$plugin_dir" == /* && "$plugin_dir" == */tfv-dynamic-studio && -d "$plugin_dir" && ! -L "$plugin_dir" ]] || {
+            echo "Expected plugin directory is absent or not a regular directory."
+            exit 1
+          }
+          wp --path="$root" plugin is-active tfv-dynamic-studio --network || {
+            echo "Plugin is not network active; refusing to change its activation state."
+            exit 1
+          }
+
+          backup_root="$HOME/.tfv-plugin-backups"
+          install -d -m 700 "$backup_root"
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          backup="$backup_root/tfv-dynamic-studio.$stamp"
+          cp -a "$plugin_dir" "$backup"
+
+          rollback_if_failed() {
+            result="$?"
+            trap - EXIT
+            if [ "$result" -ne 0 ]; then
+              echo "Deployment failed. Restoring previous plugin files." >&2
+              if [ -d "$plugin_dir" ] && [ ! -L "$plugin_dir" ]; then
+                mv "$plugin_dir" "$backup_root/tfv-dynamic-studio.failed.$stamp" || true
+              fi
+              cp -a "$backup" "$plugin_dir" || echo "URGENT: automatic restoration failed; restore $backup manually." >&2
+            else
+              echo "Plugin deployed successfully. Previous files saved in $backup"
+            fi
+            rm -f "$archive"
+            rmdir "$(dirname "$archive")" 2>/dev/null || true
+            exit "$result"
+          }
+          trap rollback_if_failed EXIT
+
+          wp --path="$root" plugin install "$archive" --force
+          actual="$(wp --path="$root" plugin get tfv-dynamic-studio --field=version)"
+          [[ "$actual" == "$expected" ]] || { echo "Version mismatch: expected $expected, found $actual"; exit 1; }
+          wp --path="$root" plugin is-active tfv-dynamic-studio --network
+          echo "Installed TFV Dynamic Studio $actual; network activation verified."
+          REMOTE

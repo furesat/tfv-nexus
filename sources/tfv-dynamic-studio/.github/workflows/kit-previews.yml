@@ -1,0 +1,43 @@
+name: Kit preview regression
+on:
+  pull_request:
+    paths-ignore:
+      - 'research/**'
+      - 'docs/**'
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+      - run: npm ci && npm run build
+      - name: Install isolated WordPress
+        run: |
+          curl -sSLo /tmp/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          php /tmp/wp core download --path=/tmp/wordpress
+          php /tmp/wp config create --path=/tmp/wordpress --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1:3306
+          php /tmp/wp core install --path=/tmp/wordpress --url=http://localhost:8080 --title=Preview --admin_user=admin --admin_password=test-only-password --admin_email=test@example.org --skip-email
+          ln -s "$GITHUB_WORKSPACE" /tmp/wordpress/wp-content/plugins/tfv-dynamic-studio
+          php /tmp/wp plugin activate tfv-dynamic-studio --path=/tmp/wordpress
+      - name: Render every kit and page without installing content
+        run: WP_ROOT=/tmp/wordpress php tests/php/run.php kit-preview
+      - name: Verify anonymous public preview routes
+        run: |
+          php /tmp/wp eval 'echo wp_json_encode(\TFV\Studio\Site_Kits::kits());' --path=/tmp/wordpress > /tmp/kits.json
+          php -S localhost:8080 -t /tmp/wordpress > /tmp/preview-server.log 2>&1 &
+          python3 tests/e2e/kit-previews.py /tmp/kits.json

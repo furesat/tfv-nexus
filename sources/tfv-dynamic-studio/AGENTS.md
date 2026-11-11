@@ -1,0 +1,40 @@
+# Rules for AI agents working on TFV Dynamic Studio
+
+Read this before you change code in this repository or a WordPress site that runs the plugin.
+The platform rules (authority, approvals, change records) are in `docs/platform/AGENTS.md` and apply as well.
+
+## The quality bar: excellent design, editability 100
+
+Everything this plugin produces, and every site an agent builds or changes with it, must meet two standards at the same time:
+
+1. **The design is excellent.** It looks finished and premium on desktop, tablet and mobile: clear hierarchy, consistent spacing, real images with alt text, no empty or broken sections, no placeholder text left behind.
+2. **Editability is 100.** The customer changes everything by hand in the normal WordPress editor. The measure is the `audit-editability` tool (score 0-100, target 100).
+
+One standard never excuses the other. Do not trade editability for looks with CSS overrides; find the block setting, design token, palette color or pattern that gives the same look.
+
+### Agent skills
+
+Seven agent skills ship in `skills/` and are loaded by the plugin (`TFV\Studio\Skills`). Start every task with `tfv-studio/select-skills`, follow the skills in the order it returns and submit each handoff with `submit-skill-handoff`. The owner sets always-on and switched-off skills in TFV Studio → AI & MCP; a user can ask for a skill by name. Changing a skill needs a pull request with `tests/php/test-skills.php` passing. A skill never grants permissions.
+
+### For work on WordPress sites
+
+- Build with core and TFV blocks, design tokens, the palette, template parts and `wp_navigation` menus. No Custom HTML or classic content for layout, no `!important`, no hard-coded colors.
+- Images come from the media library, are referenced by ID and have alt text in the page language (`fix-media`).
+- After every task run `audit-editability` on each changed site, fix the findings and run it again until the score is 100. If a finding cannot be fixed without hurting the design, leave it and report the score, the finding and the reason.
+- Never report a task as done without the final score and a visual check on desktop and mobile.
+
+### For work on the plugin code
+
+- New patterns, kits, blueprints, header/footer designs and AI tools must produce output that scores 100 in `audit-editability` and is valid in the block editor (`tests/e2e/native-blocks.mjs`).
+- `tests/php/test-quality-bar.php` audits every library pattern; keep it green and extend it when you add generators.
+- Run the PHP tests (`WP_ROOT=... php tests/php/run.php`, single site and multisite), `vendor/bin/phpcs` and the editor validation before you open a pull request, and report the real results.
+
+### Converting a site built with hand-written CSS
+
+Follow the "Convert a site built with hand-written CSS" workflow in `includes/ai-guide.md`. These helpers make it safe:
+
+- `php bin/block-style-css.php <local-wp> styles.json out.css` prints the CSS WordPress generates for block style definitions.
+- `node tests/e2e/css-compare.mjs current.css candidate.css [out.css] [defs.json] report.txt URL...` compares every element's computed style on live pages before and after, without writing to the site. Move a value only when the report shows no difference (or a difference you can explain and accept), and check desktop, mobile and the open mobile menu.
+  With `REPLACE_STYLES`, `APPEND_CSS`, `PREP_JS` and `MUTATE_JS` it also simulates a new plugin build, component styles and markup changes (classes, menu settings) before anything is written.
+- `node tests/e2e/css-prune.mjs current.css candidate.css out.css report.txt URL...` turns every rule off once on the live pages and drops the rules that change nothing (state rules such as `:hover` are kept). Compare its output with `css-compare.mjs` before you use it.
+- Parts of TFV blocks, the menu and the language switcher go to component styles (`save-component-styles`), not CSS; leftover menu items that CSS only hid are removed with `apply-block-style {remove_block: true}`.
