@@ -4,23 +4,35 @@ Source: private `furesat/tfv-dynamic-studio`, unmerged PR #37, frozen commit `da
 Destination: private `furesat/tfv-nexus`, branch `migration/complete-source-snapshot`.
 Frozen tree SHA: `6aadf3fbadbd2d054485483acc1305f12cd90900`, exactly 1,985 Git-tracked files.
 
-The Nexus prototype and docs have been copied independently. **The complete Studio snapshot is still pending.**
+## Full import completed (2026-11-11)
 
-## Execute the full binary-safe import
+Mac workstation output confirmed:
 
-Requires Git, tar and GitHub CLI authenticated to both private repositories (`gh auth login`).
-
-```bash
-gh repo clone furesat/tfv-nexus
-cd tfv-nexus
-git switch migration/complete-source-snapshot
-bash scripts/import-full-source.sh
+```text
+Verified 1985 Git-tracked files, exact tree SHA 6aadf3fbadbd2d054485483acc1305f12cd90900.
+[migration/complete-source-snapshot ba16754] chore(nexus): import frozen full Studio PR37 snapshot [skip ci]
+Pushed only to furesat/tfv-nexus branch migration/complete-source-snapshot.
 ```
 
-The script only pushes to the destination feature branch, and checks exact Git tree equality after copying *all* files, including executable modes, symlinks and binary assets. It has no deploy logic or source repository mutations. Nested `.github/workflows` from the source do not activate as target-root Actions.
+The import script verifies the exact source tree before pushing, preserving executable modes, symlinks and binaries. No Studio repository mutation or WordPress deployment took place.
 
-After verified import: independently check licensed Easy MCP AI upstream SHA/provenance; inspect Nexus staging safety; close the old unmerged Studio PR #37 as superseded **without merging it**. Its Nexus files were only on the PR branch, never on `main`. Do not delete any Studio production/plugin files. No production rollout before Multisite isolation, concurrent writes, recovery and rollback testing, security review and explicit human approval.
+Independently verify the remote branch:
 
-## GitHub Actions alternative (manual only)
+```bash
+git fetch origin migration/complete-source-snapshot
+test "$(git rev-parse origin/migration/complete-source-snapshot:sources/tfv-dynamic-studio)" = "6aadf3fbadbd2d054485483acc1305f12cd90900"
+test "$(git ls-tree -r --name-only origin/migration/complete-source-snapshot:sources/tfv-dynamic-studio | wc -l | tr -d ' ')" = "1985"
+echo "PASS: remote source snapshot matches frozen reference"
+```
 
-The optional workflow `.github/workflows/import-frozen-source.yml` requires a repository secret `TFV_NEXUS_SOURCE_READ_TOKEN` (fine-grained token with read-only Contents on the private Studio repository). GitHub's built-in `GITHUB_TOKEN` writes only to the Nexus repository. The workflow is `workflow_dispatch` only, cannot run automatically on push or PR. It will only be visible for manual dispatch once its workflow definition exists on the default branch. Do not merge incomplete source as if the snapshot were complete.
+## Remaining work, not yet verified
+
+- Review Easy MCP AI 2.4.1 upstream provenance/license and original Studio plugin snapshot.
+- Run PHP lint and isolated security/lifecycle tests; check PHP 7.4 and 8.3 compatibility.
+- Validate real staging WordPress Multisite: registration, Super Admin/permissions, user approval+nonce, per-site isolation, concurrent requests, stale SHA, invalid PHP/JSON, blocked paths, backup permissions, rollback and manual recovery.
+- Keep PR #2 unmerged until independent review.
+- Close old Studio PR #37 **without merging** only after the migration is independently accepted, then review Nexus-only cleanup separately. Do not delete active Studio/plugin files.
+
+## Manual import workflow
+
+The optional `.github/workflows/import-frozen-source.yml` is `workflow_dispatch` only. It requires separate `TFV_NEXUS_SOURCE_READ_TOKEN` read permission on private Studio. It is not required now that the Mac import completed. Do not enable an automatic trigger or deploy to production.
