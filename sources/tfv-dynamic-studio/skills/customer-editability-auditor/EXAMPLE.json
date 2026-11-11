@@ -1,0 +1,88 @@
+{
+  "skill": "tfv-customer-editability-auditor@0.1.0",
+  "mode": "STATIC_REVIEW",
+  "verdict": "PROPOSAL_ONLY",
+  "repo_version": "0.8.1",
+  "targets": [],
+  "customer_role": {
+    "role": null,
+    "capabilities": [],
+    "actual_role_verified": false
+  },
+  "static_audit": {
+    "state": "NOT_RUN",
+    "score": null,
+    "pages_checked": null,
+    "scope_exhaustive": false,
+    "finding_counts": {
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "evidence": []
+  },
+  "edit_tests": [
+    {
+      "field": "Hero heading",
+      "ui_path": "UNVERIFIED: block canvas or registered TFV hero control",
+      "role_capability": null,
+      "test_status": "NOT_RUN",
+      "save_reopen": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "field": "Hero image and ALT",
+      "ui_path": "UNVERIFIED: block image/media picker",
+      "role_capability": null,
+      "test_status": "NOT_RUN",
+      "save_reopen": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "field": "CTA button link",
+      "ui_path": "UNVERIFIED: core/button or TFV CTA settings",
+      "role_capability": null,
+      "test_status": "NOT_RUN",
+      "save_reopen": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "field": "Palette, typography, spacing",
+      "ui_path": "UNVERIFIED: Site Editor Styles or TFV Studio Design, if target role permits",
+      "role_capability": null,
+      "test_status": "NOT_RUN",
+      "save_reopen": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "field": "Header/footer and navigation",
+      "ui_path": "UNVERIFIED: Site Editor template parts and Navigation UI, if target role permits",
+      "role_capability": null,
+      "test_status": "NOT_RUN",
+      "save_reopen": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "quality_gates": {
+    "static_risks": "NOT_RUN",
+    "customer_visual_edits": "NOT_RUN",
+    "responsive_accessibility": "NOT_RUN",
+    "role_permissions": "NOT_RUN",
+    "multisite_scope": "NOT_RUN",
+    "plugin_portability": "NOT_RUN"
+  },
+  "findings": [
+    {
+      "severity": "medium",
+      "issue": "The static editability scan is not equivalent to a real WordPress role-based edit/save/reopen test. This is a known coverage limitation, not a measured failure on a specific customer site.",
+      "location": "includes/class-editability.php; docs/audits/TFV-SKILLS-MUSTERI-DUZENLENEBILIRLIK-RAPORU-2026-11-11.md",
+      "remediation": "Confirm target blog and intended customer role, run read-only per-page audit, and later perform approved staging editor save/reopen tests with independent evidence.",
+      "status": "OPEN"
+    }
+  ],
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "next_action": "Await identification of a disposable staging target, actual customer role and explicit authorization before attempting any edit/save tests. No WordPress write has been performed."
+}
