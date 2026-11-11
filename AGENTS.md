@@ -1,6 +1,6 @@
 # TFV Nexus agent rules
 
-- Nexus development happens only in this repository on reviewable branches. Studio remains its own plugin repository.
+- Nexus development happens only in this repository on reviewable branches. Studio remains its own plugin repository; the suite ZIP bundles it unchanged (`scripts/build-nexus-zip.sh` with `STUDIO_DIR`). A change Studio needs for bundling goes into the Studio repository, never into the bundled copy.
 - Studio snapshot under `sources/` is read-only reference material, never installed as a plugin directly.
 - Reuse Easy MCP AI 2.4.1 abilities and preserve original licensing/provenance.
 - AI agents may implement broadly in code and isolated staging. Never allow production code edits or deployments without explicit approval.
@@ -12,3 +12,4 @@
 - Every Nexus module must be switchable (`TFV\Nexus\Modules`) and must stay off, with a reason, when its dependency is missing.
 - Third-party code: download, audit (licence compatible with GPL-2.0-or-later, security, dependencies, maintenance), adapt, test, then record it in `docs/INTEGRATIONS.md` and `plugins/tfv-nexus/THIRD-PARTY-NOTICES.md`. Do not integrate code that fails the licence or security check.
 - Before you report work on `plugins/tfv-nexus`: run `tests/run.php` (single site and Multisite), `tests/mcp.mjs`, the editor validation (`tests/editor-markup.php` + `tests/editor.mjs`), the Studio PHP tests with Nexus active and PHPCS, and report the real results.
+- After a change to bundling: build the suite ZIP, install only that ZIP on a single site and on Multisite, and run the Nexus tests and Studio's own PHP tests against the bundled copy.

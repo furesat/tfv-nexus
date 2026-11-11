@@ -11,7 +11,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | Proje | Sürüm / commit | Lisans | Karar | Durum |
 |---|---|---|---|---|
 | Easy MCP AI | 2.4.1 (wordpress.org) | GPL-2.0-or-later | MCP katmanı olarak **değiştirilmeden** kullanılır; herkese açık hook'larla bağlanılır | entegre, testli |
-| TFV Dynamic Studio | 0.10.0 | GPL-2.0-or-later | Tasarım motoru; Nexus sınıflarını ve yeteneklerini çağırır | entegre, testli |
+| TFV Dynamic Studio | 0.10.1 | GPL-2.0-or-later | Tasarım motoru; ayrı eklenti olarak ya da Nexus ZIP'inin içinde paketli modül olarak çalışır | entegre, testli |
 | GravityKit **Block MCP** (WordPress eklentisi) | `174acf0`, 2026-11-08 | GPL-2.0-or-later (eklenti), MIT (TS sunucusu) | Blok ağacı motoru ve güvenlik denetimi **kod olarak alındı** | entegre, testli |
 | WordPress **MCP Adapter** | `40d60aa`, 2026-11-11 | GPL-2.0-or-later | Kod alınmadı; yetenekler onunla uyumlu işaretlenir (`meta.mcp.public`) | uyumluluk, Faz 3'te doğrulanacak |
 | WordPress **AI** eklentisi | `2b5d34f`, 2026-11-11 | GPL-2.0-or-later | Kapsayıcı etiketi fikri `name-sections` olarak uygulandı (kod alınmadı); alt metin üretimi sırada | kısmen, Faz 4 adayı |
@@ -19,6 +19,13 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | InstaWP `mcp-wp` | `bd8073a`, 2026-09-10 | GPL-3.0-or-later | Alınmadı (aşağıda) | reddedildi |
 | Automattic `wordpress-mcp` | arşivlendi | – | Alınmadı: yerini MCP Adapter aldı | reddedildi |
 | WP Navigator MCP | – | – | İncelenemedi: depo herkese açık klonlanamadı | açık |
+
+## TFV Dynamic Studio – paketli modül (0.6.0)
+
+- Paket ZIP'i Studio'yu `modules/studio/` altında **değiştirilmeden** taşır (Studio'nun kendi `bin/build-zip.mjs` dosya listesiyle aynı çalışma dosyaları; `uninstall.php` hariç, çünkü WordPress onu yalnız ana eklenti klasöründe çalıştırır).
+- Çakışma kuralı: sitede veya ağda ayrı bir TFV Dynamic Studio etkinse o çalışır, paketli kopya hiç yüklenmez. Aynı sınıf iki kez yüklenmez.
+- Studio tarafında gereken tek değişiklik 0.10.1'de: `Plugin::basename()` ve `TFV_STUDIO_HOST_PLUGIN` sabiti; `uninstall.php` paketli kopya çalışırken ayarları silmez.
+- Blok adları, seçenek adları, yazı tipleri ve yetenek adları aynıdır; içerik ve ayarlar için taşıma gerekmez.
 
 ## Easy MCP AI 2.4.1 – tek MCP bağlantısı
 

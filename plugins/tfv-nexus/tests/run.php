@@ -72,7 +72,7 @@ final class T {
 $has_mcp    = defined( 'EASY_MCP_AI_VERSION' );
 $has_studio = defined( 'TFV_STUDIO_VERSION' );
 echo 'WordPress ' . get_bloginfo( 'version' ) . ( is_multisite() ? ' Multisite (blog ' . get_current_blog_id() . ')' : ' single site' )
-	. ', Easy MCP AI ' . ( $has_mcp ? EASY_MCP_AI_VERSION : 'absent' ) . ', Studio ' . ( $has_studio ? TFV_STUDIO_VERSION : 'absent' ) . "\n";
+	. ', Easy MCP AI ' . ( $has_mcp ? EASY_MCP_AI_VERSION : 'absent' ) . ', Studio ' . ( $has_studio ? TFV_STUDIO_VERSION . ' (' . \TFV\Nexus\Studio_Module::source() . ')' : 'absent' ) . "\n";
 
 $admin = T::user( 'administrator' );
 $saved = array(
@@ -94,6 +94,23 @@ T::ok( ! Modules::active( 'block-tree' ), 'a module can be switched off' );
 T::ok( ! isset( Abilities::definitions()['edit-block-tree'] ), 'a switched-off module registers no ability' );
 T::ok( isset( Abilities::definitions()['lint-content'] ), 'other modules keep their abilities' );
 Modules::save( array_keys( Modules::all() ) );
+
+// ---------------------------------------------------------------- bundled Studio
+echo "studio module\n";
+$source = \TFV\Nexus\Studio_Module::source();
+T::ok( in_array( $source, array( 'bundled', 'standalone', 'none' ), true ), 'Studio source is known' );
+T::same( $has_studio, 'none' !== $source, 'the source matches whether Studio runs' );
+T::same( 'bundled' === $source, Modules::active( 'studio' ), 'the studio module is active exactly when the bundled copy runs' );
+if ( 'bundled' === $source ) {
+	T::ok( 0 === strpos( TFV_STUDIO_DIR, TFV_NEXUS_DIR . 'modules/studio' ), 'Studio runs from inside TFV Nexus' );
+	T::same( plugin_basename( TFV_NEXUS_FILE ), \TFV\Studio\Plugin::basename(), 'Studio names TFV Nexus as its plugin' );
+	T::ok( ! \TFV\Nexus\Studio_Module::standalone_active(), 'no separate Studio is active' );
+	T::same( TFV_STUDIO_VERSION, \TFV\Nexus\Studio_Module::bundled_version(), 'the bundled version is read from its header' );
+	T::ok( null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ), 'Studio blocks are registered from the bundled copy' );
+} elseif ( 'standalone' === $source ) {
+	T::ok( \TFV\Nexus\Studio_Module::standalone_active(), 'the separate Studio plugin is detected' );
+	T::ok( 0 !== strpos( TFV_STUDIO_DIR, TFV_NEXUS_DIR ), 'the separate Studio stays in charge' );
+}
 
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";

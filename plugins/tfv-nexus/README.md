@@ -1,6 +1,6 @@
 # TFV Nexus (plugin)
 
-Version 0.5.0 · **development only**: not installed on any live site, not released.
+Version 0.6.0 · **development only**: not installed on any live site, not released.
 
 TFV Nexus joins the two things TFV already runs into one platform:
 
@@ -11,6 +11,7 @@ Nexus adds what was missing between them. Every module can be switched off under
 
 | Module | What it does | Needs |
 |---|---|---|
+| `studio` | Runs the TFV Dynamic Studio copy that the suite ZIP carries under `modules/studio/`, unchanged: same blocks, options, post types and abilities, no migration. Only when no separate TFV Dynamic Studio plugin is active; a separate one stays in charge until the owner deactivates it. | suite ZIP |
 | `mcp-bridge` | Opens the TFV abilities in Easy MCP AI by profile: `off`, `read`, `build`, `full`. Removes only what it added; abilities ticked by hand and those of other plugins stay. Guarded Files is never managed. | Easy MCP AI |
 | `skills-bridge` | Puts the TFV skills (and a router skill, `tfv-nexus`) into the MCP server instructions and `wp_get_skill`, next to the skills Easy MCP AI ships. Skills the owner switched off in Studio are left out. | Easy MCP AI |
 | `editability-guard` | A general MCP write that carries Custom HTML, classic content, `<style>`/`<script>`, `!important`, per-block CSS or hand-written site CSS is paused for a person (approvals on) or refused (approvals off). After every successful write to a page, post, template or template part the Studio audit runs and the score is recorded. | – (audit needs Studio) |
@@ -32,9 +33,16 @@ Exposed by Easy MCP AI as `wp_ability_tfv_nexus_<name>`.
 
 Block paths are the ones `tfv-studio/get-page-outline` returns (`"2.1"` or `[2,1]`).
 
-## Setup on a development site
+## Setup on a development or staging site
 
-1. Activate Easy MCP AI (2.4.0+), TFV Dynamic Studio and TFV Nexus. WordPress 6.9+ (Abilities API).
+Two ways to install:
+
+- **Suite ZIP (one plugin):** `STUDIO_DIR=/path/to/tfv-dynamic-studio bash scripts/build-nexus-zip.sh` builds `tfv-nexus.zip` with Studio 0.10.1+ inside. Install it, activate TFV Nexus. If a separate TFV Dynamic Studio is active, it keeps running; deactivate it when you want the bundled copy to take over (content and settings stay, they use the same names).
+- **Nexus next to a separate Studio:** `bash scripts/build-nexus-zip.sh` builds Nexus alone.
+
+Then:
+
+1. Easy MCP AI (2.4.0+) must be active. WordPress 6.9+ (Abilities API).
 2. **Tools → TFV Nexus**: choose the ability profile (`build` for site work) and save.
 3. Connect the AI client to Easy MCP AI as before. The server instructions now name the `tfv-nexus` skill; an agent starts there.
 
@@ -66,6 +74,8 @@ Results are recorded in `docs/testing/` at the repository root.
 - `update-html` replaces a block's markup and leaves its attributes alone; for blocks that keep the same value in both places use `replace-block`.
 - Stable block refs are not in yet; paths are positional, so read the outline again after a change by someone else (`if_match` catches it).
 - `customize-template` makes WordPress serve the saved copy instead of the theme file from then on, exactly like a first save in the Site Editor; later theme updates to that file no longer show until the copy is reset.
+- With the bundled Studio, WordPress lists one plugin (TFV Nexus). Deleting TFV Nexus in the Plugins screen does not run Studio's uninstall routine, so Studio's options stay in the database.
+- Do not delete the separate Studio plugin through the Plugins screen when moving to the bundled copy unless you accept that its uninstall routine removes Studio's options (design, settings, presets); deactivating it is enough and keeps everything.
 - `name-sections` only names top-level blocks, and only those with a heading (or a `heading`/`title` attribute) inside; the rest is listed as skipped.
 - `insert-pattern` inserts at the top level of the content only.
 - Without Easy MCP AI approvals switched on, a flagged write cannot be approved by a person; it is refused.
