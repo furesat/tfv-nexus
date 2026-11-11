@@ -1,0 +1,154 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/testimonials",
+	"version": "0.1.0",
+	"title": "Premium Testimonials",
+	"category": "tfv-studio",
+	"icon": "format-quote",
+	"description": "Guest voices as grid or slider with photo, name and optional rating. Empty testimonials are never shown to visitors.",
+	"keywords": [
+		"testimonials",
+		"reviews",
+		"quotes",
+		"guests"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "manual",
+			"enum": [
+				"manual",
+				"collection"
+			],
+			"description": "manual = inner tfv/testimonial blocks, collection = entries of the Testimonials collection."
+		},
+		"collection": {
+			"type": "string",
+			"default": "tfv_testimonial"
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "menu_order",
+			"enum": [
+				"menu_order",
+				"date",
+				"title",
+				"modified"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "asc",
+			"enum": [
+				"asc",
+				"desc"
+			]
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"slider"
+			]
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"gap": {
+			"type": "number",
+			"default": 28
+		},
+		"variant": {
+			"type": "string",
+			"default": "card",
+			"enum": [
+				"card",
+				"plain",
+				"featured"
+			]
+		},
+		"showRating": {
+			"type": "boolean",
+			"default": true
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showArrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoplayDelay": {
+			"type": "number",
+			"default": 7000
+		},
+		"emptyText": {
+			"type": "string",
+			"default": "",
+			"description": "Shown to visitors while there are no testimonials with a quote. Empty = show nothing."
+		}
+	},
+	"providesContext": {
+		"tfv/testimonials/showRating": "showRating",
+		"tfv/testimonials/showImage": "showImage"
+	},
+	"allowedBlocks": [
+		"tfv/testimonial"
+	],
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}

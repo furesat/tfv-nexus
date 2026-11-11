@@ -1,0 +1,28 @@
+.tfv-hero.is-editor {
+
+	// The canvas has no real viewport height: cap "fullscreen" so the block stays manageable.
+	min-height: min(var(--tfv-hero-h, 100vh), 820px);
+
+	.tfv-hero__content > * {
+		animation: none !important;
+	}
+
+	.tfv-hero__media {
+		animation: none !important;
+	}
+
+	.tfv-button {
+		cursor: text;
+	}
+}
+
+.tfv-hero__placeholder {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	display: grid;
+	place-items: center;
+	background:
+		repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 12px, transparent 12px 24px),
+		#26302b;
+}

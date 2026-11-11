@@ -1,0 +1,305 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/hero",
+	"version": "0.1.0",
+	"title": "Dynamic Hero",
+	"category": "tfv-studio",
+	"icon": "cover-image",
+	"description": "Cinematic hero with image, video or gradient background, editable heading, text and call-to-action buttons.",
+	"keywords": [
+		"hero",
+		"header",
+		"cover",
+		"banner",
+		"video"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "",
+			"description": "Small label above the heading. Inline HTML allowed.",
+			"role": "content"
+		},
+		"heading": {
+			"type": "string",
+			"default": "",
+			"description": "Main heading. Inline HTML allowed.",
+			"role": "content"
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 1,
+			"enum": [
+				1,
+				2,
+				3
+			]
+		},
+		"headingSize": {
+			"type": "string",
+			"default": "l",
+			"enum": [
+				"s",
+				"m",
+				"l",
+				"xl"
+			]
+		},
+		"text": {
+			"type": "string",
+			"default": "",
+			"description": "Intro paragraph. Inline HTML allowed.",
+			"role": "content"
+		},
+		"buttons": {
+			"type": "array",
+			"default": [],
+			"description": "Call-to-action buttons.",
+			"items": {
+				"type": "object",
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"variant": {
+						"type": "string",
+						"enum": [
+							"primary",
+							"secondary",
+							"ghost",
+							"link"
+						]
+					},
+					"newTab": {
+						"type": "boolean"
+					}
+				}
+			},
+			"role": "content"
+		},
+		"mediaType": {
+			"type": "string",
+			"default": "image",
+			"enum": [
+				"image",
+				"video",
+				"gradient",
+				"none"
+			]
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0,
+			"description": "Media Library attachment ID of the background image.",
+			"role": "content"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": "",
+			"description": "Background image URL (fallback when no attachment ID is given).",
+			"role": "content"
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"focalPoint": {
+			"type": "object",
+			"default": {
+				"x": 0.5,
+				"y": 0.5
+			},
+			"properties": {
+				"x": {
+					"type": "number"
+				},
+				"y": {
+					"type": "number"
+				}
+			}
+		},
+		"mobileImageId": {
+			"type": "number",
+			"default": 0,
+			"role": "content"
+		},
+		"mobileImageUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"videoId": {
+			"type": "number",
+			"default": 0,
+			"role": "content"
+		},
+		"videoUrl": {
+			"type": "string",
+			"default": "",
+			"description": "Background video URL (mp4/webm). The image is used as poster.",
+			"role": "content"
+		},
+		"gradient": {
+			"type": "string",
+			"default": "linear-gradient(135deg,#1e3a2b 0%,#0f1f17 100%)",
+			"description": "CSS gradient used when mediaType is gradient."
+		},
+		"overlayColor": {
+			"type": "string",
+			"default": "#0d0d0d"
+		},
+		"overlayOpacity": {
+			"type": "number",
+			"default": 45,
+			"description": "0–100."
+		},
+		"overlayStyle": {
+			"type": "string",
+			"default": "gradient-bottom",
+			"enum": [
+				"solid",
+				"gradient-bottom",
+				"gradient-left",
+				"vignette"
+			]
+		},
+		"height": {
+			"type": "string",
+			"default": "full",
+			"enum": [
+				"full",
+				"large",
+				"medium",
+				"custom"
+			]
+		},
+		"customHeight": {
+			"type": "string",
+			"default": "720px",
+			"description": "CSS length, used when height is custom."
+		},
+		"mobileHeight": {
+			"type": "string",
+			"default": "",
+			"description": "Optional CSS length for phones."
+		},
+		"contentAlign": {
+			"type": "string",
+			"default": "left",
+			"enum": [
+				"left",
+				"center",
+				"right"
+			]
+		},
+		"verticalAlign": {
+			"type": "string",
+			"default": "bottom",
+			"enum": [
+				"top",
+				"center",
+				"bottom"
+			]
+		},
+		"mobileAlign": {
+			"type": "string",
+			"default": "inherit",
+			"enum": [
+				"inherit",
+				"left",
+				"center"
+			]
+		},
+		"contentWidth": {
+			"type": "number",
+			"default": 760
+		},
+		"textTone": {
+			"type": "string",
+			"default": "light",
+			"enum": [
+				"light",
+				"dark"
+			]
+		},
+		"entrance": {
+			"type": "string",
+			"default": "rise",
+			"enum": [
+				"none",
+				"fade",
+				"rise",
+				"reveal"
+			]
+		},
+		"kenBurns": {
+			"type": "boolean",
+			"default": false,
+			"description": "Slow cinematic zoom of the background image."
+		},
+		"parallax": {
+			"type": "boolean",
+			"default": false
+		},
+		"scrollHint": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideTextOnMobile": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"color": {
+			"background": true,
+			"text": false,
+			"gradients": false
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"example": {
+		"attributes": {
+			"eyebrow": "Croatia Classic Tours",
+			"heading": "Die Küste im Takt der Klassiker",
+			"text": "Kuratierte Oldtimer-Reisen entlang der Adria.",
+			"mediaType": "gradient",
+			"height": "medium",
+			"buttons": [
+				{
+					"text": "Touren entdecken",
+					"url": "#",
+					"variant": "primary"
+				}
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}

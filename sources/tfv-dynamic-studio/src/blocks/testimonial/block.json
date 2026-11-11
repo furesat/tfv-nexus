@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/testimonial",
+	"version": "0.1.0",
+	"title": "Testimonial",
+	"category": "tfv-studio",
+	"parent": [
+		"tfv/testimonials"
+	],
+	"icon": "format-quote",
+	"description": "A single guest voice inside Premium Testimonials.",
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"quote": {
+			"type": "string",
+			"default": "",
+			"description": "The genuine guest quote. Empty testimonials are not rendered.",
+			"role": "content"
+		},
+		"name": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"role": {
+			"type": "string",
+			"default": "",
+			"description": "Origin or context, e.g. \"München, Reise im Mai\".",
+			"role": "content"
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0,
+			"role": "content"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"rating": {
+			"type": "number",
+			"default": 0,
+			"description": "0–5, 0 hides the stars.",
+			"role": "content"
+		}
+	},
+	"usesContext": [
+		"tfv/testimonials/showRating",
+		"tfv/testimonials/showImage"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,131 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/inquiry-form",
+	"version": "0.1.0",
+	"title": "Inquiry Form",
+	"category": "tfv-studio",
+	"icon": "email-alt",
+	"description": "Contact and booking inquiry form. Messages are e-mailed to the address set under TFV Studio → Settings; nothing is stored in the database.",
+	"keywords": [
+		"contact",
+		"form",
+		"booking",
+		"inquiry",
+		"anfrage"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"formName": {
+			"type": "string",
+			"default": "",
+			"description": "Internal name shown in the e-mail subject, e.g. \"Tour inquiry\"."
+		},
+		"showPhone": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDates": {
+			"type": "boolean",
+			"default": true
+		},
+		"showGuests": {
+			"type": "boolean",
+			"default": true
+		},
+		"showInterest": {
+			"type": "boolean",
+			"default": false
+		},
+		"interestLabel": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"interestOptions": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			},
+			"description": "Options of the optional select field.",
+			"role": "content"
+		},
+		"labels": {
+			"type": "object",
+			"default": {},
+			"description": "Optional label overrides: name, email, phone, dateFrom, dateTo, guests, message, submit.",
+			"properties": {
+				"name": {
+					"type": "string"
+				},
+				"email": {
+					"type": "string"
+				},
+				"phone": {
+					"type": "string"
+				},
+				"dateFrom": {
+					"type": "string"
+				},
+				"dateTo": {
+					"type": "string"
+				},
+				"guests": {
+					"type": "string"
+				},
+				"message": {
+					"type": "string"
+				},
+				"submit": {
+					"type": "string"
+				}
+			},
+			"role": "content"
+		},
+		"consentText": {
+			"type": "string",
+			"default": "",
+			"description": "Privacy consent text next to the required checkbox. Inline HTML (links) allowed.",
+			"role": "content"
+		},
+		"successMessage": {
+			"type": "string",
+			"default": ""
+		},
+		"variant": {
+			"type": "string",
+			"default": "plain",
+			"enum": [
+				"plain",
+				"card"
+			]
+		}
+	},
+	"supports": {
+		"align": [
+			"wide"
+		],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"multiple": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}

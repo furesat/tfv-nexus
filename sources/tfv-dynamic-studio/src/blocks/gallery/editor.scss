@@ -1,0 +1,42 @@
+.tfv-gallery.is-editor {
+
+	.tfv-gallery__item {
+		position: relative;
+	}
+
+	.tfv-gallery__tools {
+		position: absolute;
+		top: 6px;
+		right: 6px;
+		z-index: 2;
+		display: none;
+		gap: 2px;
+		padding: 2px;
+		border-radius: 2px;
+		background: #fff;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+		.components-button {
+			color: #1e1e1e;
+		}
+	}
+
+	&.is-selected .tfv-gallery__item:hover .tfv-gallery__tools,
+	&.is-selected .tfv-gallery__item:focus-within .tfv-gallery__tools {
+		display: flex;
+	}
+
+	// Editing happens in a static grid, also for sliders.
+	&.tfv-gallery--slider .tfv-gallery__list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+	}
+}
+
+.tfv-gallery__editor-note {
+	margin: 8px 0 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 12px;
+	opacity: 0.7;
+}
