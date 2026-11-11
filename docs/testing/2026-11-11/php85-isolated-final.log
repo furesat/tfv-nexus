@@ -1,0 +1,8 @@
+PHP 8.5.12 (cli) (built: Oct 19 2026 17:02:46) (NTS)
+PASS: 61 security and lifecycle assertions
+No syntax errors detected in plugins/tfv-guarded-files/includes/class-tfv-guarded-files.php
+No syntax errors detected in plugins/tfv-guarded-files/includes/class-tfv-nexus-approval.php
+No syntax errors detected in plugins/tfv-guarded-files/includes/class-tfv-nexus-file-lock.php
+No syntax errors detected in plugins/tfv-guarded-files/tests/run.php
+No syntax errors detected in plugins/tfv-guarded-files/tests/wordpress/driver.php
+No syntax errors detected in plugins/tfv-guarded-files/tfv-guarded-files.php

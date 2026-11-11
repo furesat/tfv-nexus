@@ -1,6 +1,6 @@
 # TFV Nexus: Guarded Files
 
-**Working brand:** TFV Nexus. **Code:** TFV Guarded Files v0.2.0. **Status:** development-only prototype. Not installed, activated, merged, or deployed.
+**Working brand:** TFV Nexus. **Code:** TFV Guarded Files v0.2.0. **Status:** development-only prototype. Tested only in disposable local staging; not merged or deployed to production.
 
 This is an independent WordPress companion plugin next to the unchanged Easy MCP AI 2.4.1 upstream source in `research/easy-mcp-ai/upstream/`.
 
@@ -58,7 +58,11 @@ Allowed folders must be explicit, e.g. `plugins/my-custom-plugin` or `themes/my-
 - The replacement is staged in the target directory and renamed into place. Original source and an operation manifest are saved outside webroot with restrictive permissions, without overwriting an existing backup.
 - Rollback only restores bytes when the current file still has the recorded applied SHA-256. History lists manifests for the current actor/site and never returns original file contents.
 
-**Important limits:** Production direct file writes are hard-disabled in this prototype. Advisory locks do not serialize SSH, FTP, plugin auto-update or another tool's filesystem writes. PHP lint does **not** guarantee runtime correctness. If WordPress cannot boot after an edit, the MCP rollback operation will also be unavailable, so off-server backups and SSH/manual recovery remain mandatory. Preview excerpt is not a complete diff. Prototype has no automatic GitHub parity enforcement, deployment promotion, or end-to-end human approval UI test yet.
+**Important limits:** Production direct file writes are hard-disabled in this prototype. Advisory locks do not serialize SSH, FTP, plugin auto-update or another tool's filesystem writes. PHP lint does **not** guarantee runtime correctness. If WordPress cannot boot after an edit, the MCP rollback operation will also be unavailable, so off-server backups and SSH/manual recovery remain mandatory. Preview excerpt is not a complete diff. Prototype has no automatic GitHub parity enforcement or deployment promotion. The approval UI has passed a disposable Chrome workflow; deployment-equivalent infrastructure and Easy MCP transport still require testing.
+
+## Validation status
+
+Targeted development tests: PHP 7.4/8.3/8.5 isolated 61/61 and syntax 6/6 each; real WordPress 6.9.8 Multisite with SQLite on PHP 7.4/8.3 59/59 each; Chrome approval workflow 9/9. Apply and rollback now revalidate the canonical path and live SHA after lint/backup I/O. See [evidence and outstanding gates](../../docs/testing/2026-11-11/REPORT.md) and [reproduction instructions](tests/wordpress/README.md).
 
 ## End-of-development validation checklist
 

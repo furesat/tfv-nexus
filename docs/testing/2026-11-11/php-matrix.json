@@ -1,0 +1,20 @@
+[
+  {
+    "runtime": "PHP 7.4.33 (cli) (built: Nov 11 2026 21:58:22) ( NTS )",
+    "assertions": 61,
+    "syntax_files": 6,
+    "pass": true
+  },
+  {
+    "runtime": "PHP 8.3.36 (cli) (built: Oct 19 2026 14:00:34) (NTS)",
+    "assertions": 61,
+    "syntax_files": 6,
+    "pass": true
+  },
+  {
+    "runtime": "PHP 8.5.12 (cli) (built: Oct 19 2026 17:02:46) (NTS)",
+    "assertions": 61,
+    "syntax_files": 6,
+    "pass": true
+  }
+]

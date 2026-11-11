@@ -1,6 +1,6 @@
 # TFV Nexus
 
-Independent AI/WordPress operations platform. **Development only: no merge, activation, or production deployment.**
+Independent AI/WordPress operations platform. **Development only: no merge, production activation or deployment.**
 
 ## Migration status (2026-11-11)
 
@@ -25,15 +25,17 @@ Expected: tree SHA `6aadf3fbadbd2d054485483acc1305f12cd90900`, file count `1985`
 
 ## Guarded Files prototype
 
-TFV Guarded Files **v0.2** lives in `plugins/tfv-guarded-files/`. Existing isolated tests are present; they do **not** establish a successful real WordPress/Multisite staging test. See the plugin README for fail-closed design and limitations.
+TFV Guarded Files **v0.2** lives in `plugins/tfv-guarded-files/`. Targeted isolated and disposable WordPress Multisite tests have now been executed; see [recorded results](docs/testing/2026-11-11/REPORT.md). These do not establish production readiness. See the plugin README for fail-closed design and limitations.
 
 The frozen `sources/tfv-dynamic-studio/` snapshot is a reference only, not active Nexus code. Active code belongs under `plugins/` and future `packages/`.
 
+Verified development results: PHP 7.4/8.3/8.5 isolated 61/61 each and syntax 6/6 each; WordPress 6.9.8 Multisite on PHP 7.4/8.3 59/59 each; Chrome approval workflow 9/9. Remote frozen subtree SHA/count independently matched. A lint-time file race was reproduced and fixed. [Evidence and limitations](docs/testing/2026-11-11/REPORT.md).
+
 ## Remaining release gates
 
-1. Verify remote snapshot SHA/count independently, and validate upstream Easy MCP AI provenance/license.
-2. Run PHP 7.4/8.3 syntax and isolated tests; record actual results.
-3. Run WordPress/Multisite staging permission, human-approval UI, concurrency, stale SHA, invalid inputs and rollback/recovery tests.
+1. Validate upstream Easy MCP AI import/provenance/license; its top-level upstream directory is absent.
+2. Repeat Multisite tests against deployment-equivalent MySQL/MariaDB, FPM/server and recovery infrastructure.
+3. Test Easy MCP transport and connection grants end to end.
 4. Independently review PR #2 before any merge.
 5. Production changes require a separate explicit approval; production direct writes are disabled in this prototype.
 

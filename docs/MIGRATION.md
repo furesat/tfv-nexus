@@ -28,11 +28,14 @@ echo "PASS: remote source snapshot matches frozen reference"
 ## Remaining work, not yet verified
 
 - Review Easy MCP AI 2.4.1 upstream provenance/license and original Studio plugin snapshot.
-- Run PHP lint and isolated security/lifecycle tests; check PHP 7.4 and 8.3 compatibility.
-- Validate real staging WordPress Multisite: registration, Super Admin/permissions, user approval+nonce, per-site isolation, concurrent requests, stale SHA, invalid PHP/JSON, blocked paths, backup permissions, rollback and manual recovery.
+- Repeat staging validation on deployment-equivalent MySQL/MariaDB/FPM and exercise the Easy MCP transport/grants. Targeted PHP and SQLite-backed Multisite checks have passed; see the results below.
 - Keep PR #2 unmerged until independent review.
 - Close old Studio PR #37 **without merging** only after the migration is independently accepted, then review Nexus-only cleanup separately. Do not delete active Studio/plugin files.
 
 ## Manual import workflow
 
 The optional `.github/workflows/import-frozen-source.yml` is `workflow_dispatch` only. It requires separate `TFV_NEXUS_SOURCE_READ_TOKEN` read permission on private Studio. It is not required now that the Mac import completed. Do not enable an automatic trigger or deploy to production.
+
+## Targeted validation executed (2026-11-11)
+
+Remote GitHub tree SHA and 1,985 blobs independently matched. PHP 7.4/8.3/8.5 isolated suites passed 61/61 each and syntax 6/6 each. Real WordPress 6.9.8 Multisite passed 59/59 on PHP 7.4 and 8.3; Chrome approval passed 9/9. A lint-time concurrent deployment overwrite was reproduced and fixed for apply/rollback. [Full evidence, reproduction and remaining limits](testing/2026-11-11/REPORT.md). No final CI, merge or production deployment was performed.

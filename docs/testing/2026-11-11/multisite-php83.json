@@ -1,0 +1,384 @@
+{
+  "environment": {
+    "php": "8.3.36",
+    "home": "http://localhost:18974",
+    "private": "<isolated>/private",
+    "wordpress": "6.9.8",
+    "multisite": true,
+    "site": 1,
+    "permission": true,
+    "abilities": [
+      "core/get-site-info",
+      "core/get-user-info",
+      "core/get-environment-info",
+      "tfv-guarded-files/list-file-changes",
+      "tfv-guarded-files/inspect-file",
+      "tfv-guarded-files/preview-text-replace",
+      "tfv-guarded-files/preview-file-change",
+      "tfv-guarded-files/apply-file-change",
+      "tfv-guarded-files/rollback-file-change"
+    ],
+    "active": true
+  },
+  "tests": [
+    {
+      "test": "real WordPress Multisite boot and network plugin",
+      "pass": true,
+      "detail": {
+        "php": "8.3.36",
+        "home": "http://localhost:18974",
+        "private": "/Users/furkanyonat/Documents/Codex/2026-11-11/referenced-chatgpt-conversation-this-is-an/work/staging-repro/private",
+        "wordpress": "6.9.8",
+        "multisite": true,
+        "site": 1,
+        "permission": true,
+        "abilities": [
+          "core/get-site-info",
+          "core/get-user-info",
+          "core/get-environment-info",
+          "tfv-guarded-files/list-file-changes",
+          "tfv-guarded-files/inspect-file",
+          "tfv-guarded-files/preview-text-replace",
+          "tfv-guarded-files/preview-file-change",
+          "tfv-guarded-files/apply-file-change",
+          "tfv-guarded-files/rollback-file-change"
+        ],
+        "active": true
+      }
+    },
+    {
+      "test": "six abilities registered in native registry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "site-admin lacks Multisite permission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "site-admin denied by native ability execute",
+      "pass": true,
+      "detail": {
+        "error": "ability_invalid_permissions",
+        "message": "Ability \"tfv-guarded-files/inspect-file\" does not have necessary permission."
+      }
+    },
+    {
+      "test": "editor lacks Multisite permission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "editor denied by native ability execute",
+      "pass": true,
+      "detail": {
+        "error": "ability_invalid_permissions",
+        "message": "Ability \"tfv-guarded-files/inspect-file\" does not have necessary permission."
+      }
+    },
+    {
+      "test": "other super admin has permission",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "cookie login reaches real admin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "frontend healthy before change",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "preview preserves source and flags network effect",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "apply without human approval refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "other site cannot read token",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "other actor cannot read token",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "approval UI renders exact SHA and escaped excerpt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid nonce approval refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid nonce leaves preview unapproved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "anonymous approval cannot authorize token",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "cross-site approval form hides foreign token",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "valid browser POST approves",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "wrong confirmation refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "approved apply writes exact bytes",
+      "pass": true,
+      "detail": {
+        "applied": true,
+        "path": "plugins/nexus-fixture/style.css",
+        "sha256": "db70c511a8889e90a0e6309757c22e6079396ce573ca757f21e7556b53f632ce",
+        "backup_id": "8cf4102d78320992b24fb0eccf41bfe2"
+      }
+    },
+    {
+      "test": "durable backup and audit scope",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "private file permissions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "token replay refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "history scoped to actor",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "history scoped to site",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "foreign actor rollback refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "foreign site rollback refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "rollback preserves intervening deployment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "rollback restores original",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "rollback replay refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "rejected preview cannot apply",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "approval excerpts escape executable HTML",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "expired token unavailable to approval",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "stale preview preserves newer bytes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny ../wp-config.php",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/nexus-fixture/link.css",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/tfv-guarded-files/tfv-guarded-files.php",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/nexus-fixture/.env",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/not-allowed/a.css",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/nexus-fixture/vendor/a.css",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deny plugins/nexus-fixture/no.zip",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid JSON refused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "invalid PHP refused by real child CLI",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "valid PHP passes real lint",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "insecure backup permissions fail closed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "independent PHP worker lock excludes apply",
+      "pass": true,
+      "detail": {
+        "error": "tfv_nexus_conflict",
+        "message": "Another TFV Nexus operation is changing this file. Retry after it finishes."
+      }
+    },
+    {
+      "test": "apply succeeds after competing lock releases",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "simultaneous apply has one winner",
+      "pass": true,
+      "detail": [
+        {
+          "applied": true,
+          "path": "plugins/nexus-fixture/style.css",
+          "sha256": "db70c511a8889e90a0e6309757c22e6079396ce573ca757f21e7556b53f632ce",
+          "backup_id": "96367cee202fe274a4184b564bcb6e4d"
+        },
+        {
+          "error": "tfv_nexus_conflict",
+          "message": "Another TFV Nexus operation is changing this file. Retry after it finishes."
+        }
+      ]
+    },
+    {
+      "test": "winner rollback restores original",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "frontend healthy after rollback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "deployment during PHP lint is preserved",
+      "pass": true,
+      "detail": {
+        "error": "tfv_guarded_stale",
+        "message": "File changed during validation; no write performed."
+      }
+    },
+    {
+      "test": "deployment during rollback lint is preserved",
+      "pass": true,
+      "detail": {
+        "error": "tfv_guarded_stale",
+        "message": "File changed during validation; no write performed."
+      }
+    },
+    {
+      "test": "symlink swap during lint cannot escape root",
+      "pass": true,
+      "detail": {
+        "error": "tfv_guarded_symlink",
+        "message": "Symlink paths cannot be modified."
+      }
+    },
+    {
+      "test": "failed atomic write preserves live source",
+      "pass": true,
+      "detail": {
+        "error": "tfv_guarded_atomic",
+        "message": "Refusing temporary file outside the target directory."
+      }
+    },
+    {
+      "test": "syntax-valid runtime failure can be staged",
+      "pass": true,
+      "detail": {
+        "applied": true,
+        "path": "plugins/nexus-fixture/recovery.php",
+        "sha256": "fba5f4521257e3dc53e0c7ea6ada4e19ae3be6bb6445d2be6abfdfe11b30d084",
+        "backup_id": "1e5f1a109974858b17c90ca55fee6ccd"
+      }
+    },
+    {
+      "test": "runtime failure makes frontend unavailable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "WordPress rollback unavailable when boot fails",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "test": "out-of-band recovery restores SHA and frontend",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "passed": 59,
+  "failed": 0
+}
