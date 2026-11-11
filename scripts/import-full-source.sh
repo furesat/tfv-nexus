@@ -31,7 +31,9 @@ rm -rf "$dest/$SNAPSHOT_PATH"
 mkdir -p "$dest/$SNAPSHOT_PATH"
 echo "Extracting all tracked source files, including binary assets..."
 git -C "$temp/source" archive "$SOURCE_COMMIT" | tar -x -C "$dest/$SNAPSHOT_PATH"
-git -C "$dest" add -A -- "$SNAPSHOT_PATH"
+# The original source may track paths ignored by its own .gitignore.
+# Force-add is necessary to preserve exact Git tree identity.
+git -C "$dest" add --force --all -- "$SNAPSHOT_PATH"
 tree="$(git -C "$dest" write-tree)"
 copied_tree="$(git -C "$dest" rev-parse "$tree:$SNAPSHOT_PATH")"
 [[ "$copied_tree" == "$source_tree" ]] || {
