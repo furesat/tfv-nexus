@@ -11,7 +11,7 @@ TFV Nexus is licensed GPL-2.0-or-later. It contains code from the project below;
 
 | File in TFV Nexus | Origin | Changes |
 |---|---|---|
-| `includes/blocks/class-block-mutator.php` | `includes/class-block-mutator.php` | Namespace `TFV\Nexus\Blocks`, text domain `tfv-nexus`, collaborators typed as `Block_Store` and `Block_Policy`, ref attribute renamed `tfvRef`, outline hint in two error messages, content parsed through `Block_Store::parse_blocks()` |
+| `includes/blocks/class-block-mutator.php` | `includes/class-block-mutator.php` | Namespace `TFV\Nexus\Blocks`, text domain `tfv-nexus`, collaborators typed as `Block_Store` and `Block_Policy`, ref attribute renamed `tfvRef`, outline hint in two error messages, content read and parsed through `Block_Store` (`load_post()`, `parse_blocks()`), `wrap-in-group` writes `wp-block-group` for core blocks instead of `wp-block-core-group` (the block editor rejected the latter) |
 | `includes/blocks/class-block-safety.php` | `includes/class-block-safety.php` | Namespace and text domain |
 | `includes/blocks/class-block-store.php` (methods marked "Ported") | `includes/class-block-crud.php`, `includes/class-block-writer.php` | Reduced to plain WordPress APIs; no GravityKit Foundation, no HTML auto-transform, no MySQL locks |
 

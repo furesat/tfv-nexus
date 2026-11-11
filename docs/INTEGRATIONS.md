@@ -59,7 +59,9 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
   - Kalıcı blok referansları (`metadata.tfvRef`) **kapalı**: müşteri içeriğine henüz bir şey yazılmaz (Faz 2, toplu güncelleme ile birlikte).
   - HTML otomatik dönüştürme (`HTML_Transformer`) alınmadı; statik blokta öznitelik değişirse "bayat işaretleme" uyarısı döner.
   - Hız sınırı Easy MCP AI'a bırakıldı (her araç çağrısını zaten sınırlar).
-- Sıradaki adaylar (Faz 2): `update_blocks_batch`, ref'ler, `insert_pattern` / `create_pattern`, `Block_Inventory` (kullanım analizi).
+  - Toplu güncelleme Block MCP'nin `update_blocks_batch` yöntemiyle (yalnız öznitelik/HTML güncellemesi) değil, aynı mutator üzerinden yapılır: dokuz işlemin hepsi tek revizyonda birleştirilebilir (0.4.0).
+- Alınan kodda bulunan ve düzeltilen hata: `wrap-in-group`, çekirdek bloklar için `wp-block-core-group` sınıfı yazıyordu; blok düzenleyici bunu geçersiz sayıyor. `wp-block-group` olarak düzeltildi (tarayıcı testi yakaladı).
+- Sıradaki adaylar: ref'ler, `insert_pattern` / `create_pattern`, `Block_Inventory` (kullanım analizi).
 
 ## WordPress MCP Adapter
 

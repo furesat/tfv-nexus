@@ -24,6 +24,8 @@ final class Abilities {
 
 	const CATEGORY = 'tfv-nexus';
 
+	const MAX_OPS = 50;
+
 	const OPS = array( 'update-attrs', 'update-html', 'replace-block', 'remove-block', 'wrap-in-group', 'unwrap-group', 'insert-child', 'duplicate', 'move' );
 
 	/**
@@ -91,20 +93,27 @@ final class Abilities {
 			);
 		}
 		if ( Modules::active( 'block-tree' ) ) {
-			$defs['edit-block-tree'] = array(
+			$defs['edit-block-tree']    = array(
 				'label'       => __( 'Edit block tree', 'tfv-nexus' ),
-				'description' => __( 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]). A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit.', 'tfv-nexus' ),
+				'description' => __( 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]). A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit. For several changes to one page send ops:[{op, path, …}, …] instead of op and path: they are saved as one revision or not at all.', 'tfv-nexus' ),
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'            => array(
 						'type'        => 'integer',
 						'description' => 'ID of the page, post, template or template part.',
 					),
+					'ops'                => array(
+						'type'        => 'array',
+						'description' => 'Several operations saved together as ONE revision, all or nothing (max 50). Each item is an object with op, path and the parameters of that op. Paths refer to the tree as it is after the operations before it.',
+						'items'       => array( 'type' => 'object' ),
+					),
 					'op'                 => array(
 						'type' => 'string',
 						'enum' => self::OPS,
 					),
 					'path'               => array(
+						'type'        => array( 'string', 'array' ),
+						'items'       => array( 'type' => 'integer' ),
 						'description' => 'Block path: "2.1" or [2,1].',
 					),
 					'attributes'         => array( 'type' => 'object' ),
@@ -112,9 +121,12 @@ final class Abilities {
 					'block'              => array( 'type' => 'object' ),
 					'wrapper'            => array( 'type' => 'object' ),
 					'position'           => array(
+						'type'        => array( 'string', 'integer' ),
 						'description' => 'insert-child: "start", "end" (default) or an index.',
 					),
 					'destination'        => array(
+						'type'        => array( 'string', 'array' ),
+						'items'       => array( 'type' => 'integer' ),
 						'description' => 'move: path the block should have afterwards, "0" or [3,0].',
 					),
 					'count'              => array( 'type' => 'integer' ),
@@ -125,7 +137,24 @@ final class Abilities {
 						'description' => 'Expected newest revision ID of the post.',
 					),
 				),
-				'required'    => array( 'post_id', 'op', 'path' ),
+				'required'    => array( 'post_id' ),
+			);
+			$defs['customize-template'] = array(
+				'label'       => __( 'Make a template editable by ID', 'tfv-nexus' ),
+				'description' => __( 'Header, footer and page templates that still come from the theme files have no post ID. This saves the editable copy the Site Editor would create on first save (same content, nothing changes on the site) and returns its post_id for edit-block-tree and tfv-studio/get-page-outline. If the copy exists it is returned unchanged. The customer can reset it in the Site Editor at any time.', 'tfv-nexus' ),
+				'readonly'    => false,
+				'properties'  => array(
+					'template' => array(
+						'type'        => 'string',
+						'description' => 'Template ID as listed by wp_list_templates, for example "twentytwentyfive//header", or just the slug ("header") for the active theme.',
+					),
+					'type'     => array(
+						'type'        => 'string',
+						'enum'        => array( 'wp_template_part', 'wp_template' ),
+						'description' => 'Optional. Default: template part first, then template.',
+					),
+				),
+				'required'    => array( 'template' ),
 			);
 		}
 		return $defs;
@@ -190,6 +219,9 @@ final class Abilities {
 	 * @return bool
 	 */
 	public static function can( $name, array $input ) {
+		if ( 'customize-template' === $name ) {
+			return current_user_can( 'edit_theme_options' );
+		}
 		if ( 'edit-block-tree' === $name ) {
 			$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
 			return $post_id && current_user_can( 'edit_post', $post_id );
@@ -219,6 +251,8 @@ final class Abilities {
 				return Editability_Guard::report( isset( $input['limit'] ) ? (int) $input['limit'] : 20 );
 			case 'edit-block-tree':
 				return self::edit_block_tree( $input );
+			case 'customize-template':
+				return self::customize_template( $input );
 		}
 		return new \WP_Error( 'tfv_nexus_unknown_ability', __( 'Unknown ability.', 'tfv-nexus' ), array( 'status' => 404 ) );
 	}
@@ -247,17 +281,73 @@ final class Abilities {
 	}
 
 	/**
-	 * Run one block tree operation.
+	 * Save the editable copy of a theme template or template part.
 	 *
 	 * @param array $input Ability input.
 	 * @return array|\WP_Error
 	 */
-	private static function edit_block_tree( array $input ) {
-		$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
-		$post    = $post_id ? get_post( $post_id ) : null;
-		if ( ! $post ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+	private static function customize_template( array $input ) {
+		$id = isset( $input['template'] ) ? trim( (string) $input['template'] ) : '';
+		if ( '' === $id || ! preg_match( '#^([a-z0-9_.-]+//)?[a-z0-9_-]+$#i', $id ) ) {
+			return new \WP_Error( 'invalid_template', __( 'template must look like "theme//slug" or "slug".', 'tfv-nexus' ), array( 'status' => 400 ) );
 		}
+		if ( false === strpos( $id, '//' ) ) {
+			$id = get_stylesheet() . '//' . $id;
+		}
+		$types    = isset( $input['type'] ) && in_array( $input['type'], array( 'wp_template_part', 'wp_template' ), true ) ? array( $input['type'] ) : array( 'wp_template_part', 'wp_template' );
+		$template = null;
+		foreach ( $types as $type ) {
+			$template = get_block_template( $id, $type );
+			if ( $template ) {
+				break;
+			}
+		}
+		if ( ! $template ) {
+			return new \WP_Error( 'template_not_found', __( 'No template or template part with this ID. List them first.', 'tfv-nexus' ), array( 'status' => 404 ) );
+		}
+		$created = false;
+		$post_id = (int) $template->wp_id;
+		if ( ! $post_id ) {
+			$terms = array( 'wp_theme' => array( $template->theme ) );
+			if ( 'wp_template_part' === $template->type && ! empty( $template->area ) ) {
+				$terms['wp_template_part_area'] = array( $template->area );
+			}
+			$post_id = wp_insert_post(
+				wp_slash(
+					array(
+						'post_type'    => $template->type,
+						'post_status'  => 'publish',
+						'post_name'    => $template->slug,
+						'post_title'   => $template->title ? $template->title : $template->slug,
+						'post_excerpt' => (string) $template->description,
+						'post_content' => (string) $template->content,
+						'tax_input'    => $terms,
+					)
+				),
+				true
+			);
+			if ( is_wp_error( $post_id ) ) {
+				return $post_id;
+			}
+			$created = true;
+		}
+		return array(
+			'post_id'  => (int) $post_id,
+			'template' => $id,
+			'type'     => $template->type,
+			'area'     => isset( $template->area ) ? $template->area : null,
+			'created'  => $created,
+			'next'     => 'Read the outline (tfv-studio/get-page-outline with this post_id), then use tfv-nexus/edit-block-tree.',
+		);
+	}
+
+	/**
+	 * Parameters of one operation, with paths parsed.
+	 *
+	 * @param array $input Operation as sent.
+	 * @return array|\WP_Error { op, path, params }
+	 */
+	private static function parse_op( array $input ) {
 		$op = isset( $input['op'] ) ? (string) $input['op'] : '';
 		if ( ! in_array( $op, self::OPS, true ) ) {
 			return new \WP_Error( 'invalid_op', __( 'Unknown operation.', 'tfv-nexus' ), array( 'status' => 400 ) );
@@ -273,12 +363,61 @@ final class Abilities {
 				return new \WP_Error( 'invalid_path', __( 'destination must look like "0" or [3,0].', 'tfv-nexus' ), array( 'status' => 400 ) );
 			}
 		}
+		return array(
+			'op'     => $op,
+			'path'   => $path,
+			'params' => $params,
+		);
+	}
+
+	/**
+	 * Add the index of the failing operation to a batch error.
+	 *
+	 * @param \WP_Error $error Error.
+	 * @param int       $index Operation index.
+	 * @param bool      $batch Several operations were sent.
+	 * @return \WP_Error
+	 */
+	private static function op_error( \WP_Error $error, $index, $batch ) {
+		if ( ! $batch ) {
+			return $error;
+		}
+		$data = (array) $error->get_error_data();
+		return new \WP_Error(
+			$error->get_error_code(),
+			/* translators: 1: operation number, 2: error message */
+			sprintf( __( 'Operation %1$d: %2$s Nothing was saved.', 'tfv-nexus' ), $index, $error->get_error_message() ),
+			array( 'failed_op' => $index ) + $data
+		);
+	}
+
+	/**
+	 * Run one operation, or several as one revision (all or nothing).
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function edit_block_tree( array $input ) {
+		$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
+		$batch   = isset( $input['ops'] );
+		$raw_ops = $batch ? $input['ops'] : array( $input );
+		if ( ! is_array( $raw_ops ) || ! $raw_ops ) {
+			return new \WP_Error( 'empty_batch', __( 'ops must list at least one operation.', 'tfv-nexus' ), array( 'status' => 400 ) );
+		}
+		if ( count( $raw_ops ) > self::MAX_OPS ) {
+			/* translators: %d: maximum number of operations */
+			return new \WP_Error( 'batch_too_large', sprintf( __( 'At most %d operations per call.', 'tfv-nexus' ), self::MAX_OPS ), array( 'status' => 400 ) );
+		}
 
 		$policy  = new Block_Policy();
 		$store   = new Block_Store( $policy, new Block_Safety() );
 		$mutator = new Block_Mutator( $store, $policy );
 		$dry_run = ! empty( $input['dry_run'] );
-		$current = $store->get_latest_revision_id( $post_id );
+		if ( ! $store->begin( $post_id ) ) {
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+		}
+		$original = $store->pending_content();
+		$current  = $store->get_latest_revision_id( $post_id );
 		if ( isset( $input['if_match'] ) && (int) $input['if_match'] !== $current ) {
 			return new \WP_Error(
 				'stale_revision',
@@ -291,24 +430,36 @@ final class Abilities {
 			);
 		}
 
-		// Always simulate first: the result must not make the page less editable.
-		$before = Content_Lint::scan( $post->post_content );
-		$after  = self::lint_after( $post, $op, $path, $params, $mutator );
-		if ( is_wp_error( $after ) ) {
-			return $after;
+		$results  = array();
+		$incoming = false;
+		foreach ( array_values( $raw_ops ) as $index => $raw ) {
+			$parsed = is_array( $raw ) ? self::parse_op( $raw ) : new \WP_Error( 'invalid_op', __( 'Each operation must be an object.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			$result = is_wp_error( $parsed ) ? $parsed : $mutator->mutate( $post_id, $parsed['op'], $parsed['path'], $parsed['params'] );
+			if ( is_wp_error( $result ) ) {
+				$store->commit( false );
+				return self::op_error( $result, $index, $batch );
+			}
+			// What the call brings in, before sanitizing removes it (a <script> in innerHTML, per-block CSS in attributes).
+			$incoming  = $incoming || Editability_Guard::arguments_break_editability( $parsed['params'] );
+			$results[] = array_intersect_key( $result, array_flip( array( 'op', 'path', 'block', 'warnings' ) ) );
 		}
+
+		// The result must not be less editable than the page was.
+		$before       = wp_list_pluck( Content_Lint::scan( $original ), 'code' );
 		$new_findings = array_values(
 			array_filter(
-				$after,
+				Content_Lint::scan( $store->pending_content() ),
 				static function ( $finding ) use ( $before ) {
-					return ! in_array( $finding['code'], wp_list_pluck( $before, 'code' ), true );
+					return ! in_array( $finding['code'], $before, true );
 				}
 			)
 		);
-		if ( ! $dry_run && Content_Lint::blocking( $new_findings ) ) {
+		$blocked      = $incoming || Content_Lint::blocking( $new_findings );
+		if ( $blocked && ! $dry_run ) {
+			$store->commit( false );
 			return new \WP_Error(
 				'tfv_nexus_not_editable',
-				__( 'This change would add content the customer cannot edit in the editor. Nothing was saved.', 'tfv-nexus' ),
+				__( 'This change would add content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-nexus' ),
 				array(
 					'status'   => 400,
 					'findings' => $new_findings,
@@ -316,86 +467,34 @@ final class Abilities {
 			);
 		}
 
-		$result = $mutator->mutate( $post_id, $op, $path, $params, $dry_run );
-		if ( is_wp_error( $result ) ) {
-			return $result;
+		$saved = $store->commit( ! $dry_run );
+		if ( is_wp_error( $saved ) ) {
+			return $saved;
 		}
-		$result['current_revision_id'] = $dry_run ? $current : $result['revision_id'];
-		$result['editability']         = array(
-			'new_findings' => $new_findings,
-			'ok'           => ! Content_Lint::blocking( $new_findings ),
+		$response = array(
+			'success'             => true,
+			'dry_run'             => $dry_run,
+			'changed'             => $saved['changed'],
+			'before_revision_id'  => $saved['before_revision_id'],
+			'revision_id'         => $saved['revision_id'],
+			'current_revision_id' => $saved['revision_id'],
+			'editability'         => array(
+				'ok'           => ! $blocked,
+				'new_findings' => $new_findings,
+			),
 		);
+		if ( $batch ) {
+			$response['results'] = $results;
+		} else {
+			$response += $results[0];
+		}
 		if ( ! $dry_run && class_exists( '\\TFV\\Studio\\Editability' ) ) {
 			$audit = \TFV\Studio\Editability::audit( array( 'post_id' => $post_id ) );
 			if ( is_array( $audit ) ) {
-				$result['editability']['score']  = $audit['score'];
-				$result['editability']['counts'] = $audit['counts'];
+				$response['editability']['score']  = $audit['score'];
+				$response['editability']['counts'] = $audit['counts'];
 			}
 		}
-		return $result;
-	}
-
-	/**
-	 * Lint the content an operation would produce, without saving.
-	 *
-	 * @param \WP_Post      $post    Post.
-	 * @param string        $op      Operation.
-	 * @param int[]         $path    Path.
-	 * @param array         $params  Parameters.
-	 * @param Block_Mutator $mutator Mutator.
-	 * @return array|\WP_Error Findings.
-	 */
-	private static function lint_after( $post, $op, array $path, array $params, Block_Mutator $mutator ) {
-		$dry = $mutator->mutate( $post->ID, $op, $path, $params, true );
-		if ( is_wp_error( $dry ) ) {
-			return $dry;
-		}
-		// The dry run validates but does not return the tree; lint what the call brings in.
-		$incoming = '';
-		foreach ( array( 'innerHTML' ) as $key ) {
-			if ( isset( $params[ $key ] ) && is_string( $params[ $key ] ) ) {
-				$incoming .= $params[ $key ];
-			}
-		}
-		foreach ( array( 'block', 'wrapper' ) as $key ) {
-			if ( isset( $params[ $key ] ) && is_array( $params[ $key ] ) ) {
-				$incoming .= self::def_markup( $params[ $key ] );
-			}
-		}
-		if ( isset( $params['attributes'] ) && is_array( $params['attributes'] ) ) {
-			$incoming .= '<!-- wp:group ' . wp_json_encode( $params['attributes'] ) . ' /-->';
-		}
-		$findings = Content_Lint::scan( $incoming );
-		// A fragment without block comments is not "classic content" here: it is the markup of one block.
-		return array_values(
-			array_filter(
-				$findings,
-				static function ( $finding ) use ( $incoming ) {
-					return 'classic_content' !== $finding['code'] || false !== strpos( $incoming, 'wp:freeform' );
-				}
-			)
-		);
-	}
-
-	/**
-	 * Rough block markup of a block definition, for linting only.
-	 *
-	 * @param array $def   Block definition.
-	 * @param int   $depth Depth.
-	 * @return string
-	 */
-	private static function def_markup( array $def, $depth = 0 ) {
-		$name  = isset( $def['name'] ) && is_string( $def['name'] ) ? $def['name'] : 'core/group';
-		$short = 0 === strpos( $name, 'core/' ) ? substr( $name, 5 ) : $name;
-		$out   = '<!-- wp:' . $short . ' ' . wp_json_encode( isset( $def['attributes'] ) && is_array( $def['attributes'] ) ? $def['attributes'] : array() ) . ' -->';
-		$out  .= isset( $def['innerHTML'] ) && is_string( $def['innerHTML'] ) ? $def['innerHTML'] : '';
-		if ( $depth < Block_Store::MAX_BLOCK_DEPTH && ! empty( $def['innerBlocks'] ) && is_array( $def['innerBlocks'] ) ) {
-			foreach ( $def['innerBlocks'] as $child ) {
-				if ( is_array( $child ) ) {
-					$out .= self::def_markup( $child, $depth + 1 );
-				}
-			}
-		}
-		return $out . '<!-- /wp:' . $short . ' -->';
+		return $response;
 	}
 }

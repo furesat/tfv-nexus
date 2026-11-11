@@ -452,7 +452,62 @@ final class Block_Store {
 	}
 
 	/**
-	 * Save a mutated tree as one revision, unless the post changed in between.
+	 * Open batch: { post_id, original, content } or null.
+	 *
+	 * @var array|null
+	 */
+	private $batch = null;
+
+	/**
+	 * Start collecting operations on a post; nothing is written until commit().
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool False when the post does not exist.
+	 */
+	public function begin( $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			return false;
+		}
+		$this->batch = array(
+			'post_id'  => (int) $post_id,
+			'original' => (string) $post->post_content,
+			'content'  => (string) $post->post_content,
+		);
+		return true;
+	}
+
+	/**
+	 * Content as it stands after the collected operations.
+	 *
+	 * @return string
+	 */
+	public function pending_content() {
+		return $this->batch ? $this->batch['content'] : '';
+	}
+
+	/**
+	 * The post an operation works on: inside a batch it carries the content
+	 * of the operations before it.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return \WP_Post|null
+	 */
+	public function load_post( $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post ) {
+			return null;
+		}
+		if ( $this->batch && $this->batch['post_id'] === (int) $post_id ) {
+			$post               = clone $post;
+			$post->post_content = $this->batch['content'];
+		}
+		return $post;
+	}
+
+	/**
+	 * Take the result of one operation. Inside a batch it is kept in memory;
+	 * otherwise it is saved as one revision.
 	 *
 	 * @param int         $post_id  Post ID.
 	 * @param array       $blocks   Parsed blocks.
@@ -469,6 +524,53 @@ final class Block_Store {
 				array( 'status' => 400 )
 			);
 		}
+		$content = implode( "\n\n", array_map( 'serialize_block', $blocks ) );
+		if ( $this->batch && $this->batch['post_id'] === (int) $post_id ) {
+			$this->batch['content'] = $content;
+			return array(
+				'before_revision_id' => null,
+				'revision_id'        => null,
+			);
+		}
+		return $this->write( $post_id, $content, $expected );
+	}
+
+	/**
+	 * Save the collected operations as one revision, or drop them.
+	 *
+	 * @param bool $save False to drop the batch (dry run, error).
+	 * @return array|\WP_Error { before_revision_id, revision_id, changed }
+	 */
+	public function commit( $save = true ) {
+		$batch       = $this->batch;
+		$this->batch = null;
+		if ( ! $batch ) {
+			return new \WP_Error( 'tfv_nexus_no_batch', __( 'No operation was started.', 'tfv-nexus' ), array( 'status' => 500 ) );
+		}
+		$current = $this->get_latest_revision_id( $batch['post_id'] );
+		if ( ! $save || $batch['content'] === $batch['original'] ) {
+			return array(
+				'before_revision_id' => $current,
+				'revision_id'        => $current,
+				'changed'            => false,
+			);
+		}
+		$result = $this->write( $batch['post_id'], $batch['content'], $batch['original'] );
+		if ( ! is_wp_error( $result ) ) {
+			$result['changed'] = true;
+		}
+		return $result;
+	}
+
+	/**
+	 * Write content as one revision, unless the post changed in between.
+	 *
+	 * @param int         $post_id  Post ID.
+	 * @param string      $content  New content.
+	 * @param string|null $expected post_content the change started from.
+	 * @return array|\WP_Error
+	 */
+	private function write( $post_id, $content, $expected ) {
 		$current = get_post( $post_id );
 		if ( ! $current ) {
 			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
@@ -481,7 +583,7 @@ final class Block_Store {
 			wp_slash(
 				array(
 					'ID'           => $post_id,
-					'post_content' => implode( "\n\n", array_map( 'serialize_block', $blocks ) ),
+					'post_content' => $content,
 				)
 			),
 			true

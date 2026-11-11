@@ -80,7 +80,7 @@ do {
 	cursor = page.result?.nextCursor;
 } while ( cursor );
 const names = tools.map( ( t ) => t.name );
-for ( const tool of [ 'wp_ability_tfv_nexus_get_status', 'wp_ability_tfv_nexus_lint_content', 'wp_ability_tfv_nexus_get_guard_report', 'wp_ability_tfv_nexus_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
+for ( const tool of [ 'wp_ability_tfv_nexus_customize_template', 'wp_ability_tfv_nexus_get_status', 'wp_ability_tfv_nexus_lint_content', 'wp_ability_tfv_nexus_get_guard_report', 'wp_ability_tfv_nexus_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
 	check( `tool ${ tool } is listed`, names.includes( tool ), `${ names.length } tools` );
 }
 
@@ -108,8 +108,22 @@ check( 'a stale if_match is refused', ! stale.ok || stale.text.includes( 'stale_
 const html = await call( 'wp_ability_tfv_nexus_edit_block_tree', { post_id: PAGE, op: 'insert-child', path: '0', block: { name: 'core/html', innerHTML: '<div>raw</div>' } } );
 check( 'Custom HTML is refused over MCP', ! html.ok || html.text.includes( 'legacy_block' ) || html.text.includes( 'not allowed' ), html.text );
 
+const batch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
+	post_id: PAGE,
+	ops: [
+		{ op: 'duplicate', path: '1' },
+		{ op: 'update-html', path: '2', innerHTML: '<p>Second copy</p>' },
+	],
+} );
+check( 'a batch of two operations is saved as one revision', batch.ok && /"changed":\s*true/.test( batch.text ) && /"results"/.test( batch.text ), batch.text );
+const badBatch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
+	post_id: PAGE,
+	ops: [ { op: 'remove-block', path: '2' }, { op: 'duplicate', path: '9' } ],
+} );
+check( 'a batch with a bad operation is refused as a whole', ! badBatch.ok || /Operation 1/.test( badBatch.text ), badBatch.text );
+
 const blocks = await call( 'wp_get_page', { page_id: PAGE } );
-check( 'Easy MCP AI reads the changed tree', blocks.ok && blocks.text.includes( 'wp:group' ), blocks.text );
+check( 'Easy MCP AI reads the changed tree', blocks.ok && blocks.text.includes( 'wp:group' ) && blocks.text.includes( 'Second copy' ), blocks.text );
 
 // A general Easy MCP AI tool with markup the customer could not edit: refused (approvals off) or paused for a person (approvals on).
 const raw = await call( 'wp_update_page', { page_id: PAGE, content: '<!-- wp:html --><div style="color:red">hand-written section</div><!-- /wp:html -->' } );

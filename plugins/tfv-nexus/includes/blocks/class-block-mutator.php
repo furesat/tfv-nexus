@@ -11,7 +11,9 @@
  * wordpress-plugin/gk-block-mcp, commit 174acf0 (2026-11-08), GPL-2.0-or-later.
  * Changes for TFV Nexus: namespace, text domain, collaborator types (Block_Store,
  * Block_Policy), the stable-ref attribute name, the outline hint in messages and
- * parsing through Block_Store::parse_blocks() so paths match the Studio outline.
+ * reading and parsing through Block_Store (load_post(), parse_blocks()) so paths
+ * match the Studio outline and several operations can be saved as one revision,
+ * and the wrap-in-group class of core blocks (wp-block-group).
  * See THIRD-PARTY-NOTICES.md.
  *
  * @package TFV\Nexus
@@ -75,7 +77,8 @@ class Block_Mutator {
 			}
 		}
 
-		$post = get_post( $post_id );
+		// TFV Nexus: read through the store, so several operations can share one revision.
+		$post = $this->crud->load_post( $post_id );
 		if ( ! $post ) {
 			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
 		}
@@ -392,7 +395,9 @@ class Block_Mutator {
 				}
 
 				// Build class attribute from wrapper name.
-				$wrapper_class = 'wp-block-' . str_replace( '/', '-', $wrapper_name );
+				// TFV Nexus: core blocks carry no namespace in their class (wp-block-group, not wp-block-core-group);
+				// with the namespace the editor reports the wrapper as invalid.
+				$wrapper_class = 'wp-block-' . str_replace( '/', '-', 0 === strpos( $wrapper_name, 'core/' ) ? substr( $wrapper_name, 5 ) : $wrapper_name );
 				$opening_tag   = '<' . $wrapper_tag . ' class="' . esc_attr( $wrapper_class ) . '">';
 				$closing_tag   = '</' . $wrapper_tag . '>';
 

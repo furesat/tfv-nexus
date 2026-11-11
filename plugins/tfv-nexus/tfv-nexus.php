@@ -3,7 +3,7 @@
  * Plugin Name:       TFV Nexus
  * Plugin URI:        https://tfvtech.art
  * Description:       One platform for AI-built, customer-editable WordPress sites: connects TFV Dynamic Studio to the existing Easy MCP AI connection, guards editability on every MCP write and adds block tree editing.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            TFV
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFV_NEXUS_VERSION', '0.3.0' );
+define( 'TFV_NEXUS_VERSION', '0.4.0' );
 define( 'TFV_NEXUS_FILE', __FILE__ );
 define( 'TFV_NEXUS_DIR', plugin_dir_path( __FILE__ ) );
 
