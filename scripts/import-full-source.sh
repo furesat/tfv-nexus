@@ -19,7 +19,11 @@ if [[ -n "${TFV_NEXUS_SOURCE_READ_TOKEN:-}" ]]; then
 else
   gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
 fi
-git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+if [[ -n "${TFV_NEXUS_SOURCE_READ_TOKEN:-}" ]]; then
+  GH_TOKEN="$TFV_NEXUS_SOURCE_READ_TOKEN" git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+else
+  git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
+fi
 git -C "$temp/source" cat-file -e "$SOURCE_COMMIT^{commit}" || {
   echo "Frozen source commit is not available; stopping." >&2; exit 1;
 }
