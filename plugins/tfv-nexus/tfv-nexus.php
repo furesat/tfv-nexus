@@ -3,7 +3,7 @@
  * Plugin Name:       TFV Nexus
  * Plugin URI:        https://tfvtech.art
  * Description:       One platform for AI-built, customer-editable WordPress sites: connects TFV Dynamic Studio to the existing Easy MCP AI connection, guards editability on every MCP write and adds block tree editing.
- * Version:           0.5.0
+ * Version:           0.6.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            TFV
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TFV_NEXUS_VERSION', '0.5.0' );
+define( 'TFV_NEXUS_VERSION', '0.6.0' );
 define( 'TFV_NEXUS_FILE', __FILE__ );
 define( 'TFV_NEXUS_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -42,6 +42,11 @@ spl_autoload_register(
 		}
 	}
 );
+
+// The bundled TFV Dynamic Studio (suite ZIP) loads here, like a plugin of its own, unless a separate one is active.
+TFV\Nexus\Studio_Module::maybe_load();
+register_activation_hook( __FILE__, array( 'TFV\\Nexus\\Studio_Module', 'on_activate' ) );
+register_deactivation_hook( __FILE__, array( 'TFV\\Nexus\\Studio_Module', 'on_deactivate' ) );
 
 // Priority 20: Easy MCP AI and TFV Dynamic Studio define their constants on plugins_loaded or earlier.
 add_action( 'plugins_loaded', array( 'TFV\\Nexus\\Plugin', 'boot' ), 20 );

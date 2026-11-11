@@ -1,6 +1,6 @@
 # TFV Nexus – Birleşik Plan
 
-Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.4.0 `main`'de; 0.5.0 bu dalda) · Dal: `claude/serene-cannon-vigem4`
+Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.5.0 `main`'de; 0.6.0 – tek paket – bu dalda) · Dal: `claude/serene-cannon-vigem4`
 
 Bu belge yol haritasıdır. Hangi dış projenin hangi kodu alındığı, denetim sonucu ve durumu
 [`INTEGRATIONS.md`](INTEGRATIONS.md) dosyasında tutulur.
@@ -79,12 +79,16 @@ Kararlar:
 | Denetime yeni kural: gerekçesiz kilitler | sırada |
 | WordPress 7.x çekirdek blokları (Breadcrumbs, Icon, Tabs) için dönüştürme | sırada |
 
-### Faz 3 – Tek paket
-- Studio'nun etkin kodu `plugins/tfv-nexus/modules/studio/` altına taşınır (bugünkü `sources/` anlık görüntüsünden `git mv`);
-  blok adları, seçenek adları ve içerik aynı kalır, veri taşıma gerekmez.
-- Ayrı Studio eklentisi etkinken Nexus kendi kopyasını yüklemez (çifte yükleme yok); sahibi ayrı eklentiyi kapatınca Nexus devralır.
-- Tek `tfv-nexus.zip` üreten derleme; Guarded Files isteğe bağlı modül olarak pakete girer (varsayılan kapalı).
-- Resmi **WordPress MCP Adapter** ile ikinci taşıma yolu doğrulanır (yetenekler zaten `meta.mcp.public` ile işaretli).
+### Faz 3 – Tek paket (büyük kısmı tamam, 0.6.0)
+| İş | Durum |
+|---|---|
+| Tek ZIP: Nexus + içinde değiştirilmemiş Studio (`modules/studio/`), `scripts/build-nexus-zip.sh` ile | tamam |
+| Ayrı Studio etkinken paketli kopya yüklenmez; ayrı eklenti kapatılınca paketli kopya devralır, veri taşıma yok | tamam |
+| Studio 0.10.1: taşıyıcı eklentiyi tanır (yeni dil sitesinde etkinleştirme, ağ durumu), paketliyken silinirse ayarlar korunur | tamam (Studio reposunda ayrı dalda, merge bekliyor) |
+| Studio kaynak kodunun bu repoya taşınması (şimdilik `STUDIO_DIR` ile Studio reposundan derlenir) | sırada – karar gerekir |
+| Guarded Files'ın isteğe bağlı modül olarak pakete girmesi (varsayılan kapalı) | sırada |
+| Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | sırada |
+| Studio'nun tarayıcı testlerinin (e2e) paketli kopyaya karşı çalıştırılması | sırada |
 
 ### Faz 4 – Site fabrikası
 - Tek akış: brif → sanat yönetimi → blueprint → Multisite'ta yeni site → sayfalar → denetim → teslim raporu

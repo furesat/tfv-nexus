@@ -96,7 +96,7 @@ final class Admin {
 			<table class="widefat striped" style="max-width:720px">
 				<tbody>
 					<tr><th>Easy MCP AI</th><td><?php echo esc_html( $status['mcp']['easy_mcp_ai'] ? $status['mcp']['easy_mcp_ai'] : __( 'not active', 'tfv-nexus' ) ); ?></td></tr>
-					<tr><th>TFV Dynamic Studio</th><td><?php echo esc_html( $status['studio'] ? $status['studio'] : __( 'not active', 'tfv-nexus' ) ); ?></td></tr>
+					<tr><th>TFV Dynamic Studio</th><td><?php echo esc_html( $status['studio'] ? $status['studio'] . ' (' . $status['studio_source'] . ')' : __( 'not active', 'tfv-nexus' ) ); ?></td></tr>
 					<tr><th><?php esc_html_e( 'TFV abilities open in MCP', 'tfv-nexus' ); ?></th><td><?php echo esc_html( $status['mcp']['tfv_enabled'] . ' / ' . $status['mcp']['tfv_abilities'] ); ?></td></tr>
 					<tr><th><?php esc_html_e( 'Skills served', 'tfv-nexus' ); ?></th><td><?php echo esc_html( $status['skills'] ? implode( ', ', $status['skills'] ) : '–' ); ?></td></tr>
 				</tbody>
@@ -114,6 +114,19 @@ final class Admin {
 							<input type="checkbox" name="modules[]" value="<?php echo esc_attr( $id ); ?>" <?php checked( ! empty( $switches[ $id ] ) ); ?> />
 							<strong><?php echo esc_html( $module['label'] ); ?></strong> – <?php echo esc_html( $module['description'] ); ?>
 						</label>
+						<?php if ( 'studio' === $id && ! Modules::active( 'studio' ) ) : ?>
+							<br /><em>
+							<?php
+							if ( ! \TFV\Nexus\Studio_Module::bundled() ) {
+								esc_html_e( 'Not running: this installation of TFV Nexus carries no Studio copy.', 'tfv-nexus' );
+							} elseif ( \TFV\Nexus\Studio_Module::standalone_active() ) {
+								esc_html_e( 'Not running: the separate TFV Dynamic Studio plugin is active and stays in charge. Deactivate it to use the bundled copy; content and settings stay.', 'tfv-nexus' );
+							} else {
+								esc_html_e( 'Switched off.', 'tfv-nexus' );
+							}
+							?>
+							</em>
+						<?php endif; ?>
 						<?php if ( $missing ) : ?>
 							<br /><em>
 							<?php

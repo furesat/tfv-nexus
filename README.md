@@ -23,20 +23,20 @@ git ls-tree -r --name-only origin/migration/complete-source-snapshot:sources/tfv
 
 Expected: tree SHA `6aadf3fbadbd2d054485483acc1305f12cd90900`, file count `1985`.
 
-## TFV Nexus plugin (0.5.0, development)
+## TFV Nexus plugin (0.6.0, development)
 
 `plugins/tfv-nexus/` is the platform plugin. It connects TFV Dynamic Studio to the existing Easy MCP AI connection (no second MCP server) and adds an editability guard for every MCP write, a skills bridge and block tree editing ported from Block MCP. Each module can be switched off.
 
 - Plan: [docs/NEXUS-PLAN.md](docs/NEXUS-PLAN.md) · integration log: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)
 - Plugin documentation: [plugins/tfv-nexus/README.md](plugins/tfv-nexus/README.md)
-- Installable ZIP: `bash scripts/build-nexus-zip.sh` writes `dist/tfv-nexus.zip` (staging only; needs Easy MCP AI and TFV Dynamic Studio on the site)
-- Test results: [0.5.0](docs/testing/2026-11-11-nexus-0.5.0/REPORT.md) · [0.4.0](docs/testing/2026-11-11-nexus-0.4.0/REPORT.md) · [0.3.0](docs/testing/2026-11-11-nexus-0.3.0/REPORT.md)
+- Installable ZIP, one plugin for the whole platform: `STUDIO_DIR=/path/to/tfv-dynamic-studio bash scripts/build-nexus-zip.sh` writes `dist/tfv-nexus.zip` with TFV Dynamic Studio (0.10.1+) bundled; without `STUDIO_DIR` it builds Nexus alone. Staging only; Easy MCP AI must be on the site.
+- Test results: [0.6.0](docs/testing/2026-11-11-nexus-0.6.0/REPORT.md) · [0.5.0](docs/testing/2026-11-11-nexus-0.5.0/REPORT.md) · [0.4.0](docs/testing/2026-11-11-nexus-0.4.0/REPORT.md) · [0.3.0](docs/testing/2026-11-11-nexus-0.3.0/REPORT.md)
 
 ## Guarded Files prototype
 
 TFV Guarded Files **v0.2** lives in `plugins/tfv-guarded-files/`. Targeted isolated and disposable WordPress Multisite tests have now been executed; see [recorded results](docs/testing/2026-11-11/REPORT.md). These do not establish production readiness. See the plugin README for fail-closed design and limitations.
 
-The frozen `sources/tfv-dynamic-studio/` snapshot is a reference only, not active Nexus code. Active code belongs under `plugins/` and future `packages/`.
+The frozen `sources/tfv-dynamic-studio/` snapshot (Studio 0.10.0) is a reference only, not active Nexus code; the suite ZIP is built from a Studio checkout (0.10.1+). Active code belongs under `plugins/` and future `packages/`.
 
 Verified development results: PHP 7.4/8.3/8.5 isolated 61/61 each and syntax 6/6 each; WordPress 6.9.8 Multisite on PHP 7.4/8.3 59/59 each; Chrome approval workflow 9/9. Remote frozen subtree SHA/count independently matched. A lint-time file race was reproduced and fixed. [Evidence and limitations](docs/testing/2026-11-11/REPORT.md).
 

@@ -22,6 +22,7 @@ final class Modules {
 	 * is translated before `init`.
 	 */
 	const NEEDS = array(
+		'studio'            => array(),
 		'mcp-bridge'        => array( 'easy-mcp-ai' ),
 		'skills-bridge'     => array( 'easy-mcp-ai' ),
 		'editability-guard' => array(),
@@ -35,6 +36,10 @@ final class Modules {
 	 */
 	public static function all() {
 		return array(
+			'studio'            => array(
+				'label'       => __( 'TFV Dynamic Studio (bundled)', 'tfv-nexus' ),
+				'description' => __( 'Runs the Studio copy that ships inside TFV Nexus when no separate TFV Dynamic Studio plugin is active.', 'tfv-nexus' ),
+			),
 			'mcp-bridge'        => array(
 				'label'       => __( 'MCP bridge', 'tfv-nexus' ),
 				'description' => __( 'Opens the TFV abilities in Easy MCP AI by profile (read, build, full).', 'tfv-nexus' ),
@@ -126,6 +131,9 @@ final class Modules {
 	 */
 	public static function active( $id ) {
 		$switches = self::switches();
+		if ( 'studio' === $id ) {
+			return 'bundled' === Studio_Module::source();
+		}
 		return ! empty( $switches[ $id ] ) && ! self::missing( $id );
 	}
 }
