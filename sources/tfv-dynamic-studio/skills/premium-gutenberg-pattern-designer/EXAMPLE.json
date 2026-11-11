@@ -1,0 +1,163 @@
+{
+  "skill": "tfv-premium-gutenberg-pattern-designer@0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "target": {
+    "site_id": null,
+    "locale": "de_AT",
+    "page_id": null,
+    "revision": null,
+    "theme_slug": null,
+    "customer_role": null,
+    "registry_basis": "SOURCE_ONLY"
+  },
+  "design": {
+    "audience": "Guests exploring a fictional Alpine guesthouse",
+    "differentiator": "Quiet documentary atmosphere and a single clear room-inquiry journey instead of generic luxury-card grids",
+    "design_thesis": "One landscape-led editorial opening followed by clear, readable room and service information with deliberate whitespace. No unapproved booking or price claims.",
+    "tokens_owner": "TFV theme-layer proposal, not existing user Global Styles. All values subject to live capability and role checks.",
+    "mobile_policy": "Use independently readable text and CTA; shift split content to one column with an intentional image crop and predictable heading order."
+  },
+  "block_tree": [
+    {
+      "id": "root",
+      "name": "core/group",
+      "usage": "Main editable page grouping, not a full site template",
+      "evidence": "CORE_SOURCE_ONLY",
+      "children": [
+        "hero",
+        "intro",
+        "room-cards",
+        "cta"
+      ],
+      "reusable": false,
+      "responsive": "Constrain width and section spacing through verified theme tokens/Group controls"
+    },
+    {
+      "id": "hero",
+      "name": "core/cover",
+      "usage": "Image-led hero with separate Gutenberg heading and CTA",
+      "evidence": "CORE_SOURCE_ONLY",
+      "children": [],
+      "reusable": false,
+      "responsive": "Text always remains readable on mobile; verify alternate media focal point and overlay"
+    },
+    {
+      "id": "intro",
+      "name": "core/columns",
+      "usage": "Editorial copy beside client-licensed photo",
+      "evidence": "CORE_SOURCE_ONLY",
+      "children": [],
+      "reusable": false,
+      "responsive": "Stack columns, preserve intended order and ALT"
+    },
+    {
+      "id": "room-cards",
+      "name": "tfv/cards",
+      "usage": "Possible real room listing only after editor and registered runtime verification; source name is known",
+      "evidence": "TFV_SOURCE_ONLY",
+      "children": [],
+      "reusable": false,
+      "responsive": "One card per row and a sensible no-JS fallback for carousel if enabled"
+    },
+    {
+      "id": "cta",
+      "name": "core/buttons",
+      "usage": "One room inquiry path, destination is currently unknown",
+      "evidence": "CORE_SOURCE_ONLY",
+      "children": [],
+      "reusable": false,
+      "responsive": "Full keyboard and touch accessibility, no clipped label"
+    }
+  ],
+  "edit_map": [
+    {
+      "property": "Hero headline and subtitle",
+      "owner": "Core Gutenberg heading/paragraph child blocks",
+      "editor_ui": "Gutenberg canvas: click heading/paragraph and type; staging path not verified",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Hero image, descriptive ALT and crop",
+      "owner": "WordPress Media Library attachment and core/cover attributes",
+      "editor_ui": "Gutenberg Cover Replace Media / focal point, after actual role check",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Room cards content and order",
+      "owner": "TFV nested card attributes or registered collection fields",
+      "editor_ui": "Gutenberg TFV cards List View / Inspector, if registered and role permits",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "CTA label and destination",
+      "owner": "core/button RichText/URL in core/buttons",
+      "editor_ui": "Gutenberg button text and link control, target still UNKNOWN",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Palette, typography and section spacing",
+      "owner": "WordPress Global Styles, theme token settings and supported block attributes",
+      "editor_ui": "Site Editor Styles requires actual authorized role; no override of client layer",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Header, footer and nav",
+      "owner": "WP template parts and wp_navigation menu objects",
+      "editor_ui": "Site Editor/navigation controls require actual authorized role",
+      "role": null,
+      "evidence": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    }
+  ],
+  "media_manifest": [
+    {
+      "slot": "Hero",
+      "asset_status": "PROPOSED",
+      "attachment_id": null,
+      "rights": "No asset selected/licensed. Use client-owned or explicitly licensed source after approval.",
+      "locale_alt": "Write German ALT for the actual later verified visible landscape or leave empty only for genuinely decorative media.",
+      "focal_policy": "Keep text separate and avoid placing key subject outside the mobile safe crop."
+    }
+  ],
+  "quality_gates": {
+    "design": "NOT_RUN",
+    "source_registry": "PASS",
+    "runtime_registry": "NOT_RUN",
+    "native_markup": "NOT_RUN",
+    "edit_owner_coverage": "NOT_RUN",
+    "customer_save_reopen": "NOT_RUN",
+    "mobile_visual": "NOT_RUN",
+    "accessibility": "NOT_RUN",
+    "media_rights": "NOT_RUN",
+    "multisite_scope": "NOT_RUN",
+    "portability": "NOT_RUN"
+  },
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "unresolved": [
+    "This is a fictional planning example, not a customer page; no site/page IDs were selected.",
+    "Room content, room prices, images, ALT, CTA target and customer role need verification.",
+    "Editor save/reopen, accessibility, responsive, media rights and actual Gutenberg audit were NOT_RUN.",
+    "New structural schema makes this seventh skill machine-checkable, but no site creation, installation or publication occurred."
+  ],
+  "verification": {
+    "site_id": null,
+    "customer_role": null,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null,
+    "visual_evidence_refs": [],
+    "evidence_refs": []
+  }
+}

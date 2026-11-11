@@ -1,0 +1,125 @@
+{
+  "skill": "tfv-native-interactive-block-architect@0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "target": {
+    "site_id": null,
+    "locale": null,
+    "theme_slug": null,
+    "plugin_version": "0.8.1",
+    "customer_role": null,
+    "revision": null
+  },
+  "request": {
+    "goal": "Design a swipeable hotel room showcase with optional autoplay that a customer can edit from Gutenberg.",
+    "user_visible_behavior": "Three editable room cards, horizontally scrollable on smaller screens with optional arrows, dots and an accessible pause behavior. All room content and options should be editable.",
+    "constraints": [
+      "Agent produces a proposal only, not a page or plugin deployment.",
+      "No scripts or third-party frameworks pasted into WordPress.",
+      "Customer roles, media IDs and exact target site are currently unverified."
+    ]
+  },
+  "solution": {
+    "mode": "reuse_existing",
+    "block_name": "tfv/cards",
+    "evidence_path": "src/blocks/cards/block.json",
+    "evidence_tier": "SOURCE_ONLY",
+    "requires_tfv": true,
+    "fallback": "For a TFV-disabled site, propose a plain core/group or core/columns list of room cards, acknowledging that carousel behavior is not preserved without a separately implemented native solution.",
+    "missing_capabilities": [
+      "The target installed plugin's registered blocks and editable control behavior must be checked on staging.",
+      "Full plugin independence with preserved carousel behavior is not verified."
+    ]
+  },
+  "controls": [
+    {
+      "property": "Card order, title and copy",
+      "control": "Gutenberg List View and nested tfv/card content controls, if verified",
+      "persistence": "inner_blocks",
+      "access_role": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Carousel or grid mode",
+      "control": "TFV cards Inspector layout selector, if verified",
+      "persistence": "block_attribute",
+      "access_role": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Autoplay, arrows and dots",
+      "control": "TFV cards Inspector toggles, if verified",
+      "persistence": "block_attribute",
+      "access_role": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Desktop, tablet and mobile columns",
+      "control": "TFV cards Inspector ColumnsControl, if verified",
+      "persistence": "block_attribute",
+      "access_role": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Each card image and ALT",
+      "control": "Nested card media control, after verifying Media Library attachment ID on target blog",
+      "persistence": "attachment_id",
+      "access_role": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "save_reopen": "NOT_RUN"
+    },
+    {
+      "property": "Autoplay reduced-motion treatment",
+      "control": "No direct setting verified for reduced-motion preference; behavior must be validated from frontend and browser preferences",
+      "persistence": "UNVERIFIED",
+      "access_role": null,
+      "evidence_tier": "UNVERIFIED",
+      "save_reopen": "NOT_RUN"
+    }
+  ],
+  "interactions": {
+    "state_model": "Existing tfv/slider Interactivity API store is present in source; exact runtime state hydration has not been exercised.",
+    "keyboard": "Test arrow button labels, focus navigation and keyboard behavior in staging. Source implementation is not a passing end-to-end test.",
+    "touch": "CSS scroll-snap allows swipe/scroll without JavaScript; validate on touch viewport in staging.",
+    "focus": "Test pause-on-focus and focus not trapped in moving carousel; confirm buttons remain accessible.",
+    "reduced_motion": "Source reads prefers-reduced-motion; runtime behavior remains NOT_RUN until tested.",
+    "autoplay": "Disabled in the design by default; offer an editor toggle and delay only if the runtime exposes them.",
+    "pause_stop": "Existing source says pause button and pause-on-hover/focus; must test actual rendered controls before claiming accessible autoplay.",
+    "no_js_fallback": "Scrollable CSS scroll-snap card track should be present even without the JS store; verify no hidden essential content."
+  },
+  "checks": {
+    "source_metadata": "PASS",
+    "runtime_registration": "NOT_RUN",
+    "editor_save_reopen": "NOT_RUN",
+    "frontend_interactivity": "NOT_RUN",
+    "keyboard_a11y": "NOT_RUN",
+    "reduced_motion": "NOT_RUN",
+    "mobile": "NOT_RUN",
+    "security": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "tfv_portability": "NOT_RUN",
+    "multisite_permissions": "NOT_RUN"
+  },
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "unresolved": [
+    "Obtain exact target site_id, locale, actual plugin version, theme and client editing role.",
+    "Verify block registration, inspector controls and source-to-preview parity on isolated staging.",
+    "Test card reordering, Media Library replacement, autocontrols and editor save/reopen as customer role.",
+    "Run role/accessibility/motion/mobile checks and TFV audit independently; do not claim 100 yet.",
+    "If plugin-free operation is required, test conversion and disclose lost carousel interactivity."
+  ],
+  "verification": {
+    "site_id": null,
+    "customer_role": null,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null,
+    "visual_evidence_refs": [],
+    "evidence_refs": []
+  }
+}
