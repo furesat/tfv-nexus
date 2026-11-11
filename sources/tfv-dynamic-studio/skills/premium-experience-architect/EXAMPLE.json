@@ -1,0 +1,256 @@
+{
+  "skill": "tfv-premium-experience-architect@0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "target": {
+    "site_id": null,
+    "locale": null,
+    "theme_slug": null,
+    "wp_version": null,
+    "tfv_version": "0.8.1 source baseline only",
+    "customer_role": null,
+    "revision": null
+  },
+  "brief": {
+    "business_goal": "Fictional Alpine guesthouse needs a coherent room discovery and inquiry experience, not a working reservation engine.",
+    "audience": "Guests exploring mountain stays and comparing accommodation types.",
+    "conversion_action": "Send a room-specific inquiry via an approved form, with no asserted availability or booking confirmation.",
+    "constraints": [
+      "Purely synthetic reference example, no real hotel offers or availability.",
+      "All content/media must be editable by the eventual client role.",
+      "No standalone HTML/React bundle inside WordPress.",
+      "No production or staging writes permitted by this example."
+    ],
+    "facts_verified": false
+  },
+  "routes": [
+    {
+      "key": "home",
+      "path": "/",
+      "label": "Home (proposed, not verified)",
+      "conversion_role": "Inspire and point to accommodations",
+      "locale": null,
+      "path_verified": false
+    },
+    {
+      "key": "rooms",
+      "path": "/rooms/",
+      "label": "Rooms (proposed, not verified)",
+      "conversion_role": "Explore and compare room types",
+      "locale": null,
+      "path_verified": false
+    },
+    {
+      "key": "enquiry",
+      "path": "/enquiry/",
+      "label": "Inquiry (proposed, not verified)",
+      "conversion_role": "Submit a request without claiming booking confirmed",
+      "locale": null,
+      "path_verified": false
+    }
+  ],
+  "components": [
+    {
+      "id": "home-hero",
+      "route_key": "home",
+      "goal": "Show a genuinely representative visual introduction and a single room-discovery CTA",
+      "implementation": "existing_tfv",
+      "block_name": "tfv/hero",
+      "source_path": "src/blocks/hero/block.json",
+      "evidence_tier": "SOURCE_ONLY",
+      "wp_owner": "Block attributes for heading, text, buttons and Media Library image IDs",
+      "editor_path": "UNVERIFIED: Gutenberg hero canvas and inspector, as target role permits",
+      "editor_path_verified": false,
+      "customer_editables": [
+        "heading",
+        "intro",
+        "CTA label and destination",
+        "image ID and ALT",
+        "mobile image and focal crop",
+        "height and content position"
+      ],
+      "portability": "TFV_REQUIRED",
+      "responsive_behavior": "Keep essential headline/CTA outside imagery; narrower width preserves readable text, suitable mobile image crop and stacking"
+    },
+    {
+      "id": "home-gallery",
+      "route_key": "home",
+      "goal": "Preview the atmosphere with meaningful approved image captions",
+      "implementation": "existing_tfv",
+      "block_name": "tfv/gallery",
+      "source_path": "src/blocks/gallery/block.json",
+      "evidence_tier": "SOURCE_ONLY",
+      "wp_owner": "Gallery images and block attributes mapped to WordPress media library",
+      "editor_path": "UNVERIFIED: Gutenberg image/gallery controls",
+      "editor_path_verified": false,
+      "customer_editables": [
+        "image attachment ID",
+        "ALT and caption",
+        "gallery layout and columns",
+        "lightbox setting"
+      ],
+      "portability": "TFV_REQUIRED",
+      "responsive_behavior": "One or two columns on mobile, maintain natural accessible image order"
+    },
+    {
+      "id": "room-cards",
+      "route_key": "rooms",
+      "goal": "Browse room options with editable content and responsive carousel",
+      "implementation": "existing_tfv",
+      "block_name": "tfv/cards",
+      "source_path": "src/blocks/cards/block.json",
+      "evidence_tier": "SOURCE_ONLY",
+      "wp_owner": "tfv/cards attrs with nested tfv/card InnerBlocks or verified room collection data",
+      "editor_path": "UNVERIFIED: Gutenberg List View plus cards inspector",
+      "editor_path_verified": false,
+      "customer_editables": [
+        "title and descriptive copy",
+        "price only when real and approved",
+        "image ID and ALT",
+        "CTA link",
+        "card order",
+        "carousel/grid mode",
+        "columns by breakpoint",
+        "autoplay controls"
+      ],
+      "portability": "TFV_REQUIRED",
+      "responsive_behavior": "Native scroll-snap should preserve touch scrolling when JavaScript is unavailable; test 0/1/3+ cards"
+    },
+    {
+      "id": "inquiry-copy",
+      "route_key": "enquiry",
+      "goal": "Clarify the request flow, privacy and expected response without implying confirmed reservations",
+      "implementation": "existing_core",
+      "block_name": "core/paragraph",
+      "source_path": null,
+      "evidence_tier": "SOURCE_ONLY",
+      "wp_owner": "Editable WordPress core paragraph block content",
+      "editor_path": "UNVERIFIED: Gutenberg paragraph canvas editor",
+      "editor_path_verified": false,
+      "customer_editables": [
+        "contact introduction",
+        "privacy explanation",
+        "expectation statement"
+      ],
+      "portability": "CORE_NATIVE",
+      "responsive_behavior": "Single readable column, unobstructed link text and labels"
+    },
+    {
+      "id": "inquiry-form",
+      "route_key": "enquiry",
+      "goal": "Gather a guest inquiry using server-validated, consent-aware fields",
+      "implementation": "existing_tfv",
+      "block_name": "tfv/inquiry-form",
+      "source_path": "src/blocks/inquiry-form/block.json",
+      "evidence_tier": "SOURCE_ONLY",
+      "wp_owner": "TFV inquiry form block attributes and approved back-end settings",
+      "editor_path": "UNVERIFIED: Gutenberg inquiry form inspector",
+      "editor_path_verified": false,
+      "customer_editables": [
+        "field labels",
+        "optional phone/dates/guests",
+        "consent text",
+        "success message",
+        "visual variant"
+      ],
+      "portability": "TFV_REQUIRED",
+      "responsive_behavior": "Single-column fields, visible labels and readable success/error feedback on narrow screens"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "room-carousel",
+      "component_id": "room-cards",
+      "goal": "Allow swipe, keyboard and arrow browsing across room cards",
+      "state_model": "Proposed carousel with current index; source tfv/slider module is known, but no actual WordPress browser test was performed",
+      "store_namespace": "tfv/slider",
+      "server_fallback": "Server-rendered scroll-snap card track stays readable and scrollable if scripts fail",
+      "keyboard_focus": "Test arrow controls and focus order in staging; pause autoplay on focus",
+      "touch_behavior": "Touch swipe/scroll-snap",
+      "reduced_motion": "Respect prefers-reduced-motion and a customer-visible autoplay toggle",
+      "privacy_risks": [],
+      "implementation_status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "request-form",
+      "component_id": "inquiry-form",
+      "goal": "Submit a genuine inquiry without showing a fictitious confirmed booking",
+      "state_model": "Proposed idle, validating, submitting, success, error states. Source form endpoint exists, not evaluated in this example",
+      "store_namespace": "tfv/inquiry",
+      "server_fallback": "Form fields must remain semantically understandable; non-JS submission behavior requires staging validation",
+      "keyboard_focus": "Focus errors appropriately; announce real success/failure without auto pretending to succeed",
+      "touch_behavior": "All inputs/submit remain mobile touch accessible",
+      "reduced_motion": "No essential transitions",
+      "privacy_risks": [
+        "No visitor personal data in agent reports",
+        "Verify spam protection, consent, sender and email settings",
+        "Never claim real room availability without authoritative inventory"
+      ],
+      "implementation_status": "SOURCE_IDENTIFIED"
+    }
+  ],
+  "handoffs": [
+    {
+      "agent": "creative-art-director",
+      "responsibility": "Create distinct Alpine visual identity and photography briefs consistent across pages",
+      "status": "REQUIRED"
+    },
+    {
+      "agent": "premium-gutenberg-pattern-designer",
+      "responsibility": "Map all section layouts to valid Gutenberg/TFV block trees and reusable patterns",
+      "status": "REQUIRED"
+    },
+    {
+      "agent": "block-theme-architect",
+      "responsibility": "Plan token palette, typography, template parts and nav without overriding user Global Styles",
+      "status": "REQUIRED"
+    },
+    {
+      "agent": "native-interactive-block-architect",
+      "responsibility": "Review slider, inquiry validation, accessible state and frontend no-JS fallback",
+      "status": "REQUIRED"
+    },
+    {
+      "agent": "customer-editability-auditor",
+      "responsibility": "Test actual customer role editing, save/reopen and page-by-page editability audit in approved staging",
+      "status": "REQUIRED"
+    },
+    {
+      "agent": "full-capability-operator",
+      "responsibility": "Coordinate approved staging rollout and handoff; no production changes without separate authorization",
+      "status": "REQUIRED"
+    }
+  ],
+  "quality_gates": {
+    "source_registry": "PASS",
+    "runtime_registry": "NOT_RUN",
+    "page_navigation": "NOT_RUN",
+    "brand_fidelity": "NOT_RUN",
+    "content_editability": "NOT_RUN",
+    "customer_role_roundtrip": "NOT_RUN",
+    "responsive": "NOT_RUN",
+    "accessibility": "NOT_RUN",
+    "form_security": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "locale_isolation": "NOT_RUN",
+    "portability": "NOT_RUN"
+  },
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "unresolved": [
+    "There is no verified target site, plugin installation, active customer account, real property media or booking system.",
+    "Source-identified block names are not validated in the target WordPress runtime.",
+    "No editor browser save/reopen, front-end interaction, form submission, contrast or performance tests were run.",
+    "No theme or media rights are verified; all page routes are hypothetical.",
+    "This example is a planning artifact only and no WordPress write, screenshot, deployment or PR merge took place."
+  ],
+  "verification": {
+    "site_id": null,
+    "customer_role": null,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null,
+    "visual_evidence_refs": [],
+    "evidence_refs": []
+  }
+}
