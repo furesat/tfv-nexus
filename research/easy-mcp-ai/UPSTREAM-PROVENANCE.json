@@ -1,0 +1,11 @@
+{
+  "name": "Easy MCP AI",
+  "version": "2.4.1",
+  "source": "https://downloads.wordpress.org/plugin/easy-mcp-ai.2.4.1.zip",
+  "archive_sha256": "d3cab79b7a5bbf6aeffa7c3a8798879baa9b1b8ef3fcf34962179e2d0b78dd92",
+  "file_count": 1020,
+  "uncompressed_bytes": 11678970,
+  "imported_at_utc": "2026-11-11T18:00:37.099746+00:00",
+  "license": "GPL-2.0-or-later",
+  "note": "Exact contents of official WordPress.org release ZIP; no changes to vendor code."
+}
