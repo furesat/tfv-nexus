@@ -11,6 +11,11 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+// Studio keeps running as a bundled module of another plugin (TFV Nexus): its design, settings and presets stay.
+if ( defined( 'TFV_STUDIO_HOST_PLUGIN' ) ) {
+	return;
+}
+
 /**
  * Deletes the plugin options of the current site.
  */

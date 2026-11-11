@@ -1166,10 +1166,12 @@ final class Abilities {
 			foreach ( $def['fields'] as $key => $field ) {
 				$fields[ substr( $key, 4 ) ] = $field['type'] . ' – ' . $field['label'];
 			}
+			// A collection enabled on this site is not always registered in the current request (site switched on Multisite).
+			$counts               = wp_count_posts( $type );
 			$collections[ $type ] = array(
 				'label'  => $def['plural'],
 				'fields' => $fields,
-				'count'  => (int) wp_count_posts( $type )->publish,
+				'count'  => isset( $counts->publish ) ? (int) $counts->publish : 0,
 			);
 		}
 		$patterns  = array();

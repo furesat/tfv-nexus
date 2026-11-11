@@ -1,6 +1,6 @@
 # TFV Nexus – Birleşik Plan
 
-Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.5.0 `main`'de; 0.6.0 – tek paket – bu dalda) · Dal: `claude/serene-cannon-vigem4`
+Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.6.0 – tek paket – `main`'de; Studio kaynağı `packages/studio` altında) · Dal: `claude/serene-cannon-vigem4`
 
 Bu belge yol haritasıdır. Hangi dış projenin hangi kodu alındığı, denetim sonucu ve durumu
 [`INTEGRATIONS.md`](INTEGRATIONS.md) dosyasında tutulur.
@@ -84,8 +84,8 @@ Kararlar:
 |---|---|
 | Tek ZIP: Nexus + içinde değiştirilmemiş Studio (`modules/studio/`), `scripts/build-nexus-zip.sh` ile | tamam |
 | Ayrı Studio etkinken paketli kopya yüklenmez; ayrı eklenti kapatılınca paketli kopya devralır, veri taşıma yok | tamam |
-| Studio 0.10.1: taşıyıcı eklentiyi tanır (yeni dil sitesinde etkinleştirme, ağ durumu), paketliyken silinirse ayarlar korunur | tamam (Studio reposunda ayrı dalda, merge bekliyor) |
-| Studio kaynak kodunun bu repoya taşınması (şimdilik `STUDIO_DIR` ile Studio reposundan derlenir) | sırada – karar gerekir |
+| Studio 0.10.1: taşıyıcı eklentiyi tanır (yeni dil sitesinde etkinleştirme, ağ durumu), paketliyken silinirse ayarlar korunur | tamam (`packages/studio`) |
+| Studio kaynak kodu bu repoda: `packages/studio` (eski anlık görüntüden `git mv`, geçmişi korunur); paket yalnız bu repodan derlenir. Ayrı Studio reposu eski sürümüyle olduğu gibi kalır | tamam |
 | Guarded Files'ın isteğe bağlı modül olarak pakete girmesi (varsayılan kapalı) | sırada |
 | Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | sırada |
 | Studio'nun tarayıcı testlerinin (e2e) paketli kopyaya karşı çalıştırılması | sırada |

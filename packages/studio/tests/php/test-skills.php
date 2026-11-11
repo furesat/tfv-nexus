@@ -28,7 +28,12 @@ foreach ( $reg['skills'] as $id => $skill ) {
 	$example = json_decode( file_get_contents( dirname( $skill['file'] ) . '/EXAMPLE.json' ) );
 	T::same( array(), Json_Schema::validate( $example, Skills::schema( $id ) ), $id . ': example handoff is valid' );
 }
-T::contains( "'skills'", file_get_contents( TFV_STUDIO_DIR . 'bin/build-zip.mjs' ), 'Skills are part of the plugin package' );
+if ( is_readable( TFV_STUDIO_DIR . 'bin/build-zip.mjs' ) ) {
+	T::contains( "'skills'", file_get_contents( TFV_STUDIO_DIR . 'bin/build-zip.mjs' ), 'Skills are part of the plugin package' );
+} else {
+	// Running from a packaged copy (own ZIP or bundled in TFV Nexus): the build script is not shipped, the skills must be.
+	T::ok( is_readable( TFV_STUDIO_DIR . 'skills/registry.json' ), 'Skills are part of the plugin package' );
+}
 
 // The validator rejects what the contracts forbid.
 $theme = json_decode( file_get_contents( Skills::dir() . 'block-theme-architect/EXAMPLE.json' ) );

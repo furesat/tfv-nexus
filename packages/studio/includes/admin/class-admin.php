@@ -44,7 +44,7 @@ final class Admin {
 		add_action( 'admin_post_tfv_studio_clear_log', array( __CLASS__, 'handle_clear_log' ) );
 		add_action( 'admin_post_tfv_studio_skills', array( __CLASS__, 'handle_skills' ) );
 		add_filter( 'parent_file', array( __CLASS__, 'highlight_menu' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( TFV_STUDIO_FILE ), array( __CLASS__, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . \TFV\Studio\Plugin::basename(), array( __CLASS__, 'action_links' ) );
 	}
 
 	/**

@@ -64,6 +64,17 @@ final class Plugin {
 	}
 
 	/**
+	 * The plugin WordPress activates for Studio: this plugin, or the plugin
+	 * that carries Studio as a bundled module (it sets TFV_STUDIO_HOST_PLUGIN
+	 * to its own basename before loading Studio).
+	 *
+	 * @return string Plugin basename, e.g. "tfv-dynamic-studio/tfv-dynamic-studio.php".
+	 */
+	public static function basename() {
+		return defined( 'TFV_STUDIO_HOST_PLUGIN' ) && is_string( TFV_STUDIO_HOST_PLUGIN ) && '' !== TFV_STUDIO_HOST_PLUGIN ? TFV_STUDIO_HOST_PLUGIN : plugin_basename( TFV_STUDIO_FILE );
+	}
+
+	/**
 	 * Loads translations.
 	 */
 	public static function load_textdomain() {

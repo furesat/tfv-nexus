@@ -254,7 +254,7 @@ final class Core {
 			'wp_version'     => get_bloginfo( 'version' ),
 			'php_version'    => PHP_VERSION,
 			'abilities'      => function_exists( 'wp_register_ability' ),
-			'network_active' => function_exists( 'is_plugin_active_for_network' ) ? is_plugin_active_for_network( plugin_basename( TFV_STUDIO_FILE ) ) : array_key_exists( plugin_basename( TFV_STUDIO_FILE ), (array) get_site_option( 'active_sitewide_plugins', array() ) ),
+			'network_active' => function_exists( 'is_plugin_active_for_network' ) ? is_plugin_active_for_network( \TFV\Studio\Plugin::basename() ) : array_key_exists( \TFV\Studio\Plugin::basename(), (array) get_site_option( 'active_sitewide_plugins', array() ) ),
 			'collisions'     => self::collisions(),
 			'checked_at'     => gmdate( 'c' ),
 		);

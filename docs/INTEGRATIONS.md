@@ -22,6 +22,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 
 ## TFV Dynamic Studio – paketli modül (0.6.0)
 
+- Kaynak: bu repoda `packages/studio/` (Studio 0.10.1). Ayrı `furesat/tfv-dynamic-studio` reposu eski, bağımsız sürümü tutar ve buradan değiştirilmez.
 - Paket ZIP'i Studio'yu `modules/studio/` altında **değiştirilmeden** taşır (Studio'nun kendi `bin/build-zip.mjs` dosya listesiyle aynı çalışma dosyaları; `uninstall.php` hariç, çünkü WordPress onu yalnız ana eklenti klasöründe çalıştırır).
 - Çakışma kuralı: sitede veya ağda ayrı bir TFV Dynamic Studio etkinse o çalışır, paketli kopya hiç yüklenmez. Aynı sınıf iki kez yüklenmez.
 - Studio tarafında gereken tek değişiklik 0.10.1'de: `Plugin::basename()` ve `TFV_STUDIO_HOST_PLUGIN` sabiti; `uninstall.php` paketli kopya çalışırken ayarları silmez.

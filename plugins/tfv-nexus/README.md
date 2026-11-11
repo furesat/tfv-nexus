@@ -37,8 +37,8 @@ Block paths are the ones `tfv-studio/get-page-outline` returns (`"2.1"` or `[2,1
 
 Two ways to install:
 
-- **Suite ZIP (one plugin):** `STUDIO_DIR=/path/to/tfv-dynamic-studio bash scripts/build-nexus-zip.sh` builds `tfv-nexus.zip` with Studio 0.10.1+ inside. Install it, activate TFV Nexus. If a separate TFV Dynamic Studio is active, it keeps running; deactivate it when you want the bundled copy to take over (content and settings stay, they use the same names).
-- **Nexus next to a separate Studio:** `bash scripts/build-nexus-zip.sh` builds Nexus alone.
+- **Suite ZIP (one plugin):** `(cd packages/studio && npm ci && npm run build)` once, then `bash scripts/build-nexus-zip.sh` builds `tfv-nexus.zip` with Studio inside. Install it, activate TFV Nexus. If a separate TFV Dynamic Studio is active, it keeps running; deactivate it when you want the bundled copy to take over (content and settings stay, they use the same names).
+- **Nexus next to a separate Studio:** `NO_STUDIO=1 bash scripts/build-nexus-zip.sh` builds Nexus alone.
 
 Then:
 

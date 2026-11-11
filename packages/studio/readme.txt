@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.10.1 =
+* Can run as a bundled module of TFV Nexus: where the plugin has to name itself to WordPress (network status, activation on a new language site, plugin action link) it uses the host plugin when one carries it. No change when installed on its own.
+* Deleting the plugin while TFV Nexus runs its bundled copy keeps the design, settings and presets.
+* get-site-context no longer logs a PHP warning for a collection that is not registered in the current request.
 
 = 0.10.0 =
 * Agent skills: seven skills (operator, art director, theme architect, experience architect, pattern designer, interactive block architect, editability auditor) ship with the plugin. select-skills picks them per task (always-on, named by the user, or matching the task), submit-skill-handoff validates each result against its schema and the site (blocks, site isolation, contrast, real audit score, evidence, injection), get-skill and get-skill-run. Owner settings in TFV Studio → AI & MCP.

@@ -1,7 +1,8 @@
 # TFV Nexus agent rules
 
-- Nexus development happens only in this repository on reviewable branches. Studio remains its own plugin repository; the suite ZIP bundles it unchanged (`scripts/build-nexus-zip.sh` with `STUDIO_DIR`). A change Studio needs for bundling goes into the Studio repository, never into the bundled copy.
-- Studio snapshot under `sources/` is read-only reference material, never installed as a plugin directly.
+- The combined system lives in this repository on reviewable branches. `furesat/tfv-dynamic-studio` keeps the older stand-alone Studio; do not change it from here.
+- `packages/studio/` is TFV Dynamic Studio, active source. Its own rules are in `packages/studio/AGENTS.md` and apply to everything under that folder. The suite ZIP bundles it unchanged (`scripts/build-nexus-zip.sh`); a change Studio needs goes into `packages/studio/`, never into a built copy.
+- `sources/tfv-dynamic-studio/research/` is read-only reference material, never loaded by WordPress.
 - Reuse Easy MCP AI 2.4.1 abilities and preserve original licensing/provenance.
 - AI agents may implement broadly in code and isolated staging. Never allow production code edits or deployments without explicit approval.
 - Before a staging file mutation: canonical-path allowlist, per-actor/site approvals, SHA-256 match, PHP/JSON validation, atomic write, durable rollback and audit log.

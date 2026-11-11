@@ -125,7 +125,7 @@ final class Network_Cutover {
 				update_option( \TFV\Studio\Design_System::OPTION, $source_settings['design'] );
 				update_option( 'blog_public', 0 );
 				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-				$plugin = plugin_basename( TFV_STUDIO_FILE );
+				$plugin = \TFV\Studio\Plugin::basename();
 				if ( ! is_plugin_active( $plugin ) && ! is_plugin_active_for_network( $plugin ) ) {
 					$result = activate_plugin( $plugin, '', false, false );
 					if ( is_wp_error( $result ) ) {
