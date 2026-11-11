@@ -1,0 +1,22 @@
+{
+  "name": "tfv-dynamic-studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AI-native premium design engine for the WordPress block editor.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build --experimental-modules",
+    "start": "wp-scripts start --experimental-modules",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "lint:php": "find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -not -path './build/*' -print0 | xargs -0 -n1 php -l > /dev/null",
+    "test:php": "php tests/php/run.php",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "zip": "node bin/build-zip.mjs",
+    "package": "npm run build && npm run zip"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^31.0.0",
+    "typescript": "^5.6.3"
+  }
+}
