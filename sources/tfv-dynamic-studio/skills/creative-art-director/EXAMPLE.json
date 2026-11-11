@@ -1,0 +1,202 @@
+{
+  "skill": "tfv-creative-art-director@0.1.0",
+  "status": "PROPOSAL_ONLY",
+  "brief": {
+    "client_type": "Fictional small-group Adriatic analogue-photography walking tour studio",
+    "audience": "Travelers who value thoughtful routes, craft photography and practical small-group guidance",
+    "goal": "Make the editorial identity recognizably photographic and turn interest into itinerary inquiries",
+    "real_world_cues": [
+      "35mm film edges, exposure contact sheets and route notebooks are creative references, not asserted client assets",
+      "Adriatic coast and historic streets are hypothetical setting inspiration, not a verified itinerary"
+    ],
+    "facts_verified": false
+  },
+  "target": {
+    "site_id": null,
+    "locale": null,
+    "theme_slug": null,
+    "plugin_version": "0.8.1",
+    "customer_role": null
+  },
+  "concepts": [
+    {
+      "name": "Contact Sheet",
+      "thesis": "Photographic selection as a travel story, where each frame carries an observed detail rather than promotional spectacle.",
+      "composition": "A staggered contact-sheet rhythm: one decisive large photograph, cropped detail frames and restrained editorial itinerary text.",
+      "typography": "Space Grotesk as concise UI/navigation typography and Newsreader for immersive short editorial introductions, pending deployment verification.",
+      "imagery": "Documentary-feeling coastal textures, architectural shadows, careful human scale and film contact-sheet crops, without faking actual destinations.",
+      "tradeoff": "Strong subject identity but requires careful image selection and accessible readable captions."
+    },
+    {
+      "name": "Route Atlas",
+      "thesis": "Quiet wayfinding inspired by field notebooks and analog travel maps, with route structure as the visual signature.",
+      "composition": "Wide cartographic whitespace, a disciplined grid of route stops, numbered itinerary sequence only when genuinely sequential.",
+      "typography": "Space Grotesk for utility labels and one editorial supporting serif, sized for translated copy.",
+      "imagery": "Architectural details, geographic orientation, close-up materials and contextual annotated photographs.",
+      "tradeoff": "Extremely scannable itinerary but less emotionally immersive than Contact Sheet."
+    }
+  ],
+  "selected_concept": 0,
+  "identity": {
+    "philosophy": "Let each view feel selected rather than decorated. The first frame establishes light, place and the spirit of discovery; details then reveal rhythm and human scale. Photographic crops act as a narrative, not as anonymous banners. A quiet indigo-and-salt palette supports the eye rather than competing for attention. Typography borrows the discipline of a route notebook while leaving real descriptions readable. The site should feel crafted for photographers traveling together, not like an interchangeable luxury travel template.",
+    "selection_rationale": "Contact Sheet connects composition, imagery and conversion goal to the stated photography-centered audience; Route Atlas remains a valid direction if operational itinerary scanning dominates.",
+    "tokens": {
+      "primary": "#263E53",
+      "on_primary": "#FFFFFF",
+      "accent": "#A8521F",
+      "surface": "#FAF8F2",
+      "surface_alt": "#E9EDE9",
+      "ink": "#182C3C",
+      "muted": "#53606A",
+      "line": "#C5CFCE",
+      "heading_font": "newsreader",
+      "body_font": "space-grotesk",
+      "heading_weight": 500,
+      "heading_tracking": -0.015,
+      "heading_transform": "none",
+      "radius": 2,
+      "button_radius": 2,
+      "button_transform": "none",
+      "shadow": "none",
+      "content_width": 760,
+      "wide_width": 1360,
+      "section_spacing": 1.15,
+      "heading_scale": 1
+    },
+    "fonts_verified": false,
+    "style_rules": [
+      "Use large decisive imagery and visibly varied section scale instead of repeating identical card rows",
+      "Use captions only where they add location, context or accessibility value; no decorative numbered labels",
+      "Keep meaningful copy and CTA labels as editable text, never embedded in a photo",
+      "Preserve strong spacing and image focal areas at narrow widths, with route details in a single readable column"
+    ],
+    "mobile_direction": "Crop the hero to the subject's central human-scale action; avoid placing essential overlay text on an uncontrolled photo area. Reflow the contact-sheet grid to one meaningful frame per row; preserve a visible itinerary CTA.",
+    "motion_policy": "Motion is user-driven where possible. Any gentle reveal must respect reduced-motion preferences and never hide content without JavaScript.",
+    "contrast": {
+      "status": "NOT_RUN",
+      "evidence": null
+    }
+  },
+  "page_story": [
+    {
+      "section": "Arrival frame",
+      "job": "Show what makes these trips different",
+      "content": "Illustrative headline and one primary itinerary inquiry CTA; wording must be approved by client",
+      "block_candidate": "core/cover or tfv/hero after real block/role verification",
+      "edit_owner": "Gutenberg heading/button attributes, Media Library image ID and ALT"
+    },
+    {
+      "section": "Seen on the walk",
+      "job": "Demonstrate photography viewpoint without false tour claims",
+      "content": "Three story-led image notes and accessible captions",
+      "block_candidate": "tfv/gallery after deployment verification or core/gallery",
+      "edit_owner": "Gutenberg gallery images, attachments and captions"
+    },
+    {
+      "section": "Route sequence",
+      "job": "Explain how a workshop-style journey unfolds",
+      "content": "A real client-provided itinerary sequence when available",
+      "block_candidate": "core/group/columns/list or validated TFV timeline",
+      "edit_owner": "Editable blocks or registered itinerary collection fields"
+    },
+    {
+      "section": "Inquiry",
+      "job": "Make a single clear next step available",
+      "content": "Client-approved inquiry link/form and honest availability wording",
+      "block_candidate": "core/buttons or verified tfv/inquiry-form",
+      "edit_owner": "Button text and URL or registered form editor controls"
+    }
+  ],
+  "asset_briefs": [
+    {
+      "slot": "Homepage immersive hero",
+      "purpose": "Convey photographers observing real craft moments, not generic postcard tourism",
+      "composition": "Eye-level coastal street with natural late-day directional shadows and one visible camera in use, documentary restraint; no fabricated client logo or location signage",
+      "focal_mobile": "Primary subject stays inside the central 45% of the frame; desktop negative space for independent editable text",
+      "source_status": "PROPOSED",
+      "source_rights": "Not licensed or generated. Client assets and shooting rights must be approved before production.",
+      "representation": "concept_visual",
+      "alt_guidance": "If later used as informative imagery, write localized ALT describing visible subjects and activity; mark decorative only when genuinely decorative.",
+      "attachment_id": null
+    },
+    {
+      "slot": "Photographic process detail",
+      "purpose": "Make craft tangible and build identity across sections",
+      "composition": "Close-up of hands reviewing blank photographic contact sheets or gear in diffuse window light; never imply specific real participants",
+      "focal_mobile": "Preserve hands and material detail on a vertical crop",
+      "source_status": "PROPOSED",
+      "source_rights": "No image has been sourced, generated or uploaded. Obtain license/consent first.",
+      "representation": "concept_visual",
+      "alt_guidance": "Describe the visible photographic process in the relevant page language without invented claims.",
+      "attachment_id": null
+    }
+  ],
+  "edit_map": [
+    {
+      "property": "Site palette and typography",
+      "wp_owner": "TFV Design tokens injected at theme layer and user WP Global Styles",
+      "customer_ui": "UNVERIFIED: TFV Studio > Design / Appearance > Editor > Styles, if role permits",
+      "role": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "property": "Hero text, heading and button link",
+      "wp_owner": "core or registered TFV block attributes",
+      "customer_ui": "UNVERIFIED: Gutenberg block canvas, link control and Inspector",
+      "role": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "property": "Photo assets, crop and ALT",
+      "wp_owner": "Per-site WordPress Media Library attachment IDs and block settings",
+      "customer_ui": "UNVERIFIED: Gutenberg Media replace/crop and ALT controls",
+      "role": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "property": "Itinerary sequence",
+      "wp_owner": "InnerBlocks or verified TFV collection fields",
+      "customer_ui": "UNVERIFIED: Block List View or approved collection editor",
+      "role": null,
+      "status": "UNVERIFIED"
+    },
+    {
+      "property": "Header/footer navigation",
+      "wp_owner": "WP template parts and wp_navigation",
+      "customer_ui": "UNVERIFIED: Site Editor for role with verified edit_theme_options",
+      "role": null,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "quality_gates": {
+    "originality": "NOT_RUN",
+    "brand_authority": "NOT_RUN",
+    "typography_support": "NOT_RUN",
+    "contrast": "NOT_RUN",
+    "responsive": "NOT_RUN",
+    "media_rights": "NOT_RUN",
+    "gutenberg_editability": "NOT_RUN",
+    "customer_role_roundtrip": "NOT_RUN",
+    "portability": "NOT_RUN"
+  },
+  "approval": {
+    "state": "NOT_GRANTED",
+    "evidence": null
+  },
+  "unresolved": [
+    "Fictional brief only; no actual client brand identity or ownership approved",
+    "No exact WordPress site/blog ID, actual role, active theme, deployed plugin or user overrides verified",
+    "Font keys observed in repository source but not registered/installed/loaded on a target WordPress environment",
+    "No imagery generated, sourced, licensed, attached or uploaded and no visual screenshots produced",
+    "No measured contrast, mobile/responsive or customer-role edit/save/reopen tests run",
+    "Separate approval required before any live publishing or WordPress writes"
+  ],
+  "verification": {
+    "site_id": null,
+    "customer_role": null,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null,
+    "visual_evidence_refs": [],
+    "evidence_refs": []
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fures.tech/schemas/tfv-block-theme-architect-handoff-v1.json",
+  "title": "TFV Block Theme Architect: Agent Handoff v0.1.0",
+  "description": "Strict proposal/evidence record for AI agents. NOT a TFV Site Blueprint and NOT executable or permission-granting.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "status",
+    "target",
+    "design",
+    "ownership",
+    "edit_map",
+    "validation",
+    "approval",
+    "unresolved",
+    "verification"
+  ],
+  "properties": {
+    "skill": {
+      "const": "tfv-block-theme-architect@0.1.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROPOSAL_ONLY",
+        "STAGING_VALIDATED",
+        "LIVE_VALIDATED"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "site_id",
+        "locale",
+        "theme_slug",
+        "wp_version",
+        "customer_role",
+        "capabilities",
+        "revision"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "locale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "BCP 47 or WP locale from verified site context, not guessed"
+        },
+        "theme_slug": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Verified active theme slug"
+        },
+        "wp_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Verified WP version"
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Role with actual tested permissions, not a presumed Editor privilege"
+        },
+        "capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Expected revision/hash for approved writes; null if unknown"
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_direction",
+        "proposed_tokens",
+        "font_keys_verified"
+      ],
+      "properties": {
+        "visual_direction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Original brand-specific creative rationale"
+        },
+        "proposed_tokens": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "on_primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "surface_alt": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "ink": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "line": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "heading_font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "body_font": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "heading_weight": {
+              "type": "number",
+              "minimum": 300,
+              "maximum": 800
+            },
+            "heading_tracking": {
+              "type": "number",
+              "minimum": -0.06,
+              "maximum": 0.12
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 40
+            },
+            "button_radius": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "content_width": {
+              "type": "number",
+              "minimum": 520,
+              "maximum": 960
+            },
+            "wide_width": {
+              "type": "number",
+              "minimum": 960,
+              "maximum": 1680
+            },
+            "section_spacing": {
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.6
+            },
+            "heading_scale": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.3
+            },
+            "heading_transform": {
+              "type": "string",
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "button_transform": {
+              "type": "string",
+              "enum": [
+                "none",
+                "uppercase"
+              ]
+            },
+            "shadow": {
+              "type": "string",
+              "enum": [
+                "none",
+                "soft",
+                "lifted"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1,
+          "description": "Suggested TFV Design_System token inputs. May be unverified; never blindly apply."
+        },
+        "font_keys_verified": {
+          "type": "boolean",
+          "description": "True only after confirming both font keys in site's TFV font list"
+        }
+      }
+    },
+    "ownership": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "property",
+          "layer",
+          "object_id",
+          "user_override_wins"
+        ],
+        "properties": {
+          "property": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Theme or site-level property"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "tfv_theme_preset",
+              "wp_global_styles_user",
+              "block_attribute",
+              "wp_template_part",
+              "wp_navigation",
+              "theme_file_draft"
+            ]
+          },
+          "object_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "WP ID or named field, null if unknown"
+          },
+          "user_override_wins": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "edit_map": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "property",
+          "ui_path",
+          "required_capability",
+          "test",
+          "evidence"
+        ],
+        "properties": {
+          "property": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the customer wants to edit"
+          },
+          "ui_path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Actual UI route, or explicitly UNVERIFIED: ..."
+          },
+          "required_capability": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Actual WordPress capability, null if unknown"
+          },
+          "test": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Verifiable record or null when NOT_RUN"
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "theme_json_schema",
+        "customer_edit",
+        "style_override_precedence",
+        "responsive_accessibility",
+        "portability",
+        "multisite_safety",
+        "rollback"
+      ],
+      "properties": {
+        "theme_json_schema": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "customer_edit": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "style_override_precedence": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "responsive_accessibility": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "portability": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "multisite_safety": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "rollback": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "NOT_GRANTED",
+            "GRANTED"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Exact human approval record for targeted write. null if not granted."
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence envelope. Nulls/empty arrays are mandatory until an actual authorized customer-role staging or production verification exists. A schema checks presence, not authenticity.",
+      "required": [
+        "site_id",
+        "customer_role",
+        "test_run_id",
+        "editor_roundtrip_evidence",
+        "visual_evidence_refs",
+        "evidence_refs"
+      ],
+      "properties": {
+        "site_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "customer_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "editor_roundtrip_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visual_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "LIVE_VALIDATED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "customer_edit": {
+                "const": "PASS"
+              },
+              "style_override_precedence": {
+                "const": "PASS"
+              },
+              "responsive_accessibility": {
+                "const": "PASS"
+              },
+              "multisite_safety": {
+                "const": "PASS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "STAGING_VALIDATED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "customer_edit": {
+                "const": "PASS"
+              },
+              "style_override_precedence": {
+                "const": "PASS"
+              },
+              "responsive_accessibility": {
+                "const": "PASS"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "GRANTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "STAGING_VALIDATED",
+              "LIVE_VALIDATED"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "verification": {
+            "properties": {
+              "site_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "customer_role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "test_run_id": {
+                "type": "string",
+                "minLength": 3
+              },
+              "editor_roundtrip_evidence": {
+                "type": "string",
+                "minLength": 5
+              },
+              "visual_evidence_refs": {
+                "minItems": 1
+              },
+              "evidence_refs": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
