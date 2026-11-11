@@ -11,4 +11,4 @@
 - One MCP connection: Easy MCP AI. Connect to it through its public hooks; do not patch or fork its files and do not add a second MCP server.
 - Every Nexus module must be switchable (`TFV\Nexus\Modules`) and must stay off, with a reason, when its dependency is missing.
 - Third-party code: download, audit (licence compatible with GPL-2.0-or-later, security, dependencies, maintenance), adapt, test, then record it in `docs/INTEGRATIONS.md` and `plugins/tfv-nexus/THIRD-PARTY-NOTICES.md`. Do not integrate code that fails the licence or security check.
-- Before you report work on `plugins/tfv-nexus`: run `tests/run.php` (single site and Multisite), `tests/mcp.mjs`, the Studio PHP tests with Nexus active and PHPCS, and report the real results.
+- Before you report work on `plugins/tfv-nexus`: run `tests/run.php` (single site and Multisite), `tests/mcp.mjs`, the editor validation (`tests/editor-markup.php` + `tests/editor.mjs`), the Studio PHP tests with Nexus active and PHPCS, and report the real results.

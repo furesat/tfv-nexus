@@ -1,6 +1,6 @@
 # TFV Nexus – Birleşik Plan
 
-Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 kodu bu dalda) · Dal: `claude/serene-cannon-vigem4`
+Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; Faz 2'nin ilk kısmı bu dalda, eklenti 0.4.0) · Dal: `claude/serene-cannon-vigem4`
 
 Bu belge yol haritasıdır. Hangi dış projenin hangi kodu alındığı, denetim sonucu ve durumu
 [`INTEGRATIONS.md`](INTEGRATIONS.md) dosyasında tutulur.
@@ -53,7 +53,7 @@ Kararlar:
 ### Faz 0 – Envanter ve araştırma (tamam)
 İki repo, Easy MCP AI 2.4.1 kaynağı ve dış projeler incelendi; sonuçlar `INTEGRATIONS.md` içinde.
 
-### Faz 1 – Nexus çekirdeği ve Easy MCP köprüsü (bu dalda kodlandı)
+### Faz 1 – Nexus çekirdeği ve Easy MCP köprüsü (tamam, PR #4 ile `main`'de)
 | İş | Modül | Durum |
 |---|---|---|
 | Eklenti iskeleti, modül anahtarları, yönetim ekranı | çekirdek | kodlandı |
@@ -64,12 +64,17 @@ Kararlar:
 | `get-status`, `lint-content`, `get-guard-report` yetenekleri | çekirdek | kodlandı |
 | Gerçek WordPress üzerinde test (tek site + Multisite) | tests | sonuçlar `docs/testing/` altında |
 
-### Faz 2 – Blok düzenlemede derinlik (sıradaki)
-- Block MCP'den: tek revizyonda toplu güncelleme (`update_blocks`), kalıcı blok referansları, desen ekleme/oluşturma, kullanım analizi.
-- Şablon ve şablon parçaları için aynı ağaç işlemleri (header, footer, arşiv, tekil, 404, arama).
-- WordPress 7.x özellikleri: yerleşik cihaz görünürlüğü, pattern overrides ve `contentOnly` ile **müşteri modu**
-  (düzen kilitli, içerik serbest; müşteri isterse kilidi açar), Breadcrumbs / Icon / Tabs çekirdek blokları.
-- Denetime yeni kurallar: blok başına özel CSS alanı, kilitli ama gerekçesiz bloklar.
+### Faz 2 – Blok düzenlemede derinlik (sürüyor)
+| İş | Durum |
+|---|---|
+| Tek revizyonda toplu işlem (`ops`, en çok 50, ya hep ya hiç) | tamam (0.4.0) |
+| Tema dosyasındaki header/footer/şablonlara kimlik veren `customize-template`; aynı ağaç işlemleri şablon parçalarında | tamam (0.4.0) |
+| Çıktının gerçek blok düzenleyicide doğrulanması (tarayıcı testi) | tamam (0.4.0) |
+| Kalıcı blok referansları (yol yerine ref ile adresleme) | sırada |
+| Desen ekleme/oluşturma (çekirdek ve tema desenleri), kullanım analizi | sırada |
+| Müşteri modu: pattern overrides ve `contentOnly` ile düzen kilitli, içerik serbest; müşteri isterse kilidi açar | sırada – ürün kararı gerekir |
+| Denetime yeni kurallar: adsız bölümler (List View etiketi), gerekçesiz kilitler | sırada |
+| WordPress 7.x çekirdek blokları (Breadcrumbs, Icon, Tabs) için dönüştürme | sırada |
 
 ### Faz 3 – Tek paket
 - Studio'nun etkin kodu `plugins/tfv-nexus/modules/studio/` altına taşınır (bugünkü `sources/` anlık görüntüsünden `git mv`);

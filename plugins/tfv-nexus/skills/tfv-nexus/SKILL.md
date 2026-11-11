@@ -18,7 +18,8 @@ This site is built by AI agents and then handed to a customer who edits it in th
 3. `wp_ability_tfv_studio_get_site_context` – blocks, patterns, collections, active design and content rules of this site.
 4. Build and edit:
    - Pages and sections: the `wp_ability_tfv_studio_*` tools (create-page, insert-section, update-block, design tokens, presets, theme parts).
-   - Structure (move, wrap, unwrap, duplicate, replace, remove a block; also in templates and template parts): `wp_ability_tfv_nexus_edit_block_tree`. Run it with `dry_run: true` first, then for real with `if_match`.
+   - Structure (move, wrap, unwrap, duplicate, replace, remove a block): `wp_ability_tfv_nexus_edit_block_tree`. Run it with `dry_run: true` first, then for real with `if_match`. Send several changes to one page as `ops: [...]` so they are saved as one revision or not at all.
+   - Header, footer and templates that still come from the theme: `wp_ability_tfv_nexus_customize_template` gives them a post ID (the same copy the Site Editor saves; nothing changes on the site), then edit them like a page.
    - General tools (`wp_update_post`, `wp_update_post_blocks`, `wp_update_template` …) only when no TFV tool does the job. Check the markup with `wp_ability_tfv_nexus_lint_content` before you send it.
 5. `wp_ability_tfv_studio_audit_editability` on every page you changed. Fix the findings and run it again until the score is 100.
 6. `wp_ability_tfv_nexus_get_guard_report` – no page you wrote to may be left below 100 without a reason.

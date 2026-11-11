@@ -98,7 +98,7 @@ Modules::save( array_keys( Modules::all() ) );
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
 if ( function_exists( 'wp_get_ability' ) ) {
-	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree' ) as $name ) {
+	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template' ) as $name ) {
 		T::ok( null !== wp_get_ability( 'tfv-nexus/' . $name ), "tfv-nexus/$name is registered" );
 	}
 	$status = wp_get_ability( 'tfv-nexus/get-status' )->execute();
@@ -266,6 +266,85 @@ if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_regist
 $bound = T::page( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"x"}}}}} --><p>v</p><!-- /wp:paragraph -->' );
 $pages[] = $bound;
 T::code( 'bound_attribute', $run( array( 'post_id' => $bound, 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'content' => 'overwrite' ) ) ), 'a bound attribute is protected' );
+
+// Templates that still live in theme files.
+if ( wp_is_block_theme() && get_block_template( get_stylesheet() . '//header', 'wp_template_part' ) ) {
+	$tid      = get_stylesheet() . '//header';
+	$existing = get_block_template( $tid, 'wp_template_part' );
+	if ( ! $existing->wp_id ) {
+		$file_content = $existing->content;
+		$made         = Abilities::run( 'customize-template', array( 'template' => 'header' ) );
+		T::ok( is_array( $made ) && $made['created'] && $made['post_id'] > 0, 'customize-template saves the editable copy of the header' );
+		$now = get_block_template( $tid, 'wp_template_part' );
+		T::same( 'custom', $now->source, 'WordPress now serves the saved copy' );
+		T::same( $file_content, $now->content, 'the copy has the content of the theme file' );
+		T::same( 'header', $now->area, 'the template part keeps its area' );
+		$again = Abilities::run( 'customize-template', array( 'template' => $tid ) );
+		T::ok( is_array( $again ) && ! $again['created'] && $again['post_id'] === $made['post_id'], 'a second call returns the same copy' );
+		$top         = static function ( $markup ) {
+			return count( ( new \TFV\Nexus\Blocks\Block_Store( new \TFV\Nexus\Blocks\Block_Policy(), new \TFV\Nexus\Blocks\Block_Safety() ) )->parse_blocks( $markup ) );
+		};
+		$tree_before = $top( $now->content );
+		$named       = $run( array( 'post_id' => $made['post_id'], 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'metadata' => array( 'name' => 'Site header' ) ) ) );
+		T::ok( is_array( $named ) && $named['changed'], 'edit-block-tree works on the template part' );
+		T::ok( false !== strpos( get_block_template( $tid, 'wp_template_part' )->content, '"name":"Site header"' ), 'the change is served as the header' );
+		T::same( $tree_before, $top( get_post( $made['post_id'] )->post_content ), 'the header keeps its top-level blocks' );
+		T::user( 'editor' );
+		T::ok( ! Abilities::can( 'customize-template', array( 'template' => 'header' ) ), 'an editor cannot customize templates' );
+		T::ok( ! Abilities::can( 'edit-block-tree', array( 'post_id' => $made['post_id'] ) ), 'an editor cannot edit a template part' );
+		T::user( 'administrator' );
+		wp_delete_post( $made['post_id'], true );
+		T::same( 'theme', get_block_template( $tid, 'wp_template_part' )->source, 'deleting the copy restores the theme file' );
+	} else {
+		echo "  (header already customized on this site: template test skipped)\n";
+	}
+	T::code( 'template_not_found', Abilities::run( 'customize-template', array( 'template' => 'no-such-part' ) ), 'an unknown template is refused' );
+	T::code( 'invalid_template', Abilities::run( 'customize-template', array( 'template' => '../etc/passwd' ) ), 'a malformed template ID is refused' );
+}
+
+// Several operations, one revision.
+$pages[] = $batch_page = T::page( $content );
+$revisions = static function ( $post_id ) {
+	return count( wp_get_post_revisions( $post_id ) );
+};
+$rev_before = $revisions( $batch_page );
+$batch      = $run(
+	array(
+		'post_id' => $batch_page,
+		'ops'     => array(
+			array( 'op' => 'duplicate', 'path' => '1' ),
+			array( 'op' => 'move', 'path' => '2', 'destination' => '0.0' ),
+			array( 'op' => 'update-html', 'path' => '0.0', 'innerHTML' => '<p>Moved copy</p>' ),
+			array( 'op' => 'wrap-in-group', 'path' => '1' ),
+		),
+	)
+);
+T::ok( is_array( $batch ) && 4 === count( $batch['results'] ) && true === $batch['changed'], 'a batch of four operations succeeds' );
+T::same( $rev_before + 1, $revisions( $batch_page ), 'the batch is saved as one revision' );
+T::same( array( array( 'core/group' => array( 'core/paragraph', 'core/heading', 'core/paragraph' ) ), array( 'core/group' => array( 'core/paragraph' ) ) ), $names( $batch_page ), 'later operations see the result of earlier ones' );
+T::ok( false !== strpos( get_post( $batch_page )->post_content, '<p>Moved copy</p>' ) && $roundtrip( $batch_page ), 'batch markup is stored and round-trips' );
+$kept   = get_post( $batch_page )->post_content;
+$failed = $run(
+	array(
+		'post_id' => $batch_page,
+		'ops'     => array(
+			array( 'op' => 'remove-block', 'path' => '1' ),
+			array( 'op' => 'insert-child', 'path' => '0', 'block' => array( 'name' => 'core/html', 'innerHTML' => '<i>x</i>' ) ),
+		),
+	)
+);
+T::code( 'legacy_block', $failed, 'a batch with one bad operation fails' );
+T::same( 1, is_wp_error( $failed ) ? $failed->get_error_data()['failed_op'] : null, 'the error names the failing operation' );
+T::same( $kept, get_post( $batch_page )->post_content, 'a failed batch saves nothing, not even the operations before the bad one' );
+$dry_batch = $run( array( 'post_id' => $batch_page, 'dry_run' => true, 'ops' => array( array( 'op' => 'remove-block', 'path' => '1' ), array( 'op' => 'duplicate', 'path' => '0' ) ) ) );
+T::ok( is_array( $dry_batch ) && $dry_batch['dry_run'] && false === $dry_batch['changed'], 'a batch dry run validates' );
+T::same( $kept, get_post( $batch_page )->post_content, 'a batch dry run writes nothing' );
+T::code( 'empty_batch', $run( array( 'post_id' => $batch_page, 'ops' => array() ) ), 'an empty batch is refused' );
+T::code( 'batch_too_large', $run( array( 'post_id' => $batch_page, 'ops' => array_fill( 0, 51, array( 'op' => 'duplicate', 'path' => '0' ) ) ) ), 'more than 50 operations are refused' );
+$noop = $run( array( 'post_id' => $batch_page, 'ops' => array( array( 'op' => 'wrap-in-group', 'path' => '0' ), array( 'op' => 'unwrap-group', 'path' => '0' ) ) ) );
+T::ok( is_array( $noop ), 'wrap then unwrap succeeds' );
+$classic = $run( array( 'post_id' => $batch_page, 'op' => 'replace-block', 'path' => '0', 'block' => array( 'name' => 'core/freeform', 'innerHTML' => '<p>classic text</p>' ) ) );
+T::code( 'legacy_block', $classic, 'a Classic block is refused' );
 
 T::user( 'subscriber' );
 T::ok( ! Abilities::can( 'edit-block-tree', array( 'post_id' => $page ) ), 'a subscriber cannot edit the tree' );
