@@ -5,7 +5,7 @@ SOURCE_REPO="furesat/tfv-dynamic-studio"
 DEST_REPO="furesat/tfv-nexus"
 SOURCE_COMMIT="dacc3ece16de344fe91baf8bae7867174e3c5a36"
 EXPECTED_TREE="6aadf3fbadbd2d054485483acc1305f12cd90900"
-DEST_BRANCH="migration/full-studio-snapshot"
+DEST_BRANCH="migration/complete-pr37-snapshot"
 SNAPSHOT_PATH="sources/tfv-dynamic-studio"
 for cmd in gh git tar mktemp; do
   command -v "$cmd" >/dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
