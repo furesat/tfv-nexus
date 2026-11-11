@@ -14,7 +14,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | TFV Dynamic Studio | 0.10.0 | GPL-2.0-or-later | Tasarım motoru; Nexus sınıflarını ve yeteneklerini çağırır | entegre, testli |
 | GravityKit **Block MCP** (WordPress eklentisi) | `174acf0`, 2026-11-08 | GPL-2.0-or-later (eklenti), MIT (TS sunucusu) | Blok ağacı motoru ve güvenlik denetimi **kod olarak alındı** | entegre, testli |
 | WordPress **MCP Adapter** | `40d60aa`, 2026-11-11 | GPL-2.0-or-later | Kod alınmadı; yetenekler onunla uyumlu işaretlenir (`meta.mcp.public`) | uyumluluk, Faz 3'te doğrulanacak |
-| WordPress **AI** eklentisi | `2b5d34f`, 2026-11-11 | GPL-2.0-or-later | Sırada: alt metin üretimi ve kapsayıcı etiketleri (List View adları) | Faz 2/4 adayı |
+| WordPress **AI** eklentisi | `2b5d34f`, 2026-11-11 | GPL-2.0-or-later | Kapsayıcı etiketi fikri `name-sections` olarak uygulandı (kod alınmadı); alt metin üretimi sırada | kısmen, Faz 4 adayı |
 | EMCP Tools (`msrbuilds/elementor-mcp`) | `1b67877`, 2026-11-09 | GPL-2.0 (ücretsiz çekirdek) | Alınmadı (aşağıda) | reddedildi |
 | InstaWP `mcp-wp` | `bd8073a`, 2026-09-10 | GPL-3.0-or-later | Alınmadı (aşağıda) | reddedildi |
 | Automattic `wordpress-mcp` | arşivlendi | – | Alınmadı: yerini MCP Adapter aldı | reddedildi |
@@ -61,7 +61,8 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
   - Hız sınırı Easy MCP AI'a bırakıldı (her araç çağrısını zaten sınırlar).
   - Toplu güncelleme Block MCP'nin `update_blocks_batch` yöntemiyle (yalnız öznitelik/HTML güncellemesi) değil, aynı mutator üzerinden yapılır: dokuz işlemin hepsi tek revizyonda birleştirilebilir (0.4.0).
 - Alınan kodda bulunan ve düzeltilen hata: `wrap-in-group`, çekirdek bloklar için `wp-block-core-group` sınıfı yazıyordu; blok düzenleyici bunu geçersiz sayıyor. `wp-block-group` olarak düzeltildi (tarayıcı testi yakaladı).
-- Sıradaki adaylar: ref'ler, `insert_pattern` / `create_pattern`, `Block_Inventory` (kullanım analizi).
+- 0.5.0: `Block_Writer::insert_pattern()` mantığı `Page_Tools::insert_pattern()` içine alındı (kayıtlı desen veya senkron desen kimliği, senkron için `core/block` referansı). Farklar: desenin içindeki bloklar blok politikasından geçer (Custom HTML/Classic içeren desen reddedilir), kayıt tek revizyon ve `if_match` ile yapılır.
+- Sıradaki adaylar: ref'ler, `create_pattern`, `Block_Inventory` (kullanım analizi).
 
 ## WordPress MCP Adapter
 
@@ -73,6 +74,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 
 - Depo: https://github.com/WordPress/ai · GPL-2.0-or-later.
 - İşe yarayan parçalar: görsel alt metni üretimi (teslim kuralımız: her görselde sayfa dilinde alt metin), kapsayıcı bloklara List View etiketi üretimi (müşteri düzenleyicide bölümleri adıyla görür), WebMCP (ajanın düzenleyicide görünür çalışması).
+- 0.5.0: kapsayıcı etiketi fikri `name-sections` olarak uygulandı; kod alınmadı, ad bölümün kendi başlığından türetilir (AI sağlayıcısı gerekmez).
 - Bunlar WordPress AI Client ve yapılandırılmış bir sağlayıcı anahtarı ister; MCP üzerinden çalışan ajan bu metinleri kendisi yazabildiği için ilk fazda alınmadı. Faz 4'teki "müşteri asistanı" için aday.
 
 ## Reddedilenler

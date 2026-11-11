@@ -80,7 +80,7 @@ do {
 	cursor = page.result?.nextCursor;
 } while ( cursor );
 const names = tools.map( ( t ) => t.name );
-for ( const tool of [ 'wp_ability_tfv_nexus_customize_template', 'wp_ability_tfv_nexus_get_status', 'wp_ability_tfv_nexus_lint_content', 'wp_ability_tfv_nexus_get_guard_report', 'wp_ability_tfv_nexus_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
+for ( const tool of [ 'wp_ability_tfv_nexus_insert_pattern', 'wp_ability_tfv_nexus_name_sections', 'wp_ability_tfv_nexus_customize_template', 'wp_ability_tfv_nexus_get_status', 'wp_ability_tfv_nexus_lint_content', 'wp_ability_tfv_nexus_get_guard_report', 'wp_ability_tfv_nexus_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
 	check( `tool ${ tool } is listed`, names.includes( tool ), `${ names.length } tools` );
 }
 
@@ -121,6 +121,11 @@ const badBatch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
 	ops: [ { op: 'remove-block', path: '2' }, { op: 'duplicate', path: '9' } ],
 } );
 check( 'a batch with a bad operation is refused as a whole', ! badBatch.ok || /Operation 1/.test( badBatch.text ), badBatch.text );
+
+const sections = await call( 'wp_ability_tfv_nexus_name_sections', { post_id: PAGE } );
+check( 'name-sections names the wrapped heading section', sections.ok && /"name":\s*"A"/.test( sections.text ), sections.text );
+const noPattern = await call( 'wp_ability_tfv_nexus_insert_pattern', { post_id: PAGE, pattern: 'nexus/does-not-exist' } );
+check( 'insert-pattern refuses an unknown pattern', ! noPattern.ok || /not registered/.test( noPattern.text ), noPattern.text );
 
 const blocks = await call( 'wp_get_page', { page_id: PAGE } );
 check( 'Easy MCP AI reads the changed tree', blocks.ok && blocks.text.includes( 'wp:group' ) && blocks.text.includes( 'Second copy' ), blocks.text );

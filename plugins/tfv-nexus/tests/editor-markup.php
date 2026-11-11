@@ -56,6 +56,25 @@ $cases = array(
 );
 
 $out = array();
+$extra = static function ( $name, $ability, $input, $content ) use ( &$out ) {
+	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Nexus editor case', 'post_content' => $content ) );
+	$result = TFV\Nexus\Abilities::run( $ability, array( 'post_id' => $id ) + $input );
+	$out[ $name ] = is_wp_error( $result ) ? 'ERROR: ' . $result->get_error_message() : get_post( $id )->post_content;
+	wp_delete_post( $id, true );
+};
+$theme_pattern = '';
+foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $registered ) {
+	if ( 0 === strpos( $registered['name'], get_stylesheet() . '/' ) && false === strpos( $registered['content'], 'wp:html' ) && false !== strpos( $registered['content'], 'wp:heading' ) ) {
+		$theme_pattern = $registered['name'];
+		break;
+	}
+}
+if ( $theme_pattern ) {
+	$extra( 'insert theme pattern ' . $theme_pattern, 'insert-pattern', array( 'pattern' => $theme_pattern, 'position' => 1 ), $base );
+	$extra( 'name sections after theme pattern', 'name-sections', array(), $base . "\n\n" . WP_Block_Patterns_Registry::get_instance()->get_registered( $theme_pattern )['content'] );
+}
+$extra( 'name sections', 'name-sections', array(), $base );
+$extra( 'name TFV hero', 'name-sections', array(), '<!-- wp:tfv/hero {"heading":"Welcome to the coast"} /-->' . "\n\n" . $base );
 foreach ( $cases as $name => $ops ) {
 	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Nexus editor case', 'post_content' => $base ) );
 	$result = TFV\Nexus\Abilities::run( 'edit-block-tree', array( 'post_id' => $id, 'ops' => $ops ) );
