@@ -98,7 +98,7 @@ Modules::save( array_keys( Modules::all() ) );
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
 if ( function_exists( 'wp_get_ability' ) ) {
-	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template' ) as $name ) {
+	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections' ) as $name ) {
 		T::ok( null !== wp_get_ability( 'tfv-nexus/' . $name ), "tfv-nexus/$name is registered" );
 	}
 	$status = wp_get_ability( 'tfv-nexus/get-status' )->execute();
@@ -266,6 +266,61 @@ if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_regist
 $bound = T::page( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"x"}}}}} --><p>v</p><!-- /wp:paragraph -->' );
 $pages[] = $bound;
 T::code( 'bound_attribute', $run( array( 'post_id' => $bound, 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'content' => 'overwrite' ) ) ), 'a bound attribute is protected' );
+
+// Patterns.
+register_block_pattern( 'nexus-test/good', array( 'title' => 'Nexus good', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Pattern title</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Pattern text</p>\n<!-- /wp:paragraph -->" ) );
+register_block_pattern( 'nexus-test/raw', array( 'title' => 'Nexus raw', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:html -->\n<div>raw</div>\n<!-- /wp:html --></div>\n<!-- /wp:group -->" ) );
+$pat = static function ( $input ) {
+	return Abilities::run( 'insert-pattern', $input );
+};
+$pages[] = $pat_page = T::page( $content );
+$dry_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'dry_run' => true ) );
+T::ok( is_array( $dry_pat ) && $dry_pat['dry_run'] && $content === get_post( $pat_page )->post_content, 'insert-pattern dry run writes nothing' );
+$ins_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'position' => 1 ) );
+T::ok( is_array( $ins_pat ) && 2 === $ins_pat['inserted']['blocks'] && '1' === $ins_pat['inserted']['path'], 'a registered pattern is inserted at the position' );
+T::same( array( array( 'core/group' => array( 'core/heading', 'core/paragraph' ) ), array( 'core/group' => array( 'core/heading' ) ), 'core/paragraph', 'core/paragraph' ), $names( $pat_page ), 'the pattern blocks sit between the existing blocks' );
+T::ok( $roundtrip( $pat_page ), 'markup after insert-pattern round-trips' );
+T::code( 'legacy_block', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/raw' ) ), 'a pattern with Custom HTML is refused' );
+T::code( 'pattern_not_found', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/none' ) ), 'an unknown pattern is refused' );
+T::code( 'invalid_position', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'position' => 'middle' ) ), 'a bad position is refused' );
+T::code( 'stale_revision', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'if_match' => 1 ) ), 'insert-pattern honours if_match' );
+$synced_id = wp_insert_post( array( 'post_type' => 'wp_block', 'post_status' => 'publish', 'post_title' => 'Nexus synced', 'post_content' => "<!-- wp:paragraph -->\n<p>Synced text</p>\n<!-- /wp:paragraph -->" ) );
+$pages[]   = $synced_id;
+$ref       = $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $synced_id, 'position' => 'start' ) );
+T::ok( is_array( $ref ) && $ref['inserted']['synced'], 'a synced pattern is inserted as a reference' );
+T::ok( 0 === strpos( get_post( $pat_page )->post_content, '<!-- wp:block {"ref":' . $synced_id . '} /-->' ), 'the reference block is first' );
+$copy = $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $synced_id, 'synced' => false ) );
+T::ok( is_array( $copy ) && ! $copy['inserted']['synced'] && false !== strpos( get_post( $pat_page )->post_content, '<p>Synced text</p>' ), 'synced:false inserts an editable copy' );
+T::code( 'pattern_not_found', $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $pat_page ) ), 'a page ID is not a synced pattern' );
+unregister_block_pattern( 'nexus-test/good' );
+unregister_block_pattern( 'nexus-test/raw' );
+
+// Section names for the List View.
+$sections = "<!-- wp:group {\"metadata\":{\"name\":\"Kept name\"}} -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">First</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Our <em>rooms</em> &amp; suites</h3>\n<!-- /wp:heading --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Our rooms &amp; suites</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:paragraph -->\n<p>No heading here</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Lone paragraph</p>\n<!-- /wp:paragraph -->";
+$pages[]  = $sec_page = T::page( $sections );
+$dry_sec  = Abilities::run( 'name-sections', array( 'post_id' => $sec_page, 'dry_run' => true ) );
+T::ok( is_array( $dry_sec ) && 2 === count( $dry_sec['named'] ) && $sections === get_post( $sec_page )->post_content, 'name-sections dry run reports and writes nothing' );
+$sec = Abilities::run( 'name-sections', array( 'post_id' => $sec_page ) );
+T::same( array( 'Our rooms + suites', 'Our rooms + suites 2' ), wp_list_pluck( $sec['named'], 'name' ), 'names come from the first heading inside, as plain text, and are unique' );
+T::same( array( 'Kept name' ), wp_list_pluck( $sec['already_named'], 'name' ), 'an existing name is kept' );
+T::same( array( '3' ), wp_list_pluck( $sec['skipped'], 'path' ), 'a section without a heading is reported, a lone paragraph is not' );
+$sec_tree = parse_blocks( get_post( $sec_page )->post_content );
+T::same( 'Our rooms + suites', $sec_tree[2]['attrs']['metadata']['name'], 'the name is stored on the block' );
+T::same( wp_strip_all_tags( do_blocks( $sections ) ), wp_strip_all_tags( do_blocks( get_post( $sec_page )->post_content ) ), 'what a visitor sees is unchanged' );
+T::ok( $roundtrip( $sec_page ), 'markup after name-sections round-trips' );
+$again_sec = Abilities::run( 'name-sections', array( 'post_id' => $sec_page ) );
+T::ok( is_array( $again_sec ) && false === $again_sec['changed'] && array() === $again_sec['named'], 'a second run changes nothing' );
+$over = Abilities::run( 'name-sections', array( 'post_id' => $sec_page, 'overwrite' => true ) );
+T::same( 'First', $over['named'][0]['name'], 'overwrite replaces an existing name' );
+if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ) ) {
+	$pages[] = $hero_page = T::page( '<!-- wp:tfv/hero {"heading":"Welcome to the coast"} /-->' );
+	$hero_named = Abilities::run( 'name-sections', array( 'post_id' => $hero_page ) );
+	T::same( array( 'Welcome to the coast' ), wp_list_pluck( $hero_named['named'], 'name' ), 'a TFV block is named from its heading attribute' );
+	T::ok( false !== strpos( do_blocks( get_post( $hero_page )->post_content ), 'Welcome to the coast' ), 'the named TFV block still renders' );
+}
+T::user( 'subscriber' );
+T::ok( ! Abilities::can( 'insert-pattern', array( 'post_id' => $pat_page ) ) && ! Abilities::can( 'name-sections', array( 'post_id' => $sec_page ) ), 'a subscriber can use neither tool' );
+T::user( 'administrator' );
 
 // Templates that still live in theme files.
 if ( wp_is_block_theme() && get_block_template( get_stylesheet() . '//header', 'wp_template_part' ) ) {

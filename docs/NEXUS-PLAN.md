@@ -1,6 +1,6 @@
 # TFV Nexus – Birleşik Plan
 
-Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; Faz 2'nin ilk kısmı bu dalda, eklenti 0.4.0) · Dal: `claude/serene-cannon-vigem4`
+Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.4.0 `main`'de; 0.5.0 bu dalda) · Dal: `claude/serene-cannon-vigem4`
 
 Bu belge yol haritasıdır. Hangi dış projenin hangi kodu alındığı, denetim sonucu ve durumu
 [`INTEGRATIONS.md`](INTEGRATIONS.md) dosyasında tutulur.
@@ -71,9 +71,12 @@ Kararlar:
 | Tema dosyasındaki header/footer/şablonlara kimlik veren `customize-template`; aynı ağaç işlemleri şablon parçalarında | tamam (0.4.0) |
 | Çıktının gerçek blok düzenleyicide doğrulanması (tarayıcı testi) | tamam (0.4.0) |
 | Kalıcı blok referansları (yol yerine ref ile adresleme) | sırada |
-| Desen ekleme/oluşturma (çekirdek ve tema desenleri), kullanım analizi | sırada |
+| Desen ekleme: çekirdek, tema, eklenti ve senkron desenler (`insert-pattern`) | tamam (0.5.0) |
+| Bölümlere List View adı (`name-sections`) | tamam (0.5.0) |
+| Kurulabilir ZIP derlemesi (`scripts/build-nexus-zip.sh`) | tamam (0.5.0) |
+| Desen oluşturma, kullanım analizi | sırada |
 | Müşteri modu: pattern overrides ve `contentOnly` ile düzen kilitli, içerik serbest; müşteri isterse kilidi açar | sırada – ürün kararı gerekir |
-| Denetime yeni kurallar: adsız bölümler (List View etiketi), gerekçesiz kilitler | sırada |
+| Denetime yeni kural: gerekçesiz kilitler | sırada |
 | WordPress 7.x çekirdek blokları (Breadcrumbs, Icon, Tabs) için dönüştürme | sırada |
 
 ### Faz 3 – Tek paket

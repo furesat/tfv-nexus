@@ -12,6 +12,7 @@ use TFV\Nexus\Blocks\Block_Mutator;
 use TFV\Nexus\Blocks\Block_Policy;
 use TFV\Nexus\Blocks\Block_Safety;
 use TFV\Nexus\Blocks\Block_Store;
+use TFV\Nexus\Blocks\Page_Tools;
 use TFV\Nexus\Guard\Content_Lint;
 use TFV\Nexus\Guard\Editability_Guard;
 
@@ -156,6 +157,44 @@ final class Abilities {
 				),
 				'required'    => array( 'template' ),
 			);
+			$defs['insert-pattern']     = array(
+				'label'       => __( 'Insert a pattern', 'tfv-nexus' ),
+				'description' => __( 'Inserts a registered block pattern (core, theme or plugin; names from wp_list_patterns) or a synced pattern (numeric ID) as top-level blocks of a page, post, template or template part, in one revision. A registered pattern is inserted as its own editable blocks. A synced pattern is inserted as a reference (edits apply everywhere it is used) unless synced:false. Patterns with Custom HTML or Classic blocks are refused. For TFV patterns prefer tfv-studio/insert-section. Supports dry_run and if_match.', 'tfv-nexus' ),
+				'readonly'    => false,
+				'properties'  => array(
+					'post_id'  => array(
+						'type'        => 'integer',
+						'description' => 'ID of the page, post, template or template part.',
+					),
+					'pattern'  => array(
+						'type'        => 'string',
+						'description' => 'Pattern name ("twentytwentyfive/hero-full-width-image") or the ID of a synced pattern.',
+					),
+					'position' => array(
+						'type'        => array( 'string', 'integer' ),
+						'description' => '"start", "end" (default) or the top-level index the first inserted block should have.',
+					),
+					'synced'   => array( 'type' => 'boolean' ),
+					'dry_run'  => array( 'type' => 'boolean' ),
+					'if_match' => array( 'type' => 'integer' ),
+				),
+				'required'    => array( 'post_id', 'pattern' ),
+			);
+			$defs['name-sections']      = array(
+				'label'       => __( 'Name the sections of a page', 'tfv-nexus' ),
+				'description' => __( 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. Existing names are kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.', 'tfv-nexus' ),
+				'readonly'    => false,
+				'properties'  => array(
+					'post_id'   => array(
+						'type'        => 'integer',
+						'description' => 'ID of the page, post, template or template part.',
+					),
+					'overwrite' => array( 'type' => 'boolean' ),
+					'dry_run'   => array( 'type' => 'boolean' ),
+					'if_match'  => array( 'type' => 'integer' ),
+				),
+				'required'    => array( 'post_id' ),
+			);
 		}
 		return $defs;
 	}
@@ -222,7 +261,7 @@ final class Abilities {
 		if ( 'customize-template' === $name ) {
 			return current_user_can( 'edit_theme_options' );
 		}
-		if ( 'edit-block-tree' === $name ) {
+		if ( in_array( $name, array( 'edit-block-tree', 'insert-pattern', 'name-sections' ), true ) ) {
 			$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
 			return $post_id && current_user_can( 'edit_post', $post_id );
 		}
@@ -253,6 +292,10 @@ final class Abilities {
 				return self::edit_block_tree( $input );
 			case 'customize-template':
 				return self::customize_template( $input );
+			case 'insert-pattern':
+				return Page_Tools::insert_pattern( $input );
+			case 'name-sections':
+				return Page_Tools::name_sections( $input );
 		}
 		return new \WP_Error( 'tfv_nexus_unknown_ability', __( 'Unknown ability.', 'tfv-nexus' ), array( 'status' => 404 ) );
 	}

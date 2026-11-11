@@ -20,10 +20,12 @@ This site is built by AI agents and then handed to a customer who edits it in th
    - Pages and sections: the `wp_ability_tfv_studio_*` tools (create-page, insert-section, update-block, design tokens, presets, theme parts).
    - Structure (move, wrap, unwrap, duplicate, replace, remove a block): `wp_ability_tfv_nexus_edit_block_tree`. Run it with `dry_run: true` first, then for real with `if_match`. Send several changes to one page as `ops: [...]` so they are saved as one revision or not at all.
    - Header, footer and templates that still come from the theme: `wp_ability_tfv_nexus_customize_template` gives them a post ID (the same copy the Site Editor saves; nothing changes on the site), then edit them like a page.
+   - Core, theme and plugin patterns (names from `wp_list_patterns`) and synced patterns: `wp_ability_tfv_nexus_insert_pattern`. For TFV patterns use the Studio tools.
    - General tools (`wp_update_post`, `wp_update_post_blocks`, `wp_update_template` …) only when no TFV tool does the job. Check the markup with `wp_ability_tfv_nexus_lint_content` before you send it.
 5. `wp_ability_tfv_studio_audit_editability` on every page you changed. Fix the findings and run it again until the score is 100.
-6. `wp_ability_tfv_nexus_get_guard_report` – no page you wrote to may be left below 100 without a reason.
-7. Look at the result on desktop and mobile, then report: what changed, the final score, anything left open and why.
+6. `wp_ability_tfv_nexus_name_sections` on every page you built: each section gets a name in the editor's List View from its own heading, so the customer finds it. Name the sections it lists as skipped yourself (`update-attrs` with `metadata: {name}`).
+7. `wp_ability_tfv_nexus_get_guard_report` – no page you wrote to may be left below 100 without a reason.
+8. Look at the result on desktop and mobile, then report: what changed, the final score, anything left open and why.
 
 ## What gets a write paused
 
