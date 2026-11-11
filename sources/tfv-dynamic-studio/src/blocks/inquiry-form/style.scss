@@ -1,0 +1,145 @@
+.tfv-inquiry {
+	box-sizing: border-box;
+	font-family: var(--tfv-font-body, inherit);
+	color: var(--tfv-color-ink, inherit);
+
+	&.has-text-color {
+		color: inherit;
+	}
+
+	&--card {
+		padding: clamp(1.75rem, 4vw, 3rem);
+		border-radius: var(--tfv-radius, 2px);
+		background: var(--tfv-color-surface, #fff);
+		box-shadow: var(--tfv-shadow, none), 0 0 0 1px color-mix(in srgb, var(--tfv-color-line, #ddd) 70%, transparent);
+	}
+}
+
+.tfv-inquiry__form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem 1.5rem;
+	margin: 0;
+
+	@media (max-width: 600px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.tfv-inquiry__field {
+	display: grid;
+	gap: 0.45rem;
+	min-width: 0;
+
+	&--wide {
+		grid-column: 1 / -1;
+	}
+
+	label {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	input,
+	select,
+	textarea {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 3.25rem;
+		padding: 0.8rem 1rem;
+		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		border-radius: min(var(--tfv-radius, 2px), 12px);
+		background: color-mix(in srgb, var(--tfv-color-surface, #fff) 60%, transparent);
+		color: inherit;
+		font: inherit;
+		font-size: 1rem;
+		line-height: 1.4;
+		transition:
+			border-color 0.2s,
+			box-shadow 0.2s;
+
+		&:focus {
+			outline: none;
+			border-color: var(--tfv-color-accent, currentColor);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--tfv-color-accent, currentColor) 25%, transparent);
+		}
+	}
+
+	textarea {
+		min-height: 9rem;
+		resize: vertical;
+	}
+}
+
+.tfv-inquiry__required {
+	color: var(--tfv-color-accent, inherit);
+}
+
+.tfv-inquiry__consent {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
+
+	input {
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		margin: 0.15rem 0 0;
+		accent-color: var(--tfv-color-primary, currentColor);
+	}
+}
+
+// Honeypot: visually and semantically removed, still in the DOM for bots.
+.tfv-inquiry__hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.tfv-inquiry__actions {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem 1.5rem;
+
+	.tfv-button[disabled] {
+		opacity: 0.6;
+		cursor: progress;
+	}
+}
+
+.tfv-inquiry__status {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+
+	&:empty {
+		display: none;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&.is-success {
+		// Mixed with the text color so the message stays readable on light and dark designs.
+		color: color-mix(in srgb, #2a9d58 62%, var(--tfv-color-ink, #111));
+	}
+
+	&.is-error {
+		color: color-mix(in srgb, #e5484d 62%, var(--tfv-color-ink, #111));
+	}
+}
+
+.has-text-color .tfv-inquiry__status {
+	color: inherit;
+	font-weight: 600;
+}
