@@ -1,0 +1,216 @@
+{
+  "checked_date": "2026-11-11",
+  "live": {
+    "url": "https://tfvtech.art",
+    "method": "WordPress TFV read-only MCP: wp_list_block_types + wp_list_plugins",
+    "tfv_plugin_version": "0.8.1",
+    "tfv_plugin_status": "network-active",
+    "registered_block_count": 34,
+    "registered_blocks": [
+      "tfv/accordion",
+      "tfv/accordion-item",
+      "tfv/before-after",
+      "tfv/button",
+      "tfv/card",
+      "tfv/cards",
+      "tfv/container",
+      "tfv/countdown",
+      "tfv/counter",
+      "tfv/flip-card",
+      "tfv/gallery",
+      "tfv/hero",
+      "tfv/hotspots",
+      "tfv/icon-box",
+      "tfv/inquiry-form",
+      "tfv/item-details",
+      "tfv/logos",
+      "tfv/map",
+      "tfv/modal",
+      "tfv/pricing",
+      "tfv/pricing-plan",
+      "tfv/progress",
+      "tfv/scroll-progress",
+      "tfv/slide",
+      "tfv/slider",
+      "tfv/sticky",
+      "tfv/tab",
+      "tfv/tabs",
+      "tfv/testimonial",
+      "tfv/testimonials",
+      "tfv/timeline",
+      "tfv/timeline-item",
+      "tfv/toggle",
+      "tfv/toggle-pane"
+    ],
+    "selected_attributes": {
+      "tfv/slider": [
+        "showArrows",
+        "showDots",
+        "autoplay",
+        "autoplayDelay",
+        "minHeight",
+        "columns",
+        "columnsTablet",
+        "columnsMobile",
+        "gap"
+      ],
+      "tfv/slide": [
+        "imageId",
+        "imageUrl",
+        "overlay",
+        "tone",
+        "valign"
+      ],
+      "tfv/tabs": [
+        "variant",
+        "tabsAlign"
+      ],
+      "tfv/tab": [
+        "title"
+      ],
+      "tfv/accordion": [
+        "exclusive",
+        "faqSchema",
+        "variant",
+        "titleTag"
+      ],
+      "tfv/accordion-item": [
+        "title",
+        "open"
+      ],
+      "tfv/cards": [
+        "source",
+        "collection",
+        "count",
+        "orderBy",
+        "order",
+        "category",
+        "layout",
+        "columns",
+        "columnsTablet",
+        "columnsMobile",
+        "gap",
+        "cardStyle",
+        "imageRatio",
+        "hover",
+        "titleTag",
+        "showImage",
+        "showBadge",
+        "showText",
+        "showPrice",
+        "showMeta",
+        "showButton",
+        "buttonLabel",
+        "emptyText",
+        "showArrows",
+        "showDots",
+        "autoplay",
+        "autoplayDelay"
+      ],
+      "tfv/gallery": [
+        "images",
+        "layout",
+        "columns",
+        "columnsTablet",
+        "columnsMobile",
+        "gap",
+        "ratio",
+        "lightbox",
+        "captions",
+        "hover",
+        "transition",
+        "showArrows",
+        "showDots",
+        "autoplay",
+        "autoplayDelay"
+      ],
+      "tfv/hero": [
+        "eyebrow",
+        "heading",
+        "headingLevel",
+        "headingSize",
+        "text",
+        "buttons",
+        "mediaType",
+        "imageId",
+        "imageUrl",
+        "imageAlt",
+        "focalPoint",
+        "mobileImageId",
+        "mobileImageUrl",
+        "videoId",
+        "videoUrl",
+        "gradient",
+        "overlayColor",
+        "overlayOpacity",
+        "overlayStyle",
+        "height",
+        "customHeight",
+        "mobileHeight",
+        "contentAlign",
+        "verticalAlign",
+        "mobileAlign",
+        "contentWidth",
+        "textTone",
+        "entrance",
+        "kenBurns",
+        "parallax",
+        "scrollHint",
+        "hideTextOnMobile"
+      ],
+      "tfv/inquiry-form": [
+        "formName",
+        "showPhone",
+        "showDates",
+        "showGuests",
+        "showInterest",
+        "interestLabel",
+        "interestOptions",
+        "labels",
+        "consentText",
+        "successMessage",
+        "variant"
+      ]
+    },
+    "registered_parent": {
+      "tfv/slider": [],
+      "tfv/slide": [
+        "tfv/slider"
+      ],
+      "tfv/tabs": [],
+      "tfv/tab": [
+        "tfv/tabs"
+      ],
+      "tfv/accordion": [],
+      "tfv/accordion-item": [
+        "tfv/accordion"
+      ],
+      "tfv/cards": [],
+      "tfv/gallery": [],
+      "tfv/hero": [],
+      "tfv/inquiry-form": []
+    }
+  },
+  "github_main": {
+    "commit": "7aaef1eb9fe683e6795dcf85c8c22a273eeb7174",
+    "source_block_json_count": 11,
+    "source_block_json_paths": [
+      "src/blocks/card/block.json",
+      "src/blocks/cards/block.json",
+      "src/blocks/gallery/block.json",
+      "src/blocks/hero/block.json",
+      "src/blocks/inquiry-form/block.json",
+      "src/blocks/item-details/block.json",
+      "src/blocks/scroll-progress/block.json",
+      "src/blocks/testimonial/block.json",
+      "src/blocks/testimonials/block.json",
+      "src/blocks/timeline-item/block.json",
+      "src/blocks/timeline/block.json"
+    ]
+  },
+  "caveats": [
+    "Read-only snapshot, no editor save/reopen performed.",
+    "Registered block type and attributes do not prove visible controls, behavior or customer rights.",
+    "Same plugin version string does not prove deployed bytes match GitHub main."
+  ]
+}

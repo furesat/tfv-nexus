@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "always_on": [
+    "full-capability-operator",
+    "customer-editability-auditor"
+  ],
+  "bundles": {
+    "site": {
+      "description": "A new website, a redesign or a complete multi-page experience.",
+      "keywords": [
+        "website",
+        "new site",
+        "full site",
+        "landing site",
+        "redesign",
+        "relaunch",
+        "multi-page",
+        "build a site",
+        "web sitesi",
+        "yeni site",
+        "site kur",
+        "site yap",
+        "siteyi yeniden",
+        "komplett",
+        "neue website",
+        "webseite",
+        "relaunch"
+      ],
+      "skills": [
+        "creative-art-director",
+        "block-theme-architect",
+        "premium-experience-architect",
+        "premium-gutenberg-pattern-designer"
+      ]
+    },
+    "convert": {
+      "description": "Moving a site built with hand-written CSS or HTML into editable blocks.",
+      "keywords": [
+        "custom css",
+        "hand-written css",
+        "convert",
+        "html to blocks",
+        "import html",
+        "migrate design",
+        "css'i taşı",
+        "dönüştür",
+        "umwandeln"
+      ],
+      "skills": [
+        "block-theme-architect",
+        "premium-gutenberg-pattern-designer"
+      ]
+    }
+  },
+  "skills": {
+    "full-capability-operator": {
+      "stage": 0,
+      "role": "Coordinates the task, checks that the needed tools and permissions exist, plans the writes with previews and keeps the owner approvals for critical operations.",
+      "keywords": [
+        "operate",
+        "deploy",
+        "plugin",
+        "update",
+        "settings",
+        "multisite",
+        "network",
+        "language site",
+        "github",
+        "pull request",
+        "maintenance",
+        "backup",
+        "rollback",
+        "publish",
+        "cutover",
+        "eklenti",
+        "güncelle",
+        "yayınla",
+        "dil sitesi",
+        "bakım"
+      ],
+      "consumes": [],
+      "abilities": [
+        "tfv-studio/get-ai-guide",
+        "tfv-studio/get-site-context",
+        "tfv-network/list-sites",
+        "tfv-network/get-site",
+        "tfv-network/get-network-health",
+        "tfv-network/get-sync-preview",
+        "tfv-network/get-audit-log",
+        "tfv-network/rollback-operation",
+        "tfv-network/publish-page",
+        "tfv-network/manage-page",
+        "tfv-network/manage-navigation",
+        "tfv-network/update-site-settings",
+        "tfv-network/create-site",
+        "tfv-network/configure-language",
+        "tfv-network/cutover-language"
+      ],
+      "critical": [
+        "tfv-network/publish-page",
+        "tfv-network/cutover-language",
+        "tfv-network/create-site",
+        "tfv-network/configure-root-redirect",
+        "tfv-network/manage-page:trash",
+        "tfv-studio/apply-blueprint:publish"
+      ],
+      "aliases": [
+        "operator",
+        "full capability operator",
+        "site operator"
+      ]
+    },
+    "creative-art-director": {
+      "stage": 1,
+      "role": "Invents the client-specific visual direction: concept, brand identity, typography, palette, photography briefs and the page story.",
+      "keywords": [
+        "brand",
+        "branding",
+        "identity",
+        "art direction",
+        "visual direction",
+        "look and feel",
+        "mood",
+        "logo",
+        "photography",
+        "image brief",
+        "typography",
+        "premium design",
+        "marka",
+        "kimlik",
+        "görsel dil",
+        "tasarım yönü",
+        "fotoğraf",
+        "markenidentität",
+        "bildsprache"
+      ],
+      "consumes": [],
+      "abilities": [
+        "tfv-studio/list-design-presets",
+        "tfv-studio/get-site-context",
+        "tfv-studio/list-site-kits"
+      ],
+      "aliases": [
+        "art director",
+        "creative director",
+        "art direction skill",
+        "sanat yönetmeni",
+        "kreatif direktör"
+      ]
+    },
+    "block-theme-architect": {
+      "stage": 2,
+      "role": "Turns the direction into theme.json, palette, fonts, design tokens, block styles, component styles, header, footer and navigation.",
+      "keywords": [
+        "theme.json",
+        "global styles",
+        "palette",
+        "colors",
+        "colours",
+        "fonts",
+        "font",
+        "design tokens",
+        "tokens",
+        "block style",
+        "component style",
+        "header",
+        "footer",
+        "navigation",
+        "menu",
+        "style variation",
+        "renk",
+        "yazı tipi",
+        "font",
+        "menü",
+        "üst bilgi",
+        "alt bilgi",
+        "farben",
+        "schrift"
+      ],
+      "consumes": [
+        "creative-art-director"
+      ],
+      "abilities": [
+        "tfv-studio/apply-design-preset",
+        "tfv-studio/update-design-tokens",
+        "tfv-studio/rollback-design",
+        "tfv-studio/save-block-style",
+        "tfv-studio/list-block-styles",
+        "tfv-studio/save-component-styles",
+        "tfv-studio/list-component-styles",
+        "tfv-studio/list-theme-parts",
+        "tfv-studio/apply-theme-part",
+        "tfv-network/get-global-styles",
+        "tfv-network/update-global-styles",
+        "tfv-network/sync-design",
+        "tfv-network/sync-block-styles",
+        "tfv-network/apply-block-style",
+        "tfv-network/manage-navigation"
+      ],
+      "aliases": [
+        "theme architect",
+        "block theme architect",
+        "tema mimarı"
+      ]
+    },
+    "premium-experience-architect": {
+      "stage": 3,
+      "role": "Plans the multi-page journey: routes, navigation, conversion paths, forms and which native blocks build each part.",
+      "keywords": [
+        "pages",
+        "journey",
+        "sitemap",
+        "site map",
+        "navigation flow",
+        "conversion",
+        "booking",
+        "inquiry",
+        "enquiry",
+        "funnel",
+        "user flow",
+        "multi-page",
+        "sayfalar",
+        "ziyaretçi",
+        "dönüşüm",
+        "rezervasyon",
+        "talep formu",
+        "seiten",
+        "anfrage"
+      ],
+      "consumes": [
+        "creative-art-director",
+        "block-theme-architect"
+      ],
+      "abilities": [
+        "tfv-studio/get-blueprint-schema",
+        "tfv-studio/validate-blueprint",
+        "tfv-studio/apply-blueprint",
+        "tfv-studio/list-site-kits",
+        "tfv-studio/install-site-kit",
+        "tfv-studio/list-collection-items",
+        "tfv-studio/save-collection-item",
+        "tfv-network/list-pages",
+        "tfv-network/link-translations"
+      ],
+      "aliases": [
+        "experience architect",
+        "journey architect",
+        "deneyim mimarı"
+      ]
+    },
+    "premium-gutenberg-pattern-designer": {
+      "stage": 4,
+      "role": "Designs the sections and pages as editable Gutenberg and TFV blocks with an edit map, media manifest and mobile settings.",
+      "keywords": [
+        "section",
+        "sections",
+        "pattern",
+        "patterns",
+        "landing page",
+        "page",
+        "hero",
+        "layout",
+        "cards",
+        "gallery",
+        "testimonials",
+        "pricing",
+        "faq",
+        "bölüm",
+        "sayfa",
+        "kalıp",
+        "kartlar",
+        "galeri",
+        "abschnitt",
+        "seite"
+      ],
+      "consumes": [
+        "block-theme-architect",
+        "premium-experience-architect"
+      ],
+      "abilities": [
+        "tfv-studio/list-patterns",
+        "tfv-studio/list-blocks",
+        "tfv-studio/design-page",
+        "tfv-studio/create-page",
+        "tfv-studio/insert-section",
+        "tfv-studio/update-block",
+        "tfv-studio/remove-block",
+        "tfv-studio/get-page-outline",
+        "tfv-studio/add-cards",
+        "tfv-studio/create-gallery",
+        "tfv-studio/connect-collection",
+        "tfv-studio/set-responsive",
+        "tfv-network/fix-media",
+        "tfv-network/upload-media"
+      ],
+      "aliases": [
+        "pattern designer",
+        "section designer",
+        "gutenberg pattern designer",
+        "bölüm tasarımcısı"
+      ]
+    },
+    "native-interactive-block-architect": {
+      "stage": 5,
+      "role": "Plans sliders, carousels, tabs, accordions, galleries, maps and motion with existing TFV blocks: keyboard, touch, reduced motion and no-JS fallback.",
+      "keywords": [
+        "slider",
+        "carousel",
+        "tabs",
+        "accordion",
+        "lightbox",
+        "gallery",
+        "animation",
+        "motion",
+        "parallax",
+        "interactive",
+        "modal",
+        "counter",
+        "countdown",
+        "before after",
+        "hotspot",
+        "map",
+        "flip",
+        "toggle",
+        "kaydırıcı",
+        "sekme",
+        "akordeon",
+        "animasyon",
+        "etkileşim",
+        "harita"
+      ],
+      "consumes": [
+        "premium-experience-architect"
+      ],
+      "abilities": [
+        "tfv-studio/list-blocks",
+        "tfv-studio/update-block",
+        "tfv-studio/insert-section",
+        "tfv-studio/set-responsive",
+        "tfv-studio/save-component-styles"
+      ],
+      "aliases": [
+        "interactive block architect",
+        "interaction architect",
+        "interactive architect",
+        "etkileşim mimarı"
+      ]
+    },
+    "customer-editability-auditor": {
+      "stage": 6,
+      "role": "Checks that the customer can edit everything by hand: audit-editability 100, then a separate customer-role edit, save and reopen test, accessibility and mobile.",
+      "keywords": [
+        "audit",
+        "editable",
+        "editability",
+        "check",
+        "qa",
+        "quality",
+        "review",
+        "accessibility",
+        "a11y",
+        "handoff",
+        "release",
+        "düzenlenebilir",
+        "denetle",
+        "kontrol",
+        "erişilebilirlik",
+        "prüfen",
+        "barrierefrei"
+      ],
+      "consumes": [
+        "block-theme-architect",
+        "premium-experience-architect",
+        "premium-gutenberg-pattern-designer",
+        "native-interactive-block-architect"
+      ],
+      "abilities": [
+        "tfv-studio/audit-editability",
+        "tfv-studio/get-page-outline",
+        "tfv-network/verify-site",
+        "tfv-network/fix-media"
+      ],
+      "aliases": [
+        "editability auditor",
+        "auditor",
+        "düzenlenebilirlik denetçisi"
+      ]
+    }
+  }
+}
