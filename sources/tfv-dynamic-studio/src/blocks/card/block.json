@@ -1,0 +1,105 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/card",
+	"version": "0.1.0",
+	"title": "Content Card",
+	"category": "tfv-studio",
+	"parent": [
+		"tfv/cards"
+	],
+	"icon": "index-card",
+	"description": "A single card inside Smart Content Cards.",
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"imageId": {
+			"type": "number",
+			"default": 0,
+			"role": "content"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"imageAlt": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"badge": {
+			"type": "string",
+			"default": "",
+			"description": "Category label on the image.",
+			"role": "content"
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"text": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"features": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			},
+			"description": "Short feature lines, e.g. \"7 Tage\".",
+			"role": "content"
+		},
+		"pricePrefix": {
+			"type": "string",
+			"default": "",
+			"description": "E.g. \"ab\".",
+			"role": "content"
+		},
+		"price": {
+			"type": "string",
+			"default": "",
+			"description": "Free text price incl. currency, e.g. \"1.490 €\". Empty hides the price.",
+			"role": "content"
+		},
+		"priceSuffix": {
+			"type": "string",
+			"default": "",
+			"description": "E.g. \"pro Person\".",
+			"role": "content"
+		},
+		"buttonText": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"newTab": {
+			"type": "boolean",
+			"default": false,
+			"role": "content"
+		}
+	},
+	"usesContext": [
+		"tfv/cards/ratio",
+		"tfv/cards/titleTag",
+		"tfv/cards/showImage",
+		"tfv/cards/showBadge",
+		"tfv/cards/showText",
+		"tfv/cards/showPrice",
+		"tfv/cards/showMeta",
+		"tfv/cards/showButton"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

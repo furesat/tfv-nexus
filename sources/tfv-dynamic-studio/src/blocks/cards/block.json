@@ -1,0 +1,210 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/cards",
+	"version": "0.1.0",
+	"title": "Smart Content Cards",
+	"category": "tfv-studio",
+	"icon": "grid-view",
+	"description": "Card grid or carousel for rooms, tours, vehicles, destinations, services and offers. Content is either edited by hand or pulled live from a content collection.",
+	"keywords": [
+		"cards",
+		"grid",
+		"carousel",
+		"rooms",
+		"tours",
+		"listing"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": "manual",
+			"enum": [
+				"manual",
+				"collection"
+			],
+			"description": "manual = inner tfv/card blocks, collection = live items of a content collection."
+		},
+		"collection": {
+			"type": "string",
+			"default": "",
+			"description": "Collection post type, e.g. tfv_tour or tfv_room. Used when source is collection."
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"orderBy": {
+			"type": "string",
+			"default": "menu_order",
+			"enum": [
+				"menu_order",
+				"date",
+				"title",
+				"modified"
+			]
+		},
+		"order": {
+			"type": "string",
+			"default": "asc",
+			"enum": [
+				"asc",
+				"desc"
+			]
+		},
+		"category": {
+			"type": "number",
+			"default": 0,
+			"description": "Optional tfv_category term ID to filter by."
+		},
+		"layout": {
+			"type": "string",
+			"default": "grid",
+			"enum": [
+				"grid",
+				"carousel"
+			]
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"columnsMobile": {
+			"type": "number",
+			"default": 1
+		},
+		"gap": {
+			"type": "number",
+			"default": 28
+		},
+		"cardStyle": {
+			"type": "string",
+			"default": "elevated",
+			"enum": [
+				"elevated",
+				"outline",
+				"minimal",
+				"overlay"
+			]
+		},
+		"imageRatio": {
+			"type": "string",
+			"default": "4/3"
+		},
+		"hover": {
+			"type": "string",
+			"default": "zoom",
+			"enum": [
+				"none",
+				"lift",
+				"zoom",
+				"reveal"
+			]
+		},
+		"titleTag": {
+			"type": "string",
+			"default": "h3",
+			"enum": [
+				"h2",
+				"h3",
+				"h4",
+				"p"
+			]
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"showText": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPrice": {
+			"type": "boolean",
+			"default": true
+		},
+		"showMeta": {
+			"type": "boolean",
+			"default": true
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "",
+			"description": "Default link label for collection items without their own label."
+		},
+		"emptyText": {
+			"type": "string",
+			"default": "",
+			"description": "Shown to visitors when a collection has no published items. Empty = show nothing."
+		},
+		"showArrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"autoplayDelay": {
+			"type": "number",
+			"default": 5000
+		}
+	},
+	"providesContext": {
+		"tfv/cards/ratio": "imageRatio",
+		"tfv/cards/titleTag": "titleTag",
+		"tfv/cards/showImage": "showImage",
+		"tfv/cards/showBadge": "showBadge",
+		"tfv/cards/showText": "showText",
+		"tfv/cards/showPrice": "showPrice",
+		"tfv/cards/showMeta": "showMeta",
+		"tfv/cards/showButton": "showButton"
+	},
+	"allowedBlocks": [
+		"tfv/card"
+	],
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"interactivity": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}
