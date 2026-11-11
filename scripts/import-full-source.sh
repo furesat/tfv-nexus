@@ -10,11 +10,15 @@ SNAPSHOT_PATH="sources/tfv-dynamic-studio"
 for cmd in gh git tar mktemp; do
   command -v "$cmd" >/dev/null || { echo "Missing command: $cmd" >&2; exit 1; }
 done
-gh auth status >/dev/null || { echo "Run gh auth login first." >&2; exit 1; }
+gh auth status >/dev/null || { echo "Authenticate for destination repo with gh auth login (or GH_TOKEN)." >&2; exit 1; }
 temp="$(mktemp -d)"
 trap 'rm -rf "$temp"' EXIT
 echo "Cloning private Studio source read-only..."
-gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
+if [[ -n "${TFV_NEXUS_SOURCE_READ_TOKEN:-}" ]]; then
+  GH_TOKEN="$TFV_NEXUS_SOURCE_READ_TOKEN" gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
+else
+  gh repo clone "$SOURCE_REPO" "$temp/source" -- --no-checkout
+fi
 git -C "$temp/source" fetch -q origin "refs/pull/37/head:refs/remotes/origin/legacy-pr-37"
 git -C "$temp/source" cat-file -e "$SOURCE_COMMIT^{commit}" || {
   echo "Frozen source commit is not available; stopping." >&2; exit 1;
