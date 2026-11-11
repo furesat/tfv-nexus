@@ -1,0 +1,39 @@
+name: Import frozen Studio PR37 snapshot (manual only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nexus-frozen-source-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout TFV Nexus
+        uses: actions/checkout@v4
+      - name: Verify source read token is present
+        env:
+          SOURCE_READ_TOKEN: ${{ secrets.TFV_NEXUS_SOURCE_READ_TOKEN }}
+        run: |
+          if [ -z "$SOURCE_READ_TOKEN" ]; then
+            echo "::error::Set fine-grained repo secret TFV_NEXUS_SOURCE_READ_TOKEN (read-only contents access to private furesat/tfv-dynamic-studio)."
+            exit 1
+          fi
+      - name: Import and verify frozen Git tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TFV_NEXUS_SOURCE_READ_TOKEN: ${{ secrets.TFV_NEXUS_SOURCE_READ_TOKEN }}
+        run: |
+          gh auth setup-git
+          bash scripts/import-full-source.sh
+      - name: Report verification
+        if: success()
+        run: |
+          echo "Verified source snapshot was pushed to migration/complete-pr37-snapshot."
+          echo "No production deployment or merge was performed."
