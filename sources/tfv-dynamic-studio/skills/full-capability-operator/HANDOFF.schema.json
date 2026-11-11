@@ -1,0 +1,623 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fures.tech/schemas/tfv-full-capability-operator-handoff-v1.json",
+  "title": "TFV Full-Capability Agent Operator Handoff",
+  "description": "Specification and evidence for owner-authorized AI operations. Not credentials, role permissions, or a deployable site blueprint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "mode",
+    "scope",
+    "capabilities",
+    "actions",
+    "approval",
+    "safety",
+    "execution",
+    "unresolved"
+  ],
+  "properties": {
+    "skill": {
+      "const": "tfv-full-capability-operator@0.1.0"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "DISCOVER",
+        "STAGING_FULL",
+        "PRODUCTION_SCOPED",
+        "CRITICAL_APPROVAL"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "site_ids",
+        "resource_ids",
+        "repository",
+        "branch",
+        "task"
+      ],
+      "properties": {
+        "environment": {
+          "type": "string",
+          "enum": [
+            "reference_only",
+            "staging",
+            "production"
+          ]
+        },
+        "site_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "resource_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "connection_status",
+          "verified_permissions",
+          "missing"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "content",
+              "design",
+              "media",
+              "themes_plugins",
+              "multisite",
+              "github",
+              "deployment",
+              "maintenance",
+              "security",
+              "customer_handoff"
+            ]
+          },
+          "connection_status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "UNAVAILABLE",
+              "NOT_CHECKED"
+            ]
+          },
+          "verified_permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "intent",
+          "target",
+          "approval_required",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "read",
+              "reversible_write",
+              "production_publish",
+              "destructive",
+              "network_cutover",
+              "merge",
+              "deploy"
+            ]
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_required": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROPOSED",
+              "AUTHORIZED",
+              "DONE",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "evidence",
+        "allowed_action_types"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "NOT_GRANTED",
+            "SCOPED_GRANTED"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowed_action_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "read",
+              "reversible_write",
+              "production_publish",
+              "destructive",
+              "network_cutover",
+              "merge",
+              "deploy"
+            ]
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_revision",
+        "preview_diff",
+        "backup",
+        "rollback",
+        "audit_log"
+      ],
+      "properties": {
+        "target_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preview_diff": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "backup": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rollback": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audit_log": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PROPOSAL_ONLY",
+            "AUTHORIZED_NOT_EXECUTED",
+            "VERIFIED_COMPLETED"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "NOT_GRANTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "evidence": {
+                "type": "null"
+              },
+              "allowed_action_types": {
+                "maxItems": 0
+              }
+            }
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "PROPOSAL_ONLY"
+              }
+            }
+          },
+          "actions": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PROPOSED",
+                    "BLOCKED"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "allowed_action_types": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "VERIFIED_COMPLETED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "execution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "properties": {
+              "environment": {
+                "const": "reference_only"
+              }
+            },
+            "required": [
+              "environment"
+            ]
+          }
+        },
+        "required": [
+          "scope"
+        ]
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "DISCOVER"
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "PROPOSAL_ONLY"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actions": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "DONE"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "actions"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            }
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "VERIFIED_COMPLETED"
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          },
+          "scope": {
+            "properties": {
+              "environment": {
+                "enum": [
+                  "staging",
+                  "production"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "VERIFIED_COMPLETED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "execution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            }
+          },
+          "actions": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "DONE"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "AUTHORIZED_NOT_EXECUTED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "execution"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "state": {
+                "const": "SCOPED_GRANTED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "STAGING_FULL"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "scope": {
+            "properties": {
+              "environment": {
+                "const": "staging"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "PRODUCTION_SCOPED",
+              "CRITICAL_APPROVAL"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "scope": {
+            "properties": {
+              "environment": {
+                "const": "production"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
