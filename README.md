@@ -23,6 +23,14 @@ git ls-tree -r --name-only origin/migration/complete-source-snapshot:sources/tfv
 
 Expected: tree SHA `6aadf3fbadbd2d054485483acc1305f12cd90900`, file count `1985`.
 
+## TFV Nexus plugin (0.3.0, development)
+
+`plugins/tfv-nexus/` is the platform plugin. It connects TFV Dynamic Studio to the existing Easy MCP AI connection (no second MCP server) and adds an editability guard for every MCP write, a skills bridge and block tree editing ported from Block MCP. Each module can be switched off.
+
+- Plan: [docs/NEXUS-PLAN.md](docs/NEXUS-PLAN.md) · integration log: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)
+- Plugin documentation: [plugins/tfv-nexus/README.md](plugins/tfv-nexus/README.md)
+- Test results: [docs/testing/2026-11-11-nexus-0.3.0/REPORT.md](docs/testing/2026-11-11-nexus-0.3.0/REPORT.md)
+
 ## Guarded Files prototype
 
 TFV Guarded Files **v0.2** lives in `plugins/tfv-guarded-files/`. Targeted isolated and disposable WordPress Multisite tests have now been executed; see [recorded results](docs/testing/2026-11-11/REPORT.md). These do not establish production readiness. See the plugin README for fail-closed design and limitations.

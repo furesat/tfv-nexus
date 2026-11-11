@@ -1,0 +1,21 @@
+# Third-party code in TFV Nexus
+
+TFV Nexus is licensed GPL-2.0-or-later. It contains code from the project below; the original copyright and licence stay in force for that code.
+
+## Block MCP by GravityKit
+
+- Project: https://github.com/GravityKit/block-mcp
+- Part used: the WordPress plugin `wordpress-plugin/gk-block-mcp` at commit `174acf0789c6a18c2588b12adf42efbd8dfb5a49` (2026-11-08).
+- Copyright (c) GravityKit (Katz Web Services, Inc.).
+- Licence of that plugin: GPL-2.0-or-later (plugin header and `readme.txt`). The separate TypeScript MCP server of the same project is MIT-licensed; none of it is used here.
+
+| File in TFV Nexus | Origin | Changes |
+|---|---|---|
+| `includes/blocks/class-block-mutator.php` | `includes/class-block-mutator.php` | Namespace `TFV\Nexus\Blocks`, text domain `tfv-nexus`, collaborators typed as `Block_Store` and `Block_Policy`, ref attribute renamed `tfvRef`, outline hint in two error messages, content parsed through `Block_Store::parse_blocks()` |
+| `includes/blocks/class-block-safety.php` | `includes/class-block-safety.php` | Namespace and text domain |
+| `includes/blocks/class-block-store.php` (methods marked "Ported") | `includes/class-block-crud.php`, `includes/class-block-writer.php` | Reduced to plain WordPress APIs; no GravityKit Foundation, no HTML auto-transform, no MySQL locks |
+
+## Used, not bundled
+
+- **Easy MCP AI** (GPL-2.0-or-later, https://wordpress.org/plugins/easy-mcp-ai/): TFV Nexus connects to it through its public hooks. No Easy MCP AI code is part of this plugin. At runtime the skills bridge copies the skill texts that the installed Easy MCP AI ships into a mirror folder in `wp-content/uploads/tfv-nexus/` so they keep being served.
+- **TFV Dynamic Studio** (GPL-2.0-or-later): called through its classes and abilities.
