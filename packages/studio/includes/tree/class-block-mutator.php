@@ -9,17 +9,17 @@
  *
  * Ported from Block MCP by GravityKit (https://github.com/GravityKit/block-mcp),
  * wordpress-plugin/gk-block-mcp, commit 174acf0 (2026-11-08), GPL-2.0-or-later.
- * Changes for TFV Nexus: namespace, text domain, collaborator types (Block_Store,
+ * Changes for TFV Dynamic Studio: namespace, text domain, collaborator types (Block_Store,
  * Block_Policy), the stable-ref attribute name, the outline hint in messages and
  * reading and parsing through Block_Store (load_post(), parse_blocks()) so paths
  * match the Studio outline and several operations can be saved as one revision,
  * and the wrap-in-group class of core blocks (wp-block-group).
  * See THIRD-PARTY-NOTICES.md.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Blocks;
+namespace TFV\Studio\Tree;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -77,13 +77,13 @@ class Block_Mutator {
 			}
 		}
 
-		// TFV Nexus: read through the store, so several operations can share one revision.
+		// TFV: read through the store, so several operations can share one revision.
 		$post = $this->crud->load_post( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 
-		// TFV Nexus: same top-level numbering as tfv-studio/get-page-outline (blank lines between blocks are not counted).
+		// TFV: same top-level numbering as tfv-studio/get-page-outline (blank lines between blocks are not counted).
 		$blocks = $this->crud->parse_blocks( $post->post_content );
 		if ( ! is_array( $blocks ) ) {
 			$blocks = array();
@@ -92,12 +92,12 @@ class Block_Mutator {
 		// Validate path format.
 		foreach ( $path as $segment ) {
 			if ( ! is_int( $segment ) || $segment < 0 ) {
-				return new \WP_Error( 'invalid_path', __( 'Path must be an array of non-negative integers.', 'tfv-nexus' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'invalid_path', __( 'Path must be an array of non-negative integers.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
 		}
 
 		if ( empty( $path ) ) {
-			return new \WP_Error( 'invalid_path', __( 'Path cannot be empty.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'invalid_path', __( 'Path cannot be empty.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 
 		// Navigate to the parent array within $blocks by reference.
@@ -113,7 +113,7 @@ class Block_Mutator {
 					'invalid_path',
 					sprintf(
 						/* translators: 1: segment index in path, 2: requested index, 3: valid range, 4: partial path */
-						__( 'Path segment %1$d (index %2$d) is out of bounds. Valid indices at this level: %3$s. Partial path up to failure: [%4$s]. Read the page outline again (tfv-studio/get-page-outline or wp_get_post_blocks).', 'tfv-nexus' ),
+						__( 'Path segment %1$d (index %2$d) is out of bounds. Valid indices at this level: %3$s. Partial path up to failure: [%4$s]. Read the page outline again (tfv-studio/get-page-outline or wp_get_post_blocks).', 'tfv-dynamic-studio' ),
 						$i,
 						$segment,
 						$valid_range,
@@ -134,7 +134,7 @@ class Block_Mutator {
 					'invalid_path',
 					sprintf(
 						/* translators: 1: block name, 2: partial path */
-						__( 'Block "%1$s" at [%2$s] has no inner blocks. Cannot traverse into it. Use update-attrs/update-html on this block directly, or wrap-in-group to add children.', 'tfv-nexus' ),
+						__( 'Block "%1$s" at [%2$s] has no inner blocks. Cannot traverse into it. Use update-attrs/update-html on this block directly, or wrap-in-group to add children.', 'tfv-dynamic-studio' ),
 						$block_name,
 						implode( ', ', $partial_path )
 					),
@@ -149,7 +149,7 @@ class Block_Mutator {
 			$parent = &$parent[ $segment ]['innerBlocks'];
 
 			if ( ! is_array( $parent ) ) {
-				return new \WP_Error( 'invalid_path', __( 'Path traversal encountered invalid block structure.', 'tfv-nexus' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'invalid_path', __( 'Path traversal encountered invalid block structure.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
 		}
 
@@ -161,7 +161,7 @@ class Block_Mutator {
 				'invalid_path',
 				sprintf(
 					/* translators: 1: requested target index, 2: valid range */
-					__( 'Target block at index %1$d not found. Valid indices at this level: %2$s. Read the page outline again (tfv-studio/get-page-outline or wp_get_post_blocks).', 'tfv-nexus' ),
+					__( 'Target block at index %1$d not found. Valid indices at this level: %2$s. Read the page outline again (tfv-studio/get-page-outline or wp_get_post_blocks).', 'tfv-dynamic-studio' ),
 					$target_index,
 					$valid_range
 				),
@@ -180,7 +180,7 @@ class Block_Mutator {
 			case 'update-attrs':
 				$attributes = isset( $params['attributes'] ) ? $params['attributes'] : null;
 				if ( empty( $attributes ) || ! is_array( $attributes ) ) {
-					return new \WP_Error( 'missing_attributes', __( 'update-attrs requires an "attributes" object.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'missing_attributes', __( 'update-attrs requires an "attributes" object.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				// Block Bindings write-guard, uniform with the per-block update_block
@@ -213,7 +213,7 @@ class Block_Mutator {
 			case 'update-html':
 				$inner_html = isset( $params['innerHTML'] ) ? $params['innerHTML'] : null;
 				if ( null === $inner_html ) {
-					return new \WP_Error( 'missing_html', __( 'update-html requires an "innerHTML" string.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'missing_html', __( 'update-html requires an "innerHTML" string.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				// update-html carries no `attributes` companion, so a dual-storage
@@ -260,7 +260,7 @@ class Block_Mutator {
 			case 'replace-block':
 				$new_block_def = isset( $params['block'] ) ? $params['block'] : null;
 				if ( empty( $new_block_def ) || ! isset( $new_block_def['name'] ) ) {
-					return new \WP_Error( 'missing_block', __( 'replace-block requires a "block" object with a "name" field.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'missing_block', __( 'replace-block requires a "block" object with a "name" field.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				// Build the replacement (validating + building innerBlocks
@@ -298,7 +298,7 @@ class Block_Mutator {
 					$warnings[] = array(
 						'message' => sprintf(
 							/* translators: %s: pattern title or reference ID */
-							__( 'Removing synced pattern reference "%s". The pattern itself is not deleted.', 'tfv-nexus' ),
+							__( 'Removing synced pattern reference "%s". The pattern itself is not deleted.', 'tfv-dynamic-studio' ),
 							$pattern ? $pattern->post_title : '#' . $ref_id
 						),
 					);
@@ -350,7 +350,7 @@ class Block_Mutator {
 					return new \WP_Error(
 						'invalid_block',
 						/* translators: %s: block type name */
-						sprintf( __( 'Wrapper block "%s" is not registered.', 'tfv-nexus' ), $wrapper_name ),
+						sprintf( __( 'Wrapper block "%s" is not registered.', 'tfv-dynamic-studio' ), $wrapper_name ),
 						array( 'status' => 400 )
 					);
 				}
@@ -361,7 +361,7 @@ class Block_Mutator {
 					return new \WP_Error(
 						'legacy_block',
 						/* translators: %s: block type name */
-						sprintf( __( 'Wrapper "%s" is legacy.', 'tfv-nexus' ), $wrapper_name ),
+						sprintf( __( 'Wrapper "%s" is legacy.', 'tfv-dynamic-studio' ), $wrapper_name ),
 						array( 'status' => 400 )
 					);
 				}
@@ -369,7 +369,7 @@ class Block_Mutator {
 					$warnings[] = array(
 						'block'                 => $wrapper_name,
 						/* translators: %s: block namespace prefix (e.g. "stackable/") */
-						'message'               => sprintf( __( '%s blocks are deprecated.', 'tfv-nexus' ), $this->preferences->extract_namespace( $wrapper_name ) . '/' ),
+						'message'               => sprintf( __( '%s blocks are deprecated.', 'tfv-dynamic-studio' ), $this->preferences->extract_namespace( $wrapper_name ) . '/' ),
 						'suggested_replacement' => $this->preferences->get_replacement( $wrapper_name ),
 					);
 				}
@@ -395,7 +395,7 @@ class Block_Mutator {
 				}
 
 				// Build class attribute from wrapper name.
-				// TFV Nexus: core blocks carry no namespace in their class (wp-block-group, not wp-block-core-group);
+				// TFV: core blocks carry no namespace in their class (wp-block-group, not wp-block-core-group);
 				// with the namespace the editor reports the wrapper as invalid.
 				$wrapper_class = 'wp-block-' . str_replace( '/', '-', 0 === strpos( $wrapper_name, 'core/' ) ? substr( $wrapper_name, 5 ) : $wrapper_name );
 				$opening_tag   = '<' . $wrapper_tag . ' class="' . esc_attr( $wrapper_class ) . '">';
@@ -430,7 +430,7 @@ class Block_Mutator {
 				$container = $parent[ $target_index ];
 
 				if ( empty( $container['innerBlocks'] ) ) {
-					return new \WP_Error( 'no_inner_blocks', __( 'Block has no inner blocks to unwrap.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'no_inner_blocks', __( 'Block has no inner blocks to unwrap.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				$children    = $container['innerBlocks'];
@@ -483,7 +483,7 @@ class Block_Mutator {
 			case 'insert-child':
 				$new_block_def = isset( $params['block'] ) ? $params['block'] : null;
 				if ( empty( $new_block_def ) || ! isset( $new_block_def['name'] ) ) {
-					return new \WP_Error( 'missing_block', __( 'insert-child requires a "block" object with a "name".', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'missing_block', __( 'insert-child requires a "block" object with a "name".', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				// Build the child (validating + building innerBlocks recursively
@@ -558,7 +558,7 @@ class Block_Mutator {
 				if ( ! is_array( $clone ) ) {
 					return new \WP_Error(
 						'duplicate_failed',
-						__( 'Failed to clone block for duplication.', 'tfv-nexus' ),
+						__( 'Failed to clone block for duplication.', 'tfv-dynamic-studio' ),
 						array( 'status' => 500 )
 					);
 				}
@@ -620,12 +620,12 @@ class Block_Mutator {
 				$destination = isset( $params['destination'] ) ? $params['destination'] : null;
 
 				if ( empty( $destination ) || ! is_array( $destination ) ) {
-					return new \WP_Error( 'missing_destination', __( 'move requires a "destination" path.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'missing_destination', __( 'move requires a "destination" path.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				foreach ( $destination as $seg ) {
 					if ( ! is_int( $seg ) || $seg < 0 ) {
-						return new \WP_Error( 'invalid_path', __( 'Destination must be array of non-negative integers.', 'tfv-nexus' ), array( 'status' => 400 ) );
+						return new \WP_Error( 'invalid_path', __( 'Destination must be array of non-negative integers.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 					}
 				}
 
@@ -649,7 +649,7 @@ class Block_Mutator {
 					if ( $into_moved_range ) {
 						return new \WP_Error(
 							'invalid_destination',
-							__( 'Cannot move a block into itself or its own descendants.', 'tfv-nexus' ),
+							__( 'Cannot move a block into itself or its own descendants.', 'tfv-dynamic-studio' ),
 							array( 'status' => 400 )
 						);
 					}
@@ -657,7 +657,7 @@ class Block_Mutator {
 
 				// Validate count doesn't exceed available blocks.
 				if ( $target_index + $count > count( $parent ) ) {
-					return new \WP_Error( 'invalid_count', __( 'count exceeds available blocks at path.', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'invalid_count', __( 'count exceeds available blocks at path.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 
 				// Determine if source and destination share the same parent.
@@ -742,7 +742,7 @@ class Block_Mutator {
 					for ( $di = 0; $di < $dest_parent_len; $di++ ) {
 						$seg = $dest_parent_path[ $di ];
 						if ( ! isset( $dest_parent[ $seg ] ) ) {
-							return new \WP_Error( 'invalid_destination', __( 'Destination path is invalid.', 'tfv-nexus' ), array( 'status' => 400 ) );
+							return new \WP_Error( 'invalid_destination', __( 'Destination path is invalid.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 						}
 						if ( ! isset( $dest_parent[ $seg ]['innerBlocks'] ) ) {
 							$dest_parent[ $seg ]['innerBlocks'] = array();
@@ -780,7 +780,7 @@ class Block_Mutator {
 				return new \WP_Error(
 					'invalid_op',
 					/* translators: %s: operation name */
-					sprintf( __( 'Unknown operation "%s".', 'tfv-nexus' ), $op ),
+					sprintf( __( 'Unknown operation "%s".', 'tfv-dynamic-studio' ), $op ),
 					array( 'status' => 400 )
 				);
 		}

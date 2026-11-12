@@ -15,12 +15,12 @@
  *   is refused with a message that tells the agent what to do instead.
  * - `easy_mcp_ai_after_tool_call`: after a successful write to a page, post,
  *   template or template part, TFV Dynamic Studio's audit runs on it and the
- *   score is recorded for `tfv-nexus/get-guard-report`.
+ *   score is recorded for `tfv-studio/get-guard-report`.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Guard;
+namespace TFV\Studio\Guard;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Editability_Guard {
 
-	const LOG_OPTION = 'tfv_nexus_guard_log';
+	const LOG_OPTION = 'tfv_studio_guard_log';
 	const LOG_LIMIT  = 50;
 
 	/**
@@ -141,7 +141,7 @@ final class Editability_Guard {
 		}
 		throw new \RuntimeException(
 			'Nothing was changed. This call would write content the customer cannot edit in the WordPress editor (Custom HTML, classic content, <style>/<script>, !important, per-block CSS or hand-written site CSS). '
-			. 'Build the same result with core or TFV blocks, design tokens, palette colors or a saved block style; check markup with wp_ability_tfv_nexus_lint_content first. '
+			. 'Build the same result with core or TFV blocks, design tokens, palette colors or a saved block style; check markup with wp_ability_tfv_studio_lint_content first. '
 			. 'If the owner really wants this exact change, they can switch on approvals in Easy MCP AI and approve the call.'
 		);
 	}

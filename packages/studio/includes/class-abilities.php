@@ -97,6 +97,30 @@ final class Abilities {
 	 * @return array
 	 */
 	public static function definitions() {
+		return array_merge( self::core_definitions(), Platform::definitions() );
+	}
+
+	/**
+	 * Platform abilities (see Platform) use callbacks named platform_<ability>.
+	 *
+	 * @param string $method    Callback name.
+	 * @param array  $arguments Callback arguments: the ability input.
+	 * @return array|\WP_Error
+	 * @throws \BadMethodCallException For any other unknown method.
+	 */
+	public static function __callStatic( $method, $arguments ) {
+		if ( 0 === strpos( $method, 'platform_' ) ) {
+			return Platform::run( str_replace( '_', '-', substr( $method, 9 ) ), isset( $arguments[0] ) && is_array( $arguments[0] ) ? $arguments[0] : array() );
+		}
+		throw new \BadMethodCallException( 'Unknown ability callback: ' . esc_html( $method ) );
+	}
+
+	/**
+	 * Definitions of the design, content and skill abilities.
+	 *
+	 * @return array
+	 */
+	private static function core_definitions() {
 		$post_id  = self::int( 'ID of the page or post to edit.' );
 		$block    = self::str( 'Block reference: a path from get-page-outline (e.g. "0" or "2.1") or a block name such as "tfv/hero" (first match).' );
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );

@@ -6,12 +6,12 @@
  * GravityKit Foundation. This class gives the mutator the same methods on top
  * of plain WordPress. Methods marked "Ported" keep the Block MCP logic
  * (wordpress-plugin/gk-block-mcp, commit 174acf0, GPL-2.0-or-later); the rest
- * is TFV Nexus code. See THIRD-PARTY-NOTICES.md.
+ * is TFV code. See THIRD-PARTY-NOTICES.md.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Blocks;
+namespace TFV\Studio\Tree;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -143,7 +143,7 @@ final class Block_Store {
 		return new \WP_Error(
 			'dual_storage_requires_both',
 			/* translators: %s: block name */
-			sprintf( __( 'Block "%s" needs attributes and innerHTML together. Use replace-block.', 'tfv-nexus' ), $block_name ),
+			sprintf( __( 'Block "%s" needs attributes and innerHTML together. Use replace-block.', 'tfv-dynamic-studio' ), $block_name ),
 			array( 'status' => 400 )
 		);
 	}
@@ -179,7 +179,7 @@ final class Block_Store {
 			'bound_attribute',
 			sprintf(
 				/* translators: %s: comma-separated list of bound attribute names */
-				__( 'Cannot overwrite bound attribute(s): %s. These are resolved dynamically from a binding source. Pass allow_bound_writes:true to force the update.', 'tfv-nexus' ),
+				__( 'Cannot overwrite bound attribute(s): %s. These are resolved dynamically from a binding source. Pass allow_bound_writes:true to force the update.', 'tfv-dynamic-studio' ),
 				implode( ', ', $blocked )
 			),
 			array(
@@ -251,7 +251,7 @@ final class Block_Store {
 				'error'    => new \WP_Error(
 					'invalid_block',
 					/* translators: %s: block name */
-					sprintf( __( 'Block "%s" is not registered on this site. List the block types first.', 'tfv-nexus' ), is_string( $block_name ) ? $block_name : '' ),
+					sprintf( __( 'Block "%s" is not registered on this site. List the block types first.', 'tfv-dynamic-studio' ), is_string( $block_name ) ? $block_name : '' ),
 					array( 'status' => 400 )
 				),
 				'warnings' => $warnings,
@@ -263,7 +263,7 @@ final class Block_Store {
 				'error'    => new \WP_Error(
 					'legacy_block',
 					/* translators: 1: block name, 2: reason */
-					sprintf( __( 'Block "%1$s" is not allowed: %2$s', 'tfv-nexus' ), $block_name, $score['reason'] ),
+					sprintf( __( 'Block "%1$s" is not allowed: %2$s', 'tfv-dynamic-studio' ), $block_name, $score['reason'] ),
 					array(
 						'status'                => 400,
 						'suggested_replacement' => $this->policy->get_replacement( $block_name ),
@@ -319,7 +319,7 @@ final class Block_Store {
 			'inner_html_required',
 			sprintf(
 				/* translators: 1: block name, 2: comma-separated attribute names */
-				__( 'Block "%1$s" stores attribute(s) [%2$s] in HTML markup. Without innerHTML the editor reports invalid content. Include innerHTML with the same content (for example "<p>…</p>" for core/paragraph).', 'tfv-nexus' ),
+				__( 'Block "%1$s" stores attribute(s) [%2$s] in HTML markup. Without innerHTML the editor reports invalid content. Include innerHTML with the same content (for example "<p>…</p>" for core/paragraph).', 'tfv-dynamic-studio' ),
 				$block_name,
 				implode( ', ', $missing )
 			),
@@ -359,7 +359,7 @@ final class Block_Store {
 		if ( ! empty( $block_def['innerBlocks'] ) && is_array( $block_def['innerBlocks'] ) ) {
 			foreach ( $block_def['innerBlocks'] as $child_def ) {
 				if ( ! is_array( $child_def ) ) {
-					return new \WP_Error( 'invalid_block', __( 'Every inner block must be an object with a "name".', 'tfv-nexus' ), array( 'status' => 400 ) );
+					return new \WP_Error( 'invalid_block', __( 'Every inner block must be an object with a "name".', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 				}
 				$child = $this->build_block_from_def( $child_def, $warnings );
 				if ( is_wp_error( $child ) ) {
@@ -520,7 +520,7 @@ final class Block_Store {
 			return new \WP_Error(
 				'block_depth_exceeded',
 				/* translators: 1: max depth, 2: actual depth */
-				sprintf( __( 'Block tree exceeds the maximum nesting depth (%1$d levels, got %2$d).', 'tfv-nexus' ), self::MAX_BLOCK_DEPTH, $depth ),
+				sprintf( __( 'Block tree exceeds the maximum nesting depth (%1$d levels, got %2$d).', 'tfv-dynamic-studio' ), self::MAX_BLOCK_DEPTH, $depth ),
 				array( 'status' => 400 )
 			);
 		}
@@ -545,7 +545,7 @@ final class Block_Store {
 		$batch       = $this->batch;
 		$this->batch = null;
 		if ( ! $batch ) {
-			return new \WP_Error( 'tfv_nexus_no_batch', __( 'No operation was started.', 'tfv-nexus' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'tfv_studio_no_batch', __( 'No operation was started.', 'tfv-dynamic-studio' ), array( 'status' => 500 ) );
 		}
 		$current = $this->get_latest_revision_id( $batch['post_id'] );
 		if ( ! $save || $batch['content'] === $batch['original'] ) {
@@ -573,10 +573,10 @@ final class Block_Store {
 	private function write( $post_id, $content, $expected ) {
 		$current = get_post( $post_id );
 		if ( ! $current ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 		if ( null !== $expected && $current->post_content !== $expected ) {
-			return new \WP_Error( 'stale_revision', __( 'The post changed while this edit was prepared. Read the outline again and retry.', 'tfv-nexus' ), array( 'status' => 412 ) );
+			return new \WP_Error( 'stale_revision', __( 'The post changed while this edit was prepared. Read the outline again and retry.', 'tfv-dynamic-studio' ), array( 'status' => 412 ) );
 		}
 		$before = $this->get_latest_revision_id( $post_id );
 		$saved  = wp_update_post(

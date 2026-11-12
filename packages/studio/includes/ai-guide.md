@@ -38,6 +38,13 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `list-design-presets`, `apply-design-preset`, `update-design-tokens`, `rollback-design` | Brand colors, fonts, radius, spacing for the whole site |
 | `create-page`, `get-page-outline`, `insert-section`, `update-block`, `remove-block`, `add-cards`, `create-gallery`, `connect-collection` | Build and edit pages block by block |
 | `list-collection-items`, `save-collection-item` | Structured content (tours, rooms, offers …) |
+| `get-status` | Versions, which platform modules run, which abilities are open in MCP, the skills served |
+| `edit-block-tree` | **Structure.** One change to the block tree of a page, post, template or template part: `update-attrs`, `update-html`, `replace-block`, `remove-block`, `wrap-in-group`, `unwrap-group`, `insert-child`, `duplicate`, `move`. Several changes as `ops:[…]` are saved as one revision or not at all. `dry_run` first, then `if_match` with the revision it returned. Custom HTML and Classic blocks are refused |
+| `insert-pattern` | Insert a core, theme or plugin pattern (names from `wp_list_patterns`) or a synced pattern (ID). For TFV patterns use `insert-section` |
+| `customize-template` | Give a header, footer or template that still comes from the theme files a post ID (the copy the Site Editor saves), then edit it with `edit-block-tree` |
+| `name-sections` | **Last step on every page you built.** Names each top-level section in the editor's List View from its own heading, so the customer finds it |
+| `lint-content` | Check block markup before you send it with a general tool (`wp_update_post`, `wp_update_template` …) |
+| `get-guard-report` | Editability score recorded after each MCP write, and the pages below 100. Call before you report a task as done |
 
 On Multisite every `tfv-studio/*` tool accepts `site_id`, so it works on any network site.
 
@@ -86,6 +93,10 @@ Seven skills guide the work, in this order: **full-capability-operator** (plans,
 2. Work through them in order. Each skill reads the accepted handoffs before it and the site for the rest. Read the full skill (`get-skill`) when the brief is not enough.
 3. `submit-skill-handoff` after each skill. A handoff is a record, not a permission: writes still go through the tools, their role checks, previews and confirmations.
 4. Do not claim what the server did not measure: the auditor's audit-editability score is compared with a real run, and a design score of 90/100 needs a person reviewing screenshots (`get-skill {skill, part: quality}`).
+
+### 2.5 The editability guard
+
+Easy MCP AI's general tools are checked too. A call that would write a Custom HTML block, classic (non-block) content, `<style>` or `<script>`, `!important`, per-block custom CSS, or hand-written site CSS (`wp_update_custom_css`) is paused for a person to approve; where approvals are switched off it is refused and nothing is written. Do not rephrase the call to get past it: find the block setting, design token, palette color, block style or pattern that gives the same look.
 
 ## 3. Rules for sites the customer can edit
 

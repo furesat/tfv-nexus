@@ -53,10 +53,12 @@ final class Plugin {
 		Kit_Preview::init();
 		Inquiry::init();
 		Abilities::init();
+		Platform::init();
 		Network\Manager::init();
 
 		if ( is_admin() ) {
 			Admin\Admin::init();
+			Admin\Platform_Admin::init();
 		}
 
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ), 1 );

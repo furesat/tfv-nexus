@@ -10,14 +10,14 @@
  *
  * Ported from Block MCP by GravityKit (https://github.com/GravityKit/block-mcp),
  * wordpress-plugin/gk-block-mcp, commit 174acf0 (2026-11-08), GPL-2.0-or-later.
- * Changes for TFV Nexus: namespace, text domain, collaborator types (Block_Store,
+ * Changes for TFV Dynamic Studio: namespace, text domain, collaborator types (Block_Store,
  * Block_Policy), the stable-ref attribute name and the outline hint in messages.
  * See THIRD-PARTY-NOTICES.md.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Blocks;
+namespace TFV\Studio\Tree;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -93,7 +93,7 @@ class Block_Safety {
 				'block_name'    => $block_name,
 				'changed_attrs' => array_values( $render_affecting ),
 				'message'       => sprintf(
-					/* translators: 1: changed attribute names, 2: block name */                    __( 'Changing render-affecting attributes (%1$s) on static block "%2$s" without updating innerHTML may leave markup inconsistent. Consider also providing innerHTML or using replace-block.', 'tfv-nexus' ),
+					/* translators: 1: changed attribute names, 2: block name */                    __( 'Changing render-affecting attributes (%1$s) on static block "%2$s" without updating innerHTML may leave markup inconsistent. Consider also providing innerHTML or using replace-block.', 'tfv-dynamic-studio' ),
 					implode( ', ', $render_affecting ),
 					$block_name
 				),

@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.10.2
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,13 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.0 =
+* Platform modules, each switchable under TFV Studio → MCP & Guard:
+* MCP bridge: opens the TFV abilities in Easy MCP AI by profile (off, read, build, full) instead of ticking them one by one; removes only what it added.
+* Skills bridge: the TFV skills and a start skill appear in the MCP server instructions and in wp_get_skill.
+* Editability guard: a general MCP write that carries Custom HTML, classic content, <style>/<script>, !important, per-block CSS or hand-written site CSS is paused for a person or refused; the audit score is recorded after every write. New abilities lint-content and get-guard-report.
+* Block tree tools: edit-block-tree (nine structural operations, batch in one revision, dry run, if_match), insert-pattern, name-sections, customize-template, get-status. Block tree engine ported from Block MCP by GravityKit (GPL-2.0-or-later), see THIRD-PARTY-NOTICES.md.
 
 = 0.10.2 =
 * TFV buttons and card links keep their own colours on themes (or customer Global Styles) that colour links, e.g. Twenty Twenty-Three style variations. Found on a hosted trial site: the ghost button and the card links were painted in the theme's link colour.

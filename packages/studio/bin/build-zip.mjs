@@ -23,6 +23,8 @@ const include = [
 	'includes',
 	'patterns',
 	'skills',
+	'mcp-skills',
+	'THIRD-PARTY-NOTICES.md',
 	'build',
 	'languages',
 	'assets/css',

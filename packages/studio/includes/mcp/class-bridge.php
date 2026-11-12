@@ -7,10 +7,10 @@
  * for the TFV abilities by profile, so the owner picks one level instead of
  * ticking dozens of boxes, and it removes only what it added itself.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\MCP;
+namespace TFV\Studio\MCP;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,15 +20,15 @@ defined( 'ABSPATH' ) || exit;
 final class Bridge {
 
 	const ENABLED_OPTION = 'easy_mcp_ai_enabled_abilities';
-	const MANAGED_OPTION = 'tfv_nexus_managed_abilities';
-	const PROFILE_OPTION = 'tfv_nexus_ability_profile';
+	const MANAGED_OPTION = 'tfv_studio_managed_abilities';
+	const PROFILE_OPTION = 'tfv_studio_ability_profile';
 	const MIN_VERSION    = '2.4.0';
 
 	/**
 	 * Ability namespaces the bridge manages. Guarded Files is left out on
 	 * purpose: file changes are enabled by hand, one tool at a time.
 	 */
-	const NAMESPACES = array( 'tfv-studio/', 'tfv-network/', 'tfv-nexus/' );
+	const NAMESPACES = array( 'tfv-studio/', 'tfv-network/' );
 
 	const PROFILES = array( 'off', 'read', 'build', 'full' );
 
@@ -126,7 +126,7 @@ final class Bridge {
 	 * Abilities a profile opens.
 	 *
 	 * - read:  everything read-only.
-	 * - build: read + non-destructive changes of Studio and Nexus. Network
+	 * - build: read + non-destructive changes on this site. Network
 	 *          (cross-site) changes stay closed.
 	 * - full:  every TFV ability; destructive ones still pass Easy MCP AI approvals.
 	 *
@@ -157,10 +157,10 @@ final class Bridge {
 	 */
 	public static function apply_profile( $profile ) {
 		if ( ! in_array( $profile, self::PROFILES, true ) ) {
-			return new \WP_Error( 'tfv_nexus_unknown_profile', __( 'Unknown profile.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'tfv_studio_unknown_profile', __( 'Unknown profile.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		if ( ! self::available() ) {
-			return new \WP_Error( 'tfv_nexus_no_mcp', __( 'Easy MCP AI is not active on this site.', 'tfv-nexus' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'tfv_studio_no_mcp', __( 'Easy MCP AI is not active on this site.', 'tfv-dynamic-studio' ), array( 'status' => 409 ) );
 		}
 		$current = self::enabled();
 		$managed = array_map( 'strval', (array) get_option( self::MANAGED_OPTION, array() ) );

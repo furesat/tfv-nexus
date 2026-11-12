@@ -51,6 +51,12 @@ final class T {
 	public static function lacks( $needle, $haystack, $message ) {
 		self::ok( false === strpos( (string) $haystack, $needle ), $message . " (found: $needle)" );
 	}
+	public static function code( $code, $value, $message ) {
+		self::ok( is_wp_error( $value ) && $code === $value->get_error_code(), $message . ' (got ' . ( is_wp_error( $value ) ? $value->get_error_code() : 'no error' ) . ')' );
+	}
+	public static function page( $content ) {
+		return wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Platform test ' . wp_generate_password( 6, false ), 'post_content' => $content ) );
+	}
 	public static function error( $value, $message ) {
 		self::ok( is_wp_error( $value ), $message );
 	}

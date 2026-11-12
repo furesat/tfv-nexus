@@ -1,55 +1,83 @@
 <?php
 /**
- * TFV Nexus abilities (WordPress Abilities API). Easy MCP AI exposes them as
- * MCP tools named `wp_ability_tfv_nexus_<name>`.
+ * Platform abilities: status, editability guard and block tree tools.
  *
- * @package TFV\Nexus
+ * They are ordinary Studio abilities (`tfv-studio/<name>`): Abilities merges
+ * these definitions into its own, so they get the same validation, permission
+ * check, Multisite `site_id`, audit log and REST fallback. Each group belongs
+ * to a module (see Modules) and disappears when that module is switched off.
+ *
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus;
+namespace TFV\Studio;
 
-use TFV\Nexus\Blocks\Block_Mutator;
-use TFV\Nexus\Blocks\Block_Policy;
-use TFV\Nexus\Blocks\Block_Safety;
-use TFV\Nexus\Blocks\Block_Store;
-use TFV\Nexus\Blocks\Page_Tools;
-use TFV\Nexus\Guard\Content_Lint;
-use TFV\Nexus\Guard\Editability_Guard;
+use TFV\Studio\Guard\Content_Lint;
+use TFV\Studio\Guard\Editability_Guard;
+use TFV\Studio\MCP\Bridge;
+use TFV\Studio\MCP\Skills_Bridge;
+use TFV\Studio\Tree\Block_Mutator;
+use TFV\Studio\Tree\Block_Policy;
+use TFV\Studio\Tree\Block_Safety;
+use TFV\Studio\Tree\Block_Store;
+use TFV\Studio\Tree\Page_Tools;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers and runs the abilities.
+ * Definitions and handlers of the platform abilities.
  */
-final class Abilities {
-
-	const CATEGORY = 'tfv-nexus';
+final class Platform {
 
 	const MAX_OPS = 50;
 
 	const OPS = array( 'update-attrs', 'update-html', 'replace-block', 'remove-block', 'wrap-in-group', 'unwrap-group', 'insert-child', 'duplicate', 'move' );
 
 	/**
-	 * Hooks.
+	 * Hooks of the modules that are switched on.
 	 */
 	public static function init() {
-		add_action( 'wp_abilities_api_categories_init', array( __CLASS__, 'register_category' ) );
-		add_action( 'wp_abilities_api_init', array( __CLASS__, 'register' ) );
+		if ( Modules::active( 'skills-bridge' ) ) {
+			Skills_Bridge::init();
+		}
+		if ( Modules::active( 'editability-guard' ) ) {
+			Editability_Guard::init();
+		}
 	}
 
 	/**
-	 * Category.
+	 * Platform status for agents and the admin screen.
+	 *
+	 * @return array
 	 */
-	public static function register_category() {
-		if ( function_exists( 'wp_register_ability_category' ) ) {
-			wp_register_ability_category(
-				self::CATEGORY,
-				array(
-					'label'       => __( 'TFV Nexus', 'tfv-nexus' ),
-					'description' => __( 'Platform status, editability guard and block tree editing for AI agents.', 'tfv-nexus' ),
-				)
+	public static function status() {
+		$modules  = array();
+		$switches = Modules::switches();
+		foreach ( array_keys( Modules::NEEDS ) as $id ) {
+			$modules[ $id ] = array(
+				'active'  => Modules::active( $id ),
+				'enabled' => ! empty( $switches[ $id ] ),
+				'missing' => Modules::missing( $id ),
 			);
 		}
+		$status = array(
+			'studio'    => TFV_STUDIO_VERSION,
+			'wordpress' => get_bloginfo( 'version' ),
+			'multisite' => is_multisite(),
+			'site_id'   => get_current_blog_id(),
+			'modules'   => $modules,
+			'mcp'       => Bridge::status(),
+			'skills'    => Modules::active( 'skills-bridge' ) ? Skills_Bridge::names() : array(),
+			'rules'     => array(
+				'Start every design or site task with tfv-studio/select-skills and follow the skills it returns.',
+				'Build with core and TFV blocks, design tokens and the palette. No Custom HTML, no classic content, no !important, no hand-written CSS.',
+				'Before you report a task as done: tfv-studio/audit-editability must be 100 on every changed page, and check the page on desktop and mobile.',
+			),
+		);
+		if ( ! $status['mcp']['easy_mcp_ai'] ) {
+			$status['warnings'][] = 'Easy MCP AI is not active: there is no MCP connection on this site.';
+		}
+		return $status;
 	}
 
 	/**
@@ -60,8 +88,8 @@ final class Abilities {
 	public static function definitions() {
 		$defs = array(
 			'get-status' => array(
-				'label'       => __( 'Get platform status', 'tfv-nexus' ),
-				'description' => __( 'Read-only. Versions, active Nexus modules, the MCP ability profile and the skills served. Call it once at the start of a session.', 'tfv-nexus' ),
+				'label'       => 'Get platform status',
+				'description' => 'Read-only. Versions, active modules, the MCP ability profile and the skills served. Call it once at the start of a session.',
 				'readonly'    => true,
 				'properties'  => array(),
 				'required'    => array(),
@@ -69,8 +97,8 @@ final class Abilities {
 		);
 		if ( Modules::active( 'editability-guard' ) ) {
 			$defs['lint-content']     = array(
-				'label'       => __( 'Lint block markup', 'tfv-nexus' ),
-				'description' => __( 'Read-only. Checks block markup BEFORE you write it with a general tool (wp_update_post, wp_update_post_blocks, wp_update_template …) and lists what the customer could not edit by hand: Custom HTML, classic content, <style>/<script>, !important, per-block CSS, hard-coded colors. Writes with such findings are paused for a person to approve.', 'tfv-nexus' ),
+				'label'       => 'Lint block markup',
+				'description' => 'Read-only. Checks block markup BEFORE you write it with a general tool (wp_update_post, wp_update_post_blocks, wp_update_template …) and lists what the customer could not edit by hand: Custom HTML, classic content, <style>/<script>, !important, per-block CSS, hard-coded colors. Writes with such findings are paused for a person to approve.',
 				'readonly'    => true,
 				'properties'  => array(
 					'content' => array(
@@ -81,8 +109,8 @@ final class Abilities {
 				'required'    => array( 'content' ),
 			);
 			$defs['get-guard-report'] = array(
-				'label'       => __( 'Get editability guard report', 'tfv-nexus' ),
-				'description' => __( 'Read-only. Editability score recorded after each successful MCP write to a page, post, template or template part, newest first, and the posts that are below 100. Call it before you report a task as done.', 'tfv-nexus' ),
+				'label'       => 'Get editability guard report',
+				'description' => 'Read-only. Editability score recorded after each successful MCP write to a page, post, template or template part, newest first, and the posts that are below 100. Call it before you report a task as done.',
 				'readonly'    => true,
 				'properties'  => array(
 					'limit' => array(
@@ -95,8 +123,8 @@ final class Abilities {
 		}
 		if ( Modules::active( 'block-tree' ) ) {
 			$defs['edit-block-tree']    = array(
-				'label'       => __( 'Edit block tree', 'tfv-nexus' ),
-				'description' => __( 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]). A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit. For several changes to one page send ops:[{op, path, …}, …] instead of op and path: they are saved as one revision or not at all.', 'tfv-nexus' ),
+				'label'       => 'Edit block tree',
+				'description' => 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]). A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit. For several changes to one page send ops:[{op, path, …}, …] instead of op and path: they are saved as one revision or not at all.',
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'            => array(
@@ -141,8 +169,8 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 			);
 			$defs['customize-template'] = array(
-				'label'       => __( 'Make a template editable by ID', 'tfv-nexus' ),
-				'description' => __( 'Header, footer and page templates that still come from the theme files have no post ID. This saves the editable copy the Site Editor would create on first save (same content, nothing changes on the site) and returns its post_id for edit-block-tree and tfv-studio/get-page-outline. If the copy exists it is returned unchanged. The customer can reset it in the Site Editor at any time.', 'tfv-nexus' ),
+				'label'       => 'Make a template editable by ID',
+				'description' => 'Header, footer and page templates that still come from the theme files have no post ID. This saves the editable copy the Site Editor would create on first save (same content, nothing changes on the site) and returns its post_id for edit-block-tree and tfv-studio/get-page-outline. If the copy exists it is returned unchanged. The customer can reset it in the Site Editor at any time.',
 				'readonly'    => false,
 				'properties'  => array(
 					'template' => array(
@@ -158,8 +186,8 @@ final class Abilities {
 				'required'    => array( 'template' ),
 			);
 			$defs['insert-pattern']     = array(
-				'label'       => __( 'Insert a pattern', 'tfv-nexus' ),
-				'description' => __( 'Inserts a registered block pattern (core, theme or plugin; names from wp_list_patterns) or a synced pattern (numeric ID) as top-level blocks of a page, post, template or template part, in one revision. A registered pattern is inserted as its own editable blocks. A synced pattern is inserted as a reference (edits apply everywhere it is used) unless synced:false. Patterns with Custom HTML or Classic blocks are refused. For TFV patterns prefer tfv-studio/insert-section. Supports dry_run and if_match.', 'tfv-nexus' ),
+				'label'       => 'Insert a pattern',
+				'description' => 'Inserts a registered block pattern (core, theme or plugin; names from wp_list_patterns) or a synced pattern (numeric ID) as top-level blocks of a page, post, template or template part, in one revision. A registered pattern is inserted as its own editable blocks. A synced pattern is inserted as a reference (edits apply everywhere it is used) unless synced:false. Patterns with Custom HTML or Classic blocks are refused. For TFV patterns prefer tfv-studio/insert-section. Supports dry_run and if_match.',
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'  => array(
@@ -181,8 +209,8 @@ final class Abilities {
 				'required'    => array( 'post_id', 'pattern' ),
 			);
 			$defs['name-sections']      = array(
-				'label'       => __( 'Name the sections of a page', 'tfv-nexus' ),
-				'description' => __( 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. Existing names are kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.', 'tfv-nexus' ),
+				'label'       => 'Name the sections of a page',
+				'description' => 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. Existing names are kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.',
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'   => array(
@@ -196,77 +224,23 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 			);
 		}
-		return $defs;
-	}
-
-	/**
-	 * Register with the Abilities API.
-	 */
-	public static function register() {
-		if ( ! function_exists( 'wp_register_ability' ) ) {
-			return;
-		}
-		foreach ( self::definitions() as $name => $def ) {
-			$args = array();
-			if ( $def['properties'] ) {
-				// Abilities without parameters must not declare an input schema, otherwise a call without input fails validation.
-				$args['input_schema'] = array(
-					'type'                 => 'object',
-					'properties'           => $def['properties'],
-					'required'             => $def['required'],
-					'additionalProperties' => false,
-				);
-			}
-			wp_register_ability(
-				'tfv-nexus/' . $name,
-				$args + array(
-					'label'               => $def['label'],
-					'description'         => $def['description'],
-					'category'            => self::CATEGORY,
-					'output_schema'       => array(
-						'type'                 => 'object',
-						'additionalProperties' => true,
-					),
-					'execute_callback'    => static function ( $input = array() ) use ( $name ) {
-						return Abilities::run( $name, is_array( $input ) ? $input : array() );
-					},
-					'permission_callback' => static function ( $input = array() ) use ( $name ) {
-						return Abilities::can( $name, is_array( $input ) ? $input : array() );
-					},
-					'meta'                => array(
-						'show_in_rest' => true,
-						'annotations'  => array(
-							'readonly'    => $def['readonly'],
-							'destructive' => false,
-							'idempotent'  => $def['readonly'],
-						),
-						'mcp'          => array(
-							'public' => true,
-							'type'   => 'tool',
-						),
-					),
-				)
+		$out = array();
+		foreach ( $defs as $name => $def ) {
+			$out[ $name ] = array(
+				'label'       => $def['label'],
+				'description' => $def['description'],
+				'capability'  => 'customize-template' === $name ? 'edit_theme_options' : 'edit_posts',
+				'readonly'    => $def['readonly'],
+				'input'       => $def['properties'],
+				'required'    => $def['required'],
+				// Abilities::__callStatic() hands these to Platform::run().
+				'callback'    => 'platform_' . str_replace( '-', '_', $name ),
 			);
 		}
+		return $out;
 	}
 
-	/**
-	 * Permission check. Everything runs as the connected WordPress user.
-	 *
-	 * @param string $name  Ability.
-	 * @param array  $input Input.
-	 * @return bool
-	 */
-	public static function can( $name, array $input ) {
-		if ( 'customize-template' === $name ) {
-			return current_user_can( 'edit_theme_options' );
-		}
-		if ( in_array( $name, array( 'edit-block-tree', 'insert-pattern', 'name-sections' ), true ) ) {
-			$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
-			return $post_id && current_user_can( 'edit_post', $post_id );
-		}
-		return current_user_can( 'edit_posts' );
-	}
+
 
 	/**
 	 * Run an ability.
@@ -278,7 +252,7 @@ final class Abilities {
 	public static function run( $name, array $input ) {
 		switch ( $name ) {
 			case 'get-status':
-				return Plugin::status();
+				return self::status();
 			case 'lint-content':
 				$findings = Content_Lint::scan( isset( $input['content'] ) ? (string) $input['content'] : '' );
 				return array(
@@ -297,7 +271,7 @@ final class Abilities {
 			case 'name-sections':
 				return Page_Tools::name_sections( $input );
 		}
-		return new \WP_Error( 'tfv_nexus_unknown_ability', __( 'Unknown ability.', 'tfv-nexus' ), array( 'status' => 404 ) );
+		return new \WP_Error( 'tfv_unknown_ability', __( 'Unknown ability.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -332,7 +306,7 @@ final class Abilities {
 	private static function customize_template( array $input ) {
 		$id = isset( $input['template'] ) ? trim( (string) $input['template'] ) : '';
 		if ( '' === $id || ! preg_match( '#^([a-z0-9_.-]+//)?[a-z0-9_-]+$#i', $id ) ) {
-			return new \WP_Error( 'invalid_template', __( 'template must look like "theme//slug" or "slug".', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'invalid_template', __( 'template must look like "theme//slug" or "slug".', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		if ( false === strpos( $id, '//' ) ) {
 			$id = get_stylesheet() . '//' . $id;
@@ -346,7 +320,7 @@ final class Abilities {
 			}
 		}
 		if ( ! $template ) {
-			return new \WP_Error( 'template_not_found', __( 'No template or template part with this ID. List them first.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'template_not_found', __( 'No template or template part with this ID. List them first.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 		$created = false;
 		$post_id = (int) $template->wp_id;
@@ -380,7 +354,7 @@ final class Abilities {
 			'type'     => $template->type,
 			'area'     => isset( $template->area ) ? $template->area : null,
 			'created'  => $created,
-			'next'     => 'Read the outline (tfv-studio/get-page-outline with this post_id), then use tfv-nexus/edit-block-tree.',
+			'next'     => 'Read the outline (tfv-studio/get-page-outline with this post_id), then use tfv-studio/edit-block-tree.',
 		);
 	}
 
@@ -393,17 +367,17 @@ final class Abilities {
 	private static function parse_op( array $input ) {
 		$op = isset( $input['op'] ) ? (string) $input['op'] : '';
 		if ( ! in_array( $op, self::OPS, true ) ) {
-			return new \WP_Error( 'invalid_op', __( 'Unknown operation.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'invalid_op', __( 'Unknown operation.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		$path = self::parse_path( isset( $input['path'] ) ? $input['path'] : null );
 		if ( null === $path ) {
-			return new \WP_Error( 'invalid_path', __( 'path must look like "2.1" or [2,1].', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'invalid_path', __( 'path must look like "2.1" or [2,1].', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		$params = array_intersect_key( $input, array_flip( array( 'attributes', 'innerHTML', 'block', 'wrapper', 'position', 'count', 'allow_bound_writes' ) ) );
 		if ( isset( $input['destination'] ) ) {
 			$params['destination'] = self::parse_path( $input['destination'] );
 			if ( null === $params['destination'] ) {
-				return new \WP_Error( 'invalid_path', __( 'destination must look like "0" or [3,0].', 'tfv-nexus' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'invalid_path', __( 'destination must look like "0" or [3,0].', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
 		}
 		return array(
@@ -429,7 +403,7 @@ final class Abilities {
 		return new \WP_Error(
 			$error->get_error_code(),
 			/* translators: 1: operation number, 2: error message */
-			sprintf( __( 'Operation %1$d: %2$s Nothing was saved.', 'tfv-nexus' ), $index, $error->get_error_message() ),
+			sprintf( __( 'Operation %1$d: %2$s Nothing was saved.', 'tfv-dynamic-studio' ), $index, $error->get_error_message() ),
 			array( 'failed_op' => $index ) + $data
 		);
 	}
@@ -445,11 +419,11 @@ final class Abilities {
 		$batch   = isset( $input['ops'] );
 		$raw_ops = $batch ? $input['ops'] : array( $input );
 		if ( ! is_array( $raw_ops ) || ! $raw_ops ) {
-			return new \WP_Error( 'empty_batch', __( 'ops must list at least one operation.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'empty_batch', __( 'ops must list at least one operation.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		if ( count( $raw_ops ) > self::MAX_OPS ) {
 			/* translators: %d: maximum number of operations */
-			return new \WP_Error( 'batch_too_large', sprintf( __( 'At most %d operations per call.', 'tfv-nexus' ), self::MAX_OPS ), array( 'status' => 400 ) );
+			return new \WP_Error( 'batch_too_large', sprintf( __( 'At most %d operations per call.', 'tfv-dynamic-studio' ), self::MAX_OPS ), array( 'status' => 400 ) );
 		}
 
 		$policy  = new Block_Policy();
@@ -457,14 +431,14 @@ final class Abilities {
 		$mutator = new Block_Mutator( $store, $policy );
 		$dry_run = ! empty( $input['dry_run'] );
 		if ( ! $store->begin( $post_id ) ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 		$original = $store->pending_content();
 		$current  = $store->get_latest_revision_id( $post_id );
 		if ( isset( $input['if_match'] ) && (int) $input['if_match'] !== $current ) {
 			return new \WP_Error(
 				'stale_revision',
-				__( 'The post has changed since you read it. Read the outline again and retry.', 'tfv-nexus' ),
+				__( 'The post has changed since you read it. Read the outline again and retry.', 'tfv-dynamic-studio' ),
 				array(
 					'status'            => 412,
 					'expected_revision' => (int) $input['if_match'],
@@ -476,7 +450,7 @@ final class Abilities {
 		$results  = array();
 		$incoming = false;
 		foreach ( array_values( $raw_ops ) as $index => $raw ) {
-			$parsed = is_array( $raw ) ? self::parse_op( $raw ) : new \WP_Error( 'invalid_op', __( 'Each operation must be an object.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			$parsed = is_array( $raw ) ? self::parse_op( $raw ) : new \WP_Error( 'invalid_op', __( 'Each operation must be an object.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			$result = is_wp_error( $parsed ) ? $parsed : $mutator->mutate( $post_id, $parsed['op'], $parsed['path'], $parsed['params'] );
 			if ( is_wp_error( $result ) ) {
 				$store->commit( false );
@@ -501,8 +475,8 @@ final class Abilities {
 		if ( $blocked && ! $dry_run ) {
 			$store->commit( false );
 			return new \WP_Error(
-				'tfv_nexus_not_editable',
-				__( 'This change would add content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-nexus' ),
+				'tfv_studio_not_editable',
+				__( 'This change would add content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-dynamic-studio' ),
 				array(
 					'status'   => 400,
 					'findings' => $new_findings,

@@ -28,6 +28,7 @@ Requirements: WordPress 6.6+ (7.0+ recommended, Abilities API needs 6.9+), PHP 7
 ## Documentation
 
 - [User guide](docs/USER-GUIDE.md) – installation, editing, collections, design, demo
+- [Platform modules](docs/PLATFORM.md) – MCP bridge, skills bridge, editability guard, block tree tools (since 0.11.0)
 - [AI & MCP](docs/AI-MCP.md) – Easy MCP AI setup, abilities, examples
 - [Architecture](docs/ARCHITECTURE.md) – structure and technical decisions
 - [Testing](docs/TESTING.md) – how to run the tests and the measured results

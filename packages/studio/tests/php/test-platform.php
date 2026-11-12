@@ -1,80 +1,19 @@
 <?php
-/**
- * Integration tests for TFV Nexus.
- *
- * Runs inside a real, disposable WordPress installation with TFV Nexus,
- * TFV Dynamic Studio and Easy MCP AI active (no PHPUnit required):
- *
- *     WP_ROOT=/path/to/wordpress php tests/run.php
- *
- * Tests create and delete their own content.
- *
- * @package TFV\Nexus
- */
+// phpcs:disable -- Platform: modules, MCP bridge, skills bridge, editability guard, block tree tools.
+use TFV\Studio\Abilities;
+use TFV\Studio\Guard\Content_Lint;
+use TFV\Studio\Guard\Editability_Guard;
+use TFV\Studio\MCP\Bridge;
+use TFV\Studio\MCP\Skills_Bridge;
+use TFV\Studio\Modules;
+use TFV\Studio\Platform;
 
-// phpcs:disable -- test tooling, not shipped with the plugin.
-
-$root = getenv( 'WP_ROOT' );
-if ( ! $root || ! is_readable( $root . '/wp-load.php' ) ) {
-	fwrite( STDERR, "Set WP_ROOT to a WordPress development installation.\n" );
-	exit( 2 );
-}
-$_SERVER['HTTP_HOST']   = getenv( 'WP_HOST' ) ?: 'localhost:8881';
-$_SERVER['REQUEST_URI'] = getenv( 'WP_PATH' ) ?: '/';
-$_SERVER['REMOTE_ADDR'] = '127.0.0.1';
-require $root . '/wp-load.php';
-
-if ( ! class_exists( 'TFV\\Nexus\\Plugin' ) ) {
-	fwrite( STDERR, "TFV Nexus is not active in this installation.\n" );
-	exit( 2 );
-}
-
-use TFV\Nexus\Abilities;
-use TFV\Nexus\Guard\Content_Lint;
-use TFV\Nexus\Guard\Editability_Guard;
-use TFV\Nexus\MCP\Bridge;
-use TFV\Nexus\MCP\Skills_Bridge;
-use TFV\Nexus\Modules;
-use TFV\Nexus\Plugin;
-
-final class T {
-	public static $pass = 0;
-	public static $fail = array();
-	public static function ok( $condition, $message ) {
-		if ( $condition ) {
-			++self::$pass;
-		} else {
-			self::$fail[] = $message;
-			echo "  ✗ $message\n";
-		}
-	}
-	public static function same( $expected, $actual, $message ) {
-		self::ok( $expected === $actual, $message . ' (expected ' . var_export( $expected, true ) . ', got ' . var_export( $actual, true ) . ')' );
-	}
-	public static function code( $code, $value, $message ) {
-		self::ok( is_wp_error( $value ) && $code === $value->get_error_code(), $message . ' (got ' . ( is_wp_error( $value ) ? $value->get_error_code() : 'no error' ) . ')' );
-	}
-	public static function user( $role ) {
-		$login = 'nexus_test_' . $role;
-		$user  = get_user_by( 'login', $login );
-		$id    = $user ? $user->ID : wp_insert_user( array( 'user_login' => $login, 'user_pass' => wp_generate_password(), 'role' => $role, 'user_email' => $login . '@example.com' ) );
-		if ( is_multisite() && ! is_user_member_of_blog( $id ) ) {
-			add_user_to_blog( get_current_blog_id(), $id, $role );
-		}
-		wp_set_current_user( $id );
-		return $id;
-	}
-	public static function page( $content ) {
-		return wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Nexus test ' . wp_generate_password( 6, false ), 'post_content' => $content ) );
-	}
-}
-
+// One scope for the whole file: the runner includes every test file into the same global scope.
+( static function () {
 $has_mcp    = defined( 'EASY_MCP_AI_VERSION' );
-$has_studio = defined( 'TFV_STUDIO_VERSION' );
-echo 'WordPress ' . get_bloginfo( 'version' ) . ( is_multisite() ? ' Multisite (blog ' . get_current_blog_id() . ')' : ' single site' )
-	. ', Easy MCP AI ' . ( $has_mcp ? EASY_MCP_AI_VERSION : 'absent' ) . ', Studio ' . ( $has_studio ? TFV_STUDIO_VERSION . ' (' . \TFV\Nexus\Studio_Module::source() . ')' : 'absent' ) . "\n";
+$has_studio = true;
 
-$admin = T::user( 'administrator' );
+$admin = T::admin();
 $saved = array(
 	Bridge::ENABLED_OPTION => get_option( Bridge::ENABLED_OPTION ),
 	Bridge::MANAGED_OPTION => get_option( Bridge::MANAGED_OPTION ),
@@ -95,35 +34,17 @@ T::ok( ! isset( Abilities::definitions()['edit-block-tree'] ), 'a switched-off m
 T::ok( isset( Abilities::definitions()['lint-content'] ), 'other modules keep their abilities' );
 Modules::save( array_keys( Modules::all() ) );
 
-// ---------------------------------------------------------------- bundled Studio
-echo "studio module\n";
-$source = \TFV\Nexus\Studio_Module::source();
-T::ok( in_array( $source, array( 'bundled', 'standalone', 'none' ), true ), 'Studio source is known' );
-T::same( $has_studio, 'none' !== $source, 'the source matches whether Studio runs' );
-T::same( 'bundled' === $source, Modules::active( 'studio' ), 'the studio module is active exactly when the bundled copy runs' );
-if ( 'bundled' === $source ) {
-	T::ok( 0 === strpos( TFV_STUDIO_DIR, TFV_NEXUS_DIR . 'modules/studio' ), 'Studio runs from inside TFV Nexus' );
-	T::same( plugin_basename( TFV_NEXUS_FILE ), \TFV\Studio\Plugin::basename(), 'Studio names TFV Nexus as its plugin' );
-	T::ok( ! \TFV\Nexus\Studio_Module::standalone_active(), 'no separate Studio is active' );
-	T::same( TFV_STUDIO_VERSION, \TFV\Nexus\Studio_Module::bundled_version(), 'the bundled version is read from its header' );
-	T::ok( null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ), 'Studio blocks are registered from the bundled copy' );
-} elseif ( 'standalone' === $source ) {
-	T::ok( \TFV\Nexus\Studio_Module::standalone_active(), 'the separate Studio plugin is detected' );
-	T::ok( 0 !== strpos( TFV_STUDIO_DIR, TFV_NEXUS_DIR ), 'the separate Studio stays in charge' );
-}
-
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
 if ( function_exists( 'wp_get_ability' ) ) {
 	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections' ) as $name ) {
-		T::ok( null !== wp_get_ability( 'tfv-nexus/' . $name ), "tfv-nexus/$name is registered" );
+		T::ok( null !== wp_get_ability( 'tfv-studio/' . $name ), "tfv-studio/$name is registered" );
 	}
-	$status = wp_get_ability( 'tfv-nexus/get-status' )->execute();
-	T::ok( is_array( $status ) && TFV_NEXUS_VERSION === $status['nexus'], 'get-status runs through the Abilities API' );
-	T::same( $has_studio ? TFV_STUDIO_VERSION : null, $status['studio'], 'status reports Studio' );
+	$status = wp_get_ability( 'tfv-studio/get-status' )->execute();
+	T::ok( is_array( $status ) && TFV_STUDIO_VERSION === $status['studio'], 'get-status runs through the Abilities API' );
 	T::user( 'subscriber' );
-	T::ok( is_wp_error( wp_get_ability( 'tfv-nexus/get-status' )->execute() ), 'a subscriber cannot read the status' );
-	T::user( 'administrator' );
+	T::ok( is_wp_error( wp_get_ability( 'tfv-studio/get-status' )->execute() ), 'a subscriber cannot read the status' );
+	T::admin();
 } else {
 	echo "  (Abilities API missing: skipped)\n";
 }
@@ -156,7 +77,7 @@ T::same( false, Editability_Guard::requires_approval( false, 'wp_update_post', a
 T::same( true, Editability_Guard::requires_approval( true, 'wp_get_post', array() ), 'an existing approval requirement is kept' );
 T::same( false, Editability_Guard::requires_approval( false, 'wp_update_block', array( 'post_id' => 1, 'innerHTML' => '<p>One block fragment, long enough to be checked.</p>' ) ), 'the markup of one block is not classic content' );
 T::same( true, Editability_Guard::requires_approval( false, 'wp_update_page', array( 'page_id' => 1, 'content' => '<div class="hero"><h1>Whole page as raw HTML</h1></div>' ) ), 'a whole document without blocks needs approval' );
-T::same( false, Editability_Guard::flagged( 'wp_ability_tfv_nexus_lint_content', array( 'content' => '<!-- wp:html --><div>checked, not written</div><!-- /wp:html -->' ) ), 'TFV abilities validate themselves' );
+T::same( false, Editability_Guard::flagged( 'wp_ability_tfv_studio_lint_content', array( 'content' => '<!-- wp:html --><div>checked, not written</div><!-- /wp:html -->' ) ), 'TFV abilities validate themselves' );
 $thrown = static function ( $tool, $arguments, $context ) {
 	try {
 		Editability_Guard::before_tool_call( $tool, $arguments, $context );
@@ -212,11 +133,11 @@ $roundtrip = static function ( $post_id ) {
 	return serialize_blocks( parse_blocks( $content ) ) === $content;
 };
 
-T::same( array( 2, 1 ), Abilities::parse_path( '2.1' ), 'a dotted path is parsed' );
-T::same( array( 0 ), Abilities::parse_path( 0 ), 'an integer path is parsed' );
-T::same( null, Abilities::parse_path( '2.x' ), 'a bad path is refused' );
+T::same( array( 2, 1 ), Platform::parse_path( '2.1' ), 'a dotted path is parsed' );
+T::same( array( 0 ), Platform::parse_path( 0 ), 'an integer path is parsed' );
+T::same( null, Platform::parse_path( '2.x' ), 'a bad path is refused' );
 T::code( 'invalid_path', $run( array( 'post_id' => $page, 'op' => 'duplicate', 'path' => 'a' ) ), 'bad path error' );
-T::code( 'invalid_op', $run( array( 'post_id' => $page, 'op' => 'explode', 'path' => '0' ) ), 'unknown op error' );
+T::code( 'tfv_invalid_input', $run( array( 'post_id' => $page, 'op' => 'explode', 'path' => '0' ) ), 'unknown op error' );
 T::code( 'invalid_path', $run( array( 'post_id' => $page, 'op' => 'duplicate', 'path' => '7' ) ), 'out-of-range path error' );
 
 $dry = $run( array( 'post_id' => $page, 'op' => 'duplicate', 'path' => '0.0', 'dry_run' => true ) );
@@ -256,7 +177,7 @@ T::code( 'legacy_block', $run( array( 'post_id' => $page, 'op' => 'insert-child'
 T::code( 'legacy_block', $run( array( 'post_id' => $page, 'op' => 'replace-block', 'path' => '0.0', 'block' => array( 'name' => 'core/group', 'innerBlocks' => array( array( 'name' => 'core/html', 'innerHTML' => '<b>x</b>' ) ) ) ) ), 'nested Custom HTML is refused' );
 T::code( 'invalid_block', $run( array( 'post_id' => $page, 'op' => 'replace-block', 'path' => '0.0', 'block' => array( 'name' => 'nope/missing' ) ) ), 'an unregistered block is refused' );
 $before = get_post( $page )->post_content;
-T::code( 'tfv_nexus_not_editable', $run( array( 'post_id' => $page, 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'style' => array( 'css' => 'color:red !important' ) ) ) ), 'attributes that hide the look from the editor are refused' );
+T::code( 'tfv_studio_not_editable', $run( array( 'post_id' => $page, 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'style' => array( 'css' => 'color:red !important' ) ) ) ), 'attributes that hide the look from the editor are refused' );
 T::same( $before, get_post( $page )->post_content, 'a refused change writes nothing' );
 $dry_bad = $run( array( 'post_id' => $page, 'op' => 'update-attrs', 'path' => '0', 'dry_run' => true, 'attributes' => array( 'style' => array( 'css' => 'margin:0' ) ) ) );
 T::ok( is_array( $dry_bad ) && false === $dry_bad['editability']['ok'], 'a dry run reports the finding instead of failing' );
@@ -267,7 +188,7 @@ $tree = parse_blocks( get_post( $page )->post_content );
 T::same( 'Intro', $tree[0]['attrs']['metadata']['name'], 'the attribute is stored' );
 T::same( 'constrained', $tree[0]['attrs']['layout']['type'], 'other attributes are kept' );
 $html = $run( array( 'post_id' => $page, 'op' => 'update-html', 'path' => '0.0', 'innerHTML' => '<p>Changed <script>alert(1)</script>text</p>' ) );
-T::code( 'tfv_nexus_not_editable', $html, 'markup with <script> is refused' );
+T::code( 'tfv_studio_not_editable', $html, 'markup with <script> is refused' );
 $html = $run( array( 'post_id' => $page, 'op' => 'update-html', 'path' => '0.0', 'innerHTML' => '<p>Changed text</p>' ) );
 T::ok( is_array( $html ), 'update-html succeeds' );
 T::ok( false !== strpos( get_post( $page )->post_content, '<p>Changed text</p>' ), 'the new markup is stored' );
@@ -275,9 +196,9 @@ if ( $has_studio ) {
 	T::ok( isset( $html['editability']['score'] ), 'a real write returns the editability score' );
 }
 if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ) ) {
-	$hero = $run( array( 'post_id' => $page, 'op' => 'insert-child', 'path' => '0', 'position' => 'end', 'block' => array( 'name' => 'tfv/hero', 'attributes' => array( 'heading' => 'From Nexus' ) ) ) );
+	$hero = $run( array( 'post_id' => $page, 'op' => 'insert-child', 'path' => '0', 'position' => 'end', 'block' => array( 'name' => 'tfv/hero', 'attributes' => array( 'heading' => 'From the platform' ) ) ) );
 	T::ok( is_array( $hero ), 'a TFV block is inserted with attributes only' );
-	T::ok( false !== strpos( get_post( $page )->post_content, '<!-- wp:tfv/hero {"heading":"From Nexus"} /-->' ), 'the TFV block is stored self-closing' );
+	T::ok( false !== strpos( get_post( $page )->post_content, '<!-- wp:tfv/hero {"heading":"From the platform"} /-->' ), 'the TFV block is stored self-closing' );
 	T::ok( $roundtrip( $page ), 'markup with the TFV block round-trips' );
 }
 $bound = T::page( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"x"}}}}} --><p>v</p><!-- /wp:paragraph -->' );
@@ -285,23 +206,23 @@ $pages[] = $bound;
 T::code( 'bound_attribute', $run( array( 'post_id' => $bound, 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'content' => 'overwrite' ) ) ), 'a bound attribute is protected' );
 
 // Patterns.
-register_block_pattern( 'nexus-test/good', array( 'title' => 'Nexus good', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Pattern title</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Pattern text</p>\n<!-- /wp:paragraph -->" ) );
-register_block_pattern( 'nexus-test/raw', array( 'title' => 'Nexus raw', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:html -->\n<div>raw</div>\n<!-- /wp:html --></div>\n<!-- /wp:group -->" ) );
+register_block_pattern( 'platform-test/good', array( 'title' => 'Platform good', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Pattern title</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Pattern text</p>\n<!-- /wp:paragraph -->" ) );
+register_block_pattern( 'platform-test/raw', array( 'title' => 'Platform raw', 'content' => "<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:html -->\n<div>raw</div>\n<!-- /wp:html --></div>\n<!-- /wp:group -->" ) );
 $pat = static function ( $input ) {
 	return Abilities::run( 'insert-pattern', $input );
 };
 $pages[] = $pat_page = T::page( $content );
-$dry_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'dry_run' => true ) );
+$dry_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/good', 'dry_run' => true ) );
 T::ok( is_array( $dry_pat ) && $dry_pat['dry_run'] && $content === get_post( $pat_page )->post_content, 'insert-pattern dry run writes nothing' );
-$ins_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'position' => 1 ) );
+$ins_pat = $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/good', 'position' => 1 ) );
 T::ok( is_array( $ins_pat ) && 2 === $ins_pat['inserted']['blocks'] && '1' === $ins_pat['inserted']['path'], 'a registered pattern is inserted at the position' );
 T::same( array( array( 'core/group' => array( 'core/heading', 'core/paragraph' ) ), array( 'core/group' => array( 'core/heading' ) ), 'core/paragraph', 'core/paragraph' ), $names( $pat_page ), 'the pattern blocks sit between the existing blocks' );
 T::ok( $roundtrip( $pat_page ), 'markup after insert-pattern round-trips' );
-T::code( 'legacy_block', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/raw' ) ), 'a pattern with Custom HTML is refused' );
-T::code( 'pattern_not_found', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/none' ) ), 'an unknown pattern is refused' );
-T::code( 'invalid_position', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'position' => 'middle' ) ), 'a bad position is refused' );
-T::code( 'stale_revision', $pat( array( 'post_id' => $pat_page, 'pattern' => 'nexus-test/good', 'if_match' => 1 ) ), 'insert-pattern honours if_match' );
-$synced_id = wp_insert_post( array( 'post_type' => 'wp_block', 'post_status' => 'publish', 'post_title' => 'Nexus synced', 'post_content' => "<!-- wp:paragraph -->\n<p>Synced text</p>\n<!-- /wp:paragraph -->" ) );
+T::code( 'legacy_block', $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/raw' ) ), 'a pattern with Custom HTML is refused' );
+T::code( 'pattern_not_found', $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/none' ) ), 'an unknown pattern is refused' );
+T::code( 'invalid_position', $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/good', 'position' => 'middle' ) ), 'a bad position is refused' );
+T::code( 'stale_revision', $pat( array( 'post_id' => $pat_page, 'pattern' => 'platform-test/good', 'if_match' => 1 ) ), 'insert-pattern honours if_match' );
+$synced_id = wp_insert_post( array( 'post_type' => 'wp_block', 'post_status' => 'publish', 'post_title' => 'Platform synced', 'post_content' => "<!-- wp:paragraph -->\n<p>Synced text</p>\n<!-- /wp:paragraph -->" ) );
 $pages[]   = $synced_id;
 $ref       = $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $synced_id, 'position' => 'start' ) );
 T::ok( is_array( $ref ) && $ref['inserted']['synced'], 'a synced pattern is inserted as a reference' );
@@ -309,8 +230,8 @@ T::ok( 0 === strpos( get_post( $pat_page )->post_content, '<!-- wp:block {"ref":
 $copy = $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $synced_id, 'synced' => false ) );
 T::ok( is_array( $copy ) && ! $copy['inserted']['synced'] && false !== strpos( get_post( $pat_page )->post_content, '<p>Synced text</p>' ), 'synced:false inserts an editable copy' );
 T::code( 'pattern_not_found', $pat( array( 'post_id' => $pat_page, 'pattern' => (string) $pat_page ) ), 'a page ID is not a synced pattern' );
-unregister_block_pattern( 'nexus-test/good' );
-unregister_block_pattern( 'nexus-test/raw' );
+unregister_block_pattern( 'platform-test/good' );
+unregister_block_pattern( 'platform-test/raw' );
 
 // Section names for the List View.
 $sections = "<!-- wp:group {\"metadata\":{\"name\":\"Kept name\"}} -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">First</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:columns -->\n<div class=\"wp-block-columns\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">Our <em>rooms</em> &amp; suites</h3>\n<!-- /wp:heading --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Our rooms &amp; suites</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group -->\n<div class=\"wp-block-group\"><!-- wp:paragraph -->\n<p>No heading here</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Lone paragraph</p>\n<!-- /wp:paragraph -->";
@@ -337,7 +258,7 @@ if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_regist
 }
 T::user( 'subscriber' );
 T::ok( ! Abilities::can( 'insert-pattern', array( 'post_id' => $pat_page ) ) && ! Abilities::can( 'name-sections', array( 'post_id' => $sec_page ) ), 'a subscriber can use neither tool' );
-T::user( 'administrator' );
+T::admin();
 
 // Templates that still live in theme files.
 if ( wp_is_block_theme() && get_block_template( get_stylesheet() . '//header', 'wp_template_part' ) ) {
@@ -354,7 +275,7 @@ if ( wp_is_block_theme() && get_block_template( get_stylesheet() . '//header', '
 		$again = Abilities::run( 'customize-template', array( 'template' => $tid ) );
 		T::ok( is_array( $again ) && ! $again['created'] && $again['post_id'] === $made['post_id'], 'a second call returns the same copy' );
 		$top         = static function ( $markup ) {
-			return count( ( new \TFV\Nexus\Blocks\Block_Store( new \TFV\Nexus\Blocks\Block_Policy(), new \TFV\Nexus\Blocks\Block_Safety() ) )->parse_blocks( $markup ) );
+			return count( ( new \TFV\Studio\Tree\Block_Store( new \TFV\Studio\Tree\Block_Policy(), new \TFV\Studio\Tree\Block_Safety() ) )->parse_blocks( $markup ) );
 		};
 		$tree_before = $top( $now->content );
 		$named       = $run( array( 'post_id' => $made['post_id'], 'op' => 'update-attrs', 'path' => '0', 'attributes' => array( 'metadata' => array( 'name' => 'Site header' ) ) ) );
@@ -364,7 +285,7 @@ if ( wp_is_block_theme() && get_block_template( get_stylesheet() . '//header', '
 		T::user( 'editor' );
 		T::ok( ! Abilities::can( 'customize-template', array( 'template' => 'header' ) ), 'an editor cannot customize templates' );
 		T::ok( ! Abilities::can( 'edit-block-tree', array( 'post_id' => $made['post_id'] ) ), 'an editor cannot edit a template part' );
-		T::user( 'administrator' );
+		T::admin();
 		wp_delete_post( $made['post_id'], true );
 		T::same( 'theme', get_block_template( $tid, 'wp_template_part' )->source, 'deleting the copy restores the theme file' );
 	} else {
@@ -422,7 +343,7 @@ T::user( 'subscriber' );
 T::ok( ! Abilities::can( 'edit-block-tree', array( 'post_id' => $page ) ), 'a subscriber cannot edit the tree' );
 T::user( 'author' );
 T::ok( ! Abilities::can( 'edit-block-tree', array( 'post_id' => $page ) ), "an author cannot edit someone else's page" );
-T::user( 'administrator' );
+T::admin();
 
 // ---------------------------------------------------------------- MCP bridge
 echo "mcp bridge\n";
@@ -439,24 +360,24 @@ T::same( array( 'tfv-studio/get-site-context', 'tfv-studio/create-page', 'tfv-ne
 T::same( 5, count( Bridge::desired( 'full', $catalogue ) ), 'profile full opens everything' );
 T::ok( ! Bridge::is_managed_name( 'tfv-guarded-files/apply-file-change' ), 'Guarded Files is never managed' );
 if ( $has_mcp && function_exists( 'wp_get_abilities' ) ) {
-	update_option( Bridge::ENABLED_OPTION, array( 'other/ability', 'tfv-nexus/get-status' ) );
+	update_option( Bridge::ENABLED_OPTION, array( 'other/ability', 'tfv-studio/get-status' ) );
 	delete_option( Bridge::MANAGED_OPTION );
 	$status = Bridge::apply_profile( 'read' );
 	T::ok( is_array( $status ) && $status['tfv_enabled'] >= 3, 'profile read opens the read-only TFV abilities' );
 	$enabled = Bridge::enabled();
 	T::ok( in_array( 'other/ability', $enabled, true ), 'abilities of other plugins are kept' );
-	T::ok( in_array( 'tfv-nexus/lint-content', $enabled, true ) && ! in_array( 'tfv-nexus/edit-block-tree', $enabled, true ), 'read does not open a write ability' );
+	T::ok( in_array( 'tfv-studio/lint-content', $enabled, true ) && ! in_array( 'tfv-studio/edit-block-tree', $enabled, true ), 'read does not open a write ability' );
 	Bridge::apply_profile( 'build' );
-	T::ok( in_array( 'tfv-nexus/edit-block-tree', Bridge::enabled(), true ), 'build opens edit-block-tree' );
+	T::ok( in_array( 'tfv-studio/edit-block-tree', Bridge::enabled(), true ), 'build opens edit-block-tree' );
 	Bridge::apply_profile( 'off' );
-	T::same( array( 'other/ability', 'tfv-nexus/get-status' ), Bridge::enabled(), 'off removes only what Nexus added' );
-	T::code( 'tfv_nexus_unknown_profile', Bridge::apply_profile( 'root' ), 'an unknown profile is refused' );
+	T::same( array( 'other/ability', 'tfv-studio/get-status' ), Bridge::enabled(), 'off removes only what Nexus added' );
+	T::code( 'tfv_studio_unknown_profile', Bridge::apply_profile( 'root' ), 'an unknown profile is refused' );
 
 	// Through Easy MCP AI itself: the enabled ability becomes an MCP tool.
 	Bridge::apply_profile( 'build' );
 	if ( class_exists( '\\Easy_MCP_AI\\Tools\\Dynamic_Tool_Registrar' ) ) {
 		$slugs = (array) get_option( Bridge::ENABLED_OPTION );
-		T::ok( in_array( 'tfv-nexus/edit-block-tree', $slugs, true ), 'Easy MCP AI reads the list Nexus wrote' );
+		T::ok( in_array( 'tfv-studio/edit-block-tree', $slugs, true ), 'Easy MCP AI reads the list Nexus wrote' );
 	}
 	Bridge::apply_profile( 'off' );
 } else {
@@ -466,7 +387,7 @@ if ( $has_mcp && function_exists( 'wp_get_abilities' ) ) {
 // ---------------------------------------------------------------- skills bridge
 echo "skills bridge\n";
 $sources = Skills_Bridge::sources();
-T::ok( isset( $sources['tfv-nexus'] ), 'the router skill is served' );
+T::ok( isset( $sources['tfv-studio'] ), 'the router skill is served' );
 T::same( '/tmp/elsewhere', Skills_Bridge::directory( '/tmp/elsewhere' ), "another plugin's skills folder is left alone" );
 if ( $has_studio ) {
 	T::ok( isset( $sources['tfv-creative-art-director'] ), 'Studio skills are served under their frontmatter name' );
@@ -477,22 +398,22 @@ if ( $has_studio ) {
 }
 if ( $has_mcp && Modules::active( 'skills-bridge' ) ) {
 	$dir = apply_filters( 'easy_mcp_ai_skills_directory', null );
-	T::ok( is_string( $dir ) && is_readable( $dir . '/tfv-nexus/SKILL.md' ), 'the mirror folder is built' );
+	T::ok( is_string( $dir ) && is_readable( $dir . '/tfv-studio/SKILL.md' ), 'the mirror folder is built' );
 	$loaded = \Easy_MCP_AI\Skills\Local_Skills::load( $dir, array( 'wp_get_skill' ) );
 	T::same( array(), $loaded['problems'], 'Easy MCP AI accepts every mirrored skill' );
 	$served = wp_list_pluck( wp_list_pluck( $loaded['skills'], 'frontmatter' ), 'name' );
-	T::ok( in_array( 'tfv-nexus', $served, true ), 'Easy MCP AI loads the router skill' );
+	T::ok( in_array( 'tfv-studio', $served, true ), 'Easy MCP AI loads the router skill' );
 	T::same( count( $sources ), count( $served ), 'Easy MCP AI loads all ' . count( $sources ) . ' skills' );
 	\Easy_MCP_AI\Skills\Skills::reset();
 	$catalog = \Easy_MCP_AI\Skills\Skills::catalog();
 	T::same( 'local', $catalog['active']->source(), 'Easy MCP AI serves the Nexus folder' );
-	T::ok( null !== $catalog['served']->find( 'tfv-nexus' ), 'the router skill is in the served catalogue' );
+	T::ok( null !== $catalog['served']->find( 'tfv-studio' ), 'the router skill is in the served catalogue' );
 	T::same( $dir, apply_filters( 'easy_mcp_ai_skills_directory', null ), 'the mirror is reused, not rebuilt' );
 }
 
 // ---------------------------------------------------------------- status
 echo "status\n";
-$status = Plugin::status();
+$status = Platform::status();
 T::same( $has_mcp, null !== $status['mcp']['easy_mcp_ai'], 'status reports Easy MCP AI' );
 T::ok( count( $status['rules'] ) >= 3, 'status carries the working rules' );
 
@@ -507,6 +428,4 @@ foreach ( $saved as $option => $value ) {
 		update_option( $option, $value );
 	}
 }
-
-echo "\n" . T::$pass . ' passed, ' . count( T::$fail ) . " failed\n";
-exit( T::$fail ? 1 : 0 );
+} )();

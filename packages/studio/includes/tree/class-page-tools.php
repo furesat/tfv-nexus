@@ -6,19 +6,19 @@
  * (wordpress-plugin/gk-block-mcp, commit 174acf0, GPL-2.0-or-later): pattern
  * lookup in the registry or by synced-pattern ID, a `core/block` reference for
  * a synced insert, an inline copy otherwise. Saving, the block policy and the
- * editability check are TFV Nexus code. See THIRD-PARTY-NOTICES.md.
+ * editability check are TFV code. See THIRD-PARTY-NOTICES.md.
  *
- * The name_sections() method is TFV Nexus code. The idea of labelling container blocks
+ * The name_sections() method is TFV code. The idea of labelling container blocks
  * for the List View comes from the WordPress AI plugin ("Block Container Label
  * Generation"); here the label is taken from the section's own heading, so no
  * AI provider is needed.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Blocks;
+namespace TFV\Studio\Tree;
 
-use TFV\Nexus\Guard\Content_Lint;
+use TFV\Studio\Guard\Content_Lint;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,7 +42,7 @@ final class Page_Tools {
 		$policy  = new Block_Policy();
 		$store   = new Block_Store( $policy, new Block_Safety() );
 		if ( ! $store->begin( $post_id ) ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 		$stale = self::check_if_match( $store, $post_id, $input );
 		if ( is_wp_error( $stale ) ) {
@@ -53,7 +53,7 @@ final class Page_Tools {
 		if ( is_numeric( $pattern ) ) {
 			$pattern_post = get_post( (int) $pattern );
 			if ( ! $pattern_post || 'wp_block' !== $pattern_post->post_type || 'publish' !== $pattern_post->post_status || ! current_user_can( 'read_post', $pattern_post->ID ) ) {
-				return new \WP_Error( 'pattern_not_found', __( 'Synced pattern not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+				return new \WP_Error( 'pattern_not_found', __( 'Synced pattern not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 			}
 			$title   = $pattern_post->post_title;
 			$content = $pattern_post->post_content;
@@ -64,7 +64,7 @@ final class Page_Tools {
 				return new \WP_Error(
 					'pattern_not_found',
 					/* translators: %s: pattern name */
-					sprintf( __( 'Pattern "%s" is not registered. List the patterns first (tfv-studio/list-patterns, wp_list_patterns).', 'tfv-nexus' ), $pattern ),
+					sprintf( __( 'Pattern "%s" is not registered. List the patterns first (tfv-studio/list-patterns, wp_list_patterns).', 'tfv-dynamic-studio' ), $pattern ),
 					array( 'status' => 404 )
 				);
 			}
@@ -93,14 +93,14 @@ final class Page_Tools {
 				)
 			);
 			if ( ! $new_blocks ) {
-				return new \WP_Error( 'empty_pattern', __( 'Pattern has no block content.', 'tfv-nexus' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'empty_pattern', __( 'Pattern has no block content.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
 			$refused = self::first_refused_block( $new_blocks, $policy );
 			if ( $refused ) {
 				return new \WP_Error(
 					'legacy_block',
 					/* translators: 1: pattern title, 2: block name */
-					sprintf( __( 'Pattern "%1$s" contains "%2$s", which the customer cannot edit visually. Choose another pattern or build the section from native blocks.', 'tfv-nexus' ), $title, $refused ),
+					sprintf( __( 'Pattern "%1$s" contains "%2$s", which the customer cannot edit visually. Choose another pattern or build the section from native blocks.', 'tfv-dynamic-studio' ), $title, $refused ),
 					array( 'status' => 400 )
 				);
 			}
@@ -116,7 +116,7 @@ final class Page_Tools {
 		} elseif ( is_numeric( $position ) && (int) $position >= 0 ) {
 			$index = min( (int) $position, $count );
 		} else {
-			return new \WP_Error( 'invalid_position', __( 'position must be "start", "end" or the index the first inserted block should have.', 'tfv-nexus' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'invalid_position', __( 'position must be "start", "end" or the index the first inserted block should have.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
 		$original = $store->pending_content();
 		array_splice( $blocks, $index, 0, $new_blocks );
@@ -130,8 +130,8 @@ final class Page_Tools {
 		if ( Content_Lint::blocking( $new_findings ) && ! $dry_run ) {
 			$store->commit( false );
 			return new \WP_Error(
-				'tfv_nexus_not_editable',
-				__( 'This pattern would add content the customer cannot edit in the editor. Nothing was saved.', 'tfv-nexus' ),
+				'tfv_studio_not_editable',
+				__( 'This pattern would add content the customer cannot edit in the editor. Nothing was saved.', 'tfv-dynamic-studio' ),
 				array(
 					'status'   => 400,
 					'findings' => $new_findings,
@@ -179,7 +179,7 @@ final class Page_Tools {
 		$overwrite = ! empty( $input['overwrite'] );
 		$store     = new Block_Store( new Block_Policy(), new Block_Safety() );
 		if ( ! $store->begin( $post_id ) ) {
-			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-nexus' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 		}
 		$stale = self::check_if_match( $store, $post_id, $input );
 		if ( is_wp_error( $stale ) ) {
@@ -375,7 +375,7 @@ final class Page_Tools {
 			$store->commit( false );
 			return new \WP_Error(
 				'stale_revision',
-				__( 'The post has changed since you read it. Read the outline again and retry.', 'tfv-nexus' ),
+				__( 'The post has changed since you read it. Read the outline again and retry.', 'tfv-dynamic-studio' ),
 				array(
 					'status'            => 412,
 					'expected_revision' => (int) $input['if_match'],

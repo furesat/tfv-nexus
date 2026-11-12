@@ -1,17 +1,17 @@
 /**
  * Validates the markup edit-block-tree writes in the real block editor
- * (see tests/editor-markup.php). A block the editor calls invalid is a block
+ * (see tests/e2e/tree-markup.php):
+ *   WP_ROOT=… php tests/e2e/tree-markup.php > /tmp/tree-markup.json
+ *   TREE_JSON=/tmp/tree-markup.json WP_PASS=… PW_CHROMIUM=/opt/pw-browsers/chromium node tests/e2e/tree-editor.mjs
+ * A block the editor calls invalid is a block
  * the customer cannot edit.
  */
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-
-// Resolves a project-local or a globally installed Playwright.
-const { chromium } = createRequire( import.meta.url )( 'playwright' );
+import { chromium } from 'playwright';
 
 const BASE = process.env.WP_BASE_URL || 'http://localhost:8881';
-const items = JSON.parse( readFileSync( process.env.NEXUS_JSON, 'utf8' ) );
-const browser = await chromium.launch();
+const items = JSON.parse( readFileSync( process.env.TREE_JSON, 'utf8' ) );
+const browser = await chromium.launch( { executablePath: process.env.PW_CHROMIUM || undefined } );
 const page = await ( await browser.newContext() ).newPage();
 await page.goto( `${ BASE }/wp-login.php` );
 await page.fill( '#user_login', process.env.WP_USER || 'admin' );

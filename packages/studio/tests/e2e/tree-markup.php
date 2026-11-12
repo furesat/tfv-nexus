@@ -2,10 +2,10 @@
 /**
  * Produces the markup edit-block-tree writes, for validation in the real block editor:
  *
- *     WP_ROOT=/path/to/wordpress php tests/editor-markup.php > /tmp/nexus-markup.json
- *     NEXUS_JSON=/tmp/nexus-markup.json WP_USER=… WP_PASS=… node tests/editor.mjs
+ *     WP_ROOT=/path/to/wordpress php tests/e2e/tree-markup.php > /tmp/tree-markup.json
+ *     TREE_JSON=/tmp/tree-markup.json WP_USER=… WP_PASS=… node tests/e2e/tree-editor.mjs
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
 // phpcs:disable -- test tooling, not shipped with the plugin.
@@ -30,7 +30,7 @@ $cases = array(
 	'unwrap group'            => array( array( 'op' => 'unwrap-group', 'path' => '0' ) ),
 	'insert paragraph'        => array( array( 'op' => 'insert-child', 'path' => '0', 'position' => 'start', 'block' => array( 'name' => 'core/paragraph', 'innerHTML' => '<p>New first</p>' ) ) ),
 	'insert button'           => array( array( 'op' => 'insert-child', 'path' => '2', 'block' => array( 'name' => 'core/button', 'innerHTML' => '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">More</a></div>' ) ) ),
-	'insert TFV hero'         => array( array( 'op' => 'insert-child', 'path' => '0', 'block' => array( 'name' => 'tfv/hero', 'attributes' => array( 'heading' => 'From Nexus' ) ) ) ),
+	'insert TFV hero'         => array( array( 'op' => 'insert-child', 'path' => '0', 'block' => array( 'name' => 'tfv/hero', 'attributes' => array( 'heading' => 'From the platform' ) ) ) ),
 	'replace with columns'    => array(
 		array(
 			'op'    => 'replace-block',
@@ -57,8 +57,8 @@ $cases = array(
 
 $out = array();
 $extra = static function ( $name, $ability, $input, $content ) use ( &$out ) {
-	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Nexus editor case', 'post_content' => $content ) );
-	$result = TFV\Nexus\Abilities::run( $ability, array( 'post_id' => $id ) + $input );
+	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Tree editor case', 'post_content' => $content ) );
+	$result = TFV\Studio\Abilities::run( $ability, array( 'post_id' => $id ) + $input );
 	$out[ $name ] = is_wp_error( $result ) ? 'ERROR: ' . $result->get_error_message() : get_post( $id )->post_content;
 	wp_delete_post( $id, true );
 };
@@ -76,8 +76,8 @@ if ( $theme_pattern ) {
 $extra( 'name sections', 'name-sections', array(), $base );
 $extra( 'name TFV hero', 'name-sections', array(), '<!-- wp:tfv/hero {"heading":"Welcome to the coast"} /-->' . "\n\n" . $base );
 foreach ( $cases as $name => $ops ) {
-	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Nexus editor case', 'post_content' => $base ) );
-	$result = TFV\Nexus\Abilities::run( 'edit-block-tree', array( 'post_id' => $id, 'ops' => $ops ) );
+	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Tree editor case', 'post_content' => $base ) );
+	$result = TFV\Studio\Abilities::run( 'edit-block-tree', array( 'post_id' => $id, 'ops' => $ops ) );
 	$out[ $name ] = is_wp_error( $result ) ? 'ERROR: ' . $result->get_error_message() : get_post( $id )->post_content;
 	wp_delete_post( $id, true );
 }

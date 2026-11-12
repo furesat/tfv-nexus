@@ -1,11 +1,11 @@
 /**
  * Live MCP test through Easy MCP AI: what ChatGPT or Claude sees on a site
- * with TFV Nexus.
+ * with the platform modules.
  *
- *   MCP_URL=http://localhost:8881/wp-json/easy-mcp-ai/v1/mcp MCP_TOKEN=… MCP_PAGE=<draft page id> node tests/mcp.mjs
+ *   MCP_URL=http://localhost:8881/wp-json/easy-mcp-ai/v1/mcp MCP_TOKEN=… MCP_PAGE=<draft page id> node tests/mcp/platform.mjs
  *
  * Prerequisites on a DEVELOPMENT site: Easy MCP AI, TFV Dynamic Studio and
- * TFV Nexus active, ability profile "build", an API token of an administrator
+ * the platform modules active, ability profile "build", an API token of an administrator
  * and a draft page whose first two blocks are a heading and a paragraph.
  * Never run it against a live site.
  */
@@ -65,11 +65,11 @@ function check( name, ok, detail = '' ) {
 const init = await rpc( 'initialize', {
 	protocolVersion: '2025-03-26',
 	capabilities: {},
-	clientInfo: { name: 'tfv-nexus-test', version: '1' },
+	clientInfo: { name: 'tfv-platform-test', version: '1' },
 } );
 const instructions = init.result?.instructions || '';
 check( 'initialize answers', !! init.result, JSON.stringify( init ) );
-check( 'server instructions name the tfv-nexus skill', instructions.includes( 'tfv-nexus' ), instructions );
+check( 'server instructions name the tfv-studio start skill', /tfv-studio[ (]/.test( instructions ), instructions );
 check( 'server instructions name a Studio skill', instructions.includes( 'tfv-creative-art-director' ), instructions );
 
 const tools = [];
@@ -80,35 +80,35 @@ do {
 	cursor = page.result?.nextCursor;
 } while ( cursor );
 const names = tools.map( ( t ) => t.name );
-for ( const tool of [ 'wp_ability_tfv_nexus_insert_pattern', 'wp_ability_tfv_nexus_name_sections', 'wp_ability_tfv_nexus_customize_template', 'wp_ability_tfv_nexus_get_status', 'wp_ability_tfv_nexus_lint_content', 'wp_ability_tfv_nexus_get_guard_report', 'wp_ability_tfv_nexus_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
+for ( const tool of [ 'wp_ability_tfv_studio_insert_pattern', 'wp_ability_tfv_studio_name_sections', 'wp_ability_tfv_studio_customize_template', 'wp_ability_tfv_studio_get_status', 'wp_ability_tfv_studio_lint_content', 'wp_ability_tfv_studio_get_guard_report', 'wp_ability_tfv_studio_edit_block_tree', 'wp_ability_tfv_studio_select_skills', 'wp_get_skill' ] ) {
 	check( `tool ${ tool } is listed`, names.includes( tool ), `${ names.length } tools` );
 }
 
-const skill = await call( 'wp_get_skill', { name: 'tfv-nexus' } );
+const skill = await call( 'wp_get_skill', { name: 'tfv-studio' } );
 check( 'wp_get_skill returns the router skill', skill.ok && skill.text.includes( 'Order of work' ), skill.text );
 
-const status = await call( 'wp_ability_tfv_nexus_get_status' );
-check( 'get-status runs over MCP', status.ok && /"nexus"/.test( status.text ), status.text );
+const status = await call( 'wp_ability_tfv_studio_get_status' );
+check( 'get-status runs over MCP', status.ok && /"studio"/.test( status.text ), status.text );
 check( 'status shows profile build', /"profile":\s*"build"/.test( status.text ), status.text );
 
-const lint = await call( 'wp_ability_tfv_nexus_lint_content', { content: '<!-- wp:html --><div>raw</div><!-- /wp:html -->' } );
+const lint = await call( 'wp_ability_tfv_studio_lint_content', { content: '<!-- wp:html --><div>raw</div><!-- /wp:html -->' } );
 check( 'lint-content finds Custom HTML', lint.ok && lint.text.includes( 'custom_html' ), lint.text );
 
-const dry = await call( 'wp_ability_tfv_nexus_edit_block_tree', { post_id: PAGE, op: 'wrap-in-group', path: '0', dry_run: true } );
+const dry = await call( 'wp_ability_tfv_studio_edit_block_tree', { post_id: PAGE, op: 'wrap-in-group', path: '0', dry_run: true } );
 check( 'edit-block-tree dry run', dry.ok && /"dry_run":\s*true/.test( dry.text ), dry.text );
 const revision = Number( ( dry.text.match( /"current_revision_id":\s*(\d+)/ ) || [] )[ 1 ] || 0 );
 
-const wrap = await call( 'wp_ability_tfv_nexus_edit_block_tree', { post_id: PAGE, op: 'wrap-in-group', path: '0', if_match: revision } );
+const wrap = await call( 'wp_ability_tfv_studio_edit_block_tree', { post_id: PAGE, op: 'wrap-in-group', path: '0', if_match: revision } );
 check( 'edit-block-tree wraps the heading', wrap.ok && /"revision_id":\s*\d+/.test( wrap.text ), wrap.text );
 check( 'the write returns an editability score', /"score":\s*\d+/.test( wrap.text ), wrap.text );
 
-const stale = await call( 'wp_ability_tfv_nexus_edit_block_tree', { post_id: PAGE, op: 'remove-block', path: '1', if_match: revision } );
+const stale = await call( 'wp_ability_tfv_studio_edit_block_tree', { post_id: PAGE, op: 'remove-block', path: '1', if_match: revision } );
 check( 'a stale if_match is refused', ! stale.ok || stale.text.includes( 'stale_revision' ) || stale.text.includes( 'changed since' ), stale.text );
 
-const html = await call( 'wp_ability_tfv_nexus_edit_block_tree', { post_id: PAGE, op: 'insert-child', path: '0', block: { name: 'core/html', innerHTML: '<div>raw</div>' } } );
+const html = await call( 'wp_ability_tfv_studio_edit_block_tree', { post_id: PAGE, op: 'insert-child', path: '0', block: { name: 'core/html', innerHTML: '<div>raw</div>' } } );
 check( 'Custom HTML is refused over MCP', ! html.ok || html.text.includes( 'legacy_block' ) || html.text.includes( 'not allowed' ), html.text );
 
-const batch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
+const batch = await call( 'wp_ability_tfv_studio_edit_block_tree', {
 	post_id: PAGE,
 	ops: [
 		{ op: 'duplicate', path: '1' },
@@ -116,15 +116,15 @@ const batch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
 	],
 } );
 check( 'a batch of two operations is saved as one revision', batch.ok && /"changed":\s*true/.test( batch.text ) && /"results"/.test( batch.text ), batch.text );
-const badBatch = await call( 'wp_ability_tfv_nexus_edit_block_tree', {
+const badBatch = await call( 'wp_ability_tfv_studio_edit_block_tree', {
 	post_id: PAGE,
 	ops: [ { op: 'remove-block', path: '2' }, { op: 'duplicate', path: '9' } ],
 } );
 check( 'a batch with a bad operation is refused as a whole', ! badBatch.ok || /Operation 1/.test( badBatch.text ), badBatch.text );
 
-const sections = await call( 'wp_ability_tfv_nexus_name_sections', { post_id: PAGE } );
+const sections = await call( 'wp_ability_tfv_studio_name_sections', { post_id: PAGE } );
 check( 'name-sections names the wrapped heading section', sections.ok && /"name":\s*"A"/.test( sections.text ), sections.text );
-const noPattern = await call( 'wp_ability_tfv_nexus_insert_pattern', { post_id: PAGE, pattern: 'nexus/does-not-exist' } );
+const noPattern = await call( 'wp_ability_tfv_studio_insert_pattern', { post_id: PAGE, pattern: 'platform/does-not-exist' } );
 check( 'insert-pattern refuses an unknown pattern', ! noPattern.ok || /not registered/.test( noPattern.text ), noPattern.text );
 
 const blocks = await call( 'wp_get_page', { page_id: PAGE } );
@@ -139,7 +139,7 @@ check( 'the paused write changed nothing', after.ok && ! after.text.includes( 'h
 const fine = await call( 'wp_update_page', { page_id: PAGE, title: 'MCP e2e renamed' } );
 check( 'an editable general write still goes through', fine.ok && ! /approval/i.test( fine.text.slice( 0, 200 ) ), fine.text );
 
-const report = await call( 'wp_ability_tfv_nexus_get_guard_report' );
+const report = await call( 'wp_ability_tfv_studio_get_guard_report' );
 check( 'the guard report lists the audited write', report.ok && report.text.includes( 'wp_update_page' ) && new RegExp( `"post_id":\\s*${ PAGE }` ).test( report.text ), report.text );
 
 console.log( `\n${ passed } passed, ${ failed } failed` );

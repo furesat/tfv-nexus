@@ -5,10 +5,10 @@
  * Takes the place of Block MCP's Preferences class (namespace tier scores set
  * in an admin screen); here the tiers follow the TFV quality bar.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Blocks;
+namespace TFV\Studio\Tree;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,12 +26,12 @@ final class Block_Policy {
 	public function get_block_score( $block_name ) {
 		$block_name = (string) $block_name;
 		$legacy     = array(
-			'core/html'     => __( 'Custom HTML cannot be edited visually by the customer. Build the section from native blocks.', 'tfv-nexus' ),
-			'core/freeform' => __( 'Classic content cannot be edited as blocks. Use paragraph, heading, list and image blocks.', 'tfv-nexus' ),
+			'core/html'     => __( 'Custom HTML cannot be edited visually by the customer. Build the section from native blocks.', 'tfv-dynamic-studio' ),
+			'core/freeform' => __( 'Classic content cannot be edited as blocks. Use paragraph, heading, list and image blocks.', 'tfv-dynamic-studio' ),
 		);
 		$avoid      = array(
-			'core/shortcode'     => __( 'A shortcode shows the customer a code, not the result. Prefer a block that does the same.', 'tfv-nexus' ),
-			'core/legacy-widget' => __( 'Legacy widgets are edited outside the block sidebar. Prefer a block.', 'tfv-nexus' ),
+			'core/shortcode'     => __( 'A shortcode shows the customer a code, not the result. Prefer a block that does the same.', 'tfv-dynamic-studio' ),
+			'core/legacy-widget' => __( 'Legacy widgets are edited outside the block sidebar. Prefer a block.', 'tfv-dynamic-studio' ),
 		);
 		if ( isset( $legacy[ $block_name ] ) ) {
 			$score = array(
@@ -55,7 +55,7 @@ final class Block_Policy {
 		 * @param array  $score      { tier, reason }.
 		 * @param string $block_name Block name.
 		 */
-		$filtered = apply_filters( 'tfv_nexus_block_score', $score, $block_name );
+		$filtered = apply_filters( 'tfv_studio_block_score', $score, $block_name );
 		return is_array( $filtered ) && isset( $filtered['tier'], $filtered['reason'] ) ? $filtered : $score;
 	}
 

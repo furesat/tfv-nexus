@@ -6,10 +6,10 @@
  * This lint looks at markup that is about to be written (a tool argument, a
  * dry run) and names what would keep the customer from editing it by hand.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\Guard;
+namespace TFV\Studio\Guard;
 
 defined( 'ABSPATH' ) || exit;
 

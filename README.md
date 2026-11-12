@@ -6,23 +6,20 @@ Independent AI/WordPress operations platform. **Development only: no merge, prod
 
 | Path | What it is |
 |---|---|
-| `plugins/tfv-nexus/` | The platform plugin: MCP bridge, skills bridge, editability guard, block tools, bundled-Studio loader |
-| `packages/studio/` | TFV Dynamic Studio (0.10.1), the design engine. Active source; bundled unchanged into the suite ZIP. Its own rules: `packages/studio/AGENTS.md` |
-| `plugins/tfv-guarded-files/` | Guarded Files prototype (staging only) |
-| `scripts/build-nexus-zip.sh` | Builds the one installable ZIP |
+| `packages/studio/` | **The plugin**: TFV Dynamic Studio 0.11.0, the design engine with the platform modules built in (MCP bridge, skills bridge, editability guard, block tree tools). Its own rules: `packages/studio/AGENTS.md` |
+| `plugins/tfv-guarded-files/` | Guarded Files prototype (staging only), a separate plugin |
+| `scripts/build-zip.sh` | Builds the one installable ZIP, `tfv-dynamic-studio.zip` |
 | `sources/tfv-dynamic-studio/research/` | Reference material only (Easy MCP AI 2.4.1 upstream copy, agent skills) |
 | `docs/` | Plan, integration log, test reports |
 
-The separate repository `furesat/tfv-dynamic-studio` keeps the older, stand-alone Studio and is not changed from here. The combined system lives in this repository.
+One plugin, one MCP connection: Studio connects to the Easy MCP AI plugin already on the site through its public hooks; there is no second MCP server and no second TFV plugin. Until 0.6.0 the platform modules were a separate plugin, "TFV Nexus" (`plugins/tfv-nexus`); they were merged into Studio in 0.11.0. "Nexus" remains the name of this repository and of the project.
 
-## TFV Nexus plugin (0.6.0, development)
-
-`plugins/tfv-nexus/` is the platform plugin. It connects TFV Dynamic Studio to the existing Easy MCP AI connection (no second MCP server) and adds an editability guard for every MCP write, a skills bridge and block tree editing ported from Block MCP. Each module can be switched off.
+The separate repository `furesat/tfv-dynamic-studio` keeps the older, stand-alone Studio and is not changed from here.
 
 - Plan: [docs/NEXUS-PLAN.md](docs/NEXUS-PLAN.md) · integration log: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)
-- Plugin documentation: [plugins/tfv-nexus/README.md](plugins/tfv-nexus/README.md)
-- Installable ZIP, one plugin for the whole platform: `(cd packages/studio && npm ci && npm run build)` once, then `bash scripts/build-nexus-zip.sh` writes `dist/tfv-nexus.zip` (Nexus with Studio bundled). `NO_STUDIO=1` builds Nexus alone. Staging only; Easy MCP AI must be on the site.
-- Test results: [0.6.0](docs/testing/2026-11-11-nexus-0.6.0/REPORT.md) · [0.5.0](docs/testing/2026-11-11-nexus-0.5.0/REPORT.md) · [0.4.0](docs/testing/2026-11-11-nexus-0.4.0/REPORT.md) · [0.3.0](docs/testing/2026-11-11-nexus-0.3.0/REPORT.md)
+- Platform modules: [packages/studio/docs/PLATFORM.md](packages/studio/docs/PLATFORM.md)
+- Installable ZIP: `bash scripts/build-zip.sh` writes `dist/tfv-dynamic-studio.zip`. On a site that already runs Studio this is a normal plugin update. Staging first.
+- Test results: [Studio 0.11.0](docs/testing/2026-11-12-studio-0.11.0/REPORT.md) · [hosted trial site](docs/testing/2026-11-11-nexus-0.6.0-trial-site/REPORT.md) · earlier Nexus reports under `docs/testing/`
 
 ## Guarded Files prototype
 

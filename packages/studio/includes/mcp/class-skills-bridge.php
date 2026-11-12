@@ -7,7 +7,7 @@
  * (`easy_mcp_ai_skills_directory`), in the Agent Skills layout where the
  * folder name equals the skill name. The bridge builds that folder from:
  *
- * - the Nexus router skill (`skills/tfv-nexus`), which tells every agent how
+ * - the router skill (`mcp-skills/tfv-studio`), which tells every agent how
  *   to start a task on a TFV site,
  * - the TFV Dynamic Studio skills that the owner has not switched off,
  * - the skills Easy MCP AI ships itself, so nothing gets lost.
@@ -16,10 +16,10 @@
  * bundled skills are copied in. If another plugin already set the folder,
  * the bridge leaves it alone.
  *
- * @package TFV\Nexus
+ * @package TFV\Studio
  */
 
-namespace TFV\Nexus\MCP;
+namespace TFV\Studio\MCP;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Skills_Bridge {
 
-	const KEY_OPTION = 'tfv_nexus_skills_mirror';
+	const KEY_OPTION = 'tfv_studio_skills_mirror';
 
 	/**
 	 * Register the filter.
@@ -59,7 +59,7 @@ final class Skills_Bridge {
 	public static function sources() {
 		$out = array();
 
-		foreach ( self::folder_skills( TFV_NEXUS_DIR . 'skills/' ) as $name => $files ) {
+		foreach ( self::folder_skills( TFV_STUDIO_DIR . 'mcp-skills/' ) as $name => $files ) {
 			$out[ $name ] = $files;
 		}
 
@@ -173,7 +173,7 @@ final class Skills_Bridge {
 		if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) ) {
 			return null;
 		}
-		$base = trailingslashit( $uploads['basedir'] ) . 'tfv-nexus';
+		$base = trailingslashit( $uploads['basedir'] ) . 'tfv-dynamic-studio';
 		$dir  = $base . '/skills-' . $key;
 		if ( get_option( self::KEY_OPTION ) === $key && is_dir( $dir ) ) {
 			return $dir;
@@ -223,7 +223,7 @@ final class Skills_Bridge {
 	/**
 	 * Delete an old mirror folder.
 	 *
-	 * @param string $dir Folder inside uploads/tfv-nexus.
+	 * @param string $dir Folder inside uploads/tfv-studio.
 	 */
 	private static function remove( $dir ) {
 		foreach ( (array) scandir( $dir ) as $entry ) {
