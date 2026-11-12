@@ -76,6 +76,7 @@ Results are recorded in `docs/testing/` at the repository root.
 - `customize-template` makes WordPress serve the saved copy instead of the theme file from then on, exactly like a first save in the Site Editor; later theme updates to that file no longer show until the copy is reset.
 - With the bundled Studio, WordPress lists one plugin (TFV Nexus). Deleting TFV Nexus in the Plugins screen does not run Studio's uninstall routine, so Studio's options stay in the database.
 - Do not delete the separate Studio plugin through the Plugins screen when moving to the bundled copy unless you accept that its uninstall routine removes Studio's options (design, settings, presets); deactivating it is enough and keeps everything.
+- A name from `name-sections` is a copy of the heading at that moment. It does not follow later heading changes; `overwrite:true` refreshes all names of the page, including ones the customer set.
 - `name-sections` only names top-level blocks, and only those with a heading (or a `heading`/`title` attribute) inside; the rest is listed as skipped.
 - `insert-pattern` inserts at the top level of the content only.
 - Without Easy MCP AI approvals switched on, a flagged write cannot be approved by a person; it is refused.

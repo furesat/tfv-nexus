@@ -78,7 +78,13 @@
 	}
 }
 
-.tfv-button--primary {
+/*
+ * Variants are written as .tfv-button.tfv-button--x on purpose: themes and the
+ * customer's Global Styles colour links with a rule as strong as one class
+ * (:root :where(a…)), which otherwise wins over a single-class variant and
+ * paints TFV buttons in the theme's link colour.
+ */
+.tfv-button.tfv-button--primary {
 	background: var(--tfv-color-primary, #1e3a2b);
 	color: var(--tfv-color-on-primary, #fff);
 
@@ -90,7 +96,7 @@
 	}
 }
 
-.tfv-button--secondary {
+.tfv-button.tfv-button--secondary {
 	background: transparent;
 	border-color: currentColor;
 	color: inherit;
@@ -102,7 +108,7 @@
 	}
 }
 
-.tfv-button--ghost {
+.tfv-button.tfv-button--ghost {
 	background: color-mix(in srgb, currentColor 10%, transparent);
 	color: inherit;
 	backdrop-filter: blur(8px);
@@ -112,7 +118,7 @@
 	}
 }
 
-.tfv-button--link {
+.tfv-button.tfv-button--link {
 	min-height: 0;
 	padding: 0.35em 0;
 	border: 0;

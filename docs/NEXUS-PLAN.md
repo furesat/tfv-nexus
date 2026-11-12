@@ -75,6 +75,7 @@ Kararlar:
 | Bölümlere List View adı (`name-sections`) | tamam (0.5.0) |
 | Kurulabilir ZIP derlemesi (`scripts/build-nexus-zip.sh`) | tamam (0.5.0) |
 | Desen oluşturma, kullanım analizi | sırada |
+| Deneme sitesinden çıkanlar: bölüm adlarının başlık değişince eskimesi; `apply_to_theme` için yetenek; kit görsellerinde eksik alt metnin denetimde raporlanması | sırada |
 | Müşteri modu: pattern overrides ve `contentOnly` ile düzen kilitli, içerik serbest; müşteri isterse kilidi açar | sırada – ürün kararı gerekir |
 | Denetime yeni kural: gerekçesiz kilitler | sırada |
 | WordPress 7.x çekirdek blokları (Breadcrumbs, Icon, Tabs) için dönüştürme | sırada |

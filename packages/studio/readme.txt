@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.10.1
+Stable tag: 0.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.10.2 =
+* TFV buttons and card links keep their own colours on themes (or customer Global Styles) that colour links, e.g. Twenty Twenty-Three style variations. Found on a hosted trial site: the ghost button and the card links were painted in the theme's link colour.
 
 = 0.10.1 =
 * Can run as a bundled module of TFV Nexus: where the plugin has to name itself to WordPress (network status, activation on a new language site, plugin action link) it uses the host plugin when one carries it. No change when installed on its own.

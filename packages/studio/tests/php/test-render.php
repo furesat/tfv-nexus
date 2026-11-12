@@ -111,3 +111,12 @@ foreach ( array_keys( TFV\Studio\Patterns::categories() ) as $category ) {
 	}
 	T::ok( $used, "pattern category $category has at least one pattern" );
 }
+
+// Theme link colours (one class strong) must not win over TFV buttons and card links.
+$tfv_base_css  = (string) file_get_contents( TFV_STUDIO_DIR . 'build/base/index.css' );
+$tfv_cards_css = (string) file_get_contents( TFV_STUDIO_DIR . 'build/blocks/cards/style-index.css' );
+foreach ( array( 'primary', 'secondary', 'ghost', 'link' ) as $tfv_variant ) {
+	T::contains( '.tfv-button.tfv-button--' . $tfv_variant . '{', $tfv_base_css, 'Button variant ' . $tfv_variant . ' is two classes strong' );
+}
+T::contains( '.tfv-card .tfv-card__title-link{', $tfv_cards_css, 'Card title link is two classes strong' );
+T::contains( '.tfv-card .tfv-card__link{', $tfv_cards_css, 'Card link is two classes strong' );

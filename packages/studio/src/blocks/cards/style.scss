@@ -137,7 +137,8 @@
 	color: var(--tfv-card-title-color, inherit);
 }
 
-.tfv-card__title-link {
+// Two classes: a theme's link colour (one class strong) must not win over the card's own colour.
+.tfv-card .tfv-card__title-link {
 	color: inherit;
 	text-decoration: none;
 
@@ -225,7 +226,7 @@
 	color: var(--tfv-color-muted, inherit);
 }
 
-.tfv-card__link {
+.tfv-card .tfv-card__link {
 	position: relative;
 	z-index: 2;
 	display: inline-flex;
