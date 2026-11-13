@@ -13,7 +13,7 @@ Without a central policy, every module can be switched off under **TFV Studio �
 | `mcp-bridge` | Opens the TFV abilities in Easy MCP AI by profile: `off`, `read`, `build`, `full`. Removes only what it added; abilities ticked by hand and those of other plugins stay. Guarded Files is never managed. | Easy MCP AI |
 | `skills-bridge` | Puts the seven agent skills and a start skill (`tfv-studio`) into the MCP server instructions and `wp_get_skill`, next to the skills Easy MCP AI ships. Skills the owner switched off are left out. | Easy MCP AI |
 | `editability-guard` | A general MCP write that carries Custom HTML, classic content, `<style>`/`<script>`, `!important`, per-block CSS or hand-written site CSS is paused for a person (approvals on) or refused (approvals off). After every successful write to a page, post, template or template part the audit runs and the score is recorded. | – |
-| `block-tree` | `edit-block-tree`: update-attrs, update-html, replace-block, remove-block, wrap-in-group, unwrap-group, insert-child, duplicate, move – one revision per call, also for a batch (`ops`, up to 50, all or nothing), `dry_run`, `if_match`, bound-attribute protection. Custom HTML and Classic blocks are refused. `customize-template`, `insert-pattern`, `name-sections`. | – |
+| `block-tree` | `edit-block-tree`: update-attrs, update-html, replace-block, remove-block, wrap-in-group, unwrap-group, insert-child, duplicate, move – one revision per call, also for a batch (`ops`, up to 50, all or nothing), `dry_run`, `if_match`, bound-attribute protection. Custom HTML and Classic blocks are refused. `customize-template`, `insert-pattern`, `name-sections`, `set-customer-mode`. | – |
 
 ## Abilities
 
@@ -28,6 +28,7 @@ Ordinary Studio abilities: same validation, permission check, Multisite `site_id
 | `tfv-studio/customize-template` | change | edit_theme_options |
 | `tfv-studio/insert-pattern` | change | edit_post for the target |
 | `tfv-studio/name-sections` | change | edit_post for the target |
+| `tfv-studio/set-customer-mode` | change | edit_post for the target |
 
 Block paths are the ones `tfv-studio/get-page-outline` returns (`"2.1"` or `[2,1]`).
 
@@ -63,7 +64,8 @@ MCP_URL=http://localhost:8881/wp-json/easy-mcp-ai/v1/mcp MCP_TOKEN=… MCP_PAGE=
 - `update-html` replaces a block's markup and leaves its attributes alone; for blocks that keep the same value in both places use `replace-block`.
 - Stable block refs are not in yet; paths are positional, so read the outline again after a change by someone else (`if_match` catches it).
 - `customize-template` makes WordPress serve the saved copy instead of the theme file from then on, exactly like a first save in the Site Editor; later theme updates to that file no longer show until the copy is reset.
-- A name from `name-sections` is a copy of the heading at that moment. It does not follow later heading changes; `overwrite:true` refreshes all names of the page, including ones the customer set.
+- `name-sections` remembers the name it gave (`metadata.tfvAutoName`): while the name is unchanged it follows the heading; once the customer renames the section it is theirs. `overwrite:true` replaces every name, the customer's too.
+- `set-customer-mode` locks only top-level blocks that support WordPress's `templateLock` (group, columns, cover …) and have inner blocks; a lock someone else set is left alone. Its marker is `metadata.tfvCustomerMode`.
 - `name-sections` only names top-level blocks, and only those with a heading (or a `heading`/`title` attribute) inside; the rest is listed as skipped.
 - `insert-pattern` inserts at the top level of the content only.
 - Without Easy MCP AI approvals switched on, a flagged write cannot be approved by a person; it is refused.

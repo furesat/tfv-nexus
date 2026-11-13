@@ -576,6 +576,19 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'rollback_design',
 			),
+			'set-design-scope'          => array(
+				'label'       => 'Set what the design styles',
+				'description' => 'apply_to_theme true (default): the design preset also styles the theme\'s own elements – page background, text, headings, links and core buttons. false: only TFV blocks follow the design and the theme keeps its own look everywhere else. Same switch as TFV Studio → Design → Scope; rollback-design undoes it.',
+				'capability'  => 'edit_theme_options',
+				'input'       => array(
+					'apply_to_theme' => array(
+						'type'        => 'boolean',
+						'description' => 'Style the theme\'s own elements too.',
+					),
+				),
+				'required'    => array( 'apply_to_theme' ),
+				'callback'    => 'set_design_scope',
+			),
 			'create-page'               => array(
 				'label'       => 'Create a page from TFV sections',
 				'description' => 'Creates a new page from a full page template (hotel-home, tour-operator-home, destination-landing) or from a list of pattern slugs. The page is created as a draft unless status "publish" is requested and the user may publish. Returns the page ID, edit URL and preview URL.',
@@ -1525,6 +1538,24 @@ final class Abilities {
 			'applied' => $clean,
 			'ignored' => $ignored,
 			'tokens'  => Design_System::tokens(),
+		);
+	}
+
+	/**
+	 * Switch whether the design also styles the theme's own elements.
+	 *
+	 * @param array $input apply_to_theme.
+	 * @return array|\WP_Error
+	 */
+	private static function set_design_scope( $input ) {
+		$state = Design_System::set_apply_to_theme( ! empty( $input['apply_to_theme'] ) );
+		if ( is_wp_error( $state ) ) {
+			return $state;
+		}
+		return array(
+			'summary'        => $state['apply_to_theme'] ? 'The design now also styles the theme\'s own elements.' : 'The design now styles TFV blocks only.',
+			'apply_to_theme' => (bool) $state['apply_to_theme'],
+			'design'         => $state,
 		);
 	}
 
