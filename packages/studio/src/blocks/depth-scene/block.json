@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tfv/depth-scene",
+	"version": "0.1.0",
+	"title": "Depth Scene (2.5D)",
+	"category": "tfv-studio",
+	"icon": "format-image",
+	"description": "Editable layered 2.5D image and heading with optional motion, built from safe Gutenberg block attributes.",
+	"keywords": [
+		"depth",
+		"parallax",
+		"poster",
+		"interactive",
+		"hero"
+	],
+	"textdomain": "tfv-dynamic-studio",
+	"attributes": {
+		"headline": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"poster": {
+			"type": "number",
+			"default": 0,
+			"role": "content",
+			"description": "Media Library image ID, never an external image URL."
+		},
+		"poster_alt": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"tilt": {
+			"type": "number",
+			"default": 20,
+			"description": "Tilt intensity (0-100)."
+		},
+		"motion_enabled": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"color": {
+			"background": true,
+			"text": false
+		},
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"example": {
+		"attributes": {
+			"headline": "A new perspective",
+			"tilt": 25,
+			"motion_enabled": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": [
+		"tfv-studio-base",
+		"file:./style-index.css"
+	],
+	"render": "file:./render.php"
+}
