@@ -159,7 +159,7 @@ T::ok( is_array( $dry ) && 1 === $dry['converted']['tfv/hero'] && 2 === $dry['co
 $copy = Studio::run( 'convert-to-core', array( 'post_id' => $source ) );
 T::ok( is_array( $copy ) && $copy['post_id'] !== $source && 'draft' === get_post_status( $copy['post_id'] ), 'Converted copy saved as a draft' );
 $converted = get_post( $copy['post_id'] )->post_content;
-T::ok( false !== strpos( $converted, 'wp:cover' ) && false !== strpos( $converted, 'wp:details' ) && false !== strpos( $converted, 'wp:gallery' ) && false !== strpos( $converted, 'wp:columns' ) && false !== strpos( $converted, 'wp:buttons' ), 'Core equivalents written' );
+T::ok( false !== strpos( $converted, 'wp:cover' ) && ( false !== strpos( $converted, 'wp:accordion' ) || false !== strpos( $converted, 'wp:details' ) ) && false !== strpos( $converted, 'wp:gallery' ) && false !== strpos( $converted, 'wp:columns' ) && false !== strpos( $converted, 'wp:buttons' ), 'Core equivalents written' );
 T::ok( 1 === substr_count( $converted, 'wp:tfv/' ), 'Only the map stays a TFV block' );
 T::ok( false !== strpos( $converted, '<p>Antwort</p>' ) && false !== strpos( $converted, '<summary>Frage?</summary>' ), 'Accordion answer kept inside details' );
 T::same( $content, get_post( $source )->post_content, 'Original page untouched' );

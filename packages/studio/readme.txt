@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.5
+Stable tag: 0.11.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.6 =
+* convert-to-core: on WordPress 7 the TFV accordion becomes the core Accordion block (questions edited in place, items added with the inserter); older WordPress keeps the Details fallback.
 
 = 0.11.5 =
 * save-pattern: saves a section as a pattern of the site (unsynced by default, optional category), so the customer reuses it from the inserter. Content the customer cannot edit is refused; refs are removed from the copy.
