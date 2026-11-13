@@ -1301,6 +1301,7 @@ final class Abilities {
 			'field_types'      => Design_Contract::field_types(),
 			'color_tokens'     => Design_Contract::color_tokens(),
 			'example'          => Design_Contract::example(),
+			'depth_scene_example' => Design_Contract::depth_scene_example(),
 			'writes_performed' => false,
 		);
 	}

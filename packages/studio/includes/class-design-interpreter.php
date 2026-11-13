@@ -100,6 +100,11 @@ final class Design_Interpreter {
 			'motion.entrance' => array( 'motion' => 'entrance_effects' ),
 			'motion.hover'    => array( 'motion' => 'hover_effects' ),
 			'motion.scroll'   => array( 'motion' => 'scroll_effects' ),
+			'visual.depth-scene' => array(
+				'native' => array(
+					array( 'block' => 'tfv/depth-scene', 'attrs' => array( 'headline', 'poster', 'poster_alt', 'tilt', 'motion_enabled' ) ),
+				),
+			),
 			'visual.3d-scene' => array( 'native' => array() ),
 		);
 	}

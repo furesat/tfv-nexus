@@ -311,6 +311,11 @@ final class Editability {
 			if ( ! empty( $attrs['imageId'] ) && isset( $attrs['imageAlt'] ) && '' === trim( (string) $attrs['imageAlt'] ) ) {
 				++$stats['alt'];
 			}
+			// Depth Scene stores its poster as an editable Media Library ID and
+			// uses a separately editable alternative-text field.
+			if ( 'tfv/depth-scene' === $name && ! empty( $attrs['poster'] ) && empty( trim( (string) ( isset( $attrs['poster_alt'] ) ? $attrs['poster_alt'] : '' ) ) ) ) {
+				++$stats['alt'];
+			}
 			if ( isset( $attrs['style']['css'] ) && '' !== trim( (string) $attrs['style']['css'] ) ) {
 				++$stats['block_css'];
 			}

@@ -106,6 +106,27 @@ final class Design_Contract {
 	}
 
 	/**
+	 * Contract mirrored by the first real, safely registered Gutenberg block.
+	 *
+	 * @return array
+	 */
+	public static function depth_scene_example() {
+		return array(
+			'id'      => 'depth-scene',
+			'title'   => 'Depth Scene (2.5D)',
+			'feature' => 'visual.depth-scene',
+			'scope'   => 'tfv',
+			'fields'  => array(
+				array( 'key' => 'headline', 'label' => 'Headline', 'type' => 'text' ),
+				array( 'key' => 'poster', 'label' => 'Media Library image', 'type' => 'image' ),
+				array( 'key' => 'poster_alt', 'label' => 'Alternative text', 'type' => 'text' ),
+				array( 'key' => 'tilt', 'label' => 'Tilt intensity', 'type' => 'range', 'min' => 0, 'max' => 100, 'default' => 20 ),
+				array( 'key' => 'motion_enabled', 'label' => 'Enable motion', 'type' => 'toggle', 'default' => false ),
+			),
+		);
+	}
+
+	/**
 	 * Basic string safety for future display as editor UI labels or text.
 	 *
 	 * @param mixed $text String.
