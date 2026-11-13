@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.4
+Stable tag: 0.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.5 =
+* Pop-up: text colour follows the theme's contrast colour, so the content is readable on the pop-up background in dark themes.
+* Ticker: soft fade at both edges.
 
 = 0.12.4 =
 * Text effect "Line by line": the lines of a heading or text appear one after another.
