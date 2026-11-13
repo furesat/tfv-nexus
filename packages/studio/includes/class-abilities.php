@@ -464,6 +464,63 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'site_context',
 			),
+			'get-component-contract-schema' => array(
+				'label'       => 'Read editable component contract format',
+				'description' => 'Returns the safe, versioned schema and example for AI-proposed Gutenberg components. Only fields and controls, not executable code; no site writes.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'component_contract_schema',
+			),
+			'plan-adaptive-component' => array(
+				'label'       => 'Validate and plan an editable design component',
+				'description' => 'Read-only Design Forge stage 3. Validate an AI-proposed editable component contract against a whitelist; compare its feature with actually registered blocks; report a safe implementation plan and missing approvals. Never creates blocks, writes PHP/CSS/JS, or claims visual or editability validation.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'contract' => self::obj( 'Structured component contract; call get-component-contract-schema first. Unknown keys, executable source and raw HTML/CSS are rejected.' ),
+				),
+				'required'    => array( 'contract' ),
+				'callback'    => 'plan_adaptive_component',
+			),
+			'analyze-design-needs'      => array(
+				'label'       => 'Analyze design requirements against installed blocks',
+				'description' => 'Read-only Design Forge gap report. Submit a structured feature list interpreted from a reference image or design brief. Returns native/adaptive_candidate/requires_custom_component with registered metadata evidence and editable-design test requirements. It does NOT inspect pixels, write CSS, generate code or change site content.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'scope' => array( 'type' => 'string', 'enum' => array( 'all', 'tfv', 'core' ), 'description' => 'Registered block providers to consider (default all).' ),
+					'requirements' => array(
+						'type' => 'array',
+						'description' => 'From a visual reference or design brief: feature requirements (1 to 24). Use get-design-capabilities to see installed blocks; supported feature names appear in the report.',
+						'minItems' => 1,
+						'maxItems' => Design_Interpreter::MAX_REQUIREMENTS,
+						'items' => array(
+							'type' => 'object',
+							'properties' => array(
+								'id' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional unique slug, e.g. hero.' ),
+								'feature' => array( 'type' => 'string', 'enum' => array_keys( Design_Interpreter::catalog() ) ),
+								'value' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional preset name for motion.* features only.' ),
+							),
+							'required' => array( 'feature' ),
+							'additionalProperties' => false,
+						),
+					),
+				),
+				'required' => array( 'requirements' ),
+				'callback' => 'analyze_design_needs',
+			),
+			'get-design-capabilities'   => array(
+				'label'       => 'Inspect design capabilities',
+				'description' => 'Read-only versioned inventory of registered core/TFV blocks, declared visual supports, editable attribute schemas and TFV design features. Metadata only: not proof of visual editor or frontend behaviour. Use before planning an adaptive component.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'scope' => array( 'type' => 'string', 'enum' => array( 'tfv', 'core', 'all' ), 'description' => 'Which registered blocks to inspect (default tfv).' ),
+					'block' => self::str( 'Optional exact registered block name, e.g. tfv/hero or core/group.' ),
+				),
+				'callback'    => 'design_capabilities',
+			),
 			'list-blocks'               => array(
 				'label'       => 'List TFV blocks and attributes',
 				'description' => 'Returns the attribute schema of all TFV blocks (or one block). All TFV blocks are server-rendered: they are stored as a block comment with JSON attributes only, so they can never become invalid in the editor.',
@@ -1228,6 +1285,54 @@ final class Abilities {
 				'New pages are drafts by default so a person can review them.',
 			),
 		);
+	}
+
+	/**
+	 * Return the versioned editable component format and a worked example.
+	 *
+	 * @param array $input Unused.
+	 * @return array
+	 */
+	private static function component_contract_schema( $input ) {
+		unset( $input );
+		return array(
+			'schema_version'   => Design_Contract::VERSION,
+			'schema'           => Design_Contract::schema(),
+			'field_types'      => Design_Contract::field_types(),
+			'color_tokens'     => Design_Contract::color_tokens(),
+			'example'          => Design_Contract::example(),
+			'writes_performed' => false,
+		);
+	}
+
+	/**
+	 * Validate proposed controls and produce a read-only implementation plan.
+	 *
+	 * @param array $input Contract wrapper.
+	 * @return array
+	 */
+	private static function plan_adaptive_component( $input ) {
+		return Design_Contract::validate_and_plan( $input['contract'] );
+	}
+
+	/**
+	 * Read-only deterministic design gap report.
+	 *
+	 * @param array $input Structured design requirements and optional scope.
+	 * @return array|\WP_Error
+	 */
+	private static function analyze_design_needs( $input ) {
+		return Design_Interpreter::analyze( $input );
+	}
+
+	/**
+	 * Metadata-only design capability snapshot.
+	 *
+	 * @param array $input Scope and optional block.
+	 * @return array|\WP_Error
+	 */
+	private static function design_capabilities( $input ) {
+		return Design_Capabilities::inspect( $input );
 	}
 
 	/**

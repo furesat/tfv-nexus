@@ -35,6 +35,8 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `set-responsive` | **Responsive Studio.** Hide a block, or set its padding, margin, alignment, font scale or order per device (desktop/tablet/mobile). Works on any block |
 | `audit-editability` | **Call before delivery.** Finds what stops the customer from editing (CSS overrides, HTML blocks, missing alt text …), with a fix for each finding |
 | `list-blocks` / `list-patterns` | TFV blocks with attributes / ready-made sections |
+| `get-design-capabilities`, `analyze-design-needs` | **Design Forge read-only:** check registered core/TFV design capabilities and compare structured reference-design needs with block metadata. Results are hypotheses, not a verified visual or editability score. |
+| `get-component-contract-schema`, `plan-adaptive-component` | **Design Forge read-only:** retrieve the editable control contract schema and validate an AI-proposed component before implementing it. Never turns arbitrary code into a live component. |
 | `list-design-presets`, `apply-design-preset`, `update-design-tokens`, `rollback-design` | Brand colors, fonts, radius, spacing for the whole site |
 | `create-page`, `get-page-outline`, `insert-section`, `update-block`, `remove-block`, `add-cards`, `create-gallery`, `connect-collection` | Build and edit pages block by block |
 | `list-collection-items`, `save-collection-item` | Structured content (tours, rooms, offers …) |
@@ -179,6 +181,13 @@ Content keys per block:
 4. `update-site {archived:0, public:1}` and `update-site-settings {blog_public:1}`.
 5. `redirect-section`.
 6. `configure-root-redirect {enabled:true}`.
+
+### 4.2 Design Forge: reference design to editable component (planning only)
+
+1. Interpret the reference image/site into explicit needs; this WordPress plugin does **not** analyze pixels by itself.
+2. Call `get-design-capabilities`, then `analyze-design-needs`. Prefer existing registered blocks. A `native` match is metadata evidence, **not** a visual or customer-editability certification.
+3. When a capability is missing or needs composition, call `get-component-contract-schema`, then `plan-adaptive-component` with a typed, editable field contract. Include an independently editable ALT field for each image. Use design tokens instead of raw CSS colors.
+4. The planner **does not create blocks, save data or execute code**. Treat `approval_required` and editability/visual verification flags as real release gates. Build in staging only after a human reviews the contract and the tests can actually run.
 
 ## 5. Limits and workarounds
 
