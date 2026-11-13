@@ -1,0 +1,54 @@
+/** Real disposable Multisite admin workflow. Requires WP_BASE_URL and WP_PASS. */
+import { chromium } from 'playwright';
+const base = process.env.WP_BASE_URL;
+if ( ! base || ! process.env.WP_PASS ) throw new Error( 'Use a disposable Multisite: set WP_BASE_URL and WP_PASS.' );
+const browser = await chromium.launch( { executablePath: process.env.PW_CHROMIUM || undefined } );
+const page = await browser.newPage();
+const errors = [];
+page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+try {
+	await page.goto( `${ base }/wp-login.php` );
+	await page.fill( '#user_login', process.env.WP_USER || 'admin' );
+	await page.fill( '#user_pass', process.env.WP_PASS );
+	await Promise.all( [ page.waitForNavigation(), page.click( '#wp-submit' ) ] );
+	const permissions = `${ base }/wp-admin/network/admin.php?page=tfv-network-manager&tab=ai`;
+	await page.goto( permissions );
+	const form = page.locator( 'form' ).filter( { has: page.locator( 'input[name="step"][value="network-permissions"]' ) } );
+	await form.locator( '[name="profile"]' ).selectOption( 'full' );
+	for ( const box of await form.locator( '[name="modules[]"]' ).all() ) await box.check();
+	await form.locator( '[name="network_writes"]' ).check();
+	await form.locator( '[name="confirmation"]' ).fill( 'SAVE NETWORK PERMISSIONS' );
+	await Promise.all( [ page.waitForNavigation(), form.locator( '[type="submit"]' ).click() ] );
+	if ( ! ( await page.locator( 'body' ).innerText() ).includes( '"profile":"full"' ) ) throw new Error( 'Central save failed' );
+	console.log( 'PASS central profile, modules and AI writes saved from Network Admin' );
+	await page.goto( `${ base }/wp-admin/admin.php?page=tfv-studio-platform` );
+	if ( ! await page.locator( 'input[name="profile"]' ).first().isDisabled() ) throw new Error( 'Local controls are not network-managed' );
+	console.log( 'PASS local profile controls show central ownership and are disabled' );
+	await page.goto( `${ base }/wp-admin/network/admin.php?page=tfv-network-manager&tab=sites` );
+	const create = page.locator( 'form' ).filter( { has: page.locator( '[name="payload[slug]"]' ) } );
+	await create.locator( '[name="payload[slug]"]' ).fill( 'browser-lab-0111' );
+	await create.locator( '[name="payload[title]"]' ).fill( 'Browser Innovation Lab' );
+	await create.locator( '[name="payload[language]"]' ).selectOption( 'en' );
+	await Promise.all( [ page.waitForNavigation(), create.locator( '[type="submit"]' ).click() ] );
+	if ( ! ( await page.locator( 'body' ).innerText() ).includes( 'browser-lab-0111' ) ) throw new Error( 'Preview did not show the exact target' );
+	console.log( 'PASS new independent site has a target-specific preview' );
+	await page.locator( '[name="confirmation"]' ).fill( 'CONFIRM CREATE-SITE' );
+	await Promise.all( [ page.waitForNavigation(), page.locator( '.tfv-nm-preview [type="submit"]' ).click() ] );
+	if ( ! ( await page.locator( 'body' ).innerText() ).includes( '"independent":true' ) ) throw new Error( 'Site creation failed: ' + ( await page.locator( 'body' ).innerText() ).slice( -2500 ) );
+	console.log( 'PASS confirmed creation returns an independent site receipt' );
+	await page.goto( `${ base }/browser-lab-0111/wp-admin/admin.php?page=tfv-studio-platform` );
+	if ( ! await page.locator( 'input[name="profile"]' ).first().isDisabled() ) throw new Error( 'New site did not inherit central policy' );
+	console.log( 'PASS newly created site inherits the network policy immediately' );
+	await page.goto( permissions );
+	await form.locator( '[name="profile"]' ).selectOption( 'local' );
+	await form.locator( '[name="network_writes"]' ).uncheck();
+	await form.locator( '[name="confirmation"]' ).fill( 'SAVE NETWORK PERMISSIONS' );
+	await Promise.all( [ page.waitForNavigation(), form.locator( '[type="submit"]' ).click() ] );
+	await page.goto( `${ base }/wp-admin/admin.php?page=tfv-studio-platform` );
+	if ( await page.locator( 'input[name="profile"]' ).first().isDisabled() ) throw new Error( 'Local settings were not restored' );
+	console.log( 'PASS releasing the central policy restores local controls' );
+	if ( errors.length ) throw new Error( errors.join( '\n' ) );
+	console.log( '6 workflows passed; no browser JavaScript errors.' );
+} finally {
+	await browser.close();
+}

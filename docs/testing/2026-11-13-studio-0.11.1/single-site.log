@@ -1,0 +1,41 @@
+test-abilities
+test-ai-guide
+  (multisite part skipped)
+test-ai-network
+  (multisite part skipped)
+test-ai-tools
+  (multisite part skipped)
+test-animations
+test-block-styles
+test-blueprint
+test-builder
+test-collections
+test-component-styles
+test-design-system
+test-global-styles
+  (multisite part skipped)
+test-independent-sites
+test-inquiry
+test-kit-preview
+test-language-cutover
+  (multisite part skipped: not a Multisite installation)
+test-media-fix
+  (multisite part skipped)
+test-multisite
+  (skipped: not a Multisite installation – run against a Multisite dev site to execute)
+test-network-manager
+test-platform
+modules
+abilities
+content lint
+editability guard
+block tree
+mcp bridge
+skills bridge
+status
+test-quality-bar
+test-render
+test-riviera
+test-skills
+
+1467 assertions passed, 0 failed

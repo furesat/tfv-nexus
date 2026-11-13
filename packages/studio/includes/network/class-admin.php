@@ -292,6 +292,13 @@ final class Admin {
 		self::select_language( 'payload[language]', 'Language path' );
 		self::field( 'payload[title]', 'Site title', 'text', 'New TFV site', 'required' );
 		self::form_close();
+		echo '</section><section class="tfv-nm-card"><h2>Create an independent site</h2><p>Separate from language sites. No content is copied. Search engines are discouraged by default; the URL remains accessible.</p>';
+		self::form_open( 'create-site', 'sites' );
+		self::field( 'payload[slug]', 'Site address', 'text', 'innovation-lab', 'required pattern="[a-z][a-z0-9-]*"' );
+		self::field( 'payload[title]', 'Site title', 'text', 'TFV Innovation Lab', 'required' );
+		self::select_language( 'payload[language]', 'Site locale' );
+		self::field( 'payload[admin_user_id]', 'Existing administrator user ID', 'number', get_current_user_id(), 'required min="1"' );
+		self::form_close();
 		echo '</section></div><p>Secure user management uses WordPress core: <a href="' . esc_url( network_admin_url( 'users.php' ) ) . '">Network Users</a>. Super Admin assignments and user deletions are deliberately not exposed to AI.</p>';
 	}
 
@@ -435,6 +442,32 @@ final class Admin {
 	 * @return mixed
 	 */
 	private static function ai() {
+
+		$settings = \TFV\Studio\MCP\Bridge::network_settings();
+		$profile  = $settings ? $settings['profile'] : 'local';
+		$modules  = $settings && isset( $settings['modules'] ) ? $settings['modules'] : array_fill_keys( array_keys( \TFV\Studio\Modules::NEEDS ), true );
+		echo '<section class="tfv-nm-card"><h2>Network-wide TFV permissions</h2><p>Choose once for all existing and future sites. Local settings are preserved and return when you select per-site settings. WordPress roles, connection scopes, confirmations and editability checks still apply. Other plugins and general Easy MCP tools are not changed.</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'tfv_nm_form' );
+		echo '<input type="hidden" name="action" value="tfv_nm_form"><input type="hidden" name="step" value="network-permissions"><input type="hidden" name="tab" value="ai">';
+		echo '<label>TFV profile <select name="profile">';
+		foreach ( array(
+			'local' => 'Per-site settings (no network override)',
+			'off'   => 'Off',
+			'read'  => 'Read only',
+			'build' => 'Build',
+			'full'  => 'Full — all TFV abilities',
+		) as $key => $label ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $key ), selected( $profile, $key, false ), esc_html( $label ) );
+		}
+		echo '</select></label><h3>Platform modules on all sites</h3>';
+		foreach ( \TFV\Studio\Modules::all() as $id => $module ) {
+			printf( '<p><label><input type="checkbox" name="modules[]" value="%s" %s> %s</label></p>', esc_attr( $id ), checked( ! empty( $modules[ $id ] ), true, false ), esc_html( $module['label'] ) );
+		}
+		printf( '<p><label><input type="checkbox" name="network_writes" value="1" %s> Allow confirmed network AI writes</label></p>', checked( Operations::writes_enabled(), true, false ) );
+		self::field( 'confirmation', 'Type SAVE NETWORK PERMISSIONS', 'text', '', 'required autocomplete="off"' );
+		submit_button( 'Save permissions for the whole network' );
+		echo '</form></section>';
 		$enabled = Operations::writes_enabled();
 		echo '<section class="tfv-nm-card"><h2>AI & MCP Permissions</h2><p>WordPress Abilities API integration through Easy MCP AI 2.4.0. Read-only tools work for authorized Super Admins. Mutations require the separate toggle below, a preview token and exact confirmation.</p><p><strong>AI write status: ' . ( $enabled ? 'Enabled' : 'Disabled' ) . '</strong></p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
@@ -485,7 +518,12 @@ final class Admin {
 		$tab  = isset( $_POST['tab'] ) ? sanitize_key( wp_unslash( $_POST['tab'] ) ) : 'overview';
 		if ( ! isset( $tabs[ $tab ] ) ) {
 			$tab = 'overview'; }
-		if ( 'toggle-ai' === $step ) {
+		if ( 'network-permissions' === $step ) {
+			$confirmation = isset( $_POST['confirmation'] ) ? sanitize_text_field( wp_unslash( $_POST['confirmation'] ) ) : '';
+			$profile      = isset( $_POST['profile'] ) ? sanitize_key( wp_unslash( $_POST['profile'] ) ) : '';
+			$modules      = isset( $_POST['modules'] ) && is_array( $_POST['modules'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['modules'] ) ) : array();
+			$result       = 'SAVE NETWORK PERMISSIONS' === $confirmation ? \TFV\Studio\MCP\Bridge::save_network_settings( $profile, $modules, ! empty( $_POST['network_writes'] ) ) : new \WP_Error( 'tfv_nm_confirm_ai', 'Type SAVE NETWORK PERMISSIONS.' );
+		} elseif ( 'toggle-ai' === $step ) {
 			$enabled      = ! empty( $_POST['enabled'] );
 			$confirmation = isset( $_POST['confirmation'] ) ? sanitize_text_field( wp_unslash( $_POST['confirmation'] ) ) : '';
 			$expected     = $enabled ? 'ENABLE AI WRITES' : 'DISABLE AI WRITES';

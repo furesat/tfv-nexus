@@ -1,0 +1,7 @@
+PASS central profile, modules and AI writes saved from Network Admin
+PASS local profile controls show central ownership and are disabled
+PASS new independent site has a target-specific preview
+PASS confirmed creation returns an independent site receipt
+PASS newly created site inherits the network policy immediately
+PASS releasing the central policy restores local controls
+6 workflows passed; no browser JavaScript errors.

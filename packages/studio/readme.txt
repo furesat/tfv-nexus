@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.0
+Stable tag: 0.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,15 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.1 =
+* Network Admin now controls the TFV MCP profile and module switches for all existing and future sites from one screen, alongside network AI write permission.
+* Local settings are preserved; choosing per-site settings restores them. WordPress roles, connection scopes and confirmations remain enforced.
+* Network create-site now supports independent sites by slug/path and an existing administrator user ID.
+* Preserves preview, confirmation, network capability checks and audit logging; prevents reserved paths, URL collisions and stale targets.
+* Independent sites stay outside language mappings and discourage search engines by default.
+* Existing language-site creation remains supported.
+
 
 = 0.11.0 =
 * Platform modules, each switchable under TFV Studio → MCP & Guard:

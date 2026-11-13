@@ -45,6 +45,9 @@ final class Platform_Admin {
 			wp_die( esc_html__( 'You are not allowed to change these settings.', 'tfv-dynamic-studio' ), 403 );
 		}
 		check_admin_referer( 'tfv_studio_platform_save' );
+		if ( Bridge::network_settings() ) {
+			wp_die( esc_html__( 'TFV permissions are managed in Network Admin → TFV Network Manager → AI & MCP Permissions.', 'tfv-dynamic-studio' ), 403 );
+		}
 		$on = isset( $_POST['modules'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['modules'] ) ) : array();
 		Modules::save( $on );
 		$notice = 'saved';
@@ -83,6 +86,9 @@ final class Platform_Admin {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'MCP & Guard', 'tfv-dynamic-studio' ); ?></h1>
+			<?php if ( Bridge::network_settings() ) : ?>
+				<div class="notice notice-info"><p>TFV permissions and modules are managed centrally in Network Admin → TFV Network Manager → AI &amp; MCP Permissions.</p></div>
+			<?php endif; ?>
 			<?php if ( 'saved' === $notice ) : ?>
 				<div class="notice notice-success"><p><?php esc_html_e( 'Saved.', 'tfv-dynamic-studio' ); ?></p></div>
 			<?php elseif ( 'profile_failed' === $notice ) : ?>
@@ -102,6 +108,7 @@ final class Platform_Admin {
 			</table>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<fieldset <?php disabled( (bool) Bridge::network_settings(), true ); ?>>
 				<input type="hidden" name="action" value="tfv_studio_platform_save" />
 				<?php wp_nonce_field( 'tfv_studio_platform_save' ); ?>
 
@@ -131,6 +138,7 @@ final class Platform_Admin {
 				<?php endforeach; ?>
 
 				<?php submit_button( __( 'Save', 'tfv-dynamic-studio' ) ); ?>
+				</fieldset>
 			</form>
 
 			<h2><?php esc_html_e( 'Editability after MCP writes', 'tfv-dynamic-studio' ); ?></h2>

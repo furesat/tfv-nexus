@@ -37,6 +37,7 @@ final class Platform {
 	 * Hooks of the modules that are switched on.
 	 */
 	public static function init() {
+		Bridge::init();
 		if ( Modules::active( 'skills-bridge' ) ) {
 			Skills_Bridge::init();
 		}

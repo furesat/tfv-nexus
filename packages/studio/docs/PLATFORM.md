@@ -4,7 +4,9 @@ Part of TFV Dynamic Studio since 0.11.0. Before that they were a separate plugin
 
 They connect Studio to **Easy MCP AI**, the MCP connection ChatGPT and Claude already use. Easy MCP AI stays a separate plugin and is not changed; without it the two bridge modules stay off and everything else in Studio works as before.
 
-Every module can be switched off under **TFV Studio → MCP & Guard**.
+On Multisite, **Network Admin → TFV Network Manager → AI & MCP Permissions** can set one TFV profile and module policy for all existing and future sites. It also controls the network AI write switch. Choose **Per-site settings** to release the override and recover the saved local settings. A network policy takes precedence over local controls; no local options are overwritten. General Easy MCP tools, connection grants, role checks and confirmations are unchanged.
+
+Without a central policy, every module can be switched off under **TFV Studio → MCP & Guard**.
 
 | Module | What it does | Needs |
 |---|---|---|
