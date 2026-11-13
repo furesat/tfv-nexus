@@ -53,6 +53,7 @@ No. All fonts ship with the plugin and are served from your own site.
 * MCP bridge: opens the TFV abilities in Easy MCP AI by profile (off, read, build, full) instead of ticking them one by one; removes only what it added.
 * Skills bridge: the TFV skills and a start skill appear in the MCP server instructions and in wp_get_skill.
 * Editability guard: a general MCP write that carries Custom HTML, classic content, <style>/<script>, !important, per-block CSS or hand-written site CSS is paused for a person or refused; the audit score is recorded after every write. New abilities lint-content and get-guard-report.
+* The editability audit and the guard share one rule set; the audit now also reports <style>, <script> and !important in content, per-block custom CSS and hard-coded colours in block styles.
 * Block tree tools: edit-block-tree (nine structural operations, batch in one revision, dry run, if_match), insert-pattern, name-sections, customize-template, get-status. Block tree engine ported from Block MCP by GravityKit (GPL-2.0-or-later), see THIRD-PARTY-NOTICES.md.
 
 = 0.10.2 =

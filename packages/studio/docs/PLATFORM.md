@@ -57,7 +57,7 @@ MCP_URL=http://localhost:8881/wp-json/easy-mcp-ai/v1/mcp MCP_TOKEN=… MCP_PAGE=
 
 ## Limits
 
-- A hard-coded color alone does not pause a write (the Studio audit reports it afterwards).
+- The guard stops a write only for content the customer could not edit at all (Custom HTML, classic content, `<style>`, `<script>`, `!important`, per-block CSS). Everything else the audit knows (images by URL, missing alt text, shortcodes, hard-coded colours) is reported, not blocked.
 - `update-html` replaces a block's markup and leaves its attributes alone; for blocks that keep the same value in both places use `replace-block`.
 - Stable block refs are not in yet; paths are positional, so read the outline again after a change by someone else (`if_match` catches it).
 - `customize-template` makes WordPress serve the saved copy instead of the theme file from then on, exactly like a first save in the Site Editor; later theme updates to that file no longer show until the copy is reset.

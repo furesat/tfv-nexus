@@ -67,6 +67,19 @@ T::same( array( 'hardcoded_color' ), wp_list_pluck( $low, 'code' ), 'a hard-code
 T::ok( ! Content_Lint::blocking( $low ), 'a hard-coded color alone does not block' );
 T::same( array(), $codes( 'Plain sentence with 3 < 4.' ), 'plain text is not flagged' );
 
+// One rule set: what the lint finds before a write, the audit finds after it.
+$pages[] = $ruled = T::page( '<!-- wp:group {"style":{"css":"margin:0","color":{"background":"#ff0000"}}} --><div class="wp-block-group has-background" style="background-color:#ff0000"></div><!-- /wp:group --><style>p{margin:0}</style>' );
+$audit_issues = implode( ' | ', wp_list_pluck( \TFV\Studio\Editability::audit( array( 'post_id' => $ruled ) )['findings'], 'issue' ) );
+T::ok( false !== strpos( $audit_issues, '<style> in content' ), 'the audit reports <style> in content' );
+T::ok( false !== strpos( $audit_issues, 'per-block custom CSS' ), 'the audit reports per-block CSS' );
+T::ok( false !== strpos( $audit_issues, 'hard-coded color' ), 'the audit reports a hard-coded color' );
+$lint_codes = $codes( get_post( $ruled )->post_content );
+sort( $lint_codes );
+T::same( array( 'block_custom_css', 'classic_content', 'hardcoded_color', 'style_tag' ), $lint_codes, 'the lint reports the same findings (the loose <style> is also text outside blocks)' );
+$url_only = Content_Lint::scan( '<!-- wp:image --><figure class="wp-block-image"><img src="https://example.com/a.jpg" alt="A"/></figure><!-- /wp:image -->' );
+T::same( array( 'url_only_image' ), wp_list_pluck( $url_only, 'code' ), 'the lint also knows the audit\'s image rule' );
+T::ok( ! Content_Lint::blocking( $url_only ), 'an image by URL is reported, it does not stop a write' );
+
 // ---------------------------------------------------------------- guard
 echo "editability guard\n";
 T::same( true, Editability_Guard::requires_approval( false, 'wp_update_custom_css', array( 'css' => 'a{}' ) ), 'hand-written site CSS needs approval' );

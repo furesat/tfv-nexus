@@ -82,7 +82,8 @@ Kararlar:
 | Yetenekler `tfv-studio/*` altında, Studio'nun yetenek sisteminden geçiyor | tamam |
 | Tek ZIP: `scripts/build-zip.sh` → `tfv-dynamic-studio.zip` | tamam |
 | Deneme sitesinde Nexus paketinden birleşik Studio'ya geçiş | tamam (içerik ve tasarım aynı kaldı) |
-| İki kural setinin (yazmadan önceki kontrol ve denetim) tek kaynağa bağlanması | sırada |
+| İki kural setinin (yazmadan önceki kontrol ve denetim) tek kaynağa bağlanması | tamam |
+| Eski Studio üzerine yerinde güncelleme, Kadence Blocks etkinken (tek site ve Multisite) | tamam – ziyaretçi ve ayarlar açısından birebir aynı |
 | Guarded Files'ın isteğe bağlı modül olarak Studio'ya girmesi (varsayılan kapalı) | sırada |
 | Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | sırada |
 | Studio'nun tarayıcı testlerinin (e2e) tamamının çalıştırılması | sırada |

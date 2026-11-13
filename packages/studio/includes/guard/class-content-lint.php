@@ -1,22 +1,31 @@
 <?php
 /**
- * Fast check of block markup before it is written.
+ * Check of block markup before it is written.
  *
- * The full audit of a saved page is TFV Dynamic Studio's `audit-editability`.
- * This lint looks at markup that is about to be written (a tool argument, a
- * dry run) and names what would keep the customer from editing it by hand.
+ * The rules are those of the editability audit (Editability::content_findings());
+ * this class only applies them to markup that is not saved yet (a tool argument,
+ * the result of a block tree operation) and says which findings stop a write.
  *
  * @package TFV\Studio
  */
 
 namespace TFV\Studio\Guard;
 
+use TFV\Studio\Editability;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Markup lint.
+ * Markup lint on top of the audit rules.
  */
 final class Content_Lint {
+
+	/**
+	 * Findings that stop an unattended write: content the customer could not
+	 * edit at all. The rest of the audit (alt text, images by URL, shortcodes,
+	 * hard-coded colors) is reported after the write and does not block it.
+	 */
+	const BLOCKING = array( 'custom_html', 'classic_content', 'style_tag', 'script_tag', 'important', 'block_custom_css' );
 
 	/**
 	 * Lint markup.
@@ -25,40 +34,24 @@ final class Content_Lint {
 	 * @return array List of { code, severity (high|medium|low), message, fix }.
 	 */
 	public static function scan( $content ) {
-		$content  = (string) $content;
-		$findings = array();
+		$content = (string) $content;
 		if ( '' === trim( $content ) ) {
-			return $findings;
+			return array();
 		}
-		$add = static function ( $code, $severity, $message, $fix ) use ( &$findings ) {
-			$findings[ $code ] = array(
-				'code'     => $code,
-				'severity' => $severity,
-				'message'  => $message,
-				'fix'      => $fix,
+		$out = array();
+		foreach ( Editability::content_findings( $content ) as $finding ) {
+			// Plain text without any markup is a value (a title, a caption), not classic content.
+			if ( 'classic_content' === $finding['code'] && ! preg_match( '/<[a-z!][^>]*>/i', $content ) ) {
+				continue;
+			}
+			$out[] = array(
+				'code'     => $finding['code'],
+				'severity' => $finding['severity'],
+				'message'  => $finding['issue'],
+				'fix'      => $finding['fix'],
 			);
-		};
-
-		if ( preg_match( '/<!--\s*wp:html[\s\/]/i', $content ) ) {
-			$add( 'custom_html', 'high', 'Custom HTML block: the customer sees code, not an editable section.', 'Rebuild it from core or TFV blocks.' );
 		}
-		if ( preg_match( '/<style[\s>]/i', $content ) ) {
-			$add( 'style_tag', 'high', '<style> in content overrides what the customer sets in the editor.', 'Use block settings, design tokens or a saved block style.' );
-		}
-		if ( preg_match( '/<script[\s>]/i', $content ) ) {
-			$add( 'script_tag', 'high', '<script> in content cannot be edited or reviewed by the customer.', 'Use a block with built-in behaviour (TFV blocks, Interactivity API).' );
-		}
-		if ( false !== stripos( $content, '!important' ) ) {
-			$add( 'important', 'high', '!important overrides the customer\'s own settings.', 'Remove it and set the value in the block or in Global Styles.' );
-		}
-
-		$has_blocks = false !== strpos( $content, '<!-- wp:' );
-		if ( ! $has_blocks && preg_match( '/<[a-z][^>]*>/i', $content ) ) {
-			$add( 'classic_content', 'high', 'HTML without block markup opens as one Classic block.', 'Send block markup (<!-- wp:… -->) or build with the block tools.' );
-		} elseif ( $has_blocks && function_exists( 'parse_blocks' ) ) {
-			self::walk( parse_blocks( $content ), $add );
-		}
-		return array_values( $findings );
+		return $out;
 	}
 
 	/**
@@ -69,42 +62,10 @@ final class Content_Lint {
 	 */
 	public static function blocking( array $findings ) {
 		foreach ( $findings as $finding ) {
-			if ( 'low' !== $finding['severity'] ) {
+			if ( in_array( $finding['code'], self::BLOCKING, true ) ) {
 				return true;
 			}
 		}
 		return false;
-	}
-
-	/**
-	 * Check parsed blocks.
-	 *
-	 * @param array    $blocks Parsed blocks.
-	 * @param callable $add    Finding collector.
-	 * @param bool     $top    Top level of the content.
-	 */
-	private static function walk( array $blocks, callable $add, $top = true ) {
-		foreach ( $blocks as $block ) {
-			$name  = isset( $block['blockName'] ) ? $block['blockName'] : null;
-			$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
-			if ( null === $name ) {
-				if ( $top && '' !== trim( wp_strip_all_tags( (string) $block['innerHTML'] ) ) ) {
-					$add( 'classic_content', 'high', 'Text outside of blocks opens as a Classic block.', 'Wrap it in paragraph, heading or list blocks.' );
-				}
-				continue;
-			}
-			if ( 'core/freeform' === $name ) {
-				$add( 'classic_content', 'high', 'Classic block: not editable as blocks.', 'Convert it to paragraph, heading, list and image blocks.' );
-			}
-			if ( isset( $attrs['style']['css'] ) && '' !== trim( (string) $attrs['style']['css'] ) ) {
-				$add( 'block_custom_css', 'medium', 'Per-block custom CSS hides the look from the editor controls.', 'Use block supports (color, spacing, border, typography) or a saved block style.' );
-			}
-			if ( isset( $attrs['style'] ) && preg_match( '/#[0-9a-f]{3,8}\b/i', (string) wp_json_encode( $attrs['style'] ) ) ) {
-				$add( 'hardcoded_color', 'low', 'Hard-coded color: it will not follow the palette when the customer changes the brand colors.', 'Use a palette color (backgroundColor/textColor slug or var:preset|color|…).' );
-			}
-			if ( ! empty( $block['innerBlocks'] ) ) {
-				self::walk( $block['innerBlocks'], $add, false );
-			}
-		}
 	}
 }

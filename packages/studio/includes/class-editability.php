@@ -187,7 +187,31 @@ final class Editability {
 	 * @return void
 	 */
 	private static function check_content( $post, &$findings, $styled ) {
-		$stats = array(
+		$where = get_post_type( $post ) . ' ' . $post->ID . ' "' . wp_strip_all_tags( get_the_title( $post ) ) . '"';
+		foreach ( self::content_findings( $post->post_content, $styled ) as $finding ) {
+			$findings[] = array(
+				'severity' => $finding['severity'],
+				'area'     => 'content',
+				'where'    => $where,
+				'post_id'  => (int) $post->ID,
+				'issue'    => $finding['issue'],
+				'fix'      => $finding['fix'],
+			);
+		}
+	}
+
+	/**
+	 * The content rules, for a saved post or for markup that is about to be
+	 * written. One list for the audit and for the editability guard
+	 * (Guard\Content_Lint), so the two cannot drift apart.
+	 *
+	 * @param string $content Block markup.
+	 * @param array  $styled  Custom classes styled with !important (from the site CSS), keyed by class.
+	 * @return array List of { code, severity, issue, fix }.
+	 */
+	public static function content_findings( $content, $styled = array() ) {
+		$content = (string) $content;
+		$stats   = array(
 			'html'      => 0,
 			'classic'   => 0,
 			'unknown'   => array(),
@@ -195,41 +219,57 @@ final class Editability {
 			'url_only'  => 0,
 			'css_class' => array(),
 			'shortcode' => 0,
+			'block_css' => 0,
+			'hex'       => 0,
 		);
-		self::walk( parse_blocks( $post->post_content ), $stats, $styled );
-		$where = get_post_type( $post ) . ' ' . $post->ID . ' "' . wp_strip_all_tags( get_the_title( $post ) ) . '"';
-		$add   = static function ( $severity, $issue, $fix ) use ( &$findings, $where, $post ) {
-			$findings[] = array(
+		self::walk( parse_blocks( $content ), $stats, $styled );
+		$out = array();
+		$add = static function ( $code, $severity, $issue, $fix ) use ( &$out ) {
+			$out[] = array(
+				'code'     => $code,
 				'severity' => $severity,
-				'area'     => 'content',
-				'where'    => $where,
-				'post_id'  => (int) $post->ID,
 				'issue'    => $issue,
 				'fix'      => $fix,
 			);
 		};
 		if ( $stats['html'] ) {
-			$add( 'high', $stats['html'] . ' Custom HTML block(s): text and images inside cannot be edited visually.', 'Rebuild them with TFV or core blocks (insert-section, update-block) and remove the HTML blocks.' );
+			$add( 'custom_html', 'high', $stats['html'] . ' Custom HTML block(s): text and images inside cannot be edited visually.', 'Rebuild them with TFV or core blocks (insert-section, update-block) and remove the HTML blocks.' );
 		}
 		if ( $stats['classic'] ) {
-			$add( 'high', 'Classic (non-block) content.', 'Convert to blocks: rebuild the content with core/TFV blocks.' );
+			$add( 'classic_content', 'high', 'Classic (non-block) content.', 'Convert to blocks: rebuild the content with core/TFV blocks.' );
+		}
+		if ( preg_match( '/<style[\s>]/i', $content ) ) {
+			$add( 'style_tag', 'high', '<style> in content overrides what the customer sets in the editor.', 'Use block settings, design tokens or a saved block style.' );
+		}
+		if ( preg_match( '/<script[\s>]/i', $content ) ) {
+			$add( 'script_tag', 'high', '<script> in content cannot be edited or reviewed by the customer.', 'Use a block with built-in behaviour (TFV blocks, Interactivity API).' );
+		}
+		if ( false !== stripos( $content, '!important' ) ) {
+			$add( 'important', 'high', '!important in content overrides the customer\'s own settings.', 'Remove it and set the value in the block or in Global Styles.' );
 		}
 		if ( $stats['unknown'] ) {
-			$add( 'high', 'Blocks of inactive plugins: ' . implode( ', ', array_slice( array_unique( $stats['unknown'] ), 0, 5 ) ) . '. The editor shows them as unsupported.', 'Activate the plugin or replace these blocks.' );
+			$add( 'unknown_block', 'high', 'Blocks of inactive plugins: ' . implode( ', ', array_slice( array_unique( $stats['unknown'] ), 0, 5 ) ) . '. The editor shows them as unsupported.', 'Activate the plugin or replace these blocks.' );
+		}
+		if ( $stats['block_css'] ) {
+			$add( 'block_custom_css', 'medium', $stats['block_css'] . ' block(s) with per-block custom CSS: the look is hidden from the editor controls.', 'Use block supports (color, spacing, border, typography) or a saved block style.' );
 		}
 		if ( $stats['css_class'] ) {
 			$classes = array_slice( array_keys( $stats['css_class'] ), 0, 8 );
-			$add( 'medium', 'Blocks styled only by custom CSS classes (' . implode( ', ', $classes ) . '). Sidebar settings do not change their look.', 'Set colors, spacing and sizes as block attributes or tokens and remove the !important rules for these classes.' );
+			$add( 'css_class', 'medium', 'Blocks styled only by custom CSS classes (' . implode( ', ', $classes ) . '). Sidebar settings do not change their look.', 'Set colors, spacing and sizes as block attributes or tokens and remove the !important rules for these classes.' );
 		}
 		if ( $stats['url_only'] ) {
-			$add( 'medium', $stats['url_only'] . ' image(s) linked by URL only, not by media ID.', 'Set imageId / id so the customer can replace the image from the media library.' );
+			$add( 'url_only_image', 'medium', $stats['url_only'] . ' image(s) linked by URL only, not by media ID.', 'Set imageId / id so the customer can replace the image from the media library.' );
 		}
 		if ( $stats['alt'] ) {
-			$add( 'low', $stats['alt'] . ' image(s) without alt text.', 'Add alt text (accessibility and SEO).' );
+			$add( 'missing_alt', 'low', $stats['alt'] . ' image(s) without alt text.', 'Add alt text (accessibility and SEO).' );
 		}
 		if ( $stats['shortcode'] ) {
-			$add( 'low', $stats['shortcode'] . ' shortcode(s) in text blocks.', 'Prefer blocks; shortcodes are not previewed in the editor.' );
+			$add( 'shortcode', 'low', $stats['shortcode'] . ' shortcode(s) in text blocks.', 'Prefer blocks; shortcodes are not previewed in the editor.' );
 		}
+		if ( $stats['hex'] ) {
+			$add( 'hardcoded_color', 'low', $stats['hex'] . ' block(s) with a hard-coded color: it will not follow the palette when the customer changes the brand colors.', 'Use a palette color (backgroundColor/textColor slug or var:preset|color|…).' );
+		}
+		return $out;
 	}
 
 	/**
@@ -270,6 +310,12 @@ final class Editability {
 			}
 			if ( ! empty( $attrs['imageId'] ) && isset( $attrs['imageAlt'] ) && '' === trim( (string) $attrs['imageAlt'] ) ) {
 				++$stats['alt'];
+			}
+			if ( isset( $attrs['style']['css'] ) && '' !== trim( (string) $attrs['style']['css'] ) ) {
+				++$stats['block_css'];
+			}
+			if ( isset( $attrs['style'] ) && preg_match( '/#[0-9a-f]{3,8}\b/i', (string) wp_json_encode( $attrs['style'] ) ) ) {
+				++$stats['hex'];
 			}
 			if ( ! empty( $attrs['className'] ) ) {
 				foreach ( preg_split( '~\s+~', (string) $attrs['className'] ) as $class ) {
