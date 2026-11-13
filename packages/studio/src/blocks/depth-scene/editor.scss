@@ -1,0 +1,16 @@
+.tfv-depth-scene.is-editor {
+	min-height: 22rem;
+	cursor: text;
+
+	.tfv-depth-scene__surface {
+		min-height: 22rem;
+	}
+
+	.tfv-depth-scene__headline {
+		outline-offset: .35rem;
+	}
+
+	.tfv-depth-scene__image {
+		pointer-events: none;
+	}
+}
