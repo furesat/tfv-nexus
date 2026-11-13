@@ -85,6 +85,27 @@ final class Design_Contract {
 	}
 
 	/**
+	 * A valid example for agents generating contracts from design references.
+	 *
+	 * @return array
+	 */
+	public static function example() {
+		return array(
+			'id' => 'depth-scene',
+			'title' => 'Interactive depth scene',
+			'feature' => 'visual.3d-scene',
+			'scope' => 'all',
+			'fields' => array(
+				array( 'key' => 'headline', 'label' => 'Heading', 'type' => 'text', 'default' => 'Explore' ),
+				array( 'key' => 'poster', 'label' => 'Fallback image', 'type' => 'image' ),
+				array( 'key' => 'poster_alt', 'label' => 'Image alternative text', 'type' => 'text' ),
+				array( 'key' => 'tilt', 'label' => 'Tilt strength', 'type' => 'range', 'min' => 0, 'max' => 100, 'default' => 20 ),
+				array( 'key' => 'motion_enabled', 'label' => 'Enable motion', 'type' => 'toggle', 'default' => false ),
+			),
+		);
+	}
+
+	/**
 	 * Basic string safety for future display as editor UI labels or text.
 	 *
 	 * @param mixed $text String.
