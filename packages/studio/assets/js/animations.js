@@ -141,6 +141,15 @@
 					case 'fade':
 						opacity = 1 - 0.8 * intensity * ( 1 - p );
 						break;
+					case 'custom':
+						// Free values: "opacity scale y rotate" at the start and the end.
+						var from = ( node.getAttribute( 'data-tfv-scroll-from' ) || '1 1 0 0' ).split( ' ' ).map( parseFloat );
+						var to = ( node.getAttribute( 'data-tfv-scroll-to' ) || '1 1 0 0' ).split( ' ' ).map( parseFloat );
+						opacity = from[ 0 ] + ( to[ 0 ] - from[ 0 ] ) * p;
+						scale = from[ 1 ] + ( to[ 1 ] - from[ 1 ] ) * p;
+						y = from[ 2 ] + ( to[ 2 ] - from[ 2 ] ) * p;
+						rotation = from[ 3 ] + ( to[ 3 ] - from[ 3 ] ) * p;
+						break;
 					case 'cinematic':
 						y = 80 * intensity * ( 1 - 2 * p );
 						scale = 1 - 0.13 * intensity * ( 1 - p );

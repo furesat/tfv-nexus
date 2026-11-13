@@ -437,6 +437,11 @@
 	}
 	.is-tfv-text-in .tfv-split__unit { opacity: 1; translate: 0 0; }
 
+	.tfv-press-shrink,
+	.tfv-press-push { transition: scale 0.15s ease; }
+	.tfv-press-shrink:active { scale: 0.96; }
+	.tfv-press-push:active { scale: 0.92; }
+
 	.tfv-magnetic { transition: translate 0.35s cubic-bezier(.22, .61, .36, 1); }
 
 	.tfv-cursor {

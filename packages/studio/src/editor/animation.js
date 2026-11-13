@@ -55,6 +55,9 @@ const DEFAULTS = {
 	loopDuration: 3000,
 	loopStrength: 50,
 	magnetic: 0,
+	press: '',
+	scrollFrom: { opacity: 0, scale: 0.9, y: 60, rotate: 0 },
+	scrollTo: { opacity: 1, scale: 1, y: 0, rotate: 0 },
 	counter: false,
 	counterDuration: 2000,
 	text: '',
@@ -202,6 +205,12 @@ function previewScrollTransform( clientId, anim ) {
 		let rotation = 0;
 		let opacity = 1;
 		switch ( anim.scrollEffect ) {
+			case 'custom':
+				opacity = anim.scrollFrom.opacity + ( anim.scrollTo.opacity - anim.scrollFrom.opacity ) * eased;
+				scale = anim.scrollFrom.scale + ( anim.scrollTo.scale - anim.scrollFrom.scale ) * eased;
+				y = anim.scrollFrom.y + ( anim.scrollTo.y - anim.scrollFrom.y ) * eased;
+				rotation = anim.scrollFrom.rotate + ( anim.scrollTo.rotate - anim.scrollFrom.rotate ) * eased;
+				break;
 			case 'zoom':
 				scale = 1 - 0.14 * intensity * ( 1 - eased );
 				break;
@@ -254,6 +263,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.text ||
 			anim.counter ||
 			anim.magnetic ||
+			anim.press ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -268,6 +278,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.text &&
 				! next.counter &&
 				! next.magnetic &&
+				! next.press &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -674,6 +685,18 @@ const withAnimationPanel = createHigherOrderComponent(
 								/>
 							</>
 						) }
+						<SelectControl
+							label={ __( 'Press effect', 'tfv-dynamic-studio' ) }
+							value={ anim.press }
+							options={ [
+								{ label: __( 'None', 'tfv-dynamic-studio' ), value: '' },
+								{ label: __( 'Shrink a little', 'tfv-dynamic-studio' ), value: 'shrink' },
+								{ label: __( 'Push in', 'tfv-dynamic-studio' ), value: 'push' },
+							] }
+							onChange={ ( press ) => update( { press } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
 						<RangeControl
 							label={ __( 'Magnetic (%)', 'tfv-dynamic-studio' ) }
 							help={ __(
@@ -888,6 +911,10 @@ const withAnimationPanel = createHigherOrderComponent(
 									),
 									value: 'cinematic',
 								},
+								{
+									label: __( 'Custom values', 'tfv-dynamic-studio' ),
+									value: 'custom',
+								},
 							] }
 							onChange={ ( scrollEffect ) =>
 								update( { scrollEffect } )
@@ -897,6 +924,96 @@ const withAnimationPanel = createHigherOrderComponent(
 						/>
 						{ anim.scrollEffect && (
 							<>
+								{ 'custom' === anim.scrollEffect && (
+									<fieldset className="tfv-anim-scroll-values">
+										<legend>{ __( 'At the start', 'tfv-dynamic-studio' ) }</legend>
+										<RangeControl
+											label={ __( 'Opacity', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollFrom.opacity }
+											onChange={ ( v ) => update( { scrollFrom: { ...anim.scrollFrom, opacity: v } } ) }
+											min={ 0 }
+											max={ 1 }
+											step={ 0.05 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Scale', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollFrom.scale }
+											onChange={ ( v ) => update( { scrollFrom: { ...anim.scrollFrom, scale: v } } ) }
+											min={ 0.5 }
+											max={ 1.5 }
+											step={ 0.01 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Move up/down (px)', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollFrom.y }
+											onChange={ ( v ) => update( { scrollFrom: { ...anim.scrollFrom, y: v } } ) }
+											min={ -400 }
+											max={ 400 }
+											step={ 5 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Rotate (deg)', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollFrom.rotate }
+											onChange={ ( v ) => update( { scrollFrom: { ...anim.scrollFrom, rotate: v } } ) }
+											min={ -180 }
+											max={ 180 }
+											step={ 1 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+									</fieldset>
+								) }
+								{ 'custom' === anim.scrollEffect && (
+									<fieldset className="tfv-anim-scroll-values">
+										<legend>{ __( 'At the end', 'tfv-dynamic-studio' ) }</legend>
+										<RangeControl
+											label={ __( 'Opacity', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollTo.opacity }
+											onChange={ ( v ) => update( { scrollTo: { ...anim.scrollTo, opacity: v } } ) }
+											min={ 0 }
+											max={ 1 }
+											step={ 0.05 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Scale', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollTo.scale }
+											onChange={ ( v ) => update( { scrollTo: { ...anim.scrollTo, scale: v } } ) }
+											min={ 0.5 }
+											max={ 1.5 }
+											step={ 0.01 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Move up/down (px)', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollTo.y }
+											onChange={ ( v ) => update( { scrollTo: { ...anim.scrollTo, y: v } } ) }
+											min={ -400 }
+											max={ 400 }
+											step={ 5 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Rotate (deg)', 'tfv-dynamic-studio' ) }
+											value={ anim.scrollTo.rotate }
+											onChange={ ( v ) => update( { scrollTo: { ...anim.scrollTo, rotate: v } } ) }
+											min={ -180 }
+											max={ 180 }
+											step={ 1 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+									</fieldset>
+								) }
 								<RangeControl
 									label={ __(
 										'Scroll intensity (%)',
