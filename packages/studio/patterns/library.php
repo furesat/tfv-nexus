@@ -653,6 +653,39 @@ $tfv_patterns['faq-accordion'] = array(
 	),
 );
 
+// WordPress 7: tour details as core Tabs. The customer renames a tab in its
+// panel's settings and adds tabs with the inserter; no TFV block needed.
+if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/tabs' ) ) {
+	$tfv_tab = static function ( $label, $content ) {
+		return M::block( 'tab-panel', array( 'label' => $label ), '<section role="tabpanel" tabindex="0" class="wp-block-tab-panel">' . $content . '</section>' );
+	};
+	$tfv_tabs = array(
+		'Programm'   => M::paragraph( '<strong>Tag 1</strong> – Ankunft und Begrüßung am Abend.' ) . "\n\n" . M::paragraph( '<strong>Tag 2</strong> – Geführte Tour zu den Höhepunkten der Region.' ) . "\n\n" . M::paragraph( '<strong>Tag 3</strong> – Freier Vormittag, Rückreise am Nachmittag.' ),
+		'Leistungen' => M::bullets( array( 'Zwei Übernachtungen mit Frühstück', 'Geführte Tour mit örtlicher Begleitung', 'Transfers vor Ort' ) ),
+		'Preise'     => M::paragraph( 'Ab <strong>Ihr Preis</strong> pro Person im Doppelzimmer.' ) . "\n\n" . M::paragraph( 'Einzelzimmer und Termine auf Anfrage.' ),
+	);
+	$tfv_buttons = '';
+	$tfv_panels  = array();
+	foreach ( $tfv_tabs as $tfv_label => $tfv_content ) {
+		$tfv_buttons .= '<button type="button" role="tab">' . esc_html( $tfv_label ) . '</button>';
+		$tfv_panels[] = $tfv_tab( $tfv_label, $tfv_content );
+	}
+	$tfv_patterns['tour-details-tabs'] = array(
+		'title'       => __( 'Tour – Details in tabs', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-tours' ),
+		'description' => __( 'Programme, inclusions and prices of one tour in WordPress core Tabs.', 'tfv-dynamic-studio' ),
+		'content'     => M::section(
+			M::intro( 'Ihre Reise', 'Alles auf einen Blick', 'Programm, Leistungen und Preise – jeder Reiter lässt sich direkt im Editor ändern.' ) . "\n\n" .
+			M::block(
+				'tabs',
+				array(),
+				'<div class="wp-block-tabs">' . M::block( 'tab-list', array(), '<div role="tablist" class="wp-block-tab-list">' . $tfv_buttons . '</div>' ) . "\n\n" .
+				M::block( 'tab-panels', array(), '<div class="wp-block-tab-panels">' . implode( "\n\n", $tfv_panels ) . '</div>' ) . '</div>'
+			)
+		),
+	);
+}
+
 /* ------------------------------------------------------------- Contact */
 
 $tfv_patterns['contact-inquiry'] = array(
