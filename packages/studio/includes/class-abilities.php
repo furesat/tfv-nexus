@@ -464,6 +464,17 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'site_context',
 			),
+			'get-design-capabilities'   => array(
+				'label'       => 'Inspect design capabilities',
+				'description' => 'Read-only versioned inventory of registered core/TFV blocks, declared visual supports, editable attribute schemas and TFV design features. Metadata only: not proof of visual editor or frontend behaviour. Use before planning an adaptive component.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'scope' => array( 'type' => 'string', 'enum' => array( 'tfv', 'core', 'all' ), 'description' => 'Which registered blocks to inspect (default tfv).' ),
+					'block' => self::str( 'Optional exact registered block name, e.g. tfv/hero or core/group.' ),
+				),
+				'callback'    => 'design_capabilities',
+			),
 			'list-blocks'               => array(
 				'label'       => 'List TFV blocks and attributes',
 				'description' => 'Returns the attribute schema of all TFV blocks (or one block). All TFV blocks are server-rendered: they are stored as a block comment with JSON attributes only, so they can never become invalid in the editor.',
@@ -1236,6 +1247,16 @@ final class Abilities {
 	 * @param array $input Input.
 	 * @return array|\WP_Error
 	 */
+	/**
+	 * Metadata-only design capability snapshot.
+	 *
+	 * @param array $input Scope and optional block.
+	 * @return array|\\WP_Error
+	 */
+	private static function design_capabilities( $input ) {
+		return Design_Capabilities::inspect( $input );
+	}
+
 	private static function list_blocks( $input ) {
 		$schema = Blocks::schema();
 		if ( ! empty( $input['block'] ) ) {
