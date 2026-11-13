@@ -431,6 +431,7 @@
 	margin: 0;
 	box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55), 0 24px 60px rgba(0, 0, 0, 0.3);
 	background-color: var(--wp--preset--color--base, Canvas);
+	color: var(--wp--preset--color--contrast, CanvasText);
 }
 .tfv-overlay--drawer:is(.is-open, :target) {
 	inset: 0 0 0 auto;
@@ -522,6 +523,8 @@ body.has-tfv-overlay { overflow: hidden; }
 	.tfv-ticker.is-tfv-ticker-ready {
 		overflow: hidden;
 		flex-wrap: nowrap;
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 	}
 	.tfv-ticker__track {
 		display: flex;
