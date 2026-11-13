@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.9
+Stable tag: 0.11.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.10 =
+* Animation panel: Text effect. Headings and text appear word by word, letter by letter or like a typewriter when they come into view, with adjustable timing. Links and bold text keep working; with reduced motion or without JavaScript the text is shown as it is.
 
 = 0.11.9 =
 * Animation panel: Ticker. The blocks inside a Row or Group scroll endlessly (logo or text band) to the left or right, with speed and pause on hover. Copies for the seamless loop are hidden from screen readers and keyboard; with reduced motion or without JavaScript the blocks stay a normal row.

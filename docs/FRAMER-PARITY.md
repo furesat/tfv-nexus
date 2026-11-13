@@ -19,8 +19,8 @@ Rules
 | Scroll progress bar | `tfv/scroll-progress` block | done |
 | 3D tilt / depth | Hover tilt, `tfv/depth-scene` | done |
 | Ticker / marquee (logos, text, images, pause on hover, direction, speed) | Ticker: left/right, speed, pause on hover, on any Row or Group | **0.11.9** |
-| Text effects (appear by letter, word or line; typewriter) | – | next |
-| Number counter (count up in view) | – | open |
+| Text effects (appear by letter, word or line; typewriter) | Text effect: word by word, letter by letter, typewriter; timing (by line: open) | **0.11.10** |
+| Number counter (count up in view) | – | next |
 | Custom cursor, magnetic buttons | – | open |
 | Draggable / slideshow, carousel | Gallery slider | partly |
 | Mask / clip reveal | Entrance `reveal`, `wipe-left`, `wipe-right` | done |

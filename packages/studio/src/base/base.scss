@@ -417,6 +417,24 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
+	/* Text effects: split by animations.js; unsplit text is simply shown. */
+	.tfv-split__word { display: inline-block; white-space: nowrap; }
+	.is-tfv-text-ready .tfv-split__unit {
+		display: inline-block;
+		opacity: 0;
+		translate: 0 0.45em;
+		transition:
+			opacity var(--tfv-anim-duration, 700ms) var(--tfv-anim-ease, ease),
+			translate var(--tfv-anim-duration, 700ms) var(--tfv-anim-ease, ease);
+		transition-delay: calc(var(--tfv-anim-delay, 0ms) + var(--tfv-i, 0) * var(--tfv-text-stagger, 40ms));
+	}
+	.is-tfv-text-ready.tfv-text-typewriter .tfv-split__unit {
+		translate: none;
+		transition: opacity 1ms linear;
+		transition-delay: calc(var(--tfv-anim-delay, 0ms) + var(--tfv-i, 0) * var(--tfv-text-stagger, 40ms));
+	}
+	.is-tfv-text-in .tfv-split__unit { opacity: 1; translate: 0 0; }
+
 	/* Ticker: set up by animations.js; without it the children stay a row. */
 	.tfv-ticker.is-tfv-ticker-ready {
 		overflow: hidden;
