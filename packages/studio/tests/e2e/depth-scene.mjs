@@ -20,7 +20,8 @@ const check = ( ok, message ) => {
 if ( ! process.env.WP_PASS || ! process.env.WP_BASE_URL ) {
 	throw new Error( 'This staging-only test requires explicit WP_BASE_URL and WP_PASS.' );
 }
-if ( ! /localhost|127\.0\.0\.1|\.test(?:[:/]|$)|\.localhost(?:[:/]|$)/i.test( new URL( BASE ).hostname ) ) {
+const host = new URL( BASE ).hostname.toLowerCase();
+if ( host !== 'localhost' && host !== '127.0.0.1' && ! host.endsWith( '.test' ) && ! host.endsWith( '.localhost' ) ) {
 	throw new Error( 'Only explicit local/disposable staging hosts are permitted.' );
 }
 
@@ -87,7 +88,11 @@ try {
 	);
 
 	// Human-style editing through the Inspector sidebar.
-	await page.locator( '.components-panel__body-toggle', { hasText: 'Scene content' } ).first().click().catch( () => {} );
+	const contentPanel = page.locator( '.components-panel__body-toggle', { hasText: 'Scene content' } ).first();
+	await contentPanel.waitFor( { timeout: 15000 } );
+	if ( ( await contentPanel.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
+		await contentPanel.click();
+	}
 	const headlineControl = page.getByRole( 'textbox', { name: 'Headline' } ).first();
 	await headlineControl.waitFor( { timeout: 15000 } );
 	await headlineControl.fill( 'Edited in Gutenberg' );
