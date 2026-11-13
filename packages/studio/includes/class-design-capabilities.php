@@ -100,6 +100,7 @@ final class Design_Capabilities {
 				'counter'             => true,
 				'magnetic'            => '0-100',
 				'press_effects'       => Animations::PRESSES,
+				'overlay'             => array( 'center', 'drawer' ),
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

@@ -56,6 +56,7 @@ const DEFAULTS = {
 	loopStrength: 50,
 	magnetic: 0,
 	press: '',
+	overlay: '',
 	scrollFrom: { opacity: 0, scale: 0.9, y: 60, rotate: 0 },
 	scrollTo: { opacity: 1, scale: 1, y: 0, rotate: 0 },
 	counter: false,
@@ -264,6 +265,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.counter ||
 			anim.magnetic ||
 			anim.press ||
+			anim.overlay ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -279,6 +281,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.counter &&
 				! next.magnetic &&
 				! next.press &&
+				! next.overlay &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -684,6 +687,24 @@ const withAnimationPanel = createHigherOrderComponent(
 									__next40pxDefaultSize
 								/>
 							</>
+						) }
+						{ 'core/group' === props.name && (
+							<SelectControl
+								label={ __( 'Open as pop-up', 'tfv-dynamic-studio' ) }
+								help={ __(
+									'On the website this group stays hidden until a button or link pointing to #anchor is clicked (set the anchor under Advanced → HTML anchor). In the editor it stays visible so you can edit it.',
+									'tfv-dynamic-studio'
+								) }
+								value={ anim.overlay }
+								options={ [
+									{ label: __( 'No, show in the page', 'tfv-dynamic-studio' ), value: '' },
+									{ label: __( 'Pop-up in the centre', 'tfv-dynamic-studio' ), value: 'center' },
+									{ label: __( 'Panel from the side', 'tfv-dynamic-studio' ), value: 'drawer' },
+								] }
+								onChange={ ( overlay ) => update( { overlay } ) }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
 						) }
 						<SelectControl
 							label={ __( 'Press effect', 'tfv-dynamic-studio' ) }
