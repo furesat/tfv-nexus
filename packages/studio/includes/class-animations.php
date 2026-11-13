@@ -20,6 +20,7 @@ final class Animations {
 
 	const ENTRANCES      = array( 'fade', 'slide-up', 'slide-left', 'slide-right', 'slide-down', 'scale', 'reveal', 'blur-in', 'wipe-left', 'wipe-right', 'zoom-out', 'flip-up', 'rotate-in', 'bounce-soft' );
 	const HOVERS         = array( 'lift', 'scale', 'zoom', 'glow', 'float', 'tilt', 'brighten', 'desaturate', 'outline', 'image-pan' );
+	const LOOPS          = array( 'float', 'pulse', 'spin', 'wiggle', 'bounce' );
 	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic' );
 	const EASINGS        = array(
 		'smooth' => 'cubic-bezier(.22,.61,.36,1)',
@@ -95,13 +96,16 @@ final class Animations {
 			'blur'            => Render::int( isset( $raw['blur'] ) ? $raw['blur'] : 12, 0, 24, 12 ),
 			'hoverDuration'   => Render::int( isset( $raw['hoverDuration'] ) ? $raw['hoverDuration'] : 450, 100, 1500, 450 ),
 			'hoverStrength'   => Render::int( isset( $raw['hoverStrength'] ) ? $raw['hoverStrength'] : 50, 0, 100, 50 ),
+			'loop'            => isset( $raw['loop'] ) && in_array( $raw['loop'], self::LOOPS, true ) ? $raw['loop'] : '',
+			'loopDuration'    => Render::int( isset( $raw['loopDuration'] ) ? $raw['loopDuration'] : 3000, 600, 12000, 3000 ),
+			'loopStrength'    => Render::int( isset( $raw['loopStrength'] ) ? $raw['loopStrength'] : 50, 0, 100, 50 ),
 			'scrollEffect'    => isset( $raw['scrollEffect'] ) && in_array( $raw['scrollEffect'], self::SCROLL_EFFECTS, true ) ? $raw['scrollEffect'] : '',
 			'scrollIntensity' => Render::int( isset( $raw['scrollIntensity'] ) ? $raw['scrollIntensity'] : 60, 0, 100, 60 ),
 			'scrollStart'     => Render::int( isset( $raw['scrollStart'] ) ? $raw['scrollStart'] : 15, 0, 90, 15 ),
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -159,6 +163,16 @@ final class Animations {
 			$style   .= '--tfv-hover-ring:' . ( 1 + round( $strength * 0.04 ) ) . 'px;';
 			$style   .= '--tfv-hover-brightness:' . number_format( 1.02 + $strength * 0.0018, 3, '.', '' ) . ';';
 			$style   .= '--tfv-hover-gray:' . number_format( $strength / 100, 2, '.', '' ) . ';';
+		}
+		if ( '' !== $anim['loop'] ) {
+			// Loops animate the individual translate/scale/rotate properties,
+			// so they combine with hover effects, which use transform.
+			$tags->add_class( 'tfv-loop-' . $anim['loop'] );
+			$strength = $anim['loopStrength'];
+			$style   .= '--tfv-loop-duration:' . $anim['loopDuration'] . 'ms;';
+			$style   .= '--tfv-loop-y:' . ( 4 + round( $strength * 0.16 ) ) . 'px;';
+			$style   .= '--tfv-loop-scale:' . number_format( 1.01 + $strength * 0.0008, 3, '.', '' ) . ';';
+			$style   .= '--tfv-loop-rotate:' . number_format( 1 + $strength * 0.06, 2, '.', '' ) . 'deg;';
 		}
 		if ( '' !== $anim['scrollEffect'] ) {
 			$tags->set_attribute( 'data-tfv-scroll-effect', $anim['scrollEffect'] );

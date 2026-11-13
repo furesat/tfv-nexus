@@ -51,6 +51,9 @@ const DEFAULTS = {
 	blur: 12,
 	hoverDuration: 450,
 	hoverStrength: 50,
+	loop: '',
+	loopDuration: 3000,
+	loopStrength: 50,
 	scrollEffect: '',
 	scrollIntensity: 60,
 	scrollStart: 15,
@@ -238,6 +241,7 @@ const withAnimationPanel = createHigherOrderComponent(
 		const active = !! (
 			anim.entrance ||
 			anim.hover ||
+			anim.loop ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -247,6 +251,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			const isEmpty =
 				! next.entrance &&
 				! next.hover &&
+				! next.loop &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -651,6 +656,51 @@ const withAnimationPanel = createHigherOrderComponent(
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
 								/>
+							</>
+						) }
+						<SelectControl
+							label={ __( 'Loop effect', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'Plays continuously. Visitors who prefer reduced motion see the block still.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.loop }
+							options={ [
+								{ label: __( 'None', 'tfv-dynamic-studio' ), value: '' },
+								{ label: __( 'Float', 'tfv-dynamic-studio' ), value: 'float' },
+								{ label: __( 'Pulse', 'tfv-dynamic-studio' ), value: 'pulse' },
+								{ label: __( 'Spin', 'tfv-dynamic-studio' ), value: 'spin' },
+								{ label: __( 'Wiggle', 'tfv-dynamic-studio' ), value: 'wiggle' },
+								{ label: __( 'Bounce', 'tfv-dynamic-studio' ), value: 'bounce' },
+							] }
+							onChange={ ( loop ) => update( { loop } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
+						{ anim.loop && (
+							<>
+								<RangeControl
+									label={ __( 'Loop duration (ms)', 'tfv-dynamic-studio' ) }
+									value={ anim.loopDuration }
+									onChange={ ( loopDuration ) => update( { loopDuration } ) }
+									min={ 600 }
+									max={ 12000 }
+									step={ 100 }
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+								{ 'spin' !== anim.loop && (
+									<RangeControl
+										label={ __( 'Loop strength (%)', 'tfv-dynamic-studio' ) }
+										value={ anim.loopStrength }
+										onChange={ ( loopStrength ) => update( { loopStrength } ) }
+										min={ 0 }
+										max={ 100 }
+										step={ 5 }
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+									/>
+								) }
 							</>
 						) }
 						<RangeControl

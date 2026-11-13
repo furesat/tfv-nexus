@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.7
+Stable tag: 0.11.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.8 =
+* Animation panel: loop effects (float, pulse, spin, wiggle, bounce) with duration and strength, on any block. They combine with hover effects and stop for visitors who prefer reduced motion. First step of the Framer effects plan (docs/FRAMER-PARITY.md in the Nexus repository).
 
 = 0.11.7 =
 * New pattern "Tour – Details in tabs" (WordPress 7): programme, inclusions and prices in the core Tabs block, markup as the editor writes it. Registered only where core/tabs exists.
