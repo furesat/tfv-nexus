@@ -90,9 +90,11 @@ final class Design_Contract {
 	 * @return array
 	 */
 	public static function example() {
+		// A true 3D scene is not implemented, so the example proposes a new block. Its name must not be
+		// one that is registered: tfv/depth-scene is the real 2.5D block (see depth_scene_example()).
 		return array(
-			'id' => 'depth-scene',
-			'title' => 'Interactive depth scene',
+			'id' => 'scene-3d',
+			'title' => 'Interactive 3D scene',
 			'feature' => 'visual.3d-scene',
 			'scope' => 'all',
 			'fields' => array(
