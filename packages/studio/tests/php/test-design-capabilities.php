@@ -19,6 +19,7 @@ use TFV\Studio\Design_Capabilities;
 	T::same( 'declared_metadata_only', $report['blocks']['core/group']['editability_evidence'], 'metadata is not presented as proof of editability' );
 	T::same( false, $report['verification']['editor_tested'], 'editor test is explicitly not claimed' );
 	T::same( false, $report['verification']['frontend_tested'], 'frontend test is explicitly not claimed' );
+	T::ok( in_array( 'interaction.carousel', $report['design_requirement_features'], true ), 'AI can discover supported requirement names before planning' );
 	T::ok( in_array( 'desktop', $report['tfv_extensions']['responsive_devices'], true ), 'existing responsive devices are reused' );
 	T::ok( in_array( 'fade', $report['tfv_extensions']['entrance_effects'], true ), 'existing animation registry is reused' );
 
