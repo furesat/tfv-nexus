@@ -191,6 +191,7 @@ final class Editability {
 		foreach ( self::content_findings( $post->post_content, $styled ) as $finding ) {
 			$findings[] = array(
 				'severity' => $finding['severity'],
+				'code'     => $finding['code'],
 				'area'     => 'content',
 				'where'    => $where,
 				'post_id'  => (int) $post->ID,
@@ -221,6 +222,8 @@ final class Editability {
 			'shortcode' => 0,
 			'block_css' => 0,
 			'hex'       => 0,
+			'tpl_lock'  => 0,
+			'lock'      => 0,
 		);
 		self::walk( parse_blocks( $content ), $stats, $styled );
 		$out = array();
@@ -249,6 +252,12 @@ final class Editability {
 		}
 		if ( $stats['unknown'] ) {
 			$add( 'unknown_block', 'high', 'Blocks of inactive plugins: ' . implode( ', ', array_slice( array_unique( $stats['unknown'] ), 0, 5 ) ) . '. The editor shows them as unsupported.', 'Activate the plugin or replace these blocks.' );
+		}
+		if ( $stats['tpl_lock'] ) {
+			$add( 'locked_layout', 'medium', $stats['tpl_lock'] . ' block(s) with templateLock "all" or "insert": the customer cannot add, move or remove blocks inside and the editor has no switch to lift it.', 'Remove templateLock (update-block), or use set-customer-mode, whose lock the customer lifts with "Edit pattern".' );
+		}
+		if ( $stats['lock'] ) {
+			$add( 'locked_block', 'low', $stats['lock'] . ' block(s) locked against moving or removing. The customer can unlock them with the lock icon in the block toolbar, but may not know why they are locked.', 'Remove the lock (update-block lock:{}) unless the customer asked for it; then tell them about the lock icon.' );
 		}
 		if ( $stats['block_css'] ) {
 			$add( 'block_custom_css', 'medium', $stats['block_css'] . ' block(s) with per-block custom CSS: the look is hidden from the editor controls.', 'Use block supports (color, spacing, border, typography) or a saved block style.' );
@@ -331,6 +340,14 @@ final class Editability {
 			}
 			if ( in_array( $name, array( 'core/paragraph', 'core/shortcode' ), true ) && preg_match( '~\[[a-z_-]+[^\]]*\]~i', $html ) ) {
 				++$stats['shortcode'];
+			}
+			// "all"/"insert" locks have no switch in the editor; contentOnly
+			// is lifted with "Edit pattern", so it is not reported.
+			if ( isset( $attrs['templateLock'] ) && in_array( $attrs['templateLock'], array( 'all', 'insert' ), true ) ) {
+				++$stats['tpl_lock'];
+			}
+			if ( ! empty( $attrs['lock']['move'] ) || ! empty( $attrs['lock']['remove'] ) ) {
+				++$stats['lock'];
 			}
 			if ( ! empty( $block['innerBlocks'] ) ) {
 				self::walk( $block['innerBlocks'], $stats, $styled );

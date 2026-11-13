@@ -304,7 +304,8 @@ T::same( wp_strip_all_tags( do_blocks( $locked_src ) ), wp_strip_all_tags( do_bl
 T::ok( $roundtrip( $cm_page ), 'markup in customer mode round-trips' );
 $cm_again = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'content' ) );
 T::ok( is_array( $cm_again ) && false === $cm_again['changed'], 'locking twice changes nothing' );
-T::same( 100, \TFV\Studio\Editability::audit( array( 'post_id' => $cm_page ) )['score'], 'a page in customer mode still scores 100' );
+$cm_audit = \TFV\Studio\Editability::audit( array( 'post_id' => $cm_page ) );
+T::same( array( 'locked_layout' ), wp_list_pluck( $cm_audit['findings'], 'code' ), 'customer mode costs nothing; only the theme\'s own "all" lock is reported' );
 $cm_open = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'open' ) );
 T::same( 1, count( $cm_open['sections'] ), 'open removes the lock this tool set' );
 $cm_tree = $sections_of( $cm_page );
@@ -497,4 +498,11 @@ foreach ( $saved as $option => $value ) {
 		update_option( $option, $value );
 	}
 }
+	// Locks the editor cannot lift are reported; contentOnly is not.
+	$codes = static function ( $m ) { return wp_list_pluck( \TFV\Studio\Editability::content_findings( $m ), 'code' ); };
+	$inner = '<!-- wp:paragraph --><p>x</p><!-- /wp:paragraph -->';
+	T::ok( in_array( 'locked_layout', $codes( '<!-- wp:group {"templateLock":"all"} --><div class="wp-block-group">' . $inner . '</div><!-- /wp:group -->' ), true ), 'templateLock all is reported' );
+	T::ok( ! in_array( 'locked_layout', $codes( '<!-- wp:group {"templateLock":"contentOnly"} --><div class="wp-block-group">' . $inner . '</div><!-- /wp:group -->' ), true ), 'contentOnly lock is not reported' );
+	T::ok( in_array( 'locked_block', $codes( '<!-- wp:paragraph {"lock":{"move":true,"remove":true}} --><p>x</p><!-- /wp:paragraph -->' ), true ), 'block lock is reported' );
+	T::same( array(), $codes( '<!-- wp:paragraph {"lock":{"move":false,"remove":false}} --><p>x</p><!-- /wp:paragraph -->' ), 'an unlocked lock attribute is clean' );
 } )();
