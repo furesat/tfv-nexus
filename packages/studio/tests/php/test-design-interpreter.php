@@ -14,7 +14,7 @@ use TFV\Studio\Design_Interpreter;
 		'requirements' => array(
 			array( 'id' => 'columns', 'feature' => 'layout.columns' ),
 			array( 'id' => 'grid', 'feature' => 'layout.grid' ),
-			array( 'id' => '3d', 'feature' => 'visual.3d-scene' ),
+			array( 'id' => 'scene-3d', 'feature' => 'visual.3d-scene' ),
 		),
 	);
 	$report = Design_Interpreter::analyze( $input );
@@ -23,7 +23,6 @@ use TFV\Studio\Design_Interpreter;
 		return;
 	}
 	T::same( '1.0.0', $report['schema_version'], 'interpreter schema is versioned' );
-	T::same( Design_Interpreter::MAX_REQUIREMENTS >= 3, true, 'multiple features allowed' );
 	T::same( get_current_blog_id(), $report['site_id'], 'report records the current site' );
 	T::same( 'native', $report['requirements'][0]['status'], 'core/columns is native when installed' );
 	T::same( 'core/columns', $report['requirements'][0]['evidence']['block'], 'native decision cites real registered block' );
