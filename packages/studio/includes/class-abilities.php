@@ -1269,21 +1269,21 @@ final class Abilities {
 	}
 
 	/**
-	 * Metadata-only design capability snapshot.
-	 *
-	 * @param array $input Scope and optional block.
-	 * @return array|\WP_Error
-	 */
-	/**
 	 * Read-only deterministic design gap report.
 	 *
 	 * @param array $input Structured design requirements and optional scope.
-	 * @return array|\\WP_Error
+	 * @return array|\WP_Error
 	 */
 	private static function analyze_design_needs( $input ) {
 		return Design_Interpreter::analyze( $input );
 	}
 
+	/**
+	 * Metadata-only design capability snapshot.
+	 *
+	 * @param array $input Scope and optional block.
+	 * @return array|\WP_Error
+	 */
 	private static function design_capabilities( $input ) {
 		return Design_Capabilities::inspect( $input );
 	}
