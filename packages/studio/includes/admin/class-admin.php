@@ -712,6 +712,21 @@ final class Admin {
 		}
 		echo '</fieldset>';
 
+		echo '<h2>' . esc_html__( 'Page transitions', 'tfv-dynamic-studio' ) . '</h2><table class="form-table" role="presentation"><tbody>';
+		$transition = isset( $s['page_transition'] ) ? $s['page_transition'] : '';
+		echo '<tr><th scope="row"><label for="tfv-transition">' . esc_html__( 'Between pages', 'tfv-dynamic-studio' ) . '</label></th><td><select id="tfv-transition" name="' . esc_attr( $name ) . '[page_transition]">';
+		foreach ( array(
+			''      => __( 'None (normal page load)', 'tfv-dynamic-studio' ),
+			'fade'  => __( 'Fade', 'tfv-dynamic-studio' ),
+			'slide' => __( 'Slide up', 'tfv-dynamic-studio' ),
+			'zoom'  => __( 'Zoom', 'tfv-dynamic-studio' ),
+		) as $value => $label ) {
+			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( $transition, $value, false ), esc_html( $label ) );
+		}
+		echo '</select><p class="description">' . esc_html__( 'Smooth change between pages of this site in browsers that support view transitions; others load pages as usual. Off for visitors who prefer reduced motion.', 'tfv-dynamic-studio' ) . '</p></td></tr>';
+		printf( '<tr><th scope="row"><label for="tfv-transition-ms">%1$s</label></th><td><input id="tfv-transition-ms" type="number" min="150" max="1000" step="50" class="small-text" name="%2$s[page_transition_ms]" value="%3$d"> ms</td></tr>', esc_html__( 'Duration', 'tfv-dynamic-studio' ), esc_attr( $name ), (int) ( isset( $s['page_transition_ms'] ) ? $s['page_transition_ms'] : 350 ) );
+		echo '</tbody></table>';
+
 		submit_button();
 		echo '</form></div>';
 	}

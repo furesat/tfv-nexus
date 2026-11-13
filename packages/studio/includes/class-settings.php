@@ -40,6 +40,8 @@ final class Settings {
 			'animations_enabled' => true,
 			'audit_log'          => true,
 			'lock_patterns'      => false,
+			'page_transition'    => '',
+			'page_transition_ms' => 350,
 		);
 	}
 
@@ -109,6 +111,9 @@ final class Settings {
 		foreach ( array( 'append_details', 'animations_enabled', 'audit_log', 'lock_patterns' ) as $flag ) {
 			$out[ $flag ] = ! empty( $input[ $flag ] );
 		}
+
+		$out['page_transition']    = isset( $input['page_transition'] ) && in_array( $input['page_transition'], array( 'fade', 'slide', 'zoom' ), true ) ? $input['page_transition'] : '';
+		$out['page_transition_ms'] = isset( $input['page_transition_ms'] ) ? min( 1000, max( 150, (int) $input['page_transition_ms'] ) ) : 350;
 
 		return $out;
 	}
