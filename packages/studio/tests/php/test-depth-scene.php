@@ -96,17 +96,11 @@ use TFV\Studio\Editability;
 	T::same( 'tfv/depth-scene', $gap['requirements'][0]['evidence']['block'], 'depth-scene plan identifies its registered block' );
 	T::same( 'requires_custom_component', $gap['requirements'][1]['status'], 'CSS-based 2.5D effect never claims to be a true 3D scene' );
 
-	$contract = array(
-		'id'      => 'depth-scene',
-		'title'   => 'Depth Scene',
-		'feature' => 'visual.depth-scene',
-		'fields'  => array(
-			array( 'key' => 'headline', 'label' => 'Headline', 'type' => 'text' ),
-			array( 'key' => 'poster', 'label' => 'Image', 'type' => 'image' ),
-			array( 'key' => 'poster_alt', 'label' => 'Alternative text', 'type' => 'text' ),
-			array( 'key' => 'tilt', 'label' => 'Tilt', 'type' => 'range', 'min' => 0, 'max' => 100, 'default' => 20 ),
-			array( 'key' => 'motion_enabled', 'label' => 'Enable motion', 'type' => 'toggle', 'default' => false ),
-		),
+	$contract = Design_Contract::depth_scene_example();
+	T::same(
+		array( 'headline', 'poster', 'poster_alt', 'tilt', 'motion_enabled' ),
+		array_column( $contract['fields'], 'key' ),
+		'published component contract exactly mirrors the Gutenberg attributes'
 	);
 	$plan = Design_Contract::validate_and_plan( $contract );
 	T::same( true, $plan['valid'], 'existing block matches the saved editable field contract' );
