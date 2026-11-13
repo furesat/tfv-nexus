@@ -87,6 +87,7 @@ final class Design_Capabilities {
 			'block_count'    => count( $blocks ),
 			'origin_counts'  => $count,
 			'blocks'         => $blocks,
+			'design_requirement_features' => array_keys( Design_Interpreter::catalog() ),
 			'tfv_extensions' => array(
 				'design_tokens'       => Design_System::REQUIRED_TOKENS,
 				'responsive_devices' => Responsive::DEVICES,
