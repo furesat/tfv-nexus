@@ -464,6 +464,25 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'site_context',
 			),
+			'get-component-contract-schema' => array(
+				'label'       => 'Read editable component contract format',
+				'description' => 'Returns the safe, versioned schema and example for AI-proposed Gutenberg components. Only fields and controls, not executable code; no site writes.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'component_contract_schema',
+			),
+			'plan-adaptive-component' => array(
+				'label'       => 'Validate and plan an editable design component',
+				'description' => 'Read-only Design Forge stage 3. Validate an AI-proposed editable component contract against a whitelist; compare its feature with actually registered blocks; report a safe implementation plan and missing approvals. Never creates blocks, writes PHP/CSS/JS, or claims visual or editability validation.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'contract' => self::obj( 'Structured component contract; call get-component-contract-schema first. Unknown keys, executable source and raw HTML/CSS are rejected.' ),
+				),
+				'required'    => array( 'contract' ),
+				'callback'    => 'plan_adaptive_component',
+			),
 			'analyze-design-needs'      => array(
 				'label'       => 'Analyze design requirements against installed blocks',
 				'description' => 'Read-only Design Forge gap report. Submit a structured feature list interpreted from a reference image or design brief. Returns native/adaptive_candidate/requires_custom_component with registered metadata evidence and editable-design test requirements. It does NOT inspect pixels, write CSS, generate code or change site content.',
@@ -1274,6 +1293,34 @@ final class Abilities {
 	 * @param array $input Structured design requirements and optional scope.
 	 * @return array|\WP_Error
 	 */
+	/**
+	 * Return the versioned editable component format and a worked example.
+	 *
+	 * @param array $input Unused.
+	 * @return array
+	 */
+	private static function component_contract_schema( $input ) {
+		unset( $input );
+		return array(
+			'schema_version' => Design_Contract::VERSION,
+			'schema' => Design_Contract::schema(),
+			'field_types' => Design_Contract::field_types(),
+			'color_tokens' => Design_Contract::color_tokens(),
+			'example' => Design_Contract::example(),
+			'writes_performed' => false,
+		);
+	}
+
+	/**
+	 * Validate proposed controls and produce a read-only implementation plan.
+	 *
+	 * @param array $input Contract wrapper.
+	 * @return array
+	 */
+	private static function plan_adaptive_component( $input ) {
+		return Design_Contract::validate_and_plan( $input['contract'] );
+	}
+
 	private static function analyze_design_needs( $input ) {
 		return Design_Interpreter::analyze( $input );
 	}
