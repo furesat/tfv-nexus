@@ -55,6 +55,33 @@ use TFV\Studio\Editability;
 	T::contains( 'is-motion-enabled', $html, 'the motion opt-in survives serialization' );
 	T::lacks( '<img', $html, 'invalid media IDs do not render remote or malformed images' );
 
+	// An actual media attachment must render from its ID, never from a
+	// user-provided URL or raw image HTML.
+	$fixture = TFV_STUDIO_DIR . 'assets/demo/inselbucht.jpg';
+	T::ok( is_readable( $fixture ), 'image fixture is available for real Media Library test' );
+	if ( is_readable( $fixture ) ) {
+		$upload = wp_upload_bits( 'tfv-depth-test.jpg', null, file_get_contents( $fixture ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Disposable test fixture.
+		T::ok( empty( $upload['error'] ), 'image uploads into disposable WordPress media' );
+		if ( empty( $upload['error'] ) ) {
+			$attachment = wp_insert_attachment(
+				array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'TFV depth test image', 'post_status' => 'inherit' ),
+				$upload['file']
+			);
+			if ( ! is_wp_error( $attachment ) && $attachment ) {
+				$with_image = $attrs;
+				$with_image['poster'] = (int) $attachment;
+				$with_image['poster_alt'] = 'Alpine landscape';
+				$image_html = do_blocks( '<!-- wp:tfv/depth-scene ' . wp_json_encode( $with_image ) . ' /-->' );
+				T::contains( '<img', $image_html, 'attachment ID produces a genuine image' );
+				T::contains( 'alt="Alpine landscape"', $image_html, 'user-editable ALT is used in frontend image' );
+				T::same( array(), Editability::content_findings( '<!-- wp:tfv/depth-scene ' . wp_json_encode( $with_image ) . ' /-->' ), 'real ID plus ALT passes content editability audit' );
+				wp_delete_attachment( $attachment, true );
+			} else {
+				T::ok( false, 'fixture created an attachment in WordPress' );
+			}
+		}
+	}
+
 	$missing_alt = $attrs;
 	$missing_alt['poster'] = 42;
 	T::ok( in_array( 'missing_alt', wp_list_pluck( Editability::content_findings( '<!-- wp:tfv/depth-scene ' . wp_json_encode( $missing_alt ) . ' /-->' ), 'code' ), true ), 'quality engine finds missing editable poster alt text' );
