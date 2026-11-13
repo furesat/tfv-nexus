@@ -1242,21 +1242,21 @@ final class Abilities {
 	}
 
 	/**
-	 * Block schemas.
-	 *
-	 * @param array $input Input.
-	 * @return array|\WP_Error
-	 */
-	/**
 	 * Metadata-only design capability snapshot.
 	 *
 	 * @param array $input Scope and optional block.
-	 * @return array|\\WP_Error
+	 * @return array|\WP_Error
 	 */
 	private static function design_capabilities( $input ) {
 		return Design_Capabilities::inspect( $input );
 	}
 
+	/**
+	 * Block schemas.
+	 *
+	 * @param array $input Input.
+	 * @return array|\WP_Error
+	 */
 	private static function list_blocks( $input ) {
 		$schema = Blocks::schema();
 		if ( ! empty( $input['block'] ) ) {
