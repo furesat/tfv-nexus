@@ -57,6 +57,7 @@ const DEFAULTS = {
 	magnetic: 0,
 	press: '',
 	overlay: '',
+	flip: '',
 	scrollFrom: { opacity: 0, scale: 0.9, y: 60, rotate: 0 },
 	scrollTo: { opacity: 1, scale: 1, y: 0, rotate: 0 },
 	counter: false,
@@ -266,6 +267,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.magnetic ||
 			anim.press ||
 			anim.overlay ||
+			anim.flip ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -282,6 +284,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.magnetic &&
 				! next.press &&
 				! next.overlay &&
+				! next.flip &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -687,6 +690,24 @@ const withAnimationPanel = createHigherOrderComponent(
 									__next40pxDefaultSize
 								/>
 							</>
+						) }
+						{ 'core/group' === props.name && (
+							<SelectControl
+								label={ __( 'Flip card', 'tfv-dynamic-studio' ) }
+								help={ __(
+									'The first block inside is the front, the second the back. On the website the card turns over; in the editor both sides stay visible so you can edit them.',
+									'tfv-dynamic-studio'
+								) }
+								value={ anim.flip }
+								options={ [
+									{ label: __( 'Off', 'tfv-dynamic-studio' ), value: '' },
+									{ label: __( 'Turn on hover', 'tfv-dynamic-studio' ), value: 'hover' },
+									{ label: __( 'Turn on click or tap', 'tfv-dynamic-studio' ), value: 'click' },
+								] }
+								onChange={ ( flip ) => update( { flip } ) }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
 						) }
 						{ 'core/group' === props.name && (
 							<SelectControl
