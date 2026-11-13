@@ -1,6 +1,6 @@
 # TFV Nexus – Birleşik Plan
 
-Tarih: 2026-11-11 · Durum: **uygulanıyor** (Faz 1 `main`'de; 0.5.0 `main`'de; 0.6.0 – tek paket – bu dalda) · Dal: `claude/serene-cannon-vigem4`
+Tarih: 2026-11-12 · Durum: **uygulanıyor** (Studio 0.11.0: platform modülleri Studio'nun içinde; bu dalda)
 
 Bu belge yol haritasıdır. Hangi dış projenin hangi kodu alındığı, denetim sonucu ve durumu
 [`INTEGRATIONS.md`](INTEGRATIONS.md) dosyasında tutulur.
@@ -24,15 +24,11 @@ ChatGPT / Claude / diğer MCP istemcileri
             │  (tek bağlantı: mevcut Easy MCP AI uç noktası, OAuth ve token'lar aynen kalır)
    Easy MCP AI 2.4.x  ── değiştirilmeden kullanılır, wordpress.org'dan güncellenir
             │  herkese açık hook'lar + WordPress Abilities API
-   ┌────────┴──────────────────────────────────────────────┐
-   │ TFV Nexus (plugins/tfv-nexus) – modüller tek tek kapatılabilir │
-   │  • mcp-bridge        TFV yeteneklerini profil ile Easy MCP'ye açar │
-   │  • skills-bridge     TFV skill'lerini wp_get_skill ve MCP talimatlarına taşır │
-   │  • editability-guard Easy MCP'nin genel araçlarını da ana şarta bağlar │
-   │  • block-tree        Blok ağacı işlemleri (Block MCP kodundan) │
-   └────────┬──────────────────────────────────────────────┘
-   TFV Dynamic Studio (tasarım motoru, bloklar, desenler, tasarım sistemi, skill'ler, Network Manager)
-   TFV Guarded Files (yalnız staging; dosya değişikliği onay akışı)
+   TFV Dynamic Studio (packages/studio) – tek eklenti
+     • tasarım motoru: bloklar, desenler, tasarım sistemi, skill'ler, Network Manager
+     • platform modülleri (tek tek kapatılabilir):
+         mcp-bridge · skills-bridge · editability-guard · block-tree
+   TFV Guarded Files (ayrı eklenti, yalnız staging)
             │
    WordPress (tek site ve Multisite) + müşterinin düzenlediği Gutenberg içeriği
 ```
@@ -42,9 +38,8 @@ Kararlar:
 - **Easy MCP AI çatallanmaz.** Nexus yalnızca onun herkese açık hook'larını kullanır
   (`easy_mcp_ai_skills_directory`, `easy_mcp_ai_requires_approval`, `easy_mcp_ai_after_tool_call`,
   `easy_mcp_ai_enabled_abilities` seçeneği). Böylece mevcut bağlantılar bozulmaz ve Easy MCP güncellemeleri alınmaya devam eder.
-- **Studio ile çakışma yok.** Nexus, Studio'nun sınıflarını ve yeteneklerini çağırır; aynı işi ikinci kez yazmaz
-  (denetim = `TFV\Studio\Editability`, skill seçimi = `tfv-studio/select-skills`).
-- **Her modül kapatılabilir** (TFV Nexus ekranı; `tfv_nexus_modules` seçeneği). Bağımlılığı eksik modül kendini kapatır ve nedenini gösterir.
+- **Tek eklenti.** 0.6.0'a kadar platform modülleri ayrı bir eklentiydi (TFV Nexus). 0.11.0'da Studio'nun içine alındı: tek kural seti, tek güncelleme yolu, canlı sitede normal bir Studio güncellemesi. Yetenekler `tfv-studio/*` adıyla, Studio'nun kendi doğrulama, izin, denetim kaydı ve çoklu site altyapısından geçer.
+- **Her modül kapatılabilir** (TFV Studio → MCP & Guard; `tfv_studio_modules` seçeneği). Bağımlılığı eksik modül kendini kapatır ve nedenini gösterir.
 - **Dış kod** yalnızca lisans ve güvenlik denetiminden geçerse, atıfı korunarak alınır.
 - **Canlı siteye kurulum, PR açma ve merge yoktur**; bunlar ayrı ve açık talimat ister.
 
@@ -75,20 +70,23 @@ Kararlar:
 | Bölümlere List View adı (`name-sections`) | tamam (0.5.0) |
 | Kurulabilir ZIP derlemesi (`scripts/build-nexus-zip.sh`) | tamam (0.5.0) |
 | Desen oluşturma, kullanım analizi | sırada |
+| Deneme sitesinden çıkanlar: bölüm adlarının başlık değişince eskimesi; `apply_to_theme` için yetenek; kit görsellerinde eksik alt metnin denetimde raporlanması | sırada |
 | Müşteri modu: pattern overrides ve `contentOnly` ile düzen kilitli, içerik serbest; müşteri isterse kilidi açar | sırada – ürün kararı gerekir |
 | Denetime yeni kural: gerekçesiz kilitler | sırada |
 | WordPress 7.x çekirdek blokları (Breadcrumbs, Icon, Tabs) için dönüştürme | sırada |
 
-### Faz 3 – Tek paket (büyük kısmı tamam, 0.6.0)
+### Faz 3 – Tek eklenti (tamam, Studio 0.11.0)
 | İş | Durum |
 |---|---|
-| Tek ZIP: Nexus + içinde değiştirilmemiş Studio (`modules/studio/`), `scripts/build-nexus-zip.sh` ile | tamam |
-| Ayrı Studio etkinken paketli kopya yüklenmez; ayrı eklenti kapatılınca paketli kopya devralır, veri taşıma yok | tamam |
-| Studio 0.10.1: taşıyıcı eklentiyi tanır (yeni dil sitesinde etkinleştirme, ağ durumu), paketliyken silinirse ayarlar korunur | tamam (Studio reposunda ayrı dalda, merge bekliyor) |
-| Studio kaynak kodunun bu repoya taşınması (şimdilik `STUDIO_DIR` ile Studio reposundan derlenir) | sırada – karar gerekir |
-| Guarded Files'ın isteğe bağlı modül olarak pakete girmesi (varsayılan kapalı) | sırada |
+| Platform modülleri Studio'nun içine alındı; ayrı Nexus eklentisi ve "paketli Studio" yükleyicisi kaldırıldı | tamam |
+| Yetenekler `tfv-studio/*` altında, Studio'nun yetenek sisteminden geçiyor | tamam |
+| Tek ZIP: `scripts/build-zip.sh` → `tfv-dynamic-studio.zip` | tamam |
+| Deneme sitesinde Nexus paketinden birleşik Studio'ya geçiş | tamam (içerik ve tasarım aynı kaldı) |
+| İki kural setinin (yazmadan önceki kontrol ve denetim) tek kaynağa bağlanması | tamam |
+| Eski Studio üzerine yerinde güncelleme, Kadence Blocks etkinken (tek site ve Multisite) | tamam – ziyaretçi ve ayarlar açısından birebir aynı |
+| Guarded Files'ın isteğe bağlı modül olarak Studio'ya girmesi (varsayılan kapalı) | sırada |
 | Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | sırada |
-| Studio'nun tarayıcı testlerinin (e2e) paketli kopyaya karşı çalıştırılması | sırada |
+| Studio'nun tarayıcı testlerinin (e2e) tamamının çalıştırılması | sırada |
 
 ### Faz 4 – Site fabrikası
 - Tek akış: brif → sanat yönetimi → blueprint → Multisite'ta yeni site → sayfalar → denetim → teslim raporu

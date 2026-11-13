@@ -1,3 +1,5 @@
+> **2026-11-11:** the snapshot described below was split. The plugin is now active source under `packages/studio/`; `research/` stays under `sources/tfv-dynamic-studio/`. This file is kept as the record of the original import.
+
 # Repository migration: Studio PR #37 → TFV Nexus
 
 Source: private `furesat/tfv-dynamic-studio`, unmerged PR #37, frozen commit `dacc3ece16de344fe91baf8bae7867174e3c5a36`.

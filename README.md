@@ -2,47 +2,36 @@
 
 Independent AI/WordPress operations platform. **Development only: no merge, production activation or deployment.**
 
-## Migration status (2026-11-11)
+## Repository layout
 
-The frozen Studio PR #37 source snapshot has been **fully imported and locally verified on macOS** and pushed to this migration branch.
+| Path | What it is |
+|---|---|
+| `packages/studio/` | **The plugin**: TFV Dynamic Studio 0.11.0, the design engine with the platform modules built in (MCP bridge, skills bridge, editability guard, block tree tools). Its own rules: `packages/studio/AGENTS.md` |
+| `plugins/tfv-guarded-files/` | Guarded Files prototype (staging only), a separate plugin |
+| `scripts/build-zip.sh` | Builds the one installable ZIP, `tfv-dynamic-studio.zip` |
+| `sources/tfv-dynamic-studio/research/` | Reference material only (Easy MCP AI 2.4.1 upstream copy, agent skills) |
+| `docs/` | Plan, integration log, test reports |
 
-- Source repository: `furesat/tfv-dynamic-studio`, pinned commit `dacc3ece16de344fe91baf8bae7867174e3c5a36`.
-- Destination: `sources/tfv-dynamic-studio/`, **1,985 Git-tracked files**.
-- Exact source Git tree SHA: `6aadf3fbadbd2d054485483acc1305f12cd90900`.
-- Mac import output: `Verified 1985 Git-tracked files, exact tree SHA 6aadf3fbadbd2d054485483acc1305f12cd90900.`
-- Import commit pushed to migration branch: `ba16754`.
-- No source-repository mutation, merge or WordPress deployment was performed.
+One plugin, one MCP connection: Studio connects to the Easy MCP AI plugin already on the site through its public hooks; there is no second MCP server and no second TFV plugin. Until 0.6.0 the platform modules were a separate plugin, "TFV Nexus" (`plugins/tfv-nexus`); they were merged into Studio in 0.11.0. "Nexus" remains the name of this repository and of the project.
 
-To independently verify the pushed branch, run:
-
-```bash
-git fetch origin migration/complete-source-snapshot
-git rev-parse origin/migration/complete-source-snapshot:sources/tfv-dynamic-studio
-git ls-tree -r --name-only origin/migration/complete-source-snapshot:sources/tfv-dynamic-studio | wc -l
-```
-
-Expected: tree SHA `6aadf3fbadbd2d054485483acc1305f12cd90900`, file count `1985`.
-
-## TFV Nexus plugin (0.6.0, development)
-
-`plugins/tfv-nexus/` is the platform plugin. It connects TFV Dynamic Studio to the existing Easy MCP AI connection (no second MCP server) and adds an editability guard for every MCP write, a skills bridge and block tree editing ported from Block MCP. Each module can be switched off.
+The separate repository `furesat/tfv-dynamic-studio` keeps the older, stand-alone Studio and is not changed from here.
 
 - Plan: [docs/NEXUS-PLAN.md](docs/NEXUS-PLAN.md) · integration log: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)
-- Plugin documentation: [plugins/tfv-nexus/README.md](plugins/tfv-nexus/README.md)
-- Installable ZIP, one plugin for the whole platform: `STUDIO_DIR=/path/to/tfv-dynamic-studio bash scripts/build-nexus-zip.sh` writes `dist/tfv-nexus.zip` with TFV Dynamic Studio (0.10.1+) bundled; without `STUDIO_DIR` it builds Nexus alone. Staging only; Easy MCP AI must be on the site.
-- Test results: [0.6.0](docs/testing/2026-11-11-nexus-0.6.0/REPORT.md) · [0.5.0](docs/testing/2026-11-11-nexus-0.5.0/REPORT.md) · [0.4.0](docs/testing/2026-11-11-nexus-0.4.0/REPORT.md) · [0.3.0](docs/testing/2026-11-11-nexus-0.3.0/REPORT.md)
+- Platform modules: [packages/studio/docs/PLATFORM.md](packages/studio/docs/PLATFORM.md)
+- Installable ZIP: `bash scripts/build-zip.sh` writes `dist/tfv-dynamic-studio.zip`. On a site that already runs Studio this is a normal plugin update. Staging first.
+- Test results: [Studio 0.11.0](docs/testing/2026-11-12-studio-0.11.0/REPORT.md) · [hosted trial site](docs/testing/2026-11-11-nexus-0.6.0-trial-site/REPORT.md) · earlier Nexus reports under `docs/testing/`
 
 ## Guarded Files prototype
 
 TFV Guarded Files **v0.2** lives in `plugins/tfv-guarded-files/`. Targeted isolated and disposable WordPress Multisite tests have now been executed; see [recorded results](docs/testing/2026-11-11/REPORT.md). These do not establish production readiness. See the plugin README for fail-closed design and limitations.
 
-The frozen `sources/tfv-dynamic-studio/` snapshot (Studio 0.10.0) is a reference only, not active Nexus code; the suite ZIP is built from a Studio checkout (0.10.1+). Active code belongs under `plugins/` and future `packages/`.
+Active code lives under `plugins/` and `packages/`.
 
 Verified development results: PHP 7.4/8.3/8.5 isolated 61/61 each and syntax 6/6 each; WordPress 6.9.8 Multisite on PHP 7.4/8.3 59/59 each; Chrome approval workflow 9/9. Remote frozen subtree SHA/count independently matched. A lint-time file race was reproduced and fixed. [Evidence and limitations](docs/testing/2026-11-11/REPORT.md).
 
 ## Remaining release gates
 
-1. Validate upstream Easy MCP AI import/provenance/license; its top-level upstream directory is absent.
+1. Validate upstream Easy MCP AI import/provenance/license (the copy is under `sources/tfv-dynamic-studio/research/easy-mcp-ai/upstream/`).
 2. Repeat Multisite tests against deployment-equivalent MySQL/MariaDB, FPM/server and recovery infrastructure.
 3. Test Easy MCP transport and connection grants end to end.
 4. Independently review PR #2 before any merge.

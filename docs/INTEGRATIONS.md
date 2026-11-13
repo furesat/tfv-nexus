@@ -1,7 +1,7 @@
 # TFV Nexus – Entegrasyon kaydı
 
 Her dış proje için: ne bulundu, ne denetlendi, ne alındı, nerede duruyor. Plan: [`NEXUS-PLAN.md`](NEXUS-PLAN.md).
-Lisans atıfları: [`../plugins/tfv-nexus/THIRD-PARTY-NOTICES.md`](../plugins/tfv-nexus/THIRD-PARTY-NOTICES.md).
+Lisans atıfları: [`../packages/studio/THIRD-PARTY-NOTICES.md`](../packages/studio/THIRD-PARTY-NOTICES.md).
 
 Denetim ölçütleri: lisans GPL-2.0-or-later ile uyumlu mu · tehlikeli çağrı taraması (`eval`, kabuk, uzak istek, dosya yazma, ham SQL) ·
 bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve Multisite uyumu · TFV'de aynı işi yapan modül var mı.
@@ -11,7 +11,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | Proje | Sürüm / commit | Lisans | Karar | Durum |
 |---|---|---|---|---|
 | Easy MCP AI | 2.4.1 (wordpress.org) | GPL-2.0-or-later | MCP katmanı olarak **değiştirilmeden** kullanılır; herkese açık hook'larla bağlanılır | entegre, testli |
-| TFV Dynamic Studio | 0.10.1 | GPL-2.0-or-later | Tasarım motoru; ayrı eklenti olarak ya da Nexus ZIP'inin içinde paketli modül olarak çalışır | entegre, testli |
+| TFV Dynamic Studio | 0.11.0 | GPL-2.0-or-later | Tek eklenti: tasarım motoru ve platform modülleri | entegre, testli |
 | GravityKit **Block MCP** (WordPress eklentisi) | `174acf0`, 2026-11-08 | GPL-2.0-or-later (eklenti), MIT (TS sunucusu) | Blok ağacı motoru ve güvenlik denetimi **kod olarak alındı** | entegre, testli |
 | WordPress **MCP Adapter** | `40d60aa`, 2026-11-11 | GPL-2.0-or-later | Kod alınmadı; yetenekler onunla uyumlu işaretlenir (`meta.mcp.public`) | uyumluluk, Faz 3'te doğrulanacak |
 | WordPress **AI** eklentisi | `2b5d34f`, 2026-11-11 | GPL-2.0-or-later | Kapsayıcı etiketi fikri `name-sections` olarak uygulandı (kod alınmadı); alt metin üretimi sırada | kısmen, Faz 4 adayı |
@@ -20,12 +20,11 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | Automattic `wordpress-mcp` | arşivlendi | – | Alınmadı: yerini MCP Adapter aldı | reddedildi |
 | WP Navigator MCP | – | – | İncelenemedi: depo herkese açık klonlanamadı | açık |
 
-## TFV Dynamic Studio – paketli modül (0.6.0)
+## TFV Dynamic Studio – tek eklenti (0.11.0)
 
-- Paket ZIP'i Studio'yu `modules/studio/` altında **değiştirilmeden** taşır (Studio'nun kendi `bin/build-zip.mjs` dosya listesiyle aynı çalışma dosyaları; `uninstall.php` hariç, çünkü WordPress onu yalnız ana eklenti klasöründe çalıştırır).
-- Çakışma kuralı: sitede veya ağda ayrı bir TFV Dynamic Studio etkinse o çalışır, paketli kopya hiç yüklenmez. Aynı sınıf iki kez yüklenmez.
-- Studio tarafında gereken tek değişiklik 0.10.1'de: `Plugin::basename()` ve `TFV_STUDIO_HOST_PLUGIN` sabiti; `uninstall.php` paketli kopya çalışırken ayarları silmez.
-- Blok adları, seçenek adları, yazı tipleri ve yetenek adları aynıdır; içerik ve ayarlar için taşıma gerekmez.
+- Kaynak: bu repoda `packages/studio/`. Ayrı `furesat/tfv-dynamic-studio` reposu eski, bağımsız sürümü tutar ve buradan değiştirilmez.
+- 0.6.0'da Studio, Nexus ZIP'inin içinde paketli modül olarak taşınıyordu. 0.11.0'da tersine çevrildi: Nexus'un modülleri Studio'nun içine alındı (`includes/mcp`, `includes/guard`, `includes/tree`, `class-platform.php`, `class-modules.php`). Ayrı eklenti, paket yükleyicisi ve `TFV_STUDIO_HOST_PLUGIN` geçişi artık kullanılmıyor.
+- Blok adları, seçenek adları ve Studio'nun mevcut yetenek adları aynıdır; içerik ve ayarlar için taşıma gerekmez. Nexus döneminin yetenekleri `tfv-nexus/*` yerine `tfv-studio/*` adını aldı (Nexus hiçbir canlı siteye kurulmadığı için taşınacak ayar yok).
 
 ## Easy MCP AI 2.4.1 – tek MCP bağlantısı
 
@@ -57,9 +56,9 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 
 | Kaynak dosya | Nexus'taki yeri | Değişiklik |
 |---|---|---|
-| `includes/class-block-mutator.php` (883 satır) | `plugins/tfv-nexus/includes/blocks/class-block-mutator.php` | ad alanı, metin alanı, bağımlı sınıf tipleri, ref öznitelik adı, hata iletilerindeki ipucu, ayrıştırmanın `Block_Store` üzerinden yapılması |
-| `includes/class-block-safety.php` (135 satır) | `plugins/tfv-nexus/includes/blocks/class-block-safety.php` | ad alanı, metin alanı |
-| `Block_CRUD` / `Block_Writer` içinden küçük yöntemler (`reject_bound_write`, `sanitize_inner_html`, `apply_block_update_in_place`, `require_inner_html_for_source_bound_attrs`, `build_block_from_def`, `wrapper_inner_content`, `tree_depth`, `get_latest_revision_id`) | `plugins/tfv-nexus/includes/blocks/class-block-store.php` | Foundation'sız, düz WordPress üzerinde; "Ported" diye işaretli |
+| `includes/class-block-mutator.php` (883 satır) | `packages/studio/includes/tree/class-block-mutator.php` | ad alanı, metin alanı, bağımlı sınıf tipleri, ref öznitelik adı, hata iletilerindeki ipucu, ayrıştırmanın `Block_Store` üzerinden yapılması |
+| `includes/class-block-safety.php` (135 satır) | `packages/studio/includes/tree/class-block-safety.php` | ad alanı, metin alanı |
+| `Block_CRUD` / `Block_Writer` içinden küçük yöntemler (`reject_bound_write`, `sanitize_inner_html`, `apply_block_update_in_place`, `require_inner_html_for_source_bound_attrs`, `build_block_from_def`, `wrapper_inner_content`, `tree_depth`, `get_latest_revision_id`) | `packages/studio/includes/tree/class-block-store.php` | Foundation'sız, düz WordPress üzerinde; "Ported" diye işaretli |
 
 - TFV'ye özgü yazılanlar: `Block_Policy` (Block MCP'nin ayar ekranlı `Preferences` sınıfının yerine; Custom HTML ve Classic blokları reddeder), `Block_Store`'un kaydetme ve ayrıştırma kısmı (Studio'nun `get-page-outline` yol numaralandırmasıyla aynı).
 - Block MCP'den bilerek farklı olanlar:
