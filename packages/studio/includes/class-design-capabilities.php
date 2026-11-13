@@ -95,6 +95,7 @@ final class Design_Capabilities {
 				'hover_effects'       => Animations::HOVERS,
 				'scroll_effects'      => Animations::SCROLL_EFFECTS,
 				'loop_effects'        => Animations::LOOPS,
+				'ticker_directions'   => array( 'left', 'right' ),
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

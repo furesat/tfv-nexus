@@ -99,13 +99,16 @@ final class Animations {
 			'loop'            => isset( $raw['loop'] ) && in_array( $raw['loop'], self::LOOPS, true ) ? $raw['loop'] : '',
 			'loopDuration'    => Render::int( isset( $raw['loopDuration'] ) ? $raw['loopDuration'] : 3000, 600, 12000, 3000 ),
 			'loopStrength'    => Render::int( isset( $raw['loopStrength'] ) ? $raw['loopStrength'] : 50, 0, 100, 50 ),
+			'ticker'          => isset( $raw['ticker'] ) && in_array( $raw['ticker'], array( 'left', 'right' ), true ) ? $raw['ticker'] : '',
+			'tickerSpeed'     => Render::int( isset( $raw['tickerSpeed'] ) ? $raw['tickerSpeed'] : 60, 10, 300, 60 ),
+			'tickerPause'     => ! isset( $raw['tickerPause'] ) || (bool) $raw['tickerPause'],
 			'scrollEffect'    => isset( $raw['scrollEffect'] ) && in_array( $raw['scrollEffect'], self::SCROLL_EFFECTS, true ) ? $raw['scrollEffect'] : '',
 			'scrollIntensity' => Render::int( isset( $raw['scrollIntensity'] ) ? $raw['scrollIntensity'] : 60, 0, 100, 60 ),
 			'scrollStart'     => Render::int( isset( $raw['scrollStart'] ) ? $raw['scrollStart'] : 15, 0, 90, 15 ),
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -174,6 +177,15 @@ final class Animations {
 			$style   .= '--tfv-loop-scale:' . number_format( 1.01 + $strength * 0.0008, 3, '.', '' ) . ';';
 			$style   .= '--tfv-loop-rotate:' . number_format( 1 + $strength * 0.06, 2, '.', '' ) . 'deg;';
 		}
+		if ( '' !== $anim['ticker'] ) {
+			$tags->add_class( 'tfv-ticker' );
+			$tags->add_class( 'tfv-ticker--' . $anim['ticker'] );
+			if ( $anim['tickerPause'] ) {
+				$tags->add_class( 'tfv-ticker--pause' );
+			}
+			$tags->set_attribute( 'data-tfv-ticker', $anim['ticker'] );
+			$tags->set_attribute( 'data-tfv-ticker-speed', (string) $anim['tickerSpeed'] );
+		}
 		if ( '' !== $anim['scrollEffect'] ) {
 			$tags->set_attribute( 'data-tfv-scroll-effect', $anim['scrollEffect'] );
 			$tags->set_attribute( 'data-tfv-scroll-intensity', (string) $anim['scrollIntensity'] );
@@ -188,7 +200,7 @@ final class Animations {
 		}
 
 		wp_enqueue_style( 'tfv-studio-base' );
-		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
+		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
 			wp_enqueue_script( 'tfv-studio-animations' );
 		}
 

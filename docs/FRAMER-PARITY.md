@@ -18,7 +18,7 @@ Rules
 | Sticky | Core: Group → Position → Sticky | done (core) |
 | Scroll progress bar | `tfv/scroll-progress` block | done |
 | 3D tilt / depth | Hover tilt, `tfv/depth-scene` | done |
-| Ticker / marquee (logos, text, images, pause on hover, direction, speed) | – | next |
+| Ticker / marquee (logos, text, images, pause on hover, direction, speed) | Ticker: left/right, speed, pause on hover, on any Row or Group | **0.11.9** |
 | Text effects (appear by letter, word or line; typewriter) | – | next |
 | Number counter (count up in view) | – | open |
 | Custom cursor, magnetic buttons | – | open |
