@@ -564,8 +564,29 @@
 		} );
 	}
 
+	/* Flip card on click: Enter and Space flip it too. */
+	function initFlips() {
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-flip="click"]' ), function ( el ) {
+			function toggle( e ) {
+				if ( e.target.closest( 'a, button' ) ) {
+					return;
+				}
+				var on = el.classList.toggle( 'is-flipped' );
+				el.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+			}
+			el.addEventListener( 'click', toggle );
+			el.addEventListener( 'keydown', function ( e ) {
+				if ( 'Enter' === e.key || ' ' === e.key ) {
+					e.preventDefault();
+					toggle( e );
+				}
+			} );
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initFlips();
 		initOverlays();
 		initMagnetic();
 		initCursor();

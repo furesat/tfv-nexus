@@ -415,6 +415,42 @@
 	}
 }
 
+/* Flip card: the first inner block is the front, the second the back. Both
+   sides share one grid cell, so the card takes the taller side's height.
+   With reduced motion the sides swap without turning. */
+.tfv-flip {
+	display: grid;
+	perspective: 1200px;
+}
+.tfv-flip > * {
+	grid-area: 1 / 1;
+	margin: 0;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	transition: transform 0.7s cubic-bezier(.22, .61, .36, 1), opacity 0.3s ease;
+}
+.tfv-flip > :nth-child(2) { transform: rotateY(180deg); }
+.tfv-flip > :nth-child(n + 3) { display: none; }
+.tfv-flip--hover:is(:hover, :focus-within) > :first-child,
+.tfv-flip.is-flipped > :first-child { transform: rotateY(-180deg); }
+.tfv-flip--hover:is(:hover, :focus-within) > :nth-child(2),
+.tfv-flip.is-flipped > :nth-child(2) { transform: rotateY(0deg); }
+.tfv-flip--click { cursor: pointer; }
+.tfv-flip--click:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+	.tfv-flip > *,
+	.tfv-flip > :nth-child(2),
+	.tfv-flip--hover:is(:hover, :focus-within) > :first-child,
+	.tfv-flip.is-flipped > :first-child,
+	.tfv-flip--hover:is(:hover, :focus-within) > :nth-child(2),
+	.tfv-flip.is-flipped > :nth-child(2) { transition: opacity 0.2s ease; backface-visibility: visible; transform: none; }
+	.tfv-flip > :nth-child(2) { opacity: 0; }
+	.tfv-flip--hover:is(:hover, :focus-within) > :first-child,
+	.tfv-flip.is-flipped > :first-child { opacity: 0; }
+	.tfv-flip--hover:is(:hover, :focus-within) > :nth-child(2),
+	.tfv-flip.is-flipped > :nth-child(2) { opacity: 1; }
+}
+
 /* Overlay (pop-up): hidden until opened by a link to its anchor. Outside
    the motion query: it must work for everyone. */
 .tfv-overlay:not(.is-open):not(:target) {

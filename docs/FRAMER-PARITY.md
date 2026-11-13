@@ -26,6 +26,6 @@ Rules
 | Mask / clip reveal | Entrance `reveal`, `wipe-left`, `wipe-right` | done |
 | Page transitions | Settings → Page transitions: fade, slide up, zoom, duration (view transitions) | **0.12.0** |
 | Overlays / modals | Group → Open as pop-up (centre, side panel), opened by links to its anchor | **0.12.3** |
-| Variants (click to switch states) | Core Details, Accordion, Tabs | open |
+| Variants (click to switch states) | Flip card on hover or click (0.12.8); core Details, Accordion, Tabs | done for the common cases |
 
 Order: ticker → text effects → counter → page transitions → cursor and magnetic → press state and free scroll values → variants and overlays.
