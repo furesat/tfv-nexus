@@ -10,7 +10,7 @@ use TFV\Studio\Json_Schema;
 	$contract = Design_Contract::example();
 	$schema = Design_Contract::schema();
 	T::same( array(), Json_Schema::validate( $contract, $schema ), 'example matches editable component JSON schema' );
-	T::ok( ! isset( $schema['properties']['code'], $schema['properties']['html'], $schema['properties']['css'] ), 'executable payloads are absent from schema' );
+	T::same( array(), array_intersect( array( 'code', 'html', 'css', 'php', 'javascript' ), array_keys( $schema['properties'] ) ), 'executable payloads are absent from schema' );
 
 	$plan = Design_Contract::validate_and_plan( $contract );
 	T::same( true, $plan['valid'], 'editable contract is valid' );
@@ -23,6 +23,8 @@ use TFV\Studio\Json_Schema;
 	T::same( true, $plan['approval_required'], 'component needs review before implementation' );
 	T::same( false, $plan['writes_performed'], 'planning never writes to the site' );
 	T::same( 'inspector', $plan['editor_contract']['fields'][1]['editor_control'], 'image uses a proposed editor control' );
+	T::ok( in_array( 'customer_role_edit', $plan['verification_gates'], true ), 'component plan includes customer editor validation gate' );
+	T::ok( in_array( 'audit_editability_100', $plan['verification_gates'], true ), 'component plan includes editability audit gate' );
 
 	$core = $contract;
 	$core['id'] = 'columns-mosaic';
@@ -69,6 +71,19 @@ use TFV\Studio\Json_Schema;
 	$bad = $contract;
 	$bad['fields'][] = array( 'key' => 'target', 'label' => 'CTA', 'type' => 'link', 'default' => 'javascript:alert(1)' );
 	T::same( false, Design_Contract::validate_and_plan( $bad )['valid'], 'unsafe link default rejected' );
+
+	$good = $contract;
+	$good['fields'][] = array( 'key' => 'target', 'label' => 'CTA', 'type' => 'link', 'default' => '/tours/' );
+	$good['fields'][] = array( 'key' => 'brand', 'label' => 'Brand color', 'type' => 'token_color', 'default' => 'primary' );
+	$good['fields'][] = array( 'key' => 'variant', 'label' => 'Visual variant', 'type' => 'select', 'options' => array(
+		array( 'value' => 'light', 'label' => 'Light' ),
+		array( 'value' => 'dark', 'label' => 'Dark' ),
+	), 'default' => 'light' );
+	T::same( true, Design_Contract::validate_and_plan( $good )['valid'], 'safe link, token color and select controls are accepted' );
+
+	$bad = $contract;
+	$bad['fields'][] = array( 'key' => 'script', 'label' => 'Source code', 'type' => 'text' );
+	T::same( false, Design_Contract::validate_and_plan( $bad )['valid'], 'reserved executable field names rejected' );
 
 	$bad = $contract;
 	$bad['fields'][] = array( 'key' => 'surface', 'label' => 'Brand color', 'type' => 'token_color', 'default' => '#ff0000' );
