@@ -417,6 +417,38 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
+	/* Loop effects: run forever, combine with hover (separate properties). */
+	.tfv-loop-float { animation: tfv-loop-float var(--tfv-loop-duration, 3s) ease-in-out infinite; }
+	.tfv-loop-pulse { animation: tfv-loop-pulse var(--tfv-loop-duration, 3s) ease-in-out infinite; }
+	.tfv-loop-spin { animation: tfv-loop-spin var(--tfv-loop-duration, 3s) linear infinite; }
+	.tfv-loop-wiggle { animation: tfv-loop-wiggle var(--tfv-loop-duration, 3s) ease-in-out infinite; }
+	.tfv-loop-bounce { animation: tfv-loop-bounce var(--tfv-loop-duration, 3s) cubic-bezier(.28, .84, .42, 1) infinite; }
+
+	@keyframes tfv-loop-float {
+		0%, 100% { translate: 0 0; }
+		50% { translate: 0 calc(0px - var(--tfv-loop-y, 12px)); }
+	}
+
+	@keyframes tfv-loop-pulse {
+		0%, 100% { scale: 1; }
+		50% { scale: var(--tfv-loop-scale, 1.05); }
+	}
+
+	@keyframes tfv-loop-spin {
+		to { rotate: 360deg; }
+	}
+
+	@keyframes tfv-loop-wiggle {
+		0%, 100% { rotate: 0deg; }
+		25% { rotate: calc(0deg - var(--tfv-loop-rotate, 4deg)); }
+		75% { rotate: var(--tfv-loop-rotate, 4deg); }
+	}
+
+	@keyframes tfv-loop-bounce {
+		0%, 60%, 100% { translate: 0 0; }
+		30% { translate: 0 calc(0px - var(--tfv-loop-y, 12px) * 1.5); }
+	}
+
 	/* A failed or disabled JS runtime never leaves content invisible. */
 	.tfv-js [data-tfv-anim][data-tfv-trigger="scroll"]:not(.is-inview) {
 		opacity: 0;

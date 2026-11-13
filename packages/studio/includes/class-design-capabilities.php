@@ -94,6 +94,7 @@ final class Design_Capabilities {
 				'entrance_effects'    => Animations::ENTRANCES,
 				'hover_effects'       => Animations::HOVERS,
 				'scroll_effects'      => Animations::SCROLL_EFFECTS,
+				'loop_effects'        => Animations::LOOPS,
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(
