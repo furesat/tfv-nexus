@@ -725,6 +725,16 @@ final class Admin {
 		}
 		echo '</select><p class="description">' . esc_html__( 'Smooth change between pages of this site in browsers that support view transitions; others load pages as usual. Off for visitors who prefer reduced motion.', 'tfv-dynamic-studio' ) . '</p></td></tr>';
 		printf( '<tr><th scope="row"><label for="tfv-transition-ms">%1$s</label></th><td><input id="tfv-transition-ms" type="number" min="150" max="1000" step="50" class="small-text" name="%2$s[page_transition_ms]" value="%3$d"> ms</td></tr>', esc_html__( 'Duration', 'tfv-dynamic-studio' ), esc_attr( $name ), (int) ( isset( $s['page_transition_ms'] ) ? $s['page_transition_ms'] : 350 ) );
+		$cursor = isset( $s['cursor'] ) ? $s['cursor'] : '';
+		echo '<tr><th scope="row"><label for="tfv-cursor">' . esc_html__( 'Cursor', 'tfv-dynamic-studio' ) . '</label></th><td><select id="tfv-cursor" name="' . esc_attr( $name ) . '[cursor]">';
+		foreach ( array(
+			''     => __( 'Normal', 'tfv-dynamic-studio' ),
+			'dot'  => __( 'Dot that follows the pointer', 'tfv-dynamic-studio' ),
+			'ring' => __( 'Ring that follows the pointer', 'tfv-dynamic-studio' ),
+		) as $value => $label ) {
+			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( $cursor, $value, false ), esc_html( $label ) );
+		}
+		echo '</select><p class="description">' . esc_html__( 'Grows over links and buttons. Mouse and trackpad only; the normal pointer stays visible. Colour: the theme text colour.', 'tfv-dynamic-studio' ) . '</p></td></tr>';
 		echo '</tbody></table>';
 
 		submit_button();

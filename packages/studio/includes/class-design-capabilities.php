@@ -98,6 +98,7 @@ final class Design_Capabilities {
 				'ticker_directions'   => array( 'left', 'right' ),
 				'text_effects'        => Animations::TEXTS,
 				'counter'             => true,
+				'magnetic'            => '0-100',
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

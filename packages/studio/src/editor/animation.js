@@ -54,6 +54,7 @@ const DEFAULTS = {
 	loop: '',
 	loopDuration: 3000,
 	loopStrength: 50,
+	magnetic: 0,
 	counter: false,
 	counterDuration: 2000,
 	text: '',
@@ -252,6 +253,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.ticker ||
 			anim.text ||
 			anim.counter ||
+			anim.magnetic ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -265,6 +267,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.ticker &&
 				! next.text &&
 				! next.counter &&
+				! next.magnetic &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -671,6 +674,20 @@ const withAnimationPanel = createHigherOrderComponent(
 								/>
 							</>
 						) }
+						<RangeControl
+							label={ __( 'Magnetic (%)', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'The block leans toward the mouse pointer, e.g. a button. 0 is off.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.magnetic }
+							onChange={ ( magnetic ) => update( { magnetic } ) }
+							min={ 0 }
+							max={ 100 }
+							step={ 5 }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
 						<ToggleControl
 							label={ __( 'Count up numbers', 'tfv-dynamic-studio' ) }
 							help={ __(

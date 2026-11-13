@@ -35,6 +35,7 @@ final class Animations {
 	 */
 	public static function init() {
 		add_action( 'wp_head', array( __CLASS__, 'page_transition' ), 20 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'cursor' ), 20 );
 		add_filter( 'register_block_type_args', array( __CLASS__, 'add_attribute' ), 10, 1 );
 		add_filter( 'render_block', array( __CLASS__, 'render' ), 10, 2 );
 		add_action( 'init', array( __CLASS__, 'register_script' ), 9 );
@@ -105,6 +106,7 @@ final class Animations {
 			'textStagger'     => Render::int( isset( $raw['textStagger'] ) ? $raw['textStagger'] : 40, 10, 300, 40 ),
 			'counter'         => ! empty( $raw['counter'] ),
 			'counterDuration' => Render::int( isset( $raw['counterDuration'] ) ? $raw['counterDuration'] : 2000, 300, 6000, 2000 ),
+			'magnetic'        => Render::int( isset( $raw['magnetic'] ) ? $raw['magnetic'] : 0, 0, 100, 0 ),
 			'ticker'          => isset( $raw['ticker'] ) && in_array( $raw['ticker'], array( 'left', 'right' ), true ) ? $raw['ticker'] : '',
 			'tickerSpeed'     => Render::int( isset( $raw['tickerSpeed'] ) ? $raw['tickerSpeed'] : 60, 10, 300, 60 ),
 			'tickerPause'     => ! isset( $raw['tickerPause'] ) || (bool) $raw['tickerPause'],
@@ -114,7 +116,7 @@ final class Animations {
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -188,6 +190,10 @@ final class Animations {
 			$tags->add_class( 'tfv-text-' . $anim['text'] );
 			$style .= '--tfv-text-stagger:' . $anim['textStagger'] . 'ms;--tfv-anim-duration:' . $anim['duration'] . 'ms;--tfv-anim-delay:' . $anim['delay'] . 'ms;--tfv-anim-ease:' . self::EASINGS[ $anim['easing'] ] . ';';
 		}
+		if ( $anim['magnetic'] > 0 ) {
+			$tags->set_attribute( 'data-tfv-magnetic', (string) $anim['magnetic'] );
+			$tags->add_class( 'tfv-magnetic' );
+		}
 		if ( $anim['counter'] ) {
 			$tags->set_attribute( 'data-tfv-counter', (string) $anim['counterDuration'] );
 			$tags->add_class( 'tfv-counter' );
@@ -215,7 +221,7 @@ final class Animations {
 		}
 
 		wp_enqueue_style( 'tfv-studio-base' );
-		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
+		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['magnetic'] > 0 || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
 			wp_enqueue_script( 'tfv-studio-animations' );
 		}
 
@@ -242,5 +248,18 @@ final class Animations {
 			. '::view-transition-old(root){animation:tfv-vt-out ' . $ms . 'ms cubic-bezier(.4,0,.2,1) both}'
 			. '::view-transition-new(root){animation:tfv-vt-in ' . $ms . 'ms cubic-bezier(.22,.61,.36,1) both}'
 			. '@keyframes tfv-vt-out{to{' . $f[0] . '}}@keyframes tfv-vt-in{from{' . $f[1] . '}}}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed CSS from a whitelist and an integer.
+	}
+
+	/**
+	 * Custom cursor chosen in TFV Studio → Settings.
+	 */
+	public static function cursor() {
+		$type = Settings::get( 'cursor' );
+		if ( ! $type || ! Settings::get( 'animations_enabled' ) ) {
+			return;
+		}
+		wp_enqueue_style( 'tfv-studio-base' );
+		wp_enqueue_script( 'tfv-studio-animations' );
+		wp_add_inline_script( 'tfv-studio-animations', 'window.tfvCursor=' . wp_json_encode( $type ) . ';', 'before' );
 	}
 }
