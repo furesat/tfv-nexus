@@ -211,7 +211,7 @@ if ( $has_studio ) {
 if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ) ) {
 	$hero = $run( array( 'post_id' => $page, 'op' => 'insert-child', 'path' => '0', 'position' => 'end', 'block' => array( 'name' => 'tfv/hero', 'attributes' => array( 'heading' => 'From the platform' ) ) ) );
 	T::ok( is_array( $hero ), 'a TFV block is inserted with attributes only' );
-	T::ok( false !== strpos( get_post( $page )->post_content, '<!-- wp:tfv/hero {"heading":"From the platform"} /-->' ), 'the TFV block is stored self-closing' );
+	T::ok( (bool) preg_match( '~<!-- wp:tfv/hero \{"heading":"From the platform","metadata":\{"tfvRef":"r[0-9a-f]{8}"\}\} /-->~', get_post( $page )->post_content ), 'the TFV block is stored self-closing, with its ref' );
 	T::ok( $roundtrip( $page ), 'markup with the TFV block round-trips' );
 }
 $bound = T::page( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"x"}}}}} --><p>v</p><!-- /wp:paragraph -->' );

@@ -222,6 +222,7 @@ final class Riviera_Editorial {
 					'tfv/card',
 					array(
 						'imageUrl'   => self::image( 'sonnenuntergang' ),
+						'imageAlt'   => 'Sonnenuntergang über dem Meer an der Küste',
 						'title'      => 'Zimmer voller Licht',
 						'badge'      => 'KATEGORIE 01',
 						'text'       => 'Beschreibung und Originalfotos Ihrer Unterkunft hier einfügen.',
@@ -233,6 +234,7 @@ final class Riviera_Editorial {
 					'tfv/card',
 					array(
 						'imageUrl'   => self::image( 'inselbucht' ),
+						'imageAlt'   => 'Bucht mit türkisfarbenem Wasser vor einer Insel',
 						'title'      => 'Ein Rückzugsort für zwei',
 						'badge'      => 'KATEGORIE 02',
 						'text'       => 'Fläche, Ausstattung und echte Verfügbarkeit selbst ergänzen.',
@@ -264,6 +266,7 @@ final class Riviera_Editorial {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'altstadt-hafen' ),
+						'imageAlt' => 'Altstadt mit Hafen am Meer',
 						'badge'    => '01',
 						'title'    => 'Gassen & Geschichten',
 						'text'     => 'Orte entdecken, die Sie Gästen persönlich empfehlen.',
@@ -273,6 +276,7 @@ final class Riviera_Editorial {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'weinberge' ),
+						'imageAlt' => 'Weinberge in sanfter Hügellandschaft',
 						'badge'    => '02',
 						'title'    => 'Genuss mit Aussicht',
 						'text'     => 'Ihre kulinarischen Angebote und regionalen Partner ergänzen.',
@@ -282,6 +286,7 @@ final class Riviera_Editorial {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'adria-kuestenstrasse' ),
+						'imageAlt' => 'Küstenstraße entlang der Adria',
 						'badge'    => '03',
 						'title'    => 'Wege ans Wasser',
 						'text'     => 'Erlebnisse mit echten Informationen und Bildern präsentieren.',

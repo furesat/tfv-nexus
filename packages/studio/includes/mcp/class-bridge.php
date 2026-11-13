@@ -65,7 +65,7 @@ final class Bridge {
 		if ( ! $settings ) {
 			return $value;
 		}
-		$kept = array_values(
+		$kept    = array_values(
 			array_filter(
 				(array) $value,
 				static function ( $name ) {

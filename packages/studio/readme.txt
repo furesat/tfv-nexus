@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.6
+Stable tag: 0.12.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.7 =
+* Every demo image in the library patterns and site kits has German alt text.
+* Code style: the whole plugin passes PHPCS again.
+* Tests updated for the new behaviour (custom scroll values, core Accordion conversion, block refs).
 
 = 0.12.6 =
 * Pop-up: headings inside take the pop-up's text colour too.

@@ -79,6 +79,7 @@ $tfv_patterns['hero-centered'] = array(
 				),
 			),
 			'imageUrl'       => $tfv_img( 'alpen-chalet' ),
+			'imageAlt'       => 'Chalet in alpiner Landschaft',
 			'height'         => 'large',
 			'contentAlign'   => 'center',
 			'verticalAlign'  => 'center',
@@ -252,6 +253,7 @@ $tfv_patterns['experiences-overlay'] = array(
 				'tfv/card',
 				array(
 					'imageUrl' => $tfv_img( 'weinberge' ),
+					'imageAlt' => 'Weinberge in sanfter Hügellandschaft',
 					'badge'    => 'Genuss',
 					'title'    => 'Erlebnis eins',
 					'text'     => 'Kurze Beschreibung dieses Erlebnisses.',
@@ -261,6 +263,7 @@ $tfv_patterns['experiences-overlay'] = array(
 				'tfv/card',
 				array(
 					'imageUrl' => $tfv_img( 'inselbucht' ),
+					'imageAlt' => 'Bucht mit türkisfarbenem Wasser vor einer Insel',
 					'badge'    => 'Natur',
 					'title'    => 'Erlebnis zwei',
 					'text'     => 'Kurze Beschreibung dieses Erlebnisses.',
@@ -270,6 +273,7 @@ $tfv_patterns['experiences-overlay'] = array(
 				'tfv/card',
 				array(
 					'imageUrl' => $tfv_img( 'wasserfaelle' ),
+					'imageAlt' => 'Wasserfälle im grünen Wald',
 					'badge'    => 'Kultur',
 					'title'    => 'Erlebnis drei',
 					'text'     => 'Kurze Beschreibung dieses Erlebnisses.',
@@ -322,6 +326,7 @@ $tfv_patterns['tours-manual'] = array(
 				'tfv/card',
 				array(
 					'imageUrl'   => $tfv_img( 'adria-kuestenstrasse' ),
+					'imageAlt'   => 'Küstenstraße entlang der Adria',
 					'badge'      => 'Küste',
 					'title'      => 'Tour eins',
 					'text'       => 'Kurze Beschreibung der Route und ihrer Höhepunkte.',
@@ -334,6 +339,7 @@ $tfv_patterns['tours-manual'] = array(
 				'tfv/card',
 				array(
 					'imageUrl'   => $tfv_img( 'bergpass' ),
+					'imageAlt'   => 'Kurvige Passstraße in den Bergen',
 					'badge'      => 'Berge',
 					'title'      => 'Tour zwei',
 					'text'       => 'Kurze Beschreibung der Route und ihrer Höhepunkte.',
@@ -346,6 +352,7 @@ $tfv_patterns['tours-manual'] = array(
 				'tfv/card',
 				array(
 					'imageUrl'   => $tfv_img( 'inselbucht' ),
+					'imageAlt'   => 'Bucht mit türkisfarbenem Wasser vor einer Insel',
 					'badge'      => 'Inseln',
 					'title'      => 'Tour drei',
 					'text'       => 'Kurze Beschreibung der Route und ihrer Höhepunkte.',
@@ -656,10 +663,10 @@ $tfv_patterns['faq-accordion'] = array(
 // WordPress 7: tour details as core Tabs. The customer renames a tab in its
 // panel's settings and adds tabs with the inserter; no TFV block needed.
 if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/tabs' ) ) {
-	$tfv_tab = static function ( $label, $content ) {
+	$tfv_tab     = static function ( $label, $content ) {
 		return M::block( 'tab-panel', array( 'label' => $label ), '<section role="tabpanel" tabindex="0" class="wp-block-tab-panel">' . $content . '</section>' );
 	};
-	$tfv_tabs = array(
+	$tfv_tabs    = array(
 		'Programm'   => M::paragraph( '<strong>Tag 1</strong> – Ankunft und Begrüßung am Abend.' ) . "\n\n" . M::paragraph( '<strong>Tag 2</strong> – Geführte Tour zu den Höhepunkten der Region.' ) . "\n\n" . M::paragraph( '<strong>Tag 3</strong> – Freier Vormittag, Rückreise am Nachmittag.' ),
 		'Leistungen' => M::bullets( array( 'Zwei Übernachtungen mit Frühstück', 'Geführte Tour mit örtlicher Begleitung', 'Transfers vor Ort' ) ),
 		'Preise'     => M::paragraph( 'Ab <strong>Ihr Preis</strong> pro Person im Doppelzimmer.' ) . "\n\n" . M::paragraph( 'Einzelzimmer und Termine auf Anfrage.' ),
@@ -749,6 +756,7 @@ $tfv_patterns['cta-banner'] = array(
 				),
 			),
 			'imageUrl'       => $tfv_img( 'bergpass' ),
+			'imageAlt'       => 'Kurvige Passstraße in den Bergen',
 			'height'         => 'medium',
 			'contentAlign'   => 'center',
 			'verticalAlign'  => 'center',

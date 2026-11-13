@@ -253,8 +253,8 @@ final class Page_Tools {
 				$blocks[ $index ],
 				array(
 					'metadata' => array(
-						'name'              => $unique,
-						self::AUTO_NAME_KEY => $unique,
+						'name'               => $unique,
+						self::AUTO_NAME_KEY  => $unique,
 						Block_Store::REF_KEY => empty( $block['attrs']['metadata'][ Block_Store::REF_KEY ] ) ? Block_Store::new_ref() : $block['attrs']['metadata'][ Block_Store::REF_KEY ],
 					),
 				),
@@ -340,7 +340,14 @@ final class Page_Tools {
 		$content  = serialize_blocks( $blocks );
 		$findings = Content_Lint::scan( $content );
 		if ( Content_Lint::blocking( $findings ) ) {
-			return new \WP_Error( 'tfv_studio_not_editable', __( 'This pattern contains content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-dynamic-studio' ), array( 'status' => 422, 'findings' => $findings ) );
+			return new \WP_Error(
+				'tfv_studio_not_editable',
+				__( 'This pattern contains content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-dynamic-studio' ),
+				array(
+					'status'   => 422,
+					'findings' => $findings,
+				)
+			);
 		}
 		$response = array(
 			'summary'  => ( $dry_run ? 'Would save ' : 'Saved ' ) . ( $synced ? 'synced' : 'unsynced' ) . ' pattern "' . $title . '" (' . count( $blocks ) . ' top-level block(s)).',

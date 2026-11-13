@@ -270,11 +270,11 @@ final class Core_Converter {
 			if ( 'tfv/accordion-item' !== $item['blockName'] ) {
 				continue;
 			}
-			$open  = ! empty( $item['attrs']['open'] );
-			$attrs = $open ? array( 'openByDefault' => true ) : array();
-			$inner = serialize_blocks( self::convert( $item['innerBlocks'], $report ) );
-			$head  = M::block( 'accordion-heading', $attrs, '<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">' . self::text( isset( $item['attrs']['title'] ) ? $item['attrs']['title'] : '' ) . '</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>' );
-			$panel = M::block( 'accordion-panel', array(), '<div role="region" class="wp-block-accordion-panel">' . $inner . '</div>' );
+			$open   = ! empty( $item['attrs']['open'] );
+			$attrs  = $open ? array( 'openByDefault' => true ) : array();
+			$inner  = serialize_blocks( self::convert( $item['innerBlocks'], $report ) );
+			$head   = M::block( 'accordion-heading', $attrs, '<h3 class="wp-block-accordion-heading has-icon has-icon-right"><button type="button" class="wp-block-accordion-heading__toggle"><span class="wp-block-accordion-heading__toggle-title">' . self::text( isset( $item['attrs']['title'] ) ? $item['attrs']['title'] : '' ) . '</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>' );
+			$panel  = M::block( 'accordion-panel', array(), '<div role="region" class="wp-block-accordion-panel">' . $inner . '</div>' );
 			$items .= M::block( 'accordion-item', $attrs, '<div class="wp-block-accordion-item' . ( $open ? ' is-open' : '' ) . '">' . $head . $panel . '</div>' );
 		}
 		return M::block( 'accordion', array(), '<div role="group" class="wp-block-accordion">' . $items . '</div>' );

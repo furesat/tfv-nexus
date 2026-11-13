@@ -78,7 +78,7 @@ T::lacks( 'transform:scale(100)', $invalid, 'malformed entrance cannot inject st
 T::lacks( 'color:red', $invalid, 'malformed hover cannot inject style' );
 
 /* Scroll-driven effects inspired by Framer, with bounded metadata. */
-T::same( 5, count( Animations::SCROLL_EFFECTS ), 'five scroll transform presets are available' );
+T::same( 6, count( Animations::SCROLL_EFFECTS ), 'five scroll transform presets and custom values are available' );
 foreach ( Animations::SCROLL_EFFECTS as $effect ) {
 	$anim = Animations::normalize( array( 'scrollEffect' => $effect ) );
 	T::same( $effect, $anim['scrollEffect'], 'scroll preset ' . $effect . ' is accepted' );

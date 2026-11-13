@@ -239,6 +239,7 @@ final class Alpine_Atelier {
 					'tfv/card',
 					array(
 						'imageUrl'   => self::image( 'alpen-chalet' ),
+						'imageAlt'   => 'Chalet in alpiner Landschaft',
 						'title'      => 'Zimmer mit Aussicht',
 						'badge'      => 'KATEGORIE 01',
 						'text'       => 'Ergänzen Sie Größe, Ausstattung und Zimmerdetails.',
@@ -250,6 +251,7 @@ final class Alpine_Atelier {
 					'tfv/card',
 					array(
 						'imageUrl'   => self::image( 'bergpass' ),
+						'imageAlt'   => 'Kurvige Passstraße in den Bergen',
 						'title'      => 'Suite für freie Tage',
 						'badge'      => 'KATEGORIE 02',
 						'text'       => 'Ergänzen Sie die echten Merkmale dieser Kategorie.',
@@ -281,6 +283,7 @@ final class Alpine_Atelier {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'bergpass' ),
+						'imageAlt' => 'Kurvige Passstraße in den Bergen',
 						'badge'    => '01',
 						'title'    => 'Bergluft',
 						'text'     => 'Wege und Ausflüge aus Ihrer Region ergänzen.',
@@ -290,6 +293,7 @@ final class Alpine_Atelier {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'wasserfaelle' ),
+						'imageAlt' => 'Wasserfälle im grünen Wald',
 						'badge'    => '02',
 						'title'    => 'Naturzeit',
 						'text'     => 'Ein besonderes Erlebnis Ihres Hauses beschreiben.',
@@ -299,6 +303,7 @@ final class Alpine_Atelier {
 					'tfv/card',
 					array(
 						'imageUrl' => self::image( 'alpen-chalet' ),
+						'imageAlt' => 'Chalet in alpiner Landschaft',
 						'badge'    => '03',
 						'title'    => 'Zur Ruhe kommen',
 						'text'     => 'Ein Angebot oder einen Lieblingsplatz vorstellen.',

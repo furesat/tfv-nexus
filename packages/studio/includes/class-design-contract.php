@@ -44,43 +44,90 @@ final class Design_Contract {
 	 * @return array JSON Schema.
 	 */
 	public static function schema() {
-		$label = array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 120 );
+		$label  = array(
+			'type'      => 'string',
+			'minLength' => 1,
+			'maxLength' => 120,
+		);
 		$choice = array(
 			'type'                 => 'object',
 			'properties'           => array(
-				'value' => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_-]{0,47}$' ),
-				'label' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 80 ),
+				'value' => array(
+					'type'    => 'string',
+					'pattern' => '^[a-z][a-z0-9_-]{0,47}$',
+				),
+				'label' => array(
+					'type'      => 'string',
+					'minLength' => 1,
+					'maxLength' => 80,
+				),
 			),
 			'required'             => array( 'value', 'label' ),
 			'additionalProperties' => false,
 		);
-		$field = array(
+		$field  = array(
 			'type'                 => 'object',
 			'properties'           => array(
-				'key'     => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9_]{0,43}$' ),
+				'key'     => array(
+					'type'    => 'string',
+					'pattern' => '^[a-z][a-z0-9_]{0,43}$',
+				),
 				'label'   => $label,
-				'type'    => array( 'type' => 'string', 'enum' => self::field_types() ),
+				'type'    => array(
+					'type' => 'string',
+					'enum' => self::field_types(),
+				),
 				'default' => array( 'description' => 'Optional type-specific scalar default; images use media-library attachment IDs.' ),
-				'min'     => array( 'type' => 'number', 'minimum' => -1000, 'maximum' => 1000 ),
-				'max'     => array( 'type' => 'number', 'minimum' => -1000, 'maximum' => 1000 ),
-				'options' => array( 'type' => 'array', 'minItems' => 2, 'maxItems' => 12, 'items' => $choice ),
+				'min'     => array(
+					'type'    => 'number',
+					'minimum' => -1000,
+					'maximum' => 1000,
+				),
+				'max'     => array(
+					'type'    => 'number',
+					'minimum' => -1000,
+					'maximum' => 1000,
+				),
+				'options' => array(
+					'type'     => 'array',
+					'minItems' => 2,
+					'maxItems' => 12,
+					'items'    => $choice,
+				),
 			),
 			'required'             => array( 'key', 'label', 'type' ),
 			'additionalProperties' => false,
 		);
 		return array(
-			'$schema'             => 'https://json-schema.org/draft/2020-12/schema',
-			'type'                => 'object',
-			'properties'          => array(
-				'id'      => array( 'type' => 'string', 'pattern' => '^[a-z][a-z0-9-]{0,47}$' ),
+			'$schema'              => 'https://json-schema.org/draft/2020-12/schema',
+			'type'                 => 'object',
+			'properties'           => array(
+				'id'      => array(
+					'type'    => 'string',
+					'pattern' => '^[a-z][a-z0-9-]{0,47}$',
+				),
 				'title'   => $label,
-				'feature' => array( 'type' => 'string', 'enum' => array_keys( Design_Interpreter::catalog() ) ),
-				'value'   => array( 'type' => 'string', 'maxLength' => 64 ),
-				'scope'   => array( 'type' => 'string', 'enum' => array( 'all', 'core', 'tfv' ) ),
-				'fields'  => array( 'type' => 'array', 'minItems' => 1, 'maxItems' => self::MAX_FIELDS, 'items' => $field ),
+				'feature' => array(
+					'type' => 'string',
+					'enum' => array_keys( Design_Interpreter::catalog() ),
+				),
+				'value'   => array(
+					'type'      => 'string',
+					'maxLength' => 64,
+				),
+				'scope'   => array(
+					'type' => 'string',
+					'enum' => array( 'all', 'core', 'tfv' ),
+				),
+				'fields'  => array(
+					'type'     => 'array',
+					'minItems' => 1,
+					'maxItems' => self::MAX_FIELDS,
+					'items'    => $field,
+				),
 			),
-			'required'            => array( 'id', 'title', 'feature', 'fields' ),
-			'additionalProperties'=> false,
+			'required'             => array( 'id', 'title', 'feature', 'fields' ),
+			'additionalProperties' => false,
 		);
 	}
 
@@ -93,16 +140,41 @@ final class Design_Contract {
 		// A true 3D scene is not implemented, so the example proposes a new block. Its name must not be
 		// one that is registered: tfv/depth-scene is the real 2.5D block (see depth_scene_example()).
 		return array(
-			'id' => 'scene-3d',
-			'title' => 'Interactive 3D scene',
+			'id'      => 'scene-3d',
+			'title'   => 'Interactive 3D scene',
 			'feature' => 'visual.3d-scene',
-			'scope' => 'all',
-			'fields' => array(
-				array( 'key' => 'headline', 'label' => 'Heading', 'type' => 'text', 'default' => 'Explore' ),
-				array( 'key' => 'poster', 'label' => 'Fallback image', 'type' => 'image' ),
-				array( 'key' => 'poster_alt', 'label' => 'Image alternative text', 'type' => 'text' ),
-				array( 'key' => 'tilt', 'label' => 'Tilt strength', 'type' => 'range', 'min' => 0, 'max' => 100, 'default' => 20 ),
-				array( 'key' => 'motion_enabled', 'label' => 'Enable motion', 'type' => 'toggle', 'default' => false ),
+			'scope'   => 'all',
+			'fields'  => array(
+				array(
+					'key'     => 'headline',
+					'label'   => 'Heading',
+					'type'    => 'text',
+					'default' => 'Explore',
+				),
+				array(
+					'key'   => 'poster',
+					'label' => 'Fallback image',
+					'type'  => 'image',
+				),
+				array(
+					'key'   => 'poster_alt',
+					'label' => 'Image alternative text',
+					'type'  => 'text',
+				),
+				array(
+					'key'     => 'tilt',
+					'label'   => 'Tilt strength',
+					'type'    => 'range',
+					'min'     => 0,
+					'max'     => 100,
+					'default' => 20,
+				),
+				array(
+					'key'     => 'motion_enabled',
+					'label'   => 'Enable motion',
+					'type'    => 'toggle',
+					'default' => false,
+				),
 			),
 		);
 	}
@@ -119,11 +191,35 @@ final class Design_Contract {
 			'feature' => 'visual.depth-scene',
 			'scope'   => 'tfv',
 			'fields'  => array(
-				array( 'key' => 'headline', 'label' => 'Headline', 'type' => 'text' ),
-				array( 'key' => 'poster', 'label' => 'Media Library image', 'type' => 'image' ),
-				array( 'key' => 'poster_alt', 'label' => 'Alternative text', 'type' => 'text' ),
-				array( 'key' => 'tilt', 'label' => 'Tilt intensity', 'type' => 'range', 'min' => 0, 'max' => 100, 'default' => 20 ),
-				array( 'key' => 'motion_enabled', 'label' => 'Enable motion', 'type' => 'toggle', 'default' => false ),
+				array(
+					'key'   => 'headline',
+					'label' => 'Headline',
+					'type'  => 'text',
+				),
+				array(
+					'key'   => 'poster',
+					'label' => 'Media Library image',
+					'type'  => 'image',
+				),
+				array(
+					'key'   => 'poster_alt',
+					'label' => 'Alternative text',
+					'type'  => 'text',
+				),
+				array(
+					'key'     => 'tilt',
+					'label'   => 'Tilt intensity',
+					'type'    => 'range',
+					'min'     => 0,
+					'max'     => 100,
+					'default' => 20,
+				),
+				array(
+					'key'     => 'motion_enabled',
+					'label'   => 'Enable motion',
+					'type'    => 'toggle',
+					'default' => false,
+				),
 			),
 		);
 	}
@@ -165,9 +261,9 @@ final class Design_Contract {
 	 */
 	private static function field_errors( $fields ) {
 		$errors = array();
-		$seen = array();
+		$seen   = array();
 		foreach ( $fields as $i => $field ) {
-			$key = $field['key'];
+			$key  = $field['key'];
 			$type = $field['type'];
 			if ( isset( $seen[ $key ] ) ) {
 				$errors[] = 'fields[' . $i . '].key duplicates ' . $key;
@@ -179,7 +275,7 @@ final class Design_Contract {
 			if ( ! self::plain( $field['label'] ) ) {
 				$errors[] = 'fields[' . $i . '].label must be plain text';
 			}
-			$range = 'range' === $type;
+			$range  = 'range' === $type;
 			$select = 'select' === $type;
 			if ( $range ) {
 				if ( ! isset( $field['min'], $field['max'] ) || $field['min'] >= $field['max'] ) {
@@ -271,36 +367,48 @@ final class Design_Contract {
 		}
 		if ( $errors ) {
 			return array(
-				'valid' => false,
-				'schema_version' => self::VERSION,
-				'errors' => array_slice( $errors, 0, 25 ),
+				'valid'            => false,
+				'schema_version'   => self::VERSION,
+				'errors'           => array_slice( $errors, 0, 25 ),
 				'writes_performed' => false,
 			);
 		}
 		$input = array(
-			'scope' => isset( $contract['scope'] ) ? $contract['scope'] : 'all',
-			'requirements' => array( array(
-				'id' => $contract['id'],
-				'feature' => $contract['feature'],
-				'value' => isset( $contract['value'] ) ? $contract['value'] : '',
-			) ),
+			'scope'        => isset( $contract['scope'] ) ? $contract['scope'] : 'all',
+			'requirements' => array(
+				array(
+					'id'      => $contract['id'],
+					'feature' => $contract['feature'],
+					'value'   => isset( $contract['value'] ) ? $contract['value'] : '',
+				),
+			),
 		);
-		$gap = Design_Interpreter::analyze( $input );
+		$gap   = Design_Interpreter::analyze( $input );
 		if ( is_wp_error( $gap ) ) {
-			return array( 'valid' => false, 'schema_version' => self::VERSION, 'errors' => array( $gap->get_error_message() ), 'writes_performed' => false );
+			return array(
+				'valid'            => false,
+				'schema_version'   => self::VERSION,
+				'errors'           => array( $gap->get_error_message() ),
+				'writes_performed' => false,
+			);
 		}
-		$finding = $gap['requirements'][0];
+		$finding    = $gap['requirements'][0];
 		$block_name = 'tfv/' . $contract['id'];
 		if ( \WP_Block_Type_Registry::get_instance()->is_registered( $block_name ) && 'requires_custom_component' === $finding['status'] ) {
-			return array( 'valid' => false, 'schema_version' => self::VERSION, 'errors' => array( 'Proposed block name already exists: ' . $block_name ), 'writes_performed' => false );
+			return array(
+				'valid'            => false,
+				'schema_version'   => self::VERSION,
+				'errors'           => array( 'Proposed block name already exists: ' . $block_name ),
+				'writes_performed' => false,
+			);
 		}
 		$editor_fields = array();
 		foreach ( $contract['fields'] as $field ) {
-			$type = $field['type'];
+			$type                    = $field['type'];
 			$field['editor_control'] = in_array( $type, array( 'text', 'richtext' ), true ) ? 'canvas_or_inspector' : ( 'token_color' === $type ? 'site_styles_or_inspector' : 'inspector' );
-			$field['storage'] = 'planned_block_attribute';
-			$field['verified'] = false;
-			$editor_fields[] = $field;
+			$field['storage']        = 'planned_block_attribute';
+			$field['verified']       = false;
+			$editor_fields[]         = $field;
 		}
 		$mode = array(
 			'native'                    => 'reuse_existing',
@@ -323,7 +431,10 @@ final class Design_Contract {
 			'plan_type'                 => $mode[ $finding['status'] ],
 			'suggested_block_name'      => 'requires_custom_component' === $finding['status'] ? $block_name : null,
 			'composition_evidence'      => $finding['evidence'],
-			'editor_contract'           => array( 'title' => $contract['title'], 'fields' => $editor_fields ),
+			'editor_contract'           => array(
+				'title'  => $contract['title'],
+				'fields' => $editor_fields,
+			),
 			'implementation_status'     => 'native' === $finding['status'] ? 'reuse_registered_block' : 'not_implemented',
 			'editability_verified'      => false,
 			'visual_fidelity_verified'  => false,
