@@ -13,7 +13,7 @@ Without a central policy, every module can be switched off under **TFV Studio �
 | `mcp-bridge` | Opens the TFV abilities in Easy MCP AI by profile: `off`, `read`, `build`, `full`. Removes only what it added; abilities ticked by hand and those of other plugins stay. Guarded Files is never managed. | Easy MCP AI |
 | `skills-bridge` | Puts the seven agent skills and a start skill (`tfv-studio`) into the MCP server instructions and `wp_get_skill`, next to the skills Easy MCP AI ships. Skills the owner switched off are left out. | Easy MCP AI |
 | `editability-guard` | A general MCP write that carries Custom HTML, classic content, `<style>`/`<script>`, `!important`, per-block CSS or hand-written site CSS is paused for a person (approvals on) or refused (approvals off). After every successful write to a page, post, template or template part the audit runs and the score is recorded. | – |
-| `block-tree` | `edit-block-tree`: update-attrs, update-html, replace-block, remove-block, wrap-in-group, unwrap-group, insert-child, duplicate, move – one revision per call, also for a batch (`ops`, up to 50, all or nothing), `dry_run`, `if_match`, bound-attribute protection. Custom HTML and Classic blocks are refused. `customize-template`, `insert-pattern`, `name-sections`, `set-customer-mode`. | – |
+| `block-tree` | `edit-block-tree`: update-attrs, update-html, replace-block, remove-block, wrap-in-group, unwrap-group, insert-child, duplicate, move – one revision per call, also for a batch (`ops`, up to 50, all or nothing), `dry_run`, `if_match`, bound-attribute protection. Custom HTML and Classic blocks are refused. `customize-template`, `insert-pattern`, `name-sections`, `set-customer-mode`, `save-pattern`. | – |
 
 ## Abilities
 
@@ -29,6 +29,7 @@ Ordinary Studio abilities: same validation, permission check, Multisite `site_id
 | `tfv-studio/insert-pattern` | change | edit_post for the target |
 | `tfv-studio/name-sections` | change | edit_post for the target |
 | `tfv-studio/set-customer-mode` | change | edit_post for the target |
+| `tfv-studio/save-pattern` | change | create and publish patterns (`wp_block`); edit_post for a source page |
 
 Block paths are the ones `tfv-studio/get-page-outline` returns (`"2.1"` or `[2,1]`).
 

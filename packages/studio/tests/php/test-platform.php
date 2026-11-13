@@ -37,7 +37,7 @@ Modules::save( array_keys( Modules::all() ) );
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
 if ( function_exists( 'wp_get_ability' ) ) {
-	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections', 'set-customer-mode' ) as $name ) {
+	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections', 'set-customer-mode', 'save-pattern' ) as $name ) {
 		T::ok( null !== wp_get_ability( 'tfv-studio/' . $name ), "tfv-studio/$name is registered" );
 	}
 	$status = wp_get_ability( 'tfv-studio/get-status' )->execute();
@@ -521,4 +521,16 @@ foreach ( $saved as $option => $value ) {
 	T::contains( '<p>Above</p>', get_post( $ref_page )->post_content, 'the block above is untouched' );
 	$missing = Abilities::run( 'edit-block-tree', array( 'post_id' => $ref_page, 'op' => 'remove-block', 'ref' => 'r00000000' ) );
 	T::same( 'ref_not_found', is_wp_error( $missing ) ? $missing->get_error_code() : '', 'an unknown ref is refused' );
+	// save-pattern: a section becomes an unsynced pattern without refs.
+	$sp = Abilities::run( 'save-pattern', array( 'title' => 'Intro section', 'post_id' => $ref_page, 'path' => '0', 'category' => 'TFV' ) );
+	T::ok( ! is_wp_error( $sp ) && ! empty( $sp['pattern_id'] ), 'a section is saved as a pattern' );
+	if ( ! is_wp_error( $sp ) && ! empty( $sp['pattern_id'] ) ) {
+		T::same( 'wp_block', get_post_type( $sp['pattern_id'] ), 'it is a pattern of the site' );
+		T::same( 'unsynced', get_post_meta( $sp['pattern_id'], 'wp_pattern_sync_status', true ), 'unsynced by default' );
+		T::lacks( 'tfvRef', get_post( $sp['pattern_id'] )->post_content, 'refs are removed from the copy' );
+		T::contains( 'Changed by ref', get_post( $sp['pattern_id'] )->post_content, 'the section content is in the pattern' );
+		wp_delete_post( $sp['pattern_id'], true );
+	}
+	$bad = Abilities::run( 'save-pattern', array( 'title' => 'Bad', 'content' => '<!-- wp:html --><div>x</div><!-- /wp:html -->' ) );
+	T::same( 'tfv_studio_not_editable', is_wp_error( $bad ) ? $bad->get_error_code() : '', 'Custom HTML is refused' );
 } )();
