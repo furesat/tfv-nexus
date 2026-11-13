@@ -34,6 +34,7 @@ final class Animations {
 	 * Registers hooks.
 	 */
 	public static function init() {
+		add_action( 'wp_head', array( __CLASS__, 'page_transition' ), 20 );
 		add_filter( 'register_block_type_args', array( __CLASS__, 'add_attribute' ), 10, 1 );
 		add_filter( 'render_block', array( __CLASS__, 'render' ), 10, 2 );
 		add_action( 'init', array( __CLASS__, 'register_script' ), 9 );
@@ -219,5 +220,27 @@ final class Animations {
 		}
 
 		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Cross-document view transitions between pages of the site, chosen in
+	 * TFV Studio → Settings. Browsers without support load pages as usual.
+	 */
+	public static function page_transition() {
+		$type = Settings::get( 'page_transition' );
+		if ( ! $type || ! Settings::get( 'animations_enabled' ) || is_admin() ) {
+			return;
+		}
+		$ms     = (int) Settings::get( 'page_transition_ms' );
+		$frames = array(
+			'fade'  => array( 'opacity:0', 'opacity:0' ),
+			'slide' => array( 'opacity:0;translate:0 -24px', 'opacity:0;translate:0 24px' ),
+			'zoom'  => array( 'opacity:0;scale:1.04', 'opacity:0;scale:.97' ),
+		);
+		$f = $frames[ $type ];
+		echo '<style id="tfv-page-transition">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}'
+			. '::view-transition-old(root){animation:tfv-vt-out ' . $ms . 'ms cubic-bezier(.4,0,.2,1) both}'
+			. '::view-transition-new(root){animation:tfv-vt-in ' . $ms . 'ms cubic-bezier(.22,.61,.36,1) both}'
+			. '@keyframes tfv-vt-out{to{' . $f[0] . '}}@keyframes tfv-vt-in{from{' . $f[1] . '}}}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed CSS from a whitelist and an integer.
 	}
 }

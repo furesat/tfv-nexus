@@ -21,10 +21,10 @@ Rules
 | Ticker / marquee (logos, text, images, pause on hover, direction, speed) | Ticker: left/right, speed, pause on hover, on any Row or Group | **0.11.9** |
 | Text effects (appear by letter, word or line; typewriter) | Text effect: word by word, letter by letter, typewriter; timing (by line: open) | **0.11.10** |
 | Number counter (count up in view) | Count up numbers, counting time; keeps the typed format | **0.11.11** |
-| Custom cursor, magnetic buttons | – | open |
+| Custom cursor, magnetic buttons | – | next |
 | Draggable / slideshow, carousel | Gallery slider | partly |
 | Mask / clip reveal | Entrance `reveal`, `wipe-left`, `wipe-right` | done |
-| Page transitions | View Transitions API (cross-document) as a site switch | next |
+| Page transitions | Settings → Page transitions: fade, slide up, zoom, duration (view transitions) | **0.12.0** |
 | Variants (click to switch states), overlays / modals | Core Details, Accordion, Tabs; overlay | open |
 
 Order: ticker → text effects → counter → page transitions → cursor and magnetic → press state and free scroll values → variants and overlays.
