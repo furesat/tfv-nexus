@@ -116,6 +116,25 @@ final class Design_Contract {
 	}
 
 	/**
+	 * Require safe, explicit link targets; never accept script or data URLs.
+	 *
+	 * @param mixed $url Proposed link default.
+	 * @return bool
+	 */
+	private static function safe_link( $url ) {
+		if ( ! self::plain( $url ) || strlen( $url ) > 2048 ) {
+			return false;
+		}
+		if ( '' === $url ) {
+			return true;
+		}
+		if ( 0 === strpos( $url, '/' ) ) {
+			return 0 !== strpos( $url, '//' ) && (bool) preg_match( '~^/[a-z0-9_/?#%=&.+-]*$~i', $url );
+		}
+		return (bool) preg_match( '~^https://[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#][a-z0-9_/?#%=&.+:@-]*)?$~i', $url );
+	}
+
+	/**
 	 * Validate field semantics beyond structural JSON Schema.
 	 *
 	 * @param array $fields Fields from contract.
@@ -131,6 +150,9 @@ final class Design_Contract {
 				$errors[] = 'fields[' . $i . '].key duplicates ' . $key;
 			}
 			$seen[ $key ] = $type;
+			if ( in_array( $key, array( 'html', 'javascript', 'php', 'css', 'style', 'script', 'markup', 'onclick', 'onload', 'srcdoc', 'code' ), true ) ) {
+				$errors[] = 'fields[' . $i . '] reserves this key to prevent executable content';
+			}
 			if ( ! self::plain( $field['label'] ) ) {
 				$errors[] = 'fields[' . $i . '].label must be plain text';
 			}
@@ -170,7 +192,7 @@ final class Design_Contract {
 					}
 					break;
 				case 'link':
-					if ( ! self::plain( $default ) || ( '' !== $default && 0 !== strpos( $default, '/' ) && 0 !== strpos( $default, 'https://' ) ) || 0 === strpos( $default, '//' ) ) {
+					if ( ! self::safe_link( $default ) ) {
 						$errors[] = 'fields[' . $i . '] link defaults must be a site path or https URL';
 					}
 					break;
@@ -262,24 +284,30 @@ final class Design_Contract {
 			'adaptive_candidate'        => 'compose_or_configure',
 			'requires_custom_component' => 'reviewed_custom_block',
 		);
+		$next = array(
+			'native'                    => 'Reuse the registered block; verify its real editor controls, saved attributes, responsive layout and visual fidelity.',
+			'adaptive_candidate'        => 'Prototype the registered composition in staging; verify each proposed field maps to a Gutenberg control, then test round-trip and editability.',
+			'requires_custom_component' => 'Review a new component implementation in a staging branch with registered block attributes; verify a customer can edit every field in Gutenberg before release.',
+		);
 		return array(
-			'valid' => true,
-			'schema_version' => self::VERSION,
+			'valid'                     => true,
+			'schema_version'            => self::VERSION,
 			'capability_schema_version' => $gap['capability_schema_version'],
-			'site_id' => (int) get_current_blog_id(),
-			'component_id' => $contract['id'],
-			'feature' => $contract['feature'],
-			'gap_status' => $finding['status'],
-			'plan_type' => $mode[ $finding['status'] ],
-			'suggested_block_name' => 'requires_custom_component' === $finding['status'] ? $block_name : null,
-			'composition_evidence' => $finding['evidence'],
-			'editor_contract' => array( 'title' => $contract['title'], 'fields' => $editor_fields ),
-			'implementation_status' => 'not_implemented',
-			'editability_verified' => false,
-			'visual_fidelity_verified' => false,
-			'approval_required' => true,
-			'writes_performed' => false,
-			'next_step' => 'Review field bindings and component behavior; implement in staging, then validate Gutenberg round-trip, mobile, accessibility, visual fidelity and editability score before merge.',
+			'site_id'                   => (int) get_current_blog_id(),
+			'component_id'              => $contract['id'],
+			'feature'                   => $contract['feature'],
+			'gap_status'                => $finding['status'],
+			'plan_type'                 => $mode[ $finding['status'] ],
+			'suggested_block_name'      => 'requires_custom_component' === $finding['status'] ? $block_name : null,
+			'composition_evidence'      => $finding['evidence'],
+			'editor_contract'           => array( 'title' => $contract['title'], 'fields' => $editor_fields ),
+			'implementation_status'     => 'native' === $finding['status'] ? 'reuse_registered_block' : 'not_implemented',
+			'editability_verified'      => false,
+			'visual_fidelity_verified'  => false,
+			'approval_required'         => true,
+			'writes_performed'          => false,
+			'verification_gates'        => array( 'editor_round_trip', 'customer_role_edit', 'responsive_visual', 'accessibility', 'audit_editability_100' ),
+			'next_step'                 => $next[ $finding['status'] ],
 		);
 	}
 }
