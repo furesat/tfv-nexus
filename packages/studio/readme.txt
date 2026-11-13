@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.3
+Stable tag: 0.11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.4 =
+* Stable block refs: edit-block-tree takes ref instead of path; get-page-outline lists refs. Blocks the tree tools insert, replace or duplicate, and sections named by name-sections, get one (metadata.tfvRef, invisible to the customer).
 
 = 0.11.3 =
 * audit-editability reports locks the customer cannot lift: templateLock "all"/"insert" (medium) and blocks locked against moving or removing (low). The content-only lock of set-customer-mode is not reported.

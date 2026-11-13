@@ -90,22 +90,84 @@ final class Block_Store {
 	}
 
 	/**
-	 * Stable block refs arrive with the batch tools (plan phase 2); until then
-	 * no ref is written into customer content.
+	 * Key of the stable block reference in a block's metadata. Agents address
+	 * a block by it instead of by its path, which shifts when blocks above it
+	 * are added or removed. Invisible to the customer; the editor keeps it.
+	 */
+	const REF_KEY = 'tfvRef';
+
+	/**
+	 * A new reference.
+	 *
+	 * @return string
+	 */
+	public static function new_ref() {
+		return 'r' . substr( md5( uniqid( (string) wp_rand(), true ) ), 0, 8 );
+	}
+
+	/**
+	 * Give every block that has none a reference.
 	 *
 	 * @param array $blocks Blocks, by reference.
 	 */
 	public function assign_missing_refs_recursive( &$blocks ) {
-		unset( $blocks );
+		self::refs( $blocks, false );
 	}
 
 	/**
-	 * See assign_missing_refs_recursive().
+	 * Give every block a new reference (copies must not share one).
 	 *
 	 * @param array $blocks Blocks, by reference.
 	 */
 	public function assign_fresh_refs_recursive( &$blocks ) {
-		unset( $blocks );
+		self::refs( $blocks, true );
+	}
+
+	/**
+	 * Walk and set references.
+	 *
+	 * @param array $blocks Blocks, by reference.
+	 * @param bool  $fresh  Overwrite existing ones.
+	 */
+	private static function refs( &$blocks, $fresh ) {
+		foreach ( $blocks as &$block ) {
+			if ( ! is_array( $block ) || empty( $block['blockName'] ) ) {
+				continue;
+			}
+			if ( ! isset( $block['attrs'] ) || ! is_array( $block['attrs'] ) ) {
+				$block['attrs'] = array();
+			}
+			if ( $fresh || empty( $block['attrs']['metadata'][ self::REF_KEY ] ) ) {
+				$block['attrs']['metadata'][ self::REF_KEY ] = self::new_ref();
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				self::refs( $block['innerBlocks'], $fresh );
+			}
+		}
+		unset( $block );
+	}
+
+	/**
+	 * Path of the block with this reference.
+	 *
+	 * @param array  $blocks Blocks as Block_Store::parse_blocks() returns them.
+	 * @param string $ref    Reference.
+	 * @param array  $prefix Path so far.
+	 * @return int[]|null
+	 */
+	public static function find_ref( array $blocks, $ref, array $prefix = array() ) {
+		foreach ( array_values( $blocks ) as $i => $block ) {
+			if ( isset( $block['attrs']['metadata'][ self::REF_KEY ] ) && $block['attrs']['metadata'][ self::REF_KEY ] === $ref ) {
+				return array_merge( $prefix, array( $i ) );
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$found = self::find_ref( $block['innerBlocks'], $ref, array_merge( $prefix, array( $i ) ) );
+				if ( null !== $found ) {
+					return $found;
+				}
+			}
+		}
+		return null;
 	}
 
 	/**

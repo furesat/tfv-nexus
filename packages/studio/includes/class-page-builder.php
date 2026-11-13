@@ -110,6 +110,9 @@ final class Page_Builder {
 				'path'  => $path,
 				'block' => $block['blockName'],
 			);
+			if ( ! empty( $block['attrs']['metadata']['tfvRef'] ) ) {
+				$entry['ref'] = (string) $block['attrs']['metadata']['tfvRef'];
+			}
 			if ( 0 === strpos( $block['blockName'], 'tfv/' ) ) {
 				$entry['attributes'] = $block['attrs'];
 			} else {

@@ -125,7 +125,7 @@ final class Platform {
 		if ( Modules::active( 'block-tree' ) ) {
 			$defs['edit-block-tree']    = array(
 				'label'       => 'Edit block tree',
-				'description' => 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]). A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit. For several changes to one page send ops:[{op, path, …}, …] instead of op and path: they are saved as one revision or not at all.',
+				'description' => 'One structural change to the blocks of a page, post, template or template part, saved as one revision. op: update-attrs {attributes}, update-html {innerHTML}, replace-block {block}, remove-block, wrap-in-group {wrapper?}, unwrap-group, insert-child {block, position?}, duplicate, move {destination, count?}. path addresses the block as in tfv-studio/get-page-outline ("2.1" or [2,1]); or pass ref instead: the outline lists the ref of blocks that have one, and blocks these tools insert, replace or duplicate always get one. A ref stays with its block when blocks around it move, so prefer it in batches. A block is {name, attributes?, innerHTML?, innerBlocks?}; static core blocks need innerHTML, TFV blocks only attributes. Custom HTML and Classic blocks are refused. Use dry_run:true first: it validates, returns the editability lint of the result and writes nothing. Pass if_match (revision_id from the last result) to fail instead of overwriting someone else\'s edit. For several changes to one page send ops:[{op, path, …}, …] instead of op and path: they are saved as one revision or not at all.',
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'            => array(
@@ -140,6 +140,10 @@ final class Platform {
 					'op'                 => array(
 						'type' => 'string',
 						'enum' => self::OPS,
+					),
+					'ref'                => array(
+						'type'        => 'string',
+						'description' => 'Stable block ref from the outline, instead of path.',
 					),
 					'path'               => array(
 						'type'        => array( 'string', 'array' ),
@@ -471,6 +475,14 @@ final class Platform {
 		$results  = array();
 		$incoming = false;
 		foreach ( array_values( $raw_ops ) as $index => $raw ) {
+			if ( is_array( $raw ) && ! isset( $raw['path'] ) && isset( $raw['ref'] ) ) {
+				$found = Block_Store::find_ref( $store->parse_blocks( $store->pending_content() ), (string) $raw['ref'] );
+				if ( null === $found ) {
+					$store->commit( false );
+					return self::op_error( new \WP_Error( 'ref_not_found', __( 'No block has this ref. Read the page outline again (tfv-studio/get-page-outline).', 'tfv-dynamic-studio' ), array( 'status' => 404 ) ), $index, $batch );
+				}
+				$raw['path'] = $found;
+			}
 			$parsed = is_array( $raw ) ? self::parse_op( $raw ) : new \WP_Error( 'invalid_op', __( 'Each operation must be an object.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			$result = is_wp_error( $parsed ) ? $parsed : $mutator->mutate( $post_id, $parsed['op'], $parsed['path'], $parsed['params'] );
 			if ( is_wp_error( $result ) ) {

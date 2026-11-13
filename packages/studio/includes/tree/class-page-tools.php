@@ -255,6 +255,7 @@ final class Page_Tools {
 					'metadata' => array(
 						'name'              => $unique,
 						self::AUTO_NAME_KEY => $unique,
+						Block_Store::REF_KEY => empty( $block['attrs']['metadata'][ Block_Store::REF_KEY ] ) ? Block_Store::new_ref() : $block['attrs']['metadata'][ Block_Store::REF_KEY ],
 					),
 				),
 				null
