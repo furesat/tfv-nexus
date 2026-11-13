@@ -110,6 +110,7 @@ final class Animations {
 			'press'           => isset( $raw['press'] ) && in_array( $raw['press'], self::PRESSES, true ) ? $raw['press'] : '',
 			'scrollFrom'      => self::scroll_values( isset( $raw['scrollFrom'] ) ? $raw['scrollFrom'] : null ),
 			'scrollTo'        => self::scroll_values( isset( $raw['scrollTo'] ) ? $raw['scrollTo'] : null ),
+			'overlay'         => isset( $raw['overlay'] ) && in_array( $raw['overlay'], array( 'center', 'drawer' ), true ) ? $raw['overlay'] : '',
 			'magnetic'        => Render::int( isset( $raw['magnetic'] ) ? $raw['magnetic'] : 0, 0, 100, 0 ),
 			'ticker'          => isset( $raw['ticker'] ) && in_array( $raw['ticker'], array( 'left', 'right' ), true ) ? $raw['ticker'] : '',
 			'tickerSpeed'     => Render::int( isset( $raw['tickerSpeed'] ) ? $raw['tickerSpeed'] : 60, 10, 300, 60 ),
@@ -120,7 +121,7 @@ final class Animations {
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && '' === $out['press'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && '' === $out['press'] && '' === $out['overlay'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -194,6 +195,11 @@ final class Animations {
 			$tags->add_class( 'tfv-text-' . $anim['text'] );
 			$style .= '--tfv-text-stagger:' . $anim['textStagger'] . 'ms;--tfv-anim-duration:' . $anim['duration'] . 'ms;--tfv-anim-delay:' . $anim['delay'] . 'ms;--tfv-anim-ease:' . self::EASINGS[ $anim['easing'] ] . ';';
 		}
+		if ( '' !== $anim['overlay'] ) {
+			$tags->add_class( 'tfv-overlay' );
+			$tags->add_class( 'tfv-overlay--' . $anim['overlay'] );
+			$tags->set_attribute( 'data-tfv-close', __( 'Close', 'tfv-dynamic-studio' ) );
+		}
 		if ( '' !== $anim['press'] ) {
 			$tags->add_class( 'tfv-press-' . $anim['press'] );
 		}
@@ -232,7 +238,7 @@ final class Animations {
 		}
 
 		wp_enqueue_style( 'tfv-studio-base' );
-		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['magnetic'] > 0 || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
+		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['magnetic'] > 0 || '' !== $anim['overlay'] || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
 			wp_enqueue_script( 'tfv-studio-animations' );
 		}
 

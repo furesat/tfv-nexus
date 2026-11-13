@@ -25,6 +25,7 @@ Rules
 | Draggable / slideshow, carousel | Gallery slider | partly |
 | Mask / clip reveal | Entrance `reveal`, `wipe-left`, `wipe-right` | done |
 | Page transitions | Settings → Page transitions: fade, slide up, zoom, duration (view transitions) | **0.12.0** |
-| Variants (click to switch states), overlays / modals | Core Details, Accordion, Tabs; overlay | open |
+| Overlays / modals | Group → Open as pop-up (centre, side panel), opened by links to its anchor | **0.12.3** |
+| Variants (click to switch states) | Core Details, Accordion, Tabs | open |
 
 Order: ticker → text effects → counter → page transitions → cursor and magnetic → press state and free scroll values → variants and overlays.

@@ -480,8 +480,81 @@
 		} );
 	}
 
+	/*
+	 * Overlay: a Group marked "Open as pop-up" stays hidden until a link to
+	 * its anchor (#name) is clicked. Esc, the close button or the backdrop
+	 * close it; focus moves in and back. Without JS, :target shows it.
+	 */
+	function initOverlays() {
+		var overlays = document.querySelectorAll( '.tfv-overlay[id]' );
+		if ( ! overlays.length ) {
+			return;
+		}
+		var last = null;
+		function close( el ) {
+			el.classList.remove( 'is-open' );
+			document.body.classList.remove( 'has-tfv-overlay' );
+			if ( last && last.focus ) {
+				last.focus();
+			}
+		}
+		Array.prototype.forEach.call( overlays, function ( el ) {
+			el.setAttribute( 'role', 'dialog' );
+			el.setAttribute( 'aria-modal', 'true' );
+			el.setAttribute( 'tabindex', '-1' );
+			var btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'tfv-overlay__close';
+			btn.setAttribute( 'aria-label', el.getAttribute( 'data-tfv-close' ) || 'Close' );
+			btn.textContent = '\u00d7';
+			btn.addEventListener( 'click', function () {
+				close( el );
+			} );
+			el.insertBefore( btn, el.firstChild );
+			el.addEventListener( 'keydown', function ( e ) {
+				if ( 'Escape' === e.key ) {
+					close( el );
+				}
+				if ( 'Tab' === e.key ) {
+					var f = el.querySelectorAll( 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])' );
+					if ( ! f.length ) {
+						return;
+					}
+					if ( e.shiftKey && document.activeElement === f[ 0 ] ) {
+						e.preventDefault();
+						f[ f.length - 1 ].focus();
+					} else if ( ! e.shiftKey && document.activeElement === f[ f.length - 1 ] ) {
+						e.preventDefault();
+						f[ 0 ].focus();
+					}
+				}
+			} );
+			el.addEventListener( 'click', function ( e ) {
+				if ( e.target === el ) {
+					close( el );
+				}
+			} );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			var link = e.target.closest && e.target.closest( 'a[href^="#"]' );
+			if ( ! link || link.getAttribute( 'href' ).length < 2 ) {
+				return;
+			}
+			var target = document.getElementById( decodeURIComponent( link.getAttribute( 'href' ).slice( 1 ) ) );
+			if ( ! target || ! target.classList.contains( 'tfv-overlay' ) ) {
+				return;
+			}
+			e.preventDefault();
+			last = link;
+			target.classList.add( 'is-open' );
+			document.body.classList.add( 'has-tfv-overlay' );
+			target.focus();
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initOverlays();
 		initMagnetic();
 		initCursor();
 		initCounters();
