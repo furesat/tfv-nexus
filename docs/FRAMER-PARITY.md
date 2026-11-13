@@ -19,7 +19,7 @@ Rules
 | Scroll progress bar | `tfv/scroll-progress` block | done |
 | 3D tilt / depth | Hover tilt, `tfv/depth-scene` | done |
 | Ticker / marquee (logos, text, images, pause on hover, direction, speed) | Ticker: left/right, speed, pause on hover, on any Row or Group | **0.11.9** |
-| Text effects (appear by letter, word or line; typewriter) | Text effect: word by word, letter by letter, typewriter; timing (by line: open) | **0.11.10** |
+| Text effects (appear by letter, word or line; typewriter) | Text effect: word by word, line by line (0.12.4), letter by letter, typewriter; timing | done |
 | Number counter (count up in view) | Count up numbers, counting time; keeps the typed format | **0.11.11** |
 | Custom cursor, magnetic buttons | Magnetic (per block, strength); Settings → Cursor: dot or ring | **0.12.1** |
 | Draggable / slideshow, carousel | Gallery slider | partly |

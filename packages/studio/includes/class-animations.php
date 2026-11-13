@@ -20,7 +20,7 @@ final class Animations {
 
 	const ENTRANCES      = array( 'fade', 'slide-up', 'slide-left', 'slide-right', 'slide-down', 'scale', 'reveal', 'blur-in', 'wipe-left', 'wipe-right', 'zoom-out', 'flip-up', 'rotate-in', 'bounce-soft' );
 	const HOVERS         = array( 'lift', 'scale', 'zoom', 'glow', 'float', 'tilt', 'brighten', 'desaturate', 'outline', 'image-pan' );
-	const TEXTS          = array( 'words', 'letters', 'typewriter' );
+	const TEXTS          = array( 'words', 'lines', 'letters', 'typewriter' );
 	const LOOPS          = array( 'float', 'pulse', 'spin', 'wiggle', 'bounce' );
 	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic', 'custom' );
 	const PRESSES        = array( 'shrink', 'push' );
@@ -135,10 +135,17 @@ final class Animations {
 	 * @return string
 	 */
 	public static function render( $content, $block ) {
-		if ( empty( $block['attrs']['tfvAnimation'] ) || '' === trim( (string) $content ) || ! Settings::get( 'animations_enabled' ) ) {
+		if ( empty( $block['attrs']['tfvAnimation'] ) || '' === trim( (string) $content ) ) {
 			return $content;
 		}
 		$anim = self::normalize( $block['attrs']['tfvAnimation'] );
+		if ( $anim && ! Settings::get( 'animations_enabled' ) ) {
+			// With animations off, only the pop-up (not a motion effect) stays.
+			if ( '' === $anim['overlay'] ) {
+				return $content;
+			}
+			$anim = array_merge( self::normalize( array( 'overlay' => $anim['overlay'] ) ), array( 'overlay' => $anim['overlay'] ) );
+		}
 		if ( ! $anim || ! class_exists( '\WP_HTML_Tag_Processor' ) ) {
 			return $content;
 		}

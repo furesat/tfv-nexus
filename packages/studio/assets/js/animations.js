@@ -322,7 +322,19 @@
 		}, { threshold: 0.2 } ) : null;
 		for ( var i = 0; i < nodes.length; i++ ) {
 			var mode = nodes[ i ].getAttribute( 'data-tfv-text' );
-			splitText( nodes[ i ], 'words' === mode ? 'words' : 'letters' );
+			splitText( nodes[ i ], 'words' === mode || 'lines' === mode ? 'words' : 'letters' );
+			if ( 'lines' === mode ) {
+				// Words on the same line share one index, so lines appear together.
+				var line = -1;
+				var top = null;
+				Array.prototype.forEach.call( nodes[ i ].querySelectorAll( '.tfv-split__unit' ), function ( w ) {
+					if ( null === top || Math.abs( w.offsetTop - top ) > 2 ) {
+						top = w.offsetTop;
+						line++;
+					}
+					w.style.setProperty( '--tfv-i', line );
+				} );
+			}
 			nodes[ i ].classList.add( 'is-tfv-text-ready' );
 			if ( observer ) {
 				observer.observe( nodes[ i ] );

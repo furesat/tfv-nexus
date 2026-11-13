@@ -764,6 +764,7 @@ const withAnimationPanel = createHigherOrderComponent(
 							options={ [
 								{ label: __( 'None', 'tfv-dynamic-studio' ), value: '' },
 								{ label: __( 'Word by word', 'tfv-dynamic-studio' ), value: 'words' },
+								{ label: __( 'Line by line', 'tfv-dynamic-studio' ), value: 'lines' },
 								{ label: __( 'Letter by letter', 'tfv-dynamic-studio' ), value: 'letters' },
 								{ label: __( 'Typewriter', 'tfv-dynamic-studio' ), value: 'typewriter' },
 							] }
@@ -773,7 +774,7 @@ const withAnimationPanel = createHigherOrderComponent(
 						/>
 						{ anim.text && (
 							<RangeControl
-								label={ __( 'Time between words or letters (ms)', 'tfv-dynamic-studio' ) }
+								label={ __( 'Time between words, lines or letters (ms)', 'tfv-dynamic-studio' ) }
 								value={ anim.textStagger }
 								onChange={ ( textStagger ) => update( { textStagger } ) }
 								min={ 10 }
