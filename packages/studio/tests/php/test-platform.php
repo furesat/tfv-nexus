@@ -505,4 +505,20 @@ foreach ( $saved as $option => $value ) {
 	T::ok( ! in_array( 'locked_layout', $codes( '<!-- wp:group {"templateLock":"contentOnly"} --><div class="wp-block-group">' . $inner . '</div><!-- /wp:group -->' ), true ), 'contentOnly lock is not reported' );
 	T::ok( in_array( 'locked_block', $codes( '<!-- wp:paragraph {"lock":{"move":true,"remove":true}} --><p>x</p><!-- /wp:paragraph -->' ), true ), 'block lock is reported' );
 	T::same( array(), $codes( '<!-- wp:paragraph {"lock":{"move":false,"remove":false}} --><p>x</p><!-- /wp:paragraph -->' ), 'an unlocked lock attribute is clean' );
+	// Stable refs: a block keeps its ref when blocks above it come and go.
+	$ref_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Refs', 'post_content' => '<!-- wp:group --><div class="wp-block-group"></div><!-- /wp:group -->' ) );
+	$para     = array( 'name' => 'core/paragraph', 'innerHTML' => '<p>Target</p>' );
+	Abilities::run( 'edit-block-tree', array( 'post_id' => $ref_page, 'op' => 'insert-child', 'path' => '0', 'block' => $para ) );
+	$ref_outline = \TFV\Studio\Page_Builder::outline( parse_blocks( get_post( $ref_page )->post_content ) );
+	$target_ref  = isset( $ref_outline[1]['ref'] ) ? $ref_outline[1]['ref'] : '';
+	T::ok( (bool) preg_match( '/^r[0-9a-f]{8}$/', $target_ref ), 'an inserted block gets a ref the outline shows' );
+	$ref_res = Abilities::run( 'edit-block-tree', array( 'post_id' => $ref_page, 'ops' => array(
+		array( 'op' => 'insert-child', 'path' => '0', 'position' => 0, 'block' => array( 'name' => 'core/paragraph', 'innerHTML' => '<p>Above</p>' ) ),
+		array( 'op' => 'update-html', 'ref' => $target_ref, 'innerHTML' => '<p>Changed by ref</p>' ),
+	) ) );
+	T::ok( ! is_wp_error( $ref_res ), 'a batch addresses a block by ref after inserting above it' );
+	T::contains( '<p>Changed by ref</p>', get_post( $ref_page )->post_content, 'the block with the ref was changed' );
+	T::contains( '<p>Above</p>', get_post( $ref_page )->post_content, 'the block above is untouched' );
+	$missing = Abilities::run( 'edit-block-tree', array( 'post_id' => $ref_page, 'op' => 'remove-block', 'ref' => 'r00000000' ) );
+	T::same( 'ref_not_found', is_wp_error( $missing ) ? $missing->get_error_code() : '', 'an unknown ref is refused' );
 } )();

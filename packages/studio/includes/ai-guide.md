@@ -45,6 +45,7 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `insert-pattern` | Insert a core, theme or plugin pattern (names from `wp_list_patterns`) or a synced pattern (ID). For TFV patterns use `insert-section` |
 | `customize-template` | Give a header, footer or template that still comes from the theme files a post ID (the copy the Site Editor saves), then edit it with `edit-block-tree` |
 | `name-sections` | **Last step on every page you built.** Names each top-level section in the editor's List View from its own heading, so the customer finds it. Run it again after you change headings: its own names follow, names the customer chose stay |
+| `ref` (in `edit-block-tree`) | Address a block by the `ref` the outline shows instead of `path`; it stays with the block when blocks around it move. Blocks these tools insert, replace or duplicate, and sections named by `name-sections`, get one |
 | `set-customer-mode` | `mode:"content"` locks the layout of each section (WordPress's content-only lock): the customer still edits every text, image and link and lifts the lock with "Edit pattern". Only when the customer asked for it; `mode:"open"` removes these locks |
 | `set-design-scope` | `apply_to_theme:false` limits the design to TFV blocks; `true` also styles the theme's own elements |
 | `lint-content` | Check block markup before you send it with a general tool (`wp_update_post`, `wp_update_template` …) |
