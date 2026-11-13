@@ -464,6 +464,33 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'site_context',
 			),
+			'analyze-design-needs'      => array(
+				'label'       => 'Analyze design requirements against installed blocks',
+				'description' => 'Read-only Design Forge gap report. Submit a structured feature list interpreted from a reference image or design brief. Returns native/adaptive_candidate/requires_custom_component with registered metadata evidence and editable-design test requirements. It does NOT inspect pixels, write CSS, generate code or change site content.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'scope' => array( 'type' => 'string', 'enum' => array( 'all', 'tfv', 'core' ), 'description' => 'Registered block providers to consider (default all).' ),
+					'requirements' => array(
+						'type' => 'array',
+						'description' => 'From a visual reference or design brief: feature requirements (1 to 24). Use get-design-capabilities to see installed blocks; supported feature names appear in the report.',
+						'minItems' => 1,
+						'maxItems' => Design_Interpreter::MAX_REQUIREMENTS,
+						'items' => array(
+							'type' => 'object',
+							'properties' => array(
+								'id' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional unique slug, e.g. hero.' ),
+								'feature' => array( 'type' => 'string', 'enum' => array_keys( Design_Interpreter::catalog() ) ),
+								'value' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional preset name for motion.* features only.' ),
+							),
+							'required' => array( 'feature' ),
+							'additionalProperties' => false,
+						),
+					),
+				),
+				'required' => array( 'requirements' ),
+				'callback' => 'analyze_design_needs',
+			),
 			'get-design-capabilities'   => array(
 				'label'       => 'Inspect design capabilities',
 				'description' => 'Read-only versioned inventory of registered core/TFV blocks, declared visual supports, editable attribute schemas and TFV design features. Metadata only: not proof of visual editor or frontend behaviour. Use before planning an adaptive component.',
@@ -1247,6 +1274,16 @@ final class Abilities {
 	 * @param array $input Scope and optional block.
 	 * @return array|\WP_Error
 	 */
+	/**
+	 * Read-only deterministic design gap report.
+	 *
+	 * @param array $input Structured design requirements and optional scope.
+	 * @return array|\\WP_Error
+	 */
+	private static function analyze_design_needs( $input ) {
+		return Design_Interpreter::analyze( $input );
+	}
+
 	private static function design_capabilities( $input ) {
 		return Design_Capabilities::inspect( $input );
 	}
