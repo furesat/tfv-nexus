@@ -200,3 +200,25 @@ Refusals include `data.next_action`: what to do next. Common cases:
 | Link or page dependency | Migrate and publish the linked pages first |
 | `tfv_nm_layout_preserved` | Repeat with `overwrite: true` |
 | `tfv_nm_writes_disabled` | Ask the user to enable AI writes |
+
+
+## Independent test sites and central network permissions (0.11.1)
+
+Network Admin → TFV Network Manager → AI & MCP Permissions is the central
+TFV profile/module policy for all current and future sites. Select Full, choose
+the modules and network write permission, then save using the displayed phrase.
+Per-site settings restores the original local profile/modules. This does not
+modify general Easy MCP tools, credentials, connection scopes or WordPress roles.
+The plugin and Easy MCP AI must be active on the sites (network activation is recommended).
+
+For a separate test site, preview `create-site` with
+`{ "slug":"innovation-lab", "title":"TFV Innovation Lab", "language":"en", "admin_user_id":1, "public":0 }`.
+Use a verified existing user ID, never assume 1 is the correct user. Alternatively
+send `path:"/innovation-lab/"`. The path is derived from the current network base;
+on a subdomain network the slug becomes a subdomain. No custom domain is accepted.
+`language` chooses the locale; this independent site does not join language maps.
+Then call create-site using the actor-bound preview token and exact confirmation.
+Search discouragement is not private access. Creation requires Super Admin and
+manage_sites plus enabled network AI writes; rollback of site creation is manual.
+The response includes site_id, URL, admin URL, administrator ID and backup ID.
+Existing `{language,title}` requests still create language sites.

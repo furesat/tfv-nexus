@@ -1,0 +1,17 @@
+.........................................W.................. 60 / 81 (74%)
+.....................                                        81 / 81 (100%)
+
+
+
+FILE: includes/mcp/class-bridge.php
+--------------------------------------------------------------------------------
+FOUND 0 ERRORS AND 1 WARNING AFFECTING 1 LINE
+--------------------------------------------------------------------------------
+ 68 | WARNING | [x] Equals sign not aligned with surrounding assignments;
+    |         |     expected 4 spaces but found 1 space
+    |         |     (Generic.Formatting.MultipleStatementAlignment.NotSameWarning)
+--------------------------------------------------------------------------------
+PHPCBF CAN FIX THE 1 MARKED SNIFF VIOLATIONS AUTOMATICALLY
+--------------------------------------------------------------------------------
+
+Time: 7.08 secs; Memory: 50MB

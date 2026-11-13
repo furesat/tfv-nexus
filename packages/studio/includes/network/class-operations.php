@@ -234,33 +234,17 @@ final class Operations {
 		$clean    = array();
 		switch ( $action ) {
 			case 'create-site':
-				$code = isset( $payload['language'] ) ? sanitize_key( $payload['language'] ) : '';
-				if ( ! isset( Core::LOCALES[ $code ] ) ) {
-					return self::error( 'A supported language is required.' );
+				$clean = Site_Creation::plan( $payload );
+				if ( is_wp_error( $clean ) ) {
+					return $clean;
 				}
-				$path = '/' . $code . '/';
-				$main = get_network();
-				if ( get_sites(
-					array(
-						'domain' => $main->domain,
-						'path'   => $path,
-						'number' => 1,
-					)
-				) ) {
-					return self::error( 'A Multisite already occupies this language path.', 'tfv_nm_site_exists', 409 );
+				$changes[]  = 'Create a new site ' . $clean['domain'] . $clean['path'];
+				$changes[]  = 'Assign existing user ' . $clean['admin_user_id'] . ' as administrator of the new site only';
+				$warnings[] = 'LIVE CHANGE: a new site is created. No existing site content, roles or language mappings are changed.';
+				$warnings[] = 'Creating sites is not automatically reversible. Remove the new site manually in Network Admin if needed.';
+				if ( ! $clean['public'] ) {
+					$warnings[] = 'Search engines are discouraged. This is not password protection: visitors can still open the site URL.';
 				}
-				$collisions = Core::collisions();
-				if ( ! empty( $collisions[ $code ]['page_id'] ) ) {
-					return self::error( 'A real page already owns this language URL. Export and manually migrate it before creating a subsite.', 'tfv_nm_url_collision', 409 );
-				}
-				$clean      = array(
-					'language' => $code,
-					'title'    => sanitize_text_field( isset( $payload['title'] ) ? $payload['title'] : 'TFV ' . strtoupper( $code ) ),
-					'domain'   => $main->domain,
-					'path'     => $path,
-				);
-				$changes[]  = 'Create a new empty site ' . $main->domain . $path;
-				$warnings[] = 'Creating sites is not automatically reversible. No pages will be migrated.';
 				break;
 			case 'update-site':
 			case 'configure-language':
@@ -716,7 +700,7 @@ final class Operations {
 			$action,
 			is_wp_error( $result ) ? 'failed' : 'ok',
 			array(
-				'site_id' => isset( $plan['data']['site_id'] ) ? $plan['data']['site_id'] : 0,
+				'site_id' => is_array( $result ) && isset( $result['site_id'] ) ? (int) $result['site_id'] : ( isset( $plan['data']['site_id'] ) ? $plan['data']['site_id'] : 0 ),
 				'backup'  => is_array( $result ) && isset( $result['backup_id'] ) ? $result['backup_id'] : '',
 			)
 		);
@@ -733,24 +717,13 @@ final class Operations {
 	private static function apply( $action, $data ) {
 		switch ( $action ) {
 			case 'create-site':
-				if ( ! Core::permitted( 'manage_sites' ) ) {
-					return self::error( 'Missing manage_sites permission.', 'tfv_nm_forbidden', 403 ); }
-				require_once ABSPATH . 'wp-admin/includes/ms.php';
-				$id = wpmu_create_blog( $data['domain'], $data['path'], $data['title'], get_current_user_id(), array( 'WPLANG' => Core::LOCALES[ $data['language'] ] ), get_current_network_id() );
-				if ( is_wp_error( $id ) ) {
-					return $id; }
-				Core::on_site(
-					$id,
-					static function () use ( $data ) {
-						update_option( 'tfv_nm_language', $data['language'] );
-					}
-				);
-				$backup = self::backup( $action, $id, array( 'created_site_id' => $id ), false );
-				return array(
-					'site_id'         => (int) $id,
-					'backup_id'       => $backup,
-					'manual_rollback' => true,
-				);
+				$result = Site_Creation::apply( $data );
+				if ( is_wp_error( $result ) ) {
+					return $result;
+				}
+				$result['backup_id']       = self::backup( $action, $result['site_id'], array( 'created_site_id' => $result['site_id'] ), false );
+				$result['manual_rollback'] = true;
+				return $result;
 			case 'update-site':
 				return Core::on_site(
 					$data['site_id'],

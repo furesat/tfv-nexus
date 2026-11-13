@@ -1,0 +1,32 @@
+✓ initialize answers
+✓ server instructions name the tfv-studio start skill
+✓ server instructions name a Studio skill
+✓ tool wp_ability_tfv_studio_insert_pattern is listed
+✓ tool wp_ability_tfv_studio_name_sections is listed
+✓ tool wp_ability_tfv_studio_customize_template is listed
+✓ tool wp_ability_tfv_studio_get_status is listed
+✓ tool wp_ability_tfv_studio_lint_content is listed
+✓ tool wp_ability_tfv_studio_get_guard_report is listed
+✓ tool wp_ability_tfv_studio_edit_block_tree is listed
+✓ tool wp_ability_tfv_studio_select_skills is listed
+✓ tool wp_get_skill is listed
+✓ wp_get_skill returns the router skill
+✓ get-status runs over MCP
+✓ status shows profile build
+✓ lint-content finds Custom HTML
+✓ edit-block-tree dry run
+✓ edit-block-tree wraps the heading
+✓ the write returns an editability score
+✓ a stale if_match is refused
+✓ Custom HTML is refused over MCP
+✓ a batch of two operations is saved as one revision
+✓ a batch with a bad operation is refused as a whole
+✓ name-sections names the wrapped heading section
+✓ insert-pattern refuses an unknown pattern
+✓ Easy MCP AI reads the changed tree
+✓ a general write with Custom HTML is refused or paused
+✓ the paused write changed nothing
+✓ an editable general write still goes through
+✓ the guard report lists the audited write
+
+30 passed, 0 failed

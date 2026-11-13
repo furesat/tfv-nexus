@@ -6,7 +6,7 @@ Independent AI/WordPress operations platform. **Development only: no merge, prod
 
 | Path | What it is |
 |---|---|
-| `packages/studio/` | **The plugin**: TFV Dynamic Studio 0.11.0, the design engine with the platform modules built in (MCP bridge, skills bridge, editability guard, block tree tools). Its own rules: `packages/studio/AGENTS.md` |
+| `packages/studio/` | **The plugin**: TFV Dynamic Studio 0.11.1, the design engine with the platform modules built in (MCP bridge, skills bridge, editability guard, block tree tools). Its own rules: `packages/studio/AGENTS.md` |
 | `plugins/tfv-guarded-files/` | Guarded Files prototype (staging only), a separate plugin |
 | `scripts/build-zip.sh` | Builds the one installable ZIP, `tfv-dynamic-studio.zip` |
 | `sources/tfv-dynamic-studio/research/` | Reference material only (Easy MCP AI 2.4.1 upstream copy, agent skills) |
@@ -20,6 +20,10 @@ The separate repository `furesat/tfv-dynamic-studio` keeps the older, stand-alon
 - Platform modules: [packages/studio/docs/PLATFORM.md](packages/studio/docs/PLATFORM.md)
 - Installable ZIP: `bash scripts/build-zip.sh` writes `dist/tfv-dynamic-studio.zip`. On a site that already runs Studio this is a normal plugin update. Staging first.
 - Test results: [Studio 0.11.0](docs/testing/2026-11-12-studio-0.11.0/REPORT.md) · [hosted trial site](docs/testing/2026-11-11-nexus-0.6.0-trial-site/REPORT.md) · earlier Nexus reports under `docs/testing/`
+
+## Studio 0.11.1
+
+Independent sites can be created by slug/path with an existing site administrator, separately from language mappings. Network Admin → TFV Network Manager → AI & MCP Permissions controls the TFV profile, module switches and network AI writes for all existing and future sites. Local settings are preserved. See [validation and limitations](docs/testing/2026-11-13-studio-0.11.1/REPORT.md). Source changes and regression tests live under `packages/studio/`; the installable package is built with `scripts/build-zip.sh`. No production deployment is implied.
 
 ## Guarded Files prototype
 

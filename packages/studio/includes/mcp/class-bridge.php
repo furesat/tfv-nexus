@@ -23,6 +23,7 @@ final class Bridge {
 	const MANAGED_OPTION = 'tfv_studio_managed_abilities';
 	const PROFILE_OPTION = 'tfv_studio_ability_profile';
 	const MIN_VERSION    = '2.4.0';
+	const NETWORK_OPTION = 'tfv_studio_network_permissions';
 
 	/**
 	 * Ability namespaces the bridge manages. Guarded Files is left out on
@@ -31,6 +32,107 @@ final class Bridge {
 	const NAMESPACES = array( 'tfv-studio/', 'tfv-network/' );
 
 	const PROFILES = array( 'off', 'read', 'build', 'full' );
+
+	/** Apply one network policy at read time; no per-site options are overwritten. */
+	public static function init() {
+		if ( ! is_multisite() ) {
+			return;
+		}
+		add_filter( 'option_' . self::ENABLED_OPTION, array( __CLASS__, 'network_enabled' ) );
+		add_filter( 'default_option_' . self::ENABLED_OPTION, array( __CLASS__, 'network_enabled' ) );
+		add_filter( 'option_' . \TFV\Studio\Modules::OPTION, array( __CLASS__, 'network_modules' ) );
+		add_filter( 'default_option_' . \TFV\Studio\Modules::OPTION, array( __CLASS__, 'network_modules' ) );
+	}
+
+	/**
+	 * Read the network owner policy.
+	 *
+	 * @return array Valid central policy, or an empty array for local settings.
+	 */
+	public static function network_settings() {
+		$settings = is_multisite() ? get_site_option( self::NETWORK_OPTION, array() ) : array();
+		return is_array( $settings ) && isset( $settings['profile'] ) && in_array( $settings['profile'], self::PROFILES, true ) ? $settings : array();
+	}
+
+	/**
+	 * Filter TFV exposure while preserving other plugins.
+	 *
+	 * @param mixed $value Stored option.
+	 * @return mixed
+	 */
+	public static function network_enabled( $value ) {
+		$settings = self::network_settings();
+		if ( ! $settings ) {
+			return $value;
+		}
+		$kept = array_values(
+			array_filter(
+				(array) $value,
+				static function ( $name ) {
+					return is_string( $name ) && ! Bridge::is_managed_name( $name );
+				}
+			)
+		);
+		$desired = ! empty( $settings['modules']['mcp-bridge'] ) ? self::desired( $settings['profile'] ) : array();
+		return array_values( array_unique( array_merge( $kept, $desired ) ) );
+	}
+
+	/**
+	 * Resolve module switches without rewriting local options.
+	 *
+	 * @param mixed $value Stored switches.
+	 * @return mixed
+	 */
+	public static function network_modules( $value ) {
+		$settings = self::network_settings();
+		return $settings && isset( $settings['modules'] ) ? $settings['modules'] : $value;
+	}
+
+	/**
+	 * Only an authenticated network owner can save the central policy.
+	 *
+	 * @param string $profile Exposure profile or local.
+	 * @param array  $modules Enabled module IDs.
+	 * @param bool   $writes Allow confirmed network AI writes.
+	 * @return array|\WP_Error
+	 */
+	public static function save_network_settings( $profile, array $modules, $writes ) {
+		$guard = \TFV\Studio\Network\Core::guard( 'manage_network_options' );
+		if ( is_wp_error( $guard ) ) {
+			return $guard;
+		}
+		if ( 'local' !== $profile && ! in_array( $profile, self::PROFILES, true ) ) {
+			return new \WP_Error( 'tfv_studio_unknown_profile', 'Unknown network profile.' );
+		}
+		if ( 'local' === $profile ) {
+			delete_site_option( self::NETWORK_OPTION );
+		} else {
+			$switches = array();
+			foreach ( array_keys( \TFV\Studio\Modules::NEEDS ) as $id ) {
+				$switches[ $id ] = in_array( $id, $modules, true );
+			}
+			update_site_option(
+				self::NETWORK_OPTION,
+				array(
+					'profile' => $profile,
+					'modules' => $switches,
+				)
+			);
+		}
+		\TFV\Studio\Network\Operations::set_writes_enabled( $writes );
+		\TFV\Studio\Network\Core::audit(
+			'network-permissions',
+			'ok',
+			array(
+				'profile' => $profile,
+				'writes'  => (int) $writes,
+			)
+		);
+		return array(
+			'profile'        => $profile,
+			'network_writes' => (bool) $writes,
+		);
+	}
 
 	/**
 	 * Is Easy MCP AI active?
@@ -55,6 +157,7 @@ final class Bridge {
 			'compatible'        => null !== $version && version_compare( $version, self::MIN_VERSION, '>=' ),
 			'abilities_api'     => function_exists( 'wp_get_abilities' ),
 			'profile'           => self::profile(),
+			'profile_source'    => self::network_settings() ? 'network' : 'site',
 			'tfv_abilities'     => count( self::catalogue() ),
 			'tfv_enabled'       => count( $ours ),
 			'tfv_enabled_names' => $ours,
@@ -67,7 +170,8 @@ final class Bridge {
 	 * @return string
 	 */
 	public static function profile() {
-		$profile = (string) get_option( self::PROFILE_OPTION, 'off' );
+		$network = self::network_settings();
+		$profile = $network ? $network['profile'] : (string) get_option( self::PROFILE_OPTION, 'off' );
 		return in_array( $profile, self::PROFILES, true ) ? $profile : 'off';
 	}
 
@@ -156,6 +260,9 @@ final class Bridge {
 	 * @return array|\WP_Error Status after the change.
 	 */
 	public static function apply_profile( $profile ) {
+		if ( self::network_settings() ) {
+			return new \WP_Error( 'tfv_studio_network_managed', 'TFV permissions are managed in Network Admin → TFV Network Manager → AI & MCP Permissions.' );
+		}
 		if ( ! in_array( $profile, self::PROFILES, true ) ) {
 			return new \WP_Error( 'tfv_studio_unknown_profile', __( 'Unknown profile.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}

@@ -89,3 +89,8 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 - **InstaWP mcp-wp**: ayrı bir Node.js MCP sunucusu (ikinci bağlantı ve ayrı kimlik bilgisi gerekir), REST üzerinden genel CRUD; hepsi Easy MCP AI'da var. GPL-3.0-or-later lisansı GPL-2.0-or-later dağıtımımıza kod olarak karıştırılamaz.
 - **Automattic wordpress-mcp**: arşivlendi, yerini MCP Adapter aldı.
 - Kapalı kaynak veya lisansı doğrulanamayan ürünler (Blockish, Airo, Respira, AI Engine, Royal MCP, Novamira): kod alınmaz; yalnız fikir düzeyinde izlenir.
+
+
+## Studio 0.11.1 — 2026-11-13
+
+Added independent network-site creation and an optional network-wide TFV permission/module policy in `packages/studio/`. No third-party code or new dependency was imported. Existing Easy MCP AI public option hooks and native WordPress site creation are used. Source, integration/browser regression tests and [test evidence](testing/2026-11-13-studio-0.11.1/REPORT.md) are included. User explicitly requested GitHub merge; production deployment remains outside this change.

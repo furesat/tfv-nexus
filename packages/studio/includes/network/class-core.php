@@ -114,6 +114,9 @@ final class Core {
 		return self::on_site(
 			$site_id,
 			static function () {
+				if ( 'independent' === get_option( 'tfv_nm_site_type', '' ) ) {
+					return '';
+				}
 				$stored = get_option( 'tfv_nm_language', '' );
 				if ( isset( self::LOCALES[ $stored ] ) ) {
 					return $stored;
