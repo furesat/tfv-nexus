@@ -317,8 +317,17 @@ final class Editability {
 			if ( ! empty( $attrs['imageUrl'] ) && empty( $attrs['imageId'] ) ) {
 				++$stats['url_only'];
 			}
-			if ( ! empty( $attrs['imageId'] ) && isset( $attrs['imageAlt'] ) && '' === trim( (string) $attrs['imageAlt'] ) ) {
+			// TFV blocks: an image without its own alt text falls back to the
+			// Media Library's; report it only when both are empty.
+			if ( ! empty( $attrs['imageId'] ) && self::alt_missing( $attrs['imageId'], isset( $attrs['imageAlt'] ) ? $attrs['imageAlt'] : '' ) ) {
 				++$stats['alt'];
+			}
+			if ( 'tfv/gallery' === $name && ! empty( $attrs['images'] ) && is_array( $attrs['images'] ) ) {
+				foreach ( $attrs['images'] as $image ) {
+					if ( is_array( $image ) && ( ! empty( $image['id'] ) || ! empty( $image['url'] ) ) && self::alt_missing( isset( $image['id'] ) ? $image['id'] : 0, isset( $image['alt'] ) ? $image['alt'] : '' ) ) {
+						++$stats['alt'];
+					}
+				}
 			}
 			// Depth Scene stores its poster as an editable Media Library ID and
 			// uses a separately editable alternative-text field.
@@ -353,5 +362,19 @@ final class Editability {
 				self::walk( $block['innerBlocks'], $stats, $styled );
 			}
 		}
+	}
+
+	/**
+	 * Whether an image has no alt text, neither its own nor the Media Library's.
+	 *
+	 * @param int    $id  Attachment ID (0 for none).
+	 * @param string $alt Alt text set on the block.
+	 * @return bool
+	 */
+	private static function alt_missing( $id, $alt ) {
+		if ( '' !== trim( (string) $alt ) ) {
+			return false;
+		}
+		return ! $id || '' === trim( (string) get_post_meta( (int) $id, '_wp_attachment_image_alt', true ) );
 	}
 }

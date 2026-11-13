@@ -50,6 +50,7 @@ No. All fonts ship with the plugin and are served from your own site.
 
 = 0.11.5 =
 * save-pattern: saves a section as a pattern of the site (unsynced by default, optional category), so the customer reuses it from the inserter. Content the customer cannot edit is refused; refs are removed from the copy.
+* audit-editability: TFV block and gallery images are reported without alt text only when the Media Library has none either (images without an imageAlt attribute were missed, images whose library alt WordPress uses were reported).
 
 = 0.11.4 =
 * Stable block refs: edit-block-tree takes ref instead of path; get-page-outline lists refs. Blocks the tree tools insert, replace or duplicate, and sections named by name-sections, get one (metadata.tfvRef, invisible to the customer).
