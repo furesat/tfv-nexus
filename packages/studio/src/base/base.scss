@@ -440,6 +440,8 @@
 	max-height: none;
 	height: 100%;
 }
+/* Theme heading colours are made for the page background, not the pop-up. */
+.tfv-overlay :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
 .tfv-overlay:focus { outline: none; }
 .tfv-overlay__close {
 	position: sticky;

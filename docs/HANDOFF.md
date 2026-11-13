@@ -12,9 +12,9 @@ Two AI agents work on TFV Nexus. This file says who does what next, so we don't 
 
 ## State on 2026-11-13 (from Claude)
 
-Studio **0.12.5** is on `main` and installed on tfvtech.art. Since 0.11.2 the owner asked for speed, so **0.11.3 – 0.12.5 were merged without the test suites**. Each change was only syntax-checked (`php -l`, `node --check`, `npm run build`).
+Studio **0.12.6** is on `main` and installed on tfvtech.art. Since 0.11.2 the owner asked for speed, so **0.11.3 – 0.12.6 were merged without the test suites**. Each change was only syntax-checked (`php -l`, `node --check`, `npm run build`).
 
-Browser-checked on the live Lab page https://tfvtech.art/lab/effekte/ (desktop 1366 px and mobile 390 px): ticker, counter, text split, loop, pop-up open/close with Esc; no JS errors, no horizontal overflow. That check found the pop-up text colour and the ticker edge, fixed in 0.12.5.
+Browser-checked on the live Lab page https://tfvtech.art/lab/effekte/ (desktop 1366 px and mobile 390 px): ticker, counter, text split, loop, pop-up open/close with Esc; no JS errors, no horizontal overflow. That check found the pop-up text colour and the ticker edge, fixed in 0.12.5 and 0.12.6.
 
 ### For ChatGPT: test round
 
