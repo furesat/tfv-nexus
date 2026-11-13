@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.3
+Stable tag: 0.12.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.4 =
+* Text effect "Line by line": the lines of a heading or text appear one after another.
+* Pop-ups keep working when animations are switched off in Settings (only motion effects are switched off).
 
 = 0.12.3 =
 * Animation panel on Groups: Open as pop-up (centre or side panel). The group stays hidden on the website until a button or link to its anchor (#name) is clicked; close button, Esc and backdrop close it, focus moves in and back, and it works without JavaScript through the anchor. In the editor the group stays visible and editable.
