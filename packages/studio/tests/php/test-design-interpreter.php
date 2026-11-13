@@ -44,8 +44,9 @@ use TFV\Studio\Design_Interpreter;
 
 	$studio = Design_Interpreter::analyze( array( 'scope' => 'tfv', 'requirements' => array( array( 'feature' => 'interaction.carousel' ) ) ) );
 	T::ok( is_array( $studio ), 'TFV-only inventory can be evaluated independently' );
-	$has_gallery = \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/gallery' );
-	T::same( $has_gallery ? 'native' : 'requires_custom_component', $studio['requirements'][0]['status'], 'carousel decision follows real gallery registration' );
+	$registry = \WP_Block_Type_Registry::get_instance();
+	$has_carousel = $registry->is_registered( 'tfv/gallery' ) || $registry->is_registered( 'tfv/cards' );
+	T::same( $has_carousel ? 'native' : 'requires_custom_component', $studio['requirements'][0]['status'], 'carousel decision follows registered carousel providers' );
 
 	T::ok( isset( Abilities::definitions()['analyze-design-needs'] ), 'design interpreter is registered as an ability' );
 	T::same( true, Abilities::definitions()['analyze-design-needs']['readonly'], 'design interpreter cannot write' );
