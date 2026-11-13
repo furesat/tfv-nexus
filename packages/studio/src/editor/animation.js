@@ -54,6 +54,8 @@ const DEFAULTS = {
 	loop: '',
 	loopDuration: 3000,
 	loopStrength: 50,
+	counter: false,
+	counterDuration: 2000,
 	text: '',
 	textStagger: 40,
 	ticker: '',
@@ -249,6 +251,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.loop ||
 			anim.ticker ||
 			anim.text ||
+			anim.counter ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -261,6 +264,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.loop &&
 				! next.ticker &&
 				! next.text &&
+				! next.counter &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -666,6 +670,28 @@ const withAnimationPanel = createHigherOrderComponent(
 									__next40pxDefaultSize
 								/>
 							</>
+						) }
+						<ToggleControl
+							label={ __( 'Count up numbers', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'Numbers in this block count up from 0 when it comes into view, in the format you typed (1.250+, 4,8, 98 %).',
+								'tfv-dynamic-studio'
+							) }
+							checked={ anim.counter }
+							onChange={ ( counter ) => update( { counter } ) }
+							__nextHasNoMarginBottom
+						/>
+						{ anim.counter && (
+							<RangeControl
+								label={ __( 'Counting time (ms)', 'tfv-dynamic-studio' ) }
+								value={ anim.counterDuration }
+								onChange={ ( counterDuration ) => update( { counterDuration } ) }
+								min={ 300 }
+								max={ 6000 }
+								step={ 100 }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
 						) }
 						<SelectControl
 							label={ __( 'Text effect', 'tfv-dynamic-studio' ) }
