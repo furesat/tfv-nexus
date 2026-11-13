@@ -209,9 +209,27 @@ final class Platform {
 				),
 				'required'    => array( 'post_id', 'pattern' ),
 			);
+			$defs['set-customer-mode']  = array(
+				'label'       => 'Set customer mode for a page',
+				'description' => 'mode "content": the layout of each top-level section is locked with WordPress\'s own content-only lock; the customer still changes every text, image and link in place, cannot move or delete blocks by accident, and lifts the lock any time with "Edit pattern" in the block sidebar ("Modify" in older WordPress). mode "open" removes the locks this tool set (never locks set by someone else). Use it on finished pages handed to a customer who asked for it; it is off unless you call it. Supports dry_run and if_match.',
+				'readonly'    => false,
+				'properties'  => array(
+					'post_id'  => array(
+						'type'        => 'integer',
+						'description' => 'ID of the page, post, template or template part.',
+					),
+					'mode'     => array(
+						'type' => 'string',
+						'enum' => array( 'content', 'open' ),
+					),
+					'dry_run'  => array( 'type' => 'boolean' ),
+					'if_match' => array( 'type' => 'integer' ),
+				),
+				'required'    => array( 'post_id', 'mode' ),
+			);
 			$defs['name-sections']      = array(
 				'label'       => 'Name the sections of a page',
-				'description' => 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. Existing names are kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.',
+				'description' => 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. A name it gave earlier follows the heading when the heading changed; a name somebody else set (the customer in the List View) is kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.',
 				'readonly'    => false,
 				'properties'  => array(
 					'post_id'   => array(
@@ -271,6 +289,8 @@ final class Platform {
 				return Page_Tools::insert_pattern( $input );
 			case 'name-sections':
 				return Page_Tools::name_sections( $input );
+			case 'set-customer-mode':
+				return Page_Tools::set_customer_mode( $input );
 		}
 		return new \WP_Error( 'tfv_unknown_ability', __( 'Unknown ability.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 	}

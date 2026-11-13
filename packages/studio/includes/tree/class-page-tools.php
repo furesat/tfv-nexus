@@ -30,6 +30,20 @@ final class Page_Tools {
 	const NAME_LENGTH = 48;
 
 	/**
+	 * Block metadata key that remembers the name name_sections() gave. While
+	 * metadata.name still equals it the name is the tool's and follows the
+	 * heading; once the customer renames the section in the List View the two
+	 * differ and the customer's name is kept.
+	 */
+	const AUTO_NAME_KEY = 'tfvAutoName';
+
+	/**
+	 * Block metadata key that marks a content-only lock set by
+	 * set_customer_mode(), so "open" removes only those.
+	 */
+	const CUSTOMER_MODE_KEY = 'tfvCustomerMode';
+
+	/**
 	 * Insert a registered pattern or a synced pattern into a post.
 	 *
 	 * @param array $input post_id, pattern, position?, synced?, dry_run?, if_match?.
@@ -193,7 +207,10 @@ final class Page_Tools {
 		foreach ( $blocks as $index => $block ) {
 			$name     = (string) $block['blockName'];
 			$existing = isset( $block['attrs']['metadata']['name'] ) ? (string) $block['attrs']['metadata']['name'] : '';
-			if ( '' !== $existing && ! $overwrite ) {
+			$auto     = isset( $block['attrs']['metadata'][ self::AUTO_NAME_KEY ] ) ? (string) $block['attrs']['metadata'][ self::AUTO_NAME_KEY ] : '';
+			// A name this tool gave and nobody changed follows the heading; a name the customer chose is kept.
+			$ours = '' !== $existing && $existing === $auto;
+			if ( '' !== $existing && ! $ours && ! $overwrite ) {
 				$kept[]            = array(
 					'path' => (string) $index,
 					'name' => $existing,
@@ -205,6 +222,15 @@ final class Page_Tools {
 				continue;
 			}
 			$label = self::label_for( $block );
+			if ( $ours && '' !== $label && ( $label === $existing || ( 0 === strpos( $existing, $label . ' ' ) && ctype_digit( substr( $existing, strlen( $label ) + 1 ) ) && ! isset( $used[ $existing ] ) ) ) ) {
+				// Still matches its heading (or its numbered variant): nothing to do.
+				$kept[]            = array(
+					'path' => (string) $index,
+					'name' => $existing,
+				);
+				$used[ $existing ] = true;
+				continue;
+			}
 			if ( '' === $label ) {
 				// A lone heading, paragraph or image already shows its own text in the List View.
 				if ( ! empty( $block['innerBlocks'] ) || 0 === strpos( $name, 'tfv/' ) ) {
@@ -223,7 +249,16 @@ final class Page_Tools {
 				++$suffix;
 			}
 			$used[ $unique ] = true;
-			$store->apply_block_update_in_place( $blocks[ $index ], array( 'metadata' => array( 'name' => $unique ) ), null );
+			$store->apply_block_update_in_place(
+				$blocks[ $index ],
+				array(
+					'metadata' => array(
+						'name'              => $unique,
+						self::AUTO_NAME_KEY => $unique,
+					),
+				),
+				null
+			);
 			$named[] = array(
 				'path'  => (string) $index,
 				'block' => $name,
@@ -251,6 +286,123 @@ final class Page_Tools {
 			'before_revision_id'  => $saved['before_revision_id'],
 			'revision_id'         => $saved['revision_id'],
 			'current_revision_id' => $saved['revision_id'],
+		);
+	}
+
+	/**
+	 * Customer mode: lock the layout of a page's sections, keep their content
+	 * editable. Uses WordPress's own content-only lock (templateLock
+	 * "contentOnly"), so the customer changes texts, images and links in place
+	 * and can lift the lock at any time ("Edit pattern" in the block sidebar of
+	 * WordPress 7.1, "Modify" in the toolbar of older versions).
+	 * Only locks this tool set are removed again.
+	 *
+	 * @param array $input post_id, mode ("content" or "open"), dry_run?, if_match?.
+	 * @return array|\WP_Error
+	 */
+	public static function set_customer_mode( array $input ) {
+		$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
+		$mode    = isset( $input['mode'] ) ? (string) $input['mode'] : '';
+		$dry_run = ! empty( $input['dry_run'] );
+		if ( ! in_array( $mode, array( 'content', 'open' ), true ) ) {
+			return new \WP_Error( 'invalid_mode', __( 'mode must be "content" (lock the layout, keep content editable) or "open".', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
+		}
+		$store = new Block_Store( new Block_Policy(), new Block_Safety() );
+		if ( ! $store->begin( $post_id ) ) {
+			return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
+		}
+		$stale = self::check_if_match( $store, $post_id, $input );
+		if ( is_wp_error( $stale ) ) {
+			return $stale;
+		}
+		$blocks   = $store->parse_blocks( $store->pending_content() );
+		$changed  = array();
+		$skipped  = array();
+		$registry = \WP_Block_Type_Registry::get_instance();
+		foreach ( $blocks as $index => $block ) {
+			$name  = (string) $block['blockName'];
+			$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+			$ours  = ! empty( $attrs['metadata'][ self::CUSTOMER_MODE_KEY ] );
+			$label = isset( $attrs['metadata']['name'] ) ? (string) $attrs['metadata']['name'] : $name;
+			if ( 'open' === $mode ) {
+				if ( ! $ours ) {
+					continue;
+				}
+				$meta = $attrs['metadata'];
+				unset( $meta[ self::CUSTOMER_MODE_KEY ] );
+				unset( $blocks[ $index ]['attrs']['templateLock'] );
+				$blocks[ $index ]['attrs']['metadata'] = $meta;
+				if ( ! $meta ) {
+					unset( $blocks[ $index ]['attrs']['metadata'] );
+				}
+				$changed[] = array(
+					'path'  => (string) $index,
+					'block' => $name,
+					'name'  => $label,
+				);
+				continue;
+			}
+			if ( $ours || empty( $block['innerBlocks'] ) ) {
+				continue;
+			}
+			$type = $registry->get_registered( $name );
+			if ( ! $type || ! isset( $type->attributes['templateLock'] ) ) {
+				$skipped[] = array(
+					'path'   => (string) $index,
+					'block'  => $name,
+					'reason' => 'This block has no content-only lock.',
+				);
+				continue;
+			}
+			if ( isset( $attrs['templateLock'] ) && false !== $attrs['templateLock'] && '' !== $attrs['templateLock'] ) {
+				$skipped[] = array(
+					'path'   => (string) $index,
+					'block'  => $name,
+					'reason' => 'Already locked by someone else (' . wp_json_encode( $attrs['templateLock'] ) . '); left as it is.',
+				);
+				continue;
+			}
+			$store->apply_block_update_in_place(
+				$blocks[ $index ],
+				array(
+					'templateLock' => 'contentOnly',
+					'metadata'     => array( self::CUSTOMER_MODE_KEY => true ),
+				),
+				null
+			);
+			$changed[] = array(
+				'path'  => (string) $index,
+				'block' => $name,
+				'name'  => $label,
+			);
+		}
+		if ( $changed ) {
+			$buffered = $store->save_blocks( $post_id, $blocks );
+			if ( is_wp_error( $buffered ) ) {
+				$store->commit( false );
+				return $buffered;
+			}
+		}
+		$saved = $store->commit( ! $dry_run );
+		if ( is_wp_error( $saved ) ) {
+			return $saved;
+		}
+		return self::with_score(
+			array(
+				'success'             => true,
+				'summary'             => 'content' === $mode ? count( $changed ) . ' section(s) locked to content editing.' : count( $changed ) . ' section(s) opened.',
+				'mode'                => $mode,
+				'dry_run'             => $dry_run,
+				'changed'             => $saved['changed'],
+				'sections'            => $changed,
+				'skipped'             => $skipped,
+				'customer_hint'       => 'content' === $mode ? 'Texts, images and links stay editable in place. To move, add or remove blocks in a section, select it and choose "Edit pattern" in the block sidebar ("Modify" in older WordPress versions).' : '',
+				'before_revision_id'  => $saved['before_revision_id'],
+				'revision_id'         => $saved['revision_id'],
+				'current_revision_id' => $saved['revision_id'],
+			),
+			$post_id,
+			$dry_run
 		);
 	}
 

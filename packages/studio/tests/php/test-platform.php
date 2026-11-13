@@ -37,7 +37,7 @@ Modules::save( array_keys( Modules::all() ) );
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
 if ( function_exists( 'wp_get_ability' ) ) {
-	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections' ) as $name ) {
+	foreach ( array( 'get-status', 'lint-content', 'get-guard-report', 'edit-block-tree', 'customize-template', 'insert-pattern', 'name-sections', 'set-customer-mode' ) as $name ) {
 		T::ok( null !== wp_get_ability( 'tfv-studio/' . $name ), "tfv-studio/$name is registered" );
 	}
 	$status = wp_get_ability( 'tfv-studio/get-status' )->execute();
@@ -261,6 +261,24 @@ T::same( wp_strip_all_tags( do_blocks( $sections ) ), wp_strip_all_tags( do_bloc
 T::ok( $roundtrip( $sec_page ), 'markup after name-sections round-trips' );
 $again_sec = Abilities::run( 'name-sections', array( 'post_id' => $sec_page ) );
 T::ok( is_array( $again_sec ) && false === $again_sec['changed'] && array() === $again_sec['named'], 'a second run changes nothing' );
+// The heading changes: the tool's own name follows it. Sections are counted like the tools count them (no blank-line blocks).
+$sections_of = static function ( $post_id ) {
+	return array_values( array_filter( parse_blocks( get_post( $post_id )->post_content ), static function ( $b ) { return null !== $b['blockName']; } ) );
+};
+$tree_now = $sections_of( $sec_page );
+T::same( 'Our rooms + suites 2', $tree_now[2]['attrs']['metadata']['tfvAutoName'], 'the tool remembers the name it gave' );
+Abilities::run( 'edit-block-tree', array( 'post_id' => $sec_page, 'op' => 'update-html', 'path' => '2.0', 'innerHTML' => '<h2 class="wp-block-heading">Breakfast on the terrace</h2>' ) );
+$follow = Abilities::run( 'name-sections', array( 'post_id' => $sec_page ) );
+T::same( array( 'Breakfast on the terrace' ), wp_list_pluck( $follow['named'], 'name' ), 'a name the tool gave follows a changed heading' );
+// The customer renames that section in the List View (metadata.name only): the name is theirs now.
+$tree_now = $sections_of( $sec_page );
+$tree_now[2]['attrs']['metadata']['name'] = 'Frühstück';
+wp_update_post( wp_slash( array( 'ID' => $sec_page, 'post_content' => implode( "\n\n", array_map( 'serialize_block', $tree_now ) ) ) ) );
+Abilities::run( 'edit-block-tree', array( 'post_id' => $sec_page, 'op' => 'update-html', 'path' => '2.0', 'innerHTML' => '<h2 class="wp-block-heading">Dinner by the sea</h2>' ) );
+$kept_customer = Abilities::run( 'name-sections', array( 'post_id' => $sec_page ) );
+T::same( array(), wp_list_pluck( $kept_customer['named'], 'name' ), 'a name the customer chose is not replaced' );
+T::ok( in_array( 'Frühstück', wp_list_pluck( $kept_customer['already_named'], 'name' ), true ), 'the customer name is reported as kept' );
+T::same( 'Frühstück', $sections_of( $sec_page )[2]['attrs']['metadata']['name'], 'the customer name is still stored' );
 $over = Abilities::run( 'name-sections', array( 'post_id' => $sec_page, 'overwrite' => true ) );
 T::same( 'First', $over['named'][0]['name'], 'overwrite replaces an existing name' );
 if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/hero' ) ) {
@@ -269,8 +287,46 @@ if ( $has_studio && null !== \WP_Block_Type_Registry::get_instance()->get_regist
 	T::same( array( 'Welcome to the coast' ), wp_list_pluck( $hero_named['named'], 'name' ), 'a TFV block is named from its heading attribute' );
 	T::ok( false !== strpos( do_blocks( get_post( $hero_page )->post_content ), 'Welcome to the coast' ), 'the named TFV block still renders' );
 }
+// Customer mode: layout locked to content editing, content stays editable, only our locks are removed.
+$locked_src = "<!-- wp:group {\"metadata\":{\"name\":\"Intro\"}} -->\n<div class=\"wp-block-group\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Welcome</h2>\n<!-- /wp:heading --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"templateLock\":\"all\"} -->\n<div class=\"wp-block-group\"><!-- wp:paragraph -->\n<p>Locked by the theme</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:paragraph -->\n<p>Lone paragraph</p>\n<!-- /wp:paragraph -->";
+$pages[]  = $cm_page = T::page( $locked_src );
+$cm_dry   = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'content', 'dry_run' => true ) );
+T::ok( is_array( $cm_dry ) && 1 === count( $cm_dry['sections'] ) && $locked_src === get_post( $cm_page )->post_content, 'customer mode dry run reports and writes nothing' );
+$cm = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'content' ) );
+T::same( array( 'Intro' ), wp_list_pluck( $cm['sections'], 'name' ), 'the section with inner blocks is locked' );
+T::same( array( '1' ), wp_list_pluck( $cm['skipped'], 'path' ), 'a lock somebody else set is left alone' );
+$cm_tree = $sections_of( $cm_page );
+T::same( 'contentOnly', $cm_tree[0]['attrs']['templateLock'], 'the lock is WordPress\'s content-only lock' );
+T::same( 'Intro', $cm_tree[0]['attrs']['metadata']['name'], 'the section name is kept' );
+T::same( 'all', $cm_tree[1]['attrs']['templateLock'], 'the foreign lock is unchanged' );
+T::ok( ! isset( $cm_tree[2]['attrs']['templateLock'] ), 'a block without inner blocks gets no lock' );
+T::same( wp_strip_all_tags( do_blocks( $locked_src ) ), wp_strip_all_tags( do_blocks( get_post( $cm_page )->post_content ) ), 'what a visitor sees is unchanged' );
+T::ok( $roundtrip( $cm_page ), 'markup in customer mode round-trips' );
+$cm_again = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'content' ) );
+T::ok( is_array( $cm_again ) && false === $cm_again['changed'], 'locking twice changes nothing' );
+T::same( 100, \TFV\Studio\Editability::audit( array( 'post_id' => $cm_page ) )['score'], 'a page in customer mode still scores 100' );
+$cm_open = Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'open' ) );
+T::same( 1, count( $cm_open['sections'] ), 'open removes the lock this tool set' );
+$cm_tree = $sections_of( $cm_page );
+T::ok( ! isset( $cm_tree[0]['attrs']['templateLock'] ) && ! isset( $cm_tree[0]['attrs']['metadata']['tfvCustomerMode'] ), 'the lock and its marker are gone' );
+T::same( 'Intro', $cm_tree[0]['attrs']['metadata']['name'], 'the section name survives opening' );
+T::same( 'all', $cm_tree[1]['attrs']['templateLock'], 'open never removes a foreign lock' );
+T::code( 'tfv_invalid_input', Abilities::run( 'set-customer-mode', array( 'post_id' => $cm_page, 'mode' => 'frozen' ) ), 'an unknown mode is refused by the schema' );
+T::code( 'invalid_mode', \TFV\Studio\Tree\Page_Tools::set_customer_mode( array( 'post_id' => $cm_page, 'mode' => 'frozen' ) ), 'and by the tool itself' );
+
+// Design scope switch.
+$scope_before = \TFV\Studio\Design_System::state()['apply_to_theme'];
+$scope_off    = Abilities::run( 'set-design-scope', array( 'apply_to_theme' => false ) );
+T::same( false, $scope_off['apply_to_theme'], 'set-design-scope turns theme styling off' );
+T::same( false, \TFV\Studio\Design_System::state()['apply_to_theme'], 'the design state follows' );
+Abilities::run( 'rollback-design', array() );
+T::same( $scope_before, \TFV\Studio\Design_System::state()['apply_to_theme'], 'rollback-design restores the scope' );
+T::user( 'editor' );
+T::ok( ! Abilities::can( 'set-design-scope', array( 'apply_to_theme' => true ) ), 'an editor cannot change the design scope' );
+T::admin();
+
 T::user( 'subscriber' );
-T::ok( ! Abilities::can( 'insert-pattern', array( 'post_id' => $pat_page ) ) && ! Abilities::can( 'name-sections', array( 'post_id' => $sec_page ) ), 'a subscriber can use neither tool' );
+T::ok( ! Abilities::can( 'insert-pattern', array( 'post_id' => $pat_page ) ) && ! Abilities::can( 'name-sections', array( 'post_id' => $sec_page ) ) && ! Abilities::can( 'set-customer-mode', array( 'post_id' => $sec_page, 'mode' => 'content' ) ), 'a subscriber can use none of the page tools' );
 T::admin();
 
 // Templates that still live in theme files.

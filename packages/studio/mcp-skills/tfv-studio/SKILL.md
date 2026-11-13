@@ -24,6 +24,7 @@ This site is built by AI agents and then handed to a customer who edits it in th
    - General tools (`wp_update_post`, `wp_update_post_blocks`, `wp_update_template` …) only when no TFV tool does the job. Check the markup with `wp_ability_tfv_studio_lint_content` before you send it.
 5. `wp_ability_tfv_studio_audit_editability` on every page you changed. Fix the findings and run it again until the score is 100.
 6. `wp_ability_tfv_studio_name_sections` on every page you built: each section gets a name in the editor's List View from its own heading, so the customer finds it. Name the sections it lists as skipped yourself (`update-attrs` with `metadata: {name}`).
+   If the customer wants protection against breaking the layout by accident, run `wp_ability_tfv_studio_set_customer_mode` with `mode: "content"` on the finished pages; tell them they lift it with "Edit pattern".
 7. `wp_ability_tfv_studio_get_guard_report` – no page you wrote to may be left below 100 without a reason.
 8. Look at the result on desktop and mobile, then report: what changed, the final score, anything left open and why.
 

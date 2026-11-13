@@ -74,6 +74,7 @@ if ( $theme_pattern ) {
 	$extra( 'name sections after theme pattern', 'name-sections', array(), $base . "\n\n" . WP_Block_Patterns_Registry::get_instance()->get_registered( $theme_pattern )['content'] );
 }
 $extra( 'name sections', 'name-sections', array(), $base );
+$extra( 'customer mode', 'set-customer-mode', array( 'mode' => 'content' ), $base );
 $extra( 'name TFV hero', 'name-sections', array(), '<!-- wp:tfv/hero {"heading":"Welcome to the coast"} /-->' . "\n\n" . $base );
 foreach ( $cases as $name => $ops ) {
 	$id     = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Tree editor case', 'post_content' => $base ) );

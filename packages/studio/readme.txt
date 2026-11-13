@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.1
+Stable tag: 0.11.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.2 =
+* set-customer-mode: locks the layout of a page's sections with WordPress's content-only lock; texts, images and links stay editable in place, and the customer lifts the lock with "Edit pattern". Off unless an agent calls it; "open" removes only these locks.
+* name-sections: a name the tool gave follows its heading when the heading changes; a name the customer chose in the List View is never replaced.
+* set-design-scope: switch whether the design also styles the theme's own elements (was only on the Design screen).
 
 = 0.11.1 =
 * Network Admin now controls the TFV MCP profile and module switches for all existing and future sites from one screen, alongside network AI write permission.
