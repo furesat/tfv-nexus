@@ -1,0 +1,43 @@
+name: TFV WordPress plugin ZIP packaging
+
+on:
+  push:
+    branches:
+      - build/wordpress-plugin-zip-20261113
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout selected commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: packages/studio/package-lock.json
+      - name: Install and compile plugin
+        working-directory: packages/studio
+        run: |
+          npm ci
+          npm run build
+          npm run zip
+      - name: Verify installable WordPress ZIP
+        run: |
+          test -s packages/studio/dist/tfv-dynamic-studio.zip
+          unzip -l packages/studio/dist/tfv-dynamic-studio.zip | grep -q 'tfv-dynamic-studio/tfv-dynamic-studio.php'
+          unzip -l packages/studio/dist/tfv-dynamic-studio.zip | grep -q 'tfv-dynamic-studio/build/base/index.css'
+          unzip -l packages/studio/dist/tfv-dynamic-studio.zip | grep -q 'tfv-dynamic-studio/build/blocks/depth-scene/block.json'
+          php -l packages/studio/tfv-dynamic-studio.php
+      - name: Upload installable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfv-dynamic-studio-wordpress-install
+          path: packages/studio/dist/tfv-dynamic-studio.zip
+          if-no-files-found: error
+          retention-days: 7
