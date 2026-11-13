@@ -54,6 +54,9 @@ const DEFAULTS = {
 	loop: '',
 	loopDuration: 3000,
 	loopStrength: 50,
+	ticker: '',
+	tickerSpeed: 60,
+	tickerPause: true,
 	scrollEffect: '',
 	scrollIntensity: 60,
 	scrollStart: 15,
@@ -242,6 +245,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.entrance ||
 			anim.hover ||
 			anim.loop ||
+			anim.ticker ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -252,6 +256,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.entrance &&
 				! next.hover &&
 				! next.loop &&
+				! next.ticker &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -655,6 +660,42 @@ const withAnimationPanel = createHigherOrderComponent(
 									step={ 5 }
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
+								/>
+							</>
+						) }
+						<SelectControl
+							label={ __( 'Ticker', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'The blocks inside scroll endlessly, like a logo or text band. Use it on a Row or Group.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.ticker }
+							options={ [
+								{ label: __( 'Off', 'tfv-dynamic-studio' ), value: '' },
+								{ label: __( 'Scroll to the left', 'tfv-dynamic-studio' ), value: 'left' },
+								{ label: __( 'Scroll to the right', 'tfv-dynamic-studio' ), value: 'right' },
+							] }
+							onChange={ ( ticker ) => update( { ticker } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
+						{ anim.ticker && (
+							<>
+								<RangeControl
+									label={ __( 'Ticker speed (px per second)', 'tfv-dynamic-studio' ) }
+									value={ anim.tickerSpeed }
+									onChange={ ( tickerSpeed ) => update( { tickerSpeed } ) }
+									min={ 10 }
+									max={ 300 }
+									step={ 5 }
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
+								<ToggleControl
+									label={ __( 'Pause on hover', 'tfv-dynamic-studio' ) }
+									checked={ anim.tickerPause }
+									onChange={ ( tickerPause ) => update( { tickerPause } ) }
+									__nextHasNoMarginBottom
 								/>
 							</>
 						) }

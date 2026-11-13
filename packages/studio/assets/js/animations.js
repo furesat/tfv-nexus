@@ -208,8 +208,55 @@
 		}
 	}
 
+	/*
+	 * Ticker: the block's children scroll endlessly. They are moved into a
+	 * track and copied once (hidden from screen readers and keyboard), so the
+	 * loop has no seam. Without JS or with reduced motion they stay a row.
+	 */
+	function initTickers() {
+		var nodes = document.querySelectorAll( '[data-tfv-ticker]' );
+		for ( var i = 0; i < nodes.length; i++ ) {
+			( function ( el ) {
+				if ( reduce || el.querySelector( '.tfv-ticker__track' ) ) {
+					return;
+				}
+				var gap = window.getComputedStyle( el ).columnGap;
+				var track = document.createElement( 'div' );
+				track.className = 'tfv-ticker__track';
+				track.style.gap = gap && 'normal' !== gap ? gap : '2rem';
+				while ( el.firstChild ) {
+					track.appendChild( el.firstChild );
+				}
+				var originals = Array.prototype.slice.call( track.children );
+				if ( ! originals.length ) {
+					el.appendChild( track );
+					return;
+				}
+				originals.forEach( function ( child ) {
+					var copy = child.cloneNode( true );
+					copy.setAttribute( 'aria-hidden', 'true' );
+					copy.setAttribute( 'inert', '' );
+					copy.removeAttribute( 'id' );
+					track.appendChild( copy );
+				} );
+				el.appendChild( track );
+				el.classList.add( 'is-tfv-ticker-ready' );
+				function measure() {
+					var distance = track.children[ originals.length ].offsetLeft - originals[ 0 ].offsetLeft;
+					var speed = parseInt( el.getAttribute( 'data-tfv-ticker-speed' ), 10 ) || 60;
+					el.style.setProperty( '--tfv-ticker-distance', distance + 'px' );
+					el.style.setProperty( '--tfv-ticker-duration', Math.max( 2, distance / speed ) + 's' );
+				}
+				measure();
+				window.addEventListener( 'load', measure );
+				window.addEventListener( 'resize', measure );
+			} )( nodes[ i ] );
+		}
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initTickers();
 		root.classList.add( 'tfv-js' );
 		initReveal();
 		initScrollEffects();

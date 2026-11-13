@@ -417,6 +417,29 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
+	/* Ticker: set up by animations.js; without it the children stay a row. */
+	.tfv-ticker.is-tfv-ticker-ready {
+		overflow: hidden;
+		flex-wrap: nowrap;
+	}
+	.tfv-ticker__track {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		width: max-content;
+		animation: tfv-ticker var(--tfv-ticker-duration, 20s) linear infinite;
+	}
+	.tfv-ticker__track > * {
+		flex: 0 0 auto;
+		margin-block: 0;
+	}
+	.tfv-ticker--right .tfv-ticker__track { animation-direction: reverse; }
+	.tfv-ticker--pause:is(:hover, :focus-within) .tfv-ticker__track { animation-play-state: paused; }
+
+	@keyframes tfv-ticker {
+		to { translate: calc(0px - var(--tfv-ticker-distance, 50%)) 0; }
+	}
+
 	/* Loop effects: run forever, combine with hover (separate properties). */
 	.tfv-loop-float { animation: tfv-loop-float var(--tfv-loop-duration, 3s) ease-in-out infinite; }
 	.tfv-loop-pulse { animation: tfv-loop-pulse var(--tfv-loop-duration, 3s) ease-in-out infinite; }
