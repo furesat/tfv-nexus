@@ -20,11 +20,11 @@ Rules
 | 3D tilt / depth | Hover tilt, `tfv/depth-scene` | done |
 | Ticker / marquee (logos, text, images, pause on hover, direction, speed) | Ticker: left/right, speed, pause on hover, on any Row or Group | **0.11.9** |
 | Text effects (appear by letter, word or line; typewriter) | Text effect: word by word, letter by letter, typewriter; timing (by line: open) | **0.11.10** |
-| Number counter (count up in view) | – | next |
+| Number counter (count up in view) | Count up numbers, counting time; keeps the typed format | **0.11.11** |
 | Custom cursor, magnetic buttons | – | open |
 | Draggable / slideshow, carousel | Gallery slider | partly |
 | Mask / clip reveal | Entrance `reveal`, `wipe-left`, `wipe-right` | done |
-| Page transitions | View Transitions API (cross-document) as a site switch | open |
+| Page transitions | View Transitions API (cross-document) as a site switch | next |
 | Variants (click to switch states), overlays / modals | Core Details, Accordion, Tabs; overlay | open |
 
 Order: ticker → text effects → counter → page transitions → cursor and magnetic → press state and free scroll values → variants and overlays.

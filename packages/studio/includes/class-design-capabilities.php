@@ -97,6 +97,7 @@ final class Design_Capabilities {
 				'loop_effects'        => Animations::LOOPS,
 				'ticker_directions'   => array( 'left', 'right' ),
 				'text_effects'        => Animations::TEXTS,
+				'counter'             => true,
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

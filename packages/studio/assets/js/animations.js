@@ -323,8 +323,98 @@
 		}
 	}
 
+	/*
+	 * Counter: every number in the block counts up from 0 when it comes into
+	 * view, in the format the customer typed ("1.250+", "4,8", "98 %").
+	 */
+	function parseNumber( raw ) {
+		var m = raw.match( /^(\d{1,3}(?:([.,\u00a0 ])\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/ );
+		if ( ! m ) {
+			return null;
+		}
+		var group = m[ 2 ] || '';
+		var whole = parseInt( group ? m[ 1 ].split( group ).join( '' ) : m[ 1 ], 10 );
+		var decimals = m[ 4 ] ? m[ 4 ].length : 0;
+		return { value: whole + ( decimals ? parseInt( m[ 4 ], 10 ) / Math.pow( 10, decimals ) : 0 ), group: group, point: m[ 3 ] || '', decimals: decimals };
+	}
+
+	function formatNumber( n, f ) {
+		var fixed = n.toFixed( f.decimals ).split( '.' );
+		var whole = fixed[ 0 ];
+		if ( f.group ) {
+			whole = whole.replace( /\B(?=(\d{3})+(?!\d))/g, f.group );
+		}
+		return whole + ( f.decimals ? f.point + fixed[ 1 ] : '' );
+	}
+
+	function initCounters() {
+		var nodes = document.querySelectorAll( '[data-tfv-counter]' );
+		if ( reduce || ! nodes.length || ! ( 'IntersectionObserver' in window ) ) {
+			return;
+		}
+		var observer = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( ! entry.isIntersecting ) {
+					return;
+				}
+				observer.unobserve( entry.target );
+				var el = entry.target;
+				var duration = parseInt( el.getAttribute( 'data-tfv-counter' ), 10 ) || 2000;
+				var units = Array.prototype.slice.call( el.querySelectorAll( '.tfv-count' ) );
+				var start = null;
+				function frame( t ) {
+					start = start || t;
+					var p = Math.min( 1, ( t - start ) / duration );
+					var eased = 1 - Math.pow( 1 - p, 3 );
+					units.forEach( function ( u ) {
+						u.textContent = 1 === p ? u.getAttribute( 'data-final' ) : formatNumber( u._tfvFormat.value * eased, u._tfvFormat );
+					} );
+					if ( p < 1 ) {
+						window.requestAnimationFrame( frame );
+					}
+				}
+				window.requestAnimationFrame( frame );
+			} );
+		}, { threshold: 0.4 } );
+		for ( var i = 0; i < nodes.length; i++ ) {
+			var walker = document.createTreeWalker( nodes[ i ], NodeFilter.SHOW_TEXT );
+			var texts = [];
+			while ( walker.nextNode() ) {
+				texts.push( walker.currentNode );
+			}
+			texts.forEach( function ( node ) {
+				var parts = node.nodeValue.split( /(\d[\d.,\u00a0]*\d|\d)/ );
+				if ( parts.length < 2 ) {
+					return;
+				}
+				var frag = document.createDocumentFragment();
+				parts.forEach( function ( part, idx ) {
+					var f = idx % 2 ? parseNumber( part ) : null;
+					if ( ! f ) {
+						frag.appendChild( document.createTextNode( part ) );
+						return;
+					}
+					var span = document.createElement( 'span' );
+					span.className = 'tfv-count';
+					span.setAttribute( 'data-final', part );
+					span._tfvFormat = f;
+					span.textContent = part;
+					frag.appendChild( span );
+				} );
+				node.parentNode.replaceChild( frag, node );
+			} );
+			Array.prototype.forEach.call( nodes[ i ].querySelectorAll( '.tfv-count' ), function ( u ) {
+				// Keep the final width so the line does not jump while counting.
+				u.style.minWidth = u.getBoundingClientRect().width + 'px';
+				u.textContent = formatNumber( 0, u._tfvFormat );
+			} );
+			observer.observe( nodes[ i ] );
+		}
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initCounters();
 		initText();
 		initTickers();
 		root.classList.add( 'tfv-js' );

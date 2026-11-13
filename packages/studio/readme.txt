@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.11.10
+Stable tag: 0.11.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.11.11 =
+* Animation panel: Count up numbers. Every number in a heading or text counts up from 0 when it comes into view, in the format the customer typed (1.250+, 4,8, 98 %), without the line jumping.
 
 = 0.11.10 =
 * Animation panel: Text effect. Headings and text appear word by word, letter by letter or like a typewriter when they come into view, with adjustable timing. Links and bold text keep working; with reduced motion or without JavaScript the text is shown as it is.
