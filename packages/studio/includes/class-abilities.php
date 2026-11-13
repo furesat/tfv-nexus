@@ -1288,12 +1288,6 @@ final class Abilities {
 	}
 
 	/**
-	 * Read-only deterministic design gap report.
-	 *
-	 * @param array $input Structured design requirements and optional scope.
-	 * @return array|\WP_Error
-	 */
-	/**
 	 * Return the versioned editable component format and a worked example.
 	 *
 	 * @param array $input Unused.
@@ -1302,11 +1296,11 @@ final class Abilities {
 	private static function component_contract_schema( $input ) {
 		unset( $input );
 		return array(
-			'schema_version' => Design_Contract::VERSION,
-			'schema' => Design_Contract::schema(),
-			'field_types' => Design_Contract::field_types(),
-			'color_tokens' => Design_Contract::color_tokens(),
-			'example' => Design_Contract::example(),
+			'schema_version'   => Design_Contract::VERSION,
+			'schema'           => Design_Contract::schema(),
+			'field_types'      => Design_Contract::field_types(),
+			'color_tokens'     => Design_Contract::color_tokens(),
+			'example'          => Design_Contract::example(),
 			'writes_performed' => false,
 		);
 	}
@@ -1321,6 +1315,12 @@ final class Abilities {
 		return Design_Contract::validate_and_plan( $input['contract'] );
 	}
 
+	/**
+	 * Read-only deterministic design gap report.
+	 *
+	 * @param array $input Structured design requirements and optional scope.
+	 * @return array|\WP_Error
+	 */
 	private static function analyze_design_needs( $input ) {
 		return Design_Interpreter::analyze( $input );
 	}
