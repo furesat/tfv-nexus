@@ -69,7 +69,7 @@ final class Design_Capabilities {
 				'attributes'            => $attributes,
 				'visual_supports'       => $supports,
 				'parent'                => (array) $type->parent,
-				'allowed_inner_blocks'  => (array) $type->allowed_blocks,
+				'allowed_inner_blocks'  => isset( $type->allowed_blocks ) ? (array) $type->allowed_blocks : array(),
 				'dynamic_rendering'     => is_callable( $type->render_callback ),
 				'editability_evidence'  => 'declared_metadata_only',
 			);
@@ -98,7 +98,7 @@ final class Design_Capabilities {
 			'verification'   => array(
 				'level'          => 'metadata_only',
 				'editor_tested'  => false,
-				'frontend_tested'=> false,
+				'frontend_tested' => false,
 				'note'           => 'Registered metadata is not proof of visual editability, rendered fidelity or safe saving. Test in a disposable draft before claiming support.',
 			),
 		);
