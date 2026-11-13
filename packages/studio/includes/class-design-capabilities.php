@@ -96,6 +96,7 @@ final class Design_Capabilities {
 				'scroll_effects'      => Animations::SCROLL_EFFECTS,
 				'loop_effects'        => Animations::LOOPS,
 				'ticker_directions'   => array( 'left', 'right' ),
+				'text_effects'        => Animations::TEXTS,
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

@@ -54,6 +54,8 @@ const DEFAULTS = {
 	loop: '',
 	loopDuration: 3000,
 	loopStrength: 50,
+	text: '',
+	textStagger: 40,
 	ticker: '',
 	tickerSpeed: 60,
 	tickerPause: true,
@@ -246,6 +248,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.hover ||
 			anim.loop ||
 			anim.ticker ||
+			anim.text ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -257,6 +260,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.hover &&
 				! next.loop &&
 				! next.ticker &&
+				! next.text &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -662,6 +666,35 @@ const withAnimationPanel = createHigherOrderComponent(
 									__next40pxDefaultSize
 								/>
 							</>
+						) }
+						<SelectControl
+							label={ __( 'Text effect', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'The text appears word by word or letter by letter when it comes into view. Duration, delay and easing come from the entrance settings.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.text }
+							options={ [
+								{ label: __( 'None', 'tfv-dynamic-studio' ), value: '' },
+								{ label: __( 'Word by word', 'tfv-dynamic-studio' ), value: 'words' },
+								{ label: __( 'Letter by letter', 'tfv-dynamic-studio' ), value: 'letters' },
+								{ label: __( 'Typewriter', 'tfv-dynamic-studio' ), value: 'typewriter' },
+							] }
+							onChange={ ( text ) => update( { text } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
+						{ anim.text && (
+							<RangeControl
+								label={ __( 'Time between words or letters (ms)', 'tfv-dynamic-studio' ) }
+								value={ anim.textStagger }
+								onChange={ ( textStagger ) => update( { textStagger } ) }
+								min={ 10 }
+								max={ 300 }
+								step={ 5 }
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+							/>
 						) }
 						<SelectControl
 							label={ __( 'Ticker', 'tfv-dynamic-studio' ) }

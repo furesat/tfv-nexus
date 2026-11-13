@@ -254,8 +254,78 @@
 		}
 	}
 
+	/*
+	 * Text effects: words or letters appear one after another when the block
+	 * comes into view. Text nodes are split in place, so links and bold text
+	 * keep working; letters stay grouped per word, so lines break normally.
+	 */
+	function splitText( el, mode ) {
+		var index = 0;
+		var walker = document.createTreeWalker( el, NodeFilter.SHOW_TEXT );
+		var texts = [];
+		while ( walker.nextNode() ) {
+			texts.push( walker.currentNode );
+		}
+		texts.forEach( function ( node ) {
+			var parts = node.nodeValue.split( /(\s+)/ );
+			var frag = document.createDocumentFragment();
+			parts.forEach( function ( part ) {
+				if ( '' === part ) {
+					return;
+				}
+				if ( /^\s+$/.test( part ) ) {
+					frag.appendChild( document.createTextNode( part ) );
+					return;
+				}
+				var word = document.createElement( 'span' );
+				word.className = 'tfv-split__word';
+				if ( 'words' === mode ) {
+					word.classList.add( 'tfv-split__unit' );
+					word.style.setProperty( '--tfv-i', index++ );
+					word.textContent = part;
+				} else {
+					Array.from( part ).forEach( function ( ch ) {
+						var letter = document.createElement( 'span' );
+						letter.className = 'tfv-split__unit';
+						letter.style.setProperty( '--tfv-i', index++ );
+						letter.textContent = ch;
+						word.appendChild( letter );
+					} );
+				}
+				frag.appendChild( word );
+			} );
+			node.parentNode.replaceChild( frag, node );
+		} );
+	}
+
+	function initText() {
+		var nodes = document.querySelectorAll( '[data-tfv-text]' );
+		if ( reduce || ! nodes.length ) {
+			return;
+		}
+		var observer = 'IntersectionObserver' in window ? new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.add( 'is-tfv-text-in' );
+					observer.unobserve( entry.target );
+				}
+			} );
+		}, { threshold: 0.2 } ) : null;
+		for ( var i = 0; i < nodes.length; i++ ) {
+			var mode = nodes[ i ].getAttribute( 'data-tfv-text' );
+			splitText( nodes[ i ], 'words' === mode ? 'words' : 'letters' );
+			nodes[ i ].classList.add( 'is-tfv-text-ready' );
+			if ( observer ) {
+				observer.observe( nodes[ i ] );
+			} else {
+				nodes[ i ].classList.add( 'is-tfv-text-in' );
+			}
+		}
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initText();
 		initTickers();
 		root.classList.add( 'tfv-js' );
 		initReveal();
