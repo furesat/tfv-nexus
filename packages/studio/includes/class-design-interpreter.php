@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Design_Interpreter {
 
-	const SCHEMA_VERSION = '1.0.0';
+	const SCHEMA_VERSION   = '1.0.0';
 	const MAX_REQUIREMENTS = 24;
 
 	/**
@@ -29,55 +29,97 @@ final class Design_Interpreter {
 	 */
 	public static function catalog() {
 		return array(
-			'hero.image' => array(
+			'hero.image'            => array(
 				'native'  => array(
-					array( 'block' => 'tfv/hero', 'attrs' => array( 'heading', 'imageId' ) ),
-					array( 'block' => 'core/cover', 'attrs' => array( 'url' ) ),
+					array(
+						'block' => 'tfv/hero',
+						'attrs' => array( 'heading', 'imageId' ),
+					),
+					array(
+						'block' => 'core/cover',
+						'attrs' => array( 'url' ),
+					),
 				),
 				'compose' => array( array( 'core/group', 'core/image', 'core/heading' ) ),
 			),
-			'layout.columns' => array(
+			'layout.columns'        => array(
 				'native' => array(
 					array( 'block' => 'core/columns' ),
-					array( 'block' => 'tfv/cards', 'attrs' => array( 'columns' ) ),
+					array(
+						'block' => 'tfv/cards',
+						'attrs' => array( 'columns' ),
+					),
 				),
 			),
-			'layout.grid' => array(
+			'layout.grid'           => array(
 				'native'  => array(
-					array( 'block' => 'tfv/gallery', 'enum' => array( 'layout', 'grid' ) ),
-					array( 'block' => 'tfv/cards', 'enum' => array( 'layout', 'grid' ) ),
+					array(
+						'block' => 'tfv/gallery',
+						'enum'  => array( 'layout', 'grid' ),
+					),
+					array(
+						'block' => 'tfv/cards',
+						'enum'  => array( 'layout', 'grid' ),
+					),
 				),
 				// Columns are only a possible approximation, never an exact grid.
 				'compose' => array( array( 'core/group', 'core/columns' ) ),
 			),
-			'visual.typography' => array(
+			'visual.typography'     => array(
 				'native' => array(
-					array( 'block' => 'core/heading', 'supports' => array( 'typography' ) ),
-					array( 'block' => 'tfv/hero', 'attrs' => array( 'headingSize' ) ),
+					array(
+						'block'    => 'core/heading',
+						'supports' => array( 'typography' ),
+					),
+					array(
+						'block' => 'tfv/hero',
+						'attrs' => array( 'headingSize' ),
+					),
 				),
 			),
-			'visual.spacing' => array(
+			'visual.spacing'        => array(
 				'native' => array(
-					array( 'block' => 'core/group', 'supports' => array( 'spacing' ) ),
-					array( 'block' => 'tfv/hero', 'supports' => array( 'spacing' ) ),
+					array(
+						'block'    => 'core/group',
+						'supports' => array( 'spacing' ),
+					),
+					array(
+						'block'    => 'tfv/hero',
+						'supports' => array( 'spacing' ),
+					),
 				),
 			),
-			'visual.overlay' => array(
+			'visual.overlay'        => array(
 				'native'  => array(
-					array( 'block' => 'tfv/hero', 'attrs' => array( 'overlayColor', 'overlayOpacity' ) ),
-					array( 'block' => 'core/cover', 'attrs' => array( 'dimRatio' ) ),
+					array(
+						'block' => 'tfv/hero',
+						'attrs' => array( 'overlayColor', 'overlayOpacity' ),
+					),
+					array(
+						'block' => 'core/cover',
+						'attrs' => array( 'dimRatio' ),
+					),
 				),
 				'compose' => array( array( 'core/cover', 'core/heading' ) ),
 			),
-			'interaction.carousel' => array(
+			'interaction.carousel'  => array(
 				'native' => array(
-					array( 'block' => 'tfv/gallery', 'enum' => array( 'layout', 'carousel' ) ),
-					array( 'block' => 'tfv/cards', 'enum' => array( 'layout', 'carousel' ) ),
+					array(
+						'block' => 'tfv/gallery',
+						'enum'  => array( 'layout', 'carousel' ),
+					),
+					array(
+						'block' => 'tfv/cards',
+						'enum'  => array( 'layout', 'carousel' ),
+					),
 				),
 			),
-			'interaction.lightbox' => array(
+			'interaction.lightbox'  => array(
 				'native' => array(
-					array( 'block' => 'tfv/gallery', 'attrs' => array( 'lightbox' ) ),
+					array(
+						'block' => 'tfv/gallery',
+						'attrs' => array( 'lightbox' ),
+					),
 				),
 			),
 			'interaction.accordion' => array(
@@ -86,26 +128,29 @@ final class Design_Interpreter {
 					array( 'block' => 'tfv/accordion' ),
 				),
 			),
-			'interaction.tabs' => array(
+			'interaction.tabs'      => array(
 				'native' => array(
 					array( 'block' => 'core/tabs' ),
 					array( 'block' => 'tfv/tabs' ),
 				),
 			),
-			'interaction.modal' => array(
+			'interaction.modal'     => array(
 				'native' => array(
 					array( 'block' => 'tfv/modal' ),
 				),
 			),
-			'motion.entrance' => array( 'motion' => 'entrance_effects' ),
-			'motion.hover'    => array( 'motion' => 'hover_effects' ),
-			'motion.scroll'   => array( 'motion' => 'scroll_effects' ),
-			'visual.depth-scene' => array(
+			'motion.entrance'       => array( 'motion' => 'entrance_effects' ),
+			'motion.hover'          => array( 'motion' => 'hover_effects' ),
+			'motion.scroll'         => array( 'motion' => 'scroll_effects' ),
+			'visual.depth-scene'    => array(
 				'native' => array(
-					array( 'block' => 'tfv/depth-scene', 'attrs' => array( 'headline', 'poster', 'poster_alt', 'tilt', 'motion_enabled' ) ),
+					array(
+						'block' => 'tfv/depth-scene',
+						'attrs' => array( 'headline', 'poster', 'poster_alt', 'tilt', 'motion_enabled' ),
+					),
 				),
 			),
-			'visual.3d-scene' => array( 'native' => array() ),
+			'visual.3d-scene'       => array( 'native' => array() ),
 		);
 	}
 
@@ -162,15 +207,19 @@ final class Design_Interpreter {
 		if ( ! is_array( $requirements ) || ! count( $requirements ) || count( $requirements ) > self::MAX_REQUIREMENTS ) {
 			return new \WP_Error( 'tfv_invalid_design_requirements', __( 'Provide 1 to 24 design requirements.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
-		$scope = isset( $input['scope'] ) ? $input['scope'] : 'all';
+		$scope     = isset( $input['scope'] ) ? $input['scope'] : 'all';
 		$inventory = Design_Capabilities::inspect( array( 'scope' => $scope ) );
 		if ( is_wp_error( $inventory ) ) {
 			return $inventory;
 		}
 		$catalog = self::catalog();
 		$results = array();
-		$seen = array();
-		$totals = array( 'native' => 0, 'adaptive_candidate' => 0, 'requires_custom_component' => 0 );
+		$seen    = array();
+		$totals  = array(
+			'native'                    => 0,
+			'adaptive_candidate'        => 0,
+			'requires_custom_component' => 0,
+		);
 		foreach ( $requirements as $index => $requirement ) {
 			if ( ! is_array( $requirement ) || ! isset( $requirement['feature'] ) || ! is_string( $requirement['feature'] ) ) {
 				return new \WP_Error( 'tfv_invalid_design_requirement', __( 'Each requirement needs a feature name.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
@@ -184,8 +233,8 @@ final class Design_Interpreter {
 				return new \WP_Error( 'tfv_invalid_design_requirement_id', __( 'Design requirement IDs must be unique slugs.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
 			$seen[ $id ] = true;
-			$value = isset( $requirement['value'] ) ? $requirement['value'] : '';
-			$rule  = $catalog[ $feature ];
+			$value       = isset( $requirement['value'] ) ? $requirement['value'] : '';
+			$rule        = $catalog[ $feature ];
 			if ( ! is_string( $value ) || strlen( $value ) > 64 || ( '' !== $value && ! isset( $rule['motion'] ) ) ) {
 				return new \WP_Error( 'tfv_invalid_design_value', __( 'Only motion features accept a named preset value.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 			}
@@ -205,12 +254,17 @@ final class Design_Interpreter {
 					}
 				}
 				if ( $motion_block && $allowed ) {
-					$status   = $inventory['tfv_extensions']['animations_enabled'] ? 'native' : 'adaptive_candidate';
-					$reason   = 'TFV animation attribute and preset are declared on a registered block.';
+					$status = $inventory['tfv_extensions']['animations_enabled'] ? 'native' : 'adaptive_candidate';
+					$reason = 'TFV animation attribute and preset are declared on a registered block.';
 					if ( 'adaptive_candidate' === $status ) {
 						$reason = 'TFV animations are disabled; a site administrator must enable them before testing.';
 					}
-					$evidence = array( 'block' => $motion_block, 'attribute' => 'tfvAnimation', 'preset' => $value, 'proof' => 'registered_metadata_only' );
+					$evidence = array(
+						'block'     => $motion_block,
+						'attribute' => 'tfvAnimation',
+						'preset'    => $value,
+						'proof'     => 'registered_metadata_only',
+					);
 				}
 			} else {
 				foreach ( isset( $rule['native'] ) ? $rule['native'] : array() as $candidate ) {
@@ -226,7 +280,10 @@ final class Design_Interpreter {
 					foreach ( isset( $rule['compose'] ) ? $rule['compose'] : array() as $parts ) {
 						if ( ! array_diff( $parts, array_keys( $inventory['blocks'] ) ) ) {
 							$status   = 'adaptive_candidate';
-							$evidence = array( 'blocks' => $parts, 'proof' => 'possible_composition_not_tested' );
+							$evidence = array(
+								'blocks' => $parts,
+								'proof'  => 'possible_composition_not_tested',
+							);
 							$reason   = 'A composition of registered blocks may approximate this design; fidelity is unverified.';
 							break;
 						}
@@ -261,10 +318,10 @@ final class Design_Interpreter {
 			'requirements'              => $results,
 			'supported_features'        => array_keys( $catalog ),
 			'verification'              => array(
-				'level'            => 'metadata_only',
-				'visual_comparison'=> false,
+				'level'              => 'metadata_only',
+				'visual_comparison'  => false,
 				'customer_edit_test' => false,
-				'note'             => 'This report matches an AI-authored structured feature list; it does not read image pixels or certify visual fidelity or editability.',
+				'note'               => 'This report matches an AI-authored structured feature list; it does not read image pixels or certify visual fidelity or editability.',
 			),
 		);
 	}

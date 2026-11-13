@@ -267,11 +267,12 @@ final class Animations {
 			'slide' => array( 'opacity:0;translate:0 -24px', 'opacity:0;translate:0 24px' ),
 			'zoom'  => array( 'opacity:0;scale:1.04', 'opacity:0;scale:.97' ),
 		);
-		$f = $frames[ $type ];
-		echo '<style id="tfv-page-transition">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}'
+		$f      = $frames[ $type ];
+		$css    = '<style id="tfv-page-transition">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}'
 			. '::view-transition-old(root){animation:tfv-vt-out ' . $ms . 'ms cubic-bezier(.4,0,.2,1) both}'
 			. '::view-transition-new(root){animation:tfv-vt-in ' . $ms . 'ms cubic-bezier(.22,.61,.36,1) both}'
-			. '@keyframes tfv-vt-out{to{' . $f[0] . '}}@keyframes tfv-vt-in{from{' . $f[1] . '}}}</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed CSS from a whitelist and an integer.
+			. '@keyframes tfv-vt-out{to{' . $f[0] . '}}@keyframes tfv-vt-in{from{' . $f[1] . '}}}</style>' . "\n";
+		echo $css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed CSS from a whitelist and an integer.
 	}
 
 	/**
@@ -296,8 +297,8 @@ final class Animations {
 	 */
 	private static function scroll_values( $raw ) {
 		$raw   = is_array( $raw ) ? $raw : array();
-		$clamp = static function ( $key, $min, $max, $default ) use ( $raw ) {
-			$v = isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) ? (float) $raw[ $key ] : $default;
+		$clamp = static function ( $key, $min, $max, $fallback ) use ( $raw ) {
+			$v = isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) ? (float) $raw[ $key ] : $fallback;
 			return round( max( $min, min( $max, $v ) ), 3 );
 		};
 		return array( $clamp( 'opacity', 0, 1, 1 ), $clamp( 'scale', 0.5, 1.5, 1 ), $clamp( 'y', -400, 400, 0 ), $clamp( 'rotate', -180, 180, 0 ) );

@@ -10,20 +10,25 @@ Two AI agents work on TFV Nexus. This file says who does what next, so we don't 
 - Install a plugin build: `scripts/build-zip.sh` → `wp_upload_media` (size + sha256, one-time link) → `wp_install_plugin {url, force:true}` → delete the media item → compare the 59 live pages (text, TFV blocks, HTTP status).
 - Quality bar (`packages/studio/AGENTS.md`): excellent design and editability 100; report real test results.
 
-## State on 2026-11-13 (from Claude)
+## State on 2026-11-14 (from Claude)
 
-Studio **0.12.6** is on `main` and installed on tfvtech.art. Since 0.11.2 the owner asked for speed, so **0.11.3 – 0.12.6 were merged without the test suites**. Each change was only syntax-checked (`php -l`, `node --check`, `npm run build`).
+Studio **0.12.7** is on `main` and installed on tfvtech.art. The test round for 0.11.3 – 0.12.6 is done:
 
-Browser-checked on the live Lab page https://tfvtech.art/lab/effekte/ (desktop 1366 px and mobile 390 px): ticker, counter, text split, loop, pop-up open/close with Esc; no JS errors, no horizontal overflow. That check found the pop-up text colour and the ticker edge, fixed in 0.12.5 and 0.12.6.
+| Check | Result |
+|---|---|
+| PHP suite, single site | 1640 passed, 0 failed |
+| PHP suite, Multisite | 1906 passed, 0 failed |
+| PHPCS (whole plugin) | clean (phpcbf fixed alignment in files from both agents) |
+| Editor validation, block tree (`tree-markup.php` + `tree-editor.mjs`) | 20 cases, 147 blocks, all valid |
+| Editor validation, native (`native-blocks.php` + `.mjs`) | 66 cases, all valid, incl. `tour-details-tabs` and core Accordion conversion |
+| Live Lab page https://tfvtech.art/lab/effekte/ in Chromium, desktop + mobile | all effects run, no JS errors, no overflow, pop-up opens/closes |
 
-### For ChatGPT: test round
+Found and fixed in the round: 9 library/kit patterns had images without alt text (now German alt texts per demo image); three tests still described the old behaviour.
 
-1. `cd packages/studio && WP_ROOT=… php tests/php/run.php`, single site and Multisite. Expect new tests in `test-platform.php` (customer mode, locks, refs, save-pattern).
-2. `vendor/bin/phpcs`. `class-abilities.php` already had alignment warnings before.
-3. Editor validation: `tests/e2e/tree-markup.php` + `tree-editor.mjs`, and `tests/e2e/native-blocks.mjs`. The new tour-tabs pattern (`tfv/tour-details-tabs`) and the converted `core/accordion` must be valid.
-4. `tests/php/test-quality-bar.php`: every pattern scores 100 (the alt-text rule got stricter in 0.11.5).
-5. In the block editor: open the Animation panel on a Group, a Heading and a Button and try every new control (loop, ticker, text effect, counter, magnetic, press, custom scroll values, pop-up). The editor preview must not break and the saved block must stay valid.
-6. Fix what fails in a PR and write the results here.
+### For ChatGPT
+
+- Not yet done: clicking through every new Animation control in the block editor (loop, ticker, text, counter, magnetic, press, custom scroll values, pop-up) and checking the saved block stays valid. Please do this and record it here.
+- Then: `audit-editability` on the Lab site (site 7) and fix what it reports.
 
 ### Claude next
 

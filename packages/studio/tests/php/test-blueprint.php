@@ -161,7 +161,11 @@ T::ok( is_array( $copy ) && $copy['post_id'] !== $source && 'draft' === get_post
 $converted = get_post( $copy['post_id'] )->post_content;
 T::ok( false !== strpos( $converted, 'wp:cover' ) && ( false !== strpos( $converted, 'wp:accordion' ) || false !== strpos( $converted, 'wp:details' ) ) && false !== strpos( $converted, 'wp:gallery' ) && false !== strpos( $converted, 'wp:columns' ) && false !== strpos( $converted, 'wp:buttons' ), 'Core equivalents written' );
 T::ok( 1 === substr_count( $converted, 'wp:tfv/' ), 'Only the map stays a TFV block' );
-T::ok( false !== strpos( $converted, '<p>Antwort</p>' ) && false !== strpos( $converted, '<summary>Frage?</summary>' ), 'Accordion answer kept inside details' );
+if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/accordion' ) ) {
+	T::ok( false !== strpos( $converted, '<p>Antwort</p>' ) && false !== strpos( $converted, 'toggle-title">Frage?</span>' ), 'Accordion question and answer kept in the core Accordion' );
+} else {
+	T::ok( false !== strpos( $converted, '<p>Antwort</p>' ) && false !== strpos( $converted, '<summary>Frage?</summary>' ), 'Accordion answer kept inside details' );
+}
 T::same( $content, get_post( $source )->post_content, 'Original page untouched' );
 file_put_contents( getenv( 'TFV_CONVERT_OUT' ) ? getenv( 'TFV_CONVERT_OUT' ) : '/dev/null', (string) $copy['post_id'] );
 if ( ! getenv( 'TFV_CONVERT_OUT' ) ) {

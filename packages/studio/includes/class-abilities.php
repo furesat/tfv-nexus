@@ -126,7 +126,7 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
-			'get-ai-guide'              => array(
+			'get-ai-guide'                  => array(
 				'label'       => 'Get the AI guide',
 				'description' => 'START HERE. How to work with this plugin: all tools, how network writes work, the rules that keep the site editable by the customer, step-by-step workflows, MCP limits and error handling. Optional topic: goal, tools, rules, workflows, network, limits, errors.',
 				'capability'  => 'edit_posts',
@@ -134,7 +134,7 @@ final class Abilities {
 				'input'       => array( 'topic' => self::str( 'Optional section: goal, tools, rules, workflows, network, limits or errors.' ) ),
 				'callback'    => 'ai_guide',
 			),
-			'list-skills'               => array(
+			'list-skills'                   => array(
 				'label'       => 'List agent skills',
 				'description' => 'The seven agent skills of this plugin (art direction, theme system, experience, sections, interactions, editability audit, operations): role, stage, whether they are always on, the abilities each uses and its handoff.',
 				'capability'  => 'edit_posts',
@@ -142,7 +142,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_skills',
 			),
-			'select-skills'             => array(
+			'select-skills'                 => array(
 				'label'       => 'Select the skills for a task',
 				'description' => 'CALL FIRST for every design, build, conversion, content or operations task. Pass the task as the user wrote it. Returns the skills to use in working order (always-on skills, skills the user named, skills that match the task), each with a brief of its rules, the abilities it may call and the handoff fields it must return, plus a run_id for submit-skill-handoff. skills: names the user asked for ("use the creative-art-director skill"). mode: brief (default, short) or full.',
 				'capability'  => 'edit_posts',
@@ -161,7 +161,7 @@ final class Abilities {
 				'required'    => array( 'task' ),
 				'callback'    => 'select_skills',
 			),
-			'get-skill'                 => array(
+			'get-skill'                     => array(
 				'label'       => 'Read an agent skill',
 				'description' => 'Full instructions of one skill, or part: instructions (default), schema (its handoff JSON Schema), example, evals, quality (shared quality standard), all, or a section title.',
 				'capability'  => 'edit_posts',
@@ -173,7 +173,7 @@ final class Abilities {
 				'required'    => array( 'skill' ),
 				'callback'    => 'get_skill',
 			),
-			'submit-skill-handoff'      => array(
+			'submit-skill-handoff'          => array(
 				'label'       => 'Return a skill handoff',
 				'description' => 'Submit the structured result of one skill of a run. It is checked against the skill\'s JSON Schema and against the site: registered blocks, the run\'s site only, routes and components that point to each other, fonts and contrast, the real audit-editability score, evidence for customer edit tests and no hidden instructions. Rejected handoffs list the failing fields; after 3 rejections the skill is blocked for the owner. handoff_json takes the same as a JSON string.',
 				'capability'  => 'edit_posts',
@@ -186,7 +186,7 @@ final class Abilities {
 				'required'    => array( 'run_id', 'skill' ),
 				'callback'    => 'submit_skill_handoff',
 			),
-			'get-skill-run'             => array(
+			'get-skill-run'                 => array(
 				'label'       => 'Status of a skill run',
 				'description' => 'What each skill of a run returned, what is missing or blocked, the next skill and the release gates (all handoffs accepted, audit-editability 100 measured by the server, customer-role edit test, human design review).',
 				'capability'  => 'edit_posts',
@@ -195,7 +195,7 @@ final class Abilities {
 				'required'    => array( 'run_id' ),
 				'callback'    => 'get_skill_run',
 			),
-			'audit-editability'         => array(
+			'audit-editability'             => array(
 				'label'       => 'Audit customer editability',
 				'description' => 'Read-only check before delivery: finds what keeps the customer from editing the site by hand (CSS !important overriding block settings, hard-coded colors, Custom HTML or classic content, blocks of inactive plugins, images without media ID or alt text) and gives a fix for each finding with a 0-100 score. Omit post_id to scan the latest 50 published pages, posts and templates.',
 				'capability'  => 'edit_pages',
@@ -206,7 +206,7 @@ final class Abilities {
 				),
 				'callback'    => 'audit_editability',
 			),
-			'get-blueprint-schema'      => array(
+			'get-blueprint-schema'          => array(
 				'label'       => 'Get the Site Blueprint format',
 				'description' => 'The JSON Schema of a Site Blueprint (one JSON document describing design, header, footer, menu and pages), an example (a site kit as blueprint) and pattern_slots: for every library pattern the block paths and the keys you may set (content overrides). Read this before writing a blueprint.',
 				'capability'  => 'edit_pages',
@@ -214,7 +214,7 @@ final class Abilities {
 				'input'       => array( 'example' => self::str( 'Optional kit slug for the example (default tour-operator).' ) ),
 				'callback'    => 'blueprint_schema',
 			),
-			'validate-blueprint'        => array(
+			'validate-blueprint'            => array(
 				'label'       => 'Validate a Site Blueprint',
 				'description' => 'Check a blueprint without changing anything: errors (with JSON paths) block apply-blueprint, warnings are advice (e.g. Custom HTML the customer cannot edit).',
 				'capability'  => 'edit_pages',
@@ -223,7 +223,7 @@ final class Abilities {
 				'required'    => array( 'blueprint' ),
 				'callback'    => 'validate_blueprint',
 			),
-			'apply-blueprint'           => array(
+			'apply-blueprint'               => array(
 				'label'       => 'Build a site from a Site Blueprint',
 				'description' => 'Create the pages, menu, header, footer and design described by a blueprint as normal WordPress content. Existing page slugs are kept. Pages are drafts unless status "publish". Options design, parts, front (default true). Returns install_id; remove-site-kit undoes it.',
 				'capability'  => 'edit_theme_options',
@@ -237,7 +237,7 @@ final class Abilities {
 				'required'    => array( 'blueprint' ),
 				'callback'    => 'apply_blueprint',
 			),
-			'export-blueprint'          => array(
+			'export-blueprint'              => array(
 				'label'       => 'Export the site as a Site Blueprint',
 				'description' => 'Describe the current site as a blueprint: design preset and tokens, header and footer markup, published pages (as block markup). Use it to copy a site, to version it, or as a starting point to edit.',
 				'capability'  => 'edit_theme_options',
@@ -248,7 +248,7 @@ final class Abilities {
 				),
 				'callback'    => 'export_blueprint',
 			),
-			'export-theme'              => array(
+			'export-theme'                  => array(
 				'label'       => 'Export the design as a block theme',
 				'description' => 'Create a standalone WordPress block theme from the current design (theme.json with palette, fonts, fluid sizes and spacing; header, footer and page templates; bundled fonts). The customer edits it in Appearance → Editor and it works without TFV Dynamic Studio. Returns a zip URL; install:true also installs it (not activated).',
 				'capability'  => 'edit_theme_options',
@@ -261,7 +261,7 @@ final class Abilities {
 				),
 				'callback'    => 'export_theme',
 			),
-			'convert-to-core'           => array(
+			'convert-to-core'               => array(
 				'label'       => 'Convert a page to core blocks',
 				'description' => 'Make a page independent of the plugin: hero → cover, cards → columns, gallery → gallery, accordion → details, button → buttons. Blocks without a faithful core equivalent are kept and listed. mode: copy (default, new draft), replace (keeps a revision) or dry_run.',
 				'capability'  => 'edit_pages',
@@ -272,7 +272,7 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 				'callback'    => 'convert_to_core',
 			),
-			'design-page'               => array(
+			'design-page'                   => array(
 				'label'       => 'Design a page from a brief',
 				'description' => 'AI Designer: describe the page in words (German, English or Turkish) and get an editable block page. Picks the industry, design preset and library sections from the brief (e.g. "Boutique hotel at the Adriatic coast, rooms, gallery, prices and booking request"), sets the TFV landing template and returns the outline with text slots to fill via update-block. Options: title, headline, tagline, industry (boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa, agency), preset, sections (pattern slugs, overrides the planner), apply_design (also switch the site preset), brand {primary, accent, heading_font, body_font}, status, dry_run (plan only).',
 				'capability'  => 'edit_pages',
@@ -301,7 +301,7 @@ final class Abilities {
 				),
 				'callback'    => 'design_page',
 			),
-			'set-responsive'            => array(
+			'set-responsive'                => array(
 				'label'       => 'Set per-device design of a block',
 				'description' => 'Responsive Studio: set desktop, tablet or mobile settings on any block (TFV, core or third-party) without touching its HTML: hide, paddingTop, paddingBottom, paddingLeft, paddingRight, marginTop, marginBottom, minHeight, maxWidth (CSS lengths), textAlign (left/center/right), fontScale (50-200 %), order (-20..20). The customer sees and edits the same values in the block sidebar.',
 				'capability'  => 'edit_posts',
@@ -314,7 +314,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'block', 'device', 'settings' ),
 				'callback'    => 'set_responsive',
 			),
-			'list-block-styles'         => array(
+			'list-block-styles'             => array(
 				'label'       => 'List block styles',
 				'description' => 'The site block styles: named looks for block types (e.g. a "section" style for core/group that also styles the headings, links and buttons inside). Blocks use them through the class is-style-<name>; the customer edits them in Appearance → Editor → Styles → Blocks.',
 				'capability'  => 'edit_theme_options',
@@ -322,7 +322,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_block_styles',
 			),
-			'save-block-style'          => array(
+			'save-block-style'              => array(
 				'label'       => 'Create or update a block style',
 				'description' => 'Define a reusable look in theme.json style data instead of custom CSS, so the customer can edit it visually. Pass styles: [{…}] to save several at once. name (slug), label, blocks (e.g. ["core/group"]) and style: color, typography, spacing, border, shadow, dimensions, background, outline, plus elements {link, heading, h1-h6, button, caption, cite} (links/buttons may have ":hover", ":focus-visible") and blocks {"core/heading": {...}} for blocks inside. Use palette variables (var(--wp--preset--color--<slug>)) and preset sizes. Every change is kept for rollback-block-styles.',
 				'capability'  => 'edit_theme_options',
@@ -343,7 +343,7 @@ final class Abilities {
 				),
 				'callback'    => 'save_block_style',
 			),
-			'delete-block-style'        => array(
+			'delete-block-style'            => array(
 				'label'       => 'Delete a block style',
 				'description' => 'Remove a block style. Blocks keep their is-style-<name> class but lose the look; convert them first if needed.',
 				'capability'  => 'edit_theme_options',
@@ -351,14 +351,14 @@ final class Abilities {
 				'required'    => array( 'name' ),
 				'callback'    => 'delete_block_style',
 			),
-			'rollback-block-styles'     => array(
+			'rollback-block-styles'         => array(
 				'label'       => 'Undo the last block style change',
 				'description' => 'Restore the block styles as they were before the last save or delete.',
 				'capability'  => 'edit_theme_options',
 				'input'       => array(),
 				'callback'    => 'rollback_block_styles',
 			),
-			'list-component-styles'     => array(
+			'list-component-styles'         => array(
 				'label'       => 'List component styles',
 				'description' => 'Site-wide design settings for the parts of TFV blocks that Global Styles cannot reach (card, accordion, tabs, timeline, iconbox, map, hero) and for the navigation and language switcher. Returns the stored settings and the schema (setting, type, CSS variable). Use these instead of custom CSS; the customer edits them in TFV Studio → Design → Components.',
 				'capability'  => 'edit_theme_options',
@@ -366,7 +366,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_component_styles',
 			),
-			'save-component-styles'     => array(
+			'save-component-styles'         => array(
 				'label'       => 'Save component styles',
 				'description' => 'Merge component settings, e.g. {"components": {"card": {"radius": "11px", "titleSize": "19px", "linkBackground": "palette:gold", "mobile": {"padding": "8px 5px"}}}, "breakpoints": {"tablet": 1100, "mobile": 780}}. Values are CSS values; "palette:<slug>" and "font:<slug>" use the palette and font presets; null removes a setting; replace: true starts from empty. Every change is kept for rollback-component-styles.',
 				'capability'  => 'edit_theme_options',
@@ -380,14 +380,14 @@ final class Abilities {
 				),
 				'callback'    => 'save_component_styles',
 			),
-			'rollback-component-styles' => array(
+			'rollback-component-styles'     => array(
 				'label'       => 'Undo the last component style change',
 				'description' => 'Restore the component styles as they were before the last save.',
 				'capability'  => 'edit_theme_options',
 				'input'       => array(),
 				'callback'    => 'rollback_component_styles',
 			),
-			'list-theme-parts'          => array(
+			'list-theme-parts'              => array(
 				'label'       => 'List header, footer and page template designs',
 				'description' => 'Theme Builder: header and footer designs, whether the site has customized header/footer parts, and the TFV page templates (tfv-landing, tfv-page, tfv-detail, tfv-canvas).',
 				'capability'  => 'edit_theme_options',
@@ -395,7 +395,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_theme_parts',
 			),
-			'apply-theme-part'          => array(
+			'apply-theme-part'              => array(
 				'label'       => 'Apply a header or footer design',
 				'description' => 'Theme Builder: replace the site header or footer with a design from list-theme-parts. Built from core blocks (logo, title, navigation, buttons, social icons) with palette colors, so the customer edits it in Appearance → Editor. The previous version is kept for restore-theme-part. Optional menu_id points the navigation blocks to a wp_navigation menu.',
 				'capability'  => 'edit_theme_options',
@@ -407,7 +407,7 @@ final class Abilities {
 				'required'    => array( 'area', 'design' ),
 				'callback'    => 'apply_theme_part',
 			),
-			'restore-theme-part'        => array(
+			'restore-theme-part'            => array(
 				'label'       => 'Restore the previous header or footer',
 				'description' => 'Undo apply-theme-part for header or footer.',
 				'capability'  => 'edit_theme_options',
@@ -415,7 +415,7 @@ final class Abilities {
 				'required'    => array( 'area' ),
 				'callback'    => 'restore_theme_part',
 			),
-			'set-page-template'         => array(
+			'set-page-template'             => array(
 				'label'       => 'Set the template of a page',
 				'description' => 'Assign a page template, e.g. tfv-landing (full width, no title), tfv-page, tfv-detail, tfv-canvas or a theme template; "default" resets it.',
 				'capability'  => 'edit_pages',
@@ -426,7 +426,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'template' ),
 				'callback'    => 'set_page_template',
 			),
-			'list-site-kits'            => array(
+			'list-site-kits'                => array(
 				'label'       => 'List ready-made site kits',
 				'description' => 'Premium Library: complete starter sites (design preset, header, footer, pages, menu): boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa, agency. Also lists previous installs.',
 				'capability'  => 'edit_theme_options',
@@ -434,7 +434,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_site_kits',
 			),
-			'install-site-kit'          => array(
+			'install-site-kit'              => array(
 				'label'       => 'Install a site kit',
 				'description' => 'Create a complete starter site: pages from library sections (existing slugs are kept), a main menu, header and footer, the design preset and the front page. Pages are drafts unless status "publish". Options design, parts, front (default true). Returns install_id for remove-site-kit.',
 				'capability'  => 'edit_theme_options',
@@ -448,7 +448,7 @@ final class Abilities {
 				'required'    => array( 'kit' ),
 				'callback'    => 'install_site_kit',
 			),
-			'remove-site-kit'           => array(
+			'remove-site-kit'               => array(
 				'label'       => 'Remove an installed site kit',
 				'description' => 'Undo install-site-kit: created pages to the trash, menu deleted, header/footer, design and front page restored.',
 				'capability'  => 'edit_theme_options',
@@ -456,7 +456,7 @@ final class Abilities {
 				'required'    => array( 'install_id' ),
 				'callback'    => 'remove_site_kit',
 			),
-			'get-site-context'          => array(
+			'get-site-context'              => array(
 				'label'       => 'Get TFV site context',
 				'description' => 'Returns everything needed before building or editing pages: active design preset and tokens, enabled content collections with their fields, available TFV blocks, pattern slugs and page templates. Call this before building (after get-ai-guide).',
 				'capability'  => 'edit_posts',
@@ -472,7 +472,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'component_contract_schema',
 			),
-			'plan-adaptive-component' => array(
+			'plan-adaptive-component'       => array(
 				'label'       => 'Validate and plan an editable design component',
 				'description' => 'Read-only Design Forge stage 3. Validate an AI-proposed editable component contract against a whitelist; compare its feature with actually registered blocks; report a safe implementation plan and missing approvals. Never creates blocks, writes PHP/CSS/JS, or claims visual or editability validation.',
 				'capability'  => 'edit_posts',
@@ -483,45 +483,64 @@ final class Abilities {
 				'required'    => array( 'contract' ),
 				'callback'    => 'plan_adaptive_component',
 			),
-			'analyze-design-needs'      => array(
+			'analyze-design-needs'          => array(
 				'label'       => 'Analyze design requirements against installed blocks',
 				'description' => 'Read-only Design Forge gap report. Submit a structured feature list interpreted from a reference image or design brief. Returns native/adaptive_candidate/requires_custom_component with registered metadata evidence and editable-design test requirements. It does NOT inspect pixels, write CSS, generate code or change site content.',
 				'capability'  => 'edit_posts',
 				'readonly'    => true,
 				'input'       => array(
-					'scope' => array( 'type' => 'string', 'enum' => array( 'all', 'tfv', 'core' ), 'description' => 'Registered block providers to consider (default all).' ),
+					'scope'        => array(
+						'type'        => 'string',
+						'enum'        => array( 'all', 'tfv', 'core' ),
+						'description' => 'Registered block providers to consider (default all).',
+					),
 					'requirements' => array(
-						'type' => 'array',
+						'type'        => 'array',
 						'description' => 'From a visual reference or design brief: feature requirements (1 to 24). Use get-design-capabilities to see installed blocks; supported feature names appear in the report.',
-						'minItems' => 1,
-						'maxItems' => Design_Interpreter::MAX_REQUIREMENTS,
-						'items' => array(
-							'type' => 'object',
-							'properties' => array(
-								'id' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional unique slug, e.g. hero.' ),
-								'feature' => array( 'type' => 'string', 'enum' => array_keys( Design_Interpreter::catalog() ) ),
-								'value' => array( 'type' => 'string', 'maxLength' => 64, 'description' => 'Optional preset name for motion.* features only.' ),
+						'minItems'    => 1,
+						'maxItems'    => Design_Interpreter::MAX_REQUIREMENTS,
+						'items'       => array(
+							'type'                 => 'object',
+							'properties'           => array(
+								'id'      => array(
+									'type'        => 'string',
+									'maxLength'   => 64,
+									'description' => 'Optional unique slug, e.g. hero.',
+								),
+								'feature' => array(
+									'type' => 'string',
+									'enum' => array_keys( Design_Interpreter::catalog() ),
+								),
+								'value'   => array(
+									'type'        => 'string',
+									'maxLength'   => 64,
+									'description' => 'Optional preset name for motion.* features only.',
+								),
 							),
-							'required' => array( 'feature' ),
+							'required'             => array( 'feature' ),
 							'additionalProperties' => false,
 						),
 					),
 				),
-				'required' => array( 'requirements' ),
-				'callback' => 'analyze_design_needs',
+				'required'    => array( 'requirements' ),
+				'callback'    => 'analyze_design_needs',
 			),
-			'get-design-capabilities'   => array(
+			'get-design-capabilities'       => array(
 				'label'       => 'Inspect design capabilities',
 				'description' => 'Read-only versioned inventory of registered core/TFV blocks, declared visual supports, editable attribute schemas and TFV design features. Metadata only: not proof of visual editor or frontend behaviour. Use before planning an adaptive component.',
 				'capability'  => 'edit_posts',
 				'readonly'    => true,
 				'input'       => array(
-					'scope' => array( 'type' => 'string', 'enum' => array( 'tfv', 'core', 'all' ), 'description' => 'Which registered blocks to inspect (default tfv).' ),
+					'scope' => array(
+						'type'        => 'string',
+						'enum'        => array( 'tfv', 'core', 'all' ),
+						'description' => 'Which registered blocks to inspect (default tfv).',
+					),
 					'block' => self::str( 'Optional exact registered block name, e.g. tfv/hero or core/group.' ),
 				),
 				'callback'    => 'design_capabilities',
 			),
-			'list-blocks'               => array(
+			'list-blocks'                   => array(
 				'label'       => 'List TFV blocks and attributes',
 				'description' => 'Returns the attribute schema of all TFV blocks (or one block). All TFV blocks are server-rendered: they are stored as a block comment with JSON attributes only, so they can never become invalid in the editor.',
 				'capability'  => 'edit_posts',
@@ -529,7 +548,7 @@ final class Abilities {
 				'input'       => array( 'block' => self::str( 'Optional block name, e.g. "tfv/hero".' ) ),
 				'callback'    => 'list_blocks',
 			),
-			'list-patterns'             => array(
+			'list-patterns'                 => array(
 				'label'       => 'List TFV design patterns',
 				'description' => 'Returns the reusable design sections (hero, about, services, tours, rooms, gallery, testimonials, statistics, pricing, FAQ, contact, call to action, footer) and full page templates with their slugs.',
 				'capability'  => 'edit_posts',
@@ -537,7 +556,7 @@ final class Abilities {
 				'input'       => array( 'category' => self::str( 'Optional category slug such as "tfv-hero".' ) ),
 				'callback'    => 'list_patterns',
 			),
-			'list-design-presets'       => array(
+			'list-design-presets'           => array(
 				'label'       => 'List design presets',
 				'description' => 'Returns all design presets with their tokens and the active one: Alpine Luxury, Mediterranean Travel, Classic Heritage, Modern Minimal, Boutique Hotel, Nordic Calm, Desert Oasis, City Night (dark), Wellness Spa, Riviera Deco, plus presets saved on this site.',
 				'capability'  => 'edit_posts',
@@ -545,7 +564,7 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'list_presets',
 			),
-			'apply-design-preset'       => array(
+			'apply-design-preset'           => array(
 				'label'       => 'Apply a design preset',
 				'description' => 'Switches the site-wide design preset (colors, fonts, radius, buttons). Content is never changed and the previous design can be restored with rollback-design.',
 				'capability'  => 'edit_theme_options',
@@ -560,7 +579,7 @@ final class Abilities {
 				'required'    => array( 'preset' ),
 				'callback'    => 'apply_preset',
 			),
-			'update-design-tokens'      => array(
+			'update-design-tokens'          => array(
 				'label'       => 'Update design tokens',
 				'description' => 'Overrides individual design tokens on top of the active preset, e.g. the brand color. Colors are 6-digit hex values. Valid tokens: primary, on_primary, accent, surface, surface_alt, ink, muted, line, heading_font, body_font, heading_weight, heading_scale, radius, button_radius, button_transform, shadow, content_width, wide_width, section_spacing.',
 				'capability'  => 'edit_theme_options',
@@ -569,14 +588,14 @@ final class Abilities {
 				'required'    => array( 'tokens' ),
 				'callback'    => 'update_tokens',
 			),
-			'rollback-design'           => array(
+			'rollback-design'               => array(
 				'label'       => 'Roll back the last design change',
 				'description' => 'Restores the design state from before the most recent preset or token change.',
 				'capability'  => 'edit_theme_options',
 				'input'       => array(),
 				'callback'    => 'rollback_design',
 			),
-			'set-design-scope'          => array(
+			'set-design-scope'              => array(
 				'label'       => 'Set what the design styles',
 				'description' => 'apply_to_theme true (default): the design preset also styles the theme\'s own elements – page background, text, headings, links and core buttons. false: only TFV blocks follow the design and the theme keeps its own look everywhere else. Same switch as TFV Studio → Design → Scope; rollback-design undoes it.',
 				'capability'  => 'edit_theme_options',
@@ -589,7 +608,7 @@ final class Abilities {
 				'required'    => array( 'apply_to_theme' ),
 				'callback'    => 'set_design_scope',
 			),
-			'create-page'               => array(
+			'create-page'                   => array(
 				'label'       => 'Create a page from TFV sections',
 				'description' => 'Creates a new page from a full page template (hotel-home, tour-operator-home, destination-landing) or from a list of pattern slugs. The page is created as a draft unless status "publish" is requested and the user may publish. Returns the page ID, edit URL and preview URL.',
 				'capability'  => 'edit_pages',
@@ -607,7 +626,7 @@ final class Abilities {
 				'required'    => array( 'title' ),
 				'callback'    => 'create_page',
 			),
-			'get-page-outline'          => array(
+			'get-page-outline'              => array(
 				'label'       => 'Get the block outline of a page',
 				'description' => 'Returns all blocks of a page with their paths. TFV blocks include their attributes. Use the paths with update-block, add-cards, connect-collection and remove-block.',
 				'capability'  => 'edit_posts',
@@ -616,7 +635,7 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 				'callback'    => 'page_outline',
 			),
-			'insert-section'            => array(
+			'insert-section'                => array(
 				'label'       => 'Insert a section into a page',
 				'description' => 'Inserts a design pattern (by slug) or a single TFV block (by name with attributes and optional inner_blocks) into a page. Example for animated testimonials: block "tfv/testimonials", attributes {"tfvAnimation":{"entrance":"slide-up","stagger":120}}, inner_blocks [{"attributes":{"quote":"…","name":"…"}}]. Only use real customer quotes.',
 				'capability'  => 'edit_posts',
@@ -638,7 +657,7 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 				'callback'    => 'insert_section',
 			),
-			'update-block'              => array(
+			'update-block'                  => array(
 				'label'       => 'Update a TFV block',
 				'description' => 'Merges attributes into an existing TFV block, e.g. change the hero heading, hero background image ({"imageId":123}), button texts and links, layout or animation ({"tfvAnimation":{"entrance":"fade","duration":900}}). Unknown attributes are rejected with the list of valid ones.',
 				'capability'  => 'edit_posts',
@@ -652,7 +671,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'block', 'attributes' ),
 				'callback'    => 'update_block',
 			),
-			'remove-block'              => array(
+			'remove-block'                  => array(
 				'label'       => 'Remove a block from a page',
 				'description' => 'Removes the block at the given path (top-level block, or a child of a TFV container such as one card). A revision is stored, so the change can be undone in the editor.',
 				'capability'  => 'edit_posts',
@@ -664,7 +683,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'block' ),
 				'callback'    => 'remove_block',
 			),
-			'add-cards'                 => array(
+			'add-cards'                     => array(
 				'label'       => 'Add content cards',
 				'description' => 'Adds cards (tours, rooms, offers, services…) to a Smart Content Cards block. If the page has no manual cards block yet (or none is referenced), a new cards section is appended. Card fields: title, text, badge, features (array), price, pricePrefix, priceSuffix, buttonText, buttonUrl, imageId. Do not invent prices.',
 				'capability'  => 'edit_posts',
@@ -686,7 +705,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'cards' ),
 				'callback'    => 'add_cards',
 			),
-			'connect-collection'        => array(
+			'connect-collection'            => array(
 				'label'       => 'Connect a listing to a content collection',
 				'description' => 'Connects a Smart Content Cards block to a collection (e.g. tfv_tour, tfv_room) so it always shows the live entries. Without a block reference a new connected listing is appended to the page.',
 				'capability'  => 'edit_posts',
@@ -701,7 +720,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'collection' ),
 				'callback'    => 'connect_collection',
 			),
-			'create-gallery'            => array(
+			'create-gallery'                => array(
 				'label'       => 'Create a responsive image gallery',
 				'description' => 'Appends an Interactive Gallery built from Media Library image IDs. Layouts: grid, masonry, slider, carousel. The lightbox is enabled by default.',
 				'capability'  => 'edit_posts',
@@ -721,7 +740,7 @@ final class Abilities {
 				'required'    => array( 'post_id', 'image_ids' ),
 				'callback'    => 'create_gallery',
 			),
-			'list-collection-items'     => array(
+			'list-collection-items'         => array(
 				'label'       => 'List collection entries',
 				'description' => 'Returns the entries of a content collection (rooms, tours, …) including price and facts.',
 				'capability'  => 'edit_posts',
@@ -733,7 +752,7 @@ final class Abilities {
 				'required'    => array( 'collection' ),
 				'callback'    => 'list_items',
 			),
-			'save-collection-item'      => array(
+			'save-collection-item'          => array(
 				'label'       => 'Create or update a collection entry',
 				'description' => 'Creates a new entry in a content collection or updates an existing one (pass id). Connected listings update automatically. Fields are the collection fields without the tfv_ prefix (see get-site-context), e.g. {"price":"180","price_prefix":"ab","price_suffix":"pro Nacht","size":"32 m²"}. New entries are drafts unless status "publish" is requested. Never invent prices or availability.',
 				'capability'  => 'edit_posts',
@@ -1309,13 +1328,13 @@ final class Abilities {
 	private static function component_contract_schema( $input ) {
 		unset( $input );
 		return array(
-			'schema_version'   => Design_Contract::VERSION,
-			'schema'           => Design_Contract::schema(),
-			'field_types'      => Design_Contract::field_types(),
-			'color_tokens'     => Design_Contract::color_tokens(),
-			'example'          => Design_Contract::example(),
+			'schema_version'      => Design_Contract::VERSION,
+			'schema'              => Design_Contract::schema(),
+			'field_types'         => Design_Contract::field_types(),
+			'color_tokens'        => Design_Contract::color_tokens(),
+			'example'             => Design_Contract::example(),
 			'depth_scene_example' => Design_Contract::depth_scene_example(),
-			'writes_performed' => false,
+			'writes_performed'    => false,
 		);
 	}
 
