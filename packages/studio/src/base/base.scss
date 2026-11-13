@@ -437,6 +437,36 @@
 	}
 	.is-tfv-text-in .tfv-split__unit { opacity: 1; translate: 0 0; }
 
+	.tfv-magnetic { transition: translate 0.35s cubic-bezier(.22, .61, .36, 1); }
+
+	.tfv-cursor {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 100000;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.2s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease;
+	}
+	.tfv-cursor.is-visible { opacity: 1; }
+	.tfv-cursor--dot {
+		width: 10px;
+		height: 10px;
+		margin: -5px 0 0 -5px;
+		border-radius: 50%;
+		background: var(--wp--preset--color--contrast, currentColor);
+		mix-blend-mode: difference;
+	}
+	.tfv-cursor--dot.is-active { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+	.tfv-cursor--ring {
+		width: 32px;
+		height: 32px;
+		margin: -16px 0 0 -16px;
+		border: 1.5px solid var(--wp--preset--color--contrast, currentColor);
+		border-radius: 50%;
+	}
+	.tfv-cursor--ring.is-active { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+
 	/* Ticker: set up by animations.js; without it the children stay a row. */
 	.tfv-ticker.is-tfv-ticker-ready {
 		overflow: hidden;

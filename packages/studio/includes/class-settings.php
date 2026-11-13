@@ -42,6 +42,7 @@ final class Settings {
 			'lock_patterns'      => false,
 			'page_transition'    => '',
 			'page_transition_ms' => 350,
+			'cursor'             => '',
 		);
 	}
 
@@ -114,6 +115,8 @@ final class Settings {
 
 		$out['page_transition']    = isset( $input['page_transition'] ) && in_array( $input['page_transition'], array( 'fade', 'slide', 'zoom' ), true ) ? $input['page_transition'] : '';
 		$out['page_transition_ms'] = isset( $input['page_transition_ms'] ) ? min( 1000, max( 150, (int) $input['page_transition_ms'] ) ) : 350;
+
+		$out['cursor'] = isset( $input['cursor'] ) && in_array( $input['cursor'], array( 'dot', 'ring' ), true ) ? $input['cursor'] : '';
 
 		return $out;
 	}

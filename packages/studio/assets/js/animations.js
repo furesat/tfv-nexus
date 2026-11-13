@@ -412,8 +412,69 @@
 		}
 	}
 
+	var finePointer = window.matchMedia && window.matchMedia( '(pointer: fine)' ).matches;
+
+	/* Magnetic: the block leans toward the pointer while it is over it. */
+	function initMagnetic() {
+		if ( reduce || ! finePointer ) {
+			return;
+		}
+		var nodes = document.querySelectorAll( '[data-tfv-magnetic]' );
+		Array.prototype.forEach.call( nodes, function ( el ) {
+			var strength = ( parseInt( el.getAttribute( 'data-tfv-magnetic' ), 10 ) || 40 ) / 100;
+			el.addEventListener( 'pointermove', function ( e ) {
+				var r = el.getBoundingClientRect();
+				var x = ( e.clientX - r.left - r.width / 2 ) * strength * 0.5;
+				var y = ( e.clientY - r.top - r.height / 2 ) * strength * 0.5;
+				el.style.translate = x.toFixed( 1 ) + 'px ' + y.toFixed( 1 ) + 'px';
+			} );
+			el.addEventListener( 'pointerleave', function () {
+				el.style.translate = '';
+			} );
+		} );
+	}
+
+	/* Custom cursor (TFV Studio → Settings): a dot or ring that follows the
+	 * pointer and grows over links and buttons. Mouse and trackpad only. */
+	function initCursor() {
+		var type = window.tfvCursor;
+		if ( ! type || reduce || ! finePointer ) {
+			return;
+		}
+		var dot = document.createElement( 'div' );
+		dot.className = 'tfv-cursor tfv-cursor--' + type;
+		dot.setAttribute( 'aria-hidden', 'true' );
+		document.body.appendChild( dot );
+		root.classList.add( 'has-tfv-cursor' );
+		var x = 0, y = 0, cx = 0, cy = 0, running = false;
+		function tick() {
+			cx += ( x - cx ) * 0.25;
+			cy += ( y - cy ) * 0.25;
+			dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+			running = Math.abs( x - cx ) > 0.1 || Math.abs( y - cy ) > 0.1;
+			if ( running ) {
+				window.requestAnimationFrame( tick );
+			}
+		}
+		document.addEventListener( 'pointermove', function ( e ) {
+			x = e.clientX;
+			y = e.clientY;
+			dot.classList.add( 'is-visible' );
+			dot.classList.toggle( 'is-active', !! ( e.target.closest && e.target.closest( 'a, button, input, select, textarea, label, [role="button"], [role="tab"], summary' ) ) );
+			if ( ! running ) {
+				running = true;
+				window.requestAnimationFrame( tick );
+			}
+		} );
+		document.addEventListener( 'pointerleave', function () {
+			dot.classList.remove( 'is-visible' );
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initMagnetic();
+		initCursor();
 		initCounters();
 		initText();
 		initTickers();

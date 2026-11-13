@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.0
+Stable tag: 0.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.1 =
+* Animation panel: Magnetic. A block, e.g. a button, leans toward the mouse pointer (strength 0-100).
+* Settings → Page transitions → Cursor: a dot or ring follows the pointer and grows over links and buttons; mouse and trackpad only, the normal pointer stays.
 
 = 0.12.0 =
 * Page transitions: TFV Studio → Settings → Page transitions (fade, slide up, zoom, duration). Uses the browser's view transitions between pages of the site; browsers without support load pages as usual; off for visitors who prefer reduced motion.
