@@ -22,7 +22,8 @@ final class Animations {
 	const HOVERS         = array( 'lift', 'scale', 'zoom', 'glow', 'float', 'tilt', 'brighten', 'desaturate', 'outline', 'image-pan' );
 	const TEXTS          = array( 'words', 'letters', 'typewriter' );
 	const LOOPS          = array( 'float', 'pulse', 'spin', 'wiggle', 'bounce' );
-	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic' );
+	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic', 'custom' );
+	const PRESSES        = array( 'shrink', 'push' );
 	const EASINGS        = array(
 		'smooth' => 'cubic-bezier(.22,.61,.36,1)',
 		'gentle' => 'cubic-bezier(.4,0,.2,1)',
@@ -106,6 +107,9 @@ final class Animations {
 			'textStagger'     => Render::int( isset( $raw['textStagger'] ) ? $raw['textStagger'] : 40, 10, 300, 40 ),
 			'counter'         => ! empty( $raw['counter'] ),
 			'counterDuration' => Render::int( isset( $raw['counterDuration'] ) ? $raw['counterDuration'] : 2000, 300, 6000, 2000 ),
+			'press'           => isset( $raw['press'] ) && in_array( $raw['press'], self::PRESSES, true ) ? $raw['press'] : '',
+			'scrollFrom'      => self::scroll_values( isset( $raw['scrollFrom'] ) ? $raw['scrollFrom'] : null ),
+			'scrollTo'        => self::scroll_values( isset( $raw['scrollTo'] ) ? $raw['scrollTo'] : null ),
 			'magnetic'        => Render::int( isset( $raw['magnetic'] ) ? $raw['magnetic'] : 0, 0, 100, 0 ),
 			'ticker'          => isset( $raw['ticker'] ) && in_array( $raw['ticker'], array( 'left', 'right' ), true ) ? $raw['ticker'] : '',
 			'tickerSpeed'     => Render::int( isset( $raw['tickerSpeed'] ) ? $raw['tickerSpeed'] : 60, 10, 300, 60 ),
@@ -116,7 +120,7 @@ final class Animations {
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && '' === $out['press'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -190,6 +194,9 @@ final class Animations {
 			$tags->add_class( 'tfv-text-' . $anim['text'] );
 			$style .= '--tfv-text-stagger:' . $anim['textStagger'] . 'ms;--tfv-anim-duration:' . $anim['duration'] . 'ms;--tfv-anim-delay:' . $anim['delay'] . 'ms;--tfv-anim-ease:' . self::EASINGS[ $anim['easing'] ] . ';';
 		}
+		if ( '' !== $anim['press'] ) {
+			$tags->add_class( 'tfv-press-' . $anim['press'] );
+		}
 		if ( $anim['magnetic'] > 0 ) {
 			$tags->set_attribute( 'data-tfv-magnetic', (string) $anim['magnetic'] );
 			$tags->add_class( 'tfv-magnetic' );
@@ -212,6 +219,10 @@ final class Animations {
 			$tags->set_attribute( 'data-tfv-scroll-intensity', (string) $anim['scrollIntensity'] );
 			$tags->set_attribute( 'data-tfv-scroll-start', (string) $anim['scrollStart'] );
 			$tags->set_attribute( 'data-tfv-scroll-end', (string) $anim['scrollEnd'] );
+			if ( 'custom' === $anim['scrollEffect'] ) {
+				$tags->set_attribute( 'data-tfv-scroll-from', implode( ' ', $anim['scrollFrom'] ) );
+				$tags->set_attribute( 'data-tfv-scroll-to', implode( ' ', $anim['scrollTo'] ) );
+			}
 		}
 		if ( $anim['parallax'] > 0 ) {
 			$tags->set_attribute( 'data-tfv-parallax', (string) $anim['parallax'] );
@@ -261,5 +272,21 @@ final class Animations {
 		wp_enqueue_style( 'tfv-studio-base' );
 		wp_enqueue_script( 'tfv-studio-animations' );
 		wp_add_inline_script( 'tfv-studio-animations', 'window.tfvCursor=' . wp_json_encode( $type ) . ';', 'before' );
+	}
+
+	/**
+	 * Free scroll values: opacity 0-1, scale 0.5-1.5, y -400-400 px,
+	 * rotate -180-180 deg.
+	 *
+	 * @param mixed $raw { opacity, scale, y, rotate }.
+	 * @return array Four numbers.
+	 */
+	private static function scroll_values( $raw ) {
+		$raw   = is_array( $raw ) ? $raw : array();
+		$clamp = static function ( $key, $min, $max, $default ) use ( $raw ) {
+			$v = isset( $raw[ $key ] ) && is_numeric( $raw[ $key ] ) ? (float) $raw[ $key ] : $default;
+			return round( max( $min, min( $max, $v ) ), 3 );
+		};
+		return array( $clamp( 'opacity', 0, 1, 1 ), $clamp( 'scale', 0.5, 1.5, 1 ), $clamp( 'y', -400, 400, 0 ), $clamp( 'rotate', -180, 180, 0 ) );
 	}
 }

@@ -11,10 +11,10 @@ Rules
 | Framer effect | TFV Studio | Status |
 |---|---|---|
 | Appear (fade, slide, scale, blur, on load / in view, delay, stagger, replay) | Entrance: 14 presets, trigger, delay, duration, easing, stagger, replay | done |
-| Hover / press effects | Hover: lift, scale, zoom, glow, float, tilt, brighten, desaturate, outline, image pan; strength, duration | done (press state: open) |
+| Hover / press effects | Hover: lift, scale, zoom, glow, float, tilt, brighten, desaturate, outline, image pan; strength, duration | done; press effect **0.12.2** |
 | Loop (float, pulse, spin, wiggle, bounce) | Loop effect, duration, strength; combines with hover | **0.11.8** |
 | Scroll speed (parallax) | Parallax strength | done |
-| Scroll transforms (opacity, scale, rotate, position linked to scroll) | Scroll effect: zoom, drift, rotate, fade, cinematic; start/end | done (free from/to values: open) |
+| Scroll transforms (opacity, scale, rotate, position linked to scroll) | Scroll effect: zoom, drift, rotate, fade, cinematic; start/end | done; custom from/to values **0.12.2** |
 | Sticky | Core: Group → Position → Sticky | done (core) |
 | Scroll progress bar | `tfv/scroll-progress` block | done |
 | 3D tilt / depth | Hover tilt, `tfv/depth-scene` | done |

@@ -99,6 +99,7 @@ final class Design_Capabilities {
 				'text_effects'        => Animations::TEXTS,
 				'counter'             => true,
 				'magnetic'            => '0-100',
+				'press_effects'       => Animations::PRESSES,
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),
 			'verification'   => array(

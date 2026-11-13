@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.1
+Stable tag: 0.12.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.2 =
+* Animation panel: Press effect (shrink a little, push in) while a block is clicked or tapped.
+* Scroll effect "Custom values": opacity, scale, vertical move and rotation at the start and the end of the scroll range, set freely.
 
 = 0.12.1 =
 * Animation panel: Magnetic. A block, e.g. a button, leans toward the mouse pointer (strength 0-100).
