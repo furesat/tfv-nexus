@@ -231,6 +231,40 @@ final class Platform {
 				),
 				'required'    => array( 'post_id', 'mode' ),
 			);
+			$defs['save-pattern']       = array(
+				'label'       => 'Save a section as a pattern',
+				'description' => 'Saves blocks as a pattern of this site, so the customer finds it in the inserter under Patterns → My patterns and reuses it. Source: content (block markup) or post_id with path or ref of one block (usually a top-level section). Unsynced by default (each insert is an independent copy); synced:true makes one shared block whose edits apply everywhere. Refs are removed from the copy. Content the customer cannot edit (Custom HTML, Classic, <style>, !important, per-block CSS) is refused. Supports dry_run. Insert it later with tfv-studio/insert-pattern {pattern: pattern_id}.',
+				'readonly'    => false,
+				'properties'  => array(
+					'title'    => array(
+						'type'        => 'string',
+						'description' => 'Name the customer sees in the inserter, in the site language.',
+					),
+					'content'  => array(
+						'type'        => 'string',
+						'description' => 'Block markup to save.',
+					),
+					'post_id'  => array(
+						'type'        => 'integer',
+						'description' => 'Page, post, template or template part to copy a block from.',
+					),
+					'path'     => array(
+						'type'        => array( 'string', 'array' ),
+						'description' => 'Path of the block, as in the outline ("2").',
+					),
+					'ref'      => array(
+						'type'        => 'string',
+						'description' => 'Ref of the block, instead of path.',
+					),
+					'synced'   => array( 'type' => 'boolean' ),
+					'category' => array(
+						'type'        => 'string',
+						'description' => 'Pattern category name; created if missing.',
+					),
+					'dry_run'  => array( 'type' => 'boolean' ),
+				),
+				'required'    => array( 'title' ),
+			);
 			$defs['name-sections']      = array(
 				'label'       => 'Name the sections of a page',
 				'description' => 'Gives every top-level section of a page a name in the editor\'s List View, taken from the section\'s own heading ("Our rooms" instead of "Group"), so the customer finds the part they want to change. A name it gave earlier follows the heading when the heading changed; a name somebody else set (the customer in the List View) is kept unless overwrite:true. Changes nothing a visitor sees. Run it as the last step on every page you built. Supports dry_run and if_match.',
@@ -295,6 +329,8 @@ final class Platform {
 				return Page_Tools::name_sections( $input );
 			case 'set-customer-mode':
 				return Page_Tools::set_customer_mode( $input );
+			case 'save-pattern':
+				return Page_Tools::save_pattern( $input );
 		}
 		return new \WP_Error( 'tfv_unknown_ability', __( 'Unknown ability.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
 	}

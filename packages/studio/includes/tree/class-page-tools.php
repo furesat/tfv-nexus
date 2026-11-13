@@ -291,6 +291,115 @@ final class Page_Tools {
 	}
 
 	/**
+	 * Save a section as a pattern of the site (a wp_block post), so the
+	 * customer finds it under Patterns in the inserter and reuses it.
+	 * Unsynced by default: every insert is an independent, editable copy.
+	 *
+	 * @param array $input title, content | post_id + path|ref, synced?, category?, dry_run?.
+	 * @return array|\WP_Error
+	 */
+	public static function save_pattern( array $input ) {
+		$title   = isset( $input['title'] ) ? sanitize_text_field( (string) $input['title'] ) : '';
+		$synced  = ! empty( $input['synced'] );
+		$dry_run = ! empty( $input['dry_run'] );
+		if ( '' === $title ) {
+			return new \WP_Error( 'missing_title', __( 'A pattern needs a title the customer recognises.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
+		}
+		$type = get_post_type_object( 'wp_block' );
+		if ( ! $type || ! current_user_can( $type->cap->create_posts ) || ! current_user_can( $type->cap->publish_posts ) ) {
+			return new \WP_Error( 'forbidden', __( 'You may not create patterns on this site.', 'tfv-dynamic-studio' ), array( 'status' => 403 ) );
+		}
+		$store = new Block_Store( new Block_Policy(), new Block_Safety() );
+		if ( isset( $input['content'] ) ) {
+			$blocks = $store->parse_blocks( (string) $input['content'] );
+		} else {
+			$post_id = isset( $input['post_id'] ) ? absint( $input['post_id'] ) : 0;
+			$post    = $post_id ? get_post( $post_id ) : null;
+			if ( ! $post || ! current_user_can( 'edit_post', $post_id ) ) {
+				return new \WP_Error( 'post_not_found', __( 'Post not found.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
+			}
+			$tree = $store->parse_blocks( $post->post_content );
+			$path = isset( $input['ref'] ) ? Block_Store::find_ref( $tree, (string) $input['ref'] ) : \TFV\Studio\Platform::parse_path( isset( $input['path'] ) ? $input['path'] : null );
+			$node = null;
+			foreach ( (array) $path as $i => $segment ) {
+				$level = 0 === $i ? $tree : ( isset( $node['innerBlocks'] ) ? array_values( $node['innerBlocks'] ) : array() );
+				$node  = isset( $level[ $segment ] ) ? $level[ $segment ] : null;
+				if ( null === $node ) {
+					break;
+				}
+			}
+			if ( null === $node || empty( $node['blockName'] ) ) {
+				return new \WP_Error( 'block_not_found', __( 'No block at this path or ref. Read the page outline again.', 'tfv-dynamic-studio' ), array( 'status' => 404 ) );
+			}
+			$blocks = array( $node );
+		}
+		if ( ! $blocks ) {
+			return new \WP_Error( 'empty_pattern', __( 'There are no blocks to save.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
+		}
+		self::strip_refs( $blocks );
+		$content  = serialize_blocks( $blocks );
+		$findings = Content_Lint::scan( $content );
+		if ( Content_Lint::blocking( $findings ) ) {
+			return new \WP_Error( 'tfv_studio_not_editable', __( 'This pattern contains content the customer cannot edit in the editor (Custom HTML, classic content, <style>/<script>, !important or per-block CSS). Nothing was saved.', 'tfv-dynamic-studio' ), array( 'status' => 422, 'findings' => $findings ) );
+		}
+		$response = array(
+			'summary'  => ( $dry_run ? 'Would save ' : 'Saved ' ) . ( $synced ? 'synced' : 'unsynced' ) . ' pattern "' . $title . '" (' . count( $blocks ) . ' top-level block(s)).',
+			'title'    => $title,
+			'synced'   => $synced,
+			'findings' => $findings,
+			'dry_run'  => $dry_run,
+		);
+		if ( $dry_run ) {
+			return $response;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'wp_block',
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_content' => wp_slash( $content ),
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+		if ( ! $synced ) {
+			update_post_meta( $id, 'wp_pattern_sync_status', 'unsynced' );
+		}
+		if ( ! empty( $input['category'] ) && taxonomy_exists( 'wp_pattern_category' ) ) {
+			wp_set_object_terms( $id, sanitize_text_field( (string) $input['category'] ), 'wp_pattern_category' );
+		}
+		$response['pattern_id']    = (int) $id;
+		$response['edit_url']      = get_edit_post_link( $id, 'raw' );
+		$response['customer_hint'] = $synced ? 'Inserter → Patterns → My patterns. Changes to this pattern apply everywhere it is used.' : 'Inserter → Patterns → My patterns. Each insert is an independent copy the customer edits freely.';
+		$response['insert_with']   = array(
+			'ability' => 'tfv-studio/insert-pattern',
+			'pattern' => (string) $id,
+			'synced'  => $synced,
+		);
+		return $response;
+	}
+
+	/**
+	 * Remove block refs, so copies made from a pattern do not share them.
+	 *
+	 * @param array $blocks Blocks, by reference.
+	 */
+	private static function strip_refs( array &$blocks ) {
+		foreach ( $blocks as &$block ) {
+			unset( $block['attrs']['metadata'][ Block_Store::REF_KEY ], $block['attrs']['metadata'][ self::CUSTOMER_MODE_KEY ] );
+			if ( isset( $block['attrs']['metadata'] ) && array() === $block['attrs']['metadata'] ) {
+				unset( $block['attrs']['metadata'] );
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				self::strip_refs( $block['innerBlocks'] );
+			}
+		}
+		unset( $block );
+	}
+
+	/**
 	 * Customer mode: lock the layout of a page's sections, keep their content
 	 * editable. Uses WordPress's own content-only lock (templateLock
 	 * "contentOnly"), so the customer changes texts, images and links in place
