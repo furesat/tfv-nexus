@@ -29,3 +29,22 @@ Rules
 | Variants (click to switch states) | Flip card on hover or click (0.12.8); core Details, Accordion, Tabs | done for the common cases |
 
 Order: ticker → text effects → counter → page transitions → cursor and magnetic → press state and free scroll values → variants and overlays.
+
+## Round two (0.15.0) – from Framer Academy's animation lessons
+
+Source: https://www.framer.com/academy/topics/animations (44 lessons, read 2026-11-14).
+
+| Framer lesson | TFV Studio | Status |
+|---|---|---|
+| Build an expanding article stack | Group → Stack the blocks inside on scroll (top distance, offset; earlier cards shrink) | **0.15.0** |
+| Play a video on scroll | Video → Play the video with the scroll | **0.15.0** |
+| Set up custom cursors (labels) | Cursor label on any block (text follows the pointer) | **0.15.0** |
+| Master transitions and easing (springs) | Easing: Spring (bouncy), Spring (soft), as CSS `linear()` | **0.15.0** |
+| Animate text (scroll highlight, seen on showcase sites) | Text effect: Words light up while scrolling | **0.15.0** |
+| Fade the edges of a Ticker | Ticker edge fade | done (0.12.5) |
+| Scale a clipped image on hover | Hover: zoom, image pan | done |
+| Make elements revolve | Loop: spin | done |
+| Create a fixed footer reveal | – | open |
+| Use the Drag Effect | – | open (rarely useful on content sites) |
+| Animate vector paths | – | open (needs editable SVG) |
+

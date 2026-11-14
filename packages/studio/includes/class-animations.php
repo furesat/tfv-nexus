@@ -20,15 +20,19 @@ final class Animations {
 
 	const ENTRANCES      = array( 'fade', 'slide-up', 'slide-left', 'slide-right', 'slide-down', 'scale', 'reveal', 'blur-in', 'wipe-left', 'wipe-right', 'zoom-out', 'flip-up', 'rotate-in', 'bounce-soft' );
 	const HOVERS         = array( 'lift', 'scale', 'zoom', 'glow', 'float', 'tilt', 'brighten', 'desaturate', 'outline', 'image-pan' );
-	const TEXTS          = array( 'words', 'lines', 'letters', 'typewriter' );
+	const TEXTS          = array( 'words', 'lines', 'letters', 'typewriter', 'highlight' );
 	const LOOPS          = array( 'float', 'pulse', 'spin', 'wiggle', 'bounce' );
 	const SCROLL_EFFECTS = array( 'zoom', 'drift', 'rotate', 'fade', 'cinematic', 'custom' );
 	const PRESSES        = array( 'shrink', 'push' );
 	const EASINGS        = array(
-		'smooth' => 'cubic-bezier(.22,.61,.36,1)',
-		'gentle' => 'cubic-bezier(.4,0,.2,1)',
-		'expo'   => 'cubic-bezier(.16,1,.3,1)',
-		'linear' => 'linear',
+		'smooth'      => 'cubic-bezier(.22,.61,.36,1)',
+		'gentle'      => 'cubic-bezier(.4,0,.2,1)',
+		'expo'        => 'cubic-bezier(.16,1,.3,1)',
+		'linear'      => 'linear',
+		// Springs as CSS linear() curves: browsers without linear() ignore
+		// the value and fall back to the default easing.
+		'spring'      => 'linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)',
+		'soft-spring' => 'linear(0, 0.06 3%, 0.29 9%, 0.62 17%, 0.87 26%, 1.01 36%, 1.05 44%, 1.04 52%, 1.01 64%, 1)',
 	);
 
 	/**
@@ -111,6 +115,11 @@ final class Animations {
 			'scrollFrom'      => self::scroll_values( isset( $raw['scrollFrom'] ) ? $raw['scrollFrom'] : null ),
 			'scrollTo'        => self::scroll_values( isset( $raw['scrollTo'] ) ? $raw['scrollTo'] : null ),
 			'flip'            => isset( $raw['flip'] ) && in_array( $raw['flip'], array( 'hover', 'click' ), true ) ? $raw['flip'] : '',
+			'stack'           => ! empty( $raw['stack'] ),
+			'stackTop'        => Render::int( isset( $raw['stackTop'] ) ? $raw['stackTop'] : 96, 0, 400, 96 ),
+			'stackOffset'     => Render::int( isset( $raw['stackOffset'] ) ? $raw['stackOffset'] : 16, 0, 80, 16 ),
+			'videoScrub'      => ! empty( $raw['videoScrub'] ),
+			'cursorLabel'     => isset( $raw['cursorLabel'] ) ? mb_substr( sanitize_text_field( (string) $raw['cursorLabel'] ), 0, 30 ) : '',
 			'overlay'         => isset( $raw['overlay'] ) && in_array( $raw['overlay'], array( 'center', 'drawer' ), true ) ? $raw['overlay'] : '',
 			'magnetic'        => Render::int( isset( $raw['magnetic'] ) ? $raw['magnetic'] : 0, 0, 100, 0 ),
 			'ticker'          => isset( $raw['ticker'] ) && in_array( $raw['ticker'], array( 'left', 'right' ), true ) ? $raw['ticker'] : '',
@@ -122,7 +131,7 @@ final class Animations {
 			'scrollEnd'       => Render::int( isset( $raw['scrollEnd'] ) ? $raw['scrollEnd'] : 85, 10, 100, 85 ),
 		);
 		$out['scrollEnd'] = max( $out['scrollStart'] + 10, $out['scrollEnd'] );
-		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && '' === $out['press'] && '' === $out['overlay'] && '' === $out['flip'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
+		if ( '' === $out['entrance'] && '' === $out['hover'] && '' === $out['loop'] && '' === $out['ticker'] && '' === $out['text'] && ! $out['counter'] && 0 === $out['magnetic'] && '' === $out['press'] && '' === $out['overlay'] && '' === $out['flip'] && ! $out['stack'] && ! $out['videoScrub'] && '' === $out['cursorLabel'] && 0 === $out['parallax'] && '' === $out['scrollEffect'] ) {
 			return null;
 		}
 		return $out;
@@ -203,6 +212,17 @@ final class Animations {
 			$tags->add_class( 'tfv-text-' . $anim['text'] );
 			$style .= '--tfv-text-stagger:' . $anim['textStagger'] . 'ms;--tfv-anim-duration:' . $anim['duration'] . 'ms;--tfv-anim-delay:' . $anim['delay'] . 'ms;--tfv-anim-ease:' . self::EASINGS[ $anim['easing'] ] . ';';
 		}
+		if ( $anim['stack'] ) {
+			$tags->add_class( 'tfv-stack' );
+			$tags->set_attribute( 'data-tfv-stack', '1' );
+			$style .= '--tfv-stack-top:' . $anim['stackTop'] . 'px;--tfv-stack-offset:' . $anim['stackOffset'] . 'px;';
+		}
+		if ( $anim['videoScrub'] ) {
+			$tags->set_attribute( 'data-tfv-video-scrub', '1' );
+		}
+		if ( '' !== $anim['cursorLabel'] ) {
+			$tags->set_attribute( 'data-tfv-cursor-label', $anim['cursorLabel'] );
+		}
 		if ( '' !== $anim['flip'] ) {
 			$tags->add_class( 'tfv-flip' );
 			$tags->add_class( 'tfv-flip--' . $anim['flip'] );
@@ -256,7 +276,7 @@ final class Animations {
 		}
 
 		wp_enqueue_style( 'tfv-studio-base' );
-		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['magnetic'] > 0 || '' !== $anim['overlay'] || 'click' === $anim['flip'] || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
+		if ( ( '' !== $anim['entrance'] && 'scroll' === $anim['trigger'] ) || $anim['stagger'] > 0 || '' !== $anim['ticker'] || '' !== $anim['text'] || $anim['counter'] || $anim['magnetic'] > 0 || '' !== $anim['overlay'] || 'click' === $anim['flip'] || $anim['stack'] || $anim['videoScrub'] || '' !== $anim['cursorLabel'] || $anim['parallax'] > 0 || '' !== $anim['scrollEffect'] ) {
 			wp_enqueue_script( 'tfv-studio-animations' );
 		}
 

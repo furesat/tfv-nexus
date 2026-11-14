@@ -307,6 +307,8 @@
 		} );
 	}
 
+	var highlights = [];
+
 	function initText() {
 		var nodes = document.querySelectorAll( '[data-tfv-text]' );
 		if ( reduce || ! nodes.length ) {
@@ -322,6 +324,12 @@
 		}, { threshold: 0.2 } ) : null;
 		for ( var i = 0; i < nodes.length; i++ ) {
 			var mode = nodes[ i ].getAttribute( 'data-tfv-text' );
+			if ( 'highlight' === mode ) {
+				splitText( nodes[ i ], 'words' );
+				nodes[ i ].classList.add( 'is-tfv-highlight-ready' );
+				highlights.push( nodes[ i ] );
+				continue;
+			}
 			splitText( nodes[ i ], 'words' === mode || 'lines' === mode ? 'words' : 'letters' );
 			if ( 'lines' === mode ) {
 				// Words on the same line share one index, so lines appear together.
@@ -584,6 +592,106 @@
 		} );
 	}
 
+	/*
+	 * Scroll-driven effects that need JavaScript: words lighting up while the
+	 * text passes through the viewport, stacked cards that shrink as the next
+	 * card slides over them, and a video whose frame follows the scroll.
+	 */
+	function progressOf( el, start, end ) {
+		var r = el.getBoundingClientRect();
+		var vh = window.innerHeight;
+		var p = ( vh * start - r.top ) / ( vh * ( start - end ) + r.height );
+		return Math.max( 0, Math.min( 1, p ) );
+	}
+
+	function initScrollDriven() {
+		var stacks = reduce ? [] : Array.prototype.slice.call( document.querySelectorAll( '[data-tfv-stack]' ) );
+		var videos = reduce ? [] : Array.prototype.slice.call( document.querySelectorAll( '[data-tfv-video-scrub]' ) );
+		stacks.forEach( function ( el ) {
+			Array.prototype.forEach.call( el.children, function ( card, i ) {
+				card.style.setProperty( '--tfv-stack-i', i );
+			} );
+		} );
+		videos.forEach( function ( el ) {
+			var video = el.querySelector( 'video' );
+			if ( video ) {
+				video.pause();
+				video.removeAttribute( 'autoplay' );
+				video.muted = true;
+				video.preload = 'auto';
+			}
+		} );
+		if ( ! highlights.length && ! stacks.length && ! videos.length ) {
+			return;
+		}
+		var ticking = false;
+		function update() {
+			ticking = false;
+			highlights.forEach( function ( el ) {
+				var units = el.querySelectorAll( '.tfv-split__unit' );
+				var lit = Math.round( progressOf( el, 0.85, 0.35 ) * units.length );
+				for ( var i = 0; i < units.length; i++ ) {
+					units[ i ].classList.toggle( 'is-lit', i < lit );
+				}
+			} );
+			stacks.forEach( function ( el ) {
+				var cards = el.children;
+				for ( var k = 0; k < cards.length; k++ ) {
+					var covered = 0;
+					for ( var j = k + 1; j < cards.length; j++ ) {
+						var top = parseFloat( getComputedStyle( cards[ j ] ).top ) || 0;
+						if ( cards[ j ].getBoundingClientRect().top <= top + 1 ) {
+							covered++;
+						}
+					}
+					cards[ k ].style.transform = covered ? 'scale(' + ( 1 - covered * 0.04 ).toFixed( 3 ) + ')' : '';
+					cards[ k ].style.filter = covered ? 'brightness(' + ( 1 - covered * 0.1 ).toFixed( 2 ) + ')' : '';
+				}
+			} );
+			videos.forEach( function ( el ) {
+				var video = el.querySelector( 'video' );
+				if ( video && video.duration ) {
+					video.currentTime = progressOf( el, 1, 0 ) * video.duration;
+				}
+			} );
+		}
+		function onScroll() {
+			if ( ! ticking ) {
+				ticking = true;
+				window.requestAnimationFrame( update );
+			}
+		}
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		window.addEventListener( 'resize', onScroll );
+		update();
+	}
+
+	/* Cursor label: a small bubble with the block's own text follows the
+	 * pointer while it is over the block (mouse and trackpad only). */
+	function initCursorLabels() {
+		var nodes = document.querySelectorAll( '[data-tfv-cursor-label]' );
+		if ( ! nodes.length || ! window.matchMedia || ! window.matchMedia( '(pointer: fine)' ).matches ) {
+			return;
+		}
+		var bubble = document.createElement( 'div' );
+		bubble.className = 'tfv-cursor-label';
+		bubble.setAttribute( 'aria-hidden', 'true' );
+		document.body.appendChild( bubble );
+		Array.prototype.forEach.call( nodes, function ( el ) {
+			el.classList.add( 'has-tfv-cursor-label' );
+			el.addEventListener( 'pointerenter', function () {
+				bubble.textContent = el.getAttribute( 'data-tfv-cursor-label' );
+				bubble.classList.add( 'is-visible' );
+			} );
+			el.addEventListener( 'pointerleave', function () {
+				bubble.classList.remove( 'is-visible' );
+			} );
+			el.addEventListener( 'pointermove', function ( e ) {
+				bubble.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)';
+			} );
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
 		initFlips();
@@ -592,6 +700,8 @@
 		initCursor();
 		initCounters();
 		initText();
+		initScrollDriven();
+		initCursorLabels();
 		initTickers();
 		root.classList.add( 'tfv-js' );
 		initReveal();

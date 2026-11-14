@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.14.2
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,15 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.15.0 =
+Framer effects, round two (from Framer Academy's animation lessons):
+* Stacked cards: on a Group, the blocks inside stick to the top one after another while earlier ones shrink slightly (distance from top, offset).
+* Video with scroll: a core Video plays forward and back with the scroll.
+* Cursor label: a short text (e.g. "Ansehen") follows the pointer over a block.
+* Spring easing: bouncy and soft spring curves for entrances.
+* Text effect "Words light up while scrolling".
+All set in the block sidebar → Animation; off with reduced motion where they move.
 
 = 0.14.2 =
 * Fix: a TFV Button set to full width on mobile was 32 px wider than the screen (padding came on top of 100 %), so the page scrolled sideways on phones.

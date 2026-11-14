@@ -454,6 +454,49 @@
 	.tfv-flip.is-flipped > :nth-child(2) { opacity: 1; }
 }
 
+/* Stacked cards: each child sticks a little below the previous one. */
+.tfv-stack.tfv-stack > * {
+	position: sticky;
+	top: calc(var(--tfv-stack-top, 96px) + var(--tfv-stack-i, 0) * var(--tfv-stack-offset, 16px));
+	transform-origin: center top;
+	transition: transform 0.3s ease, filter 0.3s ease;
+}
+.tfv-stack.tfv-stack > * + * {
+	margin-block-start: 30vh;
+}
+
+/* Cursor label bubble. */
+.tfv-cursor-label {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100000;
+	pointer-events: none;
+	margin: 14px 0 0 14px;
+	padding: 0.45em 0.9em;
+	border-radius: 999px;
+	background: var(--wp--preset--color--contrast, CanvasText);
+	color: var(--wp--preset--color--base, Canvas);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	opacity: 0;
+	scale: 0.8;
+	transition: opacity 0.2s ease, scale 0.2s ease;
+}
+.tfv-cursor-label.is-visible { opacity: 1; scale: 1; }
+
+/* Words lighting up on scroll: readable without JS or with reduced motion. */
+.is-tfv-highlight-ready .tfv-split__unit {
+	opacity: 0.22;
+	transition: opacity 0.25s ease;
+}
+.is-tfv-highlight-ready .tfv-split__unit.is-lit { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+	.is-tfv-highlight-ready .tfv-split__unit { opacity: 1; }
+}
+
 /* Overlay (pop-up): hidden until opened by a link to its anchor. Outside
    the motion query: it must work for everyone. */
 .tfv-overlay:not(.is-open):not(:target) {
