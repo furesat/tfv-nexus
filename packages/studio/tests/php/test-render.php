@@ -142,3 +142,7 @@ T::lacks( 'body{', $tfv_cfg_html, 'invalid swatch colours are dropped' );
 T::contains( 'data-tfv-cfg-images="1"', $tfv_cfg_html, 'image steps are marked' );
 T::ok( wp_script_is( 'tfv-studio-configurator', 'enqueued' ), 'configurator enqueues its script' );
 T::same( '', do_blocks( '<!-- wp:tfv/config-option {"label":""} /-->' ), 'an option without a name renders nothing' );
+
+$tfv_hero_html = do_blocks( '<!-- wp:tfv/slider {"heightVh":85,"minHeight":560,"controlsOn":"overlay"} --><!-- wp:tfv/slide --><!-- wp:paragraph --><p>A</p><!-- /wp:paragraph --><!-- /wp:tfv/slide --><!-- wp:tfv/slide --><!-- wp:paragraph --><p>B</p><!-- /wp:paragraph --><!-- /wp:tfv/slide --><!-- /wp:tfv/slider -->' );
+T::contains( 'tfv-slides--overlay', $tfv_hero_html, 'slider controls can sit on the image' );
+T::contains( 'max(560px, 85svh)', $tfv_hero_html, 'slider height can follow the screen height' );

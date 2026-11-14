@@ -1251,6 +1251,8 @@ final class Library {
 					'autoplay'      => self::b( false ),
 					'autoplayDelay' => self::n( 6000 ),
 					'minHeight'     => self::n( 420 ),
+					'heightVh'      => self::n( 0 ),
+					'controlsOn'    => self::s( 'below' ),
 				) + self::column_attributes( 1 ),
 				'mode'           => 'inner',
 				'template'       => array( array( 'tfv/slide' ), array( 'tfv/slide' ) ),
@@ -1267,6 +1269,26 @@ final class Library {
 										'min'  => 0,
 										'max'  => 900,
 										'step' => 10,
+									)
+								),
+								self::f(
+									'heightVh',
+									'range',
+									__( 'Height as % of the screen (0 = off, e.g. 85 for a full-screen hero)', 'tfv-dynamic-studio' ),
+									array(
+										'min' => 0,
+										'max' => 100,
+									)
+								),
+								self::f(
+									'controlsOn',
+									'select',
+									__( 'Controls', 'tfv-dynamic-studio' ),
+									self::opts(
+										array(
+											'below'   => __( 'Below the slides', 'tfv-dynamic-studio' ),
+											'overlay' => __( 'On the image, with line indicators', 'tfv-dynamic-studio' ),
+										)
 									)
 								),
 							),
