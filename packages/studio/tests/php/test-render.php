@@ -120,3 +120,25 @@ foreach ( array( 'primary', 'secondary', 'ghost', 'link' ) as $tfv_variant ) {
 }
 T::contains( '.tfv-card .tfv-card__title-link{', $tfv_cards_css, 'Card title link is two classes strong' );
 T::contains( '.tfv-card .tfv-card__link{', $tfv_cards_css, 'Card link is two classes strong' );
+
+/* Configurator: real form controls, defaults, multiple steps, rules and images as data. */
+$tfv_cfg_opt  = static function ( $a ) {
+	return '<!-- wp:tfv/config-option ' . wp_json_encode( $a ) . ' /-->';
+};
+$tfv_cfg_html = do_blocks(
+	'<!-- wp:tfv/configurator {"model":"911 Carrera"} -->'
+	. '<!-- wp:tfv/config-step {"title":"Farbe","display":"swatches","imageSource":true} -->' . $tfv_cfg_opt( array( 'label' => 'Schwarz', 'code' => 'black', 'color' => '#111111' ) ) . $tfv_cfg_opt( array( 'label' => 'Rot', 'code' => 'red', 'color' => 'red;}body{' ) ) . '<!-- /wp:tfv/config-step -->'
+	. '<!-- wp:tfv/config-step {"title":"Pakete","multiple":true} -->' . $tfv_cfg_opt( array( 'label' => 'Chrono', 'code' => 'chrono', 'excludes' => array( 'Winter Pack' ), 'requires' => array( 'w-rs' ) ) ) . '<!-- /wp:tfv/config-step -->'
+	. '<!-- /wp:tfv/configurator -->'
+);
+T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
+T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
+T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );
+T::lacks( '__TFV_STEP__', $tfv_cfg_html, 'step name placeholder is replaced' );
+T::ok( 1 === preg_match_all( '/data-tfv-cfg-input checked/', $tfv_cfg_html ), 'the first option of a single step is chosen when none is default' );
+T::contains( 'data-excludes="winter-pack"', $tfv_cfg_html, 'rule codes are normalised' );
+T::contains( 'data-requires="w-rs"', $tfv_cfg_html, 'requires codes are rendered' );
+T::lacks( 'body{', $tfv_cfg_html, 'invalid swatch colours are dropped' );
+T::contains( 'data-tfv-cfg-images="1"', $tfv_cfg_html, 'image steps are marked' );
+T::ok( wp_script_is( 'tfv-studio-configurator', 'enqueued' ), 'configurator enqueues its script' );
+T::same( '', do_blocks( '<!-- wp:tfv/config-option {"label":""} /-->' ), 'an option without a name renders nothing' );
