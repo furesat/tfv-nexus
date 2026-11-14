@@ -14,6 +14,7 @@ import {
 	SelectControl,
 	RangeControl,
 	ToggleControl,
+	TextControl,
 	Button,
 	Flex,
 } from '@wordpress/components';
@@ -34,6 +35,8 @@ const EASINGS = {
 	gentle: 'cubic-bezier(.4,0,.2,1)',
 	expo: 'cubic-bezier(.16,1,.3,1)',
 	linear: 'linear',
+	spring: 'linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)',
+	'soft-spring': 'linear(0, 0.06 3%, 0.29 9%, 0.62 17%, 0.87 26%, 1.01 36%, 1.05 44%, 1.04 52%, 1.01 64%, 1)',
 };
 
 const DEFAULTS = {
@@ -58,6 +61,11 @@ const DEFAULTS = {
 	press: '',
 	overlay: '',
 	flip: '',
+	stack: false,
+	stackTop: 96,
+	stackOffset: 16,
+	videoScrub: false,
+	cursorLabel: '',
 	scrollFrom: { opacity: 0, scale: 0.9, y: 60, rotate: 0 },
 	scrollTo: { opacity: 1, scale: 1, y: 0, rotate: 0 },
 	counter: false,
@@ -268,6 +276,9 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.press ||
 			anim.overlay ||
 			anim.flip ||
+			anim.stack ||
+			anim.videoScrub ||
+			anim.cursorLabel ||
 			anim.parallax ||
 			anim.scrollEffect
 		);
@@ -285,6 +296,9 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.press &&
 				! next.overlay &&
 				! next.flip &&
+				! next.stack &&
+				! next.videoScrub &&
+				! next.cursorLabel &&
 				! next.parallax &&
 				! next.scrollEffect;
 			props.setAttributes( { tfvAnimation: isEmpty ? undefined : next } );
@@ -505,6 +519,14 @@ const withAnimationPanel = createHigherOrderComponent(
 											),
 											value: 'linear',
 										},
+										{
+											label: __( 'Spring (bouncy)', 'tfv-dynamic-studio' ),
+											value: 'spring',
+										},
+										{
+											label: __( 'Spring (soft)', 'tfv-dynamic-studio' ),
+											value: 'soft-spring',
+										},
 									] }
 									onChange={ ( easing ) =>
 										update( { easing } )
@@ -692,6 +714,68 @@ const withAnimationPanel = createHigherOrderComponent(
 							</>
 						) }
 						{ 'core/group' === props.name && (
+							<>
+								<ToggleControl
+									label={ __( 'Stack the blocks inside on scroll', 'tfv-dynamic-studio' ) }
+									help={ __(
+										'Each block inside (e.g. a card) stays at the top while the next one slides over it and the earlier ones shrink slightly.',
+										'tfv-dynamic-studio'
+									) }
+									checked={ anim.stack }
+									onChange={ ( stack ) => update( { stack } ) }
+									__nextHasNoMarginBottom
+								/>
+								{ anim.stack && (
+									<>
+										<RangeControl
+											label={ __( 'Distance from the top (px)', 'tfv-dynamic-studio' ) }
+											value={ anim.stackTop }
+											onChange={ ( stackTop ) => update( { stackTop } ) }
+											min={ 0 }
+											max={ 400 }
+											step={ 4 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+										<RangeControl
+											label={ __( 'Offset between cards (px)', 'tfv-dynamic-studio' ) }
+											value={ anim.stackOffset }
+											onChange={ ( stackOffset ) => update( { stackOffset } ) }
+											min={ 0 }
+											max={ 80 }
+											step={ 2 }
+											__nextHasNoMarginBottom
+											__next40pxDefaultSize
+										/>
+									</>
+								) }
+							</>
+						) }
+						{ 'core/video' === props.name && (
+							<ToggleControl
+								label={ __( 'Play the video with the scroll', 'tfv-dynamic-studio' ) }
+								help={ __(
+									'The video moves forward and back as the visitor scrolls past it. Works best with short, muted clips.',
+									'tfv-dynamic-studio'
+								) }
+								checked={ anim.videoScrub }
+								onChange={ ( videoScrub ) => update( { videoScrub } ) }
+								__nextHasNoMarginBottom
+							/>
+						) }
+						<TextControl
+							label={ __( 'Cursor label', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'Short text that follows the mouse pointer while it is over this block, e.g. “Ansehen”. Empty = off.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.cursorLabel }
+							maxLength={ 30 }
+							onChange={ ( cursorLabel ) => update( { cursorLabel } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+						/>
+						{ 'core/group' === props.name && (
 							<SelectControl
 								label={ __( 'Flip card', 'tfv-dynamic-studio' ) }
 								help={ __(
@@ -788,6 +872,7 @@ const withAnimationPanel = createHigherOrderComponent(
 								{ label: __( 'Line by line', 'tfv-dynamic-studio' ), value: 'lines' },
 								{ label: __( 'Letter by letter', 'tfv-dynamic-studio' ), value: 'letters' },
 								{ label: __( 'Typewriter', 'tfv-dynamic-studio' ), value: 'typewriter' },
+								{ label: __( 'Words light up while scrolling', 'tfv-dynamic-studio' ), value: 'highlight' },
 							] }
 							onChange={ ( text ) => update( { text } ) }
 							__nextHasNoMarginBottom
