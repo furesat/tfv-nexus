@@ -60,7 +60,8 @@ WordPress `audit-editability` score 100 is **a necessary target where available,
 9. **Staging role-based tests, only if authorized:** choose a disposable site clone, record page/template revisions and backups, use a representative role to change a sample of each control type (heading, image, link, color, spacing, responsive visibility, repeat-item count/order, navigation and header/footer where permitted); save; reload in a fresh editor session; confirm both frontend and serialized post/theme object reflect edits. Restore the test snapshot after. Never use real personal or payment data.
 10. **Visual checks:** at desktop/tablet/mobile verify contrast, heading order, links, keyboard focus, reduced motion, accessible media meaning and navigation. Test both editor and frontend; screenshots require no private information.
 11. **Portability is independent:** where no-lock-in is requested, test `convert-to-core`, `export-theme` and full disabled-TFV behavior **in staging**. Record kept blocks, template warnings, forms/maps/feeds and lost interactions explicitly.
-12. **Verdict and handoff:** list `PASS`, `FAIL` and `NOT_RUN` for each item; include exact evidence and remediation that preserves the client's manual editing ability. Don't say "finished" until both excellent design and real customer editability are supported by tests. Even if staging passes, production changes require separate human approval.
+12. **Delivery report (site factory, last step):** for a finished site call `tfv-studio/get-delivery-report` (read-only, per site with `site_id`). Fix every page it lists in `pages_to_fix` and every `site_findings` entry with native editable primitives, then run it again until `ready` is `true`. Its `customer_guide` goes to the customer in the site language; its `still_to_check` items (desktop/mobile screenshots, real images with alt text) must be done and evidenced separately: the report cannot see the design.
+13. **Verdict and handoff:** list `PASS`, `FAIL` and `NOT_RUN` for each item; include exact evidence and remediation that preserves the client's manual editing ability. Don't say "finished" until both excellent design and real customer editability are supported by tests. Even if staging passes, production changes require separate human approval.
 
 ## 3. Critical agent-to-customer edit map
 
@@ -99,7 +100,7 @@ Emit a report following `REPORT.schema.json` when communicating between agents. 
 Must include:
 - `skill`, `mode`, `verdict`, `repo_version` and an exact scoped `targets` list.
 - `customer_role`, intended capabilities, and verified/missing UI paths.
-- `static_audit` score or `null`, scope and provenance, with explicit `NOT_RUN` when absent.
+- `static_audit` score or `null`, scope and provenance, with explicit `NOT_RUN` when absent. For a finished site, the `get-delivery-report` result (`ready`, `site_score`, pages to fix) is that evidence.
 - An `edit_tests` matrix for every field category and actual save/reopen evidence status.
 - `quality_gates` (static risks, actual editor edits, responsive/a11y, rights, multisite, TFV portability), each with status `PASS`, `FAIL` or `NOT_RUN`.
 - `findings` with severity, grounded issue, exact WordPress location and customer-editable remediation.

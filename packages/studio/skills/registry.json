@@ -94,7 +94,9 @@
         "tfv-network/update-site-settings",
         "tfv-network/create-site",
         "tfv-network/configure-language",
-        "tfv-network/cutover-language"
+        "tfv-network/cutover-language",
+        "tfv-network/prepare-site",
+        "tfv-studio/apply-blueprint"
       ],
       "critical": [
         "tfv-network/publish-page",
@@ -366,7 +368,12 @@
         "kontrol",
         "erişilebilirlik",
         "prüfen",
-        "barrierefrei"
+        "barrierefrei",
+        "delivery",
+        "handover",
+        "teslim",
+        "übergabe",
+        "delivery report"
       ],
       "consumes": [
         "block-theme-architect",
@@ -378,7 +385,8 @@
         "tfv-studio/audit-editability",
         "tfv-studio/get-page-outline",
         "tfv-network/verify-site",
-        "tfv-network/fix-media"
+        "tfv-network/fix-media",
+        "tfv-studio/get-delivery-report"
       ],
       "aliases": [
         "editability auditor",
