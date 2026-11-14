@@ -556,6 +556,19 @@ final class Abilities {
 				'input'       => array( 'category' => self::str( 'Optional category slug such as "tfv-hero".' ) ),
 				'callback'    => 'list_patterns',
 			),
+			'get-pattern-usage'             => array(
+				'label'       => 'Where TFV sections are used',
+				'description' => 'Counts which library patterns (sections) are used on the published pages, posts, templates and template parts of this site, with the pages that use each, and lists the patterns never used. Sections carry their pattern name in metadata.tfvPattern from Studio 0.12.11 on; older ones are not counted.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'limit' => array(
+						'type'        => 'integer',
+						'description' => 'How many items to scan, most recently changed first (default 200, max 1000).',
+					),
+				),
+				'callback'    => 'pattern_usage',
+			),
 			'list-design-presets'           => array(
 				'label'       => 'List design presets',
 				'description' => 'Returns all design presets with their tokens and the active one: Alpine Luxury, Mediterranean Travel, Classic Heritage, Modern Minimal, Boutique Hotel, Nordic Calm, Desert Oasis, City Night (dark), Wellness Spa, Riviera Deco, plus presets saved on this site.',
@@ -1387,6 +1400,16 @@ final class Abilities {
 
 	/**
 	 * Patterns.
+	 *
+	 * @param array $input Input.
+	 * @return array
+	 */
+	private static function pattern_usage( $input ) {
+		return Patterns::usage( is_array( $input ) ? $input : array() );
+	}
+
+	/**
+	 * Lists patterns.
 	 *
 	 * @param array $input Input.
 	 * @return array

@@ -533,4 +533,14 @@ foreach ( $saved as $option => $value ) {
 	}
 	$bad = Abilities::run( 'save-pattern', array( 'title' => 'Bad', 'content' => '<!-- wp:html --><div>x</div><!-- /wp:html -->' ) );
 	T::same( 'tfv_studio_not_editable', is_wp_error( $bad ) ? $bad->get_error_code() : '', 'Custom HTML is refused' );
+	// Pattern usage: sections carry their pattern name and are counted.
+	$lib = \TFV\Studio\Patterns::library();
+	T::contains( '"tfvPattern":"cta-banner"', $lib['cta-banner']['content'], 'a library section carries its pattern name' );
+	T::contains( '"tfvPattern":"hero-centered"', $lib['page-hotel-home']['content'], 'page templates mark their sections too' );
+	$usage_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Usage', 'post_content' => $lib['cta-banner']['content'] . "\n\n" . $lib['cta-banner']['content'] ) );
+	$usage      = Abilities::run( 'get-pattern-usage', array() );
+	$cta        = array_values( array_filter( $usage['used'], static function ( $row ) { return 'tfv/cta-banner' === $row['pattern']; } ) );
+	T::same( 2, $cta ? $cta[0]['count'] : 0, 'usage counts each inserted section' );
+	T::ok( ! in_array( 'tfv/cta-banner', $usage['unused'], true ), 'a used pattern is not listed as unused' );
+	wp_delete_post( $usage_page, true );
 } )();

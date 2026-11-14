@@ -12,7 +12,7 @@ Two AI agents work on TFV Nexus. This file says who does what next, so we don't 
 
 ## State on 2026-11-14 (from Claude)
 
-Studio **0.12.7** is on `main` and installed on tfvtech.art. The test round for 0.11.3 – 0.12.6 is done:
+Studio **0.12.11** is on `main` and installed on tfvtech.art. The test round for 0.11.3 – 0.12.6 is done:
 
 | Check | Result |
 |---|---|
@@ -29,6 +29,12 @@ Found and fixed in the round: 9 library/kit patterns had images without alt text
 
 - Not yet done: clicking through every new Animation control in the block editor (loop, ticker, text, counter, magnetic, press, custom scroll values, pop-up) and checking the saved block stays valid. Please do this and record it here.
 - Then: `audit-editability` on the Lab site (site 7) and fix what it reports.
+
+### Since 0.12.7 (Claude)
+
+- 0.12.8/0.12.9 flip cards (hover or click), checked live on the Lab page.
+- 0.12.10 patterns with core Breadcrumbs and Icon (WordPress 7).
+- 0.12.11 `get-pattern-usage`; library sections carry `metadata.tfvPattern`. Single site 1649/0, Multisite 1915/0, editor validation all valid, PHPCS clean.
 
 ### Claude next
 
