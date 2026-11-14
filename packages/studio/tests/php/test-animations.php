@@ -113,3 +113,10 @@ T::contains( 'data-tfv-scroll-intensity="75"', $scroll_html, 'scroll intensity i
 T::contains( 'data-tfv-scroll-start="20"', $scroll_html, 'scroll start is editable' );
 T::contains( 'data-tfv-scroll-end="90"', $scroll_html, 'scroll end is editable' );
 T::ok( wp_script_is( 'tfv-studio-animations', 'enqueued' ), 'scroll transforms enqueue the runtime' );
+
+$reveal = Animations::normalize( array( 'footerReveal' => true ) );
+T::ok( is_array( $reveal ) && true === $reveal['footerReveal'], 'footer reveal alone is a valid animation' );
+$reveal_html = do_blocks( '<!-- wp:group {"tfvAnimation":{"footerReveal":true}} --><div class="wp-block-group"><p>Footer</p></div><!-- /wp:group -->' );
+T::contains( 'data-tfv-footer-reveal="1"', $reveal_html, 'footer reveal is rendered on a group' );
+T::contains( 'tfv-footer-reveal', $reveal_html, 'footer reveal adds its class' );
+T::ok( wp_script_is( 'tfv-studio-animations', 'enqueued' ), 'footer reveal enqueues the runtime' );
