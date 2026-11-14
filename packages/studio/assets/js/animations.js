@@ -978,8 +978,24 @@
 				return '';
 			}
 			var coverBg = '';
+			var on = false;
+			var ticking = false;
+			var shift = 0;
+			function move() {
+				ticking = false;
+				if ( ! on ) {
+					shift = 0;
+					target.style.transform = '';
+					return;
+				}
+				var h = target.offsetHeight;
+				// Natural position = measured position minus the current shift.
+				var revealed = window.innerHeight - target.getBoundingClientRect().top + shift;
+				shift = Math.max( -Math.min( h, cover.offsetHeight ), Math.min( 0, revealed - h ) );
+				target.style.transform = 'translate3d(0,' + shift + 'px,0)';
+			}
 			function apply() {
-				var on = target.offsetHeight > 0 && target.offsetHeight < window.innerHeight * 0.9;
+				on = ! reduce && target.offsetHeight > 0 && target.offsetHeight < window.innerHeight * 0.9;
 				target.classList.toggle( 'is-tfv-footer-reveal', on );
 				cover.classList.toggle( 'tfv-footer-reveal-cover', on );
 				if ( on && ( coverBg || ! opaque( cover ) ) ) {
@@ -988,7 +1004,14 @@
 				} else if ( ! on && coverBg ) {
 					cover.style.backgroundColor = '';
 				}
+				move();
 			}
+			window.addEventListener( 'scroll', function () {
+				if ( ! ticking ) {
+					ticking = true;
+					window.requestAnimationFrame( move );
+				}
+			}, { passive: true } );
 			apply();
 			window.addEventListener( 'resize', apply );
 		} );

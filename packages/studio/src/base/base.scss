@@ -1072,11 +1072,12 @@ p.is-style-tfv-lead {
 	margin-top: 0;
 }
 
-/* Footer reveal: set by animations.js only when the block fits on the screen. */
+/* Footer reveal: animations.js moves the block with the scroll so it stays
+   under the section above until that section slides away. */
 .is-tfv-footer-reveal.is-tfv-footer-reveal {
-	position: sticky;
-	bottom: 0;
+	position: relative;
 	z-index: 0;
+	will-change: transform;
 }
 
 .tfv-footer-reveal-cover.tfv-footer-reveal-cover {
