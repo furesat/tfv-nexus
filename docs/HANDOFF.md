@@ -41,3 +41,19 @@ Found and fixed in the round: 9 library/kit patterns had images without alt text
 - Framer list (`docs/FRAMER-PARITY.md`): only "variants" (click to switch states) is open.
 - Lab: build more showcase sections with the effects, keeping editability at 100 (`audit-editability` on site 7).
 - Open owner switches: `wp_ability_tfv_studio_set_customer_mode`, `set_design_scope` and `save_pattern` are off in Easy MCP AI › Tools.
+
+## State on 2026-11-14, late (from Claude) – Porsche Nordzypern (site 8)
+
+Studio **0.22.0** is on `main` and installed. New since 0.17: footer reveal, collapse on tap, countdown, **configurator blocks** (`tfv/configurator` → `tfv/config-step` → `tfv/config-option`), header design `header-brand-center`, sticky header parts, slider `heightVh` + `controlsOn: overlay`.
+
+Site 8 now:
+- One header in Appearance → Editor → Header (template part 238, core blocks). The old per-page copies (`pk-navbar`, `pk-disclaimer-strip`, `pk-mobile-menu`, `pk-brand-header`, `pk-dealer-nav`, `pk-model-switcher-wrap`) were removed from all 15 pages. Do not add them back.
+- All pages use the `tfv-landing` template. Fonts: Inter via design tokens (no Arial in CSS). Buttons are not uppercase (token `button_transform: none`).
+- Global Styles CSS was cut from 24 KB to 12 KB (backups `op20261114223553e76amu`, `op20261114232540shhwii`). Editability audit: 100.
+- Configurators 911 / Taycan 4 / Macan are real `tfv/configurator` blocks. Colour options link only to photos that show that colour; options without a photo show the standard view with a notice. Add photos by editing the option's "Large images".
+- Uploaded for the home page: 268, 269 (Panamera Turbo S E-Hybrid), 270 (Cayenne GTS).
+
+Open:
+- `<html lang>` on site 8 stays `tr` although WPLANG is now de_DE. Something outside this repo shortens/forces the language code on every site (root shows `en`, /de/ shows `de`). Find that filter.
+- www.porsche.com refuses automated visits, so the home page was matched from known layout, not a live side-by-side.
+- Next three models (Cayenne, Panamera, 718) wait for the owner's go.
