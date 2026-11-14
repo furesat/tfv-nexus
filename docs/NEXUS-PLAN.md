@@ -90,7 +90,7 @@ Kararlar:
 | Studio'nun tarayıcı testlerinin (e2e) tamamının çalıştırılması | sırada |
 
 ### Faz 4 – Site fabrikası
-- Tek akış: brif → sanat yönetimi → blueprint → Multisite'ta yeni site → sayfalar → denetim → teslim raporu
+- Tek akış: brif → sanat yönetimi → blueprint → Multisite'ta yeni site → sayfalar → denetim → teslim raporu (teslim raporu `get-delivery-report` 0.14.0'da hazır)
   (puan, masaüstü/mobil ekran görüntüleri, müşteri için kısa kullanım kılavuzu).
 - Daha fazla yerel etkileşimli blok (sekmeler, önce/sonra, sayaçlar, kayan şerit, görsel üstü noktalar) – Interactivity API ile, hepsi kenar çubuğundan düzenlenir.
 - WordPress AI Client üzerinden müşteri için yönetim paneli asistanı (alt metin, özet, bölüm önerisi).

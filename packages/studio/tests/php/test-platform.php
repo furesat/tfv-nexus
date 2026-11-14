@@ -554,4 +554,22 @@ foreach ( $saved as $option => $value ) {
 	$stored = array( 'other/plugin-a', 'tfv-studio/get-status', 'other/plugin-b', 'tfv-studio/list-patterns' );
 	T::same( $stored, \TFV\Studio\MCP\Bridge::merge_policy( $stored, array( 'tfv-studio/list-patterns', 'tfv-studio/get-status' ) ), 'an unchanged list comes back exactly as stored' );
 	T::same( array( 'other/plugin-a', 'other/plugin-b', 'tfv-studio/list-patterns', 'tfv-studio/save-pattern' ), \TFV\Studio\MCP\Bridge::merge_policy( $stored, array( 'tfv-studio/list-patterns', 'tfv-studio/save-pattern' ) ), 'abilities outside the policy are dropped, missing ones appended, other plugins kept' );
+	// Delivery report: pages with scores, verdict and a customer guide.
+	$lib       = \TFV\Studio\Patterns::library();
+	$good_page = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Clean', 'post_content' => $lib['cta-banner']['content'] ) );
+	$bad_page  = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Html', 'post_content' => '<!-- wp:html --><div>x</div><!-- /wp:html -->' ) );
+	$report    = Abilities::run( 'get-delivery-report', array( 'limit' => 300 ) );
+	$by_id     = array();
+	foreach ( $report['pages'] as $row ) {
+		$by_id[ $row['id'] ] = $row;
+	}
+	T::same( 100, $by_id[ $good_page ]['score'], 'a library section page scores 100 in the delivery report' );
+	T::ok( $by_id[ $bad_page ]['score'] < 100, 'a Custom HTML page is reported' );
+	T::same( false, $report['ready'], 'a site with a page to fix is not ready' );
+	T::ok( count( $report['customer_guide']['steps'] ) >= 5, 'the report carries a customer guide' );
+	T::same( 'So ändern Sie Ihre Website', \TFV\Studio\Delivery::guide( 'de_DE' )['title'], 'German guide for German sites' );
+	T::same( 'Sitenizi nasıl değiştirirsiniz', \TFV\Studio\Delivery::guide( 'tr_TR' )['title'], 'Turkish guide for Turkish sites' );
+	T::same( 'How to change your website', \TFV\Studio\Delivery::guide( 'hr' )['title'], 'English for other languages' );
+	wp_delete_post( $good_page, true );
+	wp_delete_post( $bad_page, true );
 } )();
