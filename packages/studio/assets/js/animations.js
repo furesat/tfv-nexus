@@ -863,6 +863,50 @@
 	}
 
 	/*
+	 * Collapse on tap: the first block inside is the toggle; the rest hides.
+	 * Without JS everything stays visible.
+	 */
+	function initCollapse() {
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-collapse]' ), function ( el ) {
+			var head = el.firstElementChild;
+			if ( ! head || ! head.nextElementSibling ) {
+				return;
+			}
+			head.classList.add( 'tfv-collapse__toggle' );
+			head.setAttribute( 'role', 'button' );
+			head.setAttribute( 'tabindex', '0' );
+			function set( closed, animate ) {
+				var before = el.offsetHeight;
+				el.classList.toggle( 'is-collapsed', closed );
+				head.setAttribute( 'aria-expanded', closed ? 'false' : 'true' );
+				if ( animate && ! reduce && el.animate ) {
+					var after = el.offsetHeight;
+					el.style.overflow = 'hidden';
+					var a = el.animate( [ { height: before + 'px' }, { height: after + 'px' } ], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' } );
+					a.onfinish = a.oncancel = function () {
+						el.style.overflow = '';
+					};
+				}
+				window.dispatchEvent( new Event( 'resize' ) );
+			}
+			set( 'closed' === el.getAttribute( 'data-tfv-collapse' ), false );
+			function toggle( e ) {
+				if ( e.target.closest( 'a, button, input, textarea, select' ) ) {
+					return;
+				}
+				set( ! el.classList.contains( 'is-collapsed' ), true );
+			}
+			head.addEventListener( 'click', toggle );
+			head.addEventListener( 'keydown', function ( e ) {
+				if ( 'Enter' === e.key || ' ' === e.key ) {
+					e.preventDefault();
+					toggle( e );
+				}
+			} );
+		} );
+	}
+
+	/*
 	 * Footer reveal: the block (or the footer template part around it) stays
 	 * fixed at the bottom while the content above slides up and uncovers it.
 	 * Only when it fits on the screen; otherwise it scrolls normally.
@@ -916,6 +960,7 @@
 		initHScroll();
 		initTrails();
 		initDrag();
+		initCollapse();
 		initFooterReveal();
 		initFlips();
 		initOverlays();

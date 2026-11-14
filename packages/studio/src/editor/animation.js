@@ -65,6 +65,7 @@ const DEFAULTS = {
 	hscrollItem: 420,
 	imageTrail: false,
 	footerReveal: false,
+	collapse: '',
 	drag: false,
 	stack: false,
 	stackTop: 96,
@@ -286,6 +287,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.imageTrail ||
 			anim.drag ||
 			anim.footerReveal ||
+			anim.collapse ||
 			anim.videoScrub ||
 			anim.cursorLabel ||
 			anim.parallax ||
@@ -310,6 +312,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.imageTrail &&
 				! next.drag &&
 				! next.footerReveal &&
+				! next.collapse &&
 				! next.videoScrub &&
 				! next.cursorLabel &&
 				! next.parallax &&
@@ -750,6 +753,22 @@ const withAnimationPanel = createHigherOrderComponent(
 										__next40pxDefaultSize
 									/>
 								) }
+								<SelectControl
+									label={ __( 'Collapse on tap', 'tfv-dynamic-studio' ) }
+									help={ __(
+										'A tap on the first block inside (e.g. the heading) shrinks the group to that block; another tap opens it again. In the editor everything stays visible.',
+										'tfv-dynamic-studio'
+									) }
+									value={ anim.collapse }
+									options={ [
+										{ label: __( 'Off', 'tfv-dynamic-studio' ), value: '' },
+										{ label: __( 'Starts open', 'tfv-dynamic-studio' ), value: 'open' },
+										{ label: __( 'Starts closed', 'tfv-dynamic-studio' ), value: 'closed' },
+									] }
+									onChange={ ( collapse ) => update( { collapse } ) }
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+								/>
 								<ToggleControl
 									label={ __( 'Reveal from behind (footer)', 'tfv-dynamic-studio' ) }
 									help={ __(

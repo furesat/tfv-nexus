@@ -120,3 +120,8 @@ $reveal_html = do_blocks( '<!-- wp:group {"tfvAnimation":{"footerReveal":true}} 
 T::contains( 'data-tfv-footer-reveal="1"', $reveal_html, 'footer reveal is rendered on a group' );
 T::contains( 'tfv-footer-reveal', $reveal_html, 'footer reveal adds its class' );
 T::ok( wp_script_is( 'tfv-studio-animations', 'enqueued' ), 'footer reveal enqueues the runtime' );
+
+T::same( 'closed', Animations::normalize( array( 'collapse' => 'closed' ) )['collapse'], 'collapse can start closed' );
+T::same( null, Animations::normalize( array( 'collapse' => 'sideways' ) ), 'invalid collapse value is rejected' );
+$collapse_html = do_blocks( '<!-- wp:group {"tfvAnimation":{"collapse":"open"}} --><div class="wp-block-group"><h2>Title</h2><p>Body</p></div><!-- /wp:group -->' );
+T::contains( 'data-tfv-collapse="open"', $collapse_html, 'collapse is rendered on a group' );

@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.17.1
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.18.0 =
+* New: Group → Animation → Collapse on tap (starts open or closed). A tap on the first block inside shrinks the group to it; another tap opens it. Keyboard and screen readers supported; without JS and in the editor everything stays visible.
 
 = 0.17.1 =
 * Fix: footer reveal now gives the section above it the page background when it has none of its own, so the revealed block stays hidden until the content scrolls away.
