@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Porsche Nordzypern · TFV Nexus design concept",
+  "siteId": 8,
+  "siteUrl": "https://tfvtech.art/porsche-kuzey-kibris/",
+  "visibility": "PRIVATE GITHUB REPOSITORY; NOT A PUBLIC WORDPRESS PAGE",
+  "createdAt": "2026-11-14",
+  "agentInstructions": [
+    "This file is the canonical source index for images shared by the project owner.",
+    "Use model-specific source URLs, attached WordPress media IDs when present, and verify variant, image color, and licensing before public deployment.",
+    "New uploads go into WordPress Multisite site ID 8, never the network root site.",
+    "An image linked here is not necessarily imported into WordPress; distinguish source-only from uploaded.",
+    "Only add new images to public pages after editorial approval. Site is not an official Porsche dealer.",
+    "Public access to an image URL is not proof of a commercial-use license.",
+    "Do not expose this private catalogue on public site navigation, sitemaps or published pages.",
+    "Any uploaded WordPress media file may still be directly accessible by URL, even when this manifest stays private."
+  ],
+  "groups": [
+    {
+      "title": "718 Spyder RS · ilk seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "250988",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=412be9fdf04bd471&h=582&id=250988&public=1&w=1035",
+          "wordpressMediaId": 150,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "251065",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=d313d8f71cc6ed8b&h=582&id=251065&public=1&w=1035",
+          "wordpressMediaId": 151,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "250920",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c4d2adcffaf061ad&h=582&id=250920&public=1&w=1035",
+          "wordpressMediaId": 152,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "250850",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=60213970b977485f&h=582&id=250850&public=1&w=1035",
+          "wordpressMediaId": 153,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "251632",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=deaca6dcf57164de&h=582&id=251632&public=1&w=1035",
+          "wordpressMediaId": 154,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "251758",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=93429283a8e0d8a8&h=582&id=251758&public=1&w=1035",
+          "wordpressMediaId": 155,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "252026",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=90258e807774fd51&h=582&id=252026&public=1&w=1035",
+          "wordpressMediaId": 156,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "911 Carrera / GTS / Targa · ilk seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "287780",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=dd32faef8c52ac1e&h=812&id=287780&public=1&w=1440",
+          "wordpressMediaId": 157,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "288191",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=1a90e7124f325c6a&h=812&id=288191&public=1&w=1440",
+          "wordpressMediaId": 158,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "288003",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=43dd838fd7fd01ad&h=812&id=288003&public=1&w=1440",
+          "wordpressMediaId": 159,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "287899",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5607bae4ab4e217b&h=812&id=287899&public=1&w=1440",
+          "wordpressMediaId": 160,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "288053",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=8bc44c13fff935e7&h=812&id=288053&public=1&w=1440",
+          "wordpressMediaId": 161,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "287683",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4bbec7486a4078e1&h=812&id=287683&public=1&w=1440",
+          "wordpressMediaId": 162,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "280321",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ffb9af4ef24cc034&h=582&id=280321&public=1&w=1035",
+          "wordpressMediaId": 163,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "Macan / Macan Turbo · ilk seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "276961",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=a112db21480efb15&h=812&id=276961&public=1&w=1440",
+          "wordpressMediaId": 164,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276890",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4a6ab9be804f3a5c&h=812&id=276890&public=1&w=1440",
+          "wordpressMediaId": 165,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276844",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e16cb0b4d22a7c96&h=812&id=276844&public=1&w=1440",
+          "wordpressMediaId": 166,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276761",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=de796d49afae7818&h=812&id=276761&public=1&w=1440",
+          "wordpressMediaId": 167,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276722",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=2f7694586bb9c36a&h=812&id=276722&public=1&w=1440",
+          "wordpressMediaId": 168,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "268536",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=014ca3311ca46aea&h=812&id=268536&public=1&w=1440",
+          "wordpressMediaId": 169,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "268428",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ab1684eb38c2f60d&h=582&id=268428&public=1&w=1035",
+          "wordpressMediaId": 170,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "Taycan 4 / Taycan · önceki seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "306738",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=cf9c08fa253e1b25&h=812&id=306738&public=1&w=1440",
+          "wordpressMediaId": 97,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "307642",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5a3d5ce8ca43bc74&h=812&id=307642&public=1&w=1440",
+          "wordpressMediaId": 98,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "306771",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=82ce12c18d8633de&h=812&id=306771&public=1&w=1440",
+          "wordpressMediaId": 99,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276188",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=839f6a872a573585&h=812&id=276188&public=1&w=1440",
+          "wordpressMediaId": 104,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "276138",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c86ff267fce35686&h=812&id=276138&public=1&w=1440",
+          "wordpressMediaId": 105,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "274888",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f6ce637ee7683a23&h=812&id=274888&public=1&w=1440",
+          "wordpressMediaId": 106,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "274924",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e0d48331e979536c&h=812&id=274924&public=1&w=1440",
+          "wordpressMediaId": 107,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "275013",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=fac50094bc619d2c&h=812&id=275013&public=1&w=1440",
+          "wordpressMediaId": 108,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "274998",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4183a2390ee21eb4&h=812&id=274998&public=1&w=1440",
+          "wordpressMediaId": 109,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "271896",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=afaea8692197569a&h=812&id=271896&public=1&w=1440",
+          "wordpressMediaId": 110,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269124",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=05b0cc6af3efc1d6&h=582&id=269124&public=1&w=1035",
+          "wordpressMediaId": 111,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269123",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0d60335fd3b87831&h=582&id=269123&public=1&w=1035",
+          "wordpressMediaId": 112,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269135",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4c82242df6e54630&h=582&id=269135&public=1&w=1035",
+          "wordpressMediaId": 113,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269092",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0b3870e0af680fca&h=582&id=269092&public=1&w=1035",
+          "wordpressMediaId": 114,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269090",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4063bb59ebe66884&h=582&id=269090&public=1&w=1035",
+          "wordpressMediaId": 115,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269114",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=03bfd305fa55b162&h=582&id=269114&public=1&w=1035",
+          "wordpressMediaId": 116,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269089",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c88449436d7c2095&h=582&id=269089&public=1&w=1035",
+          "wordpressMediaId": 117,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269091",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=9a7c973f26f1e1c7&h=582&id=269091&public=1&w=1035",
+          "wordpressMediaId": 118,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269125",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=7ac17fae4d49e057&h=582&id=269125&public=1&w=1035",
+          "wordpressMediaId": 119,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269110",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b70068395488ada8&h=582&id=269110&public=1&w=1035",
+          "wordpressMediaId": 120,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269108",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0c4945131dd65018&h=582&id=269108&public=1&w=1035",
+          "wordpressMediaId": 121,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "269140",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=23a1ba76341e8ecf&h=582&id=269140&public=1&w=1035",
+          "wordpressMediaId": 122,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "911 GT3 / Touring · önceki seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "298392",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f0a148f568621e60&h=912&id=298392&public=1&w=1620",
+          "wordpressMediaId": 100,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298388",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=7b18b3fc1f0b2c0f&h=582&id=298388&public=1&w=1035",
+          "wordpressMediaId": 123,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298378",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f810e905fa1f5622&h=582&id=298378&public=1&w=1035",
+          "wordpressMediaId": 124,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298382",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ddbe541a03109d8b&h=582&id=298382&public=1&w=1035",
+          "wordpressMediaId": 125,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298377",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=9fa4e95852f8b835&h=582&id=298377&public=1&w=1035",
+          "wordpressMediaId": 126,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298381",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c30af6e28fa95f44&h=582&id=298381&public=1&w=1035",
+          "wordpressMediaId": 127,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298384",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5d3156cd08dcd713&h=582&id=298384&public=1&w=1035",
+          "wordpressMediaId": 128,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "305169",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=1514ad3694908ed9&h=812&id=305169&public=1&w=1440",
+          "wordpressMediaId": 129,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "304981",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=aced9d40354e5398&h=812&id=304981&public=1&w=1440",
+          "wordpressMediaId": 130,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "306117",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e56ffcfd7d443fb3&h=812&id=306117&public=1&w=1440",
+          "wordpressMediaId": 131,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "304944",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b7ad5661368df99c&h=812&id=304944&public=1&w=1440",
+          "wordpressMediaId": 132,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "305193",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=3e89bfe0e116bc76&h=812&id=305193&public=1&w=1440",
+          "wordpressMediaId": 133,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "305039",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=fc6124f5d288cbde&h=812&id=305039&public=1&w=1440",
+          "wordpressMediaId": 134,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298380",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e700fdc39eaac2c2&h=812&id=298380&public=1&w=1440",
+          "wordpressMediaId": 135,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "298397",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=8ed24dcaee510cd7&h=812&id=298397&public=1&w=1440",
+          "wordpressMediaId": 136,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "911 Turbo S / Cabriolet · önceki seri",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "323146",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=45056f46e5985800&h=582&id=323146&public=1&w=1035",
+          "wordpressMediaId": 101,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323147",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=372608ed89cb8b32&h=582&id=323147&public=1&w=1035",
+          "wordpressMediaId": 137,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323844",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=d1d1c7c898be9c6f&h=582&id=323844&public=1&w=1035",
+          "wordpressMediaId": 138,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323855",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=672247dca97ca5f4&h=582&id=323855&public=1&w=1035",
+          "wordpressMediaId": 139,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323856",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=fe9b424dd98c395a&h=582&id=323856&public=1&w=1035",
+          "wordpressMediaId": 140,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323848",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c6264d70c70208a3&h=582&id=323848&public=1&w=1035",
+          "wordpressMediaId": 141,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323834",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=4ae01bd4ee4f1b2b&h=582&id=323834&public=1&w=1035",
+          "wordpressMediaId": 142,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323850",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=d0fb6fe0c9619378&h=582&id=323850&public=1&w=1035",
+          "wordpressMediaId": 143,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "323144",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=a4c91b705dd99fa1&h=812&id=323144&public=1&w=1440",
+          "wordpressMediaId": 144,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "326380",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=d22f1b9356752e34&h=812&id=326380&public=1&w=1440",
+          "wordpressMediaId": 145,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "326405",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=6b0eed605c35f1c1&h=812&id=326405&public=1&w=1440",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceId": "326501",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=7f9c97af4ee29af6&h=812&id=326501&public=1&w=1440",
+          "wordpressMediaId": 146,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "326442",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=41f32497f5b8311d&h=812&id=326442&public=1&w=1440",
+          "wordpressMediaId": 147,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "326464",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=68c0cfefba538260&h=812&id=326464&public=1&w=1440",
+          "wordpressMediaId": 148,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceId": "326865",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=dddd4d4679b14000&h=812&id=326865&public=1&w=1440",
+          "wordpressMediaId": 149,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "Cayenne / 911 Carrera · ilave",
+      "source": "Önceki sohbet mesajlarında verilen Porsche Newsroom / flowcenter bağlantıları",
+      "assets": [
+        {
+          "sourceId": "241275",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e5977e7c84de2dd0&h=582&id=241275&public=1&w=1035",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceId": "288122",
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ab362f04390c6fed&h=812&id=288122&public=1&w=1440",
+          "wordpressMediaId": 171,
+          "siteId": 8,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Cayenne Electric ailesi, 2026",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=6f039c7021a022bf&h=582&id=334499&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 226,
+          "ingestion": "uploaded",
+          "sourceId": "334499"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=75e31457a3aca443&h=812&id=340670&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 227,
+          "ingestion": "uploaded",
+          "sourceId": "340670"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0e4b397df84a59a6&h=812&id=338277&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 228,
+          "ingestion": "uploaded",
+          "sourceId": "338277"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=e220a0aa80f81f49&h=812&id=332582&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 229,
+          "ingestion": "uploaded",
+          "sourceId": "332582"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=79e60f85ae5e9d80&h=812&id=332558&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 230,
+          "ingestion": "uploaded",
+          "sourceId": "332558"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0e51c8d9f6efc82c&h=812&id=332530&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 231,
+          "ingestion": "uploaded",
+          "sourceId": "332530"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=86e38e25a235c225&h=812&id=331156&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 232,
+          "ingestion": "uploaded",
+          "sourceId": "331156"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=8a043279ac1fbd69&h=609&id=340668&public=1&w=1080",
+          "siteId": 8,
+          "wordpressMediaId": 233,
+          "ingestion": "uploaded",
+          "sourceId": "340668"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Macan GTS, 2025/2026",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=8275ad0181dca9e2&h=582&id=330492&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 200,
+          "ingestion": "uploaded",
+          "sourceId": "330492"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=2c9c971f9b0c60ad&h=582&id=326293&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 201,
+          "ingestion": "uploaded",
+          "sourceId": "326293"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ecb5a2af734461a6&h=582&id=326288&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 202,
+          "ingestion": "uploaded",
+          "sourceId": "326288"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=44a61c7ecac4f914&h=812&id=330472&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 203,
+          "ingestion": "uploaded",
+          "sourceId": "330472"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f8a281fe5a7c47d2&h=812&id=330892&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 204,
+          "ingestion": "uploaded",
+          "sourceId": "330892"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=7e99df89faa8e89d&h=812&id=326297&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 205,
+          "ingestion": "uploaded",
+          "sourceId": "326297"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Panamera 4 E-Hybrid / 4S E-Hybrid",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0d3d7c583ad02e5d&h=812&id=279467&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "279467"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=12d61d189df66f30&h=812&id=279434&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "279434"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=547e3f4ef90e3dc2&h=812&id=278700&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "278700"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=6c9d510c95c45f93&h=812&id=278591&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "278591"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Cayman GT4 RS",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/718-Cayman-GT4-RS/gallery/769_041a_highres.jpeg/jcr%3Acontent/769_041a_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Cayman-GT4-RS-Clubsport/group-shots/769_295_highres.jpeg/jcr%3Acontent/769_295_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Boxster / Cayman Style Edition",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/718-Style-Edition/gallery/7BC23MODOX0023_rgb_midres.jpg/jcr%3Acontent/7BC23MODOX0023_rgb_midres.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 S/T, özel seri",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=08beb2643b3fe747&h=582&id=257398&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 208,
+          "ingestion": "uploaded",
+          "sourceId": "257398"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=52627226dcd00dc6&h=582&id=257551&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 209,
+          "ingestion": "uploaded",
+          "sourceId": "257551"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b4b8300d56811933&h=582&id=257600&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 210,
+          "ingestion": "uploaded",
+          "sourceId": "257600"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c0c78a5239f37741&h=582&id=258353&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 211,
+          "ingestion": "uploaded",
+          "sourceId": "258353"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Cayenne GTS / GTS Coupé",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=81ee6789684be10a&h=812&id=289707&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "289707"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=29390ba8f1f69b5f&h=812&id=289671&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "289671"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=2b745c30650ef7ac&h=812&id=288569&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "288569"
+        }
+      ]
+    },
+    {
+      "title": "Taycan Sport Turismo / Cross Turismo",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=20e611b840b856e2&h=609&id=300958&public=1&w=1080",
+          "siteId": 8,
+          "wordpressMediaId": 206,
+          "ingestion": "uploaded",
+          "sourceId": "300958"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0f4b60be011803a4&h=582&id=269095&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": 207,
+          "ingestion": "uploaded",
+          "sourceId": "269095"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911'in 2026 özel modelleri",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=7913d71d325fc9e0&h=812&id=339253&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 217,
+          "ingestion": "uploaded",
+          "sourceId": "339253"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=6913180985bcaa93&h=812&id=332423&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 218,
+          "ingestion": "uploaded",
+          "sourceId": "332423"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=17454d662f75ff20&h=812&id=328462&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 219,
+          "ingestion": "uploaded",
+          "sourceId": "328462"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b67a4e58e417fd26&h=812&id=338669&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 220,
+          "ingestion": "uploaded",
+          "sourceId": "338669"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Dakar",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=2fa743f1b779195f&h=812&id=231986&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "231986"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=94928f5fbbd22e51&h=812&id=232028&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "232028"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=96421fa628648dd4&h=812&id=232089&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "232089"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f16c3ef6e89dd946&h=812&id=232286&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "232286"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=62bd9bd5fe9e5d69&h=812&id=232107&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "232107"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=3e6e3d5f023adab1&h=812&id=232723&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "232723"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=fc3fcb05aaf9d943&h=812&id=231160&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "231160"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=84a3ba29eb53705d&h=812&id=231210&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "sourceId": "231210"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 GT3 RS",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=36617705c29d9800&h=609&id=305279&public=1&w=1080",
+          "siteId": 8,
+          "wordpressMediaId": 221,
+          "ingestion": "uploaded",
+          "sourceId": "305279"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2022/August-2022/20220817-911-GT3-RS-Premiere/Exterieur/_AKOS5487_edit_RUNTER_V01_highres.jpeg/jcr%3Acontent/_AKOS5487_edit_RUNTER_V01_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2022/August-2022/20220817-911-GT3-RS-Premiere/Interieur/_AKOS7823_edit_V02_highres.jpeg/jcr%3Acontent/_AKOS7823_edit_V02_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2022/August-2022/20220817-911-GT3-RS-Premiere/Rennstrecke/_BKOS5097_edit_V02_highres.jpeg/jcr%3Acontent/_BKOS5097_edit_V02_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2022/August-2022/20220817-911-GT3-RS-Premiere/Studio/3-4tel_Heck_V3_1707-2_highres.jpeg/jcr%3Acontent/3-4tel_Heck_V3_1707-2_highres.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Carrera T / Carrera T Cabriolet",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x1_5/dam/US-local/Vehicles/911/992-II/Carrera-T/WHITE_911_CARRERA_T/Exterior/WHITE_911_CARRERA_T_016_A1_04195.jpg/jcr%3Acontent/WHITE_911_CARRERA_T_016_A1_04195.jpg",
+          "siteId": 8,
+          "wordpressMediaId": 212,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=6e27db37b39bb4bd&h=812&id=300105&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": 213,
+          "ingestion": "uploaded",
+          "sourceId": "300105"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-T/WHITE_911_CARRERA_T/Interior/WHITE_911_CARRERA_T_031__SIM1051.jpg/jcr%3Acontent/WHITE_911_CARRERA_T_031__SIM1051.jpg",
+          "siteId": 8,
+          "wordpressMediaId": 214,
+          "ingestion": "uploaded"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-T/Detail/WHITE_911_CARRERA_T_024__SIM1426.jpg/jcr%3Acontent/WHITE_911_CARRERA_T_024__SIM1426.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-T/LUGANO_BLUE_911_CARRERA_T_CABRIOLET/LUGANO_BLUE_911_CARRERA_T_CABRIOLET_001_A1_08758.jpg/jcr%3Acontent/LUGANO_BLUE_911_CARRERA_T_CABRIOLET_001_A1_08758.jpg",
+          "siteId": 8,
+          "wordpressMediaId": 215,
+          "ingestion": "uploaded"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Cayman GTS 4.0 / Boxster GTS 4.0",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/718/Carmine_Cayman/0K2A9105.jpg/jcr%3Acontent/0K2A9105.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/718/GT_Silver_Cayman_GTS_4.0/On-Road/GT_Silver_Cayman_GTS_4.0_045_MA906442.jpg/jcr%3Acontent/GT_Silver_Cayman_GTS_4.0_045_MA906442.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/718/GT_Silver_Cayman_GTS_4.0/Interior/GT_Silver_Cayman_GTS_4.0_081_4E9A3779.jpg/jcr%3Acontent/GT_Silver_Cayman_GTS_4.0_081_4E9A3779.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/718/Aventurine_Green_Boxster_GTS_4.0/Aventurine_Green_718_Boxster_GTS_4.0_001.jpg/jcr%3Acontent/Aventurine_Green_718_Boxster_GTS_4.0_001.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/718/Gentian_Blue_Boxster_GTS_4.0/On-Road/Gentian_Blue_Boxster_GTS_4.0_044_4E9A2319.jpg/jcr%3Acontent/Gentian_Blue_Boxster_GTS_4.0_044_4E9A2319.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Cayman / Cayman S / Boxster",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/porsche_newsroom/Produkte/Boxster-und-Cayman/718-Cayman-und-718-Cayman-S/P16_0239_a3_rgb-b.jpg/jcr%3Acontent/P16_0239_a3_rgb-b.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x1_5/dam/pnr/porsche_newsroom/Produkte/Boxster-und-Cayman/718-Boxster-Test-Portugal/_29R4986_NR/jcr%3Acontent/_29R4986_NR.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Carrera 4S / Targa 4S",
+      "source": "Yapıştırılan markdown(1).md",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/911-4S/4S/Porsche_Nevada_C4S_M08.jpg/jcr%3Acontent/Porsche_Nevada_C4S_M08.jpg",
+          "siteId": 8,
+          "wordpressMediaId": 216,
+          "ingestion": "uploaded"
+        }
+      ]
+    }
+  ]
+}
