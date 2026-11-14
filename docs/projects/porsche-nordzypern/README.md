@@ -7,6 +7,7 @@
 
 - Makine-okunur tam bağlantı listesi: [IMAGE_MANIFEST.json](./IMAGE_MANIFEST.json)
 - WordPress Multisite projesi: **Site ID 8** `https://tfvtech.art/porsche-kuzey-kibris/`
+- WordPress üzerinde aynı envanterin ziyaretçilere kapalı kopyası: **taslak sayfa ID 239** (`/porsche-kuzey-kibris/wp-admin/post.php?post=239&action=edit`). `tfv-network/list-drafts` veya `tfv-network/get-page` (site_id 8, post_id 239) ile okunur.
 - Manifest: **165 birbirinden farklı görsel URL'si, 31 model/seri grubu.**
 - URL ve model etiketlerinin kaynağı, kullanıcının bu konuşmada verdiği bağlantılar ve `Yapıştırılan markdown(1).md` dosyasıdır.
 - `wordpressMediaId` sayıysa fotoğraf daha önce **site 8** kütüphanesine aktarılmıştır; `null` ise yalnızca kaynak bağlantısı kayıtlıdır.
