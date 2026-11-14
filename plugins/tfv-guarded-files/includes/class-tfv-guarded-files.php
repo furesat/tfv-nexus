@@ -67,6 +67,18 @@ final class TFV_Guarded_Files {
                 'readonly' => true,
                 'destructive' => false,
             ),
+            'read-source' => array(
+                'description' => 'Read a bounded UTF-8 excerpt of an existing explicitly allowlisted source file. Only network super admins may call it; file modifications remain separately gated.',
+                'properties' => array(
+                    'path' => $str,
+                    'offset' => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => self::MAX_BYTES ),
+                    'length' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 12000 ),
+                ),
+                'required' => array( 'path' ),
+                'callback' => 'read_source',
+                'readonly' => true,
+                'destructive' => false,
+            ),
             'preview-text-replace' => array(
                 'description' => 'Safely prepare one literal, unique search/replace inside an existing allowlisted source file using its exact SHA-256 from inspect-file. Returns the same preview token as preview-file-change.',
                 'properties' => array( 'path' => $str, 'expected_sha256' => $str, 'find' => $str, 'replace' => $str ),
@@ -126,10 +138,15 @@ final class TFV_Guarded_Files {
     }
 
     private static function write_enabled() {
-        // Production code must be delivered through GitHub-reviewed releases.
-        // WP_ENVIRONMENT_TYPE defaults to 'production' when not configured.
-        if ( ! function_exists( 'wp_get_environment_type' )
-            || ! in_array( wp_get_environment_type(), array( 'local', 'development', 'staging' ), true ) ) {
+        // Production is denied by default, even on a lab site. The operator may
+        // explicitly opt in through wp-config.php; every write still needs the
+        // strict per-plugin allowlist, browser approval, private backup and SHA.
+        $environment = function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production';
+        $development = in_array( $environment, array( 'local', 'development', 'staging' ), true );
+        $production_opt_in = 'production' === $environment
+            && defined( 'TFV_GUARDED_FILES_ALLOW_PRODUCTION' )
+            && true === TFV_GUARDED_FILES_ALLOW_PRODUCTION;
+        if ( ! $development && ! $production_opt_in ) {
             return false;
         }
         return defined( 'TFV_GUARDED_FILES_WRITE_ENABLED' ) && true === TFV_GUARDED_FILES_WRITE_ENABLED
@@ -362,6 +379,59 @@ final class TFV_Guarded_Files {
             'size_bytes' => filesize( $abs ),
             'extension' => strtolower( pathinfo( $abs, PATHINFO_EXTENSION ) ),
             'content_exposed' => false,
+        );
+    }
+
+    /**
+     * Read only approved source paths in bounded pieces, including on a
+     * production-labelled lab. This never grants file write access.
+     */
+    public static function read_source( $args ) {
+        if ( ! self::permission() ) {
+            return self::error( 'permission', 'Only an administrator can read source files.' );
+        }
+        $path = isset( $args['path'] ) ? $args['path'] : null;
+        $abs = self::clean_path( $path );
+        if ( is_wp_error( $abs ) ) {
+            return $abs;
+        }
+        $offset = isset( $args['offset'] ) ? $args['offset'] : 0;
+        $length = isset( $args['length'] ) ? $args['length'] : 8000;
+        if ( ! is_int( $offset ) || ! is_int( $length ) || $offset < 0 || $length < 1 || $length > 12000 ) {
+            return self::error( 'range', 'Read requires a nonnegative byte offset and a length of 1-12000 bytes.' );
+        }
+        $size = filesize( $abs );
+        if ( false === $size || $offset > $size ) {
+            return self::error( 'range', 'Read offset is beyond the end of the source file.' );
+        }
+        $sha = hash_file( 'sha256', $abs );
+        $handle = @fopen( $abs, 'rb' );
+        if ( false === $handle ) {
+            return self::error( 'read', 'Cannot open the requested source file.' );
+        }
+        try {
+            if ( 0 !== fseek( $handle, $offset, SEEK_SET ) ) {
+                return self::error( 'read', 'Cannot seek in the requested source file.' );
+            }
+            $content = $offset === $size ? '' : fread( $handle, min( $length, $size - $offset ) );
+        } finally {
+            fclose( $handle );
+        }
+        if ( false === $content || ! preg_match( '//u', $content ) ) {
+            return self::error( 'encoding', 'Source slice must contain valid UTF-8; adjust byte boundaries.' );
+        }
+        if ( ! hash_equals( $sha, (string) hash_file( 'sha256', $abs ) ) ) {
+            return self::error( 'stale', 'Source changed while it was being read.' );
+        }
+        $next = $offset + strlen( $content );
+        return array(
+            'path' => $path,
+            'sha256' => $sha,
+            'size_bytes' => $size,
+            'offset' => $offset,
+            'next_offset' => $next,
+            'has_more' => $next < $size,
+            'content' => $content,
         );
     }
 
