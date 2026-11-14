@@ -577,4 +577,16 @@ foreach ( $saved as $option => $value ) {
 	T::same( array(), $safety->check_mutation( 'core/paragraph', array( 'tfvAnimation' ), false ), 'tfvAnimation is not a stale-markup risk' );
 	T::same( array(), $safety->check_mutation( 'core/group', array( 'layout', 'tfvAnimation' ), false ), 'layout is not a stale-markup risk' );
 	T::ok( (bool) $safety->check_mutation( 'core/paragraph', array( 'content' ), false ), 'a content change without new HTML still warns' );
+	// An unknown block is only reported when the audit runs for its own site.
+	$unknown = '<!-- wp:acme/not-here /-->';
+	T::ok( in_array( 'unknown_block', wp_list_pluck( \TFV\Studio\Editability::content_findings( $unknown ), 'code' ), true ), 'an unregistered block is reported on its own site' );
+	if ( is_multisite() ) {
+		$other = (int) wpmu_create_blog( 'localhost', '/unknown-check/', 'Unknown check', get_current_user_id() );
+		if ( $other ) {
+			switch_to_blog( $other );
+			T::ok( ! in_array( 'unknown_block', wp_list_pluck( \TFV\Studio\Editability::content_findings( $unknown ), 'code' ), true ), 'audited for another network site, plugin blocks of that site are not guessed as unknown' );
+			restore_current_blog();
+			wp_delete_site( $other );
+		}
+	}
 } )();
