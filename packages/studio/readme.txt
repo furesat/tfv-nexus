@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.16.1
+Stable tag: 0.16.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.16.2 =
+* Guarded Files module (off by default): new read-only tool read-source for allow-listed theme/plugin files (12,000 bytes at a time, super admins only). File writes on a production-labelled site stay closed unless wp-config.php sets both TFV_GUARDED_FILES_WRITE_ENABLED and TFV_GUARDED_FILES_ALLOW_PRODUCTION; every write still needs browser approval, a private backup and the SHA check.
 
 = 0.16.1 =
 * Fix: uploading or copying a video to a network site (upload-media, fix-media, sync) failed with "Call to undefined function wp_read_video_metadata()".
