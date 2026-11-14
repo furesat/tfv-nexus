@@ -13,3 +13,5 @@
 - Every platform module must be switchable (`TFV\Studio\Modules`) and must stay off, with a reason, when its dependency is missing.
 - Third-party code: download, audit (licence compatible with GPL-2.0-or-later, security, dependencies, maintenance), adapt, test, then record it in `docs/INTEGRATIONS.md` and `packages/studio/THIRD-PARTY-NOTICES.md`. Do not integrate code that fails the licence or security check.
 - Before you report work on the plugin: run Studio's PHP tests (`tests/php/run.php`, single site and Multisite), `tests/mcp/platform.mjs`, the editor validation (`tests/e2e/tree-markup.php` + `tests/e2e/tree-editor.mjs`) and PHPCS, and report the real results.
+
+- Porsche Nordzypern (Multisite site ID 8): for user-provided reference photos, read `docs/projects/porsche-nordzypern/README.md` and private `IMAGE_MANIFEST.json` before uploading or changing images; never publish the catalogue or treat publicly accessible press photos as commercially licensed.
