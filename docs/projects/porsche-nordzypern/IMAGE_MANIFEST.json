@@ -13,7 +13,8 @@
     "Only add new images to public pages after editorial approval. Site is not an official Porsche dealer.",
     "Public access to an image URL is not proof of a commercial-use license.",
     "Do not expose this private catalogue on public site navigation, sitemaps or published pages.",
-    "Any uploaded WordPress media file may still be directly accessible by URL, even when this manifest stays private."
+    "Any uploaded WordPress media file may still be directly accessible by URL, even when this manifest stays private.",
+    "New user-supplied press-kit references are stored as source-only until their media IDs are verified; do not invent WordPress attachment IDs."
   ],
   "groups": [
     {
@@ -1073,6 +1074,241 @@
           "ingestion": "uploaded"
         }
       ]
+    },
+    {
+      "title": "Porsche Macan T, 2022",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/2022%20Jet%20Black%20Metallic%20Macan%20T/on-road/2022_Jet_Black_Metallic_Macan_T_017_DSC08828.jpg/jcr%3Acontent/2022_Jet_Black_Metallic_Macan_T_017_DSC08828.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/2022%20Jet%20Black%20Metallic%20Macan%20T/static/2022_Jet_Black_Metallic_Macan_T_021_DSC05852.jpg/jcr%3Acontent/2022_Jet_Black_Metallic_Macan_T_021_DSC05852.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/2022%20Jet%20Black%20Metallic%20Macan%20T/details/2022_Jet_Black_Metallic_Macan_T_029_DSC06241.jpg/jcr%3Acontent/2022_Jet_Black_Metallic_Macan_T_029_DSC06241.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/2022%20Jet%20Black%20Metallic%20Macan%20T/Interior/2022_Jet_Black_Metallic_Macan_T_041_DSC08506.jpg/jcr%3Acontent/2022_Jet_Black_Metallic_Macan_T_041_DSC08506.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2022/February-2022/20200216-Macan-T/S22_0129_fine.jpg/jcr%3Acontent/S22_0129_fine.jpeg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Macan S, 2022",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/Papaya_Metallic_Macan_S/On-Road/Papaya_Metallic_Macan_S_038__DSC1927.jpg/jcr%3Acontent/Papaya_Metallic_Macan_S_038__DSC1927.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/Papaya_Metallic_Macan_S/Static/Papaya_Metallic_Macan_S_039_MA907590.jpg/jcr%3Acontent/Papaya_Metallic_Macan_S_039_MA907590.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/Papaya_Metallic_Macan_S/Details/Papaya_Metallic_Macan_S_048_MA908430.jpg/jcr%3Acontent/Papaya_Metallic_Macan_S_048_MA908430.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Macan/H1/Papaya_Metallic_Macan_S/Interior/Papaya_Metallic_Macan_S_060_MA907625.jpg/jcr%3Acontent/Papaya_Metallic_Macan_S_060_MA907625.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Taycan 4S Cross Turismo",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Taycan/Taycan-4S-Cross-Turismo-Shade-Green-Metalic/In_Motion_Shade_Green_Metallic_Taycan_4S_Cross_Turismo/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_001_A1_03141.jpg/jcr%3Acontent/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_001_A1_03141.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Taycan/Taycan-4S-Cross-Turismo-Shade-Green-Metalic/Exterior_Shade_Green_Metallic_Taycan_4S_Cross_Turismo/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_012_A9203297.jpg/jcr%3Acontent/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_012_A9203297.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Taycan/Taycan-4S-Cross-Turismo-Shade-Green-Metalic/Interior_Shade_Green_Metallic_Taycan_4S_Cross_Turismo/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_034_A1_06574.jpg/jcr%3Acontent/SHADE_GREEN_METALLIC_TAYCAN_4S_CROSS_TURISMO_034_A1_06574.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Taycan GTS / GTS Sport Turismo",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Taycan/Taycan-GTS/SLATE_GREY_NEO_TAYCAN_GTS/SLATE_GREY_NEO_TAYCAN_GTS_001_A1_00220.jpg/jcr%3Acontent/SLATE_GRAY_NEO_TAYCAN_GTS_001_A1_00220.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Taycan/Acidgreen_Taycan_GTS/EX22Q2BOX0001_rgb_16x9.jpeg/jcr%3Acontent/EX22Q2BOX0001_rgb_16x9.jpeg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2021/November-2021/20211116-Taycan-GTS/Taycan-GTS-Sport-Turismo/W21_0770_highres.jpeg/jcr%3Acontent/W21_0770_highres.jpeg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2021/November-2021/20211116-Taycan-GTS/Taycan-GTS-Sport-Turismo-in-Los-Angeles/2022_Taycan_GTS_Sport_Turismo_Carmine_Red_001_highres.jpeg/jcr%3Acontent/2022_Taycan_GTS_Sport_Turismo_Carmine_Red_001_highres.jpeg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Carrera S / S Cabriolet",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-S/S25_0025_a3_rgb.jpg/jcr%3Acontent/S25_0025_a3_rgb.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-S/CARTEGENA_YELLOW_METALLIC_911_CARRERA_S/CARTEGENA_YELLOW_METALLIC_911_CARRERA_S_022_A1_03524.jpg/jcr%3Acontent/CARTEGENA_YELLOW_METALLIC_911_CARRERA_S_022_A1_03524.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/911/992-II/Carrera-S/GENTIAN_BLUE_METALLIC_911_CARRERA_S_CONVERTIBLE/GENTIAN_BLUE_METALLIC_911_CARRERA_S_CONVERTIBLE_013_3Q6A9276.jpg/jcr%3Acontent/GENTIAN_BLUE_METALLIC_911_CARRERA_S_CONVERTIBLE_013_3Q6A9276.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Carrera 4S / 4S Cabriolet",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x1_5/dam/US-local/Vehicles/911/992-II/911-4S/4S/Porsche_Nevada_C4S_M02_16x9.jpg/jcr%3Acontent/Porsche_Nevada_C4S_M02_16x9.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x1_5/dam/US-local/Vehicles/911/992-II/911-4S/4S/Porsche_Nevada_C4S_M04_16x9.jpg/jcr%3Acontent/Porsche_Nevada_C4S_M04_16x9.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Panamera GTS / Platinum Edition",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Panamera/Mamba_Green_Panamera_GTS/On-Road/Mamba_Green_Panamera_GTS_011_MA908122.jpg/jcr%3Acontent/Mamba_Green_Panamera_GTS_011_MA908122.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Panamera/Mamba_Green_Panamera_GTS/Static/Mamba_Green_Panamera_GTS_015_DSC04848.jpg/jcr%3Acontent/Mamba_Green_Panamera_GTS_015_DSC04848.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Panamera/Mamba_Green_Panamera_GTS/Interior/Mamba_Green_Panamera_GTS_040_MA909048.jpg/jcr%3Acontent/Mamba_Green_Panamera_GTS_040_MA909048.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Press-Releases/2021/November-2021/20211108-Panamera-Platinum/gallery/S21_5333_fine.jpeg/jcr%3Acontent/S21_5333_fine.jpeg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Panamera 4S E-Hybrid Executive",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Panamera/Panamera-4S-E-Hybrid-Executive---Truffle-Brown-Metallic/Porsche_Panamera_4S_Hybrid-_DSC5783.jpg/jcr%3Acontent/Porsche_Panamera_4S_Hybrid%20_DSC5783.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Panamera/Panamera-4S-E-Hybrid---White/White_Panamera_4S_E_Hybrid_004_8J0A4896.jpg/jcr%3Acontent/White_Panamera_4S_E_Hybrid_004_8J0A4896.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Cayenne S E-Hybrid Coupé",
+      "source": "2026-11-14 son kullanıcı mesajındaki Porsche Newsroom USA bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Cayenne/E3II/Cayenne-S-E-Hybrid-Coupe/On-the-road/S24_1177_fine.jpg/jcr%3Acontent/S24_1177_fine.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Cayenne/E3II/Cayenne-S-E-Hybrid-Coupe/Details/S24_1175_fine.jpg/jcr%3Acontent/S24_1175_fine.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/US-local/Vehicles/Cayenne/E3II/Cayenne-S-E-Hybrid-Coupe/Interior/S24_1168_fine.jpg/jcr%3Acontent/S24_1168_fine.jpg",
+          "wordpressMediaId": null,
+          "siteId": 8,
+          "ingestion": "source-only"
+        }
+      ]
     }
-  ]
+  ],
+  "updatedAt": "2026-11-14"
 }
