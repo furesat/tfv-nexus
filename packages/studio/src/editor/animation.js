@@ -64,6 +64,7 @@ const DEFAULTS = {
 	hscroll: false,
 	hscrollItem: 420,
 	imageTrail: false,
+	footerReveal: false,
 	drag: false,
 	stack: false,
 	stackTop: 96,
@@ -284,6 +285,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.hscroll ||
 			anim.imageTrail ||
 			anim.drag ||
+			anim.footerReveal ||
 			anim.videoScrub ||
 			anim.cursorLabel ||
 			anim.parallax ||
@@ -307,6 +309,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.hscroll &&
 				! next.imageTrail &&
 				! next.drag &&
+				! next.footerReveal &&
 				! next.videoScrub &&
 				! next.cursorLabel &&
 				! next.parallax &&
@@ -747,6 +750,16 @@ const withAnimationPanel = createHigherOrderComponent(
 										__next40pxDefaultSize
 									/>
 								) }
+								<ToggleControl
+									label={ __( 'Reveal from behind (footer)', 'tfv-dynamic-studio' ) }
+									help={ __(
+										'Use on the last block of the page or the footer: it stays fixed while the content above slides up and uncovers it. If the block is taller than the screen it scrolls normally.',
+										'tfv-dynamic-studio'
+									) }
+									checked={ anim.footerReveal }
+									onChange={ ( footerReveal ) => update( { footerReveal } ) }
+									__nextHasNoMarginBottom
+								/>
 								<ToggleControl
 									label={ __( 'Image trail', 'tfv-dynamic-studio' ) }
 									help={ __(

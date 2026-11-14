@@ -1071,3 +1071,15 @@ p.is-style-tfv-lead {
 .tfv-intro > :first-child {
 	margin-top: 0;
 }
+
+/* Footer reveal: set by animations.js only when the block fits on the screen. */
+.is-tfv-footer-reveal.is-tfv-footer-reveal {
+	position: sticky;
+	bottom: 0;
+	z-index: 0;
+}
+
+.tfv-footer-reveal-cover.tfv-footer-reveal-cover {
+	position: relative;
+	z-index: 1;
+}

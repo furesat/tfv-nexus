@@ -44,7 +44,7 @@ Source: https://www.framer.com/academy/topics/animations (44 lessons, read 2026-
 | Fade the edges of a Ticker | Ticker edge fade | done (0.12.5) |
 | Scale a clipped image on hover | Hover: zoom, image pan | done |
 | Make elements revolve | Loop: spin | done |
-| Create a fixed footer reveal | – | open |
+| Create a fixed footer reveal | Group → Reveal from behind (footer) | **0.17.0** |
 | Use the Drag Effect | Draggable (springs back), mouse only | **0.16.0** |
 | Animate vector paths | – | open (needs editable SVG) |
 

@@ -862,11 +862,58 @@
 		} );
 	}
 
+	/*
+	 * Footer reveal: the block (or the footer template part around it) stays
+	 * fixed at the bottom while the content above slides up and uncovers it.
+	 * Only when it fits on the screen; otherwise it scrolls normally.
+	 */
+	function initFooterReveal() {
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-footer-reveal]' ), function ( el ) {
+			var target = el;
+			var parent = el.parentElement;
+			if ( parent && parent.classList.contains( 'wp-block-template-part' ) && 1 === parent.children.length ) {
+				target = parent;
+			}
+			var cover = target.previousElementSibling;
+			while ( cover && /^(SCRIPT|STYLE|TEMPLATE)$/.test( cover.tagName ) ) {
+				cover = cover.previousElementSibling;
+			}
+			if ( ! cover ) {
+				return;
+			}
+			function background( node ) {
+				while ( node && node !== document.documentElement ) {
+					var bg = window.getComputedStyle( node ).backgroundColor;
+					if ( bg && 'transparent' !== bg && ! /rgba\(.*,\s*0\)$/.test( bg ) ) {
+						return bg;
+					}
+					node = node.parentElement;
+				}
+				return '';
+			}
+			var coverBg = '';
+			function apply() {
+				var on = target.offsetHeight > 0 && target.offsetHeight < window.innerHeight * 0.9;
+				target.classList.toggle( 'is-tfv-footer-reveal', on );
+				cover.classList.toggle( 'tfv-footer-reveal-cover', on );
+				if ( on && ! background( cover ) ) {
+					coverBg = coverBg || background( cover.parentElement ) || window.getComputedStyle( document.body ).backgroundColor;
+					cover.style.backgroundColor = coverBg;
+				} else if ( ! on && coverBg ) {
+					cover.style.backgroundColor = '';
+				}
+			}
+			apply();
+			window.addEventListener( 'resize', apply );
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
 		initHScroll();
 		initTrails();
 		initDrag();
+		initFooterReveal();
 		initFlips();
 		initOverlays();
 		initMagnetic();
