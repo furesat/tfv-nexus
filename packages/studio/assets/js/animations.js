@@ -881,11 +881,14 @@
 			if ( ! cover ) {
 				return;
 			}
+			function opaque( node ) {
+				var bg = window.getComputedStyle( node ).backgroundColor;
+				return bg && 'transparent' !== bg && ! /rgba\(.*,\s*0\)$/.test( bg ) ? bg : '';
+			}
 			function background( node ) {
-				while ( node && node !== document.documentElement ) {
-					var bg = window.getComputedStyle( node ).backgroundColor;
-					if ( bg && 'transparent' !== bg && ! /rgba\(.*,\s*0\)$/.test( bg ) ) {
-						return bg;
+				while ( node ) {
+					if ( opaque( node ) ) {
+						return opaque( node );
 					}
 					node = node.parentElement;
 				}
@@ -896,8 +899,8 @@
 				var on = target.offsetHeight > 0 && target.offsetHeight < window.innerHeight * 0.9;
 				target.classList.toggle( 'is-tfv-footer-reveal', on );
 				cover.classList.toggle( 'tfv-footer-reveal-cover', on );
-				if ( on && ! background( cover ) ) {
-					coverBg = coverBg || background( cover.parentElement ) || window.getComputedStyle( document.body ).backgroundColor;
+				if ( on && ( coverBg || ! opaque( cover ) ) ) {
+					coverBg = coverBg || background( cover.parentElement ) || 'Canvas';
 					cover.style.backgroundColor = coverBg;
 				} else if ( ! on && coverBg ) {
 					cover.style.backgroundColor = '';
