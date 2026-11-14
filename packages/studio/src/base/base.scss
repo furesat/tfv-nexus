@@ -1100,12 +1100,12 @@ p.is-style-tfv-lead {
 	height: 0.55em;
 	border-right: 2px solid currentcolor;
 	border-bottom: 2px solid currentcolor;
-	transform: translateY(-70%) rotate(45deg);
+	transform: translateY(-30%) rotate(-135deg);
 	transition: transform 0.3s ease;
 }
 
 .is-collapsed > .tfv-collapse__toggle::after {
-	transform: translateY(-30%) rotate(-135deg);
+	transform: translateY(-70%) rotate(45deg);
 }
 
 .tfv-collapse__toggle:focus-visible {
