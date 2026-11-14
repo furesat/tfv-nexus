@@ -41,6 +41,7 @@
 		var undoButton = root.querySelector( '[data-tfv-cfg-undo]' );
 		var history = [];
 		var current = [];
+		var lastImageStep = null;
 		var shown = '';
 		var money = null;
 		if ( data.prices && window.Intl ) {
@@ -144,8 +145,11 @@
 			return notes;
 		}
 		function images() {
+			// The step the visitor changed last shows its pictures first.
 			var source = steps.filter( function ( s ) {
 				return s.hasAttribute( 'data-tfv-cfg-images' );
+			} ).sort( function ( a, b ) {
+				return ( b === lastImageStep ) - ( a === lastImageStep );
 			} );
 			for ( var i = 0; i < source.length; i++ ) {
 				var pick = all( '[data-tfv-cfg-option]', source[ i ] ).filter( function ( o ) {
@@ -279,6 +283,9 @@
 				if ( history.length > 30 ) {
 					history.shift();
 				}
+				if ( stepOf( o ).hasAttribute( 'data-tfv-cfg-images' ) ) {
+					lastImageStep = stepOf( o );
+				}
 				var notes = resolve( o );
 				current = snapshot();
 				say( notes.join( ' ' ) );
@@ -295,6 +302,7 @@
 		} );
 		root.querySelector( '[data-tfv-cfg-reset]' ).addEventListener( 'click', function () {
 			history.push( current );
+			lastImageStep = null;
 			apply( initial );
 			current = snapshot();
 			say( '' );

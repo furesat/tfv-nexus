@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.20.0
+Stable tag: 0.20.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.20.1 =
+* Configurator: every visible text (buttons, messages, notice, summary) can be changed in the block sidebar, so it works in any page language. The large image follows the step the visitor changed last (e.g. the interior picture after choosing an interior).
 
 = 0.20.0 =
 * New blocks: Configurator, Configurator step and Configurator option. Large image with thumbnails that follow the chosen option (with a clear notice when no matching picture exists), colour swatches, tiles and lists, single and multiple choice, rules ("cannot be combined with", "also selects"), live summary, optional labelled price simulation, undo, start again and a shareable link. Real radio buttons and checkboxes, so it also works without JavaScript; every option, image and rule is edited in the block editor.
