@@ -65,16 +65,41 @@ final class Bridge {
 		if ( ! $settings ) {
 			return $value;
 		}
-		$kept    = array_values(
-			array_filter(
-				(array) $value,
-				static function ( $name ) {
-					return is_string( $name ) && ! Bridge::is_managed_name( $name );
-				}
-			)
-		);
 		$desired = ! empty( $settings['modules']['mcp-bridge'] ) ? self::desired( $settings['profile'] ) : array();
-		return array_values( array_unique( array_merge( $kept, $desired ) ) );
+		return self::merge_policy( (array) $value, $desired );
+	}
+
+	/**
+	 * Apply the policy to a stored list without reordering it: Easy MCP AI
+	 * saves the list and reads it back to confirm the save, so an unchanged
+	 * list must come back exactly as it was stored. TFV abilities outside the
+	 * policy are dropped, missing ones are appended; other plugins' entries
+	 * stay where they are.
+	 *
+	 * @param array    $stored  Stored ability names.
+	 * @param string[] $desired TFV abilities the policy opens.
+	 * @return string[]
+	 */
+	public static function merge_policy( array $stored, array $desired ) {
+		$out  = array();
+		$seen = array();
+		foreach ( $stored as $name ) {
+			if ( ! is_string( $name ) || isset( $seen[ $name ] ) ) {
+				continue;
+			}
+			if ( self::is_managed_name( $name ) && ! in_array( $name, $desired, true ) ) {
+				continue;
+			}
+			$out[]         = $name;
+			$seen[ $name ] = true;
+		}
+		foreach ( $desired as $name ) {
+			if ( ! isset( $seen[ $name ] ) ) {
+				$out[]         = $name;
+				$seen[ $name ] = true;
+			}
+		}
+		return $out;
 	}
 
 	/**
