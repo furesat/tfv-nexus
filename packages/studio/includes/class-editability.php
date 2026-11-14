@@ -303,7 +303,9 @@ final class Editability {
 			}
 			if ( 'core/html' === $name ) {
 				++$stats['html'];
-			} elseif ( ! $registry->is_registered( $name ) && 'core/missing' !== $name ) {
+			} elseif ( ! $registry->is_registered( $name ) && 'core/missing' !== $name && ! self::other_site() ) {
+				// Run for another network site (switch_to_blog), the registry only
+				// knows the blocks of plugins active here, not there: skip.
 				$stats['unknown'][] = $name;
 			}
 			if ( in_array( $name, array( 'core/image', 'core/cover', 'core/media-text' ), true ) ) {
@@ -376,5 +378,15 @@ final class Editability {
 			return false;
 		}
 		return ! $id || '' === trim( (string) get_post_meta( (int) $id, '_wp_attachment_image_alt', true ) );
+	}
+
+	/**
+	 * Whether the audit runs for another network site than the request's
+	 * own: then plugins active only on that site are not loaded.
+	 *
+	 * @return bool
+	 */
+	private static function other_site() {
+		return is_multisite() && function_exists( 'ms_is_switched' ) && ms_is_switched();
 	}
 }

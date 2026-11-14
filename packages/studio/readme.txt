@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.15.1
+Stable tag: 0.15.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.15.2 =
+* audit-editability for another network site (site_id) no longer reports blocks of plugins that are active only on that site as unknown: they are not loaded in the request, so the check could not be right.
 
 = 0.15.1 =
 * edit-block-tree no longer warns about stale markup when only animation settings or the layout of a block change.
