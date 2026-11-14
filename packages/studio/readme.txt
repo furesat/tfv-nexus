@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.8
+Stable tag: 0.12.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.9 =
+* Flip card: the back no longer shifts down by the block gap.
 
 = 0.12.8 =
 * Animation panel on Groups: Flip card. The first inner block is the front, the second the back; the card turns over on hover or on click/tap (keyboard: Enter or Space). With reduced motion the sides cross-fade. In the editor both sides stay visible.
