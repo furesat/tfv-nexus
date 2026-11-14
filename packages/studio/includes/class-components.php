@@ -464,8 +464,11 @@ final class Components {
 			return '';
 		}
 		wp_enqueue_script_module( '@tfv-studio/slider' );
-		$style = Render::column_vars( $a, 1 ) + array( '--tfv-slide-h' => Render::int( self::get( $a, 'minHeight', 420 ), 0, 900, 420 ) . 'px' );
-		return '<div ' . self::wrap( 'tfv-slides', $style ) . '><div class="tfv-slider"' . Render::slider_attributes(
+		$px      = Render::int( self::get( $a, 'minHeight', 420 ), 0, 900, 420 );
+		$vh      = Render::int( self::get( $a, 'heightVh', 0 ), 0, 100, 0 );
+		$style   = Render::column_vars( $a, 1 ) + array( '--tfv-slide-h' => $vh ? 'max(' . $px . 'px, ' . $vh . 'svh)' : $px . 'px' );
+		$overlay = 'overlay' === self::get( $a, 'controlsOn', 'below' );
+		return '<div ' . self::wrap( 'tfv-slides' . ( $overlay ? ' tfv-slides--overlay' : '' ), $style ) . '><div class="tfv-slider"' . Render::slider_attributes(
 			array(
 				'count'    => $count,
 				'autoplay' => self::get( $a, 'autoplay', false ),
