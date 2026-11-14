@@ -53,6 +53,11 @@ class Block_Safety {
 		'align',
 		'fontFamily',
 		'fontSize',
+		// Layout classes are added by the layout support at render time.
+		'layout',
+		// TFV Studio animation settings are applied by a render_block filter
+		// and are never part of the saved markup.
+		'tfvAnimation',
 	);
 
 	/**

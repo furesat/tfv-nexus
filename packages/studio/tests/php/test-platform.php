@@ -572,4 +572,9 @@ foreach ( $saved as $option => $value ) {
 	T::same( 'How to change your website', \TFV\Studio\Delivery::guide( 'hr' )['title'], 'English for other languages' );
 	wp_delete_post( $good_page, true );
 	wp_delete_post( $bad_page, true );
+	// Animation settings and layout never make saved markup stale.
+	$safety = new \TFV\Studio\Tree\Block_Safety();
+	T::same( array(), $safety->check_mutation( 'core/paragraph', array( 'tfvAnimation' ), false ), 'tfvAnimation is not a stale-markup risk' );
+	T::same( array(), $safety->check_mutation( 'core/group', array( 'layout', 'tfvAnimation' ), false ), 'layout is not a stale-markup risk' );
+	T::ok( (bool) $safety->check_mutation( 'core/paragraph', array( 'content' ), false ), 'a content change without new HTML still warns' );
 } )();
