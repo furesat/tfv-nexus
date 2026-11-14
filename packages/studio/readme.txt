@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.13.1 =
+* Fix: with a network MCP policy, saving tools in Easy MCP AI › Tools failed with "These changes did not apply: easy_mcp_ai_enabled_abilities". The policy now keeps the stored order of the list, so Easy MCP AI's save check passes.
 
 = 0.13.0 =
 * New module Guarded Files (TFV Studio → MCP & Guard), off by default: previewed, human-approved and reversible changes to allow-listed theme and plugin files. It writes nothing unless wp-config.php enables it on a staging site; production is always refused. Same code as the stand-alone TFV Guarded Files plugin, which takes precedence when active.

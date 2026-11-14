@@ -32,7 +32,8 @@ Modules::save( array( 'editability-guard' ) );
 T::ok( ! Modules::active( 'block-tree' ), 'a module can be switched off' );
 T::ok( ! isset( Abilities::definitions()['edit-block-tree'] ), 'a switched-off module registers no ability' );
 T::ok( isset( Abilities::definitions()['lint-content'] ), 'other modules keep their abilities' );
-Modules::save( array_keys( Modules::all() ) );
+// Back to the defaults (Guarded Files stays off).
+delete_option( Modules::OPTION );
 
 // ---------------------------------------------------------------- abilities
 echo "abilities\n";
@@ -549,4 +550,8 @@ foreach ( $saved as $option => $value ) {
 	T::ok( ! \TFV\Studio\Modules::active( 'guarded-files' ), 'and not active' );
 	T::ok( ! class_exists( 'TFV_Guarded_Files', false ) || defined( 'TFV_GUARDED_FILES_STANDALONE_TEST' ), 'its code is not loaded while off' );
 	T::same( md5_file( TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-guarded-files.php' ), md5_file( dirname( TFV_STUDIO_DIR, 2 ) . '/plugins/tfv-guarded-files/includes/class-tfv-guarded-files.php' ), 'the module code is identical to the reviewed plugin' );
+	// Network policy keeps the stored order, so Easy MCP AI's save check passes.
+	$stored = array( 'other/plugin-a', 'tfv-studio/get-status', 'other/plugin-b', 'tfv-studio/list-patterns' );
+	T::same( $stored, \TFV\Studio\MCP\Bridge::merge_policy( $stored, array( 'tfv-studio/list-patterns', 'tfv-studio/get-status' ) ), 'an unchanged list comes back exactly as stored' );
+	T::same( array( 'other/plugin-a', 'other/plugin-b', 'tfv-studio/list-patterns', 'tfv-studio/save-pattern' ), \TFV\Studio\MCP\Bridge::merge_policy( $stored, array( 'tfv-studio/list-patterns', 'tfv-studio/save-pattern' ) ), 'abilities outside the policy are dropped, missing ones appended, other plugins kept' );
 } )();
