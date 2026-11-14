@@ -8,10 +8,10 @@
 - Makine-okunur tam bağlantı listesi: [IMAGE_MANIFEST.json](./IMAGE_MANIFEST.json)
 - WordPress Multisite projesi: **Site ID 8** `https://tfvtech.art/porsche-kuzey-kibris/`
 - WordPress üzerinde aynı envanterin ziyaretçilere kapalı kopyası: **taslak sayfa ID 239** (`/porsche-kuzey-kibris/wp-admin/post.php?post=239&action=edit`). `tfv-network/list-drafts` veya `tfv-network/get-page` (site_id 8, post_id 239) ile okunur.
-- Manifest: **165 birbirinden farklı görsel URL'si, 31 model/seri grubu.**
+- Manifest: **202 birbirinden farklı görsel URL'si, 36 model/seri grubu.**
 - URL ve model etiketlerinin kaynağı, kullanıcının bu konuşmada verdiği bağlantılar ve `Yapıştırılan markdown(1).md` dosyasıdır.
 - `wordpressMediaId` sayıysa fotoğraf daha önce **site 8** kütüphanesine aktarılmıştır; `null` ise yalnızca kaynak bağlantısı kayıtlıdır.
-- Kullanıcının son mesajındaki 30 fotoğraf henüz `source-only` durumundadır. Dosyanın katalogda olması **WordPress'e yüklendiği** anlamına gelmez.
+- Son eklenen Porsche 911 Sport Classic, Speedster, Targa 4S Heritage, Boxster 25 Years ve 718 Spyder / Cayman GT4 serilerine ait **37 fotoğraf** `source-only` durumundadır. Dosyanın katalogda olması **WordPress'e yüklendiği** anlamına gelmez.
 
 ## Claude / Codex / diğer ajanlar için işlem
 
@@ -33,3 +33,4 @@
 
 - 14.11.2026: Kullanıcının önceki Porsche görsel listeleri ve Markdown eki indekslendi.
 - 14.11.2026: Ek 30 Newsroom USA fotoğrafı toplu kataloğa eklendi.
+- 14.11.2026: 37 farklı Sport Classic, Speedster, Targa, Boxster ve Spyder fotoğrafı eklendi. Toplam 202 bağlantı ve 36 seri.
