@@ -3,6 +3,10 @@
  * Minimal isolated integration tests. No WordPress instance or network is needed.
  */
 error_reporting( E_ALL );
+$production_opt_in_test = isset( $argv ) && in_array( '--allow-production', $argv, true );
+if ( $production_opt_in_test ) {
+    define( 'TFV_GUARDED_FILES_ALLOW_PRODUCTION', true );
+}
 
 $root = sys_get_temp_dir() . '/tfv-guarded-tests-' . bin2hex( random_bytes( 6 ) );
 $site = $root . '/website';
@@ -88,11 +92,39 @@ function approve_preview_as_human( $token ) {
 try {
     TFV_Guarded_Files::category();
     TFV_Guarded_Files::abilities();
-    check( count( $GLOBALS['tfv_test_abilities'] ) === 6, 'six abilities registered' );
+    check( count( $GLOBALS['tfv_test_abilities'] ) === 7, 'seven abilities registered with bounded source read' );
     foreach ( $GLOBALS['tfv_test_abilities'] as $ability ) {
         check( isset( $ability['meta']['annotations']['readonly'], $ability['meta']['annotations']['destructive'] ), 'explicit safety annotations' );
         check( is_callable( $ability['permission_callback'] ), 'permission callback exists' );
     }
+
+    $source_read = TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/style.css',
+        'offset' => 0,
+        'length' => 6,
+    ) );
+    check( is_array( $source_read ) && $source_read['content'] === 'body {', 'read-source returns exact bounded excerpt' );
+    check( $source_read['has_more'] === true && $source_read['next_offset'] === 6, 'read-source paginates deterministically' );
+    check( $source_read['sha256'] === hash( 'sha256', "body { color: red; }\n" ), 'read-source includes current checksum' );
+    $source_end = TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/style.css', 'offset' => 6, 'length' => 100,
+    ) );
+    check( is_array( $source_end ) && $source_end['has_more'] === false, 'read-source ends exactly at file boundary' );
+    check( error_code( TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/style.css', 'length' => 12001,
+    ) ), 'range' ), 'read-source rejects oversized excerpts' );
+    check( error_code( TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/style.css', 'offset' => 999,
+    ) ), 'range' ), 'read-source rejects offsets beyond EOF' );
+    check( error_code( TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/link.css',
+    ) ), 'symlink' ), 'read-source rejects symlink targets' );
+    check( error_code( TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/other-plugin/other.php',
+    ) ), 'allowlist' ), 'read-source refuses non-allowlisted plugins' );
+    check( error_code( TFV_Guarded_Files::read_source( array(
+        'path' => 'plugins/example-plugin/.env',
+    ) ), 'path' ), 'read-source refuses hidden files' );
 
     $before = "body { color: red; }\n";
     $after = "body { color: blue; }\n";
@@ -228,10 +260,13 @@ try {
         'confirmation' => $expired['confirmation'],
     ) ), 'expired' ), 'expired previews cannot be artificially extended' );
     $GLOBALS['tfv_test_environment'] = 'production';
-    check( error_code( TFV_Guarded_Files::apply( array(
+    $prod_preview = preview_change( $path, "body { color: green; }\n", $before );
+    check( is_array( $prod_preview ) && $prod_preview['write_enabled'] === $production_opt_in_test, 'production write requires separate explicit wp-config opt-in' );
+    $prod_result = TFV_Guarded_Files::apply( array(
         'preview_token' => $expired['preview_token'],
         'confirmation' => $expired['confirmation'],
-    ) ), 'disabled' ), 'production environment forbids direct file writes' );
+    ) );
+    check( error_code( $prod_result, $production_opt_in_test ? 'expired' : 'disabled' ), 'production write gate follows explicit opt-in and still enforces preview expiry' );
     $GLOBALS['tfv_test_environment'] = 'staging';
     $permission_preview = preview_change( $path, "body { color: green; }\n", $before );
     approve_preview_as_human( $permission_preview['preview_token'] );
