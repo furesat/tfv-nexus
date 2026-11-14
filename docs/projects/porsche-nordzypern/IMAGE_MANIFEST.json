@@ -1597,7 +1597,286 @@
           "description": "Porsche 718 Spyder und Cayman GT4, 2019"
         }
       ]
+    },
+    {
+      "title": "Porsche 911 Turbo 50 Years, 2024",
+      "source": "14.11.2026 kullanıcının 'devammm' mesajında paylaştığı Porsche Newsroom görsel bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=53e5833b63c48867&h=1089&id=292542&public=1&w=1935",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c92342b4dc6d2ccb&h=812&id=292533&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=46b178de78cdfad2&h=812&id=292546&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=91f84838f92ae352&h=812&id=292541&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ecbb16c854587983&h=812&id=292784&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=859f1e0b65540efa&h=812&id=292783&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0630805c8d300457&h=812&id=292785&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=1742d71f27571929&h=812&id=292535&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=653858544d00aca5&h=812&id=292553&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c4e891b7eba184a2&h=812&id=292552&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=3d9fc701d901d06d&h=812&id=292543&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=bc176126ea046ef3&h=812&id=292537&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=cecc3399700c1a3a&h=812&id=292536&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Panamera Turbo S E-Hybrid, 2024",
+      "source": "14.11.2026 kullanıcının 'devammm' mesajında paylaştığı Porsche Newsroom görsel bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=638adfd0b1a311b5&h=1089&id=290413&public=1&w=1935",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=75cc796fb82e8fb9&h=582&id=290416&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5740a2760b3f2740&h=582&id=291001&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=96e44a169c255c90&h=582&id=291006&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c7b4080fb54d5e4d&h=582&id=290417&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b746dce23db1a191&h=582&id=291003&public=1&w=1035",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Cayman GT4 RS Manthey Kit, 2023",
+      "source": "14.11.2026 kullanıcının 'devammm' mesajında paylaştığı Porsche Newsroom görsel bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M01_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg/jcr%3Acontent/M01_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M02_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg/jcr%3Acontent/M02_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M08_Manthey_wf02_RGB_A3_RGB.jpg/jcr%3Acontent/M08_Manthey_wf02_RGB_A3_RGB.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M13_TEQ_GT4Manthey_Heckf_Buerzel_wf02_RGB_A3_RGB.jpg/jcr%3Acontent/M13_TEQ_GT4Manthey_Heckf_Buerzel_wf02_RGB_A3_RGB.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-2/_DSC3666_2_le_01a.jpg/jcr%3Acontent/_DSC3666_2_le_01a.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-2/Porsche_718-GR4-MR_RG23_0010_le_01a.jpg/jcr%3Acontent/Porsche_718-GR4-MR_RG23_0010_le_01a.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-2/Porsche_718-GR4-MR_RG23_0015_le_01a.jpg/jcr%3Acontent/Porsche_718-GR4-MR_RG23_0015_le_01a.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-2/racetracker_21436411_338160_le_01a.jpg/jcr%3Acontent/racetracker_21436411_338160_le_01a.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Spyder RS / Panamericana Special, 2023-2024",
+      "source": "14.11.2026 kullanıcının 'devammm' mesajında paylaştığı Porsche Newsroom görsel bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/The-new-718-Spyder-RS/Galerie-Outdoor/BX24I3HOD0007.jpg/jcr%3Acontent/BX24I3HOD0007.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/The-new-718-Spyder-RS/Galerie-Studio/RG0005_718_Spyder_exterior_seite.jpg/jcr%3Acontent/RG0005_718_Spyder_exterior_seite.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=a57b7ba76e75afb8&h=609&id=298432&public=1&w=1080",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=084a4e6416ec6ebe&h=812&id=298433&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Cayenne Electric · Cappadocia 2026",
+      "source": "14.11.2026 kullanıcının 'devammm' mesajında paylaştığı Porsche Newsroom görsel bağlantıları",
+      "assets": [
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=3b54cbcf54ddde14&h=812&id=340676&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=93ca8fbaff159440&h=812&id=340719&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=660fde8a9a630f59&h=812&id=340696&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=83fba5cc65a6ba90&h=812&id=340692&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=1e1b00f18121fbe4&h=812&id=340701&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=016efa08c5f904ac&h=812&id=340702&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=86d59d388e7c2a17&h=812&id=340713&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=93a43d6664e8f688&h=812&id=340709&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=32bb53793d9e6faa&h=812&id=340710&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        },
+        {
+          "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c6cfba3ca2f6d774&h=812&id=340705&public=1&w=1440",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-11-14"
+  "updatedAt": "2026-11-14",
+  "importNotes": [
+    "The final Cayenne Electric link was truncated by the message at '...id=340707&'; source checksum and remaining params were not provided. Do not construct it from guesses; request/record the exact full URL when supplied."
+  ]
 }
