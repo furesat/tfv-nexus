@@ -15,7 +15,8 @@
     'tfv/pricing-plan':['name','price','period','description','buttonText'],
     'tfv/button':['text'],
     'tfv/icon-box':['title','text','linkText'],
-    'tfv/flip-card':['frontTitle','frontText','backTitle','backText','buttonText']
+    'tfv/flip-card':['frontTitle','frontText','backTitle','backText','buttonText'],
+    'tfv/config-option':['label','description']
   };
   function renderer(field, value, change, tag) {
     var key = field.key, label = field.label || key, type = field.type;
@@ -37,7 +38,7 @@
     }
     if (type === 'gallery') {
       return h('div',{className:'tfv-edit-media',key:key},h('label',{},label),
-        h(be.MediaUploadCheck,{},h(be.MediaUpload,{multiple:true,gallery:true,allowedTypes:['image'],value:(value||[]).map(function(img){return img.id;}).filter(Boolean),onSelect:function(media){change((Array.isArray(media)?media:[media]).map(function(m){return {id:m.id||0,url:m.url||'',alt:m.alt||''};}));},render:function(obj){return h(c.Button,{variant:'secondary',onClick:obj.open},'Select logos ('+(Array.isArray(value)?value.length:0)+')');}})),
+        h(be.MediaUploadCheck,{},h(be.MediaUpload,{multiple:true,gallery:true,allowedTypes:['image'],value:(value||[]).map(function(img){return img.id;}).filter(Boolean),onSelect:function(media){change((Array.isArray(media)?media:[media]).map(function(m){return {id:m.id||0,url:m.url||'',alt:m.alt||''};}));},render:function(obj){return h(c.Button,{variant:'secondary',onClick:obj.open},'Select images ('+(Array.isArray(value)?value.length:0)+')');}})),
         h('p',{},'Images can be reordered in the media gallery.'));
     }
     if (type === 'repeater') {

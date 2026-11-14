@@ -309,6 +309,175 @@ final class Library {
 				),
 			),
 
+			/* -------------------------------------------------------- Configurator */
+			'tfv/configurator'   => array(
+				'title'          => __( 'Configurator', 'tfv-dynamic-studio' ),
+				'description'    => __( 'Product configurator: large image with thumbnails, steps with options (colours, wheels, interior, packages), rules for options that do not go together, summary, undo, reset and a shareable link. All data is edited here in the editor.', 'tfv-dynamic-studio' ),
+				'icon'           => 'car',
+				'keywords'       => array( 'configurator', 'konfigurator', 'options', 'car', 'product' ),
+				'supports'       => $wide,
+				'allowed_blocks' => array( 'tfv/config-step' ),
+				'attributes'     => array(
+					'model'        => self::s( '', true ),
+					'baseImages'   => self::a(),
+					'showPrices'   => self::b( false ),
+					'basePrice'    => self::n( 0 ),
+					'currency'     => self::s( 'EUR' ),
+					'priceNote'    => self::s( '', true ),
+					'summaryTitle' => self::s( '', true ),
+					'align'        => self::s( 'wide' ),
+				),
+				'mode'           => 'inner',
+				'template'       => array(
+					array(
+						'tfv/config-step',
+						array(
+							'title'       => 'Exterior colour',
+							'imageSource' => true,
+						),
+						array(
+							array(
+								'tfv/config-option',
+								array(
+									'label'     => 'Black',
+									'code'      => 'black',
+									'color'     => '#111111',
+									'isDefault' => true,
+								),
+							),
+							array(
+								'tfv/config-option',
+								array(
+									'label' => 'White',
+									'code'  => 'white',
+									'color' => '#f2f2f2',
+								),
+							),
+						),
+					),
+					array(
+						'tfv/config-step',
+						array( 'title' => 'Wheels' ),
+						array(
+							array(
+								'tfv/config-option',
+								array(
+									'label'     => '19-inch',
+									'code'      => 'w19',
+									'isDefault' => true,
+								),
+							),
+							array(
+								'tfv/config-option',
+								array(
+									'label' => '20-inch',
+									'code'  => 'w20',
+								),
+							),
+						),
+					),
+				),
+				'controls'       => array(
+					array(
+						'title'  => __( 'Configurator', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'model', 'text', __( 'Model name', 'tfv-dynamic-studio' ) ),
+							self::f( 'baseImages', 'gallery', __( 'Standard images (shown when the selection has no picture of its own)', 'tfv-dynamic-studio' ) ),
+							self::f( 'summaryTitle', 'text', __( 'Summary heading', 'tfv-dynamic-studio' ) ),
+						),
+					),
+					array(
+						'title'  => __( 'Prices', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'showPrices', 'toggle', __( 'Show prices', 'tfv-dynamic-studio' ) ),
+							self::f( 'basePrice', 'number', __( 'Base price', 'tfv-dynamic-studio' ) ),
+							self::f( 'currency', 'text', __( 'Currency (ISO code, e.g. EUR)', 'tfv-dynamic-studio' ) ),
+							self::f( 'priceNote', 'text', __( 'Note under the price (e.g. “Price simulation, no offer”)', 'tfv-dynamic-studio' ) ),
+						),
+					),
+				),
+			),
+			'tfv/config-step'    => array(
+				'title'          => __( 'Configurator step', 'tfv-dynamic-studio' ),
+				'description'    => __( 'One choice in the configurator, e.g. exterior colour. Contains the options.', 'tfv-dynamic-studio' ),
+				'icon'           => 'list-view',
+				'parent'         => array( 'tfv/configurator' ),
+				'supports'       => $child,
+				'allowed_blocks' => array( 'tfv/config-option' ),
+				'attributes'     => array(
+					'title'       => self::s( '', true ),
+					'display'     => self::s( 'tiles' ),
+					'multiple'    => self::b( false ),
+					'imageSource' => self::b( false ),
+				),
+				'mode'           => 'pane',
+				'titleAttr'      => 'title',
+				'titleHint'      => __( 'Step title, e.g. Exterior colour…', 'tfv-dynamic-studio' ),
+				'template'       => array( array( 'tfv/config-option' ), array( 'tfv/config-option' ) ),
+				'controls'       => array(
+					array(
+						'title'  => __( 'Step', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f(
+								'display',
+								'select',
+								__( 'Show options as', 'tfv-dynamic-studio' ),
+								self::opts(
+									array(
+										'swatches' => __( 'Colour swatches', 'tfv-dynamic-studio' ),
+										'tiles'    => __( 'Tiles with image', 'tfv-dynamic-studio' ),
+										'list'     => __( 'List', 'tfv-dynamic-studio' ),
+									)
+								)
+							),
+							self::f( 'multiple', 'toggle', __( 'Several options can be chosen (packages, extras)', 'tfv-dynamic-studio' ) ),
+							self::f( 'imageSource', 'toggle', __( 'The chosen option changes the large image', 'tfv-dynamic-studio' ) ),
+						),
+					),
+				),
+			),
+			'tfv/config-option'  => array(
+				'title'       => __( 'Configurator option', 'tfv-dynamic-studio' ),
+				'description' => __( 'One option of a step: name, code, colour, images, price and rules.', 'tfv-dynamic-studio' ),
+				'icon'        => 'yes-alt',
+				'parent'      => array( 'tfv/config-step' ),
+				'supports'    => $child,
+				'attributes'  => array(
+					'label'       => self::s( '', true ),
+					'description' => self::s( '', true ),
+					'code'        => self::s( '' ),
+					'color'       => self::s( '' ),
+					'imageId'     => self::n( 0 ),
+					'imageUrl'    => self::s( '' ),
+					'images'      => self::a(),
+					'price'       => self::n( 0 ),
+					'isDefault'   => self::b( false ),
+					'excludes'    => self::a( 'string' ),
+					'requires'    => self::a( 'string' ),
+				),
+				'mode'        => 'custom',
+				'controls'    => array(
+					array(
+						'title'  => __( 'Option', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'code', 'text', __( 'Code (short, unique, e.g. gt-silver; used in the share link and in rules)', 'tfv-dynamic-studio' ) ),
+							self::f( 'isDefault', 'toggle', __( 'Chosen at the start', 'tfv-dynamic-studio' ) ),
+							self::f( 'color', 'text', __( 'Swatch colour (e.g. #c0c0c0), for colour swatches', 'tfv-dynamic-studio' ) ),
+							self::f( 'imageId', 'image', __( 'Small picture (wheel, interior, package)', 'tfv-dynamic-studio' ), array( 'urlKey' => 'imageUrl' ) ),
+							self::f( 'images', 'gallery', __( 'Large images for this option (vehicle views)', 'tfv-dynamic-studio' ) ),
+							self::f( 'price', 'number', __( 'Extra price (only shown when prices are on)', 'tfv-dynamic-studio' ) ),
+						),
+					),
+					array(
+						'title'  => __( 'Rules', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'excludes', 'lines', __( 'Cannot be combined with (codes)', 'tfv-dynamic-studio' ) ),
+							self::f( 'requires', 'lines', __( 'Also selects (codes)', 'tfv-dynamic-studio' ) ),
+						),
+					),
+				),
+			),
+
 			/* --------------------------------------------------------------- Tabs */
 			'tfv/tabs'           => array(
 				'title'          => __( 'Tabs', 'tfv-dynamic-studio' ),
@@ -1420,6 +1589,16 @@ final class Library {
 		wp_register_script(
 			'tfv-studio-ui',
 			TFV_STUDIO_URL . 'assets/js/ui.js',
+			array(),
+			$version,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'tfv-studio-configurator',
+			TFV_STUDIO_URL . 'assets/js/configurator.js',
 			array(),
 			$version,
 			array(

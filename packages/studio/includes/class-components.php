@@ -609,4 +609,153 @@ final class Components {
 			JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
 		) . '</script>';
 	}
+
+	/**
+	 * Image list for the configurator: large and thumbnail URL plus alt text.
+	 *
+	 * @param array  $items    Items { id, url, alt }.
+	 * @param string $fallback Alt text when none is set.
+	 * @return array
+	 */
+	private static function config_images( $items, $fallback ) {
+		$out = array();
+		foreach ( is_array( $items ) ? $items : array() as $item ) {
+			$id  = isset( $item['id'] ) ? (int) $item['id'] : 0;
+			$alt = isset( $item['alt'] ) ? trim( (string) $item['alt'] ) : '';
+			if ( $id && wp_attachment_is_image( $id ) ) {
+				$large = wp_get_attachment_image_url( $id, 'large' );
+				$full  = Render::full_image( $id );
+				$thumb = wp_get_attachment_image_url( $id, 'medium' );
+				if ( '' === $alt ) {
+					$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+				}
+				$out[] = array(
+					'src'   => $full['src'] ? $full['src'] : $large,
+					'thumb' => $thumb ? $thumb : $large,
+					'alt'   => '' !== $alt ? $alt : $fallback,
+				);
+			} elseif ( ! empty( $item['url'] ) ) {
+				$out[] = array(
+					'src'   => esc_url_raw( $item['url'] ),
+					'thumb' => esc_url_raw( $item['url'] ),
+					'alt'   => '' !== $alt ? $alt : $fallback,
+				);
+			}
+			if ( count( $out ) >= 12 ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	/** Configurator: image area, steps, summary and actions. */
+	public static function render_configurator( $a, $content ) {
+		if ( '' === trim( $content ) ) {
+			return '';
+		}
+		$model   = self::text( $a, 'model' );
+		$images  = self::config_images( self::get( $a, 'baseImages', array() ), $model );
+		$first   = $images ? $images[0] : null;
+		$prices  = (bool) self::get( $a, 'showPrices', false );
+		$data    = array(
+			'base'      => $images,
+			'model'     => $model,
+			'prices'    => $prices,
+			'basePrice' => (float) self::get( $a, 'basePrice', 0 ),
+			'currency'  => preg_match( '/^[A-Z]{3}$/', (string) self::get( $a, 'currency', 'EUR' ) ) ? self::get( $a, 'currency', 'EUR' ) : 'EUR',
+			'i18n'      => array(
+				'copied'     => __( 'Link copied.', 'tfv-dynamic-studio' ),
+				'copyFailed' => __( 'Copy the link from the address bar.', 'tfv-dynamic-studio' ),
+				'noImage'    => __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ),
+				/* translators: %s: names of the options it clashes with. */
+				'excluded'   => __( 'Not available with: %s', 'tfv-dynamic-studio' ),
+				/* translators: %s: names of the options added. */
+				'added'      => __( 'Added automatically: %s', 'tfv-dynamic-studio' ),
+				/* translators: 1: option name, 2: names of the removed options. */
+				'removed'    => __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ),
+				'none'       => __( 'None', 'tfv-dynamic-studio' ),
+				/* translators: 1: image number, 2: number of images. */
+				'imageOf'    => __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ),
+			),
+		);
+		$title   = self::text( $a, 'summaryTitle' );
+		$title   = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
+		$visual  = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
+		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<div class="tfv-cfg__image tfv-cfg__image--empty"></div>';
+		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption></figure>';
+		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
+		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html__( 'Total', 'tfv-dynamic-studio' ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
+		$summary = '<section class="tfv-cfg__summary" aria-live="polite"><h3 class="tfv-cfg__summary-title">' . $title . '</h3><dl class="tfv-cfg__list" data-tfv-cfg-summary></dl>' . $price
+			. '<p class="tfv-cfg__message" data-tfv-cfg-message role="status"></p>'
+			. '<div class="tfv-cfg__actions">'
+			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-undo disabled>' . esc_html__( 'Undo', 'tfv-dynamic-studio' ) . '</button>'
+			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-reset>' . esc_html__( 'Start again', 'tfv-dynamic-studio' ) . '</button>'
+			. '<button type="button" class="tfv-cfg__action tfv-cfg__action--primary" data-tfv-cfg-share>' . esc_html__( 'Copy link', 'tfv-dynamic-studio' ) . '</button>'
+			. '</div></section>';
+		wp_enqueue_script( 'tfv-studio-configurator' );
+		$head = '' !== $model ? '<h2 class="tfv-cfg__model">' . esc_html( $model ) . '</h2>' : '';
+		return '<div ' . self::wrap( 'tfv-cfg', array(), array( 'data-tfv-cfg' => wp_json_encode( $data ) ) ) . '>' . $visual . '<form class="tfv-cfg__panel" data-tfv-cfg-form onsubmit="return false">' . $head . '<div class="tfv-cfg__steps">' . $content . '</div>' . $summary . '</form></div>';
+	}
+
+	/** Configurator step: a fieldset of options. */
+	public static function render_config_step( $a, $content ) {
+		if ( '' === trim( $content ) ) {
+			return '';
+		}
+		$multiple = (bool) self::get( $a, 'multiple', false );
+		$uid      = wp_unique_id( 'tfv-cfg-step-' );
+		$content  = str_replace( '__TFV_STEP__', $uid, $content );
+		if ( $multiple ) {
+			$content = str_replace( 'type="radio"', 'type="checkbox"', $content );
+		} elseif ( false === strpos( $content, ' checked' ) ) {
+			$content = preg_replace( '/data-tfv-cfg-input/', 'data-tfv-cfg-input checked', $content, 1 );
+		}
+		$display = Render::enum( self::get( $a, 'display' ), array( 'swatches', 'tiles', 'list' ), 'tiles' );
+		$title   = Render::inline( self::get( $a, 'title' ) );
+		return '<fieldset ' . self::wrap( 'tfv-cfg__step tfv-cfg__step--' . $display, array(), array( 'data-tfv-cfg-step' => $multiple ? 'multiple' : 'single' ) + ( self::get( $a, 'imageSource', false ) ? array( 'data-tfv-cfg-images' => '1' ) : array() ) ) . '><legend class="tfv-cfg__step-title">' . $title . ' <span class="tfv-cfg__step-value" data-tfv-cfg-value></span></legend><div class="tfv-cfg__options">' . $content . '</div></fieldset>';
+	}
+
+	/** Configurator option: a real radio button or checkbox with its data. */
+	public static function render_config_option( $a ) {
+		$label = Render::inline( self::get( $a, 'label' ) );
+		$plain = trim( wp_strip_all_tags( $label ) );
+		if ( '' === $plain ) {
+			return '';
+		}
+		$code   = sanitize_title( self::get( $a, 'code' ) );
+		$code   = '' !== $code ? $code : sanitize_title( $plain );
+		$list   = static function ( $value ) {
+			return implode( ' ', array_filter( array_map( 'sanitize_title', is_array( $value ) ? $value : array() ) ) );
+		};
+		$color  = (string) self::get( $a, 'color' );
+		$color  = preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color ) ? $color : '';
+		$images = self::config_images( self::get( $a, 'images', array() ), $plain );
+		$extra  = array(
+			'data-tfv-cfg-option' => $code,
+			'data-label'          => $plain,
+			'data-price'          => (string) (float) self::get( $a, 'price', 0 ),
+			'data-excludes'       => $list( self::get( $a, 'excludes', array() ) ),
+			'data-requires'       => $list( self::get( $a, 'requires', array() ) ),
+		);
+		if ( $images ) {
+			$extra['data-images'] = wp_json_encode( $images );
+		}
+		$swatch = '' !== $color ? '<span class="tfv-cfg__swatch" style="--tfv-cfg-swatch:' . esc_attr( $color ) . '" aria-hidden="true"></span>' : '';
+		$pic    = (int) self::get( $a, 'imageId', 0 ) || self::get( $a, 'imageUrl' ) ? Render::image(
+			(int) self::get( $a, 'imageId', 0 ),
+			self::get( $a, 'imageUrl' ),
+			'',
+			array(
+				'size'  => 'medium',
+				'class' => 'tfv-cfg__pic',
+			)
+		) : '';
+		$desc   = self::text( $a, 'description' );
+		$html   = '<label ' . self::wrap( 'tfv-cfg__option', array(), $extra ) . '>';
+		$html  .= '<input class="tfv-cfg__input" type="radio" name="__TFV_STEP__" value="' . esc_attr( $code ) . '" data-tfv-cfg-input' . ( self::get( $a, 'isDefault', false ) ? ' checked' : '' ) . '>';
+		$html  .= $swatch . $pic . '<span class="tfv-cfg__option-text"><span class="tfv-cfg__option-label">' . $label . '</span>';
+		$html  .= '' !== $desc ? '<span class="tfv-cfg__option-desc">' . esc_html( $desc ) . '</span>' : '';
+		$html  .= '<span class="tfv-cfg__option-note" data-tfv-cfg-note></span><span class="tfv-cfg__option-price" data-tfv-cfg-price></span></span></label>';
+		return $html;
+	}
 }
