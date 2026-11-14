@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.21.0
+Stable tag: 0.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.21.1 =
+* Fix: a header whose top group is set to sticky now really stays at the top (the template part wrapper becomes sticky, below the admin bar).
 
 = 0.21.0 =
 * New header design "Brand in the centre": notice line, menu button on the left, logo and wordmark in the centre, one action on the right, a second centred menu row, sticky. Core blocks only, edited in Appearance → Editor.

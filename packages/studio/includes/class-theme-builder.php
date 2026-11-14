@@ -40,7 +40,9 @@ final class Theme_Builder {
 	 */
 	public static function template_styles() {
 		if ( wp_style_is( 'global-styles', 'enqueued' ) ) {
-			wp_add_inline_style( 'global-styles', '.page-template-tfv-landing .wp-site-blocks>*+*,.page-template-tfv-canvas .wp-site-blocks>*+*{margin-block-start:0}' );
+			// A sticky group inside the header part only sticks within the part's
+			// own wrapper; make the wrapper sticky instead.
+			wp_add_inline_style( 'global-styles', '.page-template-tfv-landing .wp-site-blocks>*+*,.page-template-tfv-canvas .wp-site-blocks>*+*{margin-block-start:0}.wp-site-blocks>header.wp-block-template-part:has(>.is-position-sticky){position:sticky;top:var(--wp-admin--admin-bar--height,0px);z-index:100}.wp-site-blocks>header.wp-block-template-part>.is-position-sticky{position:static}' );
 		}
 	}
 
