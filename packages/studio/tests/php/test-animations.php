@@ -125,3 +125,8 @@ T::same( 'closed', Animations::normalize( array( 'collapse' => 'closed' ) )['col
 T::same( null, Animations::normalize( array( 'collapse' => 'sideways' ) ), 'invalid collapse value is rejected' );
 $collapse_html = do_blocks( '<!-- wp:group {"tfvAnimation":{"collapse":"open"}} --><div class="wp-block-group"><h2>Title</h2><p>Body</p></div><!-- /wp:group -->' );
 T::contains( 'data-tfv-collapse="open"', $collapse_html, 'collapse is rendered on a group' );
+
+T::same( null, Animations::normalize( array( 'countdown' => 'tomorrow' ) ), 'invalid countdown date is rejected' );
+$countdown_html = do_blocks( '<!-- wp:group {"tfvAnimation":{"countdown":"2030-01-01T00:00"}} --><div class="wp-block-group"><h3>12</h3><p>Tage</p></div><!-- /wp:group -->' );
+T::contains( 'data-tfv-countdown="', $countdown_html, 'countdown target is rendered' );
+T::contains( 'tfv-countdown', $countdown_html, 'countdown adds its class' );
