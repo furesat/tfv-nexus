@@ -58,8 +58,8 @@ final class Modules {
 				'description' => __( 'Structural block operations with dry run and revision check (from Block MCP).', 'tfv-dynamic-studio' ),
 			),
 			'guarded-files'     => array(
-				'label'       => __( 'Guarded Files (staging only)', 'tfv-dynamic-studio' ),
-				'description' => __( 'Previewed, human-approved and reversible changes to theme and plugin files. Off by default; even when on it writes nothing unless wp-config.php allows it on a staging site (see Tools → TFV Nexus).', 'tfv-dynamic-studio' ),
+				'label'       => __( 'Guarded Files (opt-in)', 'tfv-dynamic-studio' ),
+				'description' => __( 'Read allowlisted code in bounded chunks; preview, approve and roll back protected edits. Off by default. File writes require wp-config.php opt-in, and production additionally requires TFV_GUARDED_FILES_ALLOW_PRODUCTION. See Tools → TFV Nexus.', 'tfv-dynamic-studio' ),
 			),
 		);
 	}
