@@ -308,6 +308,39 @@
 	}
 
 	var highlights = [];
+	var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=?';
+
+	/* Scramble: letters run through random glyphs, then settle in order. */
+	function scramble( el ) {
+		var units = el.querySelectorAll( '.tfv-split__unit' );
+		var step = parseInt( getComputedStyle( el ).getPropertyValue( '--tfv-text-stagger' ), 10 ) || 40;
+		var start = null;
+		function frame( t ) {
+			start = start || t;
+			var done = true;
+			for ( var i = 0; i < units.length; i++ ) {
+				var settle = 300 + i * step;
+				if ( t - start >= settle ) {
+					units[ i ].textContent = units[ i ].getAttribute( 'data-ch' );
+				} else {
+					done = false;
+					units[ i ].textContent = GLYPHS.charAt( Math.floor( Math.random() * GLYPHS.length ) );
+				}
+			}
+			if ( ! done ) {
+				window.requestAnimationFrame( frame );
+			}
+		}
+		window.requestAnimationFrame( frame );
+	}
+	var scrambleObserver = 'IntersectionObserver' in window ? new IntersectionObserver( function ( entries ) {
+		entries.forEach( function ( entry ) {
+			if ( entry.isIntersecting ) {
+				scrambleObserver.unobserve( entry.target );
+				scramble( entry.target );
+			}
+		} );
+	}, { threshold: 0.4 } ) : null;
 
 	function initText() {
 		var nodes = document.querySelectorAll( '[data-tfv-text]' );
@@ -324,6 +357,17 @@
 		}, { threshold: 0.2 } ) : null;
 		for ( var i = 0; i < nodes.length; i++ ) {
 			var mode = nodes[ i ].getAttribute( 'data-tfv-text' );
+			if ( 'scramble' === mode ) {
+				splitText( nodes[ i ], 'letters' );
+				nodes[ i ].classList.add( 'is-tfv-scramble-ready' );
+				Array.prototype.forEach.call( nodes[ i ].querySelectorAll( '.tfv-split__unit' ), function ( u ) {
+					u.setAttribute( 'data-ch', u.textContent );
+				} );
+				if ( scrambleObserver ) {
+					scrambleObserver.observe( nodes[ i ] );
+				}
+				continue;
+			}
 			if ( 'highlight' === mode ) {
 				splitText( nodes[ i ], 'words' );
 				nodes[ i ].classList.add( 'is-tfv-highlight-ready' );
@@ -692,8 +736,137 @@
 		} );
 	}
 
+	/*
+	 * Horizontal scroll: the blocks inside move sideways while the page
+	 * scrolls down. Without JS or with reduced motion they stay a row the
+	 * visitor can swipe.
+	 */
+	function initHScroll() {
+		if ( reduce ) {
+			return;
+		}
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-hscroll]' ), function ( el ) {
+			var track = document.createElement( 'div' );
+			track.className = 'tfv-hscroll__track';
+			while ( el.firstChild ) {
+				track.appendChild( el.firstChild );
+			}
+			el.appendChild( track );
+			el.classList.add( 'is-tfv-hscroll-ready' );
+			var distance = 0;
+			function measure() {
+				track.style.transform = '';
+				distance = Math.max( 0, track.scrollWidth - el.clientWidth );
+				el.style.height = ( distance + window.innerHeight ) + 'px';
+				move();
+			}
+			function move() {
+				var r = el.getBoundingClientRect();
+				var span = Math.max( 1, r.height - window.innerHeight );
+				var p = Math.max( 0, Math.min( 1, -r.top / span ) );
+				track.style.transform = 'translate3d(' + ( -p * distance ).toFixed( 1 ) + 'px,0,0)';
+			}
+			var ticking = false;
+			window.addEventListener( 'scroll', function () {
+				if ( ! ticking ) {
+					ticking = true;
+					window.requestAnimationFrame( function () {
+						ticking = false;
+						move();
+					} );
+				}
+			}, { passive: true } );
+			window.addEventListener( 'resize', measure );
+			window.addEventListener( 'load', measure );
+			measure();
+		} );
+	}
+
+	/*
+	 * Image trail: the images of the block appear along the pointer path and
+	 * fade out. Touch screens and reduced motion show them as normal images.
+	 */
+	function initTrails() {
+		if ( reduce || ! finePointer ) {
+			return;
+		}
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-trail]' ), function ( el ) {
+			var imgs = Array.prototype.slice.call( el.querySelectorAll( 'img' ) );
+			if ( ! imgs.length ) {
+				return;
+			}
+			el.classList.add( 'is-tfv-trail-ready' );
+			var next = 0;
+			var lastX = null;
+			var lastY = null;
+			el.addEventListener( 'pointermove', function ( e ) {
+				if ( null !== lastX && Math.hypot( e.clientX - lastX, e.clientY - lastY ) < 90 ) {
+					return;
+				}
+				lastX = e.clientX;
+				lastY = e.clientY;
+				var r = el.getBoundingClientRect();
+				var copy = document.createElement( 'img' );
+				copy.src = imgs[ next ].currentSrc || imgs[ next ].src;
+				copy.alt = '';
+				copy.setAttribute( 'aria-hidden', 'true' );
+				copy.className = 'tfv-trail__img';
+				copy.style.left = ( e.clientX - r.left ) + 'px';
+				copy.style.top = ( e.clientY - r.top ) + 'px';
+				el.appendChild( copy );
+				next = ( next + 1 ) % imgs.length;
+				window.setTimeout( function () {
+					copy.classList.add( 'is-out' );
+				}, 650 );
+				window.setTimeout( function () {
+					copy.remove();
+				}, 1300 );
+			} );
+		} );
+	}
+
+	/* Drag: the block follows the pointer and springs back on release. */
+	function initDrag() {
+		if ( reduce || ! finePointer ) {
+			return;
+		}
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-drag]' ), function ( el ) {
+			var sx = 0;
+			var sy = 0;
+			var dragging = false;
+			el.classList.add( 'is-tfv-drag-ready' );
+			el.addEventListener( 'pointerdown', function ( e ) {
+				if ( e.target.closest( 'a, button, input, textarea, select' ) ) {
+					return;
+				}
+				dragging = true;
+				sx = e.clientX;
+				sy = e.clientY;
+				el.setPointerCapture( e.pointerId );
+				el.classList.add( 'is-dragging' );
+			} );
+			el.addEventListener( 'pointermove', function ( e ) {
+				if ( dragging ) {
+					el.style.translate = ( e.clientX - sx ) + 'px ' + ( e.clientY - sy ) + 'px';
+				}
+			} );
+			function release() {
+				if ( dragging ) {
+					dragging = false;
+					el.classList.remove( 'is-dragging' );
+					el.style.translate = '';
+				}
+			}
+			el.addEventListener( 'pointerup', release );
+			el.addEventListener( 'pointercancel', release );
+		} );
+	}
+
 	function init() {
 		window.tfvAnimReady = true;
+		initHScroll();
+		initTrails();
+		initDrag();
 		initFlips();
 		initOverlays();
 		initMagnetic();

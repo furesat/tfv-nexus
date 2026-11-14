@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.15.2
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,13 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.16.0 =
+Framer effects, round three:
+* Horizontal scroll: on a Group, the blocks inside move sideways while the page scrolls down (block width setting). Without motion a swipeable row.
+* Image trail: on a Group, its images appear along the mouse path and fade out. On touch screens they show as normal images.
+* Draggable: any block can be dragged with the mouse and springs back.
+* Text effect "Scramble": letters decode from random glyphs into the text.
 
 = 0.15.2 =
 * audit-editability for another network site (site_id) no longer reports blocks of plugins that are active only on that site as unknown: they are not loaded in the request, so the check could not be right.

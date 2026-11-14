@@ -497,6 +497,71 @@
 	.is-tfv-highlight-ready .tfv-split__unit { opacity: 1; }
 }
 
+/* Horizontal scroll: without JS or with reduced motion a swipeable row. */
+.tfv-hscroll.tfv-hscroll:not(.is-tfv-hscroll-ready) {
+	display: flex;
+	gap: var(--wp--style--block-gap, 1.5rem);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+.tfv-hscroll.tfv-hscroll:not(.is-tfv-hscroll-ready) > * {
+	flex: 0 0 min(80vw, var(--tfv-hscroll-item, 420px));
+	margin: 0;
+	scroll-snap-align: start;
+}
+.tfv-hscroll.is-tfv-hscroll-ready {
+	position: relative;
+	overflow-x: clip;
+}
+.tfv-hscroll__track {
+	position: sticky;
+	top: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--wp--style--block-gap, 1.5rem);
+	width: max-content;
+	height: 100vh;
+	will-change: transform;
+}
+.tfv-hscroll__track > * {
+	flex: 0 0 min(80vw, var(--tfv-hscroll-item, 420px));
+	margin: 0;
+}
+
+/* Image trail: source images hidden only once the trail is active. */
+.tfv-trail.is-tfv-trail-ready {
+	position: relative;
+	overflow: hidden;
+}
+.tfv-trail.is-tfv-trail-ready .wp-block-image {
+	display: none;
+}
+.tfv-trail__img {
+	position: absolute;
+	z-index: 2;
+	width: clamp(120px, 16vw, 220px);
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: 10px;
+	pointer-events: none;
+	translate: -50% -50%;
+	animation: tfv-trail-in 0.35s cubic-bezier(.22, .61, .36, 1);
+	transition: opacity 0.6s ease, scale 0.6s ease;
+}
+.tfv-trail__img.is-out { opacity: 0; scale: 0.85; }
+@keyframes tfv-trail-in { from { opacity: 0; scale: 0.6; } }
+
+/* Drag. */
+.tfv-drag.is-tfv-drag-ready {
+	cursor: grab;
+	touch-action: none;
+	transition: translate 0.55s cubic-bezier(.34, 1.56, .64, 1);
+}
+.tfv-drag.is-dragging {
+	cursor: grabbing;
+	transition: none;
+}
+
 /* Overlay (pop-up): hidden until opened by a link to its anchor. Outside
    the motion query: it must work for everyone. */
 .tfv-overlay:not(.is-open):not(:target) {

@@ -61,6 +61,10 @@ const DEFAULTS = {
 	press: '',
 	overlay: '',
 	flip: '',
+	hscroll: false,
+	hscrollItem: 420,
+	imageTrail: false,
+	drag: false,
 	stack: false,
 	stackTop: 96,
 	stackOffset: 16,
@@ -277,6 +281,9 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.overlay ||
 			anim.flip ||
 			anim.stack ||
+			anim.hscroll ||
+			anim.imageTrail ||
+			anim.drag ||
 			anim.videoScrub ||
 			anim.cursorLabel ||
 			anim.parallax ||
@@ -297,6 +304,9 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.overlay &&
 				! next.flip &&
 				! next.stack &&
+				! next.hscroll &&
+				! next.imageTrail &&
+				! next.drag &&
 				! next.videoScrub &&
 				! next.cursorLabel &&
 				! next.parallax &&
@@ -716,6 +726,38 @@ const withAnimationPanel = createHigherOrderComponent(
 						{ 'core/group' === props.name && (
 							<>
 								<ToggleControl
+									label={ __( 'Scroll the blocks inside sideways', 'tfv-dynamic-studio' ) }
+									help={ __(
+										'While the visitor scrolls down, the blocks inside (e.g. tour cards) move from right to left. Without motion they become a swipeable row.',
+										'tfv-dynamic-studio'
+									) }
+									checked={ anim.hscroll }
+									onChange={ ( hscroll ) => update( { hscroll } ) }
+									__nextHasNoMarginBottom
+								/>
+								{ anim.hscroll && (
+									<RangeControl
+										label={ __( 'Width of each block (px)', 'tfv-dynamic-studio' ) }
+										value={ anim.hscrollItem }
+										onChange={ ( hscrollItem ) => update( { hscrollItem } ) }
+										min={ 200 }
+										max={ 1200 }
+										step={ 20 }
+										__nextHasNoMarginBottom
+										__next40pxDefaultSize
+									/>
+								) }
+								<ToggleControl
+									label={ __( 'Image trail', 'tfv-dynamic-studio' ) }
+									help={ __(
+										'The images inside this group appear along the mouse path and fade out. Replace them like any image. On phones they show as normal images.',
+										'tfv-dynamic-studio'
+									) }
+									checked={ anim.imageTrail }
+									onChange={ ( imageTrail ) => update( { imageTrail } ) }
+									__nextHasNoMarginBottom
+								/>
+								<ToggleControl
 									label={ __( 'Stack the blocks inside on scroll', 'tfv-dynamic-studio' ) }
 									help={ __(
 										'Each block inside (e.g. a card) stays at the top while the next one slides over it and the earlier ones shrink slightly.',
@@ -763,6 +805,16 @@ const withAnimationPanel = createHigherOrderComponent(
 								__nextHasNoMarginBottom
 							/>
 						) }
+						<ToggleControl
+							label={ __( 'Draggable', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'Visitors can drag the block with the mouse; it springs back when released.',
+								'tfv-dynamic-studio'
+							) }
+							checked={ anim.drag }
+							onChange={ ( drag ) => update( { drag } ) }
+							__nextHasNoMarginBottom
+						/>
 						<TextControl
 							label={ __( 'Cursor label', 'tfv-dynamic-studio' ) }
 							help={ __(
@@ -873,6 +925,7 @@ const withAnimationPanel = createHigherOrderComponent(
 								{ label: __( 'Letter by letter', 'tfv-dynamic-studio' ), value: 'letters' },
 								{ label: __( 'Typewriter', 'tfv-dynamic-studio' ), value: 'typewriter' },
 								{ label: __( 'Words light up while scrolling', 'tfv-dynamic-studio' ), value: 'highlight' },
+								{ label: __( 'Scramble (letters decode)', 'tfv-dynamic-studio' ), value: 'scramble' },
 							] }
 							onChange={ ( text ) => update( { text } ) }
 							__nextHasNoMarginBottom
