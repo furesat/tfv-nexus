@@ -1308,6 +1308,295 @@
           "ingestion": "source-only"
         }
       ]
+    },
+    {
+      "title": "Porsche 911 Sport Classic, 2022",
+      "source": "2026-11-14 kullanıcı mesajı · Porsche Newsroom / Porsche Newsroom EU",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A0892_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A0902_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A0757_le_03a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A1498_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A0959_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior/_F1A1021_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Heritage-Design-Package/M01_EX23V00IX0001_wf04_JDM.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Heritage-Design-Package/M04_EX23V31IX0003_wf04_JDM.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Heritage-Design-Package/M11_EX23V31ID0007_wf03_JDM.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Heritage-Design-Package/M06_EX23V31ID0002_wf04_JDM.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/_F1A1044_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/6F0A5001_ah_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/6F0A5090_le_03a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/_F1A0977_le_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/6F0A5138_le_03a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.eu/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2022/Products/911-Classic/Exterior-Details/6F0A4677_ah_02a.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Sport Classic, 2022"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Speedster, 2019 (includes 2018 concept)",
+      "source": "2026-11-14 kullanıcı mesajı · Porsche Newsroom / Porsche Newsroom EU",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2019/products/The-new-911-Speedster-goes-into-production/gallery/b-CZ19U24IX0006.jpg/jcr%3Acontent/b-CZ19U24IX0006.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Speedster, 2019 (includes 2018 concept)"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2019/products/The-new-911-Speedster-goes-into-production/gallery-New-York/b-Porsche_911_Speedster_NYIAS_059.jpg/jcr%3Acontent/b-Porsche_911_Speedster_NYIAS_059.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Speedster, 2019 (includes 2018 concept)"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2019/products/The-new-911-Speedster-goes-into-production/pictures/b-P19_0368_a5_rgb.jpg/jcr%3Acontent/b-P19_0368_a5_rgb.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Speedster, 2019 (includes 2018 concept)"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/porsche_newsroom/Produkte/Sonstiges/911-Speedster-Concept/Serienversion/b2-P18_0651_a3_rgb.jpg/jcr%3Acontent/b2-P18_0651_a3_rgb.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Speedster, 2019 (includes 2018 concept)"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 911 Targa 4S Heritage Design Edition, 2020",
+      "source": "2026-11-14 kullanıcı mesajı · Porsche Newsroom / Porsche Newsroom EU",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/dam/jcr%3Ae38c54d2-462f-4796-8e0d-487aa78f2414/b-028_hohe_Front.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Targa 4S Heritage Design Edition, 2020"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/image_690x388/dam/pnr/2020/products/911-Targa-Heritage-Edition/Targa%20HDE/b-009_Interior_1.jpg/jcr%3Acontent/b-009_Interior_1.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Targa 4S Heritage Design Edition, 2020"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2020/products/911-Targa-Heritage-Edition/Targa%20HDE/b-005_Side_Co-Driver.jpg/jcr%3Acontent/b-005_Side_Co-Driver.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Targa 4S Heritage Design Edition, 2020"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2020/products/911-Targa-Heritage-Edition/Exclusive%20Manufaktur/b-911_Targa_4S_HDE_003_0560.jpg/jcr%3Acontent/b-911_Targa_4S_HDE_003_0560.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Targa 4S Heritage Design Edition, 2020"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2020/products/Targa/images/b-P20_0131_a3_rgb.jpg/jcr%3Acontent/b-P20_0131_a3_rgb.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 911 Targa 4S Heritage Design Edition, 2020"
+        }
+      ]
+    },
+    {
+      "title": "Porsche Boxster 25 Years, 2021",
+      "source": "2026-11-14 kullanıcı mesajı · Porsche Newsroom / Porsche Newsroom EU",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Static/P20_0595_a3_rgb.jpeg/jcr%3Acontent/P20_0595_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Static/P20_0594_a3_rgb.jpeg/jcr%3Acontent/P20_0594_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Static/P20_0585_a3_rgb.jpeg/jcr%3Acontent/P20_0585_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Static/P20_0580_a3_rgb.jpeg/jcr%3Acontent/P20_0580_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Exterior/P20_0607_a3_rgb.jpeg/jcr%3Acontent/P20_0607_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Interior/P20_0603_a3_rgb.jpeg/jcr%3Acontent/P20_0603_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Interior/P20_0592_a3_rgb.jpeg/jcr%3Acontent/P20_0592_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Driving/P20_0588_a3_rgb.jpeg/jcr%3Acontent/P20_0588_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Driving/P20_0593_a3_rgb.jpeg/jcr%3Acontent/P20_0593_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2021/Products/Boxster-25-Years/Driving/P20_0586_a3_rgb.jpeg/jcr%3Acontent/P20_0586_a3_rgb.jpeg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche Boxster 25 Years, 2021"
+        }
+      ]
+    },
+    {
+      "title": "Porsche 718 Spyder und Cayman GT4, 2019",
+      "source": "2026-11-14 kullanıcı mesajı · Porsche Newsroom / Porsche Newsroom EU",
+      "assets": [
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/press-kits/19-01-718Spyder-CaymanGT4/Download/Bilder-718-Spyder/P19_0545_a3_rgb.jpg/jcr%3Acontent/P19_0545_a3_rgb.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 718 Spyder und Cayman GT4, 2019"
+        },
+        {
+          "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/press-kits/19-01-718Spyder-CaymanGT4/Download/Bilder-718-GT4/P19_0546_a3_rgb.jpg/jcr%3Acontent/P19_0546_a3_rgb.jpg",
+          "siteId": 8,
+          "wordpressMediaId": null,
+          "ingestion": "source-only",
+          "description": "Porsche 718 Spyder und Cayman GT4, 2019"
+        }
+      ]
     }
   ],
   "updatedAt": "2026-11-14"
