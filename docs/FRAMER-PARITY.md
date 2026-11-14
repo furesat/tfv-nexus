@@ -45,6 +45,14 @@ Source: https://www.framer.com/academy/topics/animations (44 lessons, read 2026-
 | Scale a clipped image on hover | Hover: zoom, image pan | done |
 | Make elements revolve | Loop: spin | done |
 | Create a fixed footer reveal | – | open |
-| Use the Drag Effect | – | open (rarely useful on content sites) |
+| Use the Drag Effect | Draggable (springs back), mouse only | **0.16.0** |
 | Animate vector paths | – | open (needs editable SVG) |
+
+## Round three (0.16.0) – effects common on Framer showcase sites
+
+| Effect | TFV Studio | Status |
+|---|---|---|
+| Horizontal scroll section (scroll down, cards move sideways) | Group → Scroll the blocks inside sideways (block width) | **0.16.0** |
+| Image trail (images follow the cursor) | Group → Image trail (its own image blocks) | **0.16.0** |
+| Text scramble / decode | Text effect: Scramble | **0.16.0** |
 
