@@ -44,6 +44,13 @@ final class Platform {
 		if ( Modules::active( 'editability-guard' ) ) {
 			Editability_Guard::init();
 		}
+		// The stand-alone TFV Guarded Files plugin wins if it is active.
+		if ( Modules::active( 'guarded-files' ) && ! class_exists( 'TFV_Guarded_Files' ) ) {
+			require_once TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-nexus-file-lock.php';
+			require_once TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-nexus-approval.php';
+			require_once TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-guarded-files.php';
+			\TFV_Guarded_Files::boot();
+		}
 	}
 
 	/**

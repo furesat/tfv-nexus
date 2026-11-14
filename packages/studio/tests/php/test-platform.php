@@ -543,4 +543,10 @@ foreach ( $saved as $option => $value ) {
 	T::same( 2, $cta ? $cta[0]['count'] : 0, 'usage counts each inserted section' );
 	T::ok( ! in_array( 'tfv/cta-banner', $usage['unused'], true ), 'a used pattern is not listed as unused' );
 	wp_delete_post( $usage_page, true );
+	// Guarded Files: a module that stays off until the owner switches it on.
+	$gf_switches = \TFV\Studio\Modules::switches();
+	T::same( false, $gf_switches['guarded-files'], 'Guarded Files is off by default' );
+	T::ok( ! \TFV\Studio\Modules::active( 'guarded-files' ), 'and not active' );
+	T::ok( ! class_exists( 'TFV_Guarded_Files', false ) || defined( 'TFV_GUARDED_FILES_STANDALONE_TEST' ), 'its code is not loaded while off' );
+	T::same( md5_file( TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-guarded-files.php' ), md5_file( dirname( TFV_STUDIO_DIR, 2 ) . '/plugins/tfv-guarded-files/includes/class-tfv-guarded-files.php' ), 'the module code is identical to the reviewed plugin' );
 } )();
