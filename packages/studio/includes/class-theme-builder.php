@@ -213,6 +213,120 @@ final class Theme_Builder {
 	}
 
 	/**
+	 * Brand-centred header: notice line, three-part bar (menu button, logo
+	 * and wordmark, one action) and a second, centred menu row. Core blocks
+	 * only; sizes and spacing are block settings the customer can change.
+	 *
+	 * @return string
+	 */
+	private static function brand_center() {
+		$small  = array(
+			'typography' => array(
+				'fontSize'      => '12px',
+				'letterSpacing' => '0.08em',
+			),
+		);
+		$notice = self::box(
+			M::block(
+				'paragraph',
+				array(
+					'align' => 'center',
+					'style' => $small,
+				),
+				'<p class="has-text-align-center" style="font-size:12px;letter-spacing:0.08em">' . esc_html__( 'Notice line – e.g. opening hours or a short note', 'tfv-dynamic-studio' ) . '</p>'
+			),
+			array(
+				'background' => 'tfv-primary',
+				'text'       => 'tfv-on-primary',
+				'padding'    => '6px',
+				'align'      => 'full',
+			)
+		);
+		$menu   = M::block(
+			'navigation',
+			array(
+				'overlayMenu' => 'always',
+				'hasIcon'     => false,
+				'layout'      => array(
+					'type'           => 'flex',
+					'justifyContent' => 'left',
+				),
+			)
+		);
+		$mark   = M::block( 'site-logo', array( 'width' => 44 ) ) . M::block(
+			'site-title',
+			array(
+				'level'     => 0,
+				'textAlign' => 'center',
+				'style'     => array(
+					'typography' => array(
+						'fontSize'      => '24px',
+						'fontWeight'    => '700',
+						'letterSpacing' => '0.3em',
+						'textTransform' => 'uppercase',
+					),
+				),
+			)
+		);
+		$center = self::box(
+			$mark,
+			array(
+				'layout' => array(
+					'type'           => 'flex',
+					'orientation'    => 'vertical',
+					'justifyContent' => 'center',
+				),
+			)
+		);
+		$action = M::block(
+			'paragraph',
+			array(
+				'align' => 'right',
+				'style' => array( 'typography' => array( 'fontSize' => '14px' ) ),
+			),
+			'<p class="has-text-align-right" style="font-size:14px"><a href="#kontakt">' . esc_html__( 'Contact', 'tfv-dynamic-studio' ) . '</a></p>'
+		);
+		$bar    = self::box(
+			self::row( $menu, 'left', false ) . $center . self::row( $action, 'right', false ),
+			array(
+				'layout' => array(
+					'type'        => 'grid',
+					'columnCount' => 3,
+				),
+				'align'  => 'wide',
+			)
+		);
+		$second = M::block(
+			'navigation',
+			array(
+				'overlayMenu' => 'never',
+				'style'       => array( 'typography' => array( 'fontSize' => '14px' ) ),
+				'layout'      => array(
+					'type'           => 'flex',
+					'justifyContent' => 'center',
+				),
+			)
+		);
+		$main   = self::box(
+			$bar . self::row( $second, 'center', true, 'wide' ),
+			array(
+				'background' => 'tfv-surface',
+				'text'       => 'tfv-ink',
+				'padding'    => '14px',
+				'align'      => 'full',
+			)
+		);
+		return self::box(
+			$notice . $main,
+			array(
+				'align'  => 'full',
+				'sticky' => true,
+				'layout' => array( 'type' => 'default' ),
+			)
+		);
+	}
+
+	/**
 	 * Header designs.
 	 *
 	 * @return array slug => { title, description, content }
@@ -228,7 +342,7 @@ final class Theme_Builder {
 		);
 
 		$headers = array(
-			'header-classic'     => array(
+			'header-classic'      => array(
 				'title'       => __( 'Header – Classic (logo left, menu and button right)', 'tfv-dynamic-studio' ),
 				'description' => __( 'Light bar with logo, site title, main menu and a call-to-action button.', 'tfv-dynamic-studio' ),
 				'content'     => self::box(
@@ -241,7 +355,7 @@ final class Theme_Builder {
 					)
 				),
 			),
-			'header-sticky-dark' => array(
+			'header-sticky-dark'  => array(
 				'title'       => __( 'Header – Dark and sticky', 'tfv-dynamic-studio' ),
 				'description' => __( 'Dark bar that stays at the top while scrolling.', 'tfv-dynamic-studio' ),
 				'content'     => self::box(
@@ -255,7 +369,7 @@ final class Theme_Builder {
 					)
 				),
 			),
-			'header-centered'    => array(
+			'header-centered'     => array(
 				'title'       => __( 'Header – Centered logo, menu below', 'tfv-dynamic-studio' ),
 				'description' => __( 'Editorial header for hotels and boutiques.', 'tfv-dynamic-studio' ),
 				'content'     => self::box(
@@ -277,7 +391,7 @@ final class Theme_Builder {
 					)
 				),
 			),
-			'header-topbar'      => array(
+			'header-topbar'       => array(
 				'title'       => __( 'Header – With contact top bar', 'tfv-dynamic-studio' ),
 				'description' => __( 'Accent top bar with phone, e-mail and social icons above the main bar.', 'tfv-dynamic-studio' ),
 				'content'     => self::box(
@@ -298,7 +412,12 @@ final class Theme_Builder {
 					)
 				),
 			),
-			'header-minimal'     => array(
+			'header-brand-center' => array(
+				'title'       => __( 'Header – Brand in the centre, menu button, second menu row', 'tfv-dynamic-studio' ),
+				'description' => __( 'Premium brand header as on car and fashion sites: notice line, menu button on the left, logo and wordmark in the centre, one action on the right, a centred menu row below. Stays at the top while scrolling.', 'tfv-dynamic-studio' ),
+				'content'     => self::brand_center(),
+			),
+			'header-minimal'      => array(
 				'title'       => __( 'Header – Minimal (title and menu)', 'tfv-dynamic-studio' ),
 				'description' => __( 'Plain site title with an inline menu.', 'tfv-dynamic-studio' ),
 				'content'     => self::box(
