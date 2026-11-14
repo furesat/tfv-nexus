@@ -325,6 +325,7 @@ final class Library {
 					'currency'     => self::s( 'EUR' ),
 					'priceNote'    => self::s( '', true ),
 					'summaryTitle' => self::s( '', true ),
+					'stickyTop'    => self::n( 24 ),
 					'undoText'     => self::s( '', true ),
 					'resetText'    => self::s( '', true ),
 					'shareText'    => self::s( '', true ),
@@ -397,6 +398,15 @@ final class Library {
 							self::f( 'model', 'text', __( 'Model name', 'tfv-dynamic-studio' ) ),
 							self::f( 'baseImages', 'gallery', __( 'Standard images (shown when the selection has no picture of its own)', 'tfv-dynamic-studio' ) ),
 							self::f( 'summaryTitle', 'text', __( 'Summary heading', 'tfv-dynamic-studio' ) ),
+							self::f(
+								'stickyTop',
+								'range',
+								__( 'Distance from the top while scrolling (px, e.g. height of a fixed header)', 'tfv-dynamic-studio' ),
+								array(
+									'min' => 0,
+									'max' => 200,
+								)
+							),
 						),
 					),
 					array(

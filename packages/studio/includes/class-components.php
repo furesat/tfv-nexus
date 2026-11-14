@@ -698,7 +698,7 @@ final class Components {
 			. '</div></section>';
 		wp_enqueue_script( 'tfv-studio-configurator' );
 		$head = '' !== $model ? '<h2 class="tfv-cfg__model">' . esc_html( $model ) . '</h2>' : '';
-		return '<div ' . self::wrap( 'tfv-cfg', array(), array( 'data-tfv-cfg' => wp_json_encode( $data ) ) ) . '>' . $visual . '<form class="tfv-cfg__panel" data-tfv-cfg-form onsubmit="return false">' . $head . '<div class="tfv-cfg__steps">' . $content . '</div>' . $summary . '</form></div>';
+		return '<div ' . self::wrap( 'tfv-cfg', array( '--tfv-cfg-top' => Render::int( self::get( $a, 'stickyTop', 24 ), 0, 200, 24 ) . 'px' ), array( 'data-tfv-cfg' => wp_json_encode( $data ) ) ) . '>' . $visual . '<form class="tfv-cfg__panel" data-tfv-cfg-form onsubmit="return false">' . $head . '<div class="tfv-cfg__steps">' . $content . '</div>' . $summary . '</form></div>';
 	}
 
 	/** Configurator step: a fieldset of options. */

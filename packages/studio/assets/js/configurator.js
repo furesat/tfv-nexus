@@ -160,6 +160,11 @@
 						return { list: JSON.parse( pick.getAttribute( 'data-images' ) ), exact: true };
 					} catch ( e ) {}
 				}
+				// The visitor just chose something without a picture: never show
+				// a picture of another choice instead, show the standard view.
+				if ( source[ i ] === ( lastImageStep || source[ 0 ] ) ) {
+					return { list: data.base || [], exact: false };
+				}
 			}
 			return { list: data.base || [], exact: ! source.length };
 		}
