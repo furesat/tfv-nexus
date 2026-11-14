@@ -166,6 +166,8 @@ final class Sync {
 				if ( is_wp_error( $attachment_id ) ) {
 					return $attachment_id; }
 				require_once ABSPATH . 'wp-admin/includes/image.php';
+				// Video and audio metadata (wp_read_video_metadata) live in media.php.
+				require_once ABSPATH . 'wp-admin/includes/media.php';
 				wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $upload['file'] ) );
 				if ( $source['alt'] ) {
 					update_post_meta( $attachment_id, '_wp_attachment_image_alt', sanitize_text_field( $source['alt'] ) ); }
