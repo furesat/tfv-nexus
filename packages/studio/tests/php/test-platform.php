@@ -589,4 +589,8 @@ foreach ( $saved as $option => $value ) {
 			wp_delete_site( $other );
 		}
 	}
+	// Video metadata: the network media code loads media.php as well as image.php.
+	foreach ( array( 'class-assistant.php', 'class-media-fix.php', 'class-sync.php' ) as $nf ) {
+		T::contains( "wp-admin/includes/media.php", file_get_contents( TFV_STUDIO_DIR . 'includes/network/' . $nf ), $nf . ' loads media.php for video metadata' );
+	}
 } )();

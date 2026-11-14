@@ -627,6 +627,8 @@ final class Media_Fix {
 			return 0;
 		}
 		require_once ABSPATH . 'wp-admin/includes/image.php';
+		// Video and audio metadata (wp_read_video_metadata) live in media.php.
+		require_once ABSPATH . 'wp-admin/includes/media.php';
 		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $upload['file'] ) );
 		if ( '' !== trim( $alt ) ) {
 			update_post_meta( $id, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
