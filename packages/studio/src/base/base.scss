@@ -1083,3 +1083,36 @@ p.is-style-tfv-lead {
 	position: relative;
 	z-index: 1;
 }
+
+/* Collapse on tap: the first block is the toggle, set up by animations.js. */
+.tfv-collapse__toggle.tfv-collapse__toggle {
+	position: relative;
+	padding-right: 2.5em;
+	cursor: pointer;
+}
+
+.tfv-collapse__toggle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 0.4em;
+	width: 0.55em;
+	height: 0.55em;
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	transform: translateY(-70%) rotate(45deg);
+	transition: transform 0.3s ease;
+}
+
+.is-collapsed > .tfv-collapse__toggle::after {
+	transform: translateY(-30%) rotate(-135deg);
+}
+
+.tfv-collapse__toggle:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 4px;
+}
+
+.tfv-collapse.is-collapsed > :not(.tfv-collapse__toggle) {
+	display: none;
+}
