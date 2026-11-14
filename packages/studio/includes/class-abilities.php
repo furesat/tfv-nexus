@@ -556,6 +556,19 @@ final class Abilities {
 				'input'       => array( 'category' => self::str( 'Optional category slug such as "tfv-hero".' ) ),
 				'callback'    => 'list_patterns',
 			),
+			'get-delivery-report'           => array(
+				'label'       => 'Delivery report for a finished site',
+				'description' => 'Last step before handing a site to the customer: every published page with its editability score and findings, the site-wide audit, a verdict (ready or what is missing) and a short guide for the customer in the site language (German, Turkish or English) on changing texts, images, sections, design and motion. Read-only. It cannot see the design: also check every page on desktop and mobile.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'limit' => array(
+						'type'        => 'integer',
+						'description' => 'How many pages to include (default 100, max 300).',
+					),
+				),
+				'callback'    => 'delivery_report',
+			),
 			'get-pattern-usage'             => array(
 				'label'       => 'Where TFV sections are used',
 				'description' => 'Counts which library patterns (sections) are used on the published pages, posts, templates and template parts of this site, with the pages that use each, and lists the patterns never used. Sections carry their pattern name in metadata.tfvPattern from Studio 0.12.11 on; older ones are not counted.',
@@ -1400,6 +1413,16 @@ final class Abilities {
 
 	/**
 	 * Patterns.
+	 *
+	 * @param array $input Input.
+	 * @return array
+	 */
+	private static function delivery_report( $input ) {
+		return Delivery::report( is_array( $input ) ? $input : array() );
+	}
+
+	/**
+	 * Pattern usage.
 	 *
 	 * @param array $input Input.
 	 * @return array

@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.13.1
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.14.0 =
+* get-delivery-report: the handover report for a finished site. Every published page with its editability score and findings, the site-wide audit, a verdict and a short customer guide in the site language (German, Turkish or English). First step of the site factory.
 
 = 0.13.1 =
 * Fix: with a network MCP policy, saving tools in Easy MCP AI › Tools failed with "These changes did not apply: easy_mcp_ai_enabled_abilities". The policy now keeps the stored order of the list, so Easy MCP AI's save check passes.
