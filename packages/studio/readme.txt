@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.14.1
+Stable tag: 0.14.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.14.2 =
+* Fix: a TFV Button set to full width on mobile was 32 px wider than the screen (padding came on top of 100 %), so the page scrolled sideways on phones.
 
 = 0.14.1 =
 * Site factory: the existing skill chain for a new website now ends with the delivery report. The editability auditor calls get-delivery-report, fixes what it lists until ready is true and hands the customer guide over; the operator may also prepare a language site and apply a blueprint.
