@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.11
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.13.0 =
+* New module Guarded Files (TFV Studio → MCP & Guard), off by default: previewed, human-approved and reversible changes to allow-listed theme and plugin files. It writes nothing unless wp-config.php enables it on a staging site; production is always refused. Same code as the stand-alone TFV Guarded Files plugin, which takes precedence when active.
 
 = 0.12.11 =
 * get-pattern-usage: which library sections a site uses, on which pages, and which are never used. Sections now carry their pattern name (metadata.tfvPattern) when they are inserted, by AI or from the inserter; it is invisible and does not change the markup.

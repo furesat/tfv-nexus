@@ -26,7 +26,13 @@ final class Modules {
 		'skills-bridge'     => array( 'easy-mcp-ai' ),
 		'editability-guard' => array(),
 		'block-tree'        => array(),
+		'guarded-files'     => array(),
 	);
+
+	/**
+	 * Modules that stay off until the owner switches them on.
+	 */
+	const DEFAULT_OFF = array( 'guarded-files' );
 
 	/**
 	 * All modules.
@@ -51,6 +57,10 @@ final class Modules {
 				'label'       => __( 'Block tree editing', 'tfv-dynamic-studio' ),
 				'description' => __( 'Structural block operations with dry run and revision check (from Block MCP).', 'tfv-dynamic-studio' ),
 			),
+			'guarded-files'     => array(
+				'label'       => __( 'Guarded Files (staging only)', 'tfv-dynamic-studio' ),
+				'description' => __( 'Previewed, human-approved and reversible changes to theme and plugin files. Off by default; even when on it writes nothing unless wp-config.php allows it on a staging site (see Tools → TFV Nexus).', 'tfv-dynamic-studio' ),
+			),
 		);
 	}
 
@@ -69,7 +79,7 @@ final class Modules {
 	}
 
 	/**
-	 * Owner switches (all on by default).
+	 * Owner switches (on by default, except DEFAULT_OFF).
 	 *
 	 * @return array id => bool
 	 */
@@ -78,7 +88,7 @@ final class Modules {
 		$stored = is_array( $stored ) ? $stored : array();
 		$out    = array();
 		foreach ( array_keys( self::NEEDS ) as $id ) {
-			$out[ $id ] = ! isset( $stored[ $id ] ) || ! empty( $stored[ $id ] );
+			$out[ $id ] = isset( $stored[ $id ] ) ? ! empty( $stored[ $id ] ) : ! in_array( $id, self::DEFAULT_OFF, true );
 		}
 		return $out;
 	}
