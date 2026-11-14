@@ -325,6 +325,19 @@ final class Library {
 					'currency'     => self::s( 'EUR' ),
 					'priceNote'    => self::s( '', true ),
 					'summaryTitle' => self::s( '', true ),
+					'undoText'     => self::s( '', true ),
+					'resetText'    => self::s( '', true ),
+					'shareText'    => self::s( '', true ),
+					'copiedText'   => self::s( '', true ),
+					'totalText'    => self::s( '', true ),
+					'noImageText'  => self::s( '', true ),
+					/* translators: placeholders are shown to the editor literally, as a hint. */
+					'excludedText' => self::s( '', true ),
+					/* translators: placeholders are shown to the editor literally, as a hint. */
+					'addedText'    => self::s( '', true ),
+					/* translators: placeholders are shown to the editor literally, as a hint. */
+					'removedText'  => self::s( '', true ),
+					'noneText'     => self::s( '', true ),
 					'align'        => self::s( 'wide' ),
 				),
 				'mode'           => 'inner',
@@ -393,6 +406,24 @@ final class Library {
 							self::f( 'basePrice', 'number', __( 'Base price', 'tfv-dynamic-studio' ) ),
 							self::f( 'currency', 'text', __( 'Currency (ISO code, e.g. EUR)', 'tfv-dynamic-studio' ) ),
 							self::f( 'priceNote', 'text', __( 'Note under the price (e.g. “Price simulation, no offer”)', 'tfv-dynamic-studio' ) ),
+						),
+					),
+					array(
+						'title'  => __( 'Texts (empty = default)', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'undoText', 'text', __( 'Undo button', 'tfv-dynamic-studio' ) ),
+							self::f( 'resetText', 'text', __( 'Start again button', 'tfv-dynamic-studio' ) ),
+							self::f( 'shareText', 'text', __( 'Copy link button', 'tfv-dynamic-studio' ) ),
+							self::f( 'copiedText', 'text', __( 'Message after copying the link', 'tfv-dynamic-studio' ) ),
+							self::f( 'totalText', 'text', __( 'Price label', 'tfv-dynamic-studio' ) ),
+							self::f( 'noImageText', 'text', __( 'Notice when there is no matching picture', 'tfv-dynamic-studio' ) ),
+							/* translators: placeholders are shown to the editor literally, as a hint. */
+							self::f( 'excludedText', 'text', __( 'Clash note (%s = options)', 'tfv-dynamic-studio' ) ),
+							/* translators: placeholders are shown to the editor literally, as a hint. */
+							self::f( 'addedText', 'text', __( 'Message when options are added (%s = options)', 'tfv-dynamic-studio' ) ),
+							/* translators: placeholders are shown to the editor literally, as a hint. */
+							self::f( 'removedText', 'text', __( 'Message when options are removed (%1$s = option, %2$s = removed options)', 'tfv-dynamic-studio' ) ),
+							self::f( 'noneText', 'text', __( 'Text when nothing is chosen', 'tfv-dynamic-studio' ) ),
 						),
 					),
 				),

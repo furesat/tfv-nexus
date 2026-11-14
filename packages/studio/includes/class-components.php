@@ -657,6 +657,10 @@ final class Components {
 		$images  = self::config_images( self::get( $a, 'baseImages', array() ), $model );
 		$first   = $images ? $images[0] : null;
 		$prices  = (bool) self::get( $a, 'showPrices', false );
+		$tx      = static function ( $key, $fallback ) use ( $a ) {
+			$value = isset( $a[ $key ] ) && is_scalar( $a[ $key ] ) ? trim( wp_strip_all_tags( (string) $a[ $key ] ) ) : '';
+			return '' !== $value ? $value : $fallback;
+		};
 		$data    = array(
 			'base'      => $images,
 			'model'     => $model,
@@ -664,16 +668,16 @@ final class Components {
 			'basePrice' => (float) self::get( $a, 'basePrice', 0 ),
 			'currency'  => preg_match( '/^[A-Z]{3}$/', (string) self::get( $a, 'currency', 'EUR' ) ) ? self::get( $a, 'currency', 'EUR' ) : 'EUR',
 			'i18n'      => array(
-				'copied'     => __( 'Link copied.', 'tfv-dynamic-studio' ),
+				'copied'     => $tx( 'copiedText', __( 'Link copied.', 'tfv-dynamic-studio' ) ),
 				'copyFailed' => __( 'Copy the link from the address bar.', 'tfv-dynamic-studio' ),
-				'noImage'    => __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ),
+				'noImage'    => $tx( 'noImageText', __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ) ),
 				/* translators: %s: names of the options it clashes with. */
-				'excluded'   => __( 'Not available with: %s', 'tfv-dynamic-studio' ),
+				'excluded'   => $tx( 'excludedText', __( 'Not available with: %s', 'tfv-dynamic-studio' ) ),
 				/* translators: %s: names of the options added. */
-				'added'      => __( 'Added automatically: %s', 'tfv-dynamic-studio' ),
+				'added'      => $tx( 'addedText', __( 'Added automatically: %s', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: option name, 2: names of the removed options. */
-				'removed'    => __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ),
-				'none'       => __( 'None', 'tfv-dynamic-studio' ),
+				'removed'    => $tx( 'removedText', __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ) ),
+				'none'       => $tx( 'noneText', __( 'None', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: image number, 2: number of images. */
 				'imageOf'    => __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ),
 			),
@@ -684,13 +688,13 @@ final class Components {
 		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<div class="tfv-cfg__image tfv-cfg__image--empty"></div>';
 		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption></figure>';
 		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
-		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html__( 'Total', 'tfv-dynamic-studio' ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
+		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
 		$summary = '<section class="tfv-cfg__summary" aria-live="polite"><h3 class="tfv-cfg__summary-title">' . $title . '</h3><dl class="tfv-cfg__list" data-tfv-cfg-summary></dl>' . $price
 			. '<p class="tfv-cfg__message" data-tfv-cfg-message role="status"></p>'
 			. '<div class="tfv-cfg__actions">'
-			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-undo disabled>' . esc_html__( 'Undo', 'tfv-dynamic-studio' ) . '</button>'
-			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-reset>' . esc_html__( 'Start again', 'tfv-dynamic-studio' ) . '</button>'
-			. '<button type="button" class="tfv-cfg__action tfv-cfg__action--primary" data-tfv-cfg-share>' . esc_html__( 'Copy link', 'tfv-dynamic-studio' ) . '</button>'
+			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-undo disabled>' . esc_html( $tx( 'undoText', __( 'Undo', 'tfv-dynamic-studio' ) ) ) . '</button>'
+			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-reset>' . esc_html( $tx( 'resetText', __( 'Start again', 'tfv-dynamic-studio' ) ) ) . '</button>'
+			. '<button type="button" class="tfv-cfg__action tfv-cfg__action--primary" data-tfv-cfg-share>' . esc_html( $tx( 'shareText', __( 'Copy link', 'tfv-dynamic-studio' ) ) ) . '</button>'
 			. '</div></section>';
 		wp_enqueue_script( 'tfv-studio-configurator' );
 		$head = '' !== $model ? '<h2 class="tfv-cfg__model">' . esc_html( $model ) . '</h2>' : '';
