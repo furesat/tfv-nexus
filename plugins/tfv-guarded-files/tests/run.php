@@ -260,6 +260,8 @@ try {
         'confirmation' => $expired['confirmation'],
     ) ), 'expired' ), 'expired previews cannot be artificially extended' );
     $GLOBALS['tfv_test_environment'] = 'production';
+    $production_read = TFV_Guarded_Files::read_source( array( 'path' => $path, 'length' => 4 ) );
+    check( is_array( $production_read ) && $production_read['content'] === 'body', 'bounded allowlisted source inspection remains available in production' );
     $prod_preview = preview_change( $path, "body { color: green; }\n", $before );
     check( is_array( $prod_preview ) && $prod_preview['write_enabled'] === $production_opt_in_test, 'production write requires separate explicit wp-config opt-in' );
     $prod_result = TFV_Guarded_Files::apply( array(
