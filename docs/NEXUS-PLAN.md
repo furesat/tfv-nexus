@@ -74,7 +74,7 @@ Kararlar:
 | Deneme sitesinden çıkanlar: bölüm adlarının başlık değişince eskimesi; `apply_to_theme` için yetenek; kit görsellerinde eksik alt metnin denetimde raporlanması | tamam (0.11.2); alt metin 0.11.5, test bekliyor |
 | Müşteri modu: `contentOnly` ile düzen kilitli, içerik serbest; müşteri "Edit pattern" ile açar (`set-customer-mode`) | tamam (0.11.2) |
 | Denetime yeni kural: gerekçesiz kilitler | tamam (0.11.3) |
-| WordPress 7.x çekirdek blokları: TFV akordeon → `core/accordion` (0.11.6, test bekliyor). TFV'de Tabs/Breadcrumbs/Icon karşılığı yok; Tabs deseni "Tour – Details in tabs" (0.11.7); Breadcrumbs/Icon desenleri sırada | kısmen |
+| WordPress 7.x çekirdek blokları: TFV akordeon → `core/accordion` (0.11.6, test bekliyor). TFV'de Tabs/Breadcrumbs/Icon karşılığı yok; Tabs deseni (0.11.7), Breadcrumbs ve Icon desenleri (0.12.10) | tamam |
 
 ### Faz 3 – Tek eklenti (tamam, Studio 0.11.0)
 | İş | Durum |

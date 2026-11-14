@@ -693,6 +693,52 @@ if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/tabs' ) ) {
 	);
 }
 
+// WordPress 7: page header with core Breadcrumbs (the trail follows the page
+// automatically) and an advantages row with core Icons the customer swaps
+// in the block toolbar.
+if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/breadcrumbs' ) ) {
+	$tfv_patterns['hero-breadcrumbs'] = array(
+		'title'       => __( 'Hero – Page header with breadcrumbs', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-hero' ),
+		'description' => __( 'Breadcrumb trail, page title and lead text for inner pages.', 'tfv-dynamic-studio' ),
+		'content'     => M::section(
+			M::block( 'breadcrumbs' ) . "\n\n" .
+			M::intro( 'Reiseziele', 'Österreich entdecken', 'Von den Alpen bis zu den Seen – wählen Sie Ihre nächste Reise.', 1 )
+		),
+	);
+}
+if ( WP_Block_Type_Registry::get_instance()->is_registered( 'core/icon' ) ) {
+	$tfv_icon_items = '';
+	foreach ( array(
+		array( 'core/map-marker', 'Ortskundig', 'Unsere Reiseleiter leben in der Region und kennen jeden Weg.' ),
+		array( 'core/people', 'Persönlich', 'Kleine Gruppen und ein fester Ansprechpartner vom ersten Anruf an.' ),
+		array( 'core/calendar', 'Flexibel', 'Termine und Programm passen wir an Ihre Wünsche an.' ),
+		array( 'core/shield', 'Abgesichert', 'Pauschalreisen mit Sicherungsschein und klaren Bedingungen.' ),
+	) as $tfv_item ) {
+		$tfv_icon_items .= M::group(
+			M::block( 'icon', array( 'icon' => $tfv_item[0] ) ) . "\n\n" . M::heading( $tfv_item[1], 3 ) . "\n\n" . M::paragraph( $tfv_item[2] )
+		);
+	}
+	$tfv_patterns['features-icons'] = array(
+		'title'       => __( 'Services – Advantages with icons', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-services' ),
+		'description' => __( 'Four advantages, each with a WordPress core icon, heading and text.', 'tfv-dynamic-studio' ),
+		'content'     => M::section(
+			M::intro( 'Warum mit uns', 'Reisen mit Menschen, die sich auskennen' ) . "\n\n" .
+			M::block(
+				'group',
+				array(
+					'layout' => array(
+						'type'               => 'grid',
+						'minimumColumnWidth' => '14rem',
+					),
+				),
+				'<div class="wp-block-group">' . $tfv_icon_items . '</div>'
+			)
+		),
+	);
+}
+
 /* ------------------------------------------------------------- Contact */
 
 $tfv_patterns['contact-inquiry'] = array(
