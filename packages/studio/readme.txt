@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.12.10
+Stable tag: 0.12.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.12.11 =
+* get-pattern-usage: which library sections a site uses, on which pages, and which are never used. Sections now carry their pattern name (metadata.tfvPattern) when they are inserted, by AI or from the inserter; it is invisible and does not change the markup.
 
 = 0.12.10 =
 * New patterns for WordPress 7: "Hero – Page header with breadcrumbs" (core Breadcrumbs follow the page automatically) and "Services – Advantages with icons" (four core Icons the customer swaps in the toolbar). Registered only where these core blocks exist.

@@ -70,7 +70,7 @@ Kararlar:
 | Bölümü desen olarak kaydetme, müşteri ekleyiciden tekrar kullanır (`save-pattern`) | kodlandı (0.11.5), test bekliyor |
 | Bölümlere List View adı (`name-sections`) | tamam (0.5.0) |
 | Kurulabilir ZIP derlemesi (`scripts/build-nexus-zip.sh`) | tamam (0.5.0) |
-| Desen oluşturma (`save-pattern`, 0.11.5); kullanım analizi | desen kodlandı; analiz sırada |
+| Desen oluşturma (`save-pattern`, 0.11.5); kullanım analizi (`get-pattern-usage`, 0.12.11) | tamam |
 | Deneme sitesinden çıkanlar: bölüm adlarının başlık değişince eskimesi; `apply_to_theme` için yetenek; kit görsellerinde eksik alt metnin denetimde raporlanması | tamam (0.11.2); alt metin 0.11.5, test bekliyor |
 | Müşteri modu: `contentOnly` ile düzen kilitli, içerik serbest; müşteri "Edit pattern" ile açar (`set-customer-mode`) | tamam (0.11.2) |
 | Denetime yeni kural: gerekçesiz kilitler | tamam (0.11.3) |
