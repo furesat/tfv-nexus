@@ -1,0 +1,34 @@
+# Porsche Nordzypern | Dahili Görsel Kataloğu
+
+> **PRIVATE / INTERNAL / AGENT REFERENCE ONLY.**
+> Bu dizin özel GitHub deposundadır. Public WordPress sayfası, müşteri galerisi veya sitemap olarak yayımlanmaz.
+
+## Tek kaynak
+
+- Makine-okunur tam bağlantı listesi: [IMAGE_MANIFEST.json](./IMAGE_MANIFEST.json)
+- WordPress Multisite projesi: **Site ID 8** `https://tfvtech.art/porsche-kuzey-kibris/`
+- Manifest: **165 birbirinden farklı görsel URL'si, 31 model/seri grubu.**
+- URL ve model etiketlerinin kaynağı, kullanıcının bu konuşmada verdiği bağlantılar ve `Yapıştırılan markdown(1).md` dosyasıdır.
+- `wordpressMediaId` sayıysa fotoğraf daha önce **site 8** kütüphanesine aktarılmıştır; `null` ise yalnızca kaynak bağlantısı kayıtlıdır.
+- Kullanıcının son mesajındaki 30 fotoğraf henüz `source-only` durumundadır. Dosyanın katalogda olması **WordPress'e yüklendiği** anlamına gelmez.
+
+## Claude / Codex / diğer ajanlar için işlem
+
+1. Görselleri ararken önce bu dosyanın yanındaki `IMAGE_MANIFEST.json` dosyasını oku. Model adı, varyant, tarih ve kaynak URL'siyle ara.
+2. `wordpressMediaId` varsa onu kullan; aksi halde önce resmi kaynağa erişilebilirliğini doğrula, sonra gerektiğinde yalnızca **site ID 8** medya kütüphanesine yükle.
+3. Yeni görselleri kullanıcı siteye yerleştirmeyi istediğinde kullan. Gizli kataloğu asla yayımlama, menüye ekleme veya sitemap'e sokma.
+4. Dış renk, jant, motor ve model varyantı gibi fotoğrafa özel özellikleri kaynağın kendisine bakmadan varsayma.
+5. Komşu WordPress sitelerine ve GitHub projelerine dokunma. Aynı sayfada başka ajan çalışıyorsa değişiklikten önce son sürümü tekrar oku.
+6. Bir fotoğraf URL'sinin erişilebilir olması **ticari kullanım lisansı** değildir. Kaynak/izin doğrulanmadan kamuya açık ticari sitede kullanma.
+7. Porsche Nordzypern bağımsız tasarım denemesidir, resmî Porsche merkezi veya satıcısı değildir.
+
+## Önemli gizlilik sınırı
+
+- Bu **katalog dosyası** özel GitHub erişimi olanlara açıktır, herkese açık değildir.
+- WordPress'teki taslak kayıt ziyaretçilere görünmez.
+- **WordPress medya dosyalarının doğrudan URL'leri varsayılan olarak halka açıktır.** Gizlilik gerekiyorsa dosyaları halka açık Media Library'ye yükleme; özel depoda veya erişim denetimli depolamada sakla.
+
+## Tarihçe
+
+- 14.11.2026: Kullanıcının önceki Porsche görsel listeleri ve Markdown eki indekslendi.
+- 14.11.2026: Ek 30 Newsroom USA fotoğrafı toplu kataloğa eklendi.
