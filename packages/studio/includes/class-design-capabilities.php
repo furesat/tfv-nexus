@@ -117,7 +117,7 @@ final class Design_Capabilities {
 				'magnetic'           => '0-100',
 				'press_effects'      => Animations::PRESSES,
 				'overlay'            => array( 'center', 'drawer' ),
-				'group_effects'      => array( 'flip', 'stack', 'hscroll', 'imageTrail', 'footerReveal', 'collapse' ),
+				'group_effects'      => array( 'flip', 'stack', 'hscroll', 'imageTrail', 'footerReveal', 'collapse', 'countdown' ),
 				'block_effects'      => array( 'drag', 'cursorLabel', 'videoScrub' ),
 				'animations_enabled' => (bool) Settings::get( 'animations_enabled' ),
 			),

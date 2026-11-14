@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.18.1
+Stable tag: 0.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.19.0 =
+* New: Animation → Countdown to (date and time in the site time zone) on any block. The headings inside show days, hours, minutes and seconds; the paragraphs under them stay editable labels. Without headings the block shows a compact countdown.
 
 = 0.18.1 =
 * Collapse on tap: the arrow points down when the group is closed and up when it is open.

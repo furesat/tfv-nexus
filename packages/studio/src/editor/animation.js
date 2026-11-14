@@ -66,6 +66,7 @@ const DEFAULTS = {
 	imageTrail: false,
 	footerReveal: false,
 	collapse: '',
+	countdown: '',
 	drag: false,
 	stack: false,
 	stackTop: 96,
@@ -288,6 +289,7 @@ const withAnimationPanel = createHigherOrderComponent(
 			anim.drag ||
 			anim.footerReveal ||
 			anim.collapse ||
+			anim.countdown ||
 			anim.videoScrub ||
 			anim.cursorLabel ||
 			anim.parallax ||
@@ -313,6 +315,7 @@ const withAnimationPanel = createHigherOrderComponent(
 				! next.drag &&
 				! next.footerReveal &&
 				! next.collapse &&
+				! next.countdown &&
 				! next.videoScrub &&
 				! next.cursorLabel &&
 				! next.parallax &&
@@ -846,6 +849,18 @@ const withAnimationPanel = createHigherOrderComponent(
 							checked={ anim.drag }
 							onChange={ ( drag ) => update( { drag } ) }
 							__nextHasNoMarginBottom
+						/>
+						<TextControl
+							type="datetime-local"
+							label={ __( 'Countdown to', 'tfv-dynamic-studio' ) }
+							help={ __(
+								'Date and time in the site time zone. The headings inside count down in this order: days, hours, minutes, seconds (use 2 to 4 headings; the paragraphs under them are your labels). Without headings the block shows e.g. “12 d 04:33:10”. Empty = off.',
+								'tfv-dynamic-studio'
+							) }
+							value={ anim.countdown }
+							onChange={ ( countdown ) => update( { countdown: ( countdown || '' ).slice( 0, 16 ) } ) }
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
 						/>
 						<TextControl
 							label={ __( 'Cursor label', 'tfv-dynamic-studio' ) }

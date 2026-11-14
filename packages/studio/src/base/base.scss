@@ -1116,3 +1116,9 @@ p.is-style-tfv-lead {
 .tfv-collapse.is-collapsed > :not(.tfv-collapse__toggle) {
 	display: none;
 }
+
+/* Countdown: steady digits so the numbers do not jump while counting. */
+.tfv-countdown :is(h1, h2, h3, h4, h5, h6),
+.tfv-countdown:not(:has(:is(h1, h2, h3, h4, h5, h6))) {
+	font-variant-numeric: tabular-nums;
+}

@@ -863,6 +863,45 @@
 	}
 
 	/*
+	 * Countdown: the headings inside show days, hours, minutes, seconds
+	 * until the date; without headings the block's own text is replaced.
+	 */
+	function initCountdowns() {
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-tfv-countdown]' ), function ( el ) {
+			var end = Date.parse( el.getAttribute( 'data-tfv-countdown' ) );
+			if ( isNaN( end ) ) {
+				return;
+			}
+			var slots = Array.prototype.slice.call( el.querySelectorAll( 'h1, h2, h3, h4, h5, h6' ), 0, 4 );
+			var timer = 0;
+			function pad( n ) {
+				return ( n < 10 ? '0' : '' ) + n;
+			}
+			function tick() {
+				var left = Math.max( 0, Math.floor( ( end - Date.now() ) / 1000 ) );
+				var parts = [ Math.floor( left / 86400 ), Math.floor( left / 3600 ) % 24, Math.floor( left / 60 ) % 60, left % 60 ];
+				if ( slots.length ) {
+					slots.forEach( function ( slot, i ) {
+						var value = 0 === i ? String( parts[ 0 ] ) : pad( parts[ i ] );
+						if ( slot.textContent !== value ) {
+							slot.textContent = value;
+						}
+					} );
+				} else {
+					el.textContent = parts[ 0 ] + ' d ' + pad( parts[ 1 ] ) + ':' + pad( parts[ 2 ] ) + ':' + pad( parts[ 3 ] );
+				}
+				if ( 0 === left ) {
+					el.classList.add( 'is-tfv-countdown-ended' );
+					window.clearInterval( timer );
+				}
+			}
+			el.setAttribute( 'role', 'timer' );
+			tick();
+			timer = window.setInterval( tick, 1000 );
+		} );
+	}
+
+	/*
 	 * Collapse on tap: the first block inside is the toggle; the rest hides.
 	 * Without JS everything stays visible.
 	 */
@@ -960,6 +999,7 @@
 		initHScroll();
 		initTrails();
 		initDrag();
+		initCountdowns();
 		initCollapse();
 		initFooterReveal();
 		initFlips();
