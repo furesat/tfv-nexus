@@ -13,7 +13,7 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 | Easy MCP AI | 2.4.1 (wordpress.org) | GPL-2.0-or-later | MCP katmanı olarak **değiştirilmeden** kullanılır; herkese açık hook'larla bağlanılır | entegre, testli |
 | TFV Dynamic Studio | 0.11.0 | GPL-2.0-or-later | Tek eklenti: tasarım motoru ve platform modülleri | entegre, testli |
 | GravityKit **Block MCP** (WordPress eklentisi) | `174acf0`, 2026-11-08 | GPL-2.0-or-later (eklenti), MIT (TS sunucusu) | Blok ağacı motoru ve güvenlik denetimi **kod olarak alındı** | entegre, testli |
-| WordPress **MCP Adapter** | `40d60aa`, 2026-11-11 | GPL-2.0-or-later | Kod alınmadı; yetenekler onunla uyumlu işaretlenir (`meta.mcp.public`) | uyumluluk, Faz 3'te doğrulanacak |
+| WordPress **MCP Adapter** | `40d60aa`, 2026-11-11 | GPL-2.0-or-later | Kod alınmadı; yetenekler onunla uyumlu işaretlenir (`meta.mcp.public`) | **doğrulandı 2026-11-14**: 61/61 Studio yeteneği görünüyor ve çalışıyor |
 | WordPress **AI** eklentisi | `2b5d34f`, 2026-11-11 | GPL-2.0-or-later | Kapsayıcı etiketi fikri `name-sections` olarak uygulandı (kod alınmadı); alt metin üretimi sırada | kısmen, Faz 4 adayı |
 | EMCP Tools (`msrbuilds/elementor-mcp`) | `1b67877`, 2026-11-09 | GPL-2.0 (ücretsiz çekirdek) | Alınmadı (aşağıda) | reddedildi |
 | InstaWP `mcp-wp` | `bd8073a`, 2026-09-10 | GPL-3.0-or-later | Alınmadı (aşağıda) | reddedildi |
@@ -74,7 +74,13 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 
 - Depo: https://github.com/WordPress/mcp-adapter · GPL-2.0-or-later · etkin geliştiriliyor.
 - Yalnızca taşıma katmanıdır (discover / get-info / execute). Easy MCP AI aynı işi OAuth, onay, denetim kaydı ve 240+ araçla yapıyor; ikinci bir MCP bağlantısı istenmiyor → **kod alınmadı**.
-- Uyum: Nexus ve Studio yetenekleri `meta.mcp.public = true` ile kayıtlıdır; ileride Adapter kurulursa aynı yetenekler oradan da görünür. Faz 3'te doğrulanacak.
+- Uyum: Nexus ve Studio yetenekleri `meta.mcp.public = true` ile kayıtlıdır; Adapter kurulursa aynı yetenekler oradan da görünür.
+- **Doğrulama (2026-11-14, Studio 0.13.1, WordPress 7.1.4, Adapter `40d60aa`):** yerel tek sitede Adapter etkin, gerçek HTTP üzerinden MCP (Streamable HTTP, protokol `2025-06-18`, uygulama parolasıyla Basic Auth):
+  `initialize` tamam · `tools/list` → `mcp-adapter-discover-abilities`, `-get-ability-info`, `-execute-ability` ·
+  keşif 64 yetenek, **61/61 `tfv-studio/*`** (ağ yetenekleri yalnız Multisite'ta) ·
+  `execute-ability` ile `tfv-studio/get-status`, `tfv-studio/list-patterns`, `tfv-studio/lint-content` doğru sonuç verdi (lint, Custom HTML'i `custom_html` olarak buldu).
+  Sonuç: Easy MCP AI yanında ikinci, resmî bir taşıma yolu olarak kullanılabilir; Nexus tarafında kod değişikliği gerekmez.
+- Kurulum notu: Adapter'ın kaynak kodu Composer bağımlılıklarıyla gelir (`composer install --no-dev`, Jetpack autoloader eklentisine izin); hazır ZIP'te bunlar vardır.
 
 ## WordPress AI eklentisi
 

@@ -86,7 +86,7 @@ Kararlar:
 | İki kural setinin (yazmadan önceki kontrol ve denetim) tek kaynağa bağlanması | tamam |
 | Eski Studio üzerine yerinde güncelleme, Kadence Blocks etkinken (tek site ve Multisite) | tamam – ziyaretçi ve ayarlar açısından birebir aynı |
 | Guarded Files'ın isteğe bağlı modül olarak Studio'ya girmesi (varsayılan kapalı) | tamam (0.13.0); kod ayrı eklentiyle birebir aynı, canlıda kapalı |
-| Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | sırada |
+| Resmi WordPress MCP Adapter ile ikinci taşıma yolunun doğrulanması | tamam (2026-11-14): 61/61 Studio yeteneği görünüyor ve çalışıyor |
 | Studio'nun tarayıcı testlerinin (e2e) tamamının çalıştırılması | sırada |
 
 ### Faz 4 – Site fabrikası
