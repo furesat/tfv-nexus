@@ -1605,38 +1605,38 @@
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=53e5833b63c48867&h=1089&id=292542&public=1&w=1935",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 283,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c92342b4dc6d2ccb&h=812&id=292533&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 284,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=46b178de78cdfad2&h=812&id=292546&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 285,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=91f84838f92ae352&h=812&id=292541&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 286,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ecbb16c854587983&h=812&id=292784&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 287,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=859f1e0b65540efa&h=812&id=292783&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 288,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=0630805c8d300457&h=812&id=292785&public=1&w=1440",
@@ -1689,14 +1689,14 @@
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=638adfd0b1a311b5&h=1089&id=290413&public=1&w=1935",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 293,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=75cc796fb82e8fb9&h=582&id=290416&public=1&w=1035",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 269,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5740a2760b3f2740&h=582&id=291001&public=1&w=1035",
@@ -1707,14 +1707,14 @@
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=96e44a169c255c90&h=582&id=291006&public=1&w=1035",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 294,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=c7b4080fb54d5e4d&h=582&id=290417&public=1&w=1035",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 295,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=b746dce23db1a191&h=582&id=291003&public=1&w=1035",
@@ -1731,26 +1731,26 @@
         {
           "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M01_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg/jcr%3Acontent/M01_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 296,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M02_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg/jcr%3Acontent/M02_TEQ_GT4Manthey_gesamt_wf03_RGB_A3_RGB.jpg",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 297,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M08_Manthey_wf02_RGB_A3_RGB.jpg/jcr%3Acontent/M08_Manthey_wf02_RGB_A3_RGB.jpg",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 298,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-1/M13_TEQ_GT4Manthey_Heckf_Buerzel_wf02_RGB_A3_RGB.jpg/jcr%3Acontent/M13_TEQ_GT4Manthey_Heckf_Buerzel_wf02_RGB_A3_RGB.jpg",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 299,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://newsroom.porsche.com/.imaging/mte/porsche-templating-theme/teaser_720x406x2/dam/pnr/2023/Products/Manthey-Kit-for-Porsche-718-Cayman-GT4-RS/Gallery-2/_DSC3666_2_le_01a.jpg/jcr%3Acontent/_DSC3666_2_le_01a.jpg",
@@ -1815,26 +1815,26 @@
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=3b54cbcf54ddde14&h=812&id=340676&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 289,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=93ca8fbaff159440&h=812&id=340719&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 290,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=660fde8a9a630f59&h=812&id=340696&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 291,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=83fba5cc65a6ba90&h=812&id=340692&public=1&w=1440",
           "siteId": 8,
-          "wordpressMediaId": null,
-          "ingestion": "source-only"
+          "wordpressMediaId": 292,
+          "ingestion": "uploaded"
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=1e1b00f18121fbe4&h=812&id=340701&public=1&w=1440",
@@ -1875,8 +1875,9 @@
       ]
     }
   ],
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-11-15",
   "importNotes": [
-    "The final Cayenne Electric link was truncated by the message at '...id=340707&'; source checksum and remaining params were not provided. Do not construct it from guesses; request/record the exact full URL when supplied."
+    "The final Cayenne Electric link was truncated by the message at '...id=340707&'; source checksum and remaining params were not provided. Do not construct it from guesses; request/record the exact full URL when supplied.",
+    "2026-11-15: verified WordPress media IDs for 911 Turbo 50 Years, Panamera Turbo S E-Hybrid, Cayenne Electric Cappadocia and 718 Manthey image groups. Some source-only images remain pending."
   ]
 }
