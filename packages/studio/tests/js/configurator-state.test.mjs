@@ -474,6 +474,8 @@ test( 'broken image shows a localized warning and permits another real photo', (
 	app.swipe( -100 );
 	assert.equal( app.image(), '' );
 	app.clickThumb( 1 );
+	assert.equal( app.notice(), true );
+	assert.equal( app.imageNotice(), '' );
 	assert.equal( app.image(), 'valid-rear.jpg' );
 	assert.equal( app.photoHidden(), false );
 	assert.equal( app.imageStatus(), 'Rear photo' );
@@ -490,4 +492,19 @@ test( 'a failed single image cannot leak back after other model or Undo', () => 
 	assert.equal( app.image(), '' );
 	app.button( 'undo' );
 	assert.equal( app.image(), 'broken.jpg' ); // Retry, never show another trim.
+} );
+
+
+test( 'a recovered fallback photo continues to disclose it is illustrative', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'fallback-front.jpg' }, { src: 'fallback-rear.jpg' } ],
+		rules: [ { match: [ 'gts', 'red' ], images: [ { src: 'gts.jpg' } ] } ],
+	} );
+	assert.equal( app.notice(), false );
+	app.imageError();
+	assert.equal( app.imageNotice(), 'Image could not be loaded' );
+	app.clickThumb( 1 );
+	assert.equal( app.image(), 'fallback-rear.jpg' );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageNotice(), 'Preview unavailable' );
 } );
