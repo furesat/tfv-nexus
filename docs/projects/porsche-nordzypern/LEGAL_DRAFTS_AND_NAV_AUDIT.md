@@ -39,3 +39,10 @@ Inspected the **live site-8 header template part 238** again after earlier nativ
 ## Acceptance
 
 Before announcing launch readiness: each legal draft is replaced with verified information, published only after approval, linked in native navigation/footer; shared footer pilot validated; locale and `lang` verified by a site-8-scoped browser; complete Configurator 0.23.1 QA gates; maintain rollbacks for any updated blocks.
+
+
+## All-three-menu live update
+
+**Live full-menu polish (15 Nov 2026):** Native text decoration was confirmed as `none` on all three Navigation blocks (Hauptmenü, Schnellzugriff, Modelle) in header template part **238**. The earlier main-menu-only update was followed by one isolated, preview-guarded update of the other two groups, with backup **`op20261115142420hr1tcx`**. Read-back of the entire header matched the intended Gutenberg change; all **24** navigation links, eight core group blocks and surrounding content stayed byte-for-byte unchanged. The three navigation groups are **intentional responsive UI**, so no duplicate link removal was attempted.
+
+The legal templates are **drafts only**. If the site operator proves to be an Austrian business, a relevant starting point is the [WKO website Impressum guide](https://www.wko.at/internetrecht/website-impressum); the site's actual operator and jurisdiction must be checked first. This is not a substitute for legal review.
