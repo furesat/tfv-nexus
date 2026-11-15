@@ -316,7 +316,7 @@ final class Library {
 				'icon'           => 'car',
 				'keywords'       => array( 'configurator', 'konfigurator', 'options', 'car', 'product' ),
 				'supports'       => $wide,
-				'allowed_blocks' => array( 'tfv/config-step' ),
+				'allowed_blocks' => array( 'tfv/config-step', 'tfv/config-photo' ),
 				'attributes'     => array(
 					'model'        => self::s( '', true ),
 					'baseImages'   => self::a(),
@@ -514,6 +514,32 @@ final class Library {
 						'fields' => array(
 							self::f( 'excludes', 'lines', __( 'Cannot be combined with (codes)', 'tfv-dynamic-studio' ) ),
 							self::f( 'requires', 'lines', __( 'Also selects (codes)', 'tfv-dynamic-studio' ) ),
+						),
+					),
+				),
+			),
+
+
+			'tfv/config-photo'   => array(
+				'title'       => __( 'Configurator image match', 'tfv-dynamic-studio' ),
+				'description' => __( 'Show these images only for the selected model, paint and other option codes. The most specific complete match wins.', 'tfv-dynamic-studio' ),
+				'icon'        => 'format-image',
+				'parent'      => array( 'tfv/configurator' ),
+				'supports'    => $child,
+				'attributes'  => array(
+					'title'   => self::s( '', true ),
+					'match'   => self::a( 'string' ),
+					'images'  => self::a(),
+				),
+				'mode'        => 'custom',
+				'titleAttr'   => 'title',
+				'titleHint'   => __( 'Photo mapping name (e.g. Carrera T · White)…', 'tfv-dynamic-studio' ),
+				'controls'    => array(
+					array(
+						'title'  => __( 'Exact image match', 'tfv-dynamic-studio' ),
+						'fields' => array(
+							self::f( 'match', 'lines', __( 'Required option codes (one per line, e.g. carrera-t and weiss)', 'tfv-dynamic-studio' ) ),
+							self::f( 'images', 'gallery', __( 'Large images of precisely that combination', 'tfv-dynamic-studio' ) ),
 						),
 					),
 				),
