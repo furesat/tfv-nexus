@@ -57,3 +57,19 @@ Open:
 - `<html lang>` on site 8 stays `tr` although WPLANG is now de_DE. Something outside this repo shortens/forces the language code on every site (root shows `en`, /de/ shows `de`). Find that filter.
 - www.porsche.com refuses automated visits, so the home page was matched from known layout, not a live side-by-side.
 - Next three models (Cayenne, Panamera, 718) wait for the owner's go.
+
+## 2026-11-15 · Configurator PR #62 merged, installation pending (ChatGPT)
+
+- Owner explicitly requested **merge and WordPress deployment** for the configurator fix.
+- [PR #62](https://github.com/furesat/tfv-nexus/pull/62) **merged** to `main` at commit `c0d093ebf2e425d98fcf6bf0254298eb38696221` (squash).
+- Fix covers invalid configurator states after unchecking requirements, Undo, Reset and URL restore. Isolated JS DOM regression suite: **8/8 passed** in the available JavaScript execution environment. **Full Node CLI, PHP single/Multisite, MCP, PHPCS and Chromium tests have not been run for this PR.** GitHub showed no commit workflow runs/status checks for PR head; do not imply full CI passed.
+- **Not yet installed.** Current WordPress plugin `tfv-dynamic-studio/tfv-dynamic-studio.php` is still version **0.22.0**, network-active; the current ChatGPT MCP connection exposes no custom plugin ZIP installation/upgrade tool or authenticated WP-CLI access. No ZIP installation was attempted.
+
+### Claude deployment handoff (explicitly authorized by owner)
+
+1. Pull latest `main` and inspect commit `c0d093e` + [issue #61](https://github.com/furesat/tfv-nexus/issues/61).
+2. Run `cd packages/studio && node --test tests/js/configurator-state.test.mjs`, then PHP single-site and Multisite tests, editor tree/native E2E, PHPCS, plus actual Chromium on 911/Taycan/Macan configurators. Fix any failures before deployment.
+3. Prepare a compatible **0.22.1** patch release so `TFV_STUDIO_VERSION` and the script query string change (current JS scripts use the plugin version, so reinstalling 0.22.0 without version bump risks stale cached JS). Keep the plugin slug `tfv-dynamic-studio` unchanged; use one reviewable release commit.
+4. Obtain a fresh network-wide backup and rollback path. Build a full plugin ZIP using `scripts/build-zip.sh`. Verify ZIP top-level directory, plugin file, SHA-256, and install/replace using the already-authorized WordPress plugin install workflow with `force:true`. Do **not** deploy a source-only partial ZIP.
+5. Clear caches. Confirm installed plugin version is 0.22.1, `tfv/configurator` blocks still load on pages **193/194/195** of WordPress **site ID 8**, live selector behavior/URL share/Undo/Reset and site-8 editability **100/100**; smoke-check other Multisite sites and record deployment timestamp and rollback identifier.
+6. Report explicitly whether and when installation succeeded. Avoid claiming it was installed just because GitHub merged.
