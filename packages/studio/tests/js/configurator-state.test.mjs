@@ -82,7 +82,8 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			step.opts.push( option );
 		}
 	}
-	const stage = { tagName: 'IMG', src: '', alt: '', hidden: true,
+	const stage = { tagName: 'IMG', src: '', alt: '', hidden: true, events: {},
+		addEventListener( type, callback ) { this.events[ type ] = callback; },
 		removeAttribute( key ) { if ( key === 'src' ) { this.src = ''; } } };
 	const rules = ( photo.rules || [] ).map( ( rule ) => ( {
 		getAttribute( key ) {
@@ -152,7 +153,13 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	}
 	return { codes, change, button, url: () => window.location.href, image: () => stage.src,
 		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden,
-		imageStatus: () => fields[ '[data-tfv-cfg-image-status]' ].textContent };
+		imageStatus: () => fields[ '[data-tfv-cfg-image-status]' ].textContent,
+		swipe( dx, dy = 0 ) {
+			stage.events.touchstart( { touches: [ { clientX: 100, clientY: 100 } ] } );
+			stage.events.touchend( { changedTouches: [ { clientX: 100 + dx, clientY: 100 + dy } ] } );
+		},
+		cancelSwipe() { stage.events.touchcancel(); },
+	};
 }
 const model = [
 	{ title: 'Model', options: [
@@ -361,4 +368,27 @@ test( 'photo changes and missing images announce a useful screen reader status',
 	assert.ok( app.imageStatus().includes( 'Preview' ) );
 	app.button( 'undo' );
 	assert.equal( app.imageStatus(), 'Porsche Carrera in silver' );
+} );
+
+
+test( 'mobile swipe stays within selected gallery and ignores page scrolling', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'fallback.jpg' } ],
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg', alt: 'Front' }, { src: 'rear.jpg', alt: 'Rear' },
+		] } ],
+	} );
+	assert.equal( app.image(), 'front.jpg' );
+	app.swipe( -110 );
+	assert.equal( app.image(), 'rear.jpg' );
+	app.swipe( 110 );
+	assert.equal( app.image(), 'front.jpg' );
+	app.swipe( -110, 110 ); // Vertical scroll must not switch photos.
+	assert.equal( app.image(), 'front.jpg' );
+	app.swipe( -20 ); // Incidental small touch movement.
+	assert.equal( app.image(), 'front.jpg' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), 'fallback.jpg' );
+	app.swipe( -110 ); // No second photo or cross-model leakage.
+	assert.equal( app.image(), 'fallback.jpg' );
 } );
