@@ -954,3 +954,30 @@ test( 'when no separate thumbnail exists one network failure shows a numbered vi
 	assert.equal( thumb.textContent, '1' );
 	assert.equal( app.image(), 'image-one.jpg' ); // Thumb errors don't alter main-stage state.
 } );
+
+
+test( 'untrusted share parameters cannot accidentally resolve built-in object keys', () => {
+	const app = fixture( model, 'https://example.test/config/?cfg=constructor,toString,__proto__' );
+	assert.deepEqual( app.codes(), [ 'carrera', 'silver', 'wheels' ] );
+	app.change( 'gts', true );
+	assert.ok( app.codes().includes( 'gts' ) );
+} );
+
+test( 'editor-defined option codes matching object property names are safe', () => {
+	const custom = [
+		{ title: 'Model', options: [
+			{ code: 'constructor', default: true }, { code: 'toString' },
+		] },
+		{ title: 'Paint', options: [
+			{ code: '__proto__', default: true }, { code: 'weiss' },
+		] },
+	];
+	const app = fixture( custom, 'https://example.test/config/?cfg=toString,weiss', {
+		rules: [ { match: [ 'toString', 'weiss' ], images: [ { src: 'verified-combo.jpg' } ] } ],
+	} );
+	assert.deepEqual( app.codes(), [ 'toString', 'weiss' ] );
+	assert.equal( app.image(), 'verified-combo.jpg' );
+	app.change( '__proto__', true );
+	assert.deepEqual( app.codes(), [ 'toString', '__proto__' ] );
+	assert.equal( app.image(), '' );
+} );
