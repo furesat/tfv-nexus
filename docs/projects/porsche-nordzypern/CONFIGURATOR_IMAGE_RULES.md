@@ -1,6 +1,6 @@
 # TFV Nexus · Precision photo matching in configurators (PR for #64)
 
-**Status:** Opt-in proposal in branch `feat/configurator-image-matching-64`. Not deployed and not installed on WordPress yet.
+**Current status (15 Nov 2026):** Native `tfv/config-photo` matching was released and verified on the WordPress network in **Studio 0.23.0** (also present on repository `main`). Porsche site **8** already uses editable mapping blocks on its 911, Taycan and Macan configurator pages; verified mappings are listed below. Further gallery UX, recovery and accessibility changes are staged only in **draft PR #66 / Studio 0.23.1**, not deployed. This file began as the historical PR #64 implementation proposal.
 
 ## Editor usage
 
@@ -12,7 +12,7 @@
 6. Add more rules for other verified combinations. A rule with the most matching option codes wins; ties retain the first rule's image.
 7. Set a **Standard image** at the parent Configurator as an explicitly illustrative fallback. If no exact combination rule matches, this image is shown with the existing "Vorschau…" warning. Without a default image, unmatched combinations show no car picture and display the warning.
 
-**Example for site 8 after deployment:** Model option code `carrera-t` + colour option `weiss`, use existing WordPress media IDs **212** and **213**, which the private catalogue attributes to a **white Porsche 911 Carrera T**, not a generic Carrera. Do not reuse these two pictures for `carrera` unless the example nature is explicitly disclosed.
+**Already-used editor example for site 8 (0.23.0):** Model option code `carrera-t` + colour option `weiss`, use existing WordPress media IDs **212** and **213**, which the private catalogue attributes to a **white Porsche 911 Carrera T**, not a generic Carrera. Do not reuse these two pictures for `carrera` unless the example nature is explicitly disclosed.
 
 ### Native block markup example (editor produces this automatically)
 
@@ -20,7 +20,7 @@
 <!-- wp:tfv/config-photo {"title":"Carrera T · Weiß","match":["carrera-t","weiss"],"images":[{"id":212,"alt":"Porsche 911 Carrera T in Weiß, Referenzfoto"},{"id":213,"alt":"Porsche 911 Carrera T in Weiß, weitere Ansicht"}]} /-->
 ```
 
-**Important:** This is source-only documentation. Inserting the block on a live page **before the updated plugin has been installed** will trigger WordPress's unknown-block handling. Stage and test the plugin first.
+**Important:** The `tfv/config-photo` block is already registered in the verified installed Studio 0.23.0, but any **new** block attribute or frontend behavior from draft PR #66 requires the tested Studio 0.23.1 release. Never add an unsupported attribute to a live page as part of an unpublished feature.
 
 ## Backward compatibility
 
@@ -65,3 +65,7 @@ Source reference:
 **Validation:** All mapping codes exist on their respective pages; all mapped WordPress IDs appear in the canonical private image manifest. Isolated JavaScript execution against current branch source with all three live page block structures passed **21/21 scenarios** (12 regression + 9 live-data checks). This is **not** a live browser/pixel test. No other Multisite site was edited. Rollback IDs: Taycan `op20261115104743gqpzng` (original matching rules), Macan `op20261115104818vhi9ti` and `op20261115104846uuwrmu`, Carrera `op20261115105011mlke3e`, Taycan label `op20261115105135rxobje`.
 
 **Important:** The user reported plugin 0.23.0 installed and this was verified through WordPress, but PR #65 still differs from `main`. Do not claim a merge or a completed full test suite. Commercial photo rights still need a separate license check.
+
+## Release note: Studio 0.23.1 candidate (draft PR #66)
+
+The 0.23.1 draft improves mobile swipe, thumbnails, keyboard navigation, screen-reader status, image-load recovery, filter validation, accurate missing-photo notices and native Gutenberg copy controls. No extra Porsche image IDs are added by this code-only change. See `QA_0231.md` for release gates, site-8 checks and rollback requirements. **Do not use a 0.22.1 ZIP as the only rollback**: it predates the installed `tfv/config-photo` blocks and would risk editing/serialization issues. Obtain and checksum a working 0.23.0 plugin backup before upgrading.
