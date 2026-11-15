@@ -1,47 +1,47 @@
-# Porsche Nordzypern | Image match verification matrix
+# Porsche Nordzypern | Exact image match audit
 
-**2026-11-15 · Site 8 · Internal AI reference, not a public gallery**
+**2026-11-15 · WordPress Multisite site ID 8 · Private AI handoff**
 
-These findings compare the current WordPress configurator pages with the **private** `IMAGE_MANIFEST.json` media-to-source reference. A media ID is site-specific in Multisite; never resolve it by querying the network root's Media Library.
+Scope: three published configurators, `911-konfigurieren` (193), `taycan-konfigurieren` (194), `macan-konfigurieren` (195). Compare with the **private** `IMAGE_MANIFEST.json`; a WordPress media ID is site-specific.
 
-## Exact mappings already in WordPress
+## Active native Gutenberg mapping blocks (latest readback)
 
-| Page | Selected option codes | WP media IDs | Evidence | Status |
-|---|---|---|---|---|
-| 911 Carrera, page 193 | `carrera-t` + `weiss` | **212 exterior**, **214 interior** | Source path `/911/992-II/Carrera-T/WHITE_911_CARRERA_T/Exterior/...` and `/Interior/...` explicitly identifies model and white exterior | Added live via editable `tfv/config-photo` block |
+| Page | Option codes required | WP photo IDs | Source confidence |
+|---|---|---|---|
+| 911, 193 | `carrera-t` + `weiss` | **212** (exterior), **214** (interior) | **High**: source paths explicitly contain `WHITE_911_CARRERA_T/Exterior` and `WHITE_911_CARRERA_T/Interior` |
+| Taycan, 194 | `limousine` + `oakgreen` | **97** | **Series supported**: Porsche's Taycan 4 Levi press kit includes Oak Green Metallic. Exact original media-ID-to-colour correspondence still merits a file-level source check |
+| Taycan, 194 | `limousine` + `frozenblue` | **98** | **Series supported**: the same press kit contains Taycan 4 Frozen Blue Metallic. Confirm specific image ID |
+| Taycan, 194 | `limousine` + `shadegreen` | **99** | **Series supported**: the same press kit contains Taycan 4 Shade Green Metallic. Confirm specific image ID |
+| Macan, 195 | `macan-gts` + `rot` | **200, 201, 203, 205** | **Group supported**: the canonical private catalog labels these Porsche Macan GTS press photos, with red supplied in live Gutenberg alt text. Verify paint image-by-image |
+| Macan, 195 | `macan-gts` + `int-schwarz-rot` | **202** | **Group supported**: Macan GTS interior press photo, labelled black/red in WordPress |
+| Macan, 195 | `macan-gts` + `rot` + `int-schwarz-rot` | **202** | **Live three-code mapping**, shows the interior photo for the more specific selected combination |
 
-This rule is independent of the `int-schwarz` selection: the photos establish *white Carrera T* but do not constitute conclusive proof of every offered interior option. Never claim an exterior photo proves an interior finish.
+**Important concurrency note:** The Taycan and Macan mappings were created during another agent's overlapping live edits (10:47-10:48 on 2026-11-15). This task **did not overwrite them**. Treat the live WordPress page as the source of current state; read again before any write. The code repository feature PR may not yet reflect content edits.
 
-Live 911 page rollback: **`op20261115104629ype3jn`** (two-photo update); original one-photo mapping rollback **`op20261115103426rntyik`**.
+Press kit supporting Taycan 4 paint options: https://newsroom.porsche.eu/en/press-kits/taycan.html . It lists Levi Taycan 4 model vehicles in oakgreenmetallic (S-GO 216E), frozenbluemetallic (S-GO 217E), shadegreenmetallic (S-GO 219E). **This establishes that the model/colour pair exists**, not which specific `porschepictures` source ID belongs to it.
 
-## Unverified, do not map as exact yet
+## Photo IDs not yet safe to market as exact
 
-| Model selector | Current source assets | What's missing |
-|---|---|---|
-| 911 `carrera-t` + `weiss`, optional **213** | Picture ID 300105, grouped with Carrera T / Cabriolet | File source does **not** itself establish colour or body. Don't add without examining photo/provenance |
-| 911 `carrera-t` + `blau`, media **215** | File `LUGANO_BLUE_911_CARRERA_T_CABRIOLET` | Image shows **Cabriolet** but selector only says Carrera T; would wrongly imply coupé trim |
-| 911 other trims / colours | Media 157-163/171 from mixed `Carrera / GTS / Targa` source group | Source metadata lacks precise version/paint; inspect original press photo and any caption |
-| Taycan `limousine` + `eisgrau`, media **105** | Mixed `Taycan 4 / Taycan` source group, editor alt says Ice Grey | No conclusive trim/body match to **Taycan 4 Limousine** |
-| Taycan `sport-turismo` / `cross-turismo`, media **206/207** | Group `Taycan Sport Turismo / Cross Turismo` | Per-image proof of the precise body type, colour and `4` trim |
-| Taycan colours `weiss` / `provence` / `violett` | Media 104,106-110,114-115,118 and related | Confirm precise selected **body + trim + exterior paint** jointly |
-| Macan `macan` + `weiss`, media **168/169** | Mixed `Macan / Macan Turbo` source group, editor alt White | Confirm trim is **base Macan**, not Turbo |
-| Macan `macan` + `grau`, media **165/167** | Mixed `Macan / Macan Turbo` group, editor alt Grey | Same problem: trim unknown |
-| Macan `macan-turbo` + `rot`, media **200/201/203/205** | All sourced from **Macan GTS 2025/2026** media group | GTS is **not** a selectable model on page 195; do not call it Turbo |
+| Case | Reason |
+|---|---|
+| 911 Carrera T white, photo **213** | Porsche image database ID 300105 is grouped under Carrera T/Cabriolet, but precise colour and body have not been conclusively associated with this file |
+| 911 Carrera T blue, photo **215** | Explicit source filename `LUGANO_BLUE_911_CARRERA_T_CABRIOLET`: shown body is Cabriolet but no Cabriolet option is offered |
+| Generic 911 colour assets 157–163/171 | Mixed Carrera/GTS/Targa source series. Exact variant cannot be assumed |
+| Taycan generic 104–122, 206/207 | Mixed trims and body styles. Colour in the editor alone does not verify a precise `Taycan 4` match |
+| Macan base/Turbo media 164–170 | Original image series includes base Macan and Turbo; exact trim requires confirmation |
+| Macan GTS mapping media 200/201/203/205 | Catalog establishes **GTS**, but final commercial deployment requires actual red paint and generation verified for each image |
 
-**Until verified:** do **not** add a `tfv/config-photo` rule to Taycan page **194** or Macan page **195**. A strict mapping would turn currently colourful image previews into default-image fallbacks, without raising model accuracy. Existing public pages have disclosures about illustrative images.
+## Safety and QA procedure
 
-## Verification gate for adding a rule
+- **Do not** add additional exact image-match blocks based on a generic vehicle-family caption. Match actual model + body + paint + optional interior.
+- The source catalogue is in a private GitHub repository; do not publish it or confuse this network blog's media IDs with the WordPress root site's media.
+- Use Gutenberg-native `tfv/config-photo` under the site's existing `tfv/configurator`. Preserve all existing option codes, dependencies, editability, and sibling blocks.
+- In overlapping-agent sessions, always re-read the affected WordPress page *immediately before* preparing a write; never write a stale copy of another agent's edits.
+- Before/after each write run `tfv-studio/lint-content`, guarded `get-sync-preview` → `manage-page`, readback and `audit-editability`. Latest audit: **100/100** across **16** pages on 2026-11-15.
+- Last verified 911 two-image update backup ID **`op20261115104629ype3jn`**.
+- Full interactive browser validation of image switching, Undo, Reset, URL restoration and mobile/desktop pixels is still outstanding. A screenshot service returning `ready` is not equivalent to inspecting pixels.
+- Public Porsche press imagery does not automatically include a commercial-use license. The website is a concept, not an official Porsche dealer.
 
-For each distinct `model + color (+ optional body/interior)` match:
-1. Obtain an original Porsche Newsroom **caption or descriptive filename** that establishes the exact vehicle variant and paint; visually inspect if uncertain.
-2. Confirm the exact uploaded file belongs to **site 8** and matches its `wordpressMediaId` in `IMAGE_MANIFEST.json`.
-3. Add matching option codes via native `tfv/config-photo` and an editable media gallery in Gutenberg. Capture source name and a truthful German alt text.
-4. Use guarded preview → confirmed page write, check status stays `publish`, rerun `tfv-studio/lint-content` and `audit-editability` (target **100/100**).
-5. Test real-browser model/colour switching, URL restore, Undo and Reset. The prior V8 mocks alone are insufficient for live visual confirmation.
-6. Review Porsche press-photo commercial-use rights before public marketing. The site is an independent concept and not an official Porsche dealership.
+## Plugin source / release status
 
-## Release synchronization
-
-- Installed network plugin **0.23.0** includes `tfv/config-photo` and is active.
-- GitHub `main` still shows **0.22.1**. Feature PR **#65** (0.23.0) is ahead of `main`, unmerged. No CI runs, status checks or reviews were returned for the feature branch as checked on 2026-11-15.
-- Merge requires full suite / review and explicit owner authorization under `AGENTS.md`; prior live installation does not itself constitute completed source QA.
+Live TFV Dynamic Studio is network-active at **0.23.0**; Gutenberg **`tfv/config-photo`** is registered. GitHub `main` remains at **0.22.1** while feature **PR #65** contains 0.23.0 and is not merged. The PR's latest checked head showed **no CI workflow runs, commit status checks or reviews**. Align source with the live install only after explicit merge approval and proper tests per `AGENTS.md`.
