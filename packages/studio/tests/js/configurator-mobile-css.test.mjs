@@ -56,3 +56,7 @@ test( 'network recovery action is readable, accessible and hidden until an error
 	assert.ok( css.includes( 'min-height:44px;' ) );
 	assert.ok( css.includes( '.tfv-cfg__retry:focus-visible{outline:3px solid ' ) );
 } );
+
+test( 'thumbnail HTTP failure shows accessible numbered fallback without a broken icon', () => {
+	assert.ok( css.includes( '.tfv-cfg__thumb--placeholder{display:grid;place-items:center;' ) );
+} );
