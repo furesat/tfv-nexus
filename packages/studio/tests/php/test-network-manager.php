@@ -257,11 +257,15 @@ if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 			$tfv_guarded_result = \TFV\Studio\Network\Pattern_Sync::apply( $tfv_guard_plan );
 			remove_filter( 'wp_insert_post_data', $tfv_mutating_filter, 99 );
 			T::code( 'tfv_nm_pattern_insert_changed', $tfv_guarded_result, 'On-save content mutation is detected, not reported as a valid synced pattern' );
-			if ( is_wp_error( $tfv_guarded_result ) ) {
-				$tfv_guarded_id = $tfv_guarded_result->get_error_data()['pattern_id'];
-				T::same( 'trash', Core::on_site( $tfv_site, static function () use ( $tfv_guarded_id ) {
-					return get_post_status( $tfv_guarded_id );
-				} ), 'A rejected freshly created pattern is moved to Trash' );
+			if ( is_wp_error( $tfv_guarded_result ) && 'tfv_nm_pattern_insert_changed' === $tfv_guarded_result->get_error_code() ) {
+				$tfv_guarded_details = $tfv_guarded_result->get_error_data();
+				T::ok( is_array( $tfv_guarded_details ) && ! empty( $tfv_guarded_details['pattern_id'] ), 'Failed insert reports the exact generated pattern ID' );
+				if ( is_array( $tfv_guarded_details ) && ! empty( $tfv_guarded_details['pattern_id'] ) ) {
+					$tfv_guarded_id = (int) $tfv_guarded_details['pattern_id'];
+					T::same( 'trash', Core::on_site( $tfv_site, static function () use ( $tfv_guarded_id ) {
+						return get_post_status( $tfv_guarded_id );
+					} ), 'A rejected freshly created pattern is moved to Trash' );
+				}
 			}
 		}
 
