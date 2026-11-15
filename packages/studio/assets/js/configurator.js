@@ -244,7 +244,10 @@
 				} )[ 0 ];
 				if ( pick ) {
 					try {
-						return { list: validImages( JSON.parse( pick.getAttribute( 'data-images' ) ) ), exact: true };
+						var choiceImages = validImages( JSON.parse( pick.getAttribute( 'data-images' ) ) );
+						if ( choiceImages.length ) {
+							return { list: choiceImages, exact: true };
+						}
 					} catch ( e ) {}
 				}
 				// The visitor just chose something without a picture: never show
