@@ -1,6 +1,7 @@
 name: TFV Studio 0.23.4 candidate ZIP (one PR only)
 # Recheck after removing the last WordPress filesystem warning.
 # Recheck after targeted PHPCS fixes; never deploy from this workflow.
+# Final review: WP_Filesystem replaces the last direct writable-check warning.
 on:
   push:
     branches: [feat/studio-integrated-mcp-installer-0234]
