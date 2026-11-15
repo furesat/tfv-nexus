@@ -132,6 +132,7 @@ $tfv_cfg_html = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
+T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
 T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );
 T::lacks( '__TFV_STEP__', $tfv_cfg_html, 'step name placeholder is replaced' );
