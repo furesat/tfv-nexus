@@ -20,9 +20,13 @@ function node() {
 		hidden: false,
 		disabled: false,
 		children: [],
-		appendChild( child ) { this.children.push( child ); },
+		appendChild( child ) {
+			this.children.push( child );
+			if ( this.isThumbs ) { child.mockLeft = ( this.children.length - 1 ) * 100; }
+		},
 		setAttribute( name, value ) { this.attrs ||= {}; this.attrs[ name ] = value; },
 		focus() { this.focused = true; },
+		getBoundingClientRect() { return this.isThumbs ? { left: 0, width: 140 } : { left: this.mockLeft || 0, width: 90 }; },
 		addEventListener( name, fn ) {
 			this.events ||= {};
 			this.events[ name ] = fn;
@@ -106,6 +110,13 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		'[data-tfv-cfg-reset]': node(),
 		'[data-tfv-cfg-share]': node(),
 	};
+	const strip = fields[ '[data-tfv-cfg-thumbs]' ];
+	strip.isThumbs = true;
+	strip.scrollLeft = 0;
+	strip.scrollTo = function ( options ) {
+		this.lastScroll = options;
+		this.scrollLeft = options.left;
+	};
 	const root = {
 		getAttribute( key ) {
 			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: 'Image %1$d of %2$d' } } ) : null;
@@ -170,6 +181,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		imageNotice: () => fields[ '[data-tfv-cfg-notice]' ].textContent,
 		photoHidden: () => stage.hidden,
 		photoButtons: () => fields[ '[data-tfv-cfg-thumbs]' ].children,
+		stripScroll: () => fields[ '[data-tfv-cfg-thumbs]' ].scrollLeft,
 		keyThumb( index, key ) {
 			let prevented = false;
 			const b = fields[ '[data-tfv-cfg-thumbs]' ].children[ index ];
@@ -523,4 +535,24 @@ test( 'photo gallery status reports count and description for swipe and keyboard
 	assert.equal( app.imageStatus(), 'Image 2 of 3: Side exterior' );
 	app.keyThumb( 1, 'ArrowRight' );
 	assert.equal( app.imageStatus(), 'Image 3 of 3' );
+} );
+
+
+test( 'selected thumbnail scrolls into view without moving document; new gallery resets strip', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'fallback.jpg' } ],
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: '1.jpg' }, { src: '2.jpg' }, { src: '3.jpg' }, { src: '4.jpg' },
+		] } ],
+	} );
+	assert.equal( app.stripScroll(), 0 ); // Initial rendering does not jump.
+	app.swipe( -110 );
+	assert.ok( app.stripScroll() > 0 );
+	app.keyThumb( 1, 'ArrowRight' );
+	assert.ok( app.stripScroll() > 0 );
+	app.change( 'gts', true );
+	assert.equal( app.image(), 'fallback.jpg' );
+	assert.equal( app.stripScroll(), 0 ); // Gallery change reveals first thumbnail.
+	app.button( 'undo' );
+	assert.equal( app.stripScroll(), 0 );
 } );
