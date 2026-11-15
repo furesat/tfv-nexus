@@ -76,6 +76,17 @@ if ( ! is_wp_error( $tfv_done ) && ! empty( $tfv_done['backup_id'] ) ) {
 	clean_blog_cache( $tfv_site );
 	T::same( '0', (string) get_site( $tfv_site )->archived, 'Rollback un-archives the site' );
 }
+// Reading a different blog's locale must use its own WPLANG rather than
+// the initiating REST request's cached global get_locale() value.
+Core::on_site( $tfv_site, static function () {
+	update_option( 'WPLANG', 'de_DE' );
+	update_option( 'tfv_nm_site_type', 'independent' );
+	update_option( 'tfv_nm_language', 'de' );
+} );
+$tfv_german = Core::site_info( $tfv_site );
+T::same( 'de_DE', $tfv_german['locale'], 'Network site info uses the target blog language' );
+T::same( '', $tfv_german['language'], 'Independent site locale does not turn it into a network language site' );
+T::same( $original, get_current_blog_id(), 'Locale read restores the original blog context' );
 require_once ABSPATH . 'wp-admin/includes/ms.php';
 wpmu_delete_blog( $tfv_site, true );
 
