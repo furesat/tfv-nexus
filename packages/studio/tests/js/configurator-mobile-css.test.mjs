@@ -42,3 +42,7 @@ test( 'vehicle framing and responsive gallery proportions are driven by Gutenber
 test( 'short mobile screens keep vehicle option form reachable', () => {
 	assert.ok( css.includes( '@media(max-width:900px) and (max-height:620px){.tfv-cfg__visual{position:static;top:auto}}' ) );
 } );
+
+test( 'unavailable photo thumbnails have an explicit noninteractive visual state', () => {
+	assert.ok( css.includes( '.tfv-cfg__thumb:disabled{opacity:.25;cursor:not-allowed;border-color:transparent}' ) );
+} );
