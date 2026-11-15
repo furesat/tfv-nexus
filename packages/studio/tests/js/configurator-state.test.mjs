@@ -108,7 +108,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded' } } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: 'Image %1$d of %2$d' } } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
@@ -381,11 +381,11 @@ test( 'photo changes and missing images announce a useful screen reader status',
 			] },
 		],
 	} );
-	assert.equal( app.imageStatus(), 'Porsche Carrera in silver' );
+	assert.equal( app.imageStatus(), 'Image 1 of 1: Porsche Carrera in silver' );
 	app.change( 'gts', true );
 	assert.ok( app.imageStatus().includes( 'Preview' ) );
 	app.button( 'undo' );
-	assert.equal( app.imageStatus(), 'Porsche Carrera in silver' );
+	assert.equal( app.imageStatus(), 'Image 1 of 1: Porsche Carrera in silver' );
 } );
 
 
@@ -433,7 +433,7 @@ test( 'photo gallery arrow keys switch preview, selected state and keyboard focu
 	assert.equal( app.image(), 'front.jpg' );
 	assert.equal( app.keyThumb( 0, 'ArrowLeft' ), true );
 	assert.equal( app.image(), 'interior.jpg' );
-	assert.equal( app.imageStatus(), 'Interior view' );
+	assert.equal( app.imageStatus(), 'Image 3 of 3: Interior view' );
 } );
 
 test( 'swiping after a gallery becomes unavailable cannot bring back an old variant', () => {
@@ -478,7 +478,7 @@ test( 'broken image shows a localized warning and permits another real photo', (
 	assert.equal( app.imageNotice(), '' );
 	assert.equal( app.image(), 'valid-rear.jpg' );
 	assert.equal( app.photoHidden(), false );
-	assert.equal( app.imageStatus(), 'Rear photo' );
+	assert.equal( app.imageStatus(), 'Image 2 of 2: Rear photo' );
 } );
 
 test( 'a failed single image cannot leak back after other model or Undo', () => {
@@ -507,4 +507,20 @@ test( 'a recovered fallback photo continues to disclose it is illustrative', () 
 	assert.equal( app.image(), 'fallback-rear.jpg' );
 	assert.equal( app.notice(), false );
 	assert.equal( app.imageNotice(), 'Preview unavailable' );
+} );
+
+
+test( 'photo gallery status reports count and description for swipe and keyboard', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg', alt: 'Front exterior' },
+			{ src: 'side.jpg', alt: 'Side exterior' },
+			{ src: 'rear.jpg' },
+		] } ],
+	} );
+	assert.equal( app.imageStatus(), 'Image 1 of 3: Front exterior' );
+	app.swipe( -110 );
+	assert.equal( app.imageStatus(), 'Image 2 of 3: Side exterior' );
+	app.keyThumb( 1, 'ArrowRight' );
+	assert.equal( app.imageStatus(), 'Image 3 of 3' );
 } );
