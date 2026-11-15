@@ -469,7 +469,7 @@ test( 'swiping after a gallery becomes unavailable cannot bring back an old vari
 } );
 
 
-test( 'broken image shows a localized warning and permits another real photo', () => {
+test( 'broken image automatically picks another verified photo from the same gallery', () => {
 	const app = fixture( model, 'https://example.test/config/', {
 		rules: [ { match: [ 'carrera', 'silver' ], images: [
 			{ src: 'broken-front.jpg', alt: 'Front photo' },
@@ -478,19 +478,15 @@ test( 'broken image shows a localized warning and permits another real photo', (
 	} );
 	assert.equal( app.image(), 'broken-front.jpg' );
 	app.imageError();
-	assert.equal( app.image(), '' );
-	assert.equal( app.photoHidden(), true );
-	assert.equal( app.notice(), false );
-	assert.equal( app.imageNotice(), 'Image could not be loaded' );
-	assert.equal( app.imageStatus(), 'Image could not be loaded' );
-	app.swipe( -100 );
-	assert.equal( app.image(), '' );
-	app.clickThumb( 1 );
-	assert.equal( app.notice(), true );
-	assert.equal( app.imageNotice(), '' );
 	assert.equal( app.image(), 'valid-rear.jpg' );
 	assert.equal( app.photoHidden(), false );
+	assert.equal( app.notice(), true );
+	assert.equal( app.imageNotice(), '' );
 	assert.equal( app.imageStatus(), 'Image 2 of 2: Rear photo' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), '' );
+	app.swipe( -100 );
+	assert.equal( app.image(), '' );
 } );
 
 test( 'a failed single image cannot leak back after other model or Undo', () => {
@@ -507,16 +503,15 @@ test( 'a failed single image cannot leak back after other model or Undo', () => 
 } );
 
 
-test( 'a recovered fallback photo continues to disclose it is illustrative', () => {
+test( 'automatic fallback in an illustrative gallery keeps the model disclaimer', () => {
 	const app = fixture( model, 'https://example.test/config/', {
 		base: [ { src: 'fallback-front.jpg' }, { src: 'fallback-rear.jpg' } ],
 		rules: [ { match: [ 'gts', 'red' ], images: [ { src: 'gts.jpg' } ] } ],
 	} );
 	assert.equal( app.notice(), false );
 	app.imageError();
-	assert.equal( app.imageNotice(), 'Image could not be loaded' );
-	app.clickThumb( 1 );
 	assert.equal( app.image(), 'fallback-rear.jpg' );
+	assert.equal( app.photoHidden(), false );
 	assert.equal( app.notice(), false );
 	assert.equal( app.imageNotice(), 'Preview unavailable' );
 } );
@@ -590,4 +585,38 @@ test( 'a real standard fallback retains illustrative disclaimer', () => {
 	assert.equal( app.image(), 'reference.jpg' );
 	assert.equal( app.notice(), false );
 	assert.equal( app.imageNotice(), 'Preview unavailable' );
+} );
+
+
+test( 'all unavailable gallery images show the error without leaking old or wrong car photos', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'broken-front.jpg', alt: 'Front' }, { src: 'broken-rear.jpg', alt: 'Rear' },
+		] } ],
+	} );
+	app.imageError();
+	assert.equal( app.image(), 'broken-rear.jpg' );
+	app.imageError();
+	assert.equal( app.image(), '' );
+	assert.equal( app.photoHidden(), true );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageStatus(), 'Image could not be loaded' );
+	app.swipe( -100 );
+	assert.equal( app.image(), '' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), '' );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'broken-front.jpg' ); // Intentional retry of same exact mapping.
+} );
+
+test( 'automatic recovery skips duplicate broken URLs and never enters an endless loop', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'broken.jpg' }, { src: 'broken.jpg' }, { src: 'valid.jpg' },
+		] } ],
+	} );
+	app.imageError();
+	assert.equal( app.image(), 'valid.jpg' );
+	assert.equal( app.imageStatus(), 'Image 3 of 3' );
+	assert.equal( app.notice(), true );
 } );
