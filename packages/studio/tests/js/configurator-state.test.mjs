@@ -25,6 +25,7 @@ function node() {
 			if ( this.isThumbs ) { child.mockLeft = ( this.children.length - 1 ) * 100; }
 		},
 		setAttribute( name, value ) { this.attrs ||= {}; this.attrs[ name ] = value; },
+		removeAttribute( name ) { if ( name === 'src' ) { this.src = ''; } else if ( this.attrs ) { delete this.attrs[ name ]; } },
 		focus() { this.focused = true; },
 		getBoundingClientRect() { return this.isThumbs ? { left: 0, width: 140 } : { left: this.mockLeft || 0, width: 90 }; },
 		addEventListener( name, fn ) {
@@ -914,4 +915,42 @@ test( 'no-photo configurations do not show the network-error retry action', () =
 	app.change( 'red', true );
 	assert.equal( app.image(), 'gts-red.jpg' );
 	assert.equal( app.retryVisible(), false );
+} );
+
+
+test( 'thumb CDN failure retries full-size photo only once then shows a number', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'full-front.jpg', thumb: 'bad-thumb.jpg', alt: 'Front' },
+			{ src: 'full-rear.jpg', alt: 'Rear' },
+		] } ],
+	} );
+	const thumb = app.photoButtons()[ 0 ];
+	const image = thumb.children[ 0 ];
+	assert.equal( image.src, 'bad-thumb.jpg' );
+	image.events.error();
+	assert.equal( image.src, 'full-front.jpg' );
+	assert.equal( thumb.className, 'tfv-cfg__thumb' );
+	image.events.error();
+	assert.equal( image.src, '' );
+	assert.ok( thumb.className.includes( 'tfv-cfg__thumb--placeholder' ) );
+	assert.equal( thumb.textContent, '1' );
+	assert.equal( app.image(), 'full-front.jpg' );
+	app.clickThumb( 1 );
+	assert.equal( app.image(), 'full-rear.jpg' );
+} );
+
+test( 'when no separate thumbnail exists one network failure shows a numbered view', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'image-one.jpg' }, { src: 'image-two.jpg' },
+		] } ],
+	} );
+	const thumb = app.photoButtons()[ 0 ];
+	const pic = thumb.children[ 0 ];
+	pic.events.error();
+	assert.equal( pic.src, '' );
+	assert.ok( thumb.className.includes( 'tfv-cfg__thumb--placeholder' ) );
+	assert.equal( thumb.textContent, '1' );
+	assert.equal( app.image(), 'image-one.jpg' ); // Thumb errors don't alter main-stage state.
 } );
