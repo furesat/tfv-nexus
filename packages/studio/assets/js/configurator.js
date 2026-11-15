@@ -29,7 +29,7 @@
 		var steps = all( '[data-tfv-cfg-step]', root );
 		var photoRules = all( '[data-tfv-cfg-photo]', root );
 		var options = all( '[data-tfv-cfg-option]', root );
-		var byCode = {};
+		var byCode = Object.create( null );
 		options.forEach( function ( o ) {
 			byCode[ o.getAttribute( 'data-tfv-cfg-option' ) ] = o;
 		} );
@@ -52,7 +52,7 @@
 		var activeImages = [];
 		var currentGallery = [];
 		var activeImageIndex = 0;
-		var failedPhotoUrls = {};
+		var failedPhotoUrls = Object.create( null );
 		var activeExact = true;
 		var touchOrigin = null;
 		var money = null;
@@ -424,7 +424,7 @@
 			}
 			shown = signature;
 			currentGallery = set.list;
-			failedPhotoUrls = {};
+			failedPhotoUrls = Object.create( null );
 			thumbs.innerHTML = '';
 			thumbs.scrollLeft = 0;
 			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
@@ -505,7 +505,7 @@
 				if ( ! stage || ! stage.hidden || ! currentGallery.length ) {
 					return;
 				}
-				failedPhotoUrls = {};
+				failedPhotoUrls = Object.create( null );
 				shown = '';
 				renderImages();
 			} );
