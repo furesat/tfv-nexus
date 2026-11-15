@@ -167,6 +167,46 @@ final class Core {
 		);
 	}
 
+
+	/**
+	 * Read target-blog locale data without writing or revealing other options.
+	 *
+	 * Effective WPLANG can be changed by option filters. WordPress's cached
+	 * get_locale() can also describe the initiating REST request rather than
+	 * the blog currently selected by switch_to_blog(). Compare all three.
+	 *
+	 * @param int $site_id Site to inspect.
+	 * @return array|\\WP_Error Whitelisted locale data or a permission error.
+	 */
+	public static function locale_diagnostics( $site_id ) {
+		if ( ! self::permitted() ) {
+			return self::guard( 'manage_network' );
+		}
+		return self::on_site(
+			$site_id,
+			static function () {
+				global $wpdb;
+				$stored = $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",
+						'WPLANG'
+					)
+				);
+				return array(
+					'site_id'              => (int) get_current_blog_id(),
+					'stored_wplang'        => null === $stored ? null : (string) $stored,
+					'effective_wplang'     => (string) get_option( 'WPLANG', '' ),
+					'get_locale'           => (string) get_locale(),
+					'network_wplang'       => (string) get_site_option( 'WPLANG', '' ),
+					'is_independent'       => 'independent' === get_option( 'tfv_nm_site_type', '' ),
+					'option_filter_active' => false !== has_filter( 'option_WPLANG' ),
+					'pre_option_active'    => false !== has_filter( 'pre_option_WPLANG' ),
+					'pre_update_active'    => false !== has_filter( 'pre_update_option_WPLANG' ),
+				);
+			}
+		);
+	}
+
 	/**
 	 * Handle list sites for the network.
 	 *
