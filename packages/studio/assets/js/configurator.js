@@ -35,6 +35,9 @@
 		} );
 		var stage = root.querySelector( '.tfv-cfg__image' );
 		var thumbs = root.querySelector( '[data-tfv-cfg-thumbs]' );
+		var prevPhoto = root.querySelector( '[data-tfv-cfg-prev]' );
+		var nextPhoto = root.querySelector( '[data-tfv-cfg-next]' );
+		var photoCounter = root.querySelector( '[data-tfv-cfg-counter]' );
 		var notice = root.querySelector( '[data-tfv-cfg-notice]' );
 		var imageStatus = root.querySelector( '[data-tfv-cfg-image-status]' );
 		var summary = root.querySelector( '[data-tfv-cfg-summary]' );
@@ -258,6 +261,35 @@
 			}
 			return { list: validImages( data.base ), exact: ! source.length };
 		}
+		function photoControls( list, at ) {
+			var count = format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
+			var available = list.filter( function ( image ) {
+				return image && image.src && ! failedPhotoUrls[ image.src ];
+			} ).length;
+			if ( prevPhoto ) {
+				prevPhoto.hidden = available < 2;
+			}
+			if ( nextPhoto ) {
+				nextPhoto.hidden = available < 2;
+			}
+			if ( photoCounter ) {
+				photoCounter.hidden = list.length < 2;
+				photoCounter.textContent = list.length ? count : '';
+			}
+		}
+		function navigatePhoto( direction ) {
+			if ( activeImages.length < 2 || ! stage || stage.hidden ) {
+				return;
+			}
+			for ( var offset = 1; offset < activeImages.length; offset++ ) {
+				var next = ( activeImageIndex + direction * offset + activeImages.length * 2 ) % activeImages.length;
+				var image = activeImages[ next ];
+				if ( image && image.src && ! failedPhotoUrls[ image.src ] ) {
+					show( activeImages, next, true );
+					return;
+				}
+			}
+		}
 		function show( list, at, centerThumbnail ) {
 			var img = list[ at ];
 			if ( ! img || ! stage || 'IMG' !== stage.tagName ) {
@@ -268,6 +300,7 @@
 			stage.src = img.src;
 			stage.alt = img.alt || '';
 			stage.hidden = false;
+			photoControls( list, at );
 			// Restore the correct notice after a failed image is retried.
 			if ( notice ) {
 				notice.hidden = activeExact;
@@ -291,6 +324,12 @@
 				var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 				thumbs.scrollTo( { left: Math.max( 0, left ), behavior: reduceMotion ? 'auto' : 'smooth' } );
 			}
+		}
+		if ( prevPhoto ) {
+			prevPhoto.addEventListener( 'click', function () { navigatePhoto( -1 ); } );
+		}
+		if ( nextPhoto ) {
+			nextPhoto.addEventListener( 'click', function () { navigatePhoto( 1 ); } );
 		}
 		// Keep a broken or expired media URL from displaying a broken-image icon.
 		// The visitor can retry a thumbnail or select another genuine photo.
@@ -316,6 +355,7 @@
 				stage.hidden = true;
 				activeImages = [];
 				activeImageIndex = 0;
+				photoControls( [], 0 );
 				touchOrigin = null;
 				shown = '';
 				if ( notice ) {
@@ -354,7 +394,7 @@
 				if ( activeImages.length < 2 || Math.abs( dx ) < 56 || Math.abs( dx ) <= 1.5 * Math.abs( dy ) ) {
 					return;
 				}
-				show( activeImages, ( activeImageIndex + ( dx < 0 ? 1 : -1 ) + activeImages.length ) % activeImages.length, true );
+				navigatePhoto( dx < 0 ? 1 : -1 );
 			}, { passive: true } );
 			stage.addEventListener( 'touchcancel', function () {
 				touchOrigin = null;
@@ -381,6 +421,7 @@
 			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
 				activeImages = [];
 				activeImageIndex = 0;
+				photoControls( [], 0 );
 				touchOrigin = null;
 				stage.removeAttribute( 'src' );
 				stage.alt = '';
@@ -413,11 +454,11 @@
 							return;
 						}
 						event.preventDefault();
-						var next = ( i + ( 'ArrowRight' === event.key ? 1 : -1 ) + set.list.length ) % set.list.length;
-						show( set.list, next, true );
+						var direction = 'ArrowRight' === event.key ? 1 : -1;
+						navigatePhoto( direction );
 						var buttons = all( 'button', thumbs );
-						if ( buttons[ next ] ) {
-							buttons[ next ].focus();
+						if ( buttons[ activeImageIndex ] ) {
+							buttons[ activeImageIndex ].focus();
 						}
 					} );
 					thumbs.appendChild( b );
