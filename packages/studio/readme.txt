@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.2
+Stable tag: 0.23.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.23.3 =
+* New: guarded MCP preview-plugin-install/install-plugin aliases; they delegate to the separately installed, Super Admin-only TFV Nexus Deployer bridge.
+* Deployment bridge enforces ZIP SHA-256, strictly increasing version, explicit preview confirmation, backup and post-install network-active checks.
+* Staged in PR #67. Do not release until full PHP, Multisite and security integration tests pass.
 
 = 0.23.2 =
 * New (Network Manager): read-only per-site locale diagnostics; language writes now fail with an error instead of reporting success when the effective locale does not change.
