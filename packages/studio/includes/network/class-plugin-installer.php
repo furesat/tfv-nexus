@@ -1,0 +1,376 @@
+<?php
+/**
+ * Checksum-pinned, preview-confirmed self-update for TFV Dynamic Studio.
+ * The updater is bundled inside Studio, not a second WordPress plugin.
+ * @package TFV\Studio
+ */
+namespace TFV\Studio\Network;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Network-only upgrader: confirms and backs up the current Studio before self-replacing. */
+final class Plugin_Installer {
+	const TARGET = 'tfv-dynamic-studio/tfv-dynamic-studio.php';
+	const ZIP_ROOT = 'tfv-dynamic-studio/';
+	const MAX_ZIP_BYTES = 33554432;
+	const MAX_ZIP_ENTRIES = 3000;
+	const TOKEN_TTL = 600;
+	const BACKUP_SUBDIR = 'upgrade-temp-backup/tfv-studio-self-update';
+
+	public static function init() {
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest' ) );
+		add_action( 'wp_abilities_api_categories_init', array( __CLASS__, 'register_category' ) );
+		add_action( 'wp_abilities_api_init', array( __CLASS__, 'register_abilities' ) );
+	}
+
+	public static function permitted() {
+		return is_multisite() && is_super_admin( get_current_user_id() )
+			&& current_user_can( 'manage_network_plugins' )
+			&& current_user_can( 'install_plugins' )
+			&& current_user_can( 'update_plugins' );
+	}
+
+	private static function denied() {
+		return new \WP_Error( 'tfv_deploy_forbidden', 'Network Super Admin with plugin install/update privileges required.', array( 'status' => 403 ) );
+	}
+
+	private static function error( $code, $message, $status = 400 ) {
+		return new \WP_Error( $code, $message, array( 'status' => $status ) );
+	}
+
+	private static function schema( $kind ) {
+		if ( 'preview' === $kind ) {
+			return array(
+				'type' => 'object',
+				'properties' => array(
+					'url' => array( 'type' => 'string' ),
+					'sha256' => array( 'type' => 'string' ),
+					'expected_version' => array( 'type' => 'string' ),
+				),
+				'required' => array( 'url', 'sha256', 'expected_version' ),
+				'additionalProperties' => false,
+			);
+		}
+		return array(
+			'type' => 'object',
+			'properties' => array(
+				'preview_token' => array( 'type' => 'string' ),
+				'confirmation' => array( 'type' => 'string' ),
+				'force' => array( 'type' => 'boolean' ),
+			),
+			'required' => array( 'preview_token', 'confirmation', 'force' ),
+			'additionalProperties' => false,
+		);
+	}
+
+	public static function register_category() {
+		if ( function_exists( 'wp_register_ability_category' ) ) {
+			wp_register_ability_category( 'tfv-nexus-deploy', array( 'label' => 'TFV Nexus Deployment', 'description' => 'Guarded network plugin deployment.' ) );
+		}
+	}
+
+	public static function register_abilities() {
+		if ( ! function_exists( 'wp_register_ability' ) ) {
+			return;
+		}
+		foreach ( array( 'preview' => 'Read and validate a SHA-256-pinned Studio ZIP, issuing an actor-bound confirmation token. No installation.', 'install-plugin' => 'Install the previewed Studio ZIP with force:true, backup, verification, and guarded rollback.' ) as $name => $description ) {
+			wp_register_ability( 'tfv-nexus-deploy/' . $name, array(
+				'label' => 'TFV ' . ( 'preview' === $name ? 'Preview Plugin Install' : 'Install Plugin' ),
+				'description' => $description,
+				'category' => 'tfv-nexus-deploy',
+				'input_schema' => self::schema( $name ),
+				'output_schema' => array( 'type' => 'object', 'additionalProperties' => true ),
+				'permission_callback' => array( __CLASS__, 'permitted' ),
+				'execute_callback' => static function ( $input = array() ) use ( $name ) {
+					return 'preview' === $name ? self::preview( $input ) : self::install( $input );
+				},
+				'meta' => array(
+					'show_in_rest' => true,
+					'annotations' => array( 'readonly' => false, 'destructive' => 'preview' !== $name, 'idempotent' => false ),
+					'mcp' => array( 'public' => true, 'type' => 'tool' ),
+				),
+			) );
+		}
+	}
+
+	public static function register_rest() {
+		foreach ( array( 'preview', 'install-plugin' ) as $name ) {
+			register_rest_route( 'tfv-nexus-deploy/v1', '/' . $name, array(
+				'methods' => 'POST',
+				'permission_callback' => array( __CLASS__, 'permitted' ),
+				'callback' => static function ( $request ) use ( $name ) {
+					$body = $request->get_json_params();
+					return 'preview' === $name ? self::preview( $body ) : self::install( $body );
+				},
+			) );
+		}
+	}
+
+	/** Only the Studio package is replaceable. Never accept arbitrary plugin slugs. */
+	public static function validate_input( $input ) {
+		if ( ! is_array( $input ) || ! isset( $input['url'], $input['sha256'], $input['expected_version'] ) ) {
+			return self::error( 'tfv_deploy_input', 'url, sha256 and expected_version required.' );
+		}
+		$url = $input['url'];
+		$sha = $input['sha256'];
+		$version = $input['expected_version'];
+		if ( ! is_string( $url ) || strlen( $url ) > 2048 || ! is_string( $sha ) || ! preg_match( '/\A[a-f0-9]{64}\z/iD', $sha ) || ! is_string( $version ) || ! preg_match( '/\A[0-9]+\.[0-9]+\.[0-9]+(?:[-.][0-9A-Za-z.-]+)?\z/D', $version ) ) {
+			return self::error( 'tfv_deploy_input', 'Invalid URL, SHA-256 or version.' );
+		}
+		$parts = wp_parse_url( $url );
+		if ( ! is_array( $parts ) || ! isset( $parts['scheme'], $parts['host'] ) || 'https' !== strtolower( $parts['scheme'] ) || isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) ) {
+			return self::error( 'tfv_deploy_url', 'Only credential-free HTTPS URLs without custom ports are supported.' );
+		}
+		$local_host = wp_parse_url( network_home_url(), PHP_URL_HOST );
+		$allowed = array( strtolower( (string) $local_host ), 'github.com', 'raw.githubusercontent.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com' );
+		if ( ! in_array( strtolower( $parts['host'] ), $allowed, true ) ) {
+			return self::error( 'tfv_deploy_host', 'ZIP host is not allowed.' );
+		}
+		return array( 'url' => $url, 'sha256' => strtolower( $sha ), 'expected_version' => $version );
+	}
+
+	private static function current_state() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$plugins = get_plugins();
+		if ( ! isset( $plugins[ self::TARGET ] ) ) {
+			return self::error( 'tfv_deploy_missing', 'Existing Studio plugin not found; refusing arbitrary new installation.', 409 );
+		}
+		if ( ! is_plugin_active_for_network( self::TARGET ) ) {
+			return self::error( 'tfv_deploy_not_network_active', 'Studio is not network-active. Stop and review its activation status.', 409 );
+		}
+		return (string) $plugins[ self::TARGET ]['Version'];
+	}
+
+	/** Download with WordPress safe HTTP SSRF protections, size cap, checksum and ZIP scrutiny. */
+	private static function validated_zip( $input ) {
+		if ( ! class_exists( '\ZipArchive' ) ) {
+			return self::error( 'tfv_deploy_zip_extension', 'PHP \ZipArchive extension required.', 500 );
+		}
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$tmp = wp_tempnam( 'tfv-studio-package.zip' );
+		if ( ! $tmp ) {
+			return self::error( 'tfv_deploy_temp', 'Cannot allocate temporary file.', 500 );
+		}
+		$response = wp_safe_remote_get( $input['url'], array(
+			'timeout' => 60,
+			'redirection' => 3,
+			'stream' => true,
+			'filename' => $tmp,
+			'limit_response_size' => self::MAX_ZIP_BYTES + 1,
+			'reject_unsafe_urls' => true,
+		) );
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			@unlink( $tmp );
+			return self::error( 'tfv_deploy_download', 'The HTTPS ZIP could not be downloaded.', 502 );
+		}
+		$size = filesize( $tmp );
+		if ( false === $size || $size < 100 || $size > self::MAX_ZIP_BYTES ) {
+			@unlink( $tmp );
+			return self::error( 'tfv_deploy_size', 'ZIP size is outside allowed limits.', 400 );
+		}
+		$sha = hash_file( 'sha256', $tmp );
+		if ( ! hash_equals( $input['sha256'], $sha ) ) {
+			@unlink( $tmp );
+			return self::error( 'tfv_deploy_checksum', 'ZIP SHA-256 mismatch; no files changed.', 409 );
+		}
+		$zip = new \ZipArchive();
+		if ( true !== $zip->open( $tmp ) ) {
+			@unlink( $tmp );
+			return self::error( 'tfv_deploy_invalid_zip', 'Not a valid ZIP file.' );
+		}
+		$valid = $zip->numFiles > 0 && $zip->numFiles <= self::MAX_ZIP_ENTRIES;
+		$total_uncompressed = 0;
+		$seen_entries = array();
+		for ( $i = 0; $valid && $i < $zip->numFiles; $i++ ) {
+			$stat = $zip->statIndex( $i );
+			if ( ! is_array( $stat ) || ! isset( $stat['name'], $stat['size'] ) ) {
+				$valid = false;
+				break;
+			}
+			$path = $stat['name'];
+			$canonical = strtolower( $path );
+			if ( isset( $seen_entries[ $canonical ] ) ) {
+				$valid = false;
+				break;
+			}
+			$seen_entries[ $canonical ] = true;
+			$total_uncompressed += $stat['size'];
+			$valid = $total_uncompressed <= 134217728 && strlen( $path ) <= 255 && strpos( $path, "\0" ) === false
+				&& strpos( $path, '\\' ) === false && strpos( $path, self::ZIP_ROOT ) === 0
+				&& ! preg_match( '~(?:^|/)\.\.(?:/|$)~', $path )
+				&& ! preg_match( '~(?:^|/)\.(?:/|$)~', $path );
+			// Reject Unix symlinks. WordPress core checks the remaining unzip/copy policy.
+			if ( $zip->getExternalAttributesIndex( $i, $ops, $attributes ) && 3 === $ops ) {
+				$valid = $valid && ( ( ( $attributes >> 16 ) & 0xF000 ) !== 0xA000 );
+			}
+		}
+		$main = $valid ? $zip->getFromName( self::TARGET ) : false;
+		if ( false === $main || ! preg_match( '/^\s*\*\s*Version:\s*([^\s]+)/mi', $main, $matches ) || $matches[1] !== $input['expected_version'] || ! preg_match( '/define\s*\(\s*[\'\"]TFV_STUDIO_VERSION[\'\"]\s*,\s*[\'\"]' . preg_quote( $input['expected_version'], '/' ) . '[\'\"]\s*\)/', $main ) ) {
+			$valid = false;
+		}
+		$zip->close();
+		if ( ! $valid ) {
+			@unlink( $tmp );
+			return self::error( 'tfv_deploy_package', 'ZIP layout, contents or declared plugin version invalid.' );
+		}
+		return array( 'path' => $tmp, 'size' => $size, 'sha256' => $sha );
+	}
+
+	public static function preview( $input ) {
+		if ( ! self::permitted() ) {
+			return self::denied();
+		}
+		$input = self::validate_input( $input );
+		if ( is_wp_error( $input ) ) {
+			return $input;
+		}
+		$current = self::current_state();
+		if ( is_wp_error( $current ) ) {
+			return $current;
+		}
+		if ( version_compare( $input['expected_version'], $current, '<=' ) ) {
+			return self::error( 'tfv_deploy_version', 'Expected version must be strictly newer than the installed version.', 409 );
+		}
+		$package = self::validated_zip( $input );
+		if ( is_wp_error( $package ) ) {
+			return $package;
+		}
+		@unlink( $package['path'] );
+		$token = bin2hex( random_bytes( 24 ) );
+		$key = 'tfv_nexus_deploy_' . hash( 'sha256', $token );
+		$input['actor'] = get_current_user_id();
+		$input['current_version'] = $current;
+		set_site_transient( $key, $input, self::TOKEN_TTL );
+		return array(
+			'ready' => true,
+			'plugin' => self::TARGET,
+			'current_version' => $current,
+			'expected_version' => $input['expected_version'],
+			'zip_sha256' => $package['sha256'],
+			'zip_bytes' => $package['size'],
+			'network_active' => true,
+			'preview_token' => $token,
+			'confirmation' => 'INSTALL TFV STUDIO ' . $input['expected_version'],
+			'expires_in_seconds' => self::TOKEN_TTL,
+			'note' => 'No installation was performed; complete tests and confirm explicitly.',
+		);
+	}
+
+	/** A sealed ZIP backup is kept outside plugins for emergency manual restoration. */
+	private static function backup_current() {
+		$folder = WP_PLUGIN_DIR . '/tfv-dynamic-studio';
+		$root = WP_CONTENT_DIR . '/' . self::BACKUP_SUBDIR;
+		if ( ! is_dir( $folder ) || ! wp_mkdir_p( $root ) ) {
+			return self::error( 'tfv_deploy_backup_dir', 'Cannot create a private backup directory.', 500 );
+		}
+		@file_put_contents( $root . '/index.php', '<?php // no direct access' );
+		@file_put_contents( $root . '/.htaccess', 'Deny from all' . "\n" );
+		$backup_id = bin2hex( random_bytes( 8 ) );
+		$filename = $root . '/studio-' . $backup_id . '.zip';
+		$zip = new \ZipArchive();
+		if ( true !== $zip->open( $filename, \ZipArchive::CREATE | \ZipArchive::EXCL ) ) {
+			return self::error( 'tfv_deploy_backup_zip', 'Cannot start rollback ZIP.', 500 );
+		}
+		$files = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $folder, \FilesystemIterator::SKIP_DOTS ) );
+		$count = 0;
+		$ok = true;
+		foreach ( $files as $file ) {
+			if ( $file->isLink() || ! $file->isFile() || ++$count > self::MAX_ZIP_ENTRIES ) {
+				$ok = false;
+				break;
+			}
+			$relative = substr( $file->getPathname(), strlen( $folder ) + 1 );
+			if ( ! $zip->addFile( $file->getPathname(), self::ZIP_ROOT . str_replace( DIRECTORY_SEPARATOR, '/', $relative ) ) ) {
+				$ok = false;
+				break;
+			}
+		}
+		$ok = $zip->close() && $ok;
+		if ( ! $ok ) {
+			@unlink( $filename );
+			return self::error( 'tfv_deploy_backup_failed', 'Complete rollback ZIP could not be created.', 500 );
+		}
+		return array( 'id' => $backup_id, 'path' => $filename, 'sha256' => hash_file( 'sha256', $filename ), 'files' => $count );
+	}
+
+	private static function restore_backup( $backup ) {
+		if ( ! is_array( $backup ) || ! is_file( $backup['path'] ) || ! hash_equals( $backup['sha256'], hash_file( 'sha256', $backup['path'] ) ) ) {
+			return false;
+		}
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		if ( ! WP_Filesystem() ) {
+			return false;
+		}
+		global $wp_filesystem;
+		$path = WP_PLUGIN_DIR . '/tfv-dynamic-studio';
+		if ( $wp_filesystem->exists( $path ) && ! $wp_filesystem->delete( $path, true ) ) {
+			return false;
+		}
+		$result = unzip_file( $backup['path'], WP_PLUGIN_DIR );
+		wp_clean_plugins_cache( true );
+		return ! is_wp_error( $result );
+	}
+
+	public static function install( $input ) {
+		if ( ! self::permitted() ) {
+			return self::denied();
+		}
+		if ( ! is_array( $input ) || ! isset( $input['preview_token'], $input['confirmation'], $input['force'] ) || ! is_string( $input['preview_token'] ) || ! preg_match( '/\A[a-f0-9]{48}\z/D', $input['preview_token'] ) || true !== $input['force'] ) {
+			return self::error( 'tfv_deploy_confirmation', 'Valid preview_token, confirmation, and force:true required.' );
+		}
+		$key = 'tfv_nexus_deploy_' . hash( 'sha256', $input['preview_token'] );
+		$plan = get_site_transient( $key );
+		if ( ! is_array( $plan ) || (int) $plan['actor'] !== get_current_user_id() || ! is_string( $input['confirmation'] ) || ! hash_equals( 'INSTALL TFV STUDIO ' . $plan['expected_version'], $input['confirmation'] ) ) {
+			return self::error( 'tfv_deploy_preview_expired', 'Preview is missing, expired, or belongs to another actor.', 409 );
+		}
+		$current = self::current_state();
+		if ( is_wp_error( $current ) || $current !== $plan['current_version'] ) {
+			return self::error( 'tfv_deploy_conflict', 'Installed plugin changed since preview; start again.', 409 );
+		}
+		// Consume token before doing any downloads or writes, preventing replay.
+		delete_site_transient( $key );
+		$package = self::validated_zip( $plan );
+		if ( is_wp_error( $package ) ) {
+			return $package;
+		}
+		$backup = self::backup_current();
+		if ( is_wp_error( $backup ) ) {
+			@unlink( $package['path'] );
+			return $backup;
+		}
+		if ( ! class_exists( '\Plugin_Upgrader' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+		}
+		if ( ! class_exists( '\Automatic_Upgrader_Skin' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader-skins.php';
+		}
+		$upgrader = new \Plugin_Upgrader( new \Automatic_Upgrader_Skin() );
+		$result = $upgrader->install( $package['path'], array( 'overwrite_package' => true ) );
+		@unlink( $package['path'] );
+		wp_clean_plugins_cache( true );
+		$state = self::current_state();
+		if ( is_wp_error( $result ) || true !== $result || is_wp_error( $state ) || $state !== $plan['expected_version'] ) {
+			$restored = self::restore_backup( $backup );
+			return self::error( 'tfv_deploy_install_failed', 'Install or post-install verification failed. Rollback ' . ( $restored ? 'completed' : 'NEEDS MANUAL RECOVERY' ) . '. Backup ID ' . $backup['id'] . '.', 500 );
+		}
+		return array(
+			'installed' => true,
+			'plugin' => self::TARGET,
+			'version' => $state,
+			'zip_sha256' => $package['sha256'],
+			'network_active' => is_plugin_active_for_network( self::TARGET ),
+			'backup_id' => $backup['id'],
+			'backup_sha256' => $backup['sha256'],
+			'backup_files' => $backup['files'],
+			'note' => 'Verify site health and other sites independently after installation. Backup retained for recovery.',
+		);
+	}
+}
