@@ -45,3 +45,13 @@ Press kit supporting Taycan 4 paint options: https://newsroom.porsche.eu/en/pres
 ## Plugin source / release status
 
 Live TFV Dynamic Studio is network-active at **0.23.0**; Gutenberg **`tfv/config-photo`** is registered. GitHub `main` remains at **0.22.1** while feature **PR #65** contains 0.23.0 and is not merged. The PR's latest checked head showed **no CI workflow runs, commit status checks or reviews**. Align source with the live install only after explicit merge approval and proper tests per `AGENTS.md`.
+
+## 2026-11-15 · Post-merge review, #65
+
+- [PR #65](https://github.com/furesat/tfv-nexus/pull/65) **merged** to `main`, squash commit `1bf9e740dc2f5141454f9beaca05fad82e0242e4`. GitHub `main` now declares Studio **0.23.0**, matching the already installed network-active WordPress plugin. No additional installation attempted.
+- Another agent's existing live changes were preserved, not overwritten: **2** exact photo rules on 911 page 193, **3** on Taycan page 194, **3** on Macan page 195, all native `tfv/config-photo` blocks.
+- **Macan page 195:** corrected the most-specific `macan-gts + rot + int-schwarz-rot` gallery to show both four exterior GTS views (IDs 200/201/203/205) and the interior view (202). Previously this three-code rule showed only the interior. Saved via guarded preview and Gutenberg lint, rollback ID `op20261115105446ksqeaz`.
+- Post-save structural review: 8/8 rules reference existing option codes, no incompatible codes from the same radio step, no duplicate photo IDs; 911/Taycan/Macan preserve 24/23/22 options respectively; all pages stay published.
+- `tfv-studio/audit-editability` returned **100/100**, 16 published pages and no findings.
+- **Verification limit:** Porsche's official Taycan press kit establishes all three colour variants, but does not by itself establish the exact image-ID-to-paint correspondence for media IDs 97/98/99. Do **not** state those file-level matches are independently proven until the actual image files are visually examined. The same caution applies to the individual Macan GTS press images' paint appearance.
+- Real browser screenshot pixel review and interactive click validation are not yet completed in this session; earlier staging/Chromium tests are logged in `docs/HANDOFF.md`, not newly reproduced here.
