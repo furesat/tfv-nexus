@@ -172,6 +172,8 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			stage.events.touchend( { changedTouches: [ { clientX: 100 + dx, clientY: 100 + dy } ] } );
 		},
 		cancelSwipe() { stage.events.touchcancel(); },
+		startTouches( touches ) { stage.events.touchstart( { touches } ); },
+		endTouches( changedTouches ) { stage.events.touchend( { changedTouches } ); },
 		imageError() { stage.events.error(); },
 		clickThumb( index ) {
 			const b = fields[ '[data-tfv-cfg-thumbs]' ].children[ index ];
@@ -694,4 +696,40 @@ test( 'removed gallery buttons cannot restore a photograph from the prior car', 
 	assert.equal( app.image(), 'reference.jpg' );
 	app.button( 'undo' );
 	assert.equal( app.image(), 'carrera-front.jpg' );
+} );
+
+
+test( 'touch gestures track one finger and ignore a different finger ending', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'first.jpg' }, { src: 'second.jpg' },
+		] } ],
+	} );
+	app.startTouches( [ { identifier: 7, clientX: 100, clientY: 100 } ] );
+	app.endTouches( [ { identifier: 9, clientX: 0, clientY: 100 } ] );
+	assert.equal( app.image(), 'first.jpg' );
+	app.endTouches( [ { identifier: 7, clientX: 0, clientY: 100 } ] );
+	assert.equal( app.image(), 'first.jpg' ); // The unrelated touchend cleared the origin.
+	app.startTouches( [ { identifier: 7, clientX: 100, clientY: 100 } ] );
+	app.endTouches( [ { identifier: 7, clientX: 0, clientY: 100 } ] );
+	assert.equal( app.image(), 'second.jpg' );
+} );
+
+test( 'multitouch and empty touchend do not change photo or leave a delayed swipe', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'one.jpg' }, { src: 'two.jpg' },
+		] } ],
+	} );
+	app.startTouches( [ { identifier: 1, clientX: 120, clientY: 80 } ] );
+	app.startTouches( [
+		{ identifier: 1, clientX: 120, clientY: 80 },
+		{ identifier: 2, clientX: 20, clientY: 80 },
+	] );
+	app.endTouches( [ { identifier: 1, clientX: 0, clientY: 80 } ] );
+	assert.equal( app.image(), 'one.jpg' );
+	app.startTouches( [ { identifier: 1, clientX: 120, clientY: 80 } ] );
+	app.endTouches( [] );
+	app.endTouches( [ { identifier: 1, clientX: 0, clientY: 80 } ] );
+	assert.equal( app.image(), 'one.jpg' );
 } );
