@@ -24,5 +24,12 @@ test( 'large preview allows vertical native panning while JS handles horizontal 
 } );
 
 test( 'reduced-motion users do not receive configurator image or thumbnail transitions', () => {
-	assert.ok( css.includes( '@media(prefers-reduced-motion:reduce){.tfv-cfg__image,.tfv-cfg__thumb{transition:none}}' ) );
+	assert.ok( css.includes( '@media(prefers-reduced-motion:reduce){.tfv-cfg__image,.tfv-cfg__thumb,.tfv-cfg__nav{transition:none}}' ) );
+} );
+
+test( 'large gallery navigation has 44px accessible buttons with proper hidden and focus styles', () => {
+	assert.ok( css.includes( '.tfv-cfg__nav{position:absolute;' ) );
+	assert.ok( css.includes( 'width:44px;height:44px;' ) );
+	assert.ok( css.includes( '.tfv-cfg__nav[hidden],.tfv-cfg__counter[hidden]{display:none}' ) );
+	assert.ok( css.includes( '.tfv-cfg__nav:focus-visible{outline:3px solid ' ) );
 } );
