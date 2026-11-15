@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.22.1
+Stable tag: 0.23.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.23.0 =
+* New: Configurator image match block (tfv/config-photo). Editable rules show exact photos for a model + colour + interior combination; uncovered combinations show the standard image with a notice, never another variant's photo. Works with Undo, Reset and share links (#64).
+* Fix: option and photo-rule codes no longer depend on the site language ("Weiß" is always "weiss").
 
 = 0.22.1 =
 * Fix: vehicle configurator no longer keeps invalid selections after a required option is unchecked, or after Undo, Reset and restoring a shared URL (#61, #62).

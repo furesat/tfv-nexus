@@ -688,7 +688,7 @@ final class Components {
 		$title   = self::text( $a, 'summaryTitle' );
 		$title   = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
 		$visual  = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
-		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<div class="tfv-cfg__image tfv-cfg__image--empty"></div>';
+		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<img class="tfv-cfg__image" alt="" hidden>';
 		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption></figure>';
 		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
 		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
@@ -722,6 +722,44 @@ final class Components {
 		return '<fieldset ' . self::wrap( 'tfv-cfg__step tfv-cfg__step--' . $display, array(), array( 'data-tfv-cfg-step' => $multiple ? 'multiple' : 'single' ) + ( self::get( $a, 'imageSource', false ) ? array( 'data-tfv-cfg-images' => '1' ) : array() ) ) . '><legend class="tfv-cfg__step-title">' . $title . ' <span class="tfv-cfg__step-value" data-tfv-cfg-value></span></legend><div class="tfv-cfg__options">' . $content . '</div></fieldset>';
 	}
 
+
+	/**
+	 * Option and photo-rule code: a slug that does not depend on the site language
+	 * (sanitize_title() turns "ß" into "s" on en_US but "ss" on de_DE).
+	 *
+	 * @param mixed $value Raw code or label.
+	 * @return string Slug.
+	 */
+	public static function option_code( $value ) {
+		return is_scalar( $value ) ? sanitize_title( str_replace( array( 'ß', 'ẞ' ), 'ss', (string) $value ) ) : '';
+	}
+
+	/**
+	 * A content-editable media rule. Non-visual frontend data is scoped to its
+	 * own configurator; a rule without images or codes can never show a photo.
+	 *
+	 * @param array $a Block attributes.
+	 * @return string Safe inert HTML template.
+	 */
+	public static function render_config_photo( $a ) {
+		$raw   = self::get( $a, 'match', array() );
+		$match = array();
+		foreach ( is_array( $raw ) ? $raw : array() as $code ) {
+			if ( ! is_scalar( $code ) ) {
+				continue;
+			}
+			$code = self::option_code( (string) $code );
+			if ( '' !== $code && ! in_array( $code, $match, true ) ) {
+				$match[] = $code;
+			}
+		}
+		$images = self::config_images( self::get( $a, 'images', array() ), self::text( $a, 'title' ) );
+		if ( ! $match || ! $images ) {
+			return '';
+		}
+		return '<template data-tfv-cfg-photo data-match="' . esc_attr( implode( ' ', $match ) ) . '" data-images="' . esc_attr( wp_json_encode( $images ) ) . '"></template>';
+	}
+
 	/** Configurator option: a real radio button or checkbox with its data. */
 	public static function render_config_option( $a ) {
 		$label = Render::inline( self::get( $a, 'label' ) );
@@ -729,10 +767,10 @@ final class Components {
 		if ( '' === $plain ) {
 			return '';
 		}
-		$code   = sanitize_title( self::get( $a, 'code' ) );
-		$code   = '' !== $code ? $code : sanitize_title( $plain );
+		$code   = self::option_code( (string) self::get( $a, 'code' ) );
+		$code   = '' !== $code ? $code : self::option_code( (string) $plain );
 		$list   = static function ( $value ) {
-			return implode( ' ', array_filter( array_map( 'sanitize_title', is_array( $value ) ? $value : array() ) ) );
+			return implode( ' ', array_filter( array_map( array( __CLASS__, 'option_code' ), is_array( $value ) ? $value : array() ) ) );
 		};
 		$color  = (string) self::get( $a, 'color' );
 		$color  = preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color ) ? $color : '';
