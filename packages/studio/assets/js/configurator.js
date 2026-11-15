@@ -450,6 +450,18 @@
 					pic.src = img.thumb || img.src;
 					pic.alt = '';
 					pic.loading = 'lazy';
+					var triedOriginal = ! img.thumb || img.thumb === img.src;
+					pic.addEventListener( 'error', function () {
+						// A failed thumbnail is not proof that the main vehicle photo is bad.
+						if ( ! triedOriginal ) {
+							triedOriginal = true;
+							pic.src = img.src;
+							return;
+						}
+						pic.removeAttribute( 'src' );
+						b.className += ' tfv-cfg__thumb--placeholder';
+						b.textContent = String( i + 1 );
+					} );
 					b.appendChild( pic );
 					b.addEventListener( 'click', function () {
 						// Ignore queued clicks from removed or known-failed thumbnails.
