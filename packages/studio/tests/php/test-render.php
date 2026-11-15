@@ -135,6 +135,22 @@ T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
 T::contains( 'data-tfv-cfg-prev', $tfv_cfg_html, 'native previous gallery button is rendered' );
 T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is rendered' );
 T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
+$tfv_layout_html = \TFV\Studio\Components::render_configurator( array(
+	'imageFit' => 'contain', 'imageRatio' => '3/2', 'mobileImageRatio' => '4/3',
+), '<p>Editable demo</p>' );
+T::contains( '--tfv-cfg-fit:contain', $tfv_layout_html, 'editor can show full vehicle without cropping' );
+T::contains( '--tfv-cfg-ratio:3/2', $tfv_layout_html, 'editor can choose desktop gallery ratio' );
+T::contains( '--tfv-cfg-mobile-ratio:4/3', $tfv_layout_html, 'editor can choose mobile gallery ratio' );
+$tfv_unsafe_layout_html = \TFV\Studio\Components::render_configurator( array(
+	'imageFit' => 'contain; background:red', 'imageRatio' => '5/100;z-index:99999', 'mobileImageRatio' => '2/1',
+), '<p>Editable demo</p>' );
+T::contains( '--tfv-cfg-fit:cover', $tfv_unsafe_layout_html, 'invalid image fit rejected' );
+T::contains( '--tfv-cfg-ratio:16/9', $tfv_unsafe_layout_html, 'invalid image ratio rejected' );
+T::contains( '--tfv-cfg-mobile-ratio:16/8', $tfv_unsafe_layout_html, 'invalid mobile image ratio rejected' );
+T::lacks( 'z-index:99999', $tfv_unsafe_layout_html, 'unsafe layout CSS is never serialized' );
+T::ok( isset( $tfv_config_type->attributes['imageFit'] ), 'image framing is a Gutenberg attribute' );
+T::ok( isset( $tfv_config_type->attributes['imageRatio'] ), 'desktop image ratio is a Gutenberg attribute' );
+T::ok( isset( $tfv_config_type->attributes['mobileImageRatio'] ), 'mobile image ratio is a Gutenberg attribute' );
 T::contains( 'Previous vehicle photo', $tfv_cfg_html, 'gallery controls are translatable and labelled' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
