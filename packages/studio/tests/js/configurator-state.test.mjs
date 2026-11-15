@@ -831,3 +831,46 @@ test( 'editor-supplied German photo counter appears in gallery status and visual
 	assert.equal( app.imageStatus(), 'Bild 2 von 2: Hinten' );
 	assert.equal( app.galleryCount(), 'Bild 2 von 2' );
 } );
+
+
+test( 'failed photo thumbnail is disabled and ignored by queued click or keyboard event', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'failed-front.jpg' }, { src: 'valid-side.jpg' }, { src: 'valid-rear.jpg' },
+		] } ],
+	} );
+	app.imageError();
+	assert.equal( app.image(), 'valid-side.jpg' );
+	assert.equal( app.photoButtons()[ 0 ].disabled, true );
+	assert.equal( app.photoButtons()[ 1 ].disabled, false );
+	app.clickThumb( 0 );
+	assert.equal( app.image(), 'valid-side.jpg' );
+	assert.equal( app.keyThumb( 0, 'ArrowRight' ), false );
+	assert.equal( app.image(), 'valid-side.jpg' );
+	app.button( 'prev' );
+	assert.equal( app.image(), 'valid-rear.jpg' );
+	assert.equal( app.photoButtons()[ 0 ].disabled, true );
+	app.change( 'gts', true );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'failed-front.jpg' ); // Gallery change resets failures.
+	assert.equal( app.photoButtons()[ 0 ].disabled, false );
+} );
+
+test( 'Home and End navigate first and last healthy photos with focused thumbnails', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg' }, { src: 'side.jpg' }, { src: 'rear.jpg' }, { src: 'cabin.jpg' },
+		] } ],
+	} );
+	assert.equal( app.keyThumb( 0, 'End' ), true );
+	assert.equal( app.image(), 'cabin.jpg' );
+	assert.equal( app.photoButtons()[ 3 ].focused, true );
+	assert.equal( app.keyThumb( 3, 'Home' ), true );
+	assert.equal( app.image(), 'front.jpg' );
+	app.imageError(); // First image failed, second is shown.
+	assert.equal( app.image(), 'side.jpg' );
+	assert.equal( app.keyThumb( 1, 'Home' ), true );
+	assert.equal( app.image(), 'side.jpg' ); // Skip failed front.
+	assert.equal( app.keyThumb( 1, 'End' ), true );
+	assert.equal( app.image(), 'cabin.jpg' );
+} );
