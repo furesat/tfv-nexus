@@ -170,6 +170,15 @@ T::ok( isset( $tfv_config_type->attributes['photoCountText'] ), 'gallery photo c
 T::ok( isset( $tfv_config_type->attributes['retryImageText'] ), 'gallery retry text is a native editable attribute' );
 T::ok( isset( $tfv_config_type->attributes['imageLoadFailedText'] ), 'gallery error text is a native editable attribute' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
+$tfv_rejected_photo = \TFV\Studio\Components::render_configurator( array(
+	'baseImages' => array(
+		array( 'url' => 'javascript:alert(1)', 'alt' => 'Unsafe photo' ),
+		array( 'url' => 'https://example.com/approved-test-asset.jpg', 'alt' => 'Valid photo' ),
+	),
+), '<p>Image safety check</p>' );
+T::lacks( 'javascript:alert', $tfv_rejected_photo, 'disallowed image URL schemes never reach output' );
+T::contains( 'approved-test-asset.jpg', $tfv_rejected_photo, 'a valid URL after the rejected entry remains available' );
+
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
 T::ok( $tfv_config_type && isset( $tfv_config_type->attributes['noPhotoText'] ), 'no-photo override remains a native editable Gutenberg attribute' );
 T::contains( 'Noch kein Konfigurationsbild verfügbar', \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), 'editor-authored no-photo warning persists into PHP render data' );
