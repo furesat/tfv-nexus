@@ -133,3 +133,12 @@ Open:
 - Added configurator-state regression test for forward/back swipe, vertical scrolling, incidental short touches, model switch to fallback and single-photo behavior.
 - **Verification:** Exact branch JavaScript syntax passed V8. Entire current frontend regression suite executed with an isolated V8 mock DOM runner: **14/14 PASS**, 0 failures. This is NOT standalone Node CLI, WordPress PHP, actual Chromium browser, accessibility/real-device or production testing. Previous PR release blockers remain.
 - Commits: **3b9c5a6** (frontend), **ac8c8c1** (regression). **No merge, ZIP install or WordPress content writes.** Site 8 last verified live on **0.23.0**; real mobile QA needed after authorized 0.23.1 rollout.
+
+## 2026-11-15 · Porsche gallery stale-image and keyboard QA (ChatGPT)
+
+- Continued existing **draft PR #66**, exact target plugin **0.23.1** for Porsche Nordzypern **site ID 8**. No other site, live WordPress content or plugin installation changed.
+- Corrected a stale-gallery state: on transition to an unphotographed trim/paint with no fallback, empty the active images, reset photo index/touch origin and clear the stage. A subsequent mobile swipe cannot show the prior car's photographs.
+- Added desktop keyboard support on native thumbnail buttons: ArrowRight/ArrowLeft changes the shown gallery image, updates aria-current and moves focus to the new thumbnail. Other keys remain native/default.
+- Constrained the large preview image to CSS touch-action:pan-y, so vertical page scrolling remains native while the passive swipe handler handles deliberate horizontal photo gestures.
+- Expanded existing no-dependency regression tests. **Exact branch source:** JS syntax parsed by V8 and **19/19** total isolated V8 DOM+CSS mock assertions passed (**16** JS frontend, **3** CSS). This is NOT standalone Node CLI, PHP single+Multisite, MCP, PHPCS, actual mobile Chromium, customer-role editor round trip or screenshot verification. Those full PR #66 release gates remain open.
+- Commits: f5e3454 (gallery logic), d8e98f8 (JS tests), e676951 (mobile touch CSS), 392eba7 (CSS test). PR remains draft; **no merge/deploy**. Do not report 0.23.1 as installed without verified installer receipt and WordPress plugin version.
