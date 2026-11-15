@@ -38,6 +38,7 @@
 		var prevPhoto = root.querySelector( '[data-tfv-cfg-prev]' );
 		var nextPhoto = root.querySelector( '[data-tfv-cfg-next]' );
 		var photoCounter = root.querySelector( '[data-tfv-cfg-counter]' );
+		var retryPhoto = root.querySelector( '[data-tfv-cfg-retry]' );
 		var notice = root.querySelector( '[data-tfv-cfg-notice]' );
 		var imageStatus = root.querySelector( '[data-tfv-cfg-image-status]' );
 		var summary = root.querySelector( '[data-tfv-cfg-summary]' );
@@ -305,6 +306,7 @@
 			stage.src = img.src;
 			stage.alt = img.alt || '';
 			stage.hidden = false;
+			if ( retryPhoto ) { retryPhoto.hidden = true; }
 			photoControls( list, at );
 			// Restore the correct notice after a failed image is retried.
 			if ( notice ) {
@@ -361,6 +363,7 @@
 				activeImages = [];
 				activeImageIndex = 0;
 				photoControls( [], 0 );
+				if ( retryPhoto ) { retryPhoto.hidden = false; }
 				touchOrigin = null;
 				shown = '';
 				if ( notice ) {
@@ -407,6 +410,7 @@
 		}
 
 		function renderImages() {
+			if ( retryPhoto ) { retryPhoto.hidden = true; }
 			var set = images();
 			activeExact = !! set.list.length && set.exact;
 			var signature = JSON.stringify( set.list );
@@ -481,6 +485,18 @@
 				} );
 			}
 			show( set.list, 0 );
+		}
+		if ( retryPhoto ) {
+			retryPhoto.addEventListener( 'click', function () {
+				// A network failure can be transient. Reset only the currently
+				// selected photo mapping, never switch to a different car.
+				if ( ! stage || ! stage.hidden || ! currentGallery.length ) {
+					return;
+				}
+				failedPhotoUrls = {};
+				shown = '';
+				renderImages();
+			} );
 		}
 		function renderState() {
 			var sum = data.basePrice || 0;
