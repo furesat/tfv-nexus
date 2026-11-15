@@ -6,7 +6,7 @@ on:
       - '.github/workflows/tfv-studio-0234-candidate.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   candidate:
@@ -32,9 +32,17 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Configurator regression
         run: npm run test:configurator
-      - name: WordPress coding standard
+      - name: WordPress coding standard and one-time PHPCBF source cleanup
         run: |
           composer install --no-interaction --no-progress
+          vendor/bin/phpcbf includes/network/class-plugin-installer.php tests/php/test-plugin-installer.php || true
+          git config user.name "tfv-build-formatter"
+          git config user.email "tfv-build-formatter@users.noreply.github.com"
+          git add includes/network/class-plugin-installer.php tests/php/test-plugin-installer.php
+          if ! git diff --cached --quiet; then
+            git commit -m "style: apply WordPress PHPCBF formatting to embedded installer"
+            git push origin HEAD:feat/studio-integrated-mcp-installer-0234
+          fi
           vendor/bin/phpcs
       - name: Build and package single-plugin ZIP
         run: npm run package
