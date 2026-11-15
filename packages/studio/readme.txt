@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.3
+Stable tag: 0.23.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,13 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.23.4 =
+* Built-in Multisite plugin installer: preview a SHA-256 pinned Studio ZIP, then install with explicit confirmation and force:true through the TFV Nexus MCP ability or REST endpoint.
+* Only Super Admins with network plugin install/update capabilities may replace the network-active tfv-dynamic-studio plugin. Non-Studio ZIPs, downgrades, repeated tokens and unsafe URLs are blocked.
+* The current Studio plugin is archived before replacement, its installed version and network-active state are verified, and rollback is attempted if checks fail.
+* Replaces the former external Deployer bridge. No additional WordPress plugin is required.
+
 
 = 0.23.3 =
 * New: guarded MCP preview-plugin-install/install-plugin aliases; they delegate to the separately installed, Super Admin-only TFV Nexus Deployer bridge.
