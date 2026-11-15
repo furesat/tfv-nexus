@@ -5,6 +5,7 @@
  *
  * @package TFV\Studio
  */
+
 namespace TFV\Studio\Network;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -202,7 +203,7 @@ final class Plugin_Installer {
 		$local_host = wp_parse_url( network_home_url(), PHP_URL_HOST );
 		$host       = strtolower( $parts['host'] );
 		$path       = isset( $parts['path'] ) ? (string) $parts['path'] : '';
-		$allowed    = ( $host === strtolower( (string) $local_host ) && 0 === strpos( $path, '/wp-content/uploads/' ) )
+		$allowed    = ( 0 === strcasecmp( $host, (string) $local_host ) && 0 === strpos( $path, '/wp-content/uploads/' ) )
 			|| ( 'github.com' === $host && 0 === strpos( $path, '/furesat/tfv-nexus/releases/download/' ) )
 			|| ( 'raw.githubusercontent.com' === $host && 0 === strpos( $path, '/furesat/tfv-nexus/' ) );
 		if ( ! $allowed ) {
@@ -281,10 +282,11 @@ final class Plugin_Installer {
 			wp_delete_file( $tmp );
 			return self::error( 'tfv_deploy_invalid_zip', 'Not a valid ZIP file.' );
 		}
-		$valid              = $zip->count() >= 3 && $zip->count() <= self::MAX_ZIP_ENTRIES;
+		$entry_count        = $zip->count();
+		$valid              = $entry_count >= 3 && $entry_count <= self::MAX_ZIP_ENTRIES;
 		$total_uncompressed = 0;
 		$seen_entries       = array();
-		for ( $i = 0; $valid && $i < $zip->count(); $i++ ) {
+		for ( $i = 0; $valid && $i < $entry_count; $i++ ) {
 			$stat = $zip->statIndex( $i );
 			if ( ! is_array( $stat ) || ! isset( $stat['name'], $stat['size'] ) ) {
 				$valid = false;
@@ -391,11 +393,13 @@ final class Plugin_Installer {
 		if ( ! $real_root || ! $web_root || 0 === strpos( trailingslashit( $real_root ), trailingslashit( $web_root ) ) || ! is_writable( $real_root ) ) {
 			return self::error( 'tfv_deploy_backup_public', 'Backup directory must be outside the webroot and writable.', 500 );
 		}
-		@chmod( $real_root, 0700 );
 		if ( ! \WP_Filesystem() ) {
 			return self::error( 'tfv_deploy_backup_filesystem', 'Filesystem is not writable for safe plugin backup.', 500 );
 		}
 		global $wp_filesystem;
+		if ( ! $wp_filesystem->chmod( $root, 0700 ) ) {
+			return self::error( 'tfv_deploy_backup_chmod', 'Cannot enforce private backup permissions.', 500 );
+		}
 		if ( ! $wp_filesystem->put_contents( $root . '/index.php', '<?php // no direct access', FS_CHMOD_FILE ) || ! $wp_filesystem->put_contents( $root . '/.htaccess', 'Deny from all' . "\n", FS_CHMOD_FILE ) ) {
 			return self::error( 'tfv_deploy_backup_protection', 'Backup directory cannot be protected.', 500 );
 		}
