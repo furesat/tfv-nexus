@@ -119,7 +119,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: 'Image %1$d of %2$d' } } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: 'Image %1$d of %2$d', noPhoto: 'No photo exists for this configuration' } } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
@@ -395,7 +395,7 @@ test( 'photo changes and missing images announce a useful screen reader status',
 	} );
 	assert.equal( app.imageStatus(), 'Image 1 of 1: Porsche Carrera in silver' );
 	app.change( 'gts', true );
-	assert.ok( app.imageStatus().includes( 'Preview' ) );
+	assert.equal( app.imageStatus(), 'No photo exists for this configuration' );
 	app.button( 'undo' );
 	assert.equal( app.imageStatus(), 'Image 1 of 1: Porsche Carrera in silver' );
 } );
@@ -555,4 +555,39 @@ test( 'selected thumbnail scrolls into view without moving document; new gallery
 	assert.equal( app.stripScroll(), 0 ); // Gallery change reveals first thumbnail.
 	app.button( 'undo' );
 	assert.equal( app.stripScroll(), 0 );
+} );
+
+test( 'no mapped photo and no base never claims a standard view is displayed', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [ { src: 'correct.jpg' } ] } ],
+	} );
+	assert.equal( app.notice(), true );
+	app.change( 'gts', true );
+	assert.equal( app.photoHidden(), true );
+	assert.equal( app.image(), '' );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageNotice(), 'No photo exists for this configuration' );
+	assert.equal( app.imageStatus(), 'No photo exists for this configuration' );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'correct.jpg' );
+	assert.equal( app.notice(), true );
+} );
+
+test( 'empty legacy gallery exposes an honest missing-photo notice', () => {
+	const app = fixture( model );
+	assert.equal( app.photoHidden(), true );
+	assert.equal( app.image(), '' );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageNotice(), 'No photo exists for this configuration' );
+	assert.equal( app.imageStatus(), 'No photo exists for this configuration' );
+} );
+
+test( 'a real standard fallback retains illustrative disclaimer', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'reference.jpg' } ],
+		rules: [ { match: [ 'gts', 'red' ], images: [ { src: 'gts.jpg' } ] } ],
+	} );
+	assert.equal( app.image(), 'reference.jpg' );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageNotice(), 'Preview unavailable' );
 } );
