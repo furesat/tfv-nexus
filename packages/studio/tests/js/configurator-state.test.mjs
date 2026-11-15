@@ -123,7 +123,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: 'Image %1$d of %2$d', noPhoto: 'No photo exists for this configuration' } } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded', imageOf: photo.countText || 'Image %1$d of %2$d', noPhoto: 'No photo exists for this configuration' } } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
@@ -818,4 +818,16 @@ test( 'gallery arrows skip a broken photo and hide after only one image is usabl
 	app.imageError(); // Only other.jpg is still healthy.
 	assert.equal( app.image(), 'other.jpg' );
 	assert.equal( app.galleryControlsHidden(), true );
+} );
+
+
+test( 'editor-supplied German photo counter appears in gallery status and visual badge', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		countText: 'Bild %1$d von %2$d',
+		rules: [ { match: [ 'carrera', 'silver' ], images: [ { src: 'vorne.jpg', alt: 'Vorne' }, { src: 'hinten.jpg', alt: 'Hinten' } ] } ],
+	} );
+	assert.equal( app.galleryCount(), 'Bild 1 von 2' );
+	app.button( 'next' );
+	assert.equal( app.imageStatus(), 'Bild 2 von 2: Hinten' );
+	assert.equal( app.galleryCount(), 'Bild 2 von 2' );
 } );
