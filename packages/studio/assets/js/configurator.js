@@ -243,7 +243,7 @@
 			}
 			return { list: data.base || [], exact: ! source.length };
 		}
-		function show( list, at ) {
+		function show( list, at, centerThumbnail ) {
 			var img = list[ at ];
 			if ( ! img || ! stage || 'IMG' !== stage.tagName ) {
 				return;
@@ -262,9 +262,19 @@
 				var count = format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
 				imageStatus.textContent = count + ( img.alt ? ': ' + img.alt : '' );
 			}
-			all( 'button', thumbs ).forEach( function ( b, i ) {
+			var buttons = all( 'button', thumbs );
+			buttons.forEach( function ( b, i ) {
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
 			} );
+			// Keep the selected thumbnail visible in a horizontally scrollable strip.
+			// Scroll only the gallery, never the entire document.
+			if ( centerThumbnail && buttons[ at ] && thumbs && thumbs.scrollTo ) {
+				var trackRect = thumbs.getBoundingClientRect();
+				var itemRect = buttons[ at ].getBoundingClientRect();
+				var left = thumbs.scrollLeft + itemRect.left - trackRect.left +
+					( itemRect.width - trackRect.width ) / 2;
+				thumbs.scrollTo( { left: Math.max( 0, left ), behavior: 'smooth' } );
+			}
 		}
 		// Keep a broken or expired media URL from displaying a broken-image icon.
 		// The visitor can retry a thumbnail or select another genuine photo.
@@ -304,7 +314,7 @@
 				if ( activeImages.length < 2 || Math.abs( dx ) < 56 || Math.abs( dx ) <= 1.5 * Math.abs( dy ) ) {
 					return;
 				}
-				show( activeImages, ( activeImageIndex + ( dx < 0 ? 1 : -1 ) + activeImages.length ) % activeImages.length );
+				show( activeImages, ( activeImageIndex + ( dx < 0 ? 1 : -1 ) + activeImages.length ) % activeImages.length, true );
 			}, { passive: true } );
 			stage.addEventListener( 'touchcancel', function () {
 				touchOrigin = null;
@@ -324,6 +334,7 @@
 			}
 			shown = signature;
 			thumbs.innerHTML = '';
+			thumbs.scrollLeft = 0;
 			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
 				activeImages = [];
 				activeImageIndex = 0;
@@ -348,7 +359,7 @@
 					pic.loading = 'lazy';
 					b.appendChild( pic );
 					b.addEventListener( 'click', function () {
-						show( set.list, i );
+						show( set.list, i, true );
 					} );
 					// Native buttons remain tabbable; arrows move between gallery photos.
 					b.addEventListener( 'keydown', function ( event ) {
@@ -357,7 +368,7 @@
 						}
 						event.preventDefault();
 						var next = ( i + ( 'ArrowRight' === event.key ? 1 : -1 ) + set.list.length ) % set.list.length;
-						show( set.list, next );
+						show( set.list, next, true );
 						var buttons = all( 'button', thumbs );
 						if ( buttons[ next ] ) {
 							buttons[ next ].focus();
