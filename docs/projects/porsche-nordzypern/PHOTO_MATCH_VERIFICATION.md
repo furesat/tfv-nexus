@@ -69,3 +69,24 @@ Live TFV Dynamic Studio is network-active at **0.23.0**; Gutenberg **`tfv/config
 Verification method: retrieve current `IMAGE_MANIFEST.json` mappings `wordpressMediaId → sourceUrl` from the private repository, then follow official Porsche press-kit image links 89/90/91. All three targets exactly match the source URLs (including image ID and content signature), and each link is within the corresponding **labelled colour** section. The original image bytes were **not fetched or visually inspected** in this tool environment; exact URL equality against Porsche's first-party captions nevertheless establishes image-provenance correspondence. WordPress media IDs remain scoped to site 8 and should not be confused with root-site IDs.
 
 Earlier warnings that these **three** Taycan picture/paint mappings were only series-level and needed file-level source verification are superseded by this link-based exact-source verification. Macan GTS individual red image paint remains pending; do not generalize this conclusion to those pictures. Source imagery still requires applicable commercial-use rights.
+
+## Official Macan GTS source-link audit · 2026-11-15
+
+Using Porsche Newsroom's first-party press kit https://newsroom.porsche.com/en/press-kits/the-new-macan-gts.html and the canonical private manifest, compared **exact** thumbnail targets (source ID and `cs` signature):
+
+| Site-8 WP media ID | PorschePictures ID | Official photo link | Provenance supported |
+|---|---|---|---|
+| 201 | `326293` | section *Highlights*, link #2 | Macan GTS. **Paint not separately established** |
+| 202 | `326288` | section *Exterior design*, image link #6 labelled *Macan GTS, Interior* | GTS interior. Specific upholstery not independently established |
+| 203 | `330472` | group *Macan GTS, Nizza, 2026, Carmine Red*, link #19 | **Macan GTS Carmine Red** image directly confirmed |
+| 205 | `326297` | photo library *The new Macan GTS*, link #28 | Macan GTS. **Paint not separately established** |
+
+Media ID **200** (source ID `330492`) and exact *red paint* of IDs **201/205** have not yet been matched to a first-party Carmine Red image link. Existing Gutenberg mapping `macan-gts + rot` currently includes all four exterior photos (200/201/203/205), so **the full four-photo set is still provisional as an exact-colour gallery**. Do not claim a pixel-level colour audit was done. The demonstrably Carmine Red item is **203**. Other pictures may remain as *model-family illustrative views* only after proper labeling.
+
+Update to private `IMAGE_MANIFEST.json`: `verification` metadata attached to 201,202,203,205, encoding first-party source match plus the remaining colour uncertainties. No commercial reuse rights inferred.
+
+## Structural responsive/link audit · 2026-11-15
+
+Scanned raw editable Gutenberg content of all **15 published Porsche pages** plus header template part ID **238**. Compared all on-site URL slugs to the WordPress list of published pages and the canonical homepage: **zero unresolved internal page paths** found. This is a link-target structure check, not a live HTTP click test.
+
+Site-8 mobile CSS includes minimum 44px tap targets for model CTAs and footer navigation and 12px photo-credit text at viewport widths under 600px. All model cards use responsive native column counts. **Actual screenshot pixels / browser layout still could not be accessed in this session**; no claim of visually reviewed mobile UI.
