@@ -132,6 +132,10 @@ $tfv_cfg_html = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
+T::contains( 'data-tfv-cfg-prev', $tfv_cfg_html, 'native previous gallery button is rendered' );
+T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is rendered' );
+T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
+T::contains( 'Previous vehicle photo', $tfv_cfg_html, 'gallery controls are translatable and labelled' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
 $tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
