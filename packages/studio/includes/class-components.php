@@ -685,12 +685,17 @@ final class Components {
 				'none'       => $tx( 'noneText', __( 'None', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: image number, 2: number of images. */
 				'imageOf'    => __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ),
+				'prevImage'  => __( 'Previous vehicle photo', 'tfv-dynamic-studio' ),
+				'nextImage'  => __( 'Next vehicle photo', 'tfv-dynamic-studio' ),
 			),
 		);
 		$title   = self::text( $a, 'summaryTitle' );
 		$title   = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
 		$visual  = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
 		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<img class="tfv-cfg__image" alt="" hidden>';
+		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--prev" data-tfv-cfg-prev aria-label="' . esc_attr( $data['i18n']['prevImage'] ) . '" hidden><span aria-hidden="true">&#8249;</span></button>';
+		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--next" data-tfv-cfg-next aria-label="' . esc_attr( $data['i18n']['nextImage'] ) . '" hidden><span aria-hidden="true">&#8250;</span></button>';
+		$visual .= '<span class="tfv-cfg__counter" data-tfv-cfg-counter aria-hidden="true" hidden></span>';
 		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption><span class="screen-reader-text" data-tfv-cfg-image-status role="status" aria-live="polite" aria-atomic="true"></span></figure>';
 		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
 		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
