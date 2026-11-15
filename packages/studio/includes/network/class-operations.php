@@ -768,7 +768,7 @@ final class Operations {
 						$actual = (string) get_option( 'WPLANG', '' );
 						if ( $expected !== $actual ) {
 							update_option( 'WPLANG', $before['WPLANG'] );
-							return new \\WP_Error(
+							return new \WP_Error(
 								'tfv_nm_locale_not_persisted',
 								'The selected blog locale did not persist. Inspect the site with get-locale-diagnostics; no language assignment was changed.',
 								array( 'status' => 409, 'site_id' => $data['site_id'], 'expected' => $expected, 'observed' => $actual )
@@ -778,7 +778,7 @@ final class Operations {
 						if ( (string) get_option( 'tfv_nm_language', '' ) !== $data['language'] ) {
 							update_option( 'WPLANG', $before['WPLANG'] );
 							update_option( 'tfv_nm_language', $before['tfv_nm_language'] );
-							return new \\WP_Error(
+							return new \WP_Error(
 								'tfv_nm_language_not_persisted',
 								'The site language marker did not persist; the locale update was rolled back where supported.',
 								array( 'status' => 409, 'site_id' => $data['site_id'] )
