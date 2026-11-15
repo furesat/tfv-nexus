@@ -20,13 +20,14 @@ function node() {
 		disabled: false,
 		children: [],
 		appendChild( child ) { this.children.push( child ); },
-		setAttribute() {},
+		setAttribute( name, value ) { this.attrs ||= {}; this.attrs[ name ] = value; },
+		focus() { this.focused = true; },
 		addEventListener( name, fn ) {
 			this.events ||= {};
 			this.events[ name ] = fn;
 		},
 		classList: { toggle() {} },
-		querySelectorAll() { return []; },
+		querySelectorAll( selector ) { return selector === 'button' ? this.children : []; },
 	};
 }
 
@@ -159,6 +160,15 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			stage.events.touchend( { changedTouches: [ { clientX: 100 + dx, clientY: 100 + dy } ] } );
 		},
 		cancelSwipe() { stage.events.touchcancel(); },
+		photoHidden: () => stage.hidden,
+		photoButtons: () => fields[ '[data-tfv-cfg-thumbs]' ].children,
+		keyThumb( index, key ) {
+			let prevented = false;
+			const b = fields[ '[data-tfv-cfg-thumbs]' ].children[ index ];
+			assert.ok( b, 'photo thumbnail exists' );
+			b.events.keydown( { key, preventDefault() { prevented = true; } } );
+			return prevented;
+		},
 	};
 }
 const model = [
@@ -391,4 +401,49 @@ test( 'mobile swipe stays within selected gallery and ignores page scrolling', (
 	assert.equal( app.image(), 'fallback.jpg' );
 	app.swipe( -110 ); // No second photo or cross-model leakage.
 	assert.equal( app.image(), 'fallback.jpg' );
+} );
+
+
+test( 'photo gallery arrow keys switch preview, selected state and keyboard focus', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg', alt: 'Front view' },
+			{ src: 'side.jpg', alt: 'Side view' },
+			{ src: 'interior.jpg', alt: 'Interior view' },
+		] } ],
+	} );
+	assert.equal( app.photoButtons().length, 3 );
+	assert.equal( app.photoButtons()[ 0 ].attrs[ 'aria-current' ], 'true' );
+	assert.equal( app.keyThumb( 0, 'Tab' ), false );
+	assert.equal( app.image(), 'front.jpg' );
+	assert.equal( app.keyThumb( 0, 'ArrowRight' ), true );
+	assert.equal( app.image(), 'side.jpg' );
+	assert.equal( app.photoButtons()[ 1 ].focused, true );
+	assert.equal( app.photoButtons()[ 1 ].attrs[ 'aria-current' ], 'true' );
+	assert.equal( app.photoButtons()[ 0 ].attrs[ 'aria-current' ], 'false' );
+	assert.equal( app.keyThumb( 1, 'ArrowLeft' ), true );
+	assert.equal( app.image(), 'front.jpg' );
+	assert.equal( app.keyThumb( 0, 'ArrowLeft' ), true );
+	assert.equal( app.image(), 'interior.jpg' );
+	assert.equal( app.imageStatus(), 'Interior view' );
+} );
+
+test( 'swiping after a gallery becomes unavailable cannot bring back an old variant', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'white-front.jpg' },
+			{ src: 'white-rear.jpg' },
+		] } ],
+	} );
+	app.swipe( -110 );
+	assert.equal( app.image(), 'white-rear.jpg' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), '' );
+	assert.equal( app.photoHidden(), true );
+	app.swipe( -110 );
+	assert.equal( app.image(), '' );
+	assert.equal( app.photoHidden(), true );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'white-front.jpg' );
+	assert.equal( app.photoHidden(), false );
 } );
