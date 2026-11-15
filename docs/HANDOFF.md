@@ -241,3 +241,12 @@ Open:
 - Exact draft PR branch re-fetched and tested in isolated V8. **77/77** passed: 45 frontend configurator, **12** CSS/mobile (including soft native selection), 6 Gutenberg editor, 6 Porsche private media integrity, 8 reference style checks. No errors. This is **not** official Node CLI, PHP single/Multisite, PHPCS, E2E browser, WordPress editor save/roundtrip or real iPhone QA.
 - Static source checks confirm `selectionStyle` Gutenberg attr and sidebar field, strict PHP allowlist `classic|soft`, classic default preserved, PHP render assertions added but **not run**.
 - Site8 template 238 live `core/navigation` no-underline attribute was saved and read-back verified. Rollback ID `op20261115130736vqt3uo`; screenshot/pixel verification pending.
+
+## 2026-11-15 · Site 8 five live Gutenberg fixes and structural audit (ChatGPT)
+
+- Used TFV Network Manager `list-pages`, `get-page`, `get-site` and `get-global-styles` to inspect **Porsche site 8** (16 published pages, `twentytwentyfive`). The network root was not modified.
+- Found missing semantic H1 on pages **4 (home), 5 (modelle), 6 (911), 7 (Taycan)**; used guarded `manage-page` preview/confirm to update first existing native Gutenberg H2 to H1, keeping text/classes. Found WordPress-style underline Tabs on **5,6,9**; changed just their existing `tfv/tabs.variant` to `pills`, an installed Studio 0.23.0-supported editor option.
+- Five live page updates, each response 200 and **full content read-back exactly matched** the proposed isolated block modifications. Rollback backup IDs: page5 `op20261115132702bogrda`, page6 `op20261115132711ompmcu`, page7 `op20261115132718vegtqm`, home4 `op20261115132726hmfiau`, page9 `op20261115132732xio7ga`. Header 238 older no-underline backup `op20261115130736vqt3uo`.
+- Read-only audit confirms all **15 content pages** now each have exactly one H1, no duplicate id attributes in serialized page markup, no internal href to an unknown published slug, and existing home anchor target IDs exist. This is **not an HTTP, pixel or full accessibility validation**.
+- Remaining issues: site 8 `en_US` locale despite German content; legal `Impressum`/`Datenschutz` pages absent on the 16 published-page list, though site is currently `public=0`; real browser visual/mobile QA; commercial photo rights. No speculative locale changes or legal draft publication.
+- See `docs/projects/porsche-nordzypern/SITE8_LIVE_AUDIT_2026-11-15.md` for exact scope, backup IDs and verification. Existing PR #66 Studio 0.23.1 remains **draft/unmerged**; live network plugin **0.23.0**.
