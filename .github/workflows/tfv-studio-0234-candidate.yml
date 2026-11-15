@@ -1,4 +1,5 @@
 name: TFV Studio 0.23.4 candidate ZIP (one PR only)
+# Recheck after removing the last WordPress filesystem warning.
 # Recheck after targeted PHPCS fixes; never deploy from this workflow.
 on:
   push:
