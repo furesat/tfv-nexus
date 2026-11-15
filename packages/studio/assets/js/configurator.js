@@ -259,7 +259,8 @@
 				notice.textContent = activeExact ? '' : t.noImage || '';
 			}
 			if ( imageStatus ) {
-				imageStatus.textContent = img.alt || format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
+				var count = format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
+				imageStatus.textContent = count + ( img.alt ? ': ' + img.alt : '' );
 			}
 			all( 'button', thumbs ).forEach( function ( b, i ) {
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
