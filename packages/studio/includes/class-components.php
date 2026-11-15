@@ -722,6 +722,33 @@ final class Components {
 		return '<fieldset ' . self::wrap( 'tfv-cfg__step tfv-cfg__step--' . $display, array(), array( 'data-tfv-cfg-step' => $multiple ? 'multiple' : 'single' ) + ( self::get( $a, 'imageSource', false ) ? array( 'data-tfv-cfg-images' => '1' ) : array() ) ) . '><legend class="tfv-cfg__step-title">' . $title . ' <span class="tfv-cfg__step-value" data-tfv-cfg-value></span></legend><div class="tfv-cfg__options">' . $content . '</div></fieldset>';
 	}
 
+
+	/**
+	 * A content-editable media rule. Non-visual frontend data is scoped to its
+	 * own configurator; a rule without images or codes can never show a photo.
+	 *
+	 * @param array $a Block attributes.
+	 * @return string Safe inert HTML template.
+	 */
+	public static function render_config_photo( $a ) {
+		$raw   = self::get( $a, 'match', array() );
+		$match = array();
+		foreach ( is_array( $raw ) ? $raw : array() as $code ) {
+			if ( ! is_scalar( $code ) ) {
+				continue;
+			}
+			$code = sanitize_title( (string) $code );
+			if ( '' !== $code && ! in_array( $code, $match, true ) ) {
+				$match[] = $code;
+			}
+		}
+		$images = self::config_images( self::get( $a, 'images', array() ), self::text( $a, 'title' ) );
+		if ( ! $match || ! $images ) {
+			return '';
+		}
+		return '<template data-tfv-cfg-photo data-match="' . esc_attr( implode( ' ', $match ) ) . '" data-images="' . esc_attr( wp_json_encode( $images ) ) . '"></template>';
+	}
+
 	/** Configurator option: a real radio button or checkbox with its data. */
 	public static function render_config_option( $a ) {
 		$label = Render::inline( self::get( $a, 'label' ) );
