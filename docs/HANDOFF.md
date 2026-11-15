@@ -142,3 +142,12 @@ Open:
 - Constrained the large preview image to CSS touch-action:pan-y, so vertical page scrolling remains native while the passive swipe handler handles deliberate horizontal photo gestures.
 - Expanded existing no-dependency regression tests. **Exact branch source:** JS syntax parsed by V8 and **19/19** total isolated V8 DOM+CSS mock assertions passed (**16** JS frontend, **3** CSS). This is NOT standalone Node CLI, PHP single+Multisite, MCP, PHPCS, actual mobile Chromium, customer-role editor round trip or screenshot verification. Those full PR #66 release gates remain open.
 - Commits: f5e3454 (gallery logic), d8e98f8 (JS tests), e676951 (mobile touch CSS), 392eba7 (CSS test). PR remains draft; **no merge/deploy**. Do not report 0.23.1 as installed without verified installer receipt and WordPress plugin version.
+
+## 2026-11-15 · Configurator image network-error recovery (ChatGPT)
+
+- Continued **single existing draft PR #66**, changes in source only, no WordPress writes. The configurator stage now handles the native image `error` event: remove unusable src, hide broken-icon view, clear touch/gallery state and announce a localized load-failure message via the existing status + fallback notice elements.
+- Added `imageLoadFailed` localized frontend text in PHP `render_configurator` i18n, with a PHP render assertion. Existing image provenance, option codes, product trim, CSS selectors, registered blocks and media IDs were unchanged.
+- When the visitor clicks another photo after a failure, the error warning clears on an exact verified photo; a non-exact fallback continues to display the illustrative disclaimer. Undo/Reset and other model selection never resurrect a stale or broken photo.
+- Corrected the frontend mocked DOM's `innerHTML` clearing semantics to make thumbnail-removal tests realistic, and added image-load failure/retry/notice/fallback regressions.
+- **Exact current PR branch V8 checks: 28/28 passed** (frontend mock 19, CSS static mock 3, Gutenberg photo editor mock 6), JS syntax parsed. These isolated tests are not PHP lint, actual PHPUnit/WordPress/Multisite, PHPCS, Chromium or on-device browser QA. They MUST be run before any release/merge/deploy, with the full release checklist already listed above.
+- New source commits for this batch: `3ee36a3`, `03384bc`, `b90acda`, `00577c5`, `3d5584a`, `487ca06`; PR remains **draft** and installation **NOT RUN**. Last independently verified live version remains **0.23.0**.
