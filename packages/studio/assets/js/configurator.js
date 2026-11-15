@@ -323,11 +323,12 @@
 
 		function renderImages() {
 			var set = images();
-			activeExact = set.exact;
+			activeExact = !! set.list.length && set.exact;
 			var signature = JSON.stringify( set.list );
+			var unavailableText = set.list.length ? t.noImage || '' : t.noPhoto || t.noImage || '';
 			if ( notice ) {
-				notice.hidden = set.exact;
-				notice.textContent = t.noImage || '';
+				notice.hidden = activeExact;
+				notice.textContent = activeExact ? '' : unavailableText;
 			}
 			if ( signature === shown ) {
 				return;
@@ -343,7 +344,7 @@
 				stage.alt = '';
 				stage.hidden = true;
 				if ( imageStatus ) {
-					imageStatus.textContent = t.noImage || '';
+					imageStatus.textContent = unavailableText;
 				}
 				return;
 			}
