@@ -698,6 +698,7 @@ final class Components {
 				'retryImage' => $tx( 'retryImageText', __( 'Retry photo', 'tfv-dynamic-studio' ) ),
 			),
 		);
+		$selection = Render::enum( self::get( $a, 'selectionStyle', 'classic' ), array( 'classic', 'soft' ), 'classic' );
 		$title   = self::text( $a, 'summaryTitle' );
 		$title   = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
 		$visual  = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
@@ -718,7 +719,7 @@ final class Components {
 			. '</div></section>';
 		wp_enqueue_script( 'tfv-studio-configurator' );
 		$head = '' !== $model ? '<h2 class="tfv-cfg__model">' . esc_html( $model ) . '</h2>' : '';
-		return '<div ' . self::wrap( 'tfv-cfg', array(
+		return '<div ' . self::wrap( 'soft' === $selection ? 'tfv-cfg tfv-cfg--soft-selection' : 'tfv-cfg', array(
 			'--tfv-cfg-top'          => Render::int( self::get( $a, 'stickyTop', 24 ), 0, 200, 24 ) . 'px',
 			'--tfv-cfg-fit'          => Render::enum( self::get( $a, 'imageFit', 'cover' ), array( 'cover', 'contain' ), 'cover' ),
 			'--tfv-cfg-ratio'        => Render::enum( self::get( $a, 'imageRatio', '16/9' ), array( '16/9', '3/2', '4/3' ), '16/9' ),
