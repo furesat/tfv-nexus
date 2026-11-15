@@ -17,7 +17,7 @@ final class Plugin_Installer {
 	const MAX_ZIP_BYTES = 33554432;
 	const MAX_ZIP_ENTRIES = 3000;
 	const TOKEN_TTL = 600;
-	const BACKUP_SUBDIR = 'upgrade-temp-backup/tfv-studio-self-update';
+	const BACKUP_SUBDIR = 'tfv-studio-self-update';
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_rest' ) );
@@ -124,8 +124,12 @@ final class Plugin_Installer {
 			return self::error( 'tfv_deploy_url', 'Only credential-free HTTPS URLs without custom ports are supported.' );
 		}
 		$local_host = wp_parse_url( network_home_url(), PHP_URL_HOST );
-		$allowed = array( strtolower( (string) $local_host ), 'github.com', 'raw.githubusercontent.com', 'release-assets.githubusercontent.com', 'objects.githubusercontent.com' );
-		if ( ! in_array( strtolower( $parts['host'] ), $allowed, true ) ) {
+		$host = strtolower( $parts['host'] );
+		$path = isset( $parts['path'] ) ? (string) $parts['path'] : '';
+		$allowed = ( $host === strtolower( (string) $local_host ) && 0 === strpos( $path, '/wp-content/uploads/' ) )
+			|| ( 'github.com' === $host && 0 === strpos( $path, '/furesat/tfv-nexus/releases/download/' ) )
+			|| ( 'raw.githubusercontent.com' === $host && 0 === strpos( $path, '/furesat/tfv-nexus/' ) );
+		if ( ! $allowed ) {
 			return self::error( 'tfv_deploy_host', 'ZIP host is not allowed.' );
 		}
 		return array( 'url' => $url, 'sha256' => strtolower( $sha ), 'expected_version' => $version );
@@ -184,7 +188,7 @@ final class Plugin_Installer {
 			@unlink( $tmp );
 			return self::error( 'tfv_deploy_invalid_zip', 'Not a valid ZIP file.' );
 		}
-		$valid = $zip->numFiles > 0 && $zip->numFiles <= self::MAX_ZIP_ENTRIES;
+		$valid = $zip->numFiles >= 3 && $zip->numFiles <= self::MAX_ZIP_ENTRIES;
 		$total_uncompressed = 0;
 		$seen_entries = array();
 		for ( $i = 0; $valid && $i < $zip->numFiles; $i++ ) {
@@ -211,7 +215,13 @@ final class Plugin_Installer {
 			}
 		}
 		$main = $valid ? $zip->getFromName( self::TARGET ) : false;
-		if ( false === $main || ! preg_match( '/^\s*\*\s*Version:\s*([^\s]+)/mi', $main, $matches ) || $matches[1] !== $input['expected_version'] || ! preg_match( '/define\s*\(\s*[\'\"]TFV_STUDIO_VERSION[\'\"]\s*,\s*[\'\"]' . preg_quote( $input['expected_version'], '/' ) . '[\'\"]\s*\)/', $main ) ) {
+		$boot = $valid ? $zip->getFromName( self::ZIP_ROOT . 'includes/class-plugin.php' ) : false;
+		$self = $valid ? $zip->getFromName( self::ZIP_ROOT . 'includes/network/class-plugin-installer.php' ) : false;
+		if ( ! is_string( $main ) || ! is_string( $boot ) || ! is_string( $self )
+			|| false === strpos( $boot, 'Network\\Plugin_Installer::init()' )
+			|| ! preg_match( '/^\s*\*\s*Version:\s*([^\s]+)/mi', $main, $matches )
+			|| $matches[1] !== $input['expected_version']
+			|| ! preg_match( '/define\s*\(\s*[\'\"]TFV_STUDIO_VERSION[\'\"]\s*,\s*[\'\"]' . preg_quote( $input['expected_version'], '/' ) . '[\'\"]\s*\)/', $main ) ) {
 			$valid = false;
 		}
 		$zip->close();
@@ -265,10 +275,16 @@ final class Plugin_Installer {
 	/** A sealed ZIP backup is kept outside plugins for emergency manual restoration. */
 	private static function backup_current() {
 		$folder = WP_PLUGIN_DIR . '/tfv-dynamic-studio';
-		$root = WP_CONTENT_DIR . '/' . self::BACKUP_SUBDIR;
+		$root = trailingslashit( get_temp_dir() ) . self::BACKUP_SUBDIR;
 		if ( ! is_dir( $folder ) || ! wp_mkdir_p( $root ) ) {
 			return self::error( 'tfv_deploy_backup_dir', 'Cannot create a private backup directory.', 500 );
 		}
+		$real_root = realpath( $root );
+		$web_root = realpath( ABSPATH );
+		if ( ! $real_root || ! $web_root || 0 === strpos( trailingslashit( $real_root ), trailingslashit( $web_root ) ) || ! is_writable( $real_root ) ) {
+			return self::error( 'tfv_deploy_backup_public', 'Backup directory must be outside the webroot and writable.', 500 );
+		}
+		@chmod( $real_root, 0700 );
 		@file_put_contents( $root . '/index.php', '<?php // no direct access' );
 		@file_put_contents( $root . '/.htaccess', 'Deny from all' . "\n" );
 		$backup_id = bin2hex( random_bytes( 8 ) );
