@@ -95,6 +95,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		'.tfv-cfg__image': stage,
 		'[data-tfv-cfg-thumbs]': node(),
 		'[data-tfv-cfg-notice]': node(),
+		'[data-tfv-cfg-image-status]': node(),
 		'[data-tfv-cfg-summary]': node(),
 		'[data-tfv-cfg-total]': node(),
 		'[data-tfv-cfg-message]': node(),
@@ -150,7 +151,8 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		fields[ '[data-tfv-cfg-' + action + ']' ].events.click();
 	}
 	return { codes, change, button, url: () => window.location.href, image: () => stage.src,
-		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden };
+		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden,
+		imageStatus: () => fields[ '[data-tfv-cfg-image-status]' ].textContent };
 }
 const model = [
 	{ title: 'Model', options: [
@@ -342,4 +344,21 @@ test( 'when no default image exists, a matching photo can appear then clears on 
 	assert.equal( app.notice(), false );
 	app.button( 'undo' );
 	assert.equal( app.image(), 'car.jpg' );
+} );
+
+
+
+test( 'photo changes and missing images announce a useful screen reader status', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [
+			{ match: [ 'carrera', 'silver' ], images: [
+				{ src: 'carrera.jpg', alt: 'Porsche Carrera in silver' },
+			] },
+		],
+	} );
+	assert.equal( app.imageStatus(), 'Porsche Carrera in silver' );
+	app.change( 'gts', true );
+	assert.ok( app.imageStatus().includes( 'Preview' ) );
+	app.button( 'undo' );
+	assert.equal( app.imageStatus(), 'Porsche Carrera in silver' );
 } );
