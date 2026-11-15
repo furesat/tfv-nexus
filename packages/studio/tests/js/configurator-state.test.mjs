@@ -15,7 +15,8 @@ const source = readFileSync( new URL( '../../assets/js/configurator.js', import.
 function node() {
 	return {
 		textContent: '',
-		innerHTML: '',
+		get innerHTML() { return this._innerHTML || ''; },
+		set innerHTML( value ) { this._innerHTML = value; this.children = []; },
 		hidden: false,
 		disabled: false,
 		children: [],
@@ -107,7 +108,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable' } } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable', imageLoadFailed: 'Image could not be loaded' } } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
@@ -160,6 +161,13 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			stage.events.touchend( { changedTouches: [ { clientX: 100 + dx, clientY: 100 + dy } ] } );
 		},
 		cancelSwipe() { stage.events.touchcancel(); },
+		imageError() { stage.events.error(); },
+		clickThumb( index ) {
+			const b = fields[ '[data-tfv-cfg-thumbs]' ].children[ index ];
+			assert.ok( b, 'photo thumbnail exists' );
+			b.events.click();
+		},
+		imageNotice: () => fields[ '[data-tfv-cfg-notice]' ].textContent,
 		photoHidden: () => stage.hidden,
 		photoButtons: () => fields[ '[data-tfv-cfg-thumbs]' ].children,
 		keyThumb( index, key ) {
@@ -446,4 +454,40 @@ test( 'swiping after a gallery becomes unavailable cannot bring back an old vari
 	app.button( 'undo' );
 	assert.equal( app.image(), 'white-front.jpg' );
 	assert.equal( app.photoHidden(), false );
+} );
+
+
+test( 'broken image shows a localized warning and permits another real photo', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'broken-front.jpg', alt: 'Front photo' },
+			{ src: 'valid-rear.jpg', alt: 'Rear photo' },
+		] } ],
+	} );
+	assert.equal( app.image(), 'broken-front.jpg' );
+	app.imageError();
+	assert.equal( app.image(), '' );
+	assert.equal( app.photoHidden(), true );
+	assert.equal( app.notice(), false );
+	assert.equal( app.imageNotice(), 'Image could not be loaded' );
+	assert.equal( app.imageStatus(), 'Image could not be loaded' );
+	app.swipe( -100 );
+	assert.equal( app.image(), '' );
+	app.clickThumb( 1 );
+	assert.equal( app.image(), 'valid-rear.jpg' );
+	assert.equal( app.photoHidden(), false );
+	assert.equal( app.imageStatus(), 'Rear photo' );
+} );
+
+test( 'a failed single image cannot leak back after other model or Undo', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [ { src: 'broken.jpg' } ] } ],
+	} );
+	app.imageError();
+	assert.equal( app.image(), '' );
+	assert.equal( app.photoHidden(), true );
+	app.change( 'gts', true );
+	assert.equal( app.image(), '' );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'broken.jpg' ); // Retry, never show another trim.
 } );
