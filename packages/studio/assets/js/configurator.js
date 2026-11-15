@@ -245,6 +245,7 @@
 			}
 			stage.src = img.src;
 			stage.alt = img.alt || '';
+			stage.hidden = false;
 			all( 'button', thumbs ).forEach( function ( b, i ) {
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
 			} );
@@ -253,7 +254,7 @@
 			var set = images();
 			var signature = JSON.stringify( set.list );
 			if ( notice ) {
-				notice.hidden = set.exact || ! set.list.length;
+				notice.hidden = set.exact;
 				notice.textContent = t.noImage || '';
 			}
 			if ( signature === shown ) {
@@ -261,6 +262,12 @@
 			}
 			shown = signature;
 			thumbs.innerHTML = '';
+			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
+				stage.removeAttribute( 'src' );
+				stage.alt = '';
+				stage.hidden = true;
+				return;
+			}
 			if ( set.list.length > 1 ) {
 				set.list.forEach( function ( img, i ) {
 					var b = document.createElement( 'button' );
