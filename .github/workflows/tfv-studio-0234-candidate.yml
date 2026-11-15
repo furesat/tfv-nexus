@@ -1,0 +1,66 @@
+name: TFV Studio 0.23.4 candidate ZIP (one PR only)
+# Recheck after removing the last WordPress filesystem warning.
+# Recheck after targeted PHPCS fixes; never deploy from this workflow.
+# Final review: WP_Filesystem replaces the last direct writable-check warning.
+on:
+  push:
+    branches: [feat/studio-integrated-mcp-installer-0234]
+    paths:
+      - '.github/workflows/tfv-studio-0234-candidate.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/feat/studio-integrated-mcp-installer-0234'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: packages/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: zip, mbstring, mysqli
+          tools: composer
+      - name: Verify PHP syntax (all Studio files)
+        run: npm run lint:php
+      - name: Install JS dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Configurator regression
+        run: npm run test:configurator
+      - name: WordPress coding standard and one-time PHPCBF source cleanup
+        run: |
+          composer install --no-interaction --no-progress
+          vendor/bin/phpcbf includes/network/class-plugin-installer.php tests/php/test-plugin-installer.php || true
+          git config user.name "tfv-build-formatter"
+          git config user.email "tfv-build-formatter@users.noreply.github.com"
+          git add includes/network/class-plugin-installer.php tests/php/test-plugin-installer.php
+          if ! git diff --cached --quiet; then
+            git commit -m "style: apply WordPress PHPCBF formatting to embedded installer"
+            git push origin HEAD:feat/studio-integrated-mcp-installer-0234
+          fi
+          vendor/bin/phpcs
+      - name: Build and package single-plugin ZIP
+        run: npm run package
+      - name: Validate complete ZIP and version
+        run: |
+          set -euo pipefail
+          unzip -tqq dist/tfv-dynamic-studio.zip
+          unzip -p dist/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | grep -q '^ \* Version:           0.23.4'
+          unzip -l dist/tfv-dynamic-studio.zip | grep -q 'tfv-dynamic-studio/includes/network/class-plugin-installer.php'
+          ! unzip -l dist/tfv-dynamic-studio.zip | grep -q 'class-installer-bridge.php'
+          sha256sum dist/tfv-dynamic-studio.zip
+      - name: Upload candidate ZIP (NOT cleared for deployment without WordPress integration)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfv-dynamic-studio-0.23.4-candidate
+          path: packages/studio/dist/tfv-dynamic-studio.zip
+          retention-days: 7
+          if-no-files-found: error
