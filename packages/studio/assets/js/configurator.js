@@ -47,6 +47,7 @@
 		var shown = '';
 		var activeImages = [];
 		var activeImageIndex = 0;
+		var failedPhotoUrls = {};
 		var activeExact = true;
 		var touchOrigin = null;
 		var money = null;
@@ -280,6 +281,21 @@
 		// The visitor can retry a thumbnail or select another genuine photo.
 		if ( stage && 'IMG' === stage.tagName ) {
 			stage.addEventListener( 'error', function () {
+				// An unavailable image must not make the whole verified gallery unusable.
+				// Try only photos in this exact active set, never another variant.
+				var bad = activeImages[ activeImageIndex ];
+				if ( bad && bad.src ) {
+					failedPhotoUrls[ bad.src ] = true;
+				}
+				for ( var offset = 1; offset < activeImages.length; offset++ ) {
+					var next = ( activeImageIndex + offset ) % activeImages.length;
+					var candidate = activeImages[ next ];
+					if ( candidate && candidate.src && ! failedPhotoUrls[ candidate.src ] ) {
+						show( activeImages, next, true );
+						return;
+					}
+				}
+				// All views failed (or there was only one): show a readable warning.
 				stage.removeAttribute( 'src' );
 				stage.alt = '';
 				stage.hidden = true;
@@ -334,6 +350,7 @@
 				return;
 			}
 			shown = signature;
+			failedPhotoUrls = {};
 			thumbs.innerHTML = '';
 			thumbs.scrollLeft = 0;
 			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
