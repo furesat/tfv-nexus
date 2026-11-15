@@ -139,6 +139,13 @@ T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is 
 T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
 T::contains( 'data-tfv-cfg-retry', $tfv_cfg_html, 'a retry control exists for failed image networks' );
 T::contains( 'Retry photo', $tfv_cfg_html, 'a translatable gallery retry label is rendered' );
+$tfv_soft_selection_html = \TFV\Studio\Components::render_configurator( array( 'selectionStyle' => 'soft' ), '<p>Soft selection demo</p>' );
+$tfv_classic_selection_html = \TFV\Studio\Components::render_configurator( array(), '<p>Classic selection demo</p>' );
+$tfv_invalid_selection_html = \TFV\Studio\Components::render_configurator( array( 'selectionStyle' => 'soft;outline:0' ), '<p>Reject unsafe selection</p>' );
+T::contains( 'tfv-cfg--soft-selection', $tfv_soft_selection_html, 'editor can choose understated native selection appearance' );
+T::lacks( 'tfv-cfg--soft-selection', $tfv_classic_selection_html, 'existing configurators keep their classic default' );
+T::lacks( 'tfv-cfg--soft-selection', $tfv_invalid_selection_html, 'invalid style values cannot create class or CSS injection' );
+T::ok( isset( $tfv_config_type->attributes['selectionStyle'] ), 'selection appearance is an editable Gutenberg block attribute' );
 $tfv_layout_html = \TFV\Studio\Components::render_configurator( array(
 	'imageFit' => 'contain', 'imageRatio' => '3/2', 'mobileImageRatio' => '4/3',
 ), '<p>Editable demo</p>' );
