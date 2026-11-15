@@ -186,6 +186,7 @@ final class Core {
 			$site_id,
 			static function () {
 				global $wpdb;
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Diagnostics must read the raw stored value, bypassing option filters and caches.
 				$stored = $wpdb->get_var(
 					$wpdb->prepare(
 						"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",

@@ -767,7 +767,7 @@ final class Operations {
 							'WPLANG'          => get_option( 'WPLANG', '' ),
 							'tfv_nm_language' => get_option( 'tfv_nm_language', '' ),
 						);
-						$backup = self::backup( 'configure-language', $data['site_id'], $before );
+						$backup   = self::backup( 'configure-language', $data['site_id'], $before );
 						// update_option() returning false can mean "unchanged" or an error.
 						// Read the effective locale after writing: filters can silently
 						// override an update and previously produced false success logs.
@@ -777,7 +777,13 @@ final class Operations {
 							return new \WP_Error(
 								'tfv_nm_locale_not_persisted',
 								'The effective locale differs from the requested value. Inspect get-locale-diagnostics; a partial database change is possible.',
-								array( 'status' => 409, 'site_id' => $data['site_id'], 'expected' => $expected, 'observed' => $actual, 'backup_id' => $backup )
+								array(
+									'status'    => 409,
+									'site_id'   => $data['site_id'],
+									'expected'  => $expected,
+									'observed'  => $actual,
+									'backup_id' => $backup,
+								)
 							);
 						}
 						update_option( 'tfv_nm_language', $data['language'] );
@@ -785,7 +791,11 @@ final class Operations {
 							return new \WP_Error(
 								'tfv_nm_language_not_persisted',
 								'The language marker did not persist. Inspect the state before requesting a backup rollback.',
-								array( 'status' => 409, 'site_id' => $data['site_id'], 'backup_id' => $backup )
+								array(
+									'status'    => 409,
+									'site_id'   => $data['site_id'],
+									'backup_id' => $backup,
+								)
 							);
 						}
 						return array(

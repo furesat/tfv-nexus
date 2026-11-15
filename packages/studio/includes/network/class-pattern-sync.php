@@ -85,13 +85,15 @@ final class Pattern_Sync {
 			$site_id,
 			static function () {
 				$records = array();
-				foreach ( get_posts( array(
-					'post_type'      => 'wp_block',
-					'post_status'    => array( 'publish', 'draft', 'private' ),
-					'posts_per_page' => 60,
-					'orderby'        => 'ID',
-					'order'          => 'DESC',
-				) ) as $post ) {
+				foreach ( get_posts(
+					array(
+						'post_type'      => 'wp_block',
+						'post_status'    => array( 'publish', 'draft', 'private' ),
+						'posts_per_page' => 60,
+						'orderby'        => 'ID',
+						'order'          => 'DESC',
+					)
+				) as $post ) {
 					$records[] = array(
 						'id'             => (int) $post->ID,
 						'title'          => $post->post_title,
@@ -100,7 +102,10 @@ final class Pattern_Sync {
 						'content_sha256' => hash( 'sha256', $post->post_content ),
 					);
 				}
-				return array( 'site_id' => (int) get_current_blog_id(), 'patterns' => $records );
+				return array(
+					'site_id'  => (int) get_current_blog_id(),
+					'patterns' => $records,
+				);
 			}
 		);
 	}
@@ -129,12 +134,14 @@ final class Pattern_Sync {
 				if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->post_status, array( 'draft', 'publish', 'private' ), true ) ) {
 					return new \WP_Error( 'tfv_nm_pattern_source', 'The source must be a page in the selected blog.', array( 'status' => 404 ) );
 				}
-				if ( get_posts( array(
-					'post_type'      => 'wp_block',
-					'post_status'    => array( 'publish', 'draft', 'private', 'trash' ),
-					'name'           => $slug,
-					'posts_per_page' => 1,
-				) ) ) {
+				if ( get_posts(
+					array(
+						'post_type'      => 'wp_block',
+						'post_status'    => array( 'publish', 'draft', 'private', 'trash' ),
+						'name'           => $slug,
+						'posts_per_page' => 1,
+					)
+				) ) {
 					return new \WP_Error( 'tfv_nm_pattern_exists', 'A synced pattern with this slug already exists on the target blog.', array( 'status' => 409 ) );
 				}
 				$serialized = self::group_from_page( $page->post_content, $class );
@@ -142,13 +149,13 @@ final class Pattern_Sync {
 					return $serialized;
 				}
 				return array(
-					'site_id'       => $site_id,
-					'source_post_id'=> $source_id,
-					'title'         => $title,
-					'slug'          => $slug,
-					'group_class'   => $class,
-					'source_sha256' => hash( 'sha256', $page->post_content ),
-					'content_sha256'=> hash( 'sha256', $serialized ),
+					'site_id'        => $site_id,
+					'source_post_id' => $source_id,
+					'title'          => $title,
+					'slug'           => $slug,
+					'group_class'    => $class,
+					'source_sha256'  => hash( 'sha256', $page->post_content ),
+					'content_sha256' => hash( 'sha256', $serialized ),
 				);
 			}
 		);
@@ -177,16 +184,28 @@ final class Pattern_Sync {
 				if ( hash( 'sha256', $content ) !== $data['content_sha256'] ) {
 					return new \WP_Error( 'tfv_nm_pattern_stale', 'The selected footer block changed since the preview.', array( 'status' => 409 ) );
 				}
-				if ( get_posts( array( 'post_type' => 'wp_block', 'post_status' => array( 'publish', 'draft', 'private', 'trash' ), 'name' => $data['slug'], 'posts_per_page' => 1 ) ) ) {
+				if ( get_posts(
+					array(
+						'post_type'      => 'wp_block',
+						'post_status'    => array( 'publish', 'draft', 'private', 'trash' ),
+						'name'           => $data['slug'],
+						'posts_per_page' => 1,
+					)
+				) ) {
 					return new \WP_Error( 'tfv_nm_pattern_exists', 'The pattern slug is already in use.', array( 'status' => 409 ) );
 				}
-				$id = wp_insert_post( wp_slash( array(
-					'post_type'    => 'wp_block',
-					'post_status'  => 'publish',
-					'post_title'   => $data['title'],
-					'post_name'    => $data['slug'],
-					'post_content' => $content,
-				) ), true );
+				$id = wp_insert_post(
+					wp_slash(
+						array(
+							'post_type'    => 'wp_block',
+							'post_status'  => 'publish',
+							'post_title'   => $data['title'],
+							'post_name'    => $data['slug'],
+							'post_content' => $content,
+						)
+					),
+					true
+				);
 				if ( is_wp_error( $id ) ) {
 					return $id;
 				}
@@ -203,7 +222,12 @@ final class Pattern_Sync {
 					return new \WP_Error(
 						'tfv_nm_pattern_insert_changed',
 						'WordPress modified the new pattern during insertion. Creation was rejected; inspect the pattern and cleanup status before retrying.',
-						array( 'status' => 409, 'site_id' => (int) $data['site_id'], 'pattern_id' => (int) $id, 'moved_to_trash' => (bool) $cleaned )
+						array(
+							'status'         => 409,
+							'site_id'        => (int) $data['site_id'],
+							'pattern_id'     => (int) $id,
+							'moved_to_trash' => (bool) $cleaned,
+						)
 					);
 				}
 				// Record the exact customer-editable version. Rollback must never
@@ -215,8 +239,13 @@ final class Pattern_Sync {
 					'slug'           => $created->post_name,
 					'status'         => $created->post_status,
 				);
-				$backup = Operations::save_backup( 'create-synced-pattern', $data['site_id'], $snapshot );
-				return array( 'site_id' => $data['site_id'], 'pattern_id' => (int) $id, 'pattern_ref' => '<!-- wp:block {"ref":' . (int) $id . '} /-->', 'backup_id' => $backup );
+				$backup   = Operations::save_backup( 'create-synced-pattern', $data['site_id'], $snapshot );
+				return array(
+					'site_id'     => $data['site_id'],
+					'pattern_id'  => (int) $id,
+					'pattern_ref' => '<!-- wp:block {"ref":' . (int) $id . '} /-->',
+					'backup_id'   => $backup,
+				);
 			}
 		);
 	}
@@ -232,7 +261,7 @@ final class Pattern_Sync {
 		return Core::on_site(
 			$site_id,
 			static function () use ( $state ) {
-				$id = isset( $state['created'] ) ? absint( $state['created'] ) : 0;
+				$id   = isset( $state['created'] ) ? absint( $state['created'] ) : 0;
 				$post = $id ? get_post( $id ) : null;
 				if ( ! $post || 'wp_block' !== $post->post_type ) {
 					return new \WP_Error( 'tfv_nm_pattern_missing', 'Only the created synced pattern can be rolled back.', array( 'status' => 409 ) );
@@ -251,12 +280,24 @@ final class Pattern_Sync {
 				global $wpdb;
 				$compact = '%' . $wpdb->esc_like( '"ref":' . $id ) . '%';
 				$spaced  = '%' . $wpdb->esc_like( '"ref": ' . $id ) . '%';
-				$linked  = $wpdb->get_var( $wpdb->prepare(
-					"SELECT ID FROM {$wpdb->posts} WHERE ID <> %d AND post_type IN ('page', 'post', 'wp_template', 'wp_template_part', 'wp_block') AND post_status NOT IN ('trash', 'auto-draft') AND (post_content LIKE %s OR post_content LIKE %s) LIMIT 1",
-					$id, $compact, $spaced
-				) );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Live reference check before rollback; a cached answer could trash a pattern in use.
+				$linked = $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT ID FROM {$wpdb->posts} WHERE ID <> %d AND post_type IN ('page', 'post', 'wp_template', 'wp_template_part', 'wp_block') AND post_status NOT IN ('trash', 'auto-draft') AND (post_content LIKE %s OR post_content LIKE %s) LIMIT 1",
+						$id,
+						$compact,
+						$spaced
+					)
+				);
 				if ( $linked ) {
-					return new \WP_Error( 'tfv_nm_pattern_in_use', 'Pattern is already referenced in another page or pattern. Remove the references before rollback.', array( 'status' => 409, 'linked_post_id' => (int) $linked ) );
+					return new \WP_Error(
+						'tfv_nm_pattern_in_use',
+						'Pattern is already referenced in another page or pattern. Remove the references before rollback.',
+						array(
+							'status'         => 409,
+							'linked_post_id' => (int) $linked,
+						)
+					);
 				}
 				$trashed = wp_trash_post( $id );
 				if ( ! $trashed || is_wp_error( $trashed ) ) {
