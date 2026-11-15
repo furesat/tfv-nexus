@@ -149,6 +149,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			},
 		},
 		Intl,
+		matchMedia: () => ( { matches: !! photo.reducedMotion } ),
 	};
 	runInNewContext( source, { document, window, navigator: {}, Intl, URL } );
 	const codes = () => options.filter( ( option ) => option.control.checked )
@@ -186,6 +187,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		photoButtons: () => fields[ '[data-tfv-cfg-thumbs]' ].children,
 		photoButtonsSnapshot: () => fields[ '[data-tfv-cfg-thumbs]' ].children.slice(),
 		stripScroll: () => fields[ '[data-tfv-cfg-thumbs]' ].scrollLeft,
+		stripScrollBehavior: () => fields[ '[data-tfv-cfg-thumbs]' ].lastScroll?.behavior,
 		keyThumb( index, key ) {
 			let prevented = false;
 			const b = fields[ '[data-tfv-cfg-thumbs]' ].children[ index ];
@@ -753,4 +755,21 @@ test( 'old image-source configurators still show a standard photo if chosen phot
 	app.button( 'undo' );
 	assert.equal( app.image(), 'standard.jpg' );
 	assert.equal( app.notice(), false );
+} );
+
+
+test( 'selected photo navigation respects reduced-motion browser preference', () => {
+	const gallery = [ { src: 'front.jpg' }, { src: 'back.jpg' } ];
+	const reduced = fixture( model, 'https://example.test/config/', {
+		reducedMotion: true,
+		rules: [ { match: [ 'carrera', 'silver' ], images: gallery } ],
+	} );
+	reduced.swipe( -110 );
+	assert.equal( reduced.image(), 'back.jpg' );
+	assert.equal( reduced.stripScrollBehavior(), 'auto' );
+	const animated = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: gallery } ],
+	} );
+	animated.swipe( -110 );
+	assert.equal( animated.stripScrollBehavior(), 'smooth' );
 } );
