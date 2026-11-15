@@ -40,6 +40,8 @@
 - For all Porsche image sources see the private `IMAGE_MANIFEST.json`. Porsche Newsroom photo availability does not grant commercial reuse rights.
 
 ## Verified live mappings · 2026-11-15
+**Evidence caution:** This table records matching rules saved in WordPress, **not** independently verified paint and upholstery for every photo. In particular, among Macan GTS images 200/201/202/203/205, only ID **203** has a recorded manufacturer-source verification specifically for Carmine Red. IDs 201/205 have unverified paint, 202 has unverified upholstery and 200 lacks separate evidence. See [`MEDIA_EVIDENCE_GAPS.md`](./MEDIA_EVIDENCE_GAPS.md). Treat these as pending visual/source checks, not a right to use the images commercially.
+
 
 WordPress **site ID 8**, TFV Studio **0.23.0**, pages 193/194/195. All of the following are saved as editable native `tfv/config-photo` blocks.
 
