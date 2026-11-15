@@ -191,21 +191,51 @@
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=cf9c08fa253e1b25&h=812&id=306738&public=1&w=1440",
           "wordpressMediaId": 97,
           "siteId": 8,
-          "ingestion": "uploaded"
+          "ingestion": "uploaded",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/taycan.html",
+            "sourceImageId": "306738",
+            "color": "oakgreenmetallic",
+            "pressVehiclePlate": "S-GO 216E",
+            "pressKitImageLinkIndex": 89,
+            "verifiedAt": "2026-11-15",
+            "scope": "exact-first-party-thumbnail-url-match; no independent pixel inspection or commercial-license grant"
+          }
         },
         {
           "sourceId": "307642",
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=5a3d5ce8ca43bc74&h=812&id=307642&public=1&w=1440",
           "wordpressMediaId": 98,
           "siteId": 8,
-          "ingestion": "uploaded"
+          "ingestion": "uploaded",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/taycan.html",
+            "sourceImageId": "307642",
+            "color": "frozenbluemetallic",
+            "pressVehiclePlate": "S-GO 217E",
+            "pressKitImageLinkIndex": 90,
+            "verifiedAt": "2026-11-15",
+            "scope": "exact-first-party-thumbnail-url-match; no independent pixel inspection or commercial-license grant"
+          }
         },
         {
           "sourceId": "306771",
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=82ce12c18d8633de&h=812&id=306771&public=1&w=1440",
           "wordpressMediaId": 99,
           "siteId": 8,
-          "ingestion": "uploaded"
+          "ingestion": "uploaded",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/taycan.html",
+            "sourceImageId": "306771",
+            "color": "shadegreenmetallic",
+            "pressVehiclePlate": "S-GO 219E",
+            "pressKitImageLinkIndex": 91,
+            "verifiedAt": "2026-11-15",
+            "scope": "exact-first-party-thumbnail-url-match; no independent pixel inspection or commercial-license grant"
+          }
         },
         {
           "sourceId": "276188",
