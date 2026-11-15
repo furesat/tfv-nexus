@@ -390,7 +390,7 @@ final class Plugin_Installer {
 		}
 		$real_root = realpath( $root );
 		$web_root  = realpath( ABSPATH );
-		if ( ! $real_root || ! $web_root || 0 === strpos( trailingslashit( $real_root ), trailingslashit( $web_root ) ) || ! is_writable( $real_root ) ) {
+		if ( ! $real_root || ! $web_root || 0 === strpos( trailingslashit( $real_root ), trailingslashit( $web_root ) ) ) {
 			return self::error( 'tfv_deploy_backup_public', 'Backup directory must be outside the webroot and writable.', 500 );
 		}
 		if ( ! \WP_Filesystem() ) {
