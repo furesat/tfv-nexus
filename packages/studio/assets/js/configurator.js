@@ -276,6 +276,11 @@
 				photoCounter.hidden = list.length < 2;
 				photoCounter.textContent = list.length ? count : '';
 			}
+			// Thumbnails for failed sources must not invite another broken request
+			// or stay keyboard-tabbable after automatic error recovery.
+			all( 'button', thumbs ).forEach( function ( b, i ) {
+				b.disabled = ! list[ i ] || !! failedPhotoUrls[ list[ i ].src ];
+			} );
 		}
 		function navigatePhoto( direction ) {
 			if ( activeImages.length < 2 || ! stage || stage.hidden ) {
@@ -443,21 +448,32 @@
 					pic.loading = 'lazy';
 					b.appendChild( pic );
 					b.addEventListener( 'click', function () {
-						// Ignore queued clicks from buttons removed on model change.
-						if ( currentGallery === set.list ) {
+						// Ignore queued clicks from removed or known-failed thumbnails.
+						if ( currentGallery === set.list && ! b.disabled ) {
 							show( set.list, i, true );
 						}
 					} );
 					// Native buttons remain tabbable; arrows move between gallery photos.
 					b.addEventListener( 'keydown', function ( event ) {
-						if ( currentGallery !== set.list || ( 'ArrowLeft' !== event.key && 'ArrowRight' !== event.key ) ) {
+						if ( currentGallery !== set.list || b.disabled ||
+							[ 'ArrowLeft', 'ArrowRight', 'Home', 'End' ].indexOf( event.key ) === -1 ) {
 							return;
 						}
 						event.preventDefault();
-						var direction = 'ArrowRight' === event.key ? 1 : -1;
-						navigatePhoto( direction );
+						if ( 'Home' === event.key || 'End' === event.key ) {
+							var at = 'Home' === event.key ? 0 : set.list.length - 1;
+							var step = 'Home' === event.key ? 1 : -1;
+							for ( ; at >= 0 && at < set.list.length; at += step ) {
+								if ( ! failedPhotoUrls[ set.list[ at ].src ] ) {
+									show( set.list, at, true );
+									break;
+								}
+							}
+						} else {
+							navigatePhoto( 'ArrowRight' === event.key ? 1 : -1 );
+						}
 						var buttons = all( 'button', thumbs );
-						if ( buttons[ activeImageIndex ] ) {
+						if ( buttons[ activeImageIndex ] && ! buttons[ activeImageIndex ].disabled ) {
 							buttons[ activeImageIndex ].focus();
 						}
 					} );
