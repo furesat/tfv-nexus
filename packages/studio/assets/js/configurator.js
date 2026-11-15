@@ -46,6 +46,7 @@
 		var lastImageStep = null;
 		var shown = '';
 		var activeImages = [];
+		var currentGallery = [];
 		var activeImageIndex = 0;
 		var failedPhotoUrls = {};
 		var activeExact = true;
@@ -194,6 +195,16 @@
 			}
 			return notes;
 		}
+		function validImages( raw ) {
+			// An editor migration or stale attachment may leave an incomplete
+			// photo. Never pass those entries to the visible gallery or a match.
+			if ( ! Array.isArray( raw ) ) {
+				return [];
+			}
+			return raw.filter( function ( image ) {
+				return image && 'string' === typeof image.src && image.src.trim();
+			} );
+		}
 		function images() {
 			// New opt-in mapping blocks resolve the whole selected configuration,
 			// not just the last colour/interior step. Existing sites without a
@@ -210,8 +221,8 @@
 						return;
 					}
 					try {
-						var matched = JSON.parse( rule.getAttribute( 'data-images' ) || '[]' );
-						if ( Array.isArray( matched ) && matched.length && matched[ 0 ].src ) {
+						var matched = validImages( JSON.parse( rule.getAttribute( 'data-images' ) || '[]' ) );
+						if ( matched.length ) {
 							best = { list: matched, exact: true };
 							weight = required.length;
 						}
@@ -219,7 +230,7 @@
 				} );
 				// Never silently display another variant's photo when mappings
 				// are available but the selected combination is not covered.
-				return best || { list: data.base || [], exact: false };
+				return best || { list: validImages( data.base ), exact: false };
 			}
 			// The step the visitor changed last shows its pictures first.
 			var source = steps.filter( function ( s ) {
@@ -233,16 +244,16 @@
 				} )[ 0 ];
 				if ( pick ) {
 					try {
-						return { list: JSON.parse( pick.getAttribute( 'data-images' ) ), exact: true };
+						return { list: validImages( JSON.parse( pick.getAttribute( 'data-images' ) ) ), exact: true };
 					} catch ( e ) {}
 				}
 				// The visitor just chose something without a picture: never show
 				// a picture of another choice instead, show the standard view.
 				if ( source[ i ] === ( lastImageStep || source[ 0 ] ) ) {
-					return { list: data.base || [], exact: false };
+					return { list: validImages( data.base ), exact: false };
 				}
 			}
-			return { list: data.base || [], exact: ! source.length };
+			return { list: validImages( data.base ), exact: ! source.length };
 		}
 		function show( list, at, centerThumbnail ) {
 			var img = list[ at ];
@@ -350,6 +361,7 @@
 				return;
 			}
 			shown = signature;
+			currentGallery = set.list;
 			failedPhotoUrls = {};
 			thumbs.innerHTML = '';
 			thumbs.scrollLeft = 0;
@@ -377,11 +389,14 @@
 					pic.loading = 'lazy';
 					b.appendChild( pic );
 					b.addEventListener( 'click', function () {
-						show( set.list, i, true );
+						// Ignore queued clicks from buttons removed on model change.
+						if ( currentGallery === set.list ) {
+							show( set.list, i, true );
+						}
 					} );
 					// Native buttons remain tabbable; arrows move between gallery photos.
 					b.addEventListener( 'keydown', function ( event ) {
-						if ( 'ArrowLeft' !== event.key && 'ArrowRight' !== event.key ) {
+						if ( currentGallery !== set.list || ( 'ArrowLeft' !== event.key && 'ArrowRight' !== event.key ) ) {
 							return;
 						}
 						event.preventDefault();
