@@ -13,7 +13,8 @@
     "test:php": "php tests/php/run.php",
     "test:e2e": "node tests/e2e/run.mjs",
     "zip": "node bin/build-zip.mjs",
-    "package": "npm run build && npm run zip"
+    "package": "npm run build && npm run zip",
+    "test:configurator": "node --test tests/js/configurator-state.test.mjs tests/js/configurator-mobile-css.test.mjs tests/js/editor-photo-picker.test.mjs tests/js/porsche-manifest-integrity.test.mjs tests/js/porsche-ui-polish.test.mjs"
   },
   "devDependencies": {
     "@wordpress/scripts": "^31.0.0",

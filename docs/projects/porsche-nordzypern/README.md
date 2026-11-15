@@ -3,7 +3,7 @@
 > **PRIVATE / INTERNAL / AGENT REFERENCE ONLY.**
 > Bu dizin özel GitHub deposundadır. Public WordPress sayfası, müşteri galerisi veya sitemap olarak yayımlanmaz.
 
-- Son canlı site denetimi, düzeltilen bağlantılar ve açık sorunlar: [QA_2026-11-15.md](./QA_2026-11-15.md)
+- Boya/döşeme doğrulaması ve eksik kanıt listesi: [MEDIA_EVIDENCE_GAPS.md](./MEDIA_EVIDENCE_GAPS.md)\n- Son canlı site denetimi, düzeltilen bağlantılar ve açık sorunlar: [QA_2026-11-15.md](./QA_2026-11-15.md)
 
 ## Tek kaynak
 

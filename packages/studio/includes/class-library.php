@@ -318,28 +318,38 @@ final class Library {
 				'supports'       => $wide,
 				'allowed_blocks' => array( 'tfv/config-step', 'tfv/config-photo' ),
 				'attributes'     => array(
-					'model'        => self::s( '', true ),
-					'baseImages'   => self::a(),
-					'showPrices'   => self::b( false ),
-					'basePrice'    => self::n( 0 ),
-					'currency'     => self::s( 'EUR' ),
-					'priceNote'    => self::s( '', true ),
-					'summaryTitle' => self::s( '', true ),
-					'stickyTop'    => self::n( 24 ),
-					'undoText'     => self::s( '', true ),
-					'resetText'    => self::s( '', true ),
-					'shareText'    => self::s( '', true ),
-					'copiedText'   => self::s( '', true ),
-					'totalText'    => self::s( '', true ),
-					'noImageText'  => self::s( '', true ),
+					'model'               => self::s( '', true ),
+					'baseImages'          => self::a(),
+					'showPrices'          => self::b( false ),
+					'basePrice'           => self::n( 0 ),
+					'currency'            => self::s( 'EUR' ),
+					'priceNote'           => self::s( '', true ),
+					'summaryTitle'        => self::s( '', true ),
+					'stickyTop'           => self::n( 24 ),
+					'imageFit'            => self::s( 'cover' ),
+					'selectionStyle'      => self::s( 'classic' ),
+					'imageRatio'          => self::s( '16/9' ),
+					'mobileImageRatio'    => self::s( '16/8' ),
+					'undoText'            => self::s( '', true ),
+					'resetText'           => self::s( '', true ),
+					'shareText'           => self::s( '', true ),
+					'copiedText'          => self::s( '', true ),
+					'totalText'           => self::s( '', true ),
+					'noImageText'         => self::s( '', true ),
+					'noPhotoText'         => self::s( '', true ),
+					'prevImageText'       => self::s( '', true ),
+					'nextImageText'       => self::s( '', true ),
+					'photoCountText'      => self::s( '', true ),
+					'retryImageText'      => self::s( '', true ),
+					'imageLoadFailedText' => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
-					'excludedText' => self::s( '', true ),
+					'excludedText'        => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
-					'addedText'    => self::s( '', true ),
+					'addedText'           => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
-					'removedText'  => self::s( '', true ),
-					'noneText'     => self::s( '', true ),
-					'align'        => self::s( 'wide' ),
+					'removedText'         => self::s( '', true ),
+					'noneText'            => self::s( '', true ),
+					'align'               => self::s( 'wide' ),
 				),
 				'mode'           => 'inner',
 				'template'       => array(
@@ -399,6 +409,52 @@ final class Library {
 							self::f( 'baseImages', 'gallery', __( 'Standard images (shown when the selection has no picture of its own)', 'tfv-dynamic-studio' ) ),
 							self::f( 'summaryTitle', 'text', __( 'Summary heading', 'tfv-dynamic-studio' ) ),
 							self::f(
+								'selectionStyle',
+								'select',
+								__( 'Selection appearance', 'tfv-dynamic-studio' ),
+								self::opts(
+									array(
+										'classic' => __( 'Classic outlined options', 'tfv-dynamic-studio' ),
+										'soft'    => __( 'Soft selections with round markers', 'tfv-dynamic-studio' ),
+									)
+								)
+							),
+							self::f(
+								'imageFit',
+								'select',
+								__( 'Vehicle picture framing', 'tfv-dynamic-studio' ),
+								self::opts(
+									array(
+										'cover'   => __( 'Fill frame (crop if needed)', 'tfv-dynamic-studio' ),
+										'contain' => __( 'Show the entire car (no crop)', 'tfv-dynamic-studio' ),
+									)
+								)
+							),
+							self::f(
+								'imageRatio',
+								'select',
+								__( 'Desktop photo proportions', 'tfv-dynamic-studio' ),
+								self::opts(
+									array(
+										'16/9' => '16:9',
+										'3/2'  => '3:2',
+										'4/3'  => '4:3',
+									)
+								)
+							),
+							self::f(
+								'mobileImageRatio',
+								'select',
+								__( 'Mobile photo proportions', 'tfv-dynamic-studio' ),
+								self::opts(
+									array(
+										'16/8' => '2:1',
+										'16/9' => '16:9',
+										'4/3'  => '4:3',
+									)
+								)
+							),
+							self::f(
 								'stickyTop',
 								'range',
 								__( 'Distance from the top while scrolling (px, e.g. height of a fixed header)', 'tfv-dynamic-studio' ),
@@ -427,6 +483,13 @@ final class Library {
 							self::f( 'copiedText', 'text', __( 'Message after copying the link', 'tfv-dynamic-studio' ) ),
 							self::f( 'totalText', 'text', __( 'Price label', 'tfv-dynamic-studio' ) ),
 							self::f( 'noImageText', 'text', __( 'Notice when there is no matching picture', 'tfv-dynamic-studio' ) ),
+							self::f( 'noPhotoText', 'text', __( 'Notice when no preview photo exists at all', 'tfv-dynamic-studio' ) ),
+							self::f( 'prevImageText', 'text', __( 'Previous photo button (screen reader)', 'tfv-dynamic-studio' ) ),
+							self::f( 'nextImageText', 'text', __( 'Next photo button (screen reader)', 'tfv-dynamic-studio' ) ),
+							/* translators: placeholders are shown literally: %1$d is the current photo number, %2$d the number of photos. */
+							self::f( 'photoCountText', 'text', __( 'Photo counter (%1$d = current, %2$d = total)', 'tfv-dynamic-studio' ) ),
+							self::f( 'retryImageText', 'text', __( 'Photo retry button (after a load failure)', 'tfv-dynamic-studio' ) ),
+							self::f( 'imageLoadFailedText', 'text', __( 'Message when all vehicle photos fail to load', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
 							self::f( 'excludedText', 'text', __( 'Clash note (%s = options)', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
@@ -1673,7 +1736,7 @@ final class Library {
 		$version = TFV_STUDIO_VERSION;
 		wp_register_style( 'tfv-studio-library', TFV_STUDIO_URL . 'assets/css/library.css', array( 'tfv-studio-base' ), $version );
 		wp_register_style( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/css/library-editor.css', array( 'wp-components', 'tfv-studio-library' ), $version );
-		wp_register_script( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/js/library-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-i18n', 'wp-server-side-render' ), $version, true );
+		wp_register_script( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/js/library-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-server-side-render' ), $version, true );
 		wp_register_script(
 			'tfv-studio-ui',
 			TFV_STUDIO_URL . 'assets/js/ui.js',

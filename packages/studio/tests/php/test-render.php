@@ -132,6 +132,64 @@ $tfv_cfg_html = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
+$tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
+T::ok( $tfv_config_type, 'native configurator block is registered before property checks' );
+T::contains( 'data-tfv-cfg-prev', $tfv_cfg_html, 'native previous gallery button is rendered' );
+T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is rendered' );
+T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
+T::contains( 'data-tfv-cfg-retry', $tfv_cfg_html, 'a retry control exists for failed image networks' );
+T::contains( 'Retry photo', $tfv_cfg_html, 'a translatable gallery retry label is rendered' );
+$tfv_soft_selection_html = \TFV\Studio\Components::render_configurator( array( 'selectionStyle' => 'soft' ), '<p>Soft selection demo</p>' );
+$tfv_classic_selection_html = \TFV\Studio\Components::render_configurator( array(), '<p>Classic selection demo</p>' );
+$tfv_invalid_selection_html = \TFV\Studio\Components::render_configurator( array( 'selectionStyle' => 'soft;outline:0' ), '<p>Reject unsafe selection</p>' );
+T::contains( 'tfv-cfg--soft-selection', $tfv_soft_selection_html, 'editor can choose understated native selection appearance' );
+T::lacks( 'tfv-cfg--soft-selection', $tfv_classic_selection_html, 'existing configurators keep their classic default' );
+T::lacks( 'tfv-cfg--soft-selection', $tfv_invalid_selection_html, 'invalid style values cannot create class or CSS injection' );
+T::ok( isset( $tfv_config_type->attributes['selectionStyle'] ), 'selection appearance is an editable Gutenberg block attribute' );
+$tfv_layout_html = \TFV\Studio\Components::render_configurator( array(
+	'imageFit' => 'contain', 'imageRatio' => '3/2', 'mobileImageRatio' => '4/3',
+), '<p>Editable demo</p>' );
+T::contains( '--tfv-cfg-fit:contain', $tfv_layout_html, 'editor can show full vehicle without cropping' );
+T::contains( '--tfv-cfg-ratio:3/2', $tfv_layout_html, 'editor can choose desktop gallery ratio' );
+T::contains( '--tfv-cfg-mobile-ratio:4/3', $tfv_layout_html, 'editor can choose mobile gallery ratio' );
+$tfv_unsafe_layout_html = \TFV\Studio\Components::render_configurator( array(
+	'imageFit' => 'contain; background:red', 'imageRatio' => '5/100;z-index:99999', 'mobileImageRatio' => '2/1',
+), '<p>Editable demo</p>' );
+T::contains( '--tfv-cfg-fit:cover', $tfv_unsafe_layout_html, 'invalid image fit rejected' );
+T::contains( '--tfv-cfg-ratio:16/9', $tfv_unsafe_layout_html, 'invalid image ratio rejected' );
+T::contains( '--tfv-cfg-mobile-ratio:16/8', $tfv_unsafe_layout_html, 'invalid mobile image ratio rejected' );
+T::lacks( 'z-index:99999', $tfv_unsafe_layout_html, 'unsafe layout CSS is never serialized' );
+T::ok( isset( $tfv_config_type->attributes['imageFit'] ), 'image framing is a Gutenberg attribute' );
+T::ok( isset( $tfv_config_type->attributes['imageRatio'] ), 'desktop image ratio is a Gutenberg attribute' );
+T::ok( isset( $tfv_config_type->attributes['mobileImageRatio'] ), 'mobile image ratio is a Gutenberg attribute' );
+T::contains( 'Previous vehicle photo', $tfv_cfg_html, 'gallery controls are translatable and labelled' );
+$tfv_german_gallery = \TFV\Studio\Components::render_configurator( array(
+	'prevImageText' => 'Vorheriges Fahrzeugfoto',
+	'nextImageText' => 'Nächstes Fahrzeugfoto',
+	'photoCountText' => 'Bild %1$d von %2$d',
+), '<p>Galerie</p>' );
+T::contains( 'Vorheriges Fahrzeugfoto', $tfv_german_gallery, 'native gallery previous button is editor-translatable' );
+T::contains( 'Nächstes Fahrzeugfoto', $tfv_german_gallery, 'native gallery next button is editor-translatable' );
+T::contains( 'Bild %1$d von %2$d', $tfv_german_gallery, 'photo counter is editor-translatable' );
+T::ok( isset( $tfv_config_type->attributes['prevImageText'] ), 'gallery previous label is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['nextImageText'] ), 'gallery next label is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['photoCountText'] ), 'gallery photo count is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['retryImageText'] ), 'gallery retry text is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['imageLoadFailedText'] ), 'gallery error text is a native editable attribute' );
+T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
+$tfv_rejected_photo = \TFV\Studio\Components::render_configurator( array(
+	'baseImages' => array(
+		array( 'url' => 'javascript:alert(1)', 'alt' => 'Unsafe photo' ),
+		array( 'url' => 'https://example.com/approved-test-asset.jpg', 'alt' => 'Valid photo' ),
+	),
+), '<p>Image safety check</p>' );
+T::lacks( 'javascript:alert', $tfv_rejected_photo, 'disallowed image URL schemes never reach output' );
+T::contains( 'approved-test-asset.jpg', $tfv_rejected_photo, 'a valid URL after the rejected entry remains available' );
+
+T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
+T::ok( $tfv_config_type && isset( $tfv_config_type->attributes['noPhotoText'] ), 'no-photo override remains a native editable Gutenberg attribute' );
+T::contains( wp_json_encode( 'Noch kein Konfigurationsbild verfügbar' ), html_entity_decode( \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), ENT_QUOTES ), 'editor-authored no-photo warning persists into PHP render data' );
+T::contains( 'Bild konnte nicht geladen werden', \TFV\Studio\Components::render_configurator( array( 'imageLoadFailedText' => 'Bild konnte nicht geladen werden', 'retryImageText' => 'Erneut versuchen' ), '<p>Test</p>' ), 'editor-authored German photo load failure persists to frontend' );
 T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
 T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );
 T::lacks( '__TFV_STEP__', $tfv_cfg_html, 'step name placeholder is replaced' );
@@ -160,6 +218,7 @@ $tfv_photo_html  = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg-photo', $tfv_photo_html, 'native config-photo block is rendered' );
+T::contains( 'data-tfv-cfg-image-status role="status" aria-live="polite"', $tfv_photo_html, 'photo stage announces image changes accessibly' );
 T::contains( 'data-match="carrera-t weiss"', $tfv_photo_html, 'photo rule codes are normalised and deduplicated' );
 T::contains( 'carrera-t-white.jpg', $tfv_photo_html, 'photo rule includes its selected media' );
 T::lacks( '<script', $tfv_photo_html, 'photo rule never injects a script' );

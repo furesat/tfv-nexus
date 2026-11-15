@@ -1,0 +1,150 @@
+/*
+ * REFERENCE ONLY: WordPress editability guard rejected deploying handwritten
+ * CSS. Use NATIVE_STYLE_POLISH.md and the real Gutenberg design controls.
+ * This file is NOT installed on Porsche site 8.
+ *
+ * Porsche Nordzypern - understated frontend interaction polish
+ *
+ * Installation: WordPress Multisite site 8 ONLY -> Appearance -> Editor /
+ * Styles -> Additional CSS (or theme Customizer -> Additional CSS).
+ * Do NOT paste into the network root or Studio's global library.css.
+ * WordPress editor selection handles are intentionally unaffected.
+ *
+ * Safeguard: the stylesheet only styles the PUBLIC .wp-site-blocks tree.
+ * Keyboard focus visibility and semantic radio/checkbox states remain intact.
+ */
+
+/* Remove the recognisable WordPress underline treatment, but keep theme
+ * link colours, cursor and accessible semantic <a> behaviour intact. */
+body .wp-site-blocks a,
+body .wp-site-blocks a:link,
+body .wp-site-blocks a:visited,
+body .wp-site-blocks a:hover,
+body .wp-site-blocks a:active,
+body .wp-site-blocks .wp-block-navigation .wp-block-navigation-item__content,
+body .wp-site-blocks .wp-block-button__link,
+body .wp-site-blocks .wp-element-button {
+	text-decoration: none !important;
+	text-decoration-line: none !important;
+}
+body .wp-site-blocks .wp-block-navigation-item__content,
+body .wp-site-blocks .wp-block-navigation-item__content:hover,
+body .wp-site-blocks .wp-block-navigation-item__content[aria-current="page"] {
+	border-bottom: 0 !important;
+	box-shadow: none;
+}
+body .wp-site-blocks a { transition: color .2s ease, opacity .2s ease; }
+body .wp-site-blocks a:hover { opacity: .84; }
+
+/* Pointer activation should not produce the browser's square focus box.
+ * Actual keyboard focus still has a deliberately rounded, visible style. */
+body .wp-site-blocks :is(a, button, summary, input, select, textarea):focus:not(:focus-visible) {
+	outline: 0;
+}
+body .wp-site-blocks :is(a, button, summary, input, select, textarea):focus-visible {
+	outline: 2px solid var(--tfv-color-accent, currentColor);
+	outline-offset: 3px;
+	border-radius: .6rem;
+}
+body .wp-site-blocks :is(.wp-block-navigation-item__content, .wp-block-button__link, .wp-element-button):focus-visible {
+	border-radius: 999px;
+}
+
+/* Configurator: a selected choice is a quiet surface with a small round
+ * confirmation mark, not the thick squared-off WordPress-looking border. */
+body .wp-site-blocks .tfv-cfg__option {
+	border-radius: .8rem;
+	border-color: transparent;
+	box-shadow: none;
+}
+body .wp-site-blocks .tfv-cfg__option:hover {
+	border-color: transparent;
+	background: color-mix(in srgb, var(--tfv-color-ink, #191919) 5%, transparent);
+}
+body .wp-site-blocks .tfv-cfg__option:is(.is-selected, :has(:checked)) {
+	border-color: transparent;
+	box-shadow: none;
+	background: color-mix(in srgb, var(--tfv-color-ink, #191919) 8%, transparent);
+}
+body .wp-site-blocks .tfv-cfg__option:is(.is-selected, :has(:checked))::after {
+	content: "";
+	position: absolute;
+	width: .43rem;
+	height: .43rem;
+	right: .9rem;
+	top: 50%;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	background: var(--tfv-color-ink, currentColor);
+	pointer-events: none;
+}
+body .wp-site-blocks .tfv-cfg__option:has(:focus-visible) {
+	outline: 2px solid var(--tfv-color-accent, currentColor);
+	outline-offset: 3px;
+	border-radius: .8rem;
+}
+
+/* Colour chips stay circular and selected colour gains just a tiny dot.
+ * No square border is drawn around a selected paint. */
+body .wp-site-blocks .tfv-cfg__step--swatches .tfv-cfg__option {
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	background: transparent;
+}
+body .wp-site-blocks .tfv-cfg__step--swatches .tfv-cfg__option:is(.is-selected, :has(:checked)) {
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	background: transparent;
+}
+body .wp-site-blocks .tfv-cfg__step--swatches .tfv-cfg__option:is(.is-selected, :has(:checked))::after {
+	top: auto;
+	right: 50%;
+	bottom: .23rem;
+	transform: translateX(50%);
+	width: .42rem;
+	height: .42rem;
+	background: var(--tfv-color-surface, #fff);
+	box-shadow: 0 0 0 1px var(--tfv-color-ink, #111);
+}
+
+/* Thumbnails: no black square border around the active vehicle photo. */
+body .wp-site-blocks .tfv-cfg__thumb {
+	position: relative;
+	border: 0;
+	border-radius: .7rem;
+	box-shadow: none;
+}
+body .wp-site-blocks .tfv-cfg__thumb[aria-current="true"] {
+	border: 0;
+	box-shadow: none;
+	opacity: 1;
+}
+body .wp-site-blocks .tfv-cfg__thumb[aria-current="true"]::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: .35rem;
+	transform: translateX(-50%);
+	width: .43rem;
+	height: .43rem;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 0 1px #191919;
+	pointer-events: none;
+}
+body .wp-site-blocks .tfv-cfg__thumb:focus-visible {
+	outline: 2px solid var(--tfv-color-accent, currentColor);
+	outline-offset: 3px;
+	border-radius: .7rem;
+}
+
+/* Keep action controls intentionally smooth and not underlined. */
+body .wp-site-blocks :is(.tfv-cfg__action, .tfv-cfg__retry, .wp-block-button__link, .wp-element-button) {
+	border-radius: 999px;
+	text-decoration: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	body .wp-site-blocks a { transition: none; }
+}

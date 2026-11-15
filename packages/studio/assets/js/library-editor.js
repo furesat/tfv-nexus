@@ -54,6 +54,90 @@
     }
     return h(c.TextControl,{key:key,label:label,value:toValue(value,''),onChange:change});
   }
+  // Keep editor choices consistent with the frontend's locale-independent slugs.
+  function normalizedOptionCode(value) {
+    return String(value || '').replace(/<[^>]*>/g,'')
+      .replace(/[ßẞ]/g,'ss').replace(/ı/g,'i')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+  }
+  // Collect real sibling option codes from the surrounding configurator.
+  // This is an editor-only helper; published block attributes stay unchanged.
+  function photoRuleChoices(select, clientId) {
+    var store = select('core/block-editor');
+    if (!store || !store.getBlockParents || !store.getBlock) return [];
+    var parents = store.getBlockParents(clientId) || [];
+    var root = null;
+    parents.forEach(function(id) {
+      var block = store.getBlock(id);
+      if (block && block.name === 'tfv/configurator') root = block;
+    });
+    if (!root) return [];
+    var steps = root.innerBlocks || (store.getBlocks ? store.getBlocks(root.clientId) : []) || [];
+    var choices = [];
+    steps.forEach(function(step) {
+      if (step.name !== 'tfv/config-step') return;
+      (step.innerBlocks || []).forEach(function(option) {
+        if (option.name !== 'tfv/config-option') return;
+        var code = normalizedOptionCode(option.attributes.code || option.attributes.label);
+        if (!code) return;
+        choices.push({
+          code: code,
+          label: (option.attributes.label || code).replace(/<[^>]*>/g, ''),
+          step: (step.attributes.title || 'Step').replace(/<[^>]*>/g, ''),
+          multiple: !!step.attributes.multiple,
+          stepId: step.clientId
+        });
+      });
+    });
+    return choices;
+  }
+  function photoRulePicker(props) {
+    var available = wp.data && wp.data.useSelect ?
+      wp.data.useSelect(function(select) { return photoRuleChoices(select, props.clientId); }, [props.clientId]) :
+      (wp.data && wp.data.select ? photoRuleChoices(wp.data.select, props.clientId) : []);
+    // Codes typed by hand ("Carrera T", "Weiß") match on the frontend after the same
+    // normalisation, so compare and save them normalised here too.
+    var active = (Array.isArray(props.attributes.match) ? props.attributes.match : []).map(normalizedOptionCode)
+      .filter(function(v,i,a) { return v && a.indexOf(v) === i; });
+    var seen = {};
+    var allCodes = available.map(function(item) { return item.code; });
+    var missing = active.filter(function(code) { return allCodes.indexOf(code) === -1; });
+    var repeated = [];
+    available.forEach(function(item) {
+      if (seen[item.code] && repeated.indexOf(item.code) === -1) repeated.push(item.code);
+      seen[item.code] = true;
+    });
+    var conflicting = available.some(function(item) {
+      return !item.multiple && active.indexOf(item.code) !== -1 &&
+        available.some(function(other) {
+          return other.stepId === item.stepId && other.code !== item.code &&
+            active.indexOf(other.code) !== -1;
+        });
+    });
+    return h(c.PanelBody, {key:'rule-picker',title:'Select matching options',initialOpen:true},
+      h('p',{},'Pick the model, paint and other option codes this photo truly represents.'),
+      available.length ? available.filter(function(item,i) {
+        return available.findIndex(function(v) { return v.code === item.code; }) === i;
+      }).map(function(item) {
+        return h(c.CheckboxControl,{
+          key:item.code,label:item.step+' → '+item.label+' ('+item.code+')',
+          checked:active.indexOf(item.code) !== -1,
+          onChange:function(checked) {
+            props.setAttributes({match:checked ?
+              active.concat(item.code).filter(function(v,i,a) { return a.indexOf(v) === i; }) :
+              active.filter(function(code) { return code !== item.code; })});
+          }
+        });
+      }) : h('p',{},'Add explicit option codes to the configurator steps to use the picker.'),
+      missing.length ? h(c.Notice,{status:'warning',isDismissible:false},
+        'Unknown option codes: '+missing.join(', ')+'. Check the manual code list below.') : null,
+      repeated.length ? h(c.Notice,{status:'warning',isDismissible:false},
+        'Duplicate option codes: '+repeated.join(', ')+'. Each code must identify one option.') : null,
+      conflicting ? h(c.Notice,{status:'warning',isDismissible:false},
+        'This rule selects two mutually exclusive options from the same step.') : null
+    );
+  }
   function blockEdit(name,def) {
     return function (props) {
       var attrs=props.attributes, set=props.setAttributes;
@@ -66,6 +150,7 @@
             });
           }));
       });
+      if (name === 'tfv/config-photo') panels.unshift(photoRulePicker(props));
       var inspector=h(be.InspectorControls,{},panels);
       var body=[];
       if (def.titleAttr) {
