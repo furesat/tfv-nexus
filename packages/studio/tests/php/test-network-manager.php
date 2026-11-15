@@ -101,6 +101,10 @@ $tfv_locale_override = static function () {
 	return 'tr_TR';
 };
 add_filter( 'pre_option_WPLANG', $tfv_locale_override, 10 );
+$tfv_filtered_report = Abilities::run( 'get-locale-diagnostics', array( 'site_id' => $tfv_site ) );
+T::same( 'de_DE', $tfv_filtered_report['stored_wplang'], 'Raw locale report remains source-faithful under pre-option filter' );
+T::same( 'tr_TR', $tfv_filtered_report['effective_wplang'], 'Locale report reveals filtered effective language' );
+T::same( true, $tfv_filtered_report['pre_option_active'], 'Locale report reveals override presence without exposing callback identities' );
 $tfv_locale_preview = Operations::preview(
 	array(
 		'action'  => 'configure-language',
