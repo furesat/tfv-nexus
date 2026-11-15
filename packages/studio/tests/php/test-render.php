@@ -143,6 +143,29 @@ T::contains( 'data-tfv-cfg-images="1"', $tfv_cfg_html, 'image steps are marked' 
 T::ok( wp_script_is( 'tfv-studio-configurator', 'enqueued' ), 'configurator enqueues its script' );
 T::same( '', do_blocks( '<!-- wp:tfv/config-option {"label":""} /-->' ), 'an option without a name renders nothing' );
 
+
+// Variant-matched photos are native Gutenberg blocks, not static code in HTML.
+$tfv_photo_attrs = array(
+	'title'  => '911 Carrera T · Weiß',
+	'match'  => array( 'Carrera T', 'Weiß', 'Carrera T' ),
+	'images' => array( array( 'url' => 'https://example.org/carrera-t-white.jpg', 'alt' => 'Carrera T in white' ) ),
+);
+$tfv_photo_block = '<!-- wp:tfv/config-photo ' . wp_json_encode( $tfv_photo_attrs ) . ' /-->';
+$tfv_photo_html  = do_blocks(
+	'<!-- wp:tfv/configurator {"model":"911 Carrera"} -->'
+	. '<!-- wp:tfv/config-step {"title":"Modell"} -->'
+	. '<!-- wp:tfv/config-option {"label":"Carrera T","code":"carrera-t"} /-->'
+	. '<!-- /wp:tfv/config-step -->'
+	. $tfv_photo_block
+	. '<!-- /wp:tfv/configurator -->'
+);
+T::contains( 'data-tfv-cfg-photo', $tfv_photo_html, 'native config-photo block is rendered' );
+T::contains( 'data-match="carrera-t weiss"', $tfv_photo_html, 'photo rule codes are normalised and deduplicated' );
+T::contains( 'carrera-t-white.jpg', $tfv_photo_html, 'photo rule includes its selected media' );
+T::lacks( '<script', $tfv_photo_html, 'photo rule never injects a script' );
+T::same( '', do_blocks( '<!-- wp:tfv/config-photo {"title":"Empty"} /-->' ), 'incomplete photo rules are inert' );
+
+
 $tfv_hero_html = do_blocks( '<!-- wp:tfv/slider {"heightVh":85,"minHeight":560,"controlsOn":"overlay"} --><!-- wp:tfv/slide --><!-- wp:paragraph --><p>A</p><!-- /wp:paragraph --><!-- /wp:tfv/slide --><!-- wp:tfv/slide --><!-- wp:paragraph --><p>B</p><!-- /wp:paragraph --><!-- /wp:tfv/slide --><!-- /wp:tfv/slider -->' );
 T::contains( 'tfv-slides--overlay', $tfv_hero_html, 'slider controls can sit on the image' );
 T::contains( 'max(560px, 85svh)', $tfv_hero_html, 'slider height can follow the screen height' );
