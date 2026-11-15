@@ -1673,7 +1673,7 @@ final class Library {
 		$version = TFV_STUDIO_VERSION;
 		wp_register_style( 'tfv-studio-library', TFV_STUDIO_URL . 'assets/css/library.css', array( 'tfv-studio-base' ), $version );
 		wp_register_style( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/css/library-editor.css', array( 'wp-components', 'tfv-studio-library' ), $version );
-		wp_register_script( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/js/library-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-i18n', 'wp-server-side-render' ), $version, true );
+		wp_register_script( 'tfv-studio-library-editor', TFV_STUDIO_URL . 'assets/js/library-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-server-side-render' ), $version, true );
 		wp_register_script(
 			'tfv-studio-ui',
 			TFV_STUDIO_URL . 'assets/js/ui.js',
