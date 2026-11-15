@@ -132,6 +132,8 @@ $tfv_cfg_html = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
+$tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
+T::ok( $tfv_config_type, 'native configurator block is registered before property checks' );
 T::contains( 'data-tfv-cfg-prev', $tfv_cfg_html, 'native previous gallery button is rendered' );
 T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is rendered' );
 T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
@@ -166,11 +168,12 @@ T::ok( isset( $tfv_config_type->attributes['prevImageText'] ), 'gallery previous
 T::ok( isset( $tfv_config_type->attributes['nextImageText'] ), 'gallery next label is a native editable attribute' );
 T::ok( isset( $tfv_config_type->attributes['photoCountText'] ), 'gallery photo count is a native editable attribute' );
 T::ok( isset( $tfv_config_type->attributes['retryImageText'] ), 'gallery retry text is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['imageLoadFailedText'] ), 'gallery error text is a native editable attribute' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
-$tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
 T::ok( $tfv_config_type && isset( $tfv_config_type->attributes['noPhotoText'] ), 'no-photo override remains a native editable Gutenberg attribute' );
 T::contains( 'Noch kein Konfigurationsbild verfügbar', \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), 'editor-authored no-photo warning persists into PHP render data' );
+T::contains( 'Bild konnte nicht geladen werden', \TFV\Studio\Components::render_configurator( array( 'imageLoadFailedText' => 'Bild konnte nicht geladen werden', 'retryImageText' => 'Erneut versuchen' ), '<p>Test</p>' ), 'editor-authored German photo load failure persists to frontend' );
 T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
 T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );
 T::lacks( '__TFV_STEP__', $tfv_cfg_html, 'step name placeholder is replaced' );
