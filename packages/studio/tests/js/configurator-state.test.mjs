@@ -102,6 +102,9 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	const fields = {
 		'.tfv-cfg__image': stage,
 		'[data-tfv-cfg-thumbs]': node(),
+		'[data-tfv-cfg-prev]': node(),
+		'[data-tfv-cfg-next]': node(),
+		'[data-tfv-cfg-counter]': node(),
 		'[data-tfv-cfg-notice]': node(),
 		'[data-tfv-cfg-image-status]': node(),
 		'[data-tfv-cfg-summary]': node(),
@@ -169,6 +172,8 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	return { codes, change, button, url: () => window.location.href, image: () => stage.src,
 		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden,
 		imageStatus: () => fields[ '[data-tfv-cfg-image-status]' ].textContent,
+		galleryCount: () => fields[ '[data-tfv-cfg-counter]' ].textContent,
+		galleryControlsHidden: () => fields[ '[data-tfv-cfg-prev]' ].hidden && fields[ '[data-tfv-cfg-next]' ].hidden,
 		swipe( dx, dy = 0 ) {
 			stage.events.touchstart( { touches: [ { clientX: 100, clientY: 100 } ] } );
 			stage.events.touchend( { changedTouches: [ { clientX: 100 + dx, clientY: 100 + dy } ] } );
@@ -772,4 +777,45 @@ test( 'selected photo navigation respects reduced-motion browser preference', ()
 	} );
 	animated.swipe( -110 );
 	assert.equal( animated.stripScrollBehavior(), 'smooth' );
+} );
+
+
+test( 'visible gallery arrows and counter work only when multiple verified photos exist', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg' }, { src: 'rear.jpg' }, { src: 'cabin.jpg' },
+		] } ],
+	} );
+	assert.equal( app.galleryControlsHidden(), false );
+	assert.equal( app.galleryCount(), 'Image 1 of 3' );
+	app.button( 'next' );
+	assert.equal( app.image(), 'rear.jpg' );
+	assert.equal( app.galleryCount(), 'Image 2 of 3' );
+	app.button( 'prev' );
+	assert.equal( app.image(), 'front.jpg' );
+	app.button( 'prev' );
+	assert.equal( app.image(), 'cabin.jpg' );
+	assert.equal( app.galleryCount(), 'Image 3 of 3' );
+	app.change( 'gts', true );
+	assert.equal( app.galleryControlsHidden(), true );
+	assert.equal( app.galleryCount(), '' );
+	app.button( 'next' );
+	assert.equal( app.image(), '' );
+} );
+
+test( 'gallery arrows skip a broken photo and hide after only one image is usable', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'bad.jpg' }, { src: 'good.jpg' }, { src: 'other.jpg' },
+		] } ],
+	} );
+	app.imageError();
+	assert.equal( app.image(), 'good.jpg' );
+	app.button( 'prev' );
+	assert.equal( app.image(), 'other.jpg' );
+	app.button( 'prev' );
+	assert.equal( app.image(), 'good.jpg' );
+	app.imageError(); // Only other.jpg is still healthy.
+	assert.equal( app.image(), 'other.jpg' );
+	assert.equal( app.galleryControlsHidden(), true );
 } );
