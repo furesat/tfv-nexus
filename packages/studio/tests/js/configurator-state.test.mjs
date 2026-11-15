@@ -181,6 +181,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		imageNotice: () => fields[ '[data-tfv-cfg-notice]' ].textContent,
 		photoHidden: () => stage.hidden,
 		photoButtons: () => fields[ '[data-tfv-cfg-thumbs]' ].children,
+		photoButtonsSnapshot: () => fields[ '[data-tfv-cfg-thumbs]' ].children.slice(),
 		stripScroll: () => fields[ '[data-tfv-cfg-thumbs]' ].scrollLeft,
 		keyThumb( index, key ) {
 			let prevented = false;
@@ -643,4 +644,54 @@ test( 'a different model gallery clears failure tracking so original photo can r
 	app.button( 'undo' );
 	assert.equal( app.image(), 'carrera-first.jpg' ); // Original photo may be retried.
 	assert.equal( app.photoButtons()[ 0 ].attrs[ 'aria-current' ], 'true' );
+} );
+
+
+test( 'incomplete photo rule entries are filtered without suppressing a valid exact match', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'fallback.jpg' } ],
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			null, { src: '' }, { alt: 'missing source' },
+			{ src: 'exact-front.jpg', alt: 'Real front' },
+			{ src: 'exact-side.jpg', alt: 'Real side' },
+		] } ],
+	} );
+	assert.equal( app.image(), 'exact-front.jpg' );
+	assert.equal( app.notice(), true );
+	assert.equal( app.photoButtons().length, 2 );
+	app.swipe( -110 );
+	assert.equal( app.image(), 'exact-side.jpg' );
+	assert.equal( app.imageStatus(), 'Image 2 of 2: Real side' );
+} );
+
+test( 'a mapping whose every photo is invalid does not masquerade as a verified image', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'illustrative.jpg' }, { src: '' } ],
+		rules: [
+			{ match: [ 'carrera', 'silver' ], images: [ null, { src: '' } ] },
+		],
+	} );
+	assert.equal( app.image(), 'illustrative.jpg' );
+	assert.equal( app.notice(), false );
+	assert.equal( app.photoButtons().length, 0 );
+} );
+
+test( 'removed gallery buttons cannot restore a photograph from the prior car', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'reference.jpg' } ],
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'carrera-front.jpg' }, { src: 'carrera-back.jpg' },
+		] } ],
+	} );
+	const oldButtons = app.photoButtonsSnapshot();
+	app.change( 'gts', true );
+	assert.equal( app.image(), 'reference.jpg' );
+	oldButtons[ 1 ].events.click();
+	assert.equal( app.image(), 'reference.jpg' );
+	let prevented = false;
+	oldButtons[ 0 ].events.keydown( { key: 'ArrowRight', preventDefault() { prevented = true; } } );
+	assert.equal( prevented, false );
+	assert.equal( app.image(), 'reference.jpg' );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'carrera-front.jpg' );
 } );
