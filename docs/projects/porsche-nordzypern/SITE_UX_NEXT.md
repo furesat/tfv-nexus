@@ -56,3 +56,7 @@ On the Porsche configurator pages **193/194/195**, choose an appropriate image-f
 ## Photo failure recovery and retry (new 0.23.1 candidate)
 
 Broken media links now show a disabled thumbnail rather than an endlessly clickable dead view. Once every link in the selected verified gallery has failed, the visitor sees a **native Retry photo** button in the image stage. Its text and the failure message remain user-editable in the Configurator block as `retryImageText` and `imageLoadFailedText`. Clicking Retry only retries the same verified photo rule; it never substitutes an unrelated trim photo. The blank-image stage also uses an explicit `[hidden]{display:none}` CSS override. Test actual missing HTTP image responses on a staging site before enabling on production.
+
+## Macan exact paint evidence warning
+
+The previously saved Macan red GTS gallery is an existing **WordPress mapping**, not evidence that every listed photograph is the precise chosen paint. The canonical private manifest marks only **ID 203** as a specifically verified Carmine Red photo. Other IDs **200/201/205** require paint verification; **202** requires exact upholstery verification. Before any live relabel or swap, compare actual pixels and option names in site-8 WordPress editor, preserve revisions and document source evidence. See `MEDIA_EVIDENCE_GAPS.md`; do not imply commercial licence.
