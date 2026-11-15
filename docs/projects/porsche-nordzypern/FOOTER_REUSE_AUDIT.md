@@ -51,3 +51,7 @@ Because the current site's true theme footer is hidden via Global Styles and pag
 WordPress documents that **Synced Patterns update everywhere they are used** and can be created via **Create pattern → Synced** in the block editor: https://wordpress.org/documentation/article/reusable-blocks/. This uses Gutenberg rather than custom HTML/CSS.
 
 **Current limitation:** the site-8 Network Manager supports a guarded draft **page** creation but does not expose a site-8-scoped `wp_block` / synced-pattern creator; root-scoped WordPress block tools target **site 1**, and must not be used. Therefore **only the native draft/pilot source** has been created. No shared synced pattern or production footer replacement has been falsely claimed.
+
+## Current implementation boundary
+
+**Site-8 draft page 343 is not a synced pattern yet.** The page is a safe editorial source for the pilot. The connector can create/edit this site's normal pages but cannot safely create a site-8 native `wp_block` from the main-site scoped tools. Conversion via the site-8 Gutenberg editor is still pending. No public page has its copied footer replaced, and the hidden theme-footer CSS remains intact.
