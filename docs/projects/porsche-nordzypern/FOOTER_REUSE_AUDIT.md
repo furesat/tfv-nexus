@@ -55,3 +55,9 @@ WordPress documents that **Synced Patterns update everywhere they are used** and
 ## Current implementation boundary
 
 **Site-8 draft page 343 is not a synced pattern yet.** The page is a safe editorial source for the pilot. The connector can create/edit this site's normal pages but cannot safely create a site-8 native `wp_block` from the main-site scoped tools. Conversion via the site-8 Gutenberg editor is still pending. No public page has its copied footer replaced, and the hidden theme-footer CSS remains intact.
+
+## 15 November: staged automated Synced Pattern lifecycle
+
+- Source in **draft PR #67** (not deployed): guarded, site-scoped `wp_block` creation from one existing `core/group` in a chosen site's native draft page, plus read-only inventory, fingerprinted preview and rollback safety. Target: site8 draft343 `pk-footer`. This can provide one centrally editable shared footer after a separate validated release and a one-page pilot.
+- Site8 draft343 footer Group named `Gemeinsamer Footer | Entwurf` for customer List View. Preview/confirm, exact read-back, rollback `op20261115172930y56luy`; no public page changes.
+- **No claim that a synced pattern has been created yet**, no mass replacement. Full source and release gates: `SYNCED_FOOTER_IMPLEMENTATION.md`.

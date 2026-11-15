@@ -55,6 +55,7 @@ final class Plugin {
 		Abilities::init();
 		Platform::init();
 		Network\Manager::init();
+		Network\Installer_Bridge::init();
 
 		if ( is_admin() ) {
 			Admin\Admin::init();

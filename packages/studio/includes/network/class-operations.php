@@ -55,7 +55,7 @@ final class Operations {
 			return $guard;
 		}
 		$action  = isset( $args['action'] ) ? sanitize_key( $args['action'] ) : '';
-		$allowed = array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'cutover-language', 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' );
+		$allowed = array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'create-synced-pattern', 'cutover-language', 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' );
 		if ( ! in_array( $action, $allowed, true ) ) {
 			return new \WP_Error( 'tfv_nm_unknown_action', 'Unknown preview action.', array( 'status' => 400 ) );
 		}
@@ -582,6 +582,13 @@ final class Operations {
 				}
 				$changes[] = 'Upload ' . $clean['filename'] . ' to the media library of site ' . $clean['site_id'];
 				break;
+			case 'create-synced-pattern':
+				$clean = Pattern_Sync::plan( $payload );
+				if ( is_wp_error( $clean ) ) {
+					return $clean;
+				}
+				$changes[] = 'Create a reusable native Gutenberg wp_block on blog ' . $clean['site_id'] . ' from page ' . $clean['source_post_id'] . ' (class ' . $clean['group_class'] . '). Existing pages are unchanged.';
+				break;
 			case 'manage-page':
 				$clean = Page_Admin::plan( $payload );
 				if ( is_wp_error( $clean ) ) {
@@ -755,16 +762,46 @@ final class Operations {
 				return Core::on_site(
 					$data['site_id'],
 					static function () use ( $data ) {
-						$before = array(
+						$expected = Core::LOCALES[ $data['language'] ];
+						$before   = array(
 							'WPLANG'          => get_option( 'WPLANG', '' ),
 							'tfv_nm_language' => get_option( 'tfv_nm_language', '' ),
 						);
-						$backup = self::backup( 'configure-language', $data['site_id'], $before );
-						update_option( 'WPLANG', Core::LOCALES[ $data['language'] ] );
+						$backup   = self::backup( 'configure-language', $data['site_id'], $before );
+						// update_option() returning false can mean "unchanged" or an error.
+						// Read the effective locale after writing: filters can silently
+						// override an update and previously produced false success logs.
+						update_option( 'WPLANG', $expected );
+						$actual = (string) get_option( 'WPLANG', '' );
+						if ( $expected !== $actual ) {
+							return new \WP_Error(
+								'tfv_nm_locale_not_persisted',
+								'The effective locale differs from the requested value. Inspect get-locale-diagnostics; a partial database change is possible.',
+								array(
+									'status'    => 409,
+									'site_id'   => $data['site_id'],
+									'expected'  => $expected,
+									'observed'  => $actual,
+									'backup_id' => $backup,
+								)
+							);
+						}
 						update_option( 'tfv_nm_language', $data['language'] );
+						if ( (string) get_option( 'tfv_nm_language', '' ) !== $data['language'] ) {
+							return new \WP_Error(
+								'tfv_nm_language_not_persisted',
+								'The language marker did not persist. Inspect the state before requesting a backup rollback.',
+								array(
+									'status'    => 409,
+									'site_id'   => $data['site_id'],
+									'backup_id' => $backup,
+								)
+							);
+						}
 						return array(
 							'site_id'   => $data['site_id'],
 							'language'  => $data['language'],
+							'locale'    => $actual,
 							'backup_id' => $backup,
 						);
 					}
@@ -795,6 +832,8 @@ final class Operations {
 				return Network_Cutover::redirects( $data );
 			case 'sync-site-layout':
 				return Layout_Sync::apply_site( $data );
+			case 'create-synced-pattern':
+				return Pattern_Sync::apply( $data );
 			case 'manage-page':
 				return Page_Admin::apply( $data );
 			case 'cutover-language':
@@ -935,6 +974,9 @@ final class Operations {
 				break;
 			case 'redirect-section':
 				$result = Network_Cutover::restore_redirects( $site_id, $state );
+				break;
+			case 'create-synced-pattern':
+				$result = Pattern_Sync::restore( $site_id, $state );
 				break;
 			case 'manage-page':
 				$result = Page_Admin::restore( $site_id, $state );
