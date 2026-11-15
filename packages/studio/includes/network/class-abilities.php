@@ -119,6 +119,12 @@ final class Abilities {
 				'readonly'    => true,
 				'schema'      => self::input_schema( array( 'site_id' => $site ), array( 'site_id' ) ),
 			),
+			'get-locale-diagnostics'  => array(
+				'description' => 'Read locale settings from one Multisite blog: stored database WPLANG, effective filtered WPLANG, request locale and option-filter activity. Read-only, network admin only.',
+				'cap'         => 'manage_network',
+				'readonly'    => true,
+				'schema'      => self::input_schema( array( 'site_id' => $site ), array( 'site_id' ) ),
+			),
 			'get-network-health'      => array(
 				'description' => 'Read network health, plugin activation and URL conflict inventory.',
 				'cap'         => 'manage_network',
@@ -483,6 +489,8 @@ final class Abilities {
 				return Core::list_sites( isset( $input['page'] ) ? $input['page'] : 1, isset( $input['per_page'] ) ? $input['per_page'] : 25 );
 			case 'get-site':
 				return Core::site_info( $input['site_id'] );
+			case 'get-locale-diagnostics':
+				return Core::locale_diagnostics( (int) $input['site_id'] );
 			case 'get-network-health':
 				return Core::health();
 			case 'list-languages':
