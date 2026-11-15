@@ -332,6 +332,7 @@ final class Library {
 					'copiedText'   => self::s( '', true ),
 					'totalText'    => self::s( '', true ),
 					'noImageText'  => self::s( '', true ),
+					'noPhotoText'  => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
 					'excludedText' => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
@@ -427,6 +428,7 @@ final class Library {
 							self::f( 'copiedText', 'text', __( 'Message after copying the link', 'tfv-dynamic-studio' ) ),
 							self::f( 'totalText', 'text', __( 'Price label', 'tfv-dynamic-studio' ) ),
 							self::f( 'noImageText', 'text', __( 'Notice when there is no matching picture', 'tfv-dynamic-studio' ) ),
+							self::f( 'noPhotoText', 'text', __( 'Notice when no preview photo exists at all', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
 							self::f( 'excludedText', 'text', __( 'Clash note (%s = options)', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
