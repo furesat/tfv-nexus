@@ -36,6 +36,7 @@
 		var stage = root.querySelector( '.tfv-cfg__image' );
 		var thumbs = root.querySelector( '[data-tfv-cfg-thumbs]' );
 		var notice = root.querySelector( '[data-tfv-cfg-notice]' );
+		var imageStatus = root.querySelector( '[data-tfv-cfg-image-status]' );
 		var summary = root.querySelector( '[data-tfv-cfg-summary]' );
 		var total = root.querySelector( '[data-tfv-cfg-total]' );
 		var message = root.querySelector( '[data-tfv-cfg-message]' );
@@ -246,6 +247,9 @@
 			stage.src = img.src;
 			stage.alt = img.alt || '';
 			stage.hidden = false;
+			if ( imageStatus ) {
+				imageStatus.textContent = img.alt || format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
+			}
 			all( 'button', thumbs ).forEach( function ( b, i ) {
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
 			} );
@@ -266,6 +270,9 @@
 				stage.removeAttribute( 'src' );
 				stage.alt = '';
 				stage.hidden = true;
+				if ( imageStatus ) {
+					imageStatus.textContent = t.noImage || '';
+				}
 				return;
 			}
 			if ( set.list.length > 1 ) {
@@ -273,7 +280,7 @@
 					var b = document.createElement( 'button' );
 					b.type = 'button';
 					b.className = 'tfv-cfg__thumb';
-					b.setAttribute( 'aria-label', format( t.imageOf || '%1$d / %2$d', i + 1, set.list.length ) );
+					b.setAttribute( 'aria-label', format( t.imageOf || '%1$d / %2$d', i + 1, set.list.length ) + ( img.alt ? ': ' + img.alt : '' ) );
 					var pic = document.createElement( 'img' );
 					pic.src = img.thumb || img.src;
 					pic.alt = '';
