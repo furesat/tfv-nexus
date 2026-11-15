@@ -18,6 +18,29 @@ final class Pattern_Sync {
 	const MAX_CONTENT = 20000;
 
 	/**
+	 * Ensure every nested node is a registered editor block. Reject Classic,
+	 * HTML, Shortcode and nested reusable references, even when deeply nested.
+	 *
+	 * @param array $blocks Parsed Gutenberg block tree.
+	 * @return bool True only for fully editor-owned block structures.
+	 */
+	private static function editor_safe_blocks( $blocks ) {
+		$registry = \WP_Block_Type_Registry::get_instance();
+		foreach ( $blocks as $block ) {
+			$name = isset( $block['blockName'] ) ? $block['blockName'] : null;
+			if ( ! is_string( $name ) || '' === $name ||
+				in_array( $name, array( 'core/html', 'core/freeform', 'core/shortcode', 'core/block', 'core/legacy-widget' ), true ) ||
+				! $registry->is_registered( $name ) ) {
+				return false;
+			}
+			if ( ! empty( $block['innerBlocks'] ) && ! self::editor_safe_blocks( $block['innerBlocks'] ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * Find the one named top-level core/group in a page. No Custom HTML.
 	 *
 	 * @param string $content Gutenberg document.
@@ -41,9 +64,8 @@ final class Pattern_Sync {
 		}
 		$serialized = $found[0];
 		if ( strlen( $serialized ) < 80 || strlen( $serialized ) > self::MAX_CONTENT ||
-			false !== stripos( $serialized, '<!-- wp:html' ) ||
-			false !== stripos( $serialized, '<!-- wp:block' ) ||
-			preg_match( '/<\s*(script|iframe)\b|onerror\s*=|javascript\s*:/i', $serialized ) ) {
+			! self::editor_safe_blocks( parse_blocks( $serialized ) ) ||
+			preg_match( '/<\s*(script|iframe)\b|\son[a-z]+\s*=|javascript\s*:/i', $serialized ) ) {
 			return new \WP_Error( 'tfv_nm_pattern_markup', 'The group must be bounded, made of native editable Gutenberg blocks and contain no unsafe markup.', array( 'status' => 400 ) );
 		}
 		return $serialized;
