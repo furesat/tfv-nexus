@@ -105,7 +105,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: {} } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: { noImage: 'Preview unavailable' } } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
