@@ -226,3 +226,43 @@ test( 'cyclic requirements are safely rejected', () => {
 	app.change( 'a', true );
 	assert.deepEqual( app.codes(), [ 'default' ] );
 } );
+
+test( 'Taycan Cross Turismo requires Offroad and reverts when Offroad is removed', () => {
+	const app = fixture( [
+		{ title: 'Modell', options: [
+			{ code: 'limousine', default: true },
+			{ code: 'cross-turismo', requires: [ 'offroad' ] },
+		] },
+		{ title: 'Pakete', multiple: true, options: [
+			{ code: 'offroad' },
+			{ code: 'panorama' },
+		] },
+	] );
+	app.change( 'cross-turismo', true );
+	assert.ok( app.codes().includes( 'offroad' ) );
+	app.change( 'offroad', false );
+	assert.deepEqual( app.codes(), [ 'limousine' ] );
+} );
+
+test( 'Macan Turbo requires Luftfederung, including share URL restore', () => {
+	const definitions = [
+		{ title: 'Modell', options: [
+			{ code: 'macan', default: true },
+			{ code: 'macan-turbo', requires: [ 'luftfederung' ] },
+		] },
+		{ title: 'Pakete', multiple: true, options: [
+			{ code: 'luftfederung' },
+			{ code: 'offroad', excludes: [ 'rad-turbo-aero' ] },
+		] },
+		{ title: 'Räder', options: [
+			{ code: 'rad-macan', default: true },
+			{ code: 'rad-turbo-aero', excludes: [ 'offroad' ] },
+		] },
+	];
+	const app = fixture( definitions, 'https://example.test/config/?cfg=macan-turbo,rad-turbo-aero' );
+	assert.ok( app.codes().includes( 'macan-turbo' ) );
+	assert.ok( app.codes().includes( 'luftfederung' ) );
+	app.change( 'luftfederung', false );
+	assert.ok( app.codes().includes( 'macan' ) );
+	assert.ok( ! app.codes().includes( 'macan-turbo' ) );
+} );
