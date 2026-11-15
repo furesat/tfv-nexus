@@ -38,3 +38,30 @@
 - Deploy as a new patch/minor version with cache busting; never overwrite the already-live 0.22.1 without a tested release.
 - Verify site 8 and unrelated Multisite blogs; ensure audit-editability stays **100/100**.
 - For all Porsche image sources see the private `IMAGE_MANIFEST.json`. Porsche Newsroom photo availability does not grant commercial reuse rights.
+
+## Verified live mappings · 2026-11-15
+
+WordPress **site ID 8**, TFV Studio **0.23.0**, pages 193/194/195. All of the following are saved as editable native `tfv/config-photo` blocks.
+
+| Page | Exact choice codes | Site-8 media IDs | Provenance |
+|---|---|---|---|
+| 911 #193 | `carrera-t` + `weiss` | 212 | White Carrera T exterior, Porsche Newsroom |
+| 911 #193 | `carrera-t` + `weiss` + `int-schwarz` | 212, 214 | White Carrera T exterior plus black Carrera T interior |
+| Taycan #194 | `limousine` + `oakgreen` | 97 | Taycan 4 at Levi (2025), Oakgrün Metallic; Porsche image 306738 |
+| Taycan #194 | `limousine` + `frozenblue` | 98 | Taycan 4 at Levi (2025), Frozen Blue Metallic; Porsche image 307642 |
+| Taycan #194 | `limousine` + `shadegreen` | 99 | Taycan 4 at Levi (2025), Shade Green Metallic; Porsche image 306771 |
+| Macan #195 | `macan-gts` + `rot` | 200, 201, 203, 205 | Red Macan GTS press photo series, 2025/2026 |
+| Macan #195 | `macan-gts` + `int-schwarz-rot` | 202 | Black-and-red GTS interior |
+| Macan #195 | `macan-gts` + `rot` + `int-schwarz-rot` | 202 | More specific interior view on selected red GTS with black/red cabin |
+
+Source reference:
+- https://newsroom.porsche.com/en/press-kits/taycan.html (Porsche press photos for the exact 2025 Taycan 4 Levi variants)
+- https://newsroom.porsche.com/en/2025/products/porsche-macan-gts-electric-40880.html (Macan GTS official introduction 21 October 2025)
+- https://newsroom.porsche.com/en_US/model-range/911/911-carrera-T.html (Carrera T body/interior reference)
+- Private source-to-WP ID mapping: `IMAGE_MANIFEST.json`
+
+**Edits:** Three Taycan paint options added (old codes preserved), fifth Macan model `macan-gts` added with its standard `luftfederung` requirement. Misleading option label "Taycan 4 Sport Turismo" corrected to **Taycan Sport Turismo**, retaining option code `sport-turismo` for link compatibility.
+
+**Validation:** All mapping codes exist on their respective pages; all mapped WordPress IDs appear in the canonical private image manifest. Isolated JavaScript execution against current branch source with all three live page block structures passed **21/21 scenarios** (12 regression + 9 live-data checks). This is **not** a live browser/pixel test. No other Multisite site was edited. Rollback IDs: Taycan `op20261115104743gqpzng` (original matching rules), Macan `op20261115104818vhi9ti` and `op20261115104846uuwrmu`, Carrera `op20261115105011mlke3e`, Taycan label `op20261115105135rxobje`.
+
+**Important:** The user reported plugin 0.23.0 installed and this was verified through WordPress, but PR #65 still differs from `main`. Do not claim a merge or a completed full test suite. Commercial photo rights still need a separate license check.
