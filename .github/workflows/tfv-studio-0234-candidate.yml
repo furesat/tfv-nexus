@@ -1,0 +1,57 @@
+name: TFV Studio 0.23.4 candidate ZIP (one PR only)
+on:
+  pull_request:
+    types: [opened, reopened]
+    branches: [main]
+    paths:
+      - 'packages/studio/**'
+      - '.github/workflows/tfv-studio-0234-candidate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    if: github.head_ref == 'feat/studio-integrated-mcp-installer-0234'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: packages/studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: zip, mbstring, mysqli
+          tools: composer
+      - name: Verify PHP syntax (all Studio files)
+        run: npm run lint:php
+      - name: Install JS dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Configurator regression
+        run: npm run test:configurator
+      - name: WordPress coding standard
+        run: |
+          composer install --no-interaction --no-progress
+          vendor/bin/phpcs
+      - name: Build and package single-plugin ZIP
+        run: npm run package
+      - name: Validate complete ZIP and version
+        run: |
+          set -euo pipefail
+          unzip -tqq dist/tfv-dynamic-studio.zip
+          unzip -p dist/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | grep -q '^ \* Version:           0.23.4'
+          unzip -l dist/tfv-dynamic-studio.zip | grep -q 'tfv-dynamic-studio/includes/network/class-plugin-installer.php'
+          ! unzip -l dist/tfv-dynamic-studio.zip | grep -q 'class-installer-bridge.php'
+          sha256sum dist/tfv-dynamic-studio.zip
+      - name: Upload candidate ZIP (NOT cleared for deployment without WordPress integration)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfv-dynamic-studio-0.23.4-candidate
+          path: packages/studio/dist/tfv-dynamic-studio.zip
+          retention-days: 7
+          if-no-files-found: error
