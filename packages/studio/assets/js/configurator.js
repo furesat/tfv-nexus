@@ -288,7 +288,8 @@
 				var itemRect = buttons[ at ].getBoundingClientRect();
 				var left = thumbs.scrollLeft + itemRect.left - trackRect.left +
 					( itemRect.width - trackRect.width ) / 2;
-				thumbs.scrollTo( { left: Math.max( 0, left ), behavior: 'smooth' } );
+				var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+				thumbs.scrollTo( { left: Math.max( 0, left ), behavior: reduceMotion ? 'auto' : 'smooth' } );
 			}
 		}
 		// Keep a broken or expired media URL from displaying a broken-image icon.
