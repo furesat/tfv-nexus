@@ -172,6 +172,18 @@ final class Pattern_Sync {
 				if ( ! $created || 'wp_block' !== $created->post_type || 'publish' !== $created->post_status ) {
 					return new \WP_Error( 'tfv_nm_pattern_create_failed', 'WordPress did not create a published native synced pattern.', array( 'status' => 409 ) );
 				}
+				// Content-transforming plugins or a concurrent slug allocation can
+				// silently change a newly inserted pattern. Refuse a misleading
+				// success and trash only this freshly created unused wp_block.
+				if ( $created->post_content !== $content || $created->post_title !== $data['title'] ||
+					$created->post_name !== $data['slug'] ) {
+					$cleaned = wp_trash_post( (int) $id );
+					return new \WP_Error(
+						'tfv_nm_pattern_insert_changed',
+						'WordPress modified the new pattern during insertion. Creation was rejected; inspect the pattern and cleanup status before retrying.',
+						array( 'status' => 409, 'site_id' => (int) $data['site_id'], 'pattern_id' => (int) $id, 'moved_to_trash' => (bool) $cleaned )
+					);
+				}
 				// Record the exact customer-editable version. Rollback must never
 				// delete content that has been edited after this creation.
 				$snapshot = array(
