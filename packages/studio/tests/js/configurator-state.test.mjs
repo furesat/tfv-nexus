@@ -67,6 +67,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 				addEventListener( type, callback ) { this.events[ type ] = callback; },
 			};
 			const attrs = {
+				...( item.images !== undefined ? { 'data-images': JSON.stringify( item.images ) } : {} ),
 				'data-tfv-cfg-option': item.code,
 				'data-label': item.label || item.code,
 				'data-requires': ( item.requires || [] ).join( ' ' ),
@@ -732,4 +733,24 @@ test( 'multitouch and empty touchend do not change photo or leave a delayed swip
 	app.endTouches( [] );
 	app.endTouches( [ { identifier: 1, clientX: 0, clientY: 80 } ] );
 	assert.equal( app.image(), 'one.jpg' );
+} );
+
+
+test( 'old image-source configurators still show a standard photo if chosen photo entry is invalid', () => {
+	const app = fixture( [
+		{ imageSource: true, title: 'Farbe', options: [
+			{ code: 'silver', default: true, images: [ { src: '' }, null ] },
+			{ code: 'red', images: [ { src: 'real-red.jpg', alt: 'Real red car' } ] },
+		] },
+	], 'https://example.test/legacy/', {
+		base: [ { src: 'standard.jpg', alt: 'Standard example' } ],
+	} );
+	assert.equal( app.image(), 'standard.jpg' );
+	assert.equal( app.notice(), false );
+	app.change( 'red', true );
+	assert.equal( app.image(), 'real-red.jpg' );
+	assert.equal( app.notice(), true );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'standard.jpg' );
+	assert.equal( app.notice(), false );
 } );
