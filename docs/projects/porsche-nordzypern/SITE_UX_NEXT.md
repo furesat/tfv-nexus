@@ -81,3 +81,7 @@ A native, Gutenberg-editable `selectionStyle` dropdown was added in draft Studio
 ## Updated 0.23.1 post-install status
 
 The intended `selectionStyle:'soft'` Gutenberg attribute is now **LIVE** on Porsche site8 pages 193, 194, 195, with native German gallery/empty-photo/retry/error copy saved as role=content fields. Network Studio plugin version is 0.23.1, while existing draft PR #66 remains not merged and real PHP/CI/browser testing remains outstanding. Per-page backup IDs, exact field values and independently unresolved site8 `tr_TR` locale are documented in [`LIVE_0231_ACTIVATION_2026-11-15.md`](./LIVE_0231_ACTIVATION_2026-11-15.md). Do not reapply any of those updates unless re-reading the page first. Other sites were not touched.
+
+## Big UX improvement, November 15
+
+The previously outdated published Configurator overview page (ID 8) now accurately describes the already-working shareable configuration URL, and includes three new **responsive native Gutenberg cards** showing the steps. It retains the no-order/no-price/illustrative-photo warnings. **Live, full content readback verified, backup `op20261115163125nwnq4o`**. Current software still 0.23.1. Next candidate improves Network Manager's site language diagnostics and false-success prevention but is **only in GitHub**, not live. Porsche's `tr_TR` locale and actual desktop/mobile browser QA remain open. See `BIG_IMPROVEMENTS_2026-11-15.md`.
