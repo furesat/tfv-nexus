@@ -60,3 +60,11 @@ test( 'network recovery action is readable, accessible and hidden until an error
 test( 'thumbnail HTTP failure shows accessible numbered fallback without a broken icon', () => {
 	assert.ok( css.includes( '.tfv-cfg__thumb--placeholder{display:grid;place-items:center;' ) );
 } );
+
+test( 'soft selection design is native Gutenberg opt-in, not a network-wide override', () => {
+	assert.ok( css.includes( '.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option{' ) );
+	assert.ok( css.includes( '.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option.is-selected' ) );
+	assert.ok( css.includes( '.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches' ) );
+	assert.ok( css.includes( '.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb[aria-current=true]::after' ) );
+	assert.ok( css.includes( '.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option:has(:focus-visible)' ) );
+} );
