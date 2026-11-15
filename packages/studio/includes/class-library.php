@@ -326,6 +326,9 @@ final class Library {
 					'priceNote'    => self::s( '', true ),
 					'summaryTitle' => self::s( '', true ),
 					'stickyTop'    => self::n( 24 ),
+					'imageFit'     => self::s( 'cover' ),
+					'imageRatio'   => self::s( '16/9' ),
+					'mobileImageRatio' => self::s( '16/8' ),
 					'undoText'     => self::s( '', true ),
 					'resetText'    => self::s( '', true ),
 					'shareText'    => self::s( '', true ),
@@ -399,6 +402,20 @@ final class Library {
 							self::f( 'model', 'text', __( 'Model name', 'tfv-dynamic-studio' ) ),
 							self::f( 'baseImages', 'gallery', __( 'Standard images (shown when the selection has no picture of its own)', 'tfv-dynamic-studio' ) ),
 							self::f( 'summaryTitle', 'text', __( 'Summary heading', 'tfv-dynamic-studio' ) ),
+							self::f( 'imageFit', 'select', __( 'Vehicle picture framing', 'tfv-dynamic-studio' ), self::opts( array(
+								'cover'   => __( 'Fill frame (crop if needed)', 'tfv-dynamic-studio' ),
+								'contain' => __( 'Show the entire car (no crop)', 'tfv-dynamic-studio' ),
+							) ) ),
+							self::f( 'imageRatio', 'select', __( 'Desktop photo proportions', 'tfv-dynamic-studio' ), self::opts( array(
+								'16/9' => '16:9',
+								'3/2'  => '3:2',
+								'4/3'  => '4:3',
+							) ) ),
+							self::f( 'mobileImageRatio', 'select', __( 'Mobile photo proportions', 'tfv-dynamic-studio' ), self::opts( array(
+								'16/8' => '2:1',
+								'16/9' => '16:9',
+								'4/3'  => '4:3',
+							) ) ),
 							self::f(
 								'stickyTop',
 								'range',
