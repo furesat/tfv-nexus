@@ -105,6 +105,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		'[data-tfv-cfg-prev]': node(),
 		'[data-tfv-cfg-next]': node(),
 		'[data-tfv-cfg-counter]': node(),
+		'[data-tfv-cfg-retry]': node(),
 		'[data-tfv-cfg-notice]': node(),
 		'[data-tfv-cfg-image-status]': node(),
 		'[data-tfv-cfg-summary]': node(),
@@ -173,6 +174,7 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden,
 		imageStatus: () => fields[ '[data-tfv-cfg-image-status]' ].textContent,
 		galleryCount: () => fields[ '[data-tfv-cfg-counter]' ].textContent,
+		retryVisible: () => ! fields[ '[data-tfv-cfg-retry]' ].hidden,
 		galleryControlsHidden: () => fields[ '[data-tfv-cfg-prev]' ].hidden && fields[ '[data-tfv-cfg-next]' ].hidden,
 		swipe( dx, dy = 0 ) {
 			stage.events.touchstart( { touches: [ { clientX: 100, clientY: 100 } ] } );
@@ -873,4 +875,43 @@ test( 'Home and End navigate first and last healthy photos with focused thumbnai
 	assert.equal( app.image(), 'side.jpg' ); // Skip failed front.
 	assert.equal( app.keyThumb( 1, 'End' ), true );
 	assert.equal( app.image(), 'cabin.jpg' );
+} );
+
+
+test( 'all failed photo requests offer a recoverable same-variant retry action', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'carrera', 'silver' ], images: [
+			{ src: 'front.jpg', alt: 'Front' }, { src: 'rear.jpg', alt: 'Rear' },
+		] } ],
+	} );
+	assert.equal( app.retryVisible(), false );
+	app.imageError();
+	assert.equal( app.image(), 'rear.jpg' );
+	assert.equal( app.retryVisible(), false );
+	app.imageError();
+	assert.equal( app.image(), '' );
+	assert.equal( app.retryVisible(), true );
+	assert.equal( app.photoHidden(), true );
+	assert.equal( app.photoButtons()[ 0 ].disabled, true );
+	assert.equal( app.photoButtons()[ 1 ].disabled, true );
+	app.button( 'retry' );
+	assert.equal( app.image(), 'front.jpg' );
+	assert.equal( app.retryVisible(), false );
+	assert.equal( app.photoButtons()[ 0 ].disabled, false );
+	assert.equal( app.galleryCount(), 'Image 1 of 2' );
+} );
+
+test( 'no-photo configurations do not show the network-error retry action', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [ { match: [ 'gts', 'red' ], images: [ { src: 'gts-red.jpg' } ] } ],
+	} );
+	assert.equal( app.image(), '' );
+	assert.equal( app.retryVisible(), false );
+	app.button( 'retry' );
+	assert.equal( app.image(), '' );
+	assert.equal( app.retryVisible(), false );
+	app.change( 'gts', true );
+	app.change( 'red', true );
+	assert.equal( app.image(), 'gts-red.jpg' );
+	assert.equal( app.retryVisible(), false );
 } );
