@@ -87,6 +87,42 @@ $tfv_german = Core::site_info( $tfv_site );
 T::same( 'de_DE', $tfv_german['locale'], 'Network site info uses the target blog language' );
 T::same( '', $tfv_german['language'], 'Independent site locale does not turn it into a network language site' );
 T::same( $original, get_current_blog_id(), 'Locale read restores the original blog context' );
+
+T::ok( isset( Abilities::definitions()['get-locale-diagnostics'] ), 'Read-only per-site locale diagnostics are registered' );
+$tfv_locale_report = Abilities::run( 'get-locale-diagnostics', array( 'site_id' => $tfv_site ) );
+T::same( $tfv_site, $tfv_locale_report['site_id'], 'Locale diagnostics inspect only the target site' );
+T::same( 'de_DE', $tfv_locale_report['effective_wplang'], 'Locale diagnostics report effective target option' );
+T::same( 'de_DE', $tfv_locale_report['stored_wplang'], 'Locale diagnostics report raw target database option' );
+T::same( true, $tfv_locale_report['is_independent'], 'Locale diagnostics preserve independent site status' );
+
+// A locale override must produce an error, never an inaccurate "success".
+// The filter only affects this isolated test request and is removed afterward.
+$tfv_locale_override = static function () {
+	return 'tr_TR';
+};
+add_filter( 'pre_option_WPLANG', $tfv_locale_override, 10 );
+$tfv_locale_preview = Operations::preview(
+	array(
+		'action'  => 'configure-language',
+		'payload' => array( 'site_id' => $tfv_site, 'language' => 'de' ),
+	)
+);
+T::ok( ! is_wp_error( $tfv_locale_preview ), 'Locale preview remains available with an option filter' );
+if ( ! is_wp_error( $tfv_locale_preview ) ) {
+	$tfv_locale_rejected = Operations::execute(
+		array(
+			'preview_token' => $tfv_locale_preview['preview_token'],
+			'confirmation'  => $tfv_locale_preview['confirmation'],
+		),
+		'configure-language',
+		true
+	);
+	T::error( $tfv_locale_rejected, 'Non-persisting locale refuses success' );
+}
+remove_filter( 'pre_option_WPLANG', $tfv_locale_override, 10 );
+T::same( 'de_DE', Core::site_info( $tfv_site )['locale'], 'Locale filter is removed and target blog context is intact' );
+T::same( $original, get_current_blog_id(), 'Locale diagnostics and failed write restore site context' );
+
 require_once ABSPATH . 'wp-admin/includes/ms.php';
 wpmu_delete_blog( $tfv_site, true );
 
