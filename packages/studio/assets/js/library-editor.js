@@ -78,6 +78,13 @@
             h(be.RichText,{tagName:k==='text'||k==='description'||k==='frontText'||k==='backText'?'p':'span',placeholder:'Type here…',value:attrs[k]||'',allowedFormats:['core/bold','core/italic','core/link'],onChange:function(v){update(k,v);}})));
         });
       }
+      if (name === 'tfv/config-photo') {
+        var codes = Array.isArray(attrs.match) ? attrs.match : [];
+        var pictures = Array.isArray(attrs.images) ? attrs.images : [];
+        body.push(h('p',{key:'match-preview',className:'tfv-edit-field'},
+          codes.length ? ('Shows for: '+codes.join(' + ')+' · '+pictures.length+' photo(s)') :
+            'Add required option codes in the sidebar to activate this photo match.'));
+      }
       if (def.mode === 'inner' || def.mode === 'pane') {
         body.push(h(be.InnerBlocks,{key:'inner',allowedBlocks:def.allowed_blocks || undefined,template:def.template || undefined,templateLock:def.locked?'all':false,renderAppender:be.InnerBlocks.ButtonBlockAppender}));
       } else if (ServerSideRender) {
