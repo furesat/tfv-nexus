@@ -27,6 +27,7 @@
 		var t = data.i18n || {};
 		var key = 'cfg' + ( index ? index + 1 : '' );
 		var steps = all( '[data-tfv-cfg-step]', root );
+		var photoRules = all( '[data-tfv-cfg-photo]', root );
 		var options = all( '[data-tfv-cfg-option]', root );
 		var byCode = {};
 		options.forEach( function ( o ) {
@@ -188,6 +189,32 @@
 			return notes;
 		}
 		function images() {
+			// New opt-in mapping blocks resolve the whole selected configuration,
+			// not just the last colour/interior step. Existing sites without a
+			// mapping keep the legacy image-source behaviour below.
+			if ( photoRules.length ) {
+				var selectedCodes = snapshot();
+				var best = null;
+				var weight = 0;
+				photoRules.forEach( function ( rule ) {
+					var required = words( rule.getAttribute( 'data-match' ) );
+					if ( ! required.length || required.length <= weight || ! required.every( function ( code ) {
+						return byCode[ code ] && selectedCodes.indexOf( code ) !== -1;
+					} ) ) {
+						return;
+					}
+					try {
+						var matched = JSON.parse( rule.getAttribute( 'data-images' ) || '[]' );
+						if ( Array.isArray( matched ) && matched.length && matched[ 0 ].src ) {
+							best = { list: matched, exact: true };
+							weight = required.length;
+						}
+					} catch ( e ) {}
+				} );
+				// Never silently display another variant's photo when mappings
+				// are available but the selected combination is not covered.
+				return best || { list: data.base || [], exact: false };
+			}
 			// The step the visitor changed last shows its pictures first.
 			var source = steps.filter( function ( s ) {
 				return s.hasAttribute( 'data-tfv-cfg-images' );
