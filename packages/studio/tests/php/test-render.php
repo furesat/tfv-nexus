@@ -160,6 +160,7 @@ $tfv_photo_html  = do_blocks(
 	. '<!-- /wp:tfv/configurator -->'
 );
 T::contains( 'data-tfv-cfg-photo', $tfv_photo_html, 'native config-photo block is rendered' );
+T::contains( 'data-tfv-cfg-image-status role="status" aria-live="polite"', $tfv_photo_html, 'photo stage announces image changes accessibly' );
 T::contains( 'data-match="carrera-t weiss"', $tfv_photo_html, 'photo rule codes are normalised and deduplicated' );
 T::contains( 'carrera-t-white.jpg', $tfv_photo_html, 'photo rule includes its selected media' );
 T::lacks( '<script', $tfv_photo_html, 'photo rule never injects a script' );
