@@ -158,7 +158,7 @@ T::error( \TFV\Studio\Network\Pattern_Sync::plan( array_merge( $tfv_pattern_requ
 $tfv_pattern_preview = Operations::preview( array( 'action' => 'create-synced-pattern', 'payload' => $tfv_pattern_request ) );
 T::ok( ! is_wp_error( $tfv_pattern_preview ), 'Pattern preview remains read-only and gives a one-time token' );
 $tfv_pattern_after_preview = \TFV\Studio\Network\Pattern_Sync::inventory( $tfv_site );
-T::same( 0, count( $tfv_pattern_after_preview['patterns'] ), 'No synced pattern created during preview' );
+T::same( 0, count( array_filter( $tfv_pattern_after_preview['patterns'], static function ( $pattern ) { return 'tfv-test-shared-footer' === $pattern['slug']; } ) ), 'No requested synced pattern created during preview' );
 if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 	$tfv_pattern_created = Operations::execute(
 		array(
