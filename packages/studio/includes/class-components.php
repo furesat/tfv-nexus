@@ -684,9 +684,9 @@ final class Components {
 				'removed'    => $tx( 'removedText', __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ) ),
 				'none'       => $tx( 'noneText', __( 'None', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: image number, 2: number of images. */
-				'imageOf'    => __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ),
-				'prevImage'  => __( 'Previous vehicle photo', 'tfv-dynamic-studio' ),
-				'nextImage'  => __( 'Next vehicle photo', 'tfv-dynamic-studio' ),
+				'imageOf'    => $tx( 'photoCountText', __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ) ),
+				'prevImage'  => $tx( 'prevImageText', __( 'Previous vehicle photo', 'tfv-dynamic-studio' ) ),
+				'nextImage'  => $tx( 'nextImageText', __( 'Next vehicle photo', 'tfv-dynamic-studio' ) ),
 			),
 		);
 		$title   = self::text( $a, 'summaryTitle' );
