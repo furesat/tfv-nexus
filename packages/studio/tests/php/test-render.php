@@ -188,7 +188,7 @@ T::contains( 'approved-test-asset.jpg', $tfv_rejected_photo, 'a valid URL after 
 
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
 T::ok( $tfv_config_type && isset( $tfv_config_type->attributes['noPhotoText'] ), 'no-photo override remains a native editable Gutenberg attribute' );
-T::contains( 'Noch kein Konfigurationsbild verfügbar', \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), 'editor-authored no-photo warning persists into PHP render data' );
+T::contains( wp_json_encode( 'Noch kein Konfigurationsbild verfügbar' ), html_entity_decode( \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), ENT_QUOTES ), 'editor-authored no-photo warning persists into PHP render data' );
 T::contains( 'Bild konnte nicht geladen werden', \TFV\Studio\Components::render_configurator( array( 'imageLoadFailedText' => 'Bild konnte nicht geladen werden', 'retryImageText' => 'Erneut versuchen' ), '<p>Test</p>' ), 'editor-authored German photo load failure persists to frontend' );
 T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
 T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );

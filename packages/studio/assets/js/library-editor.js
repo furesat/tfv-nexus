@@ -96,7 +96,10 @@
     var available = wp.data && wp.data.useSelect ?
       wp.data.useSelect(function(select) { return photoRuleChoices(select, props.clientId); }, [props.clientId]) :
       (wp.data && wp.data.select ? photoRuleChoices(wp.data.select, props.clientId) : []);
-    var active = Array.isArray(props.attributes.match) ? props.attributes.match : [];
+    // Codes typed by hand ("Carrera T", "Weiß") match on the frontend after the same
+    // normalisation, so compare and save them normalised here too.
+    var active = (Array.isArray(props.attributes.match) ? props.attributes.match : []).map(normalizedOptionCode)
+      .filter(function(v,i,a) { return v && a.indexOf(v) === i; });
     var seen = {};
     var allCodes = available.map(function(item) { return item.code; });
     var missing = active.filter(function(code) { return allCodes.indexOf(code) === -1; });

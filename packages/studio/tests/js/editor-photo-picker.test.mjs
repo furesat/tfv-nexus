@@ -88,7 +88,7 @@ test( 'editable option codes appear with step labels and can be selected', () =>
 	assert.ok( ui.checkboxes[ 0 ].props.label.includes( 'Modell' ) );
 	assert.ok( ui.checkboxes[ 2 ].props.label.includes( 'weiss' ) );
 	ui.checkboxes[ 0 ].props.onChange( true );
-	assert.deepEqual( ui.updated[ 0 ], { match: [ 'carrera-t' ] } );
+	assert.deepEqual( JSON.parse( JSON.stringify( ui.updated[ 0 ] ) ), { match: [ 'carrera-t' ] } );
 } );
 
 test( 'unchecking one code preserves the remaining selected codes', () => {
@@ -97,7 +97,7 @@ test( 'unchecking one code preserves the remaining selected codes', () => {
 		{ title: 'Farbe', options: [ { code: 'weiss', label: 'Weiß' } ] },
 	], match: [ 'carrera-t', 'weiss' ] } );
 	ui.checkboxes[ 1 ].props.onChange( false );
-	assert.deepEqual( ui.updated[ 0 ], { match: [ 'carrera-t' ] } );
+	assert.deepEqual( JSON.parse( JSON.stringify( ui.updated[ 0 ] ) ), { match: [ 'carrera-t' ] } );
 } );
 
 test( 'unknown codes are highlighted and not silently deleted', () => {
@@ -135,5 +135,5 @@ test( 'German ß option codes and implicit labels use the WordPress frontend slu
 	assert.ok( ui.checkboxes[ 0 ].props.label.includes( '(weiss)' ) );
 	assert.ok( ui.checkboxes[ 1 ].props.label.includes( '(dunkelgrun)' ) );
 	ui.checkboxes[ 0 ].props.onChange( true );
-	assert.deepEqual( ui.updated[ 0 ], { match: [ 'weiss' ] } );
+	assert.deepEqual( JSON.parse( JSON.stringify( ui.updated[ 0 ] ) ), { match: [ 'weiss' ] } );
 } );

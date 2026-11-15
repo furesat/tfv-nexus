@@ -153,7 +153,7 @@ final class Core {
 					'path'           => (string) $site->path,
 					'url'            => get_home_url(),
 					'title'          => get_bloginfo( 'name' ),
-					'locale'         => (string) get_option( 'WPLANG', '' ) ?: get_locale(),
+					'locale'         => '' !== (string) get_option( 'WPLANG', '' ) ? (string) get_option( 'WPLANG', '' ) : get_locale(),
 					'language'       => self::language( (int) $site->blog_id ),
 					'public'         => (int) $site->public,
 					'archived'       => (int) $site->archived,

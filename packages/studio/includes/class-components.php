@@ -664,53 +664,53 @@ final class Components {
 		if ( '' === trim( $content ) ) {
 			return '';
 		}
-		$model   = self::text( $a, 'model' );
-		$images  = self::config_images( self::get( $a, 'baseImages', array() ), $model );
-		$first   = $images ? $images[0] : null;
-		$prices  = (bool) self::get( $a, 'showPrices', false );
-		$tx      = static function ( $key, $fallback ) use ( $a ) {
+		$model     = self::text( $a, 'model' );
+		$images    = self::config_images( self::get( $a, 'baseImages', array() ), $model );
+		$first     = $images ? $images[0] : null;
+		$prices    = (bool) self::get( $a, 'showPrices', false );
+		$tx        = static function ( $key, $fallback ) use ( $a ) {
 			$value = isset( $a[ $key ] ) && is_scalar( $a[ $key ] ) ? trim( wp_strip_all_tags( (string) $a[ $key ] ) ) : '';
 			return '' !== $value ? $value : $fallback;
 		};
-		$data    = array(
+		$data      = array(
 			'base'      => $images,
 			'model'     => $model,
 			'prices'    => $prices,
 			'basePrice' => (float) self::get( $a, 'basePrice', 0 ),
 			'currency'  => preg_match( '/^[A-Z]{3}$/', (string) self::get( $a, 'currency', 'EUR' ) ) ? self::get( $a, 'currency', 'EUR' ) : 'EUR',
 			'i18n'      => array(
-				'copied'     => $tx( 'copiedText', __( 'Link copied.', 'tfv-dynamic-studio' ) ),
-				'copyFailed' => __( 'Copy the link from the address bar.', 'tfv-dynamic-studio' ),
-				'noImage'    => $tx( 'noImageText', __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ) ),
+				'copied'          => $tx( 'copiedText', __( 'Link copied.', 'tfv-dynamic-studio' ) ),
+				'copyFailed'      => __( 'Copy the link from the address bar.', 'tfv-dynamic-studio' ),
+				'noImage'         => $tx( 'noImageText', __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ) ),
 				'imageLoadFailed' => $tx( 'imageLoadFailedText', __( 'This photo could not be loaded. Try again or choose another view.', 'tfv-dynamic-studio' ) ),
-				'noPhoto'   => $tx( 'noPhotoText', __( 'Preview: there is no photo of this configuration yet.', 'tfv-dynamic-studio' ) ),
+				'noPhoto'         => $tx( 'noPhotoText', __( 'Preview: there is no photo of this configuration yet.', 'tfv-dynamic-studio' ) ),
 				/* translators: %s: names of the options it clashes with. */
-				'excluded'   => $tx( 'excludedText', __( 'Not available with: %s', 'tfv-dynamic-studio' ) ),
+				'excluded'        => $tx( 'excludedText', __( 'Not available with: %s', 'tfv-dynamic-studio' ) ),
 				/* translators: %s: names of the options added. */
-				'added'      => $tx( 'addedText', __( 'Added automatically: %s', 'tfv-dynamic-studio' ) ),
+				'added'           => $tx( 'addedText', __( 'Added automatically: %s', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: option name, 2: names of the removed options. */
-				'removed'    => $tx( 'removedText', __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ) ),
-				'none'       => $tx( 'noneText', __( 'None', 'tfv-dynamic-studio' ) ),
+				'removed'         => $tx( 'removedText', __( 'Removed because it does not go with %1$s: %2$s', 'tfv-dynamic-studio' ) ),
+				'none'            => $tx( 'noneText', __( 'None', 'tfv-dynamic-studio' ) ),
 				/* translators: 1: image number, 2: number of images. */
-				'imageOf'    => $tx( 'photoCountText', __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ) ),
-				'prevImage'  => $tx( 'prevImageText', __( 'Previous vehicle photo', 'tfv-dynamic-studio' ) ),
-				'nextImage'  => $tx( 'nextImageText', __( 'Next vehicle photo', 'tfv-dynamic-studio' ) ),
-				'retryImage' => $tx( 'retryImageText', __( 'Retry photo', 'tfv-dynamic-studio' ) ),
+				'imageOf'         => $tx( 'photoCountText', __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ) ),
+				'prevImage'       => $tx( 'prevImageText', __( 'Previous vehicle photo', 'tfv-dynamic-studio' ) ),
+				'nextImage'       => $tx( 'nextImageText', __( 'Next vehicle photo', 'tfv-dynamic-studio' ) ),
+				'retryImage'      => $tx( 'retryImageText', __( 'Retry photo', 'tfv-dynamic-studio' ) ),
 			),
 		);
 		$selection = Render::enum( self::get( $a, 'selectionStyle', 'classic' ), array( 'classic', 'soft' ), 'classic' );
-		$title   = self::text( $a, 'summaryTitle' );
-		$title   = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
-		$visual  = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
-		$visual .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<img class="tfv-cfg__image" alt="" hidden>';
-		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--prev" data-tfv-cfg-prev aria-label="' . esc_attr( $data['i18n']['prevImage'] ) . '" hidden><span aria-hidden="true">&#8249;</span></button>';
-		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--next" data-tfv-cfg-next aria-label="' . esc_attr( $data['i18n']['nextImage'] ) . '" hidden><span aria-hidden="true">&#8250;</span></button>';
-		$visual .= '<span class="tfv-cfg__counter" data-tfv-cfg-counter aria-hidden="true" hidden></span>';
-		$visual .= '<button type="button" class="tfv-cfg__retry" data-tfv-cfg-retry hidden>' . esc_html( $data['i18n']['retryImage'] ) . '</button>';
-		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption><span class="screen-reader-text" data-tfv-cfg-image-status role="status" aria-live="polite" aria-atomic="true"></span></figure>';
-		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
-		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
-		$summary = '<section class="tfv-cfg__summary" aria-live="polite"><h3 class="tfv-cfg__summary-title">' . $title . '</h3><dl class="tfv-cfg__list" data-tfv-cfg-summary></dl>' . $price
+		$title     = self::text( $a, 'summaryTitle' );
+		$title     = '' !== $title ? esc_html( $title ) : esc_html__( 'Your configuration', 'tfv-dynamic-studio' );
+		$visual    = '<div class="tfv-cfg__visual"><figure class="tfv-cfg__stage">';
+		$visual   .= $first ? '<img class="tfv-cfg__image" src="' . esc_url( $first['src'] ) . '" alt="' . esc_attr( $first['alt'] ) . '" fetchpriority="high" decoding="async">' : '<img class="tfv-cfg__image" alt="" hidden>';
+		$visual   .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--prev" data-tfv-cfg-prev aria-label="' . esc_attr( $data['i18n']['prevImage'] ) . '" hidden><span aria-hidden="true">&#8249;</span></button>';
+		$visual   .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--next" data-tfv-cfg-next aria-label="' . esc_attr( $data['i18n']['nextImage'] ) . '" hidden><span aria-hidden="true">&#8250;</span></button>';
+		$visual   .= '<span class="tfv-cfg__counter" data-tfv-cfg-counter aria-hidden="true" hidden></span>';
+		$visual   .= '<button type="button" class="tfv-cfg__retry" data-tfv-cfg-retry hidden>' . esc_html( $data['i18n']['retryImage'] ) . '</button>';
+		$visual   .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption><span class="screen-reader-text" data-tfv-cfg-image-status role="status" aria-live="polite" aria-atomic="true"></span></figure>';
+		$visual   .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
+		$price     = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
+		$summary   = '<section class="tfv-cfg__summary" aria-live="polite"><h3 class="tfv-cfg__summary-title">' . $title . '</h3><dl class="tfv-cfg__list" data-tfv-cfg-summary></dl>' . $price
 			. '<p class="tfv-cfg__message" data-tfv-cfg-message role="status"></p>'
 			. '<div class="tfv-cfg__actions">'
 			. '<button type="button" class="tfv-cfg__action" data-tfv-cfg-undo disabled>' . esc_html( $tx( 'undoText', __( 'Undo', 'tfv-dynamic-studio' ) ) ) . '</button>'
@@ -719,12 +719,16 @@ final class Components {
 			. '</div></section>';
 		wp_enqueue_script( 'tfv-studio-configurator' );
 		$head = '' !== $model ? '<h2 class="tfv-cfg__model">' . esc_html( $model ) . '</h2>' : '';
-		return '<div ' . self::wrap( 'soft' === $selection ? 'tfv-cfg tfv-cfg--soft-selection' : 'tfv-cfg', array(
-			'--tfv-cfg-top'          => Render::int( self::get( $a, 'stickyTop', 24 ), 0, 200, 24 ) . 'px',
-			'--tfv-cfg-fit'          => Render::enum( self::get( $a, 'imageFit', 'cover' ), array( 'cover', 'contain' ), 'cover' ),
-			'--tfv-cfg-ratio'        => Render::enum( self::get( $a, 'imageRatio', '16/9' ), array( '16/9', '3/2', '4/3' ), '16/9' ),
-			'--tfv-cfg-mobile-ratio' => Render::enum( self::get( $a, 'mobileImageRatio', '16/8' ), array( '16/8', '16/9', '4/3' ), '16/8' ),
-		), array( 'data-tfv-cfg' => wp_json_encode( $data ) ) ) . '>' . $visual . '<form class="tfv-cfg__panel" data-tfv-cfg-form onsubmit="return false">' . $head . '<div class="tfv-cfg__steps">' . $content . '</div>' . $summary . '</form></div>';
+		return '<div ' . self::wrap(
+			'soft' === $selection ? 'tfv-cfg tfv-cfg--soft-selection' : 'tfv-cfg',
+			array(
+				'--tfv-cfg-top'          => Render::int( self::get( $a, 'stickyTop', 24 ), 0, 200, 24 ) . 'px',
+				'--tfv-cfg-fit'          => Render::enum( self::get( $a, 'imageFit', 'cover' ), array( 'cover', 'contain' ), 'cover' ),
+				'--tfv-cfg-ratio'        => Render::enum( self::get( $a, 'imageRatio', '16/9' ), array( '16/9', '3/2', '4/3' ), '16/9' ),
+				'--tfv-cfg-mobile-ratio' => Render::enum( self::get( $a, 'mobileImageRatio', '16/8' ), array( '16/8', '16/9', '4/3' ), '16/8' ),
+			),
+			array( 'data-tfv-cfg' => wp_json_encode( $data ) )
+		) . '>' . $visual . '<form class="tfv-cfg__panel" data-tfv-cfg-form onsubmit="return false">' . $head . '<div class="tfv-cfg__steps">' . $content . '</div>' . $summary . '</form></div>';
 	}
 
 	/** Configurator step: a fieldset of options. */
