@@ -60,3 +60,14 @@ Broken media links now show a disabled thumbnail rather than an endlessly clicka
 ## Macan exact paint evidence warning
 
 The previously saved Macan red GTS gallery is an existing **WordPress mapping**, not evidence that every listed photograph is the precise chosen paint. The canonical private manifest marks only **ID 203** as a specifically verified Carmine Red photo. Other IDs **200/201/205** require paint verification; **202** requires exact upholstery verification. Before any live relabel or swap, compare actual pixels and option names in site-8 WordPress editor, preserve revisions and document source evidence. See `MEDIA_EVIDENCE_GAPS.md`; do not imply commercial licence.
+
+## Porsche native frontend interaction polish (site 8 only)
+
+**Requested UX:** remove generic WordPress-looking link underlines and rectangular mouse-selection outlines. Keep the Porsche demo's understated visual language and native Gutenberg editing.
+
+- Built a **site-8-specific** stylesheet: [`UI_POLISH.css`](./UI_POLISH.css). The active site-8 theme was read via the TFV network manager: **Twenty Twenty-Five**, independent Porsche network site ID **8**; it is not the network root.
+- Apply **only to Porsche site 8**: WordPress Site Editor → Styles → Additional CSS. Paste the stylesheet contents, preview on homepage, model overview, 911/Taycan/Macan configurators and legal pages, then save. This is native, site-owned WordPress style, not theme/vendor/plugin monkeypatching. The current connection can read site-8 metadata but **cannot write that site's Additional CSS**, so **this is not live**.
+- Styles target the public `.wp-site-blocks` markup: eliminate browser/theme text underline on links, nav and CTA buttons; remove rectangle-style active boxes from selected car options and image thumbnails; retain selected states through soft surfaces and tiny round dots. Mouse focus box is suppressed **only for `:focus:not(:focus-visible)`**. Keyboard focus remains visible with a rounded, 2px focus indicator; actual radio/checkbox states and semantic links are preserved.
+- **Do not remove Gutenberg editor blue block outlines**, because those are authoring controls, not customer-facing design. Do not apply any global `*:focus{outline:none}` rule. Do not paste CSS into root site 1.
+- Rollback: remove the `UI_POLISH.css` section from site-8 Additional CSS or revert the last style revision. No page content or template is modified.
+- Includes 8 additional source CSS tests (`packages/studio/tests/js/porsche-ui-polish.test.mjs`) in the same `npm run test:configurator` suite. Test pass is static/V8, not live browser visual QA.
