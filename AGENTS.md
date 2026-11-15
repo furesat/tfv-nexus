@@ -9,7 +9,7 @@
 - Test WP Multisite capability isolation, symlinks/path traversal, concurrent writes, stale previews and recovery before release.
 - Do not merge or run final CI until the user asks. v0.2 has not passed its full final suite.
 - The quality bar of TFV Dynamic Studio applies here too: excellent design and editability 100 (`tfv-studio/audit-editability`); neither excuses the other.
-- One MCP connection: Easy MCP AI. Connect to it through its public hooks; do not patch or fork its files and do not add a second MCP server.
+- Native MCP architecture authorised by the owner on 2026-11-15: the pinned Easy MCP AI 2.4.1 derivative is bundled inside Studio under TFV_Native_MCP. Keep the standalone legacy plugin running until explicit, validated cutover. Never introduce another WordPress plugin or automatic upstream code updates.
 - Every platform module must be switchable (`TFV\Studio\Modules`) and must stay off, with a reason, when its dependency is missing.
 - Third-party code: download, audit (licence compatible with GPL-2.0-or-later, security, dependencies, maintenance), adapt, test, then record it in `docs/INTEGRATIONS.md` and `packages/studio/THIRD-PARTY-NOTICES.md`. Do not integrate code that fails the licence or security check.
 - Before you report work on the plugin: run Studio's PHP tests (`tests/php/run.php`, single site and Multisite), `tests/mcp/platform.mjs`, the editor validation (`tests/e2e/tree-markup.php` + `tests/e2e/tree-editor.mjs`) and PHPCS, and report the real results.

@@ -65,3 +65,8 @@ The Network Manager supports individual previewed copies of **header/footer temp
 ### Site Editor synchronization
 
 The Network Manager can preview and synchronize individual block-theme header/footer template parts, Gutenberg navigation menus and active-theme Global Styles user overrides between two sites using the same stylesheet. Run `tfv-network/get-layout-inventory` for source IDs/slugs, then `get-sync-preview` with `action=sync-layout`, and finally `sync-layout` using the returned actor-bound token and an exact confirmation. Target overrides are preserved unless explicitly overwritten. WordPress's `wp_theme` taxonomy is retained for Site Editor discovery. Saved internal links must map to the target site; unresolved links and embedded source upload URLs are rejected. This does not migrate live URLs or copy arbitrary custom font files.
+
+
+## Native MCP candidate (0.24.0-rc1)
+
+One bundled, pinned engine under `includes/native/`, with Network Admin AI Control Center. The default remains disabled during legacy validation. See `../../docs/native-mcp/REPORT.md` and `../../docs/native-mcp/INSTALL-MIGRATE.md` for tested coverage and explicit release gates. This candidate does not claim full third-party compatibility or production approval.

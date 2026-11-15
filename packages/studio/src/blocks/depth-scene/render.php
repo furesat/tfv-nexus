@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $tfv_depth_headline = isset( $attributes['headline'] ) && is_scalar( $attributes['headline'] )
 	? trim( wp_strip_all_tags( (string) $attributes['headline'] ) ) : '';
-$tfv_depth_poster   = isset( $attributes['poster'] ) ? absint( $attributes['poster'] ) : 0;
+$tfv_depth_poster   = isset( $attributes['poster'] ) && is_numeric( $attributes['poster'] ) && (int) $attributes['poster'] > 0 ? (int) $attributes['poster'] : 0;
 $tfv_depth_alt      = isset( $attributes['poster_alt'] ) && is_scalar( $attributes['poster_alt'] )
 	? sanitize_text_field( (string) $attributes['poster_alt'] ) : '';
 $tfv_depth_tilt     = isset( $attributes['tilt'] ) && is_numeric( $attributes['tilt'] )

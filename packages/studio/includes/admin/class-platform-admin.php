@@ -101,6 +101,7 @@ final class Platform_Admin {
 			<h2><?php esc_html_e( 'Status', 'tfv-dynamic-studio' ); ?></h2>
 			<table class="widefat striped" style="max-width:720px">
 				<tbody>
+					<tr><th>Native network MCP</th><td><?php echo esc_html( ! empty( $status['mcp']['native_mcp'] ) ? $status['mcp']['native_mcp'] : __( 'not active', 'tfv-dynamic-studio' ) ); ?></td></tr>
 					<tr><th>Easy MCP AI</th><td><?php echo esc_html( $status['mcp']['easy_mcp_ai'] ? $status['mcp']['easy_mcp_ai'] : __( 'not active', 'tfv-dynamic-studio' ) ); ?></td></tr>
 					<tr><th><?php esc_html_e( 'TFV abilities open in MCP', 'tfv-dynamic-studio' ); ?></th><td><?php echo esc_html( $status['mcp']['tfv_enabled'] . ' / ' . $status['mcp']['tfv_abilities'] ); ?></td></tr>
 					<tr><th><?php esc_html_e( 'Skills served', 'tfv-dynamic-studio' ); ?></th><td><?php echo esc_html( $status['skills'] ? implode( ', ', $status['skills'] ) : '–' ); ?></td></tr>

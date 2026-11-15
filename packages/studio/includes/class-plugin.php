@@ -56,6 +56,7 @@ final class Plugin {
 		Platform::init();
 		Network\Manager::init();
 		Network\Plugin_Installer::init();
+		Native\Package_Stager::init();
 
 		if ( is_admin() ) {
 			Admin\Admin::init();

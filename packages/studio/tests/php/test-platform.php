@@ -10,7 +10,7 @@ use TFV\Studio\Platform;
 
 // One scope for the whole file: the runner includes every test file into the same global scope.
 ( static function () {
-$has_mcp    = defined( 'EASY_MCP_AI_VERSION' );
+$has_mcp    = defined( 'EASY_MCP_AI_VERSION' ) || defined( 'TFV_NATIVE_MCP_VERSION' );
 $has_studio = true;
 
 $admin = T::admin();
@@ -468,24 +468,28 @@ if ( $has_studio ) {
 	\TFV\Studio\Skills::save_settings( $disabled );
 }
 if ( $has_mcp && Modules::active( 'skills-bridge' ) ) {
-	$dir = apply_filters( 'easy_mcp_ai_skills_directory', null );
+	$tfv_mcp_ns = defined( 'EASY_MCP_AI_VERSION' ) ? 'Easy_MCP_AI' : 'TFV_Native_MCP';
+	$tfv_local_class = $tfv_mcp_ns . '\\Skills\\Local_Skills';
+	$tfv_skills_class = $tfv_mcp_ns . '\\Skills\\Skills';
+	$tfv_skill_filter = defined( 'EASY_MCP_AI_VERSION' ) ? 'easy_mcp_ai_skills_directory' : 'tfv_native_mcp_skills_directory';
+	$dir = apply_filters( $tfv_skill_filter, null );
 	T::ok( is_string( $dir ) && is_readable( $dir . '/tfv-studio/SKILL.md' ), 'the mirror folder is built' );
-	$loaded = \Easy_MCP_AI\Skills\Local_Skills::load( $dir, array( 'wp_get_skill' ) );
+	$loaded = $tfv_local_class::load( $dir, array( 'wp_get_skill' ) );
 	T::same( array(), $loaded['problems'], 'Easy MCP AI accepts every mirrored skill' );
 	$served = wp_list_pluck( wp_list_pluck( $loaded['skills'], 'frontmatter' ), 'name' );
 	T::ok( in_array( 'tfv-studio', $served, true ), 'Easy MCP AI loads the router skill' );
 	T::same( count( $sources ), count( $served ), 'Easy MCP AI loads all ' . count( $sources ) . ' skills' );
-	\Easy_MCP_AI\Skills\Skills::reset();
-	$catalog = \Easy_MCP_AI\Skills\Skills::catalog();
+	$tfv_skills_class::reset();
+	$catalog = $tfv_skills_class::catalog();
 	T::same( 'local', $catalog['active']->source(), 'Easy MCP AI serves the Nexus folder' );
 	T::ok( null !== $catalog['served']->find( 'tfv-studio' ), 'the router skill is in the served catalogue' );
-	T::same( $dir, apply_filters( 'easy_mcp_ai_skills_directory', null ), 'the mirror is reused, not rebuilt' );
+	T::same( $dir, apply_filters( $tfv_skill_filter, null ), 'the mirror is reused, not rebuilt' );
 }
 
 // ---------------------------------------------------------------- status
 echo "status\n";
 $status = Platform::status();
-T::same( $has_mcp, null !== $status['mcp']['easy_mcp_ai'], 'status reports Easy MCP AI' );
+T::same( $has_mcp, $status['mcp']['engine_available'], 'status reports Easy MCP AI' );
 T::ok( count( $status['rules'] ) >= 3, 'status carries the working rules' );
 
 // ---------------------------------------------------------------- cleanup

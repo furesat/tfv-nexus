@@ -1,0 +1,10 @@
+{
+  "file": "tfv-dynamic-studio-0.24.0-rc1.zip",
+  "version": "0.24.0-rc1",
+  "sha256": "ecab8708999d68fee78838a745d6b7ce8ebd093902eaa789f1432ccfc98dadc1",
+  "bytes": 4867590,
+  "files": 1219,
+  "zip_integrity": "passed",
+  "merged": false,
+  "live_deployed": false
+}

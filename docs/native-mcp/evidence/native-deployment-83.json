@@ -1,0 +1,81 @@
+{
+    "php": "8.3.36",
+    "wordpress": "6.9.8",
+    "checks": [
+        {
+            "name": "SHA-256 mismatch refused before installation",
+            "passed": true
+        },
+        {
+            "name": "Insecure package URL refused",
+            "passed": true
+        },
+        {
+            "name": "Non-increasing version refused",
+            "passed": true
+        },
+        {
+            "name": "ZIP path traversal refused",
+            "passed": true
+        },
+        {
+            "name": "Same-version file mutation invalidates preview",
+            "passed": true
+        },
+        {
+            "name": "Private package upload ticket issued without a public release URL",
+            "passed": true
+        },
+        {
+            "name": "Raw ZIP ingress returns SHA-verified preview with no installation",
+            "passed": true
+        },
+        {
+            "name": "Package staging does not mutate installed code",
+            "passed": true
+        },
+        {
+            "name": "Private package upload ticket is one use",
+            "passed": true
+        },
+        {
+            "name": "Pinned real ZIP previewed",
+            "passed": true
+        },
+        {
+            "name": "Failed runtime health triggers verified rollback",
+            "passed": true
+        },
+        {
+            "name": "Rollback restores every original file byte for byte",
+            "passed": true
+        },
+        {
+            "name": "Rollback preserves network activation",
+            "passed": true
+        },
+        {
+            "name": "Consumed deployment confirmation cannot be replayed",
+            "passed": true
+        },
+        {
+            "name": "Fresh preview after rollback",
+            "passed": true
+        },
+        {
+            "name": "Real ZIP installation and fresh-process bootstrap pass",
+            "passed": true
+        },
+        {
+            "name": "Installed header matches approved version",
+            "passed": true
+        },
+        {
+            "name": "Successful update remains network active",
+            "passed": true
+        }
+    ],
+    "passed": 18,
+    "failed": 0,
+    "transport": "HTTPS package\/health transport intercepted locally; real WP filesystem, ZIP extraction, Plugin_Upgrader and separate PHP bootstrap"
+}

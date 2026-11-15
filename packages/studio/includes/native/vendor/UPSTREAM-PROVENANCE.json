@@ -1,0 +1,3778 @@
+{
+  "repository": "https://github.com/Codeinwp/easy-mcp-ai",
+  "commit": "5ec3612afde0b6226348002faa99ce53996585e9",
+  "version": "2.4.1",
+  "license": "GPL-2.0-or-later",
+  "files": [
+    {
+      "path": "includes/admin/class-abilities-page.php",
+      "sha256": "641c575891fd7000bccf50204787d3e1fd8e6b3adebaacbb9b2fac756d8d82db"
+    },
+    {
+      "path": "includes/admin/class-access-presets.php",
+      "sha256": "493036c84f7739b8bff104e1e5d191c96b906188cddf1b0a68b32c6a1972b2b1"
+    },
+    {
+      "path": "includes/admin/class-admin-page.php",
+      "sha256": "68dbbd0fc25a4ae110ea4fbd0a6cde0dc4d51f824e7fea2d03e63dbedc36cabc"
+    },
+    {
+      "path": "includes/admin/class-app-page.php",
+      "sha256": "fadc9de7a8029adac4fdc43245a31faf8cce8fd9cb9e65bab3c0865390ecd206"
+    },
+    {
+      "path": "includes/admin/class-external-data-admin.php",
+      "sha256": "66340138786fd114e3f6683996a0a6a451a41c10debab009388af9d7b948e482"
+    },
+    {
+      "path": "includes/admin/class-external-data-gateway.php",
+      "sha256": "717dd2581790d08a40e6f73d3f8dd24ec36552a2b46e66c47f18487409704e2c"
+    },
+    {
+      "path": "includes/admin/class-external-data-service.php",
+      "sha256": "437c793893191ad04d88a9320ecb3de8f0af7cc06a22af36f0d5f3a7af476466"
+    },
+    {
+      "path": "includes/admin/class-history-settings-page.php",
+      "sha256": "1433f2094db0f04e8a7c8ab8143cc17bafa40b80cd39304b713db0f172e69c7b"
+    },
+    {
+      "path": "includes/admin/class-oauth-admin.php",
+      "sha256": "82483cfe9ff59d8a13928f01df939123bd5aa25383a7bc5f6e8bcc553775a155"
+    },
+    {
+      "path": "includes/admin/class-plugin-integration-registry.php",
+      "sha256": "cc33daa1baa1acf42fcd462c68341133177909d7d19557f90870ec747aa8eec0"
+    },
+    {
+      "path": "includes/admin/class-plugin-integrations-page.php",
+      "sha256": "df04e5772a4cd1fa73d4afe87766d020e78b750cfa51540baa42932982634034"
+    },
+    {
+      "path": "includes/admin/class-review-ask.php",
+      "sha256": "563a289abe3776a30d9be79d92c34124ee7f435059a0403a4e002a9bece57b4d"
+    },
+    {
+      "path": "includes/admin/class-self-service-keys.php",
+      "sha256": "1d37733230d898f1917d86286ec8bae82060ebd96b47446faedfc1a7f22a412a"
+    },
+    {
+      "path": "includes/admin/class-settings-validator.php",
+      "sha256": "566ba8cd859cbcfd9523a02d439181954acd3240183f29f8e6bda5ab6c81a622"
+    },
+    {
+      "path": "includes/admin/class-setup-state.php",
+      "sha256": "11bdca9fb1b967286d55720ec5829ddf78f2f7cdfbfe5666767a3e2224e77a3d"
+    },
+    {
+      "path": "includes/admin/class-site-kind.php",
+      "sha256": "f5044caaa16f3378c2a88317e854ca3c5bb386d25464e8c5517f909ff7d4a5c7"
+    },
+    {
+      "path": "includes/admin/class-support-text.php",
+      "sha256": "4db007ada5aa29674358fa3683acce653839d5255735af9bf900b217efcdfbb3"
+    },
+    {
+      "path": "includes/admin/class-tool-catalogue.php",
+      "sha256": "5fa32402bd22094d5b934d0e973f9c75d6fdbaa11fdaba70b03fdafe819456bd"
+    },
+    {
+      "path": "includes/admin/class-tool-groups.php",
+      "sha256": "a425a0c261a5e061283fcb1e03b836d216ed82438a53529d9d0b75c6912f8797"
+    },
+    {
+      "path": "includes/admin/rest/class-activity-controller.php",
+      "sha256": "415b9b18042e5c320f0fad3d4122982d66bbcbda3bdba5fd47afc3dd4b15c02b"
+    },
+    {
+      "path": "includes/admin/rest/class-admin-rest-controller.php",
+      "sha256": "bc10b4e0e3e27709a4600c299a56ce24de37aed223b3bb1974aa89554f1b2acf"
+    },
+    {
+      "path": "includes/admin/rest/class-admin-routes.php",
+      "sha256": "3f4277a15cdd50c787afe0cf329cd0f901d8caa499be7f4313bf11bc53aeacc3"
+    },
+    {
+      "path": "includes/admin/rest/class-dashboard-controller.php",
+      "sha256": "40af1fce5405205cc3d165929aa393fdf802e8b2204fbe5088ab723bad16f23d"
+    },
+    {
+      "path": "includes/admin/rest/class-external-data-controller.php",
+      "sha256": "8b7d9d1db86df56c0cd8d2b27e7bef889824f515d08b6dc7ece919eb93ffa77f"
+    },
+    {
+      "path": "includes/admin/rest/class-feedback-controller.php",
+      "sha256": "971bcaba4bb270300d555ad7eb19318f0db51645bbea47a8121e6dc61a2a489a"
+    },
+    {
+      "path": "includes/admin/rest/class-oauth-controller.php",
+      "sha256": "a4b838d1d995dabcb787996197a3fff95da15cda789286c4d84f12f55bfdb5ff"
+    },
+    {
+      "path": "includes/admin/rest/class-rest-namespaces-controller.php",
+      "sha256": "e9b8e084a913666811d676cb836674cfe3353c7e62574418bf21742e3792cc2c"
+    },
+    {
+      "path": "includes/admin/rest/class-settings-controller.php",
+      "sha256": "4a3cb72e95fc007e92a5f0d8a4a07584f2fd75d6b9e1e09fa7fb75e006634ff5"
+    },
+    {
+      "path": "includes/admin/rest/class-setup-controller.php",
+      "sha256": "cb30fc99947c2a6dd30e16cbdf68ae20f871732f459159c7e57d8160c34c08ca"
+    },
+    {
+      "path": "includes/admin/rest/class-status-controller.php",
+      "sha256": "bdfa6432617c6020e6a0ebe517eb6c5a8c6550b6be4c5b470712a25c075ac4bb"
+    },
+    {
+      "path": "includes/admin/rest/class-tokens-controller.php",
+      "sha256": "5f43ef47905d79bf13900eae2ec1287ace102b3e24594ba352c5edcd2ad34222"
+    },
+    {
+      "path": "includes/admin/rest/class-tools-controller.php",
+      "sha256": "9fe5645803c234f528a478939dac1cf82c355497ba30a5335802788326d7bdea"
+    },
+    {
+      "path": "includes/admin/views/self-service-keys.php",
+      "sha256": "114babf188f596786bbef3e9f91f2c60f9aea0c60a69b590362d8da696c7519f"
+    },
+    {
+      "path": "includes/ahrefs/class-ahrefs-client.php",
+      "sha256": "6b4f332eb1d693c259f70f836d14e376870d5e10156546875232ddd76625926f"
+    },
+    {
+      "path": "includes/approvals/class-approval-gate.php",
+      "sha256": "9bdd594fc09a355fbc8b7530e35c0d08c2d837c4424ebc0de260324de9a556e6"
+    },
+    {
+      "path": "includes/approvals/class-approval-page.php",
+      "sha256": "8261ef91a54ac981cb0637d909f8c90920a5748632a3e3d2e485a917720ac739"
+    },
+    {
+      "path": "includes/approvals/class-approval-schema.php",
+      "sha256": "bfd7337c00376b72562435d97420fecb515940b2f80ea5756ca6c32067b13163"
+    },
+    {
+      "path": "includes/approvals/class-preview-values.php",
+      "sha256": "dda435b53cae47a90c4f9e0367219477c7c710b1348c98fa075a76874bd496e0"
+    },
+    {
+      "path": "includes/approvals/class-wpdb-approval-store.php",
+      "sha256": "1f6cb522452ca83cfd157c6d3cc2d3c9bf9c7da28df7c4c124d609a5b5fee4d7"
+    },
+    {
+      "path": "includes/approvals/interface-approval-store.php",
+      "sha256": "960f78d39a7ad81fb8ffd152fe36b6f0a5579404eeb1b988ecdd1a6a5716c799"
+    },
+    {
+      "path": "includes/auth/class-connect-policy.php",
+      "sha256": "b0cb2dfd4d48502422d5c552d8d5e6c3c26f6d981911ba600a7242fc3c81185c"
+    },
+    {
+      "path": "includes/auth/class-permission-guard.php",
+      "sha256": "5c6f5c2ab8f2872ac11352364e975f6989dbd6313ab8c4630d771b2b05c6cd4b"
+    },
+    {
+      "path": "includes/auth/class-role-ceiling.php",
+      "sha256": "197e8ee27f3054d39fc6963f676cd7a8b4bc5714b172f8ba1403e6b8e282224e"
+    },
+    {
+      "path": "includes/auth/class-token-auth.php",
+      "sha256": "d3b0a8551d7aae0025d331caefc7ec5934fc453917140255ed5765367a42cae6"
+    },
+    {
+      "path": "includes/auth/class-token-keys.php",
+      "sha256": "e65be1758e7ffa98b1044c0af6f8ec2d6eab5927abcc904720d8a20a4e060651"
+    },
+    {
+      "path": "includes/auth/class-token-manager.php",
+      "sha256": "662bd2a927c0e4f5e7fd15e93337e5eaad9505ce61a0674083c3e0b232892656"
+    },
+    {
+      "path": "includes/builders/class-breakdance-adapter.php",
+      "sha256": "6a85952d8100d7cb6b36806e216c9539b9058749f2eb7a91bd7e998ce2ba086d"
+    },
+    {
+      "path": "includes/builders/class-breakdance-editor.php",
+      "sha256": "95440c952eda3fc941b547b86858f8a830949381e82e8ab1d97b25449fdddd34"
+    },
+    {
+      "path": "includes/builders/class-builder-registry.php",
+      "sha256": "7bee20b68911759cb3847e0f8e10ab0e5168f7dca3e1dc41cb1f9003bd884389"
+    },
+    {
+      "path": "includes/builders/class-divi-access.php",
+      "sha256": "348a769d39d08404d2cab7e3219cce5fd0c5388c5f3312f7a7b9804f6788f630"
+    },
+    {
+      "path": "includes/builders/class-divi4-adapter.php",
+      "sha256": "60b885450e35306d364dd25934fd103dd5f34a582fc59f5a6b8ef14485f001e8"
+    },
+    {
+      "path": "includes/builders/class-divi4-rules.php",
+      "sha256": "a8c8807888919a7ccbfbca4f1600012321eecd30aabe47bf74ed35480d93b0be"
+    },
+    {
+      "path": "includes/builders/class-divi5-adapter.php",
+      "sha256": "52a2469513ebfec066bd133f80b836ad66789a5a6303d530c584c6f2e299022b"
+    },
+    {
+      "path": "includes/builders/class-divi5-block.php",
+      "sha256": "037961dd86396dd98e84e17645b93b1be9ad280cefe720523c05baedbab650d7"
+    },
+    {
+      "path": "includes/builders/class-divi5-editor.php",
+      "sha256": "3a0f24440765a92d9fcae7f61ec469ba56fe78bc112fbc7a3a0f55bd60067007"
+    },
+    {
+      "path": "includes/builders/class-divi5-rules.php",
+      "sha256": "bb49a0bc00ce72d78f0b2721348959551ac0b932afdee68dc3ddb18c78ac5e0a"
+    },
+    {
+      "path": "includes/builders/class-divi5-tree.php",
+      "sha256": "9e18555a246d2808629f5e977702bfe38311715ee383a80f307d36694c1eb129"
+    },
+    {
+      "path": "includes/builders/class-elementor-adapter.php",
+      "sha256": "fd21853d4f748c4c378dd03fa092697b794209d05452a0402266df2cc2f95ca9"
+    },
+    {
+      "path": "includes/builders/class-elementor-editor.php",
+      "sha256": "a2ddcc653e5bd3829529b10a7a4ecb0a5885c72d919886cdbe55f1a4ec72aab4"
+    },
+    {
+      "path": "includes/builders/class-elementor-tree.php",
+      "sha256": "f2cfa1fb084e01a4baaef26bf85a5c19fcccc36b9493aaa8bea78b44b33cb6db"
+    },
+    {
+      "path": "includes/builders/class-flatsome-adapter.php",
+      "sha256": "9c767baa7b40d02348c152088b9941a2e249ecec29ba267001aca39e65c71c7c"
+    },
+    {
+      "path": "includes/builders/class-flatsome-registry.php",
+      "sha256": "9dec7715118b3477482fa65e697cbd5641375f4fa7ea3d2eaf65eba4a5a9db1d"
+    },
+    {
+      "path": "includes/builders/class-layout-adapter.php",
+      "sha256": "ea65a5e8898ecf0562dbf83c691d5153cd9bf39b951fb56d391e9b654c38be39"
+    },
+    {
+      "path": "includes/builders/class-layout-lock.php",
+      "sha256": "38dfe87e8a4387f44391cfed4010c1fb7dce4812eafdecbf73385f15e564cd4b"
+    },
+    {
+      "path": "includes/builders/class-shortcode-adapter.php",
+      "sha256": "aeb0c25a8527071c9bcd2eea7d0746d7a5958cf3cb1f3f823369a03d0dc20143"
+    },
+    {
+      "path": "includes/builders/class-shortcode-editor.php",
+      "sha256": "910f9840160ba102d0fbcc6e47b29cfa0a857d918b281fdd05e95e6ace5a3e91"
+    },
+    {
+      "path": "includes/builders/class-shortcode-marks.php",
+      "sha256": "ba01713efb28cf66cd404214cdafbd5ea685c95e75521b402a2bdb904194991c"
+    },
+    {
+      "path": "includes/builders/class-shortcode-structure.php",
+      "sha256": "a1c1726c2cea6f866b75d099ec482363d23c39bc651cd4aac8dd30aa0878d866"
+    },
+    {
+      "path": "includes/builders/class-shortcode-tree.php",
+      "sha256": "d5f8419d33379fdfb18370b09ef83480668dbfa49d6d73eeddefc1fffbc56aa3"
+    },
+    {
+      "path": "includes/builders/class-wpbakery-adapter.php",
+      "sha256": "7385068608ee5989bdc08fc132ebaa6cc3689ad01d624f086feae48c0b16e4ab"
+    },
+    {
+      "path": "includes/builders/interface-structure-rules.php",
+      "sha256": "a78f62b59ac4eb9a3d0939bfe92d70d4bc8bd46c51f9e13b4d6bec84f02afec4"
+    },
+    {
+      "path": "includes/cache/adapters/class-autoptimize.php",
+      "sha256": "d4f3ae9a83c0f09a807801e34aca55f2527864eb5fe793a6f50a986c0a0314cd"
+    },
+    {
+      "path": "includes/cache/adapters/class-bigscoots.php",
+      "sha256": "d6183be5c9b319b9eb4d0ecf24d7600aa0fb0169d29a0ab9ad4b909ed9e21f5a"
+    },
+    {
+      "path": "includes/cache/adapters/class-breeze.php",
+      "sha256": "5037a89d2ec47185e3ee5313a037c353b852b658315cff6554e42cca58626593"
+    },
+    {
+      "path": "includes/cache/adapters/class-cache-enabler.php",
+      "sha256": "a8a00d87b7aa8c89a299630e95e0d1554305f1ec2f37029c2e4a2db204aede5f"
+    },
+    {
+      "path": "includes/cache/adapters/class-clearfy.php",
+      "sha256": "daf746fb53c6808012f3be994388bd7f9baf52dbdc45c3d3fa767ebb390c4529"
+    },
+    {
+      "path": "includes/cache/adapters/class-cloudflare.php",
+      "sha256": "067599ce878468fe7cc9f3483bacef7541a7d0806e804d22a15b9ff8eb14cdf5"
+    },
+    {
+      "path": "includes/cache/adapters/class-elementor.php",
+      "sha256": "056e48bf2554eb29afc0b9aeaed3f965afc93833aa88f5a51ac5f6a7c32b6921"
+    },
+    {
+      "path": "includes/cache/adapters/class-events-calendar.php",
+      "sha256": "2cceb874b7222571f4e8efac62f2af32a08e775f2c9fda2641fb9ad1d348f22c"
+    },
+    {
+      "path": "includes/cache/adapters/class-facetwp.php",
+      "sha256": "ee0689b5b80cbc5450541f6019c1b9050867c4c7c19616e63e782133c1d89629"
+    },
+    {
+      "path": "includes/cache/adapters/class-flywp.php",
+      "sha256": "80252dea8d331d05f9d1fce90a8e7c93e733ce6dae616c57bd218ad7880c0a31"
+    },
+    {
+      "path": "includes/cache/adapters/class-godaddy.php",
+      "sha256": "c88b0599481c6638ee9c4527cdd57c4b476fad03d10a6595f9925849299e1518"
+    },
+    {
+      "path": "includes/cache/adapters/class-hummingbird.php",
+      "sha256": "994d84cba6423a9b2e7bdf2eb56d5d37a393fd69e6cc3d7d2228cbaa09c3a7ea"
+    },
+    {
+      "path": "includes/cache/adapters/class-jetpack-boost.php",
+      "sha256": "5708ea9dc79a2c0d6d734bb6bfa2b6bb4f9fec38fbe7019bb1bede3d8ecec79d"
+    },
+    {
+      "path": "includes/cache/adapters/class-kinsta.php",
+      "sha256": "1f4fceff244e113624c72154b3eda7978ba997bd131c5c6c706d2161de230783"
+    },
+    {
+      "path": "includes/cache/adapters/class-litespeed-cache.php",
+      "sha256": "a84dcc001a35c38afbd7ae2d8f898845a4feda2e09e237a7379d7a03726dc685"
+    },
+    {
+      "path": "includes/cache/adapters/class-nginx-helper.php",
+      "sha256": "6bc5947c54b44d56ed2b788972b8976e1600f5e71d0466cdd54c92356282e332"
+    },
+    {
+      "path": "includes/cache/adapters/class-nitropack.php",
+      "sha256": "c15be430bb5b6cad81181321586f0dde4350684a61a415c5f59e0f85dbbab6cb"
+    },
+    {
+      "path": "includes/cache/adapters/class-object-cache.php",
+      "sha256": "8bdd50ef7043fcf07f22fd037500681116d709ed207b236fe000db5787e965fa"
+    },
+    {
+      "path": "includes/cache/adapters/class-optimole.php",
+      "sha256": "eabe5bc96712dbc560b515dd50054b9731e4c4266314e0856a5a6ffa2bce560d"
+    },
+    {
+      "path": "includes/cache/adapters/class-pantheon.php",
+      "sha256": "4c63305e50bceaf62a92a31e36dc8bd9a294c128d80c0eb1fa21ee79073c95dc"
+    },
+    {
+      "path": "includes/cache/adapters/class-popup-maker.php",
+      "sha256": "4a476571ba60365b07cf900c681038c804eb46134a3013f952aeedbce91f38fe"
+    },
+    {
+      "path": "includes/cache/adapters/class-pressable.php",
+      "sha256": "6e81cf87d85df370cd1b808f6b9285f0dc89093819028140f61f7ef12d826fe9"
+    },
+    {
+      "path": "includes/cache/adapters/class-pressidium.php",
+      "sha256": "e0e71139f9304cca3974450950e2add0b5c7bf6dc9c2699050cbe3f0dc626c54"
+    },
+    {
+      "path": "includes/cache/adapters/class-proxy-cache-purge.php",
+      "sha256": "1baf61cb97245905600cc60f1d18f8966db153a71e7b440651b7195ae530d992"
+    },
+    {
+      "path": "includes/cache/adapters/class-rank-math-sitemap.php",
+      "sha256": "190771fe8bd9631f5a6b43ceeba8dce2d176c096bb3c30f7eef6b237b5210a0f"
+    },
+    {
+      "path": "includes/cache/adapters/class-seo-sitemaps.php",
+      "sha256": "6975a0cfa30c6e05152c326204c67e06f9919cc003661786cb696e32966c6f3c"
+    },
+    {
+      "path": "includes/cache/adapters/class-sg-cachepress.php",
+      "sha256": "8d2c45dcfd7a9462150ad4fb9d238c51f2fb0c1330b8adbf84748733ed24c608"
+    },
+    {
+      "path": "includes/cache/adapters/class-smart-slider.php",
+      "sha256": "dc6f45efbf0083e91514439e4247dc272dfe3bab337cb9564b2eb334d806f3fc"
+    },
+    {
+      "path": "includes/cache/adapters/class-smash-balloon.php",
+      "sha256": "246ded72f651f5744f962487678bff08bbfde9b5ea7f409927491c2a619a8157"
+    },
+    {
+      "path": "includes/cache/adapters/class-speedycache.php",
+      "sha256": "441d57abe37a69ccf4db8a4b31d5321f42f52b0e4fb0cd682f4ef4b3b0ae7a37"
+    },
+    {
+      "path": "includes/cache/adapters/class-spinupwp.php",
+      "sha256": "5110f8c5b25db70088d42d47af3584bad5f373ec4cb516e6bf1bdb9147c785cf"
+    },
+    {
+      "path": "includes/cache/adapters/class-super-page-cache.php",
+      "sha256": "4295fdee9387aadcbe3d9202b925d223212f34b320dd85c2d4baeec8e34cf6b2"
+    },
+    {
+      "path": "includes/cache/adapters/class-tablepress.php",
+      "sha256": "5f8bd00d4c0fb1770074b479754caa3454ce357d67a58a89206f021e9360c7c4"
+    },
+    {
+      "path": "includes/cache/adapters/class-w3-total-cache.php",
+      "sha256": "6fc6f972b35f7deae7d8602a1b30aca977442dff04962f3faef958575b4302d8"
+    },
+    {
+      "path": "includes/cache/adapters/class-woocommerce.php",
+      "sha256": "8b9cd9cbdc038cd9ff173c40b9ab03ebb3ebb6203f1c65b8536e013a51fc5f77"
+    },
+    {
+      "path": "includes/cache/adapters/class-wordpress-vip.php",
+      "sha256": "d39ecdba1ee97df7d3b6da25561937667a7c4b6238bc7405472761bb5bab4e56"
+    },
+    {
+      "path": "includes/cache/adapters/class-wp-engine.php",
+      "sha256": "0629dac29424f07687b874e8b8d19d2d49b36392ea44537e24a7c1e1b1af497c"
+    },
+    {
+      "path": "includes/cache/adapters/class-wp-fastest-cache.php",
+      "sha256": "b046179192491c38cbeecf6964d19bdf846b2ad5b12e41528ead6979579b1b98"
+    },
+    {
+      "path": "includes/cache/adapters/class-wp-optimize.php",
+      "sha256": "dfeb0f7c346a55f66c1b72b4acc7ee290e49b904f957e3b8ff7efa5c9459670c"
+    },
+    {
+      "path": "includes/cache/adapters/class-wp-rocket.php",
+      "sha256": "275c32f79a0ae6b3312e75245b0848db6df36d8c2356a7ba776bee186606514f"
+    },
+    {
+      "path": "includes/cache/adapters/class-wp-super-cache.php",
+      "sha256": "f28969cfc29dc991ce66e8471986ab7acc18798419d9fdbfc662825d062fef03"
+    },
+    {
+      "path": "includes/cache/adapters/class-xspeed.php",
+      "sha256": "73f5d565f97d476d1e15e7871b60894daa58b723d73e1a7ac06363cdb17e6626"
+    },
+    {
+      "path": "includes/cache/class-cache-adapter.php",
+      "sha256": "db9804c2ccc2d34285f69ed99f226903bfdeb8f18ef98624100ba6a52c06dedc"
+    },
+    {
+      "path": "includes/cache/class-cache-noise.php",
+      "sha256": "a40374cee884ab202ef2a12ca28411fda3d825e1f0423c3ffaeb72fc3317f21c"
+    },
+    {
+      "path": "includes/cache/class-cache-purger.php",
+      "sha256": "7504e0eebcf1dd247755a45303dab9c8162ab99ad51489a8383bb72c45b96727"
+    },
+    {
+      "path": "includes/cache/class-cache-registry.php",
+      "sha256": "f41b1921b70a3e60a2fc2a09b93c34ecd29fa4cc7b6c10738b03c6ec42b7c2a5"
+    },
+    {
+      "path": "includes/cache/class-layer-result.php",
+      "sha256": "3275c9adac1c6a279db29a6152fc0824518afe5c96d81ef3b26838e53d09dada"
+    },
+    {
+      "path": "includes/cache/class-page-cache-opt-out.php",
+      "sha256": "08d939292fefb9e6b181142252c69ec5dce0ad10674843c9b20f785e07c1ee93"
+    },
+    {
+      "path": "includes/cache/class-page-cache-queue.php",
+      "sha256": "782eb5eb24503ec64821bce52e012297a18f10ec72d0263e8dd2f75e63c5175b"
+    },
+    {
+      "path": "includes/cache/class-post-urls.php",
+      "sha256": "70a14fed77c1bd76ad2630842e63f0c6746b6d30be437009d6cff0139ba6e041"
+    },
+    {
+      "path": "includes/cache/class-purge-request.php",
+      "sha256": "acd44f9b0f06cf8730b57ea2aeb1352a0c37329673f7a15696327b5216d7bd4f"
+    },
+    {
+      "path": "includes/cache/class-unmanaged-layers.php",
+      "sha256": "2d22b91ad3bdd50162443720845cea8410310ba1701adb92a77ff86b248f7324"
+    },
+    {
+      "path": "includes/cache/class-url-guard.php",
+      "sha256": "d881a5e73e651e3c979fde9d9ec004540d11b43085366b1fc97a46620c6c8e7b"
+    },
+    {
+      "path": "includes/cache/class-vendor-calls.php",
+      "sha256": "6ba1f76a1639b3ca795aa4336bdad60207837c63d17e9640e85d3b966e435660"
+    },
+    {
+      "path": "includes/class-ability-seed.php",
+      "sha256": "5a026692528c108783925c095dcc61fe035f9c20763fc22d84c7b2e77350cb3c"
+    },
+    {
+      "path": "includes/class-abstract-google-client.php",
+      "sha256": "6df9a07cd835a4165d7c9c70a2067ace37f98e6ec1377fecb926597ac632bc11"
+    },
+    {
+      "path": "includes/class-activator.php",
+      "sha256": "6f8a7e3ae2514af1536e39339e7cbfd6cdd82960b665d3a0c0238f3a62c5e91a"
+    },
+    {
+      "path": "includes/class-audit-log-repository.php",
+      "sha256": "f0d99a8402c3c1635c31c3e53f8c7fa5019e6e36a848caf4bcd4c208349caa75"
+    },
+    {
+      "path": "includes/class-auth-header.php",
+      "sha256": "12609ccdf0eef5fe608d3294b03f671bedf19f34e31e5f28e84ca2fb44789d90"
+    },
+    {
+      "path": "includes/class-autoloader.php",
+      "sha256": "4935bca65732e1414ba384d271e480bb9ee923a9ed4e979339e0e8756ae1aa32"
+    },
+    {
+      "path": "includes/class-class-map-loader.php",
+      "sha256": "79a452f0b25e27169736d0b665e96da07a762c7633a8277e2e3ebf72251d8616"
+    },
+    {
+      "path": "includes/class-client-ip.php",
+      "sha256": "23be516d1697bbc7e2d9f0c8ac1ca9276bdca7a1baf35e2380182f6afd6956d2"
+    },
+    {
+      "path": "includes/class-config-admin.php",
+      "sha256": "b7aabeba3b5f2d785cc5256a537e47dedd2823b5a025e43315e7446e0feff13e"
+    },
+    {
+      "path": "includes/class-config.php",
+      "sha256": "11a2a04f5547b39dc9c8eae8ce3c3fc09a587b39e6092490f78d7f698bfeb167"
+    },
+    {
+      "path": "includes/class-console-styles.php",
+      "sha256": "cbf43f3ed7edd6dee26e2d2ec734cd09aba96488e3317b4a82e43235f6b02169"
+    },
+    {
+      "path": "includes/class-database-engine.php",
+      "sha256": "0006acc4c8142eef78524778dfe3da870ba99a10574753d8f6560cc418b59c92"
+    },
+    {
+      "path": "includes/class-deactivator.php",
+      "sha256": "eb4247edfcda64c25dda6eebe4da52420da2a8fa382bb67b2b2e3e0ea56e667a"
+    },
+    {
+      "path": "includes/class-external-data-flag.php",
+      "sha256": "cccec49273ff2a1399369d5906741c4bb52fd69ec829b68454beec54b41432a4"
+    },
+    {
+      "path": "includes/class-fixed-window-counter.php",
+      "sha256": "613235c2463634924d8b61f7b1262ec7777df9aa1e8299b0de01d01d6c6e43a8"
+    },
+    {
+      "path": "includes/class-option-lock.php",
+      "sha256": "bf5a45ba9c631c27c1944090813d9e0c3d996e01807e3a3aa68bacea34e7c4c3"
+    },
+    {
+      "path": "includes/class-plugin.php",
+      "sha256": "97c5f8103b628b75503b42283c0d5b37da2313a4aaa63236dc787c1ad59ece6a"
+    },
+    {
+      "path": "includes/class-provider-credentials.php",
+      "sha256": "875e5a01942ac0c1b30e804d431388f7f97f05d595f2c250f9dba98736c527c2"
+    },
+    {
+      "path": "includes/class-schema-guard.php",
+      "sha256": "7a9322fa7a6dcb478c782fe7552127ba49a05a49621f5a4899225fb0498050d7"
+    },
+    {
+      "path": "includes/class-site-host.php",
+      "sha256": "3f276966a7fb4bc66fa73ab391a469ad12a1b68cc807ecff63ef8a657e219467"
+    },
+    {
+      "path": "includes/class-text-redactor.php",
+      "sha256": "97e86c8c52ef45eef826270a99e2fccfde449ed3fc5c38cc901158c1d412f503"
+    },
+    {
+      "path": "includes/class-themeisle-sdk.php",
+      "sha256": "dbb7530c1e9ad410de1f2e903db3dfd3b71b6d9088652b621076ac75e3419bc8"
+    },
+    {
+      "path": "includes/cli-router/LICENSE-wp-cli.txt",
+      "sha256": "f908ff6c11aeaf987d7028380da38b58d779035edbccb838ab3622f1ec408af1"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-comment-adapter.php",
+      "sha256": "39a8811d8e18a4341bf058cd1698f9cafa85e745aefe3ea158c5ad0c9af7edf1"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-core-adapter.php",
+      "sha256": "0c5f678fce0fc8f016e02059a909b4ab9818e6e42310b921a099a1251c4d58ed"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-cron-adapter.php",
+      "sha256": "7e6090f3de82e8bf79f6b8e881592b9cd58a105f6124216b25c4d36da5a4a19f"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-embed-adapter.php",
+      "sha256": "69a1fa5a96c70a8e31a905cde6041739d8e3f093ba7cb55d2b3125c2719fa57a"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-language-adapter.php",
+      "sha256": "f98ecbb3c294cbee487cdb210e402395f8123ef84ea1d33d66b91280b42f40df"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-media-adapter.php",
+      "sha256": "219150cd85c536dbd34f13ad5c8d4bed67ec9b61e1e292ca7aaa68289a3052cb"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-menu-adapter.php",
+      "sha256": "cba652ad7e3a07b3822edf67c178de0381629a85656daf4cb6cad5d0bf8ad33a"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-option-adapter.php",
+      "sha256": "50eedeb10d5530d0f66abf41e9d4c75e6fcc47e0f18464330e950828fa1fdc3e"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-planned-run.php",
+      "sha256": "2a46497667cad4f8403f50cdd90823eaf53f5eabbf5327e868242b4f5a9ad7cc"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-plugin-adapter.php",
+      "sha256": "2efb0c486a2a4e1056508e72d722c6c84b66dbfb86eeb44f02a48c76d63b5bf0"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-post-adapter.php",
+      "sha256": "03de8683f147c747d0ab79c09a0dc604e62a12317315063a39f87e7202bb7bf2"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-post-meta-adapter.php",
+      "sha256": "6266db900c04577c06f25654a13e4090fadff282419d33dcce5309429b487477"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-post-term-adapter.php",
+      "sha256": "3e447f93e8fb6901f6d2703b02e0d2be3134c3d7bc0a14482a146c46fd8caacf"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-search-replace-adapter.php",
+      "sha256": "432db6d6ef48f6d9930e3a2a3fb4f3244a7eca08bb9c70719b637f69d1089c57"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-sidebar-adapter.php",
+      "sha256": "72ad1ace93fddfd2c7ca23923e1c561c2ddd0b9b7c8e410719c6c8af14067715"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-site-adapter.php",
+      "sha256": "a3535fa57cadc00f6c7a6df179c57bf2fcedaf6d2c8c821546bb002088df758b"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-term-adapter.php",
+      "sha256": "65a9777ae1af8c5f81d177d0f3187965ce5267048399959cfca80edef405c03b"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-term-meta-adapter.php",
+      "sha256": "bfa9beec33ccd5f91bdaf77142369c146fb7b14449648e2dcdb265cf10506d32"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-theme-adapter.php",
+      "sha256": "18f119fc88a556e3b1fb8c94142f3ecdb6206401abe0e82dfccec5d6f705d559"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-user-adapter.php",
+      "sha256": "1b5127e6d1a4b8990208cb98d4c20b4a554c5bb304242e12462ec70a89bea65c"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-user-meta-adapter.php",
+      "sha256": "dc426bde36ff1a6e411619f78e5f685f8a0042d59f296e86ac81f7cc81613b73"
+    },
+    {
+      "path": "includes/cli-router/adapters/class-widget-adapter.php",
+      "sha256": "08ef94c6010669133228e92c2e0cbf5ace85bdb55869ade3a203f596e61ed89b"
+    },
+    {
+      "path": "includes/cli-router/catalog/cache.php",
+      "sha256": "c7959604cbb8855b2e411704549b1bf238ec569a2d20e08adad1ea837bf13880"
+    },
+    {
+      "path": "includes/cli-router/catalog/cap.php",
+      "sha256": "9c607be8633d45eadbd9510fd0b25502603007ef20b5c8a62342a50f9fa3102e"
+    },
+    {
+      "path": "includes/cli-router/catalog/cli.php",
+      "sha256": "8ac0523de28c5abf1af99790b9f56f81deb2c22053353ff4a735a65aa6669da4"
+    },
+    {
+      "path": "includes/cli-router/catalog/comment.php",
+      "sha256": "1f2d182122c99a469fc8dc272c36ef5d1043d11922500474adc6cf58de0275f6"
+    },
+    {
+      "path": "includes/cli-router/catalog/config.php",
+      "sha256": "269da01652b5ee6b0048ae95a18f02596e7e24cac22ddca20f7bbb72aae3b3c6"
+    },
+    {
+      "path": "includes/cli-router/catalog/core.php",
+      "sha256": "a08c95fb00ac992caaf0efe4868f4a4124e8d041bf2aa80d505f3d33d77b770b"
+    },
+    {
+      "path": "includes/cli-router/catalog/cron.php",
+      "sha256": "674fb41698b5414639a21ecb88299d4840484ba83f787e52f05d26f9701165b0"
+    },
+    {
+      "path": "includes/cli-router/catalog/db.php",
+      "sha256": "e03564359527042132e99da5ba0b51eb785013a00b63ac9afd443dd317de9511"
+    },
+    {
+      "path": "includes/cli-router/catalog/embed.php",
+      "sha256": "4f7bd6835c889f5b1010d2efc533839948add53c76d203ac715cdad967f3af02"
+    },
+    {
+      "path": "includes/cli-router/catalog/eval-file.php",
+      "sha256": "9e8d2e4ef2a5976dbd6a7c537e031c17181b0e1e32e35b5fad3d22f329061a32"
+    },
+    {
+      "path": "includes/cli-router/catalog/eval.php",
+      "sha256": "09c5eebf51b24e213c09fd13362acff0365c8d173c44f49f97932ae71375d2fd"
+    },
+    {
+      "path": "includes/cli-router/catalog/export.php",
+      "sha256": "fc7e11ba23f60529b44ef5b824d2aa27ba9ebda9da95c85c399f7555211c58fb"
+    },
+    {
+      "path": "includes/cli-router/catalog/help.php",
+      "sha256": "9d0bc4000dca36a5065b73d9e0012f4b5942b89de80125fe46d53ef5c0e26ff5"
+    },
+    {
+      "path": "includes/cli-router/catalog/i18n.php",
+      "sha256": "df7dd92bd115b20ccd718322e7dfe7f4f2d05d5cbcd876718008dbbf5ca27f30"
+    },
+    {
+      "path": "includes/cli-router/catalog/import.php",
+      "sha256": "0ff7588196e6bd1c2715e8847b0d97cf4914e6ae3d5154881049bbaf32cd0de2"
+    },
+    {
+      "path": "includes/cli-router/catalog/index.php",
+      "sha256": "4de4b72e715978809e1e0858db02ce4cfcfeffafe5bbc909459434408d560d91"
+    },
+    {
+      "path": "includes/cli-router/catalog/language.php",
+      "sha256": "ace1c53cda252e14b8181aac47192b92bcdc3c0e45a90fa5b24040b5358b4659"
+    },
+    {
+      "path": "includes/cli-router/catalog/maintenance-mode.php",
+      "sha256": "b477380d948f87725fc6fbf94c199aab1cc9cf62e20d4a1a430f992e62007d3f"
+    },
+    {
+      "path": "includes/cli-router/catalog/media.php",
+      "sha256": "c0283b8e843a3e903150f66d02280b04994ceb01b4998c8dcd8f45c2869bac90"
+    },
+    {
+      "path": "includes/cli-router/catalog/menu.php",
+      "sha256": "b9f8f0009827b49f182448746fb75fd8dba8e1313b5a751411179c6e81297bbb"
+    },
+    {
+      "path": "includes/cli-router/catalog/network.php",
+      "sha256": "50268e1528b269ed582c22453940dc8fb728c03e63b565b569432f39602aa049"
+    },
+    {
+      "path": "includes/cli-router/catalog/option.php",
+      "sha256": "df1dbac29473e4211a72ea53ff868a5061e3487ce864dddac22bb59b613483c3"
+    },
+    {
+      "path": "includes/cli-router/catalog/package.php",
+      "sha256": "d0074594d0d195f56df125e6dcd52107e48728095592ca94cb2041f1baab19b9"
+    },
+    {
+      "path": "includes/cli-router/catalog/plugin.php",
+      "sha256": "0d615a0fba32dcd357d8c71ae9a4a3c4bbfa6a920cfdf2233de058770f80fdc5"
+    },
+    {
+      "path": "includes/cli-router/catalog/post-type.php",
+      "sha256": "6502c9a6ac447d9b34f934251a7afa8bd130c071cfe87082c04da02ff0d6f300"
+    },
+    {
+      "path": "includes/cli-router/catalog/post.php",
+      "sha256": "685a6ced05fb715a6c2c2962a917d1fad71f04574c771c018dc02c540a6f2da7"
+    },
+    {
+      "path": "includes/cli-router/catalog/rewrite.php",
+      "sha256": "ac2f688584376275a690c7790ad875659133c54a83702e66ac483877ff409d9d"
+    },
+    {
+      "path": "includes/cli-router/catalog/role.php",
+      "sha256": "f88443ffd41e365c5ab3cda4d4c5a87a5fa8f026080e82227307aa99cb617db5"
+    },
+    {
+      "path": "includes/cli-router/catalog/scaffold.php",
+      "sha256": "8a9da68dfcf1aafa7f2278d932ccbfa8384c9080a853b6498d86cf9dfa206ef7"
+    },
+    {
+      "path": "includes/cli-router/catalog/search-replace.php",
+      "sha256": "80255080da74581b458c6639133f6e7c70d65f9688e3783837b3feddbc582bfc"
+    },
+    {
+      "path": "includes/cli-router/catalog/server.php",
+      "sha256": "46a7c407fab81744df99b9b6c55a2f0f39d11c92adb8ac539b8a32a9835e1b21"
+    },
+    {
+      "path": "includes/cli-router/catalog/shell.php",
+      "sha256": "24c7b9c00b611a7eafff7ca8cc0e3d287ea35dbf2f69aa59a6dcc6deebf6356e"
+    },
+    {
+      "path": "includes/cli-router/catalog/sidebar.php",
+      "sha256": "bb8b47839d044dee30d3443f1fd7cff3f577befc205d2d7be11d8cba9903bd5c"
+    },
+    {
+      "path": "includes/cli-router/catalog/site.php",
+      "sha256": "2c92a9e69f1c8390267d1915d039d6641968dc85e8a986a9564812887b66b1db"
+    },
+    {
+      "path": "includes/cli-router/catalog/super-admin.php",
+      "sha256": "d97fae65d7879d45599566bb9b13f1b8dc555e3e959f3fbadfbe136e42daeec0"
+    },
+    {
+      "path": "includes/cli-router/catalog/taxonomy.php",
+      "sha256": "d3168e828861c214e6431fbd3a69e866046c5d3ad5444ea73d4225e816fbb89f"
+    },
+    {
+      "path": "includes/cli-router/catalog/term.php",
+      "sha256": "483c5887feef39accc098cd5184a6bde06642320aac71079ee8e1264829281b7"
+    },
+    {
+      "path": "includes/cli-router/catalog/theme.php",
+      "sha256": "4b5e7354ef7120303d8ed03624a9f15361c7120db4283314a7f0da08b639c92d"
+    },
+    {
+      "path": "includes/cli-router/catalog/transient.php",
+      "sha256": "62ddb9ee4a114c0893a22543e9275f728d7c0df6e9a624a1174c6b90845d737d"
+    },
+    {
+      "path": "includes/cli-router/catalog/user.php",
+      "sha256": "d01c63328103301a4fbcb7884757a78afc203cfeec6696fbce573b971963fe9e"
+    },
+    {
+      "path": "includes/cli-router/catalog/widget.php",
+      "sha256": "4c36b688e045ffad893b06536dbfa47c4beca5515c6bdb3b6e4469ccd11e95ee"
+    },
+    {
+      "path": "includes/cli-router/class-argv.php",
+      "sha256": "a1045e94a9ce1f384280d69c82cc7f74f4980540fabdd98a1a7cf76b124a399a"
+    },
+    {
+      "path": "includes/cli-router/class-batch.php",
+      "sha256": "c2077dd63b2c2690f7e2ef136e3f324dfa100cf7f72e285aa347d25f89391156"
+    },
+    {
+      "path": "includes/cli-router/class-capability-grants.php",
+      "sha256": "d28aa899fd9709964309ffcdbd7f08d13f0032916ea96b0ebac1c9c37b6abb11"
+    },
+    {
+      "path": "includes/cli-router/class-catalog-commands.php",
+      "sha256": "a79a14fab83bdb42538751273d53e811cc284b87a87dd139274285e8fbcc2093"
+    },
+    {
+      "path": "includes/cli-router/class-catalog.php",
+      "sha256": "feea3f319988687ec19a438d8ed9292466a6db302e03d0d1ab98d5bdff4b4927"
+    },
+    {
+      "path": "includes/cli-router/class-classification.php",
+      "sha256": "b06b8d4ac139a28a392f02e9c07f92fb64647197a31e0983b91aa7d84b23b5ea"
+    },
+    {
+      "path": "includes/cli-router/class-cli-exit.php",
+      "sha256": "50349615c790d77f508c142afcb11adb95a8f175d0605d2667daa4c5c7dccef8"
+    },
+    {
+      "path": "includes/cli-router/class-cli-parse-error.php",
+      "sha256": "670287e09deebe824eefa72e6c522b4885df5624499a6684615825830fcd5e5a"
+    },
+    {
+      "path": "includes/cli-router/class-command-handler.php",
+      "sha256": "aae04297613d364e428b8b8873a2fdf5e7287eeacb1a68b546c0918088c7ec04"
+    },
+    {
+      "path": "includes/cli-router/class-confirm.php",
+      "sha256": "8146812fe5e9b9eadb2a1651526850b73461c32311c242d6da46c0ce58f00d67"
+    },
+    {
+      "path": "includes/cli-router/class-context.php",
+      "sha256": "0c2cb3398ea5fe380c444fb4a51e066517bd926c6a2e3e18ce3c442284afc135"
+    },
+    {
+      "path": "includes/cli-router/class-csv.php",
+      "sha256": "bcb92ea5d67e49740d0b36f5dd85c016953e7320e45ed9094c85f44ea36691fe"
+    },
+    {
+      "path": "includes/cli-router/class-db-object-command.php",
+      "sha256": "b91c46b8c668c261c662530742a3f184cf399f1a7c93b1f57c1c8cb6fd5d52b5"
+    },
+    {
+      "path": "includes/cli-router/class-envelope.php",
+      "sha256": "a387369d0361d7167bb422048d816d8059d94c81737699ef5b9a90ca5563f0d8"
+    },
+    {
+      "path": "includes/cli-router/class-fetchers.php",
+      "sha256": "d8b89cdbc38e625ff163ca570090ae230d5f2569e76e886ca40fd11540534817"
+    },
+    {
+      "path": "includes/cli-router/class-formatter.php",
+      "sha256": "b63389663da4ce828591b92db06fc1f6a10004083f7d31eb1d63d920e1514a08"
+    },
+    {
+      "path": "includes/cli-router/class-help.php",
+      "sha256": "d28f3e2f2d93d501268f51e8d4d349e94229d26b5a87050160b703434fdca151"
+    },
+    {
+      "path": "includes/cli-router/class-ids.php",
+      "sha256": "b6896b275a5e08b274134cbe9b03a15a73498241bde89d6abf8f0acc470c2df7"
+    },
+    {
+      "path": "includes/cli-router/class-invocation.php",
+      "sha256": "384cf3959e5288f071165249d7e520f0ed047806310de55c490e477627a12c95"
+    },
+    {
+      "path": "includes/cli-router/class-mask-guard.php",
+      "sha256": "1abefb3b8cdb94aa38606562fd787552eba8e44cc96ed61b665e26bde427c91e"
+    },
+    {
+      "path": "includes/cli-router/class-meta-command.php",
+      "sha256": "5826941fb80069768960ca0b92c9f557d37f9876b20d714f68e11806613f1ac8"
+    },
+    {
+      "path": "includes/cli-router/class-output.php",
+      "sha256": "313087acc25df32c74158abf0b87a117395f4c0c6de8fd48e9338f7c2b108080"
+    },
+    {
+      "path": "includes/cli-router/class-package-arg.php",
+      "sha256": "1bf5ec15cb0233c7b344d7cee70b81752291c862fb697349176b58e737233b4e"
+    },
+    {
+      "path": "includes/cli-router/class-read-value.php",
+      "sha256": "ef658ebdee1bb4ddf8b94526b8b8715157f69c85042540554d792658ca3b0c44"
+    },
+    {
+      "path": "includes/cli-router/class-redactor.php",
+      "sha256": "977e93f261dfb418c6cdbe843ac9817e185a1d7c275c928da88fbf339aea0ec9"
+    },
+    {
+      "path": "includes/cli-router/class-router.php",
+      "sha256": "d26371f9050f57e34229cc89b74bfedaabda06ab0050eed67c763848e5c0e146"
+    },
+    {
+      "path": "includes/cli-router/class-routes.php",
+      "sha256": "a25d85dc0c649f9ec762e2529c7a697c7ca62a98f6d67e8a02cdaa234be55b7f"
+    },
+    {
+      "path": "includes/cli-router/class-self-protection.php",
+      "sha256": "a5684368c3c465c4ec1258ef322755b639aa464030e0d33c992b5d316c4ea2d5"
+    },
+    {
+      "path": "includes/cli-router/class-shell-lexer.php",
+      "sha256": "e5aa425638af7b53f55f618d6acc8b349a21ff5bd04da7f4d4bcfcde836bc8be"
+    },
+    {
+      "path": "includes/cli-router/class-synopsis-validator.php",
+      "sha256": "57bd48116d6a5874662667a061faa8d7529993ad1d9d0119da85ad9c49cd4ddc"
+    },
+    {
+      "path": "includes/cli-router/class-tabular.php",
+      "sha256": "275063171137cc9fc89fbd689e24ae71799b391e5716f10775d8aef812450715"
+    },
+    {
+      "path": "includes/cli-router/class-terms-command.php",
+      "sha256": "4dc5e3d623a0a6d33a655375a3243f38827c2378c7c2159bcf97c9704a4941f9"
+    },
+    {
+      "path": "includes/cli-router/class-url-mask.php",
+      "sha256": "11985d9d142949c19f7dd1006498123198b629232446621848b265da0fdf830e"
+    },
+    {
+      "path": "includes/cli-router/class-values.php",
+      "sha256": "631f79ff1dc4a988c5e6b67a0ef59bb1dea283326803634af2dd17f8ebf8e077"
+    },
+    {
+      "path": "includes/cli-router/class-yaml-dumper.php",
+      "sha256": "2451c225e04f9ddf4c4e045b7accdacfeb7f390fc9b2eecf4057603799c053f9"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-cache-handler.php",
+      "sha256": "5e97c96cfaed8a038ac3ee755fb7a6a1af0ff09612c10bdaad9afeb166f8a4f9"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-cap-handler.php",
+      "sha256": "3b27ca7aff0cb8b262904c3fbb7d27ce1c6ae1b3e392def29205cf485d84b82f"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-comment-handler.php",
+      "sha256": "4e488c77b53d39547b2ac0e590d155746b7c9912835b0399dd4600d1f59f5fa7"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-comment-meta-handler.php",
+      "sha256": "79998de2e0d59fa164ec3fe84f6318cd2ed1974fa6b8b4fe1519c86fe0152e61"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-core-handler.php",
+      "sha256": "44e0d6715f2d56cb8a05744865e2b153f6dd8deab4208a9b7ffe579069075cc4"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-cron-handler.php",
+      "sha256": "9366fda85e276c2c3ebad161ec90b5fc076d814c70f4221ef067d4ffa66db608"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-db-handler.php",
+      "sha256": "9cf6f6d736a6335f567536fc5d4db426a7fc8661c2ddf292c234b120e3337b42"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-embed-handler.php",
+      "sha256": "6c9246e5dda3fed51939c0a0ee28ba485f6f9343689b0bad2913c153ca5c0247"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-language-handler.php",
+      "sha256": "fd22a3f1e5bd50e99e1fb3290ab289a294ec5aa137eac61f1b868320b16e556a"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-maintenance-mode-handler.php",
+      "sha256": "9b76a29a65a2fdcc11e3f8d301bdab4a7645431b3fd40f77e78fe53ad1f66eef"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-media-handler.php",
+      "sha256": "ab5b73baf1b154c2b969a55f8dedffc42ea9bb97091a19292ca5b5e927d6d273"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-menu-handler.php",
+      "sha256": "098d9ba44d0df530626abad5d050e72336aca336e5441abfe3c0a0401ee9d431"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-network-meta-handler.php",
+      "sha256": "3447b7902de33c77f150014205aded82269cd4614318a706d7d282be487b7597"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-option-handler.php",
+      "sha256": "2e6124eff3002367ebf45766b768c5b395823ac9aa2835506d30568283de3afa"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-plugin-handler.php",
+      "sha256": "28e44a614f7946cb415fa1591839734415b82ccff990e0d7a845ecafc57250f2"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-post-handler.php",
+      "sha256": "03e86c09f11848b11ffe88b4b780b3ebed82a072005961d9a36410a8e285fdb1"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-post-meta-handler.php",
+      "sha256": "6ad97f9323077e3130fd8bdf0b5839d1730b6d750c66844f380a68399cb77dbe"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-post-term-handler.php",
+      "sha256": "5f09371e45dfe4bd7cf1e44e283a6d9a74940602a908668c44dcdd9a3228e9c1"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-post-type-handler.php",
+      "sha256": "8e9556cdaf64a50fe84441dc04177a399c26ce05ecfcc7e4e16b09eaef2c99ea"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-rewrite-handler.php",
+      "sha256": "e6ab8d97848a0ad1004fe8ac5c79804cea5f97bab2ff4e3a36f665de379bc3f0"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-role-handler.php",
+      "sha256": "ee8a425ac3f9c2d80bec48e87fe3934e9b08e2fa468955d3a367843dc6f4f73b"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-site-handler.php",
+      "sha256": "e0a8002610fa35160a76f5abbbe5f7395047103d9544cf9a9f1712dd8377053a"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-site-meta-handler.php",
+      "sha256": "4054aed0a03668686ef66dd2dda30d5b3d2df18db33b69cf06e8cd2b141cfbe0"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-site-option-handler.php",
+      "sha256": "d23318582672a9876273303cad67f901693ee293eff2b84dfa2fa73b6055181d"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-super-admin-handler.php",
+      "sha256": "387634cf9e7a4ad9d299cf104f07d34f1ec10559c176cec298aa18728d984ccf"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-taxonomy-handler.php",
+      "sha256": "e4471eb29a4828689579f8dfe3c27552a33762aaf2d995dd0e41456111df356d"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-term-handler.php",
+      "sha256": "114085ba0b4bde3fdf0bf22f5be96bf90bcacf77a07b9462f62dc4980f6f4c82"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-term-meta-handler.php",
+      "sha256": "ce021438d841e71c98a4d741cb3123ca3b1b733ef27f9dbcfd42131e1f1f90da"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-theme-auto-updates-handler.php",
+      "sha256": "779d9c7a6a2da6817f0f54bd63dc7f46519d8937ff48190ca9cf93635d5fd424"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-theme-handler.php",
+      "sha256": "34463a583328fc7d8863af0a18adbd5bfd088d0eeb2630f162ec47526d6c5924"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-theme-mod-handler.php",
+      "sha256": "4300c9371c152885a2f2c11f50365d8bdf4f1b9dcefdfc13b6d5095921818bc4"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-transient-handler.php",
+      "sha256": "13ac896cbe3232c5e6b078d9d8248210b5716a6f3ee9208a9487c4afc567f674"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-user-application-password-handler.php",
+      "sha256": "a6d09d1e3f3702068adc85c1351f14d41834637568f44bbe08de82d85816a827"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-user-handler.php",
+      "sha256": "1fb3e5560b56df1ec3acb06f0d9f4d10f236be3ab89312ffd7963ea372263db7"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-user-session-handler.php",
+      "sha256": "8be2fc2aba336eb9cba3e692b6a8c4e46f4b365e7cf10ff0a41a838d26a3932a"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-user-signup-handler.php",
+      "sha256": "26d1c689f8532a67a7af5a43201630ab68392902341d688ed7d723d94de4af3b"
+    },
+    {
+      "path": "includes/cli-router/handlers/class-user-term-handler.php",
+      "sha256": "9d8cac70fd32e0c9e4e41484c5e5b846b19000149aeb6fd66c16777d2e343a85"
+    },
+    {
+      "path": "includes/cli-router/routes/cache.php",
+      "sha256": "f76092de8a124e8cb4cd256fa792c6ce5c3e354c914c4f3aa48faaecb8b48878"
+    },
+    {
+      "path": "includes/cli-router/routes/cap.php",
+      "sha256": "1951f0044a64c6cf8e6c2c660335af830c588e6d33f660c8b6b1a6097192358b"
+    },
+    {
+      "path": "includes/cli-router/routes/cli.php",
+      "sha256": "d649b53ae9a511e129a33f50c8409edb4a6a033e8951f0530e0e5338d6838553"
+    },
+    {
+      "path": "includes/cli-router/routes/comment.php",
+      "sha256": "1ba233986c290e17670225b8fd2a7b7842d22838b4d711a9792239b89efdf852"
+    },
+    {
+      "path": "includes/cli-router/routes/config.php",
+      "sha256": "8de5d4a2eff41d3d47f7fc2efa7f164c95056716a1040e1275eda2e071327c1c"
+    },
+    {
+      "path": "includes/cli-router/routes/core.php",
+      "sha256": "97684e1123cc9ff49db5c2a814b2d4392e9a7f6b0c077b0da49238a55f77bac5"
+    },
+    {
+      "path": "includes/cli-router/routes/cron.php",
+      "sha256": "4379b9a791779ecf7a55f2219c8ad1e95474d7b6dab2dcadff536d8774498c5e"
+    },
+    {
+      "path": "includes/cli-router/routes/db.php",
+      "sha256": "56e4d234fcaf8897ca8956539fbe4c6a2efe048fa01620f9b4c8f82fc3db6b5d"
+    },
+    {
+      "path": "includes/cli-router/routes/embed.php",
+      "sha256": "ba9984628253d2b79ce823eff895e8f058dc891b14137ac8481e78b6c8be9fcf"
+    },
+    {
+      "path": "includes/cli-router/routes/eval-file.php",
+      "sha256": "64ad2e32c9978bbf27893b77dcec6b15311017dccab871e7d1bbebab50599c79"
+    },
+    {
+      "path": "includes/cli-router/routes/eval.php",
+      "sha256": "4e7264fa528493be3a0eaea7a55dfd1ef42863ecfef6fb749bcfce3eecaf5267"
+    },
+    {
+      "path": "includes/cli-router/routes/export.php",
+      "sha256": "d5ce88e4e8ea1adead26631915108d89953331dff7f9bd873ae76eb841552158"
+    },
+    {
+      "path": "includes/cli-router/routes/help.php",
+      "sha256": "1107a442b4a53748cb1e57fb7cd1c177a555c52a681aa9c131a7118051c77b22"
+    },
+    {
+      "path": "includes/cli-router/routes/i18n.php",
+      "sha256": "157454f8c08131f7cf698469ce10d19ba122a048b581d7623c8a5c74336f093e"
+    },
+    {
+      "path": "includes/cli-router/routes/import.php",
+      "sha256": "8deddbd063bece34648f716223e1a209fd084b53827bc41b5889f4e3e334093b"
+    },
+    {
+      "path": "includes/cli-router/routes/language.php",
+      "sha256": "01d2cf5e978bee161259b2643b7f3260ca2f85f21f7c6e0c5b2f9f43421fcfc4"
+    },
+    {
+      "path": "includes/cli-router/routes/maintenance-mode.php",
+      "sha256": "fd3ef0917ac98b249f56acd4ad3a4af0f18bc30f60b93a6248e682e28853032d"
+    },
+    {
+      "path": "includes/cli-router/routes/media.php",
+      "sha256": "7b05609fe7fb2361c25d34ea3ee269e5f092a6b657546770e11ab73a4b1d2835"
+    },
+    {
+      "path": "includes/cli-router/routes/menu.php",
+      "sha256": "4b2a7b73d00c45a5a89e9cbcec817a7952c1bfb79a74f5dec1a549ef2ae15a64"
+    },
+    {
+      "path": "includes/cli-router/routes/network.php",
+      "sha256": "03e9c403271ee1b9945d201bcf5a56091993b5294bac5c60468a7bcd79437d4a"
+    },
+    {
+      "path": "includes/cli-router/routes/option.php",
+      "sha256": "6bdd0a7ff2370dc6acb04c4d002df23092ac9f8283f64daaf5d7abb5ebf9f426"
+    },
+    {
+      "path": "includes/cli-router/routes/package.php",
+      "sha256": "73e95b5575ca94ce5118f1489006c2f48d3898da967f0bbf8d1ea4e9577016d2"
+    },
+    {
+      "path": "includes/cli-router/routes/plugin.php",
+      "sha256": "caabb7794017cc06fd721cd609394539c498a5a7f46cee7d8f9ff66de868225a"
+    },
+    {
+      "path": "includes/cli-router/routes/post-type.php",
+      "sha256": "c58749d6ea0858a5058f3090ed79f2d36bda11380021e885153e1e43a399305e"
+    },
+    {
+      "path": "includes/cli-router/routes/post.php",
+      "sha256": "4ec594c54bb3be6d88ad863b48d507e197efa107adc81215ae1c6523930c5129"
+    },
+    {
+      "path": "includes/cli-router/routes/rewrite.php",
+      "sha256": "7c35c893e12e5adbd76f7269114313915b345fabd41411213eea700a9e023939"
+    },
+    {
+      "path": "includes/cli-router/routes/role.php",
+      "sha256": "6591a46d555994ff2e358b703d10133dbfdfcd05b8f2227f08955e3d0b37cd66"
+    },
+    {
+      "path": "includes/cli-router/routes/scaffold.php",
+      "sha256": "7c9116e7c8875cd2502f05f6668f4ee4c74dee301a471e9dde17af1e71d9fd45"
+    },
+    {
+      "path": "includes/cli-router/routes/search-replace.php",
+      "sha256": "8d5ebf55b9496053c3eb78b59e8191f04b805948c6a257009a67d92701f697f5"
+    },
+    {
+      "path": "includes/cli-router/routes/server.php",
+      "sha256": "2eb76501db998cdf870972ffef91d996918c0dc2e3847605129b60c2b03be11b"
+    },
+    {
+      "path": "includes/cli-router/routes/shell.php",
+      "sha256": "c44d52c1b539c3ac13d9e1afd6cb640b93827c7ce8261195b70291a6f1b8d6fc"
+    },
+    {
+      "path": "includes/cli-router/routes/sidebar.php",
+      "sha256": "db56c77916a1d40d2daee45382bd2206ff2b5575a9fce56c83b0f162c5120cfb"
+    },
+    {
+      "path": "includes/cli-router/routes/site.php",
+      "sha256": "461398c090a39a0f5b1963c3d5274192c1b22513d80d4e8c5fd28fde639e7a69"
+    },
+    {
+      "path": "includes/cli-router/routes/super-admin.php",
+      "sha256": "4a5b9bd4d8e0055973d8258e3c8f8009a66b720e141793d8bbfdfb1ccfbb0afd"
+    },
+    {
+      "path": "includes/cli-router/routes/taxonomy.php",
+      "sha256": "c7832984157914b54ddc1ad8002bd7520d1f4e2b390787df8696a0450f02166a"
+    },
+    {
+      "path": "includes/cli-router/routes/term.php",
+      "sha256": "e3f54864dccad2e0465bbc97166f4a1acfc11047aaf266dc22073025f612f7e0"
+    },
+    {
+      "path": "includes/cli-router/routes/theme.php",
+      "sha256": "b240e74f2e43d69ac46f24f651a97ff9ee6a1cddcc420ae4e9e8684c15ff42c1"
+    },
+    {
+      "path": "includes/cli-router/routes/transient.php",
+      "sha256": "e27e62b51aac53c99417de00208bc9df708413af5d1abf5a0a92bb0a9cf913d8"
+    },
+    {
+      "path": "includes/cli-router/routes/user.php",
+      "sha256": "7c6f42486fdd18f54581bd2594608fa8e2cfa820f2b2f9a282e9382f769ebd82"
+    },
+    {
+      "path": "includes/cli-router/routes/widget.php",
+      "sha256": "c0215850755fdf53516a1713b14c2c0ea8af78fd98abc6562bfcd9e6d15bae9d"
+    },
+    {
+      "path": "includes/compat/class-breakdance-abilities.php",
+      "sha256": "3d4ea742afacb22ac27306d8309f981d4bf5d5f6c39d75218de14bb56f9680a7"
+    },
+    {
+      "path": "includes/compat/class-compat-registry.php",
+      "sha256": "fb1c64376f2b2502903d353b2cb36950872ba3281a0240696377458fe2d96f66"
+    },
+    {
+      "path": "includes/compat/class-compat-shim.php",
+      "sha256": "28946e1739e4bdee0591e418aa21b9f800465d350025465509a577abfe747b52"
+    },
+    {
+      "path": "includes/compat/class-elementor-abilities.php",
+      "sha256": "62a573012e42b0a12d5ab6643a88522f5e2297346f681656b5b4b79b875c1373"
+    },
+    {
+      "path": "includes/compat/class-learnpress-abilities.php",
+      "sha256": "195b30de1ed09896dad3f35769a7edcd9e24d460f75acb633bf72fa8fe5f602f"
+    },
+    {
+      "path": "includes/compat/class-vendor-abilities.php",
+      "sha256": "edb6fb8453f75adc388d8ac2f5aed736833bfedd430dd0a0e13cf4e60eb1e742"
+    },
+    {
+      "path": "includes/compat/shims/class-astra-customizer-loader.php",
+      "sha256": "e69cc275e9905fc4952c782d9fef0eeb539b044be35d71361fe70afea7c8e141"
+    },
+    {
+      "path": "includes/compat/shims/class-buddypress-loggedin-user.php",
+      "sha256": "8d64c592f8213978939f79bea84553d4aa02d6cc5f5483d2295f6e0ed8359fce"
+    },
+    {
+      "path": "includes/compat/shims/class-elementor-frontend-controls.php",
+      "sha256": "b4fcb8b7214854fc918ed0ff721ccff97f317e9e321f0438b78b8ed505bd52cd"
+    },
+    {
+      "path": "includes/compat/shims/class-learnpress-mcp-auth.php",
+      "sha256": "c8468b9ad0bafdb38aa7abad529f865813bc13ce2dd4122fc33b41646e998125"
+    },
+    {
+      "path": "includes/compat/shims/class-sitekit-user-binding.php",
+      "sha256": "a4d8a490baf54fab2c6773463d0ad62ccf2c83442870b79556283d672d414f63"
+    },
+    {
+      "path": "includes/compat/shims/class-tec-event-update-fill.php",
+      "sha256": "92b43af2b45b4f47c81f962559bdcb26f6f810264fe47e5f480750145bca22ab"
+    },
+    {
+      "path": "includes/compat/shims/class-tec-no-duplicate-reuse.php",
+      "sha256": "894a82e6f3be204f264dab9b881c3bc8db3048a255ea51ea5ee568770079f8ab"
+    },
+    {
+      "path": "includes/dfs/class-dataforseo-client.php",
+      "sha256": "a1660624d4fd82be35070c98e324533dc1c69c44d23715edcea1ff80c64be0e6"
+    },
+    {
+      "path": "includes/diagnostics/class-blocker-copy.php",
+      "sha256": "c52cbfa018afdfe249cf4e5253685a2aa7fe8903e3dfcf249a3e98103a14a69c"
+    },
+    {
+      "path": "includes/diagnostics/class-check-config.php",
+      "sha256": "27266f9c2e3e7434c73e1e08c489aacb166195bdfac716ff6eb8efdf62cbeee3"
+    },
+    {
+      "path": "includes/diagnostics/class-check-conflicts.php",
+      "sha256": "6d2d0012755c515fec6695673880b8c21505cd714c05531f635c1ad971b3a2c5"
+    },
+    {
+      "path": "includes/diagnostics/class-check-discovery.php",
+      "sha256": "7d02221918e4fce686d178996a2d1224c468ac4d701ae7cca3d3b42843ca921a"
+    },
+    {
+      "path": "includes/diagnostics/class-check-edge-block.php",
+      "sha256": "25e5ec3794520b519664862fb056f18eb0a82290a4b90eeb94369f036ae39e51"
+    },
+    {
+      "path": "includes/diagnostics/class-check-environment.php",
+      "sha256": "f1bbc37b30b46cb0a9e8c5c17dc3ee909946ac29aecf436c65954605aba83753"
+    },
+    {
+      "path": "includes/diagnostics/class-check-header-probe.php",
+      "sha256": "cb65c963ed87f5e9af4f8bbcc5719e6f8776351fcbd50da5da569472309dfb0b"
+    },
+    {
+      "path": "includes/diagnostics/class-check-multisite.php",
+      "sha256": "74f4036711b0f0a0ac41ba330aa06209cde0d7531ecd7ac62d9df1bdd35c989b"
+    },
+    {
+      "path": "includes/diagnostics/class-check-notices.php",
+      "sha256": "89d4d8d8363ed2fddad7e660c02017f95b0a84e0e8a5309186f9e9d565d094c1"
+    },
+    {
+      "path": "includes/diagnostics/class-check-observability.php",
+      "sha256": "f7b5b91d353d31eca8bd8ae960cdb40ddad9ea29616fe9ea5d9c10ce20114baf"
+    },
+    {
+      "path": "includes/diagnostics/class-check-schema.php",
+      "sha256": "bac6c766d64fbb4a1fb9f735901c7be54930e223cc22c9b6ae3ce13966964c99"
+    },
+    {
+      "path": "includes/diagnostics/class-check-session.php",
+      "sha256": "4a604282c902d48f0c51ad7002dbec1653b501e04b2353f0ca1aacc381143999"
+    },
+    {
+      "path": "includes/diagnostics/class-check-sign-in-reach.php",
+      "sha256": "e3758efbd843d064f4774321d2ae18baf7e06f9c3c2b9473f65016518f60b49d"
+    },
+    {
+      "path": "includes/diagnostics/class-check-tool-visibility.php",
+      "sha256": "98094c21b5e3c706b6fdbd011bcc2e10e0b8c54fbdac36fca41d14818c4522af"
+    },
+    {
+      "path": "includes/diagnostics/class-check-transport.php",
+      "sha256": "30038e372b781ef0e5b1b87235dd6bd1d591b635d4d0d0622d65c31f69ef67d0"
+    },
+    {
+      "path": "includes/diagnostics/class-diagnostic-result.php",
+      "sha256": "c00489a3a9f2f65c17ad5885e870f3feb67892c4fb75304b9f3e3494009926df"
+    },
+    {
+      "path": "includes/diagnostics/class-diagnostics-notices.php",
+      "sha256": "1c4ec3ed066f86f8633219607169da1541dc6d8c3137a007736eaede32a4f9b1"
+    },
+    {
+      "path": "includes/diagnostics/class-diagnostics-site-health.php",
+      "sha256": "94e7c933e5a3fe3ac63c7925be8dcc82869e32f26f54c714cfd34facc58989a2"
+    },
+    {
+      "path": "includes/diagnostics/class-diagnostics.php",
+      "sha256": "dedeaa6e71d6a08e48a9ddd41b0146d3c03b36874280fadea4a4dd146868d8d8"
+    },
+    {
+      "path": "includes/diagnostics/class-htaccess-auth-rule.php",
+      "sha256": "8106fe4153b83c7a2d2afe84fc99d24c34fcc948b275ff59311431f6d11e0b10"
+    },
+    {
+      "path": "includes/diagnostics/class-htaccess-plain-routes.php",
+      "sha256": "8a03874f6207d88ef886b46240ff061274b11af09d1fd57238a7c8260038d682"
+    },
+    {
+      "path": "includes/feedback/class-feedback-availability.php",
+      "sha256": "b1f510a9e7e431700a7cf7dd8aeaf01d102d809719603847e78feb58bbcf2e42"
+    },
+    {
+      "path": "includes/feedback/class-feedback-queue.php",
+      "sha256": "4f10847fec5b957b64d0f9e89b65a606ac4ee1be1d6864f21edb7c42ec58522f"
+    },
+    {
+      "path": "includes/feedback/class-wpdb-feedback-store.php",
+      "sha256": "e3e3277a64ce7c241601592b8fc71ad1fec77bf88f1efdb8e4415b9f82bd0b23"
+    },
+    {
+      "path": "includes/feedback/interface-feedback-report-store.php",
+      "sha256": "e111a67fd699b1f5b316f938245aa67116ba91d58a97301a1c9f3cb60d080684"
+    },
+    {
+      "path": "includes/functions.php",
+      "sha256": "f496fde0e9d3a9cea38820cb48dda578ab7191112bdad4c0a911d5b046b3ee3f"
+    },
+    {
+      "path": "includes/ga/class-ga-client.php",
+      "sha256": "da6e7776a29433353a5f9fa866e43d7cb4e6ec81f7f0741c2d7ad206dc8ade09"
+    },
+    {
+      "path": "includes/gsc/class-gsc-client.php",
+      "sha256": "7d55fd05f62c1a3cc7402d7d906b29e647773070ab217b4bd23c2d66694c2c98"
+    },
+    {
+      "path": "includes/history/class-change-context.php",
+      "sha256": "29cf137ed22c5e9c47a9889389050b8e0194d504130366fd5ee51b817c48aa4f"
+    },
+    {
+      "path": "includes/history/class-change-db-interceptor.php",
+      "sha256": "0bd7cdb10891756f17cf3e1a55fcc4a5113188537bb990958cfb33ea1261a8b9"
+    },
+    {
+      "path": "includes/history/class-change-external-intent.php",
+      "sha256": "febd18e99c7479e3beb9f1023325d76332a7c50cdfb97496152630bce9adc956"
+    },
+    {
+      "path": "includes/history/class-change-log-repository.php",
+      "sha256": "59f2f7e55606d0c5d4375b7b7db8882b68c0353ddaab5f995ceb135e0866753e"
+    },
+    {
+      "path": "includes/history/class-change-log-schema.php",
+      "sha256": "b36f66fe8672243e015b949130c6e022d2c3a423a777be179b325493301866ad"
+    },
+    {
+      "path": "includes/history/class-change-recorder.php",
+      "sha256": "019e02c734ccf790ae5e5d10134145423e93eb5644bedc9b90a63f2c46938fb4"
+    },
+    {
+      "path": "includes/history/class-change-redactor.php",
+      "sha256": "fa8bb4ae0c6d2bd2309e7b8c0bf4937d46ff348f8b2c9b2128c252f008b7e0e7"
+    },
+    {
+      "path": "includes/history/class-live-state.php",
+      "sha256": "925175276cdce17a098e92a1e90850cf8edf3b0359d0c4c9e4308aa920ed7f81"
+    },
+    {
+      "path": "includes/history/class-rebuild-planner.php",
+      "sha256": "3b487c1a9ac292c497fe501922a86d659901836d52c294d5f3d5ec389e3e7be7"
+    },
+    {
+      "path": "includes/mcp/class-argument-schema-check.php",
+      "sha256": "5eb3495a2f2aeb440e0d98cc0a719a8acfde95a4ddc771c93cae45acf08680d8"
+    },
+    {
+      "path": "includes/mcp/class-blocked-capability.php",
+      "sha256": "37faee61bb22b0fce76743f6252eccd243f4ab53256be9e000e52b25119c0730"
+    },
+    {
+      "path": "includes/mcp/class-boolean-arguments.php",
+      "sha256": "2caf67025c317d6da15b616ef54c5d004b7efc2f51458798233b26c1b2144421"
+    },
+    {
+      "path": "includes/mcp/class-call-observations.php",
+      "sha256": "6943eaec396c5b7632370028a8ec0a9b616876c75b941f8ff652138c0a77f7e9"
+    },
+    {
+      "path": "includes/mcp/class-detailed-runtime-error.php",
+      "sha256": "54ebac766d01a369615662a02b94e7ef88710e3beab05b8655b692079bec8e43"
+    },
+    {
+      "path": "includes/mcp/class-detailed-tool-error.php",
+      "sha256": "f39ba430748250e1c362ef583bd6f3451e85ffd296e760d046b3cdf82cb768f0"
+    },
+    {
+      "path": "includes/mcp/class-error-codes.php",
+      "sha256": "4358b7dd9a787e19f4fc2ace5e83e2362593f90f75d783d1fc1de6b9a7100292"
+    },
+    {
+      "path": "includes/mcp/class-file-result.php",
+      "sha256": "8fec4f4a001c62cb2ca2f052e70ba7ed35403a04a6be3e9559369404a3c4e1c9"
+    },
+    {
+      "path": "includes/mcp/class-gemini-safe-schema.php",
+      "sha256": "0d8b8bae56c74ccc38eef53f0b685d8207bcb697fae8800b8dbdc830bd4f7171"
+    },
+    {
+      "path": "includes/mcp/class-json-rpc.php",
+      "sha256": "ba8a1d947a6d79041d674bb38dee9efac7ef030b168578fdbb8903dbff98322a"
+    },
+    {
+      "path": "includes/mcp/class-off-schema-refusal.php",
+      "sha256": "ae0edca918d8e6df4895fde12f8ea9d6294b65323d5f20284e062ff99decd6ec"
+    },
+    {
+      "path": "includes/mcp/class-option-guard.php",
+      "sha256": "7698384a19d905c3d85491f06404ad7095f241b60c41ab56bcd94cb955dca706"
+    },
+    {
+      "path": "includes/mcp/class-refusal-text.php",
+      "sha256": "0c567f1e044d539c04d10ac36247aa42bb9bc016bbc4ae3eb39e845905f93bae"
+    },
+    {
+      "path": "includes/mcp/class-rest-auth-override.php",
+      "sha256": "b753a8725e3977c37e8de24e73c976ae49392b01b69c984e70234748279f6d77"
+    },
+    {
+      "path": "includes/mcp/class-server.php",
+      "sha256": "0b7b4522b03e0b7421cf886c6b3ecbc5eba70ee1201fed2eed40a06354492d1c"
+    },
+    {
+      "path": "includes/mcp/class-session.php",
+      "sha256": "fd7aa6512534afa3a513f70d04bca0a45313528adf1c5e2b92d132f59c716a3f"
+    },
+    {
+      "path": "includes/mcp/class-tool-call-stack.php",
+      "sha256": "e7c49ae4eee7ac53a76a94a4565b4407e232c741c0a192a12b8debc81657126c"
+    },
+    {
+      "path": "includes/mcp/class-tool-status.php",
+      "sha256": "7bd39206cdb498dd31ca226f1e527bb8f6e28e57abf4bf1ecb55440aa6ccba30"
+    },
+    {
+      "path": "includes/mcp/class-transport.php",
+      "sha256": "0c52a5a5b97360c655aa57d86679888e9b68d414f301c5295bb1af14c7b1b643"
+    },
+    {
+      "path": "includes/media-upload/class-upload-route.php",
+      "sha256": "e97c6a685a9bdc195a87d036cbe244d3bff9ee1a1e5edb13abd990cc686840da"
+    },
+    {
+      "path": "includes/media-upload/class-upload-sessions.php",
+      "sha256": "e0d754f64836a5451f71f4c3e92e1b90dc1b85cd0943ccfb730fc918255d4ba9"
+    },
+    {
+      "path": "includes/meta/class-meta-exposure.php",
+      "sha256": "4836818658071cb566bc86acc3f01c64decd6d11808168734d3172b852bbcee0"
+    },
+    {
+      "path": "includes/meta/class-meta-field-provider.php",
+      "sha256": "a9fd8ed1b94e3b33aa729ddde5faffe745344df09fb9a00ffa61ebe37c5e3090"
+    },
+    {
+      "path": "includes/meta/class-unregistered-meta.php",
+      "sha256": "12558631e3f38180a2986df62b11b5643ed632ec1851c4888f5395d459aab202"
+    },
+    {
+      "path": "includes/meta/providers/class-divi-meta-provider.php",
+      "sha256": "6db159ba98ad173b7b6239e644126603c2085b29c10981fad7dc5c9341d3ac56"
+    },
+    {
+      "path": "includes/meta/providers/class-rank-math-meta-provider.php",
+      "sha256": "3ffe12fae00d46baa089dac083704da52d3ef1a95554da7b86f8fb5faebef852"
+    },
+    {
+      "path": "includes/meta/providers/class-seopress-meta-provider.php",
+      "sha256": "57ddec766988d2ac76ee6df8a05dc6b919819eea53a32bf95d3b0261fa9fc8dc"
+    },
+    {
+      "path": "includes/meta/providers/class-tsf-meta-provider.php",
+      "sha256": "89258b2589027e5edb12245fe403f62826fcdb623cb8ce491a2cff25cccb0823"
+    },
+    {
+      "path": "includes/meta/providers/class-yoast-meta-provider.php",
+      "sha256": "0d5f56e0a8cff1baac4fb53d0f77cc32ceb00341721a886af68e3393bf956903"
+    },
+    {
+      "path": "includes/oauth/class-authorization-endpoint.php",
+      "sha256": "721c25a9549e0f35e66d73a3a481d5d51fd4f5f59f0e98652200f296ae905db2"
+    },
+    {
+      "path": "includes/oauth/class-client-metadata-reach.php",
+      "sha256": "27b8ae03a9232f4fda8c4480a520f2fe8bb13fb4e2a5786ae8ef467dc924773c"
+    },
+    {
+      "path": "includes/oauth/class-client-metadata-support.php",
+      "sha256": "cbdf0a57ebe40d8701b21446448f532ee8537690d7f99b9daa03d08012e0e903"
+    },
+    {
+      "path": "includes/oauth/class-client-metadata.php",
+      "sha256": "37b57058383365b5bbdbffe0003bed705c5cb42c81c8315aecacfec5b26c925b"
+    },
+    {
+      "path": "includes/oauth/class-client-registry.php",
+      "sha256": "6d843898b01eb5d5d260ba3c9eb96e0cfd3547013d372eb30159428b30fff09f"
+    },
+    {
+      "path": "includes/oauth/class-consent-screen.php",
+      "sha256": "6b40cbc2d3c64140b3f0e0ac7e9de933c0c52c333c1ecc69dc3894236d8e2eaf"
+    },
+    {
+      "path": "includes/oauth/class-device-authorization.php",
+      "sha256": "46d1584e02fa5b1aed68eda6c57d3c2c29035366b309c0982a761d6e47c2ab02"
+    },
+    {
+      "path": "includes/oauth/class-device-verification.php",
+      "sha256": "f8c006ecf0992c778a2b0c57f0ccf38be27e40712cec613d0341da6c7a64e058"
+    },
+    {
+      "path": "includes/oauth/class-discovery.php",
+      "sha256": "a0ec2d0db56f9ad42c34d1b520877f300daedd7c5f3934b7b8a98ac2d7a99b69"
+    },
+    {
+      "path": "includes/oauth/class-oauth-routes.php",
+      "sha256": "81d104cae547252f460a8620c7c98bbc412f9473161f1289c9f681410fe95564"
+    },
+    {
+      "path": "includes/oauth/class-oauth-schema.php",
+      "sha256": "343a583ec574b8e93b7b7f51d4ba60624c674691b89e840058abe8ca659e1b93"
+    },
+    {
+      "path": "includes/oauth/class-oauth-site-move.php",
+      "sha256": "c16944d97afa50d2877fa110b04ff4af5338b2bf666d4d005efa7f78cb1f2882"
+    },
+    {
+      "path": "includes/oauth/class-oauth-token-manager.php",
+      "sha256": "ac36c3ef2c816a0121a50047bd00ad435bcedb821a9b1f4ef9c8fd7eadf0a714"
+    },
+    {
+      "path": "includes/oauth/class-oauth-token-validator.php",
+      "sha256": "e5ffdbfb13f52174091c33f2d9ac09d3a27378b4cbd61a3fa2778a93c8fda81e"
+    },
+    {
+      "path": "includes/oauth/class-role-limit.php",
+      "sha256": "ae71cc7023e808112a978b4400837cc4cbe635d26b0c76595027b3588c85217c"
+    },
+    {
+      "path": "includes/oauth/class-root-fallback.php",
+      "sha256": "3550b6cc28cbcfc1e023ea5546bccdf906907f9faa74c82216799d2bc3f6cf67"
+    },
+    {
+      "path": "includes/oauth/class-scope-availability.php",
+      "sha256": "950aa97e111cbd0c302ae076bac40e6e3b32738da88581c8e75239a29d4c3d1a"
+    },
+    {
+      "path": "includes/oauth/class-scope-map.php",
+      "sha256": "9910b3c1bd5f9b39a6bedda3bd26a3b20072899baf87f1c355087c7125860cd0"
+    },
+    {
+      "path": "includes/oauth/class-step-up.php",
+      "sha256": "871109d684421dade3597b14c34b5eb9692929990cca271d9a6c7ac360b26753"
+    },
+    {
+      "path": "includes/oauth/class-token-endpoint.php",
+      "sha256": "d45be3d7c4c8f5dd10dcc0714485a4567dedb1da96550f3baf93a9c05ea5c02b"
+    },
+    {
+      "path": "includes/oauth/views/consent.php",
+      "sha256": "e490848a5f9f290f66333661658399460bfd2793fb3a24b7534d67a6c2400127"
+    },
+    {
+      "path": "includes/oauth/views/device.php",
+      "sha256": "be3fda4782106048c3bebf270054c2d2f960b990bcd08be599b84230084a67d1"
+    },
+    {
+      "path": "includes/preview/class-preview-link.php",
+      "sha256": "c21fc9139cb14cab555ee05d874f4616eee9a99678e458dae071387fa1c85884"
+    },
+    {
+      "path": "includes/privileged/class-privileged-admin.php",
+      "sha256": "d895c579f55abc3f5b822cd09f83309dc8a51489c78ceac334867fdc55848138"
+    },
+    {
+      "path": "includes/privileged/class-privileged-groups.php",
+      "sha256": "f92e55140005595d5f475acb8e399a2322852a4367ae04d34101bdff506ed63a"
+    },
+    {
+      "path": "includes/privileged/files-read/class-action.php",
+      "sha256": "79ab71b2ef822227a1924d993adf6b063ff0d3c87ea8181bd726a54334aabc6e"
+    },
+    {
+      "path": "includes/privileged/files-read/class-list-action.php",
+      "sha256": "d9f767e3e2121104c33c3b88795892c1e8a2e91f90c27bf51970c53282cae116"
+    },
+    {
+      "path": "includes/privileged/files-read/class-outline-action.php",
+      "sha256": "c16ec8c7c67c58cb85fd80930d13455807a0e92dcca13673089a8b0fdd121a54"
+    },
+    {
+      "path": "includes/privileged/files-read/class-outliner.php",
+      "sha256": "818bc11cfb33927618ca808d89d612530de1387b7992cf2944b932f521e505e7"
+    },
+    {
+      "path": "includes/privileged/files-read/class-read-action.php",
+      "sha256": "ff25d29e48eea292b02d70122c05d139c993f6d062fb018449e656db7664d5c6"
+    },
+    {
+      "path": "includes/privileged/files-read/class-refusal.php",
+      "sha256": "b1a110727529048d5730d6c50f4422aa1a8d789c328c44d64a648112e752dbe3"
+    },
+    {
+      "path": "includes/privileged/files-read/class-resolver.php",
+      "sha256": "5061f1acc7f86611fe94b6f88f165d79b43d84b23067752804f84665473b7045"
+    },
+    {
+      "path": "includes/privileged/files-read/class-search-action.php",
+      "sha256": "f99fa9069b1d581f2840588bb7c5857dbe6fb55bb9efbb442e6f4b045657210a"
+    },
+    {
+      "path": "includes/privileged/files-read/class-searcher.php",
+      "sha256": "280c155e94c5a603da02548a028f81164bf387ec982b5b242f4d645f3ea012f0"
+    },
+    {
+      "path": "includes/privileged/files-read/class-text-file.php",
+      "sha256": "bd26116e811d904e5f7ae62db139fe3783f6f46fcd82d482f3552df8c4633766"
+    },
+    {
+      "path": "includes/privileged/search-replace/class-job-store.php",
+      "sha256": "32b662693b0e1b42076e36f3c780b7c6536296ee3d55c84aa75521e64b7ca3bc"
+    },
+    {
+      "path": "includes/privileged/search-replace/class-jobs.php",
+      "sha256": "8b5a55d3174fa0aab1ca1df60ec8a700c3121a6127eb9cae53a4f3dee5f76f0c"
+    },
+    {
+      "path": "includes/privileged/search-replace/class-replacer.php",
+      "sha256": "d8d2d1954df4f4de41c40edb401e69ba8b03e076e26d0e9d4427eb220575c778"
+    },
+    {
+      "path": "includes/privileged/search-replace/class-runner.php",
+      "sha256": "a6870a7be62721f4cf6bad9415d8d500e86161bcd7d089788b760062cde7cfe9"
+    },
+    {
+      "path": "includes/privileged/search-replace/class-wpdb-database.php",
+      "sha256": "9b5e9b5fa9e0d838be59a76e1d510fb118620ac95bd7717e4013120bccc1614d"
+    },
+    {
+      "path": "includes/privileged/search-replace/interface-database.php",
+      "sha256": "86241e2ecb426100271fed6eb022fc3ba842706e66e69ef572e8da19d9edf3e4"
+    },
+    {
+      "path": "includes/resources/class-active-plugins-resource.php",
+      "sha256": "cdd6f2c5c534b4396c66d59e41bb692307ee53dc394a680140773f825075fbaa"
+    },
+    {
+      "path": "includes/resources/class-approval-card-resource.php",
+      "sha256": "ff320a639aeff137aefd3b2c4bda4635b824e9d3804dd6d1cbb7bdf0f28fa039"
+    },
+    {
+      "path": "includes/resources/class-authors-resource.php",
+      "sha256": "38784a5073d8b709b6088550eeeb22c0a5ab9bbe5fb15e10c54f1b6276736d72"
+    },
+    {
+      "path": "includes/resources/class-base-resource.php",
+      "sha256": "c73b7a6f6b64c55bfba9fd18cf21c4b443e53b052a42af44cd0be1a46ab6f92c"
+    },
+    {
+      "path": "includes/resources/class-discussion-settings-resource.php",
+      "sha256": "4851e882304f7bccf0701bc6afa676ec0b60c3ca68b277d2d590adacd559acfd"
+    },
+    {
+      "path": "includes/resources/class-draft-posts-resource.php",
+      "sha256": "d304a1d2a316c6bc75a416484356f45bd7a47348e5b04b6ce0db3ddda26ff5ac"
+    },
+    {
+      "path": "includes/resources/class-menus-resource.php",
+      "sha256": "482fcf36b04b63c2ea183a437f68005fbc2349465a0c059fd09ed860d8ad6ae2"
+    },
+    {
+      "path": "includes/resources/class-post-types-resource.php",
+      "sha256": "72019ad8dce3ea8109e495cb277c0b24ce540532c25838ebaa7da776ea5aee57"
+    },
+    {
+      "path": "includes/resources/class-reading-settings-resource.php",
+      "sha256": "027af9de803181d2b53777a1e96fdbfd67445a2953932e8022f26ef6fcb7bbfd"
+    },
+    {
+      "path": "includes/resources/class-recent-media-resource.php",
+      "sha256": "82f2162e3a27663fc2d9101c09020f1fa6c38855ff19ab06b97b2903862f13a6"
+    },
+    {
+      "path": "includes/resources/class-recent-posts-resource.php",
+      "sha256": "83b8f0a73bc072cfd33e70f595b32794d3769bd75c04c32e6c3aafc1e3cf78fe"
+    },
+    {
+      "path": "includes/resources/class-resource-registry.php",
+      "sha256": "fb304b6287ad7bc24c278e6c4103f83a5773d0e05f96c6358027dc795f5a17a5"
+    },
+    {
+      "path": "includes/resources/class-scheduled-posts-resource.php",
+      "sha256": "efec230d8548eb7251dcd83248776e4c4bea4e970c2e2807efd3c4f21a8e1954"
+    },
+    {
+      "path": "includes/resources/class-site-info-resource.php",
+      "sha256": "40d15ac08232a7bb4b5665905464367c75eb0d834c819d295a7dc740831fa117"
+    },
+    {
+      "path": "includes/resources/class-site-stats-resource.php",
+      "sha256": "38b1abc5ec98620a5576399c65bce903fdbf67ffc32e31cf2e9911c6d3ed9453"
+    },
+    {
+      "path": "includes/resources/class-taxonomies-resource.php",
+      "sha256": "c5262a7bbcb53d42e7918e30f58f9bef0c097aaa0792a53af1fbd6a97cf2c8cb"
+    },
+    {
+      "path": "includes/resources/class-theme-templates-resource.php",
+      "sha256": "35f677c8b2a5b229f098d43a9d0e49d226ce4646bd29bd29f1594fb789bb4be1"
+    },
+    {
+      "path": "includes/rest-routes/class-dedicated-tools.php",
+      "sha256": "dd85247c89dd9376a4c0a6d0dc877143e4aa325507e8cccb72945dbc8b202331"
+    },
+    {
+      "path": "includes/rest-routes/class-namespace-state.php",
+      "sha256": "c7b52c0cd0366a234797c50a97cde42166402f066efb9ca45a97773e234ccbf6"
+    },
+    {
+      "path": "includes/rest-routes/class-route-catalogue.php",
+      "sha256": "a92c6ec91c8c15cd994ccd4c2522ae82676bd5592184c6152d54665dc96dc246"
+    },
+    {
+      "path": "includes/rest-routes/class-route-gate.php",
+      "sha256": "3819ced485ad4df3bba5ecdfb2b678509aacc973894d50c21442964a8e691efe"
+    },
+    {
+      "path": "includes/semrush/class-semrush-client.php",
+      "sha256": "de4fb4d1ed19fd15a48dfafa0f67a85310ac9dd73e812e841fefb3c0f9fcbb53"
+    },
+    {
+      "path": "includes/semrush/class-semrush-validators.php",
+      "sha256": "585399f9389c613b6714c3159233e835bb74740e1dbb2c29c185d9ed891603e4"
+    },
+    {
+      "path": "includes/seranking/class-seranking-client.php",
+      "sha256": "e83a16ad83361398f561c985de774d59b010342fbbf18928f88b3a90fb315d6d"
+    },
+    {
+      "path": "includes/seranking/class-seranking-validators.php",
+      "sha256": "e5a4072ef5a4b5f93abdaaf16aacf927b0c7dadc7ad8babdc28de432029f4ff9"
+    },
+    {
+      "path": "includes/skills/class-local-skills.php",
+      "sha256": "94fb43cdf6003822a0d862dcdc8aa5ef45a1cfa84591a46bf25fda193a34b7ed"
+    },
+    {
+      "path": "includes/skills/class-release-verifier.php",
+      "sha256": "8fe1894d0d3a91ea267e607e548eea2dcbe49453655eced3c1b8f7d9412a1938"
+    },
+    {
+      "path": "includes/skills/class-skill-instructions.php",
+      "sha256": "f8f5562f315f01d203ac85814d2564da35c4feebebda1f9234e86b81ef8fabcd"
+    },
+    {
+      "path": "includes/skills/class-skill-resource.php",
+      "sha256": "e7335d5a4d1559c36eb788ffb17f554c1b408a1bad6ce64c742179458009d022"
+    },
+    {
+      "path": "includes/skills/class-skill-set.php",
+      "sha256": "a86749f937d7e52ff73deab627bc45ea8a159ea6c7dacda24eaff80120a2b024"
+    },
+    {
+      "path": "includes/skills/class-skill-sync.php",
+      "sha256": "a97c7594d6271d5dc87b536b9cb1701e40210e751ccc6050c10b8125f8c0ee7a"
+    },
+    {
+      "path": "includes/skills/class-skill-trust.php",
+      "sha256": "c1c2a45f74f718b3dabc5954e070dd56c4ebc96661dcf1db4cbd0cb80ce98d69"
+    },
+    {
+      "path": "includes/skills/class-skills.php",
+      "sha256": "ce0005bcaf3750eb881861a74f0d7c3c8caee3a8dbf4851033634058b1bf0f67"
+    },
+    {
+      "path": "includes/tasks/class-task-contract.php",
+      "sha256": "c02006b9cbee69ae6939df6c68fdbf5663a808915bd357085ddd378552a97196"
+    },
+    {
+      "path": "includes/tasks/class-task-manager.php",
+      "sha256": "304de0bbecff33bffc97e8f3c177ae15e607b79b40a7463b25807813af2f6149"
+    },
+    {
+      "path": "includes/tasks/class-task-scheduler.php",
+      "sha256": "7845945f907fe2e3ec870967a62e5434f17cd3bed969196c575ba408d1a3f86a"
+    },
+    {
+      "path": "includes/tasks/class-task-schema.php",
+      "sha256": "03fe068da66272270d9b563fe02ad3d8ee4b5528466bc189a35a748525747c62"
+    },
+    {
+      "path": "includes/tasks/class-wpdb-task-store.php",
+      "sha256": "71e725322a37771ec70d4d9d5027e87242d820194a04d79eb1e80c3041a1b2d1"
+    },
+    {
+      "path": "includes/tasks/interface-task-store.php",
+      "sha256": "6d628388c06b0627880b048f4cd95d097709882d8c75f77727950f4268b12183"
+    },
+    {
+      "path": "includes/tools/acf/class-acf-options-page.php",
+      "sha256": "7d53af98a180f3fe8a5db327f1686f421f6b6137aeab74f27138cdec6bbbfa16"
+    },
+    {
+      "path": "includes/tools/acf/class-acf-rest-call.php",
+      "sha256": "8aed2612c0bc9cf4703ac7ba9ed0a1f0fc9cc43d5d48dab94c6584f4990918a3"
+    },
+    {
+      "path": "includes/tools/acf/class-get-fields.php",
+      "sha256": "2884b04a5e0ca3b95159fe9b58b09cc565ea8e4959c0d54b925b4ac1f2a6d52c"
+    },
+    {
+      "path": "includes/tools/acf/class-get-term-fields.php",
+      "sha256": "4063cdaa33720a33acdae7d9cd9d4eb167557d4c27fb325f616a97e86ab2b961"
+    },
+    {
+      "path": "includes/tools/acf/class-get-user-fields.php",
+      "sha256": "10a65dfb274285481d69145c0e90f7a7fb82916f317bc1466d3a72c5f69bcd03"
+    },
+    {
+      "path": "includes/tools/acf/class-list-field-groups.php",
+      "sha256": "7a83cf7d620106e5a4e4de5c9e6f676353ecc925ba0b8fba89fdf09da1f2282e"
+    },
+    {
+      "path": "includes/tools/acf/class-update-fields.php",
+      "sha256": "e0a7bbc8434139db371f92769f8b1566d031e343346c021c37be0a5acf34e240"
+    },
+    {
+      "path": "includes/tools/acf/class-update-user-fields.php",
+      "sha256": "8239789c44f513da1607a59a5b35e71ba65e565eeeb0740f83e5ba37a939c49c"
+    },
+    {
+      "path": "includes/tools/acf/trait-acf-rest-tool.php",
+      "sha256": "191cebafb08c18edad2801b56b3fbc5e4254a4cbf24d77ceacdd02646dd4b073"
+    },
+    {
+      "path": "includes/tools/ahrefs/class-domain-rating-free.php",
+      "sha256": "6509fc2b5fd5d329cbb0fa416abaee6fde213e1227f244648b6a9d362d0fb306"
+    },
+    {
+      "path": "includes/tools/appearance/class-customizer-autoload.php",
+      "sha256": "6d3d9ca26f7a75f789dd25e4a61a7eec59f26badf3bbcd0b5f88c3f1e4c777b1"
+    },
+    {
+      "path": "includes/tools/appearance/class-customizer-changeset.php",
+      "sha256": "131673b50b07624b5ab51eb96bb0eeec8e95dfa83f5d2b27c1fd84ea0b390ff5"
+    },
+    {
+      "path": "includes/tools/appearance/class-customizer-settings.php",
+      "sha256": "a46db5a8ed5b514c18b1eb07dceda52f296f0ca1b19218859c6f0d0dc53e7b98"
+    },
+    {
+      "path": "includes/tools/appearance/class-delete-theme-mod.php",
+      "sha256": "f8395c85301d99c215eb10f31c2b3ca8cab348853a7048de935a05bdd643717e"
+    },
+    {
+      "path": "includes/tools/appearance/class-get-custom-css.php",
+      "sha256": "224a74d448e0658b2b5e4de242f6870b4bb8160856614bc2c941047c1f5a9184"
+    },
+    {
+      "path": "includes/tools/appearance/class-get-theme-mods.php",
+      "sha256": "f2f97ebe031043c71d6ac7f77258631a77a4527f61b14e5ee46b96abf7d3a503"
+    },
+    {
+      "path": "includes/tools/appearance/class-theme-ability-guidance.php",
+      "sha256": "f17977d25a3bdb42e2dd270475087fadb561cf33290d5f4e22f2f4676cd9009d"
+    },
+    {
+      "path": "includes/tools/appearance/class-theme-mod-value.php",
+      "sha256": "b4f9dc99f74b00206909e039571aa639e690fb0b1deb9da6cedf8bbb42b4de32"
+    },
+    {
+      "path": "includes/tools/appearance/class-update-custom-css.php",
+      "sha256": "afbac6e24494c9571138f9d64a91a075ce038b4d496b773ee67ccd352cd6b36c"
+    },
+    {
+      "path": "includes/tools/appearance/class-update-theme-mod.php",
+      "sha256": "161ca4300d1320210dff2cd1fb644397ffee39942c62789a8ef901c545ad04c0"
+    },
+    {
+      "path": "includes/tools/approvals/class-approve-operation.php",
+      "sha256": "a399791b032a232f01e11f15a28a7dbd259a28177508e5547db7c45f6f1ce5df"
+    },
+    {
+      "path": "includes/tools/approvals/class-deny-operation.php",
+      "sha256": "1d5542a913402bbd6831e389b4771363b1f210aa7de4bfa048577c3c681d1650"
+    },
+    {
+      "path": "includes/tools/audit/class-audit-list.php",
+      "sha256": "8a36765b251868ca9821b066033876a07b5fd63f7fbd9a31d6dfd27a17737b87"
+    },
+    {
+      "path": "includes/tools/blocks/class-create-block.php",
+      "sha256": "ab4c3fcd4a69db6b4d2b1caff16f93dc929618f78ed99ac983983a5c2e68433c"
+    },
+    {
+      "path": "includes/tools/blocks/class-delete-block.php",
+      "sha256": "b6ff87fd4d2a3f98c2b2eecac9207528b42c1986b1838e117efe7ef2bddbe528"
+    },
+    {
+      "path": "includes/tools/blocks/class-get-block.php",
+      "sha256": "2b6413f51607e76daa706a18140d0ca1fa7907866a9f16070a7b1f8f4fecb971"
+    },
+    {
+      "path": "includes/tools/blocks/class-get-post-blocks.php",
+      "sha256": "869b60e5adc1446a975668725f34b39cac36862b4788d122f3e8428a4cf2db87"
+    },
+    {
+      "path": "includes/tools/blocks/class-list-block-types.php",
+      "sha256": "6658af574b5a356cf7572cec095b83ae60854dc7132fc499239c9f7a6ae0eab8"
+    },
+    {
+      "path": "includes/tools/blocks/class-list-blocks.php",
+      "sha256": "aff27c80607aced09f3e85404b350eccb51acb66488985f9ee0b5551a2462a3f"
+    },
+    {
+      "path": "includes/tools/blocks/class-list-patterns.php",
+      "sha256": "6e364d1722201cf10a8c9b5bc59d4f25740755e1c977df3abe1313aef5ab065e"
+    },
+    {
+      "path": "includes/tools/blocks/class-update-block.php",
+      "sha256": "909f1699091d05169db901e1095a3a3d898d92f1c42c30de5b1d116988bfa049"
+    },
+    {
+      "path": "includes/tools/blocks/class-update-post-blocks.php",
+      "sha256": "e522bd8a67f1c736aac173b8724abd7549119868f44800e2e1106c2c900c2b94"
+    },
+    {
+      "path": "includes/tools/blocks/trait-block-tree.php",
+      "sha256": "da9f4cfd9cdae99fed1ce4c84bfad4d19c8676662b7de2cb174f49ae8cd5c291"
+    },
+    {
+      "path": "includes/tools/buddypress/class-create-activity.php",
+      "sha256": "869c860fae5418c3bfc9518559fb264fb4a715d8878c628eca3b56a31904d046"
+    },
+    {
+      "path": "includes/tools/buddypress/class-delete-activity.php",
+      "sha256": "b3742b67b17b8c4583dc95feccbad4b3d9698dd95c67e5a42b3a5249023290fe"
+    },
+    {
+      "path": "includes/tools/buddypress/class-get-group.php",
+      "sha256": "52e81efb90d7856379ed1f2484dd26d007131992a74802e911a087ab6da1fd75"
+    },
+    {
+      "path": "includes/tools/buddypress/class-get-member.php",
+      "sha256": "d42fff824f59c0db5dbace5c0e3c59ac24c6ed725492bd2b3403b6c9e1bb3f11"
+    },
+    {
+      "path": "includes/tools/buddypress/class-get-message-thread.php",
+      "sha256": "ed67a40daba4083d083b79adc65c3609344c2372edcd0d39f8e8afa8dde0cc18"
+    },
+    {
+      "path": "includes/tools/buddypress/class-list-activity.php",
+      "sha256": "7bdb014b108998a4320d2882c863e05d30bf1df74d8379b674ae7a497fbaebea"
+    },
+    {
+      "path": "includes/tools/buddypress/class-list-group-members.php",
+      "sha256": "5554ce34dd8ab1698b610c869cae62b541037fc7564b6593e83c86e76cee45f5"
+    },
+    {
+      "path": "includes/tools/buddypress/class-list-groups.php",
+      "sha256": "ab33d3f85d69828092f5392abd18d58466619fbc71e93b743d3ae6f80818b6ba"
+    },
+    {
+      "path": "includes/tools/buddypress/class-list-members.php",
+      "sha256": "c04fa8f01b0b2a2e1c90cf443fd4bc88e0c166927ae1271248d1da1b7e75be80"
+    },
+    {
+      "path": "includes/tools/buddypress/class-list-message-threads.php",
+      "sha256": "dfdc1f51401e151d480ee6814f4df785f5a867046c9d922469dbbb9472117a09"
+    },
+    {
+      "path": "includes/tools/builders/class-get-page-layout.php",
+      "sha256": "91034e911aada07e69bc2a46cc14315fb53a4b56b26881e084aa9e973f19e8ed"
+    },
+    {
+      "path": "includes/tools/builders/class-list-layout-elements.php",
+      "sha256": "d69d5748add570b424ac73502a834fd2f18731426b0fec240fb97c4f84d96788"
+    },
+    {
+      "path": "includes/tools/builders/class-update-page-layout.php",
+      "sha256": "51f9ee46f762d2c12b8d9c8de5c508191e6b39b3d2792e0a59c4fee45da6438b"
+    },
+    {
+      "path": "includes/tools/cache/class-clear-cache.php",
+      "sha256": "d27e45489df5a364a2df628f4bb7f05473987dbf03c32de11bf97f01593887ce"
+    },
+    {
+      "path": "includes/tools/class-ability-input-policy.php",
+      "sha256": "f4c3d2d7a3321b9ff716d3031f54c72f7d3998c2a09905a420a535cb9face1e9"
+    },
+    {
+      "path": "includes/tools/class-argument-targets.php",
+      "sha256": "55d8900925ce67a58cfae17d2ae64f212b4ac317c55cf4a87267391d76b30cc8"
+    },
+    {
+      "path": "includes/tools/class-base-tool.php",
+      "sha256": "fcd4863409c7c595f37d5bf1898791ca37ebbd5a598019515ef78dadf34d0e0a"
+    },
+    {
+      "path": "includes/tools/class-dynamic-tool-registrar.php",
+      "sha256": "1e8c5e7aeaa7a4911054c0192f4b0bf4cb48b5dccc5f5a935c2256f4572ce0c6"
+    },
+    {
+      "path": "includes/tools/class-dynamic-tool.php",
+      "sha256": "8f46b3a6e9c085e2975f7b9be55ca3cedc0387be1f82ff178087af35fa343e45"
+    },
+    {
+      "path": "includes/tools/class-excluded-abilities.php",
+      "sha256": "03aecc23bffb5700cf29e4734153acb00de81edef455889560a8ab803a6349ad"
+    },
+    {
+      "path": "includes/tools/class-hidden-post-types.php",
+      "sha256": "ee541d77fb729d7e9ff4e49ad1c8e5570040e803bce48e11bcb76cc7f1a1b526"
+    },
+    {
+      "path": "includes/tools/class-narrow-post-write.php",
+      "sha256": "28ba9ce301f880052f1c5849b5cf2b72578fc0a2bf516a5094183b9d0ebdff31"
+    },
+    {
+      "path": "includes/tools/class-post-type-rest-base.php",
+      "sha256": "5e7ed57142b64ebd66a35552a0fc7f6e3b729b694ba8cea7459d867cbdeaed29"
+    },
+    {
+      "path": "includes/tools/class-post-type-tool-hint.php",
+      "sha256": "9acf4bd7eb63fd55fb8bc697d5bdd20141d931826e9a67e55bb69b93fd54225b"
+    },
+    {
+      "path": "includes/tools/class-privileged-tool.php",
+      "sha256": "5528e15590775ce17cace380a425699e4eeff4664ef5a9b3ff2ed83e07fe9854"
+    },
+    {
+      "path": "includes/tools/class-rest-route-tool.php",
+      "sha256": "d10106e79bf91f2b726ab238c25f4e0cf91f6e64ba0d0a91148eac8be02ff97d"
+    },
+    {
+      "path": "includes/tools/class-row-extension.php",
+      "sha256": "da99e5e2b60cbe2ac242ec302ee4084cac2d9407733015ec3465d4588a22d401"
+    },
+    {
+      "path": "includes/tools/class-switched-off-inventory.php",
+      "sha256": "454a9e585b15adf509b168ca1874547cac50e4cc044e3357048d9fb4516e81fb"
+    },
+    {
+      "path": "includes/tools/class-tool-directories.php",
+      "sha256": "422baec5dd8b52c745f854960aa1cf6f2d9cfbc5ee298e2b97361ed229632d86"
+    },
+    {
+      "path": "includes/tools/class-tool-policy.php",
+      "sha256": "0f869ca373dbf25c35c90fd718b3047a018afa6597a1a4f8f1c51630c2060c30"
+    },
+    {
+      "path": "includes/tools/class-tool-registry.php",
+      "sha256": "0afbc15680a3033fc567aaf6d5f89febb605d9d765089ccb6d9467aa1c22a9a9"
+    },
+    {
+      "path": "includes/tools/class-tool-state.php",
+      "sha256": "3622d191abf5750faf04b26473222fea626b8e5ef1510d8702b7d083ae2ca08f"
+    },
+    {
+      "path": "includes/tools/cli/class-cli-run.php",
+      "sha256": "9a031d3ce066b749368f9466332c7be914e703b8ecaef432f161917f2353ad9a"
+    },
+    {
+      "path": "includes/tools/comments/class-approve-comment.php",
+      "sha256": "1d064a8c045e53fbc2cea6b1c9585fd8a136b03529dad0732b401e87e935d7e3"
+    },
+    {
+      "path": "includes/tools/comments/class-bulk-moderate-comments.php",
+      "sha256": "35c667a0e0fcfc78a34f6646f8d4645c4ae195468828fd0425c77f03f9b4f8ad"
+    },
+    {
+      "path": "includes/tools/comments/class-create-comment.php",
+      "sha256": "bc1fc5d50ace5edb51d8e28b50ebc59133cd74151314e930b66868ac59233939"
+    },
+    {
+      "path": "includes/tools/comments/class-delete-comment.php",
+      "sha256": "509086c2306331d4bbca9cbec05de8119fb5b014c6ecb24e3da2c21ce1132fbf"
+    },
+    {
+      "path": "includes/tools/comments/class-get-comment.php",
+      "sha256": "ca566aef9ad9a96048cdd81d633696ca57b67a9d8df239cac428b135a56f153e"
+    },
+    {
+      "path": "includes/tools/comments/class-list-comments.php",
+      "sha256": "823d5926aed3240c809647c25eee5b385acf0aa43a76f6b6016d682dafef0f91"
+    },
+    {
+      "path": "includes/tools/comments/class-reply-to-comment.php",
+      "sha256": "d44e096d556f40a5620232dbdb603cac28da465cf9c5e97f3655224308679282"
+    },
+    {
+      "path": "includes/tools/comments/class-spam-comment.php",
+      "sha256": "e4abaed9573fe28dac822c216a3ffdceeeb13ca72457d17129a61c9968e9093c"
+    },
+    {
+      "path": "includes/tools/comments/class-trash-comment.php",
+      "sha256": "b10782edf3bf171859ea803d7e880898c88fc99266f8e8902e713d77c723f5cc"
+    },
+    {
+      "path": "includes/tools/comments/class-unapprove-comment.php",
+      "sha256": "e60335014b2e41e76ccd80d0eca5e0557f171763ba0dcd3dfee4f1727b5b3d94"
+    },
+    {
+      "path": "includes/tools/comments/class-unspam-comment.php",
+      "sha256": "613341897a0a0968e11cad1bc00f25fe8b46d2351d1b6c6ccbd69c41d8982da4"
+    },
+    {
+      "path": "includes/tools/comments/class-untrash-comment.php",
+      "sha256": "8ce13f41488660b16243887c2d79825efd5efdcc915aec768d46281921485f84"
+    },
+    {
+      "path": "includes/tools/comments/class-update-comment.php",
+      "sha256": "8c27740e6ecc97f60a5ae622a665899105ce91a83765bdb72313413cdf78d3b1"
+    },
+    {
+      "path": "includes/tools/comments/trait-comment-moderation.php",
+      "sha256": "c6651393175ad1e7a7b4e850f2c2414ce137012df7013961c17ffc799f5f153f"
+    },
+    {
+      "path": "includes/tools/contact-form-7/class-create-form.php",
+      "sha256": "1a93f9e36d7040c4a5205bdcfb3f56f5a26794ab11b5b1618b51ee102951652d"
+    },
+    {
+      "path": "includes/tools/contact-form-7/class-delete-form.php",
+      "sha256": "473159375bdd947b13d02be52c3769d6a2e90102a8f567f9891f11838893aca8"
+    },
+    {
+      "path": "includes/tools/contact-form-7/class-get-form.php",
+      "sha256": "e8aadacca630a2ae26f6ba5f7b143669806b3424507abcdd8684fda6d957e8b5"
+    },
+    {
+      "path": "includes/tools/contact-form-7/class-list-forms.php",
+      "sha256": "bbc697e7f8bcc0f5e89dfaa15c4456cf42198c13d6ddfa05cbec37bfbd071aa7"
+    },
+    {
+      "path": "includes/tools/contact-form-7/class-update-form.php",
+      "sha256": "53895c91cfc0fb04d2a962866ff2236b437d11243a1b5e6efd4d1ca33b06956b"
+    },
+    {
+      "path": "includes/tools/contact-form-7/trait-cf7-rest.php",
+      "sha256": "03e1fccbbe803ebd633c0f7a49679a61c5104d3615f629f93d65211130ca8991"
+    },
+    {
+      "path": "includes/tools/cpt/class-create-cpt-item.php",
+      "sha256": "b83b896a73c3c1b47910f1d76571095513565f222e5510df118ab684b591b40d"
+    },
+    {
+      "path": "includes/tools/cpt/class-delete-cpt-item.php",
+      "sha256": "8824f711eb2265c27e82e49bede85af1eb024715310caeda7d0fa8439fc526e0"
+    },
+    {
+      "path": "includes/tools/cpt/class-get-cpt-item.php",
+      "sha256": "9d335566622b1f0b19b2fd19f47797a1afb4478d783cb3257ad6700bd9494455"
+    },
+    {
+      "path": "includes/tools/cpt/class-list-cpt-items.php",
+      "sha256": "ec75efab9fa85f1b9b299b6e896caa3273cc728e6df7b2c339ae2dce20e8a16a"
+    },
+    {
+      "path": "includes/tools/cpt/class-update-cpt-item.php",
+      "sha256": "e7bbb26080695fbf3aa0f7587d7933e7a9cb0d2b0c26c0602fc8e03332cea9b9"
+    },
+    {
+      "path": "includes/tools/dfs/class-account-balance.php",
+      "sha256": "706cdf9a3c57ed765e6ee82fb0bd2b00de196ac18a9bf43cf37745c1334f32c0"
+    },
+    {
+      "path": "includes/tools/dfs/class-backlinks-referring-domains-live.php",
+      "sha256": "21cede61c650a0b950681d68ab2b3f1e4f97de796badba530843b77a557f3e87"
+    },
+    {
+      "path": "includes/tools/dfs/class-backlinks-summary-live.php",
+      "sha256": "beaea311088fb508881dcb5ff8a5d24ac46140e84ff97103f19c69d9a8dfdf2c"
+    },
+    {
+      "path": "includes/tools/dfs/class-keywords-search-volume-live.php",
+      "sha256": "3e0feff1a6e0c8392af564672a74b8f42473be4eb23901df2a99cea57b729643"
+    },
+    {
+      "path": "includes/tools/dfs/class-labs-keywords-for-site-live.php",
+      "sha256": "ccd9620d778721f21871bbed41b6a16af4bfc7670a1a2792111ec35614dc29d4"
+    },
+    {
+      "path": "includes/tools/dfs/class-labs-ranked-keywords-live.php",
+      "sha256": "b368d81993090851e7055a1ae7767173da6564d3a479cfc90eb5c12577ab0cfb"
+    },
+    {
+      "path": "includes/tools/dfs/class-on-page-instant-pages.php",
+      "sha256": "30a2bf854e377cae16b3749f655399b38657cef0f5266b4bb6cbc7cc2a963acb"
+    },
+    {
+      "path": "includes/tools/dfs/class-serp-google-organic-live.php",
+      "sha256": "856f42cac7b128a5ca4e2e78b9c096ec643653b8d33947da0dd4b82cf9b702dd"
+    },
+    {
+      "path": "includes/tools/divi/class-divi-theme-options.php",
+      "sha256": "cf9214bb6deb726b256c048f393f9eb4aeb98fb0318c042f6f67c0909af17f1e"
+    },
+    {
+      "path": "includes/tools/divi/class-get-theme-options.php",
+      "sha256": "26ff0b8e4c915bb208589b33f6338e376be49018aefd04ccf1e309d63d338048"
+    },
+    {
+      "path": "includes/tools/divi/class-list-theme-builder.php",
+      "sha256": "c5e328f17bb3f7d8dbe58d99a6be1fe185e77095d388945d3135dfe10f2d018d"
+    },
+    {
+      "path": "includes/tools/divi/class-update-theme-options.php",
+      "sha256": "cc068a4ea56477ae49108046e370696123323b08fc2d86e3da72a465bfba0950"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-create-event.php",
+      "sha256": "d788cda7e74cd669f6e2c7f4a975acaccfcc6e7ba66a0e3bc9694f1041a9ee49"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-create-organizer.php",
+      "sha256": "9142b1f42f78e5eec4f16b158ee1cf4775b809a1378188e2daac2bf516d90791"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-create-venue.php",
+      "sha256": "983485bac1c200a28630b0b203f63bba446a971d825844a7ab458daad4685bdc"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-delete-event.php",
+      "sha256": "cda2e073a4266150b44010ba4664a5443776663acfee5744f2bf1fe5de638bd2"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-get-event.php",
+      "sha256": "fed1fbca69ccda604ed3b5b309c7035a8f23907b478c9bbef4bb3fe8bc85c73e"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-get-venue.php",
+      "sha256": "fffe0dffaf8d82d1e6b9a9da0fb48f56f438656882f3a152df47a4a7fa94d1ee"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-list-events.php",
+      "sha256": "1bdb34f92823e23fc142a84fc0030e570ffed0e38289248fb4ddec771e6845be"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-list-organizers.php",
+      "sha256": "e1976b215f5385f51be9a149c8f7dc947b905613d8e02b91a4d4612dc49f38e5"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-list-venues.php",
+      "sha256": "f4a1eda6c549151afffddde3e0d806c8819054132ba15bd7121b26b4639212e8"
+    },
+    {
+      "path": "includes/tools/events-calendar/class-update-event.php",
+      "sha256": "d132f178d22f35a0d7a0b22be407fb82f501d76478fffc73b03b03319eb8defc"
+    },
+    {
+      "path": "includes/tools/feedback/class-send-feedback.php",
+      "sha256": "0a44a50e869542f197b94e699f14520d40c2b159884a0a0a074d475c13a1b4cd"
+    },
+    {
+      "path": "includes/tools/ga/class-check-compatibility.php",
+      "sha256": "fd4cefa04ddc6fbbb1747bdae1faacb21b78dcc9b876105f194d4dd15d3b72c6"
+    },
+    {
+      "path": "includes/tools/ga/class-create-key-event.php",
+      "sha256": "beb73e122959da7bd63caff4ff54ae6c346059727c1f21b04cfed477f2dc1f54"
+    },
+    {
+      "path": "includes/tools/ga/class-delete-key-event.php",
+      "sha256": "79a2bea16df863d62c18bf8b5242c087fd420ed4cc8559c693bbfb3046a3fe61"
+    },
+    {
+      "path": "includes/tools/ga/class-get-metadata.php",
+      "sha256": "a0ce7627581c5010b4a92dbb16c8f5f893fc76a67fd225e37f82339ec7083c69"
+    },
+    {
+      "path": "includes/tools/ga/class-get-property.php",
+      "sha256": "28c51fc90d6e167cb1949cf9d1e2ae7b6aafab225038a16127e97cb4add9eb7f"
+    },
+    {
+      "path": "includes/tools/ga/class-list-account-summaries.php",
+      "sha256": "3bd19443b1ee265ff4f86e755318c93758608c63e3c1d3c12274980188bc688b"
+    },
+    {
+      "path": "includes/tools/ga/class-list-conversion-events.php",
+      "sha256": "111bad130b29fb789e3c1caa143cccd90b715d5b0a98a1a6dcc4ac3cfea6cf28"
+    },
+    {
+      "path": "includes/tools/ga/class-list-custom-dimensions.php",
+      "sha256": "e250f9e3b9fff53dc09777699f65cb80ad58450fed4aed3652a20fcf6956615e"
+    },
+    {
+      "path": "includes/tools/ga/class-list-custom-metrics.php",
+      "sha256": "357c1a4581c2999430043aea9563e288992e0e586dc3ac2b322fb18343150902"
+    },
+    {
+      "path": "includes/tools/ga/class-list-data-streams.php",
+      "sha256": "e243952f78c9c94cb1f4a3d58c1de07a1dce2386da31ca654c8a32ee9d572b62"
+    },
+    {
+      "path": "includes/tools/ga/class-run-pivot-report.php",
+      "sha256": "b03464575bff53399dd1555206b442512a0e898448c237febc57a6e4d9d6982f"
+    },
+    {
+      "path": "includes/tools/ga/class-run-realtime-report.php",
+      "sha256": "7bafdbaf09a1401133c91e6d3cb91bc1f86fdb7eb29933ac912c2e4a7302bda3"
+    },
+    {
+      "path": "includes/tools/ga/class-run-report.php",
+      "sha256": "c18ca2a7ebfa8545a3c9bbd4b5ac5d9d3e4de13915af62e4eec0b983622adb9f"
+    },
+    {
+      "path": "includes/tools/gsc/class-get-site.php",
+      "sha256": "63a33f598ed1388fef96bd127f17a0d52229d97617402abc5888b6bb47558ad2"
+    },
+    {
+      "path": "includes/tools/gsc/class-get-sitemap.php",
+      "sha256": "00c96013533cb72991f2477edb08b4fe7a8b611930b9f080f2e59509a3e988c8"
+    },
+    {
+      "path": "includes/tools/gsc/class-inspect-url.php",
+      "sha256": "1b8ca2731523d6c057169026bd16b239b57ae6d28f680a1ee16b7dfb5ee1f3d3"
+    },
+    {
+      "path": "includes/tools/gsc/class-list-sitemaps.php",
+      "sha256": "1f29dea7a80429df1f2725acbd4708d41b137983b15a2019e24c1d8a7896049e"
+    },
+    {
+      "path": "includes/tools/gsc/class-list-sites.php",
+      "sha256": "7b0254ddbd83c023cc7f2cd0ad7839d232a76e2c74e64a14c780124bb248e1f6"
+    },
+    {
+      "path": "includes/tools/gsc/class-query-performance.php",
+      "sha256": "e37e58afa56b74d4494c466da3530afad7288f295cfd14355821a8946db6e833"
+    },
+    {
+      "path": "includes/tools/history/class-history-apply.php",
+      "sha256": "27a1ce9f0c09fcab8d6394115ff4e88c3847b9980d1ad39c0920b2b9ad713af4"
+    },
+    {
+      "path": "includes/tools/history/class-history-diff.php",
+      "sha256": "985a784f28151d10ad0fb3313da82a26f4aba61acca6250ca60c137c02b274df"
+    },
+    {
+      "path": "includes/tools/history/class-history-get.php",
+      "sha256": "668942d42238d28ee05f4082d8dd200a040e33ca133d7ff94bf47465a0146c3e"
+    },
+    {
+      "path": "includes/tools/history/class-history-list.php",
+      "sha256": "f453aba732105113949cf5896f984a850bc220bb9f4604ce8ef01e7c47e85879"
+    },
+    {
+      "path": "includes/tools/mail/class-send-email.php",
+      "sha256": "42a1a999c0c015358d153111e86ee81ff87a844f493e46e7dce0c702f57f4c75"
+    },
+    {
+      "path": "includes/tools/media/class-count-media.php",
+      "sha256": "99b00b4fd77430d07db018c3b3cda6ffc3f3fd5e0037547d36ee4c0e335e6d12"
+    },
+    {
+      "path": "includes/tools/media/class-delete-media.php",
+      "sha256": "f5106c6e008c77d1a7f4b4530c34d5c6d2bf2f7c2b1585cf37a2d53b2192b4f7"
+    },
+    {
+      "path": "includes/tools/media/class-edit-media-image.php",
+      "sha256": "d958ac8865439ce7101ad63639f7ccaf6a2652afa3e1209569617abe67017123"
+    },
+    {
+      "path": "includes/tools/media/class-get-media.php",
+      "sha256": "3f1c1d2a5f0db5aa0dd5bd4f77487f931454dd1466f1e33f5a24c26258e8974d"
+    },
+    {
+      "path": "includes/tools/media/class-list-media.php",
+      "sha256": "0b6e9a3c7813421f1e2e1b022d0909b7a7b1746e19e55ed18ba246e86f370073"
+    },
+    {
+      "path": "includes/tools/media/class-local-path.php",
+      "sha256": "3443485bbedbe3d20e2e1ad8b860bc685e8fc20169833b2f2346550d81af785b"
+    },
+    {
+      "path": "includes/tools/media/class-regenerate-media-sizes.php",
+      "sha256": "02fc5a444c5a963522479374af208b4f5c7365aad37e9539f915b91a86b45297"
+    },
+    {
+      "path": "includes/tools/media/class-update-media.php",
+      "sha256": "e064978eaad3aec7fbbb9b638150c98c8ba939b62aef5034bdd3ee734f872250"
+    },
+    {
+      "path": "includes/tools/media/class-upload-media-from-url.php",
+      "sha256": "015d8139a1a01f3e1db510eee3735d0d09a5d96e5967e005405a70a47ea60bd8"
+    },
+    {
+      "path": "includes/tools/media/class-upload-media.php",
+      "sha256": "c2ef49be731fd974ad7b8ba896fdb34a70a92ed06cf45dc5aa8c4972f56e71a4"
+    },
+    {
+      "path": "includes/tools/media/trait-local-image.php",
+      "sha256": "b96fdea9d59f81c39ec35de8d254b307033003af11f8c0ed3363973cb34c64de"
+    },
+    {
+      "path": "includes/tools/menus/class-create-menu-item.php",
+      "sha256": "107909effda888627898ced99c1e50e518a7bb1d2cb5078684643e0bb613d1f2"
+    },
+    {
+      "path": "includes/tools/menus/class-create-menu.php",
+      "sha256": "99b818ec8d13d19bb2f0b627a971256f57d704e3d929043bb46b891df8d60310"
+    },
+    {
+      "path": "includes/tools/menus/class-delete-menu-item.php",
+      "sha256": "002385f505a1b8708cfb12bad5003bc0049f93774e084ae1d2e0055635cb2011"
+    },
+    {
+      "path": "includes/tools/menus/class-delete-menu.php",
+      "sha256": "a513f53fbc9a4f331a231a69e4885f94e93f0fbc054a0c17bf269382a899452c"
+    },
+    {
+      "path": "includes/tools/menus/class-get-menu.php",
+      "sha256": "d5d4cef22ab49faf323305aab5f3ce345281d7901a475088ba337973ec7ccf89"
+    },
+    {
+      "path": "includes/tools/menus/class-list-menu-items.php",
+      "sha256": "c7859788c55bf73aa8aceffb36cfa3d505d25aae8e3c1399dec1800eb18dfc9f"
+    },
+    {
+      "path": "includes/tools/menus/class-list-menus.php",
+      "sha256": "fa0293d4c23de3bd35a85fa170e76bcefc9ae31d722a3b5e5d3222ae08f6a903"
+    },
+    {
+      "path": "includes/tools/menus/class-navigation-labels.php",
+      "sha256": "b5fe286d6024ded099a34f4ba7cafb9e89b30030e81718ad6ffda11c53a3650e"
+    },
+    {
+      "path": "includes/tools/menus/class-reorder-menu-items.php",
+      "sha256": "9ab4b0a79a6af6b4ff336ad5b1d2962602b3f7c5362d1c6a8b9d11a449eb4ef3"
+    },
+    {
+      "path": "includes/tools/menus/class-update-menu-item.php",
+      "sha256": "ecf729b8b6e5dc297727be7b0093cb2adc012e11d477ab952fa390a9d826935f"
+    },
+    {
+      "path": "includes/tools/menus/class-update-menu.php",
+      "sha256": "ac51ddd2c2a210e14e118dce90bfcd456c33d78003142992fc5a405bc30da627"
+    },
+    {
+      "path": "includes/tools/menus/trait-menu-item-refusal.php",
+      "sha256": "339e3ae2c656203da84e0c63a785409abacc693950e4b57943f6e1cec4b9f569"
+    },
+    {
+      "path": "includes/tools/menus/trait-menu-slug.php",
+      "sha256": "d8116fc85b9b997235637cb30a2ed36a24dde702bcf34073f16c3135d16f1d7f"
+    },
+    {
+      "path": "includes/tools/meta/class-delete-post-meta.php",
+      "sha256": "16fed1b4ade59aea6f8962d504eb9feeea0d9204536a44b9df816663806815bb"
+    },
+    {
+      "path": "includes/tools/meta/class-get-post-meta.php",
+      "sha256": "9ec8255772801cd855f757b6220f2b58ba5d67eca5b460a83e8e7a633686abc4"
+    },
+    {
+      "path": "includes/tools/meta/class-update-post-meta.php",
+      "sha256": "1357fc76931d930e63df6eef892d5f4c0f123f0c7e9212256baacdea1da1a5a5"
+    },
+    {
+      "path": "includes/tools/pages/class-create-page.php",
+      "sha256": "498082620a0141826993d0e14bac9b1bba487f38e0edddd0826e2f0ce08d9322"
+    },
+    {
+      "path": "includes/tools/pages/class-delete-page.php",
+      "sha256": "d26d09e011a30e66740bc4f1d17d3d37396e97289c619da4a6684433e8ae75b4"
+    },
+    {
+      "path": "includes/tools/pages/class-get-page.php",
+      "sha256": "b7e5b5104f8c66a4cedd03962d5e2cc4fcdb1b9c12f2c944e6e7e218e981fd55"
+    },
+    {
+      "path": "includes/tools/pages/class-list-pages.php",
+      "sha256": "a84460ad2d69eb1a641758441ff43da285853f708410ae54530e716adde580bc"
+    },
+    {
+      "path": "includes/tools/pages/class-update-page.php",
+      "sha256": "31d23fb2bcb84a84adbfcba2f84e30a086cbaf0c69d0cca727ddc5ac20461eaa"
+    },
+    {
+      "path": "includes/tools/plugins/class-activate-plugin.php",
+      "sha256": "f7c0217e13b379daa4a308cb942964c8eaa80b2c43daec756f13a87ea38847b6"
+    },
+    {
+      "path": "includes/tools/plugins/class-deactivate-plugin.php",
+      "sha256": "7af75573e05032dd09ca36f083c5919856dcf1c8a6daaba392cf3e4ddc2e1c02"
+    },
+    {
+      "path": "includes/tools/plugins/class-delete-plugin.php",
+      "sha256": "f71cd7f8e66003a19f70e93aa8292c612eff4844c91597d39e32bd5a754d06ea"
+    },
+    {
+      "path": "includes/tools/plugins/class-install-plugin.php",
+      "sha256": "b7939b68ba4440dbd3c6c9607f59480106a2dc34e1d2b7af4a352584419b0b22"
+    },
+    {
+      "path": "includes/tools/plugins/class-list-plugin-updates.php",
+      "sha256": "f3fa010f33d66176772ce1ad552404310e295e3645df5a299991d3f760b2943d"
+    },
+    {
+      "path": "includes/tools/plugins/class-list-plugins.php",
+      "sha256": "6a55186c35bd5d056d049b861fce23637086f02c720da95565b0b26e5daacfdf"
+    },
+    {
+      "path": "includes/tools/plugins/class-uninstall-plugin.php",
+      "sha256": "6bef78b93a90b14212f9b45d073f4acd2c27e5d76ac532b454bee3a775eefa46"
+    },
+    {
+      "path": "includes/tools/plugins/class-update-plugin.php",
+      "sha256": "243fc389764bea46150dc37e49da3fae4b4faa492e87bae36bf2fd6d0f41b023"
+    },
+    {
+      "path": "includes/tools/plugins/trait-lifecycle-guard.php",
+      "sha256": "d2afe61e6ed6642f9df13f11b7951049359ea4f1af14ba1c31416b5993780435"
+    },
+    {
+      "path": "includes/tools/plugins/trait-package-guard.php",
+      "sha256": "e9124d484298db0d27827b075c1afc5cab282d8d3705c4ee56768aeb94b7b6a5"
+    },
+    {
+      "path": "includes/tools/plugins/trait-package-source.php",
+      "sha256": "a7fae79c94f46c441b7cdf43b31ee5a2a9bef9c4f770ed93f0c62b04152ff220"
+    },
+    {
+      "path": "includes/tools/posts/class-add-post-terms.php",
+      "sha256": "1a81c95bcc3fe15c14a046c7b966df0c4bc0cc5a493d7cacfe2dbd5a26aa3d16"
+    },
+    {
+      "path": "includes/tools/posts/class-block-structure-guard.php",
+      "sha256": "39bab78ddd53bd08d327d897ced1ec2f70693aab6b98a962dfa88134f85d2766"
+    },
+    {
+      "path": "includes/tools/posts/class-count-posts.php",
+      "sha256": "b40acdfd994700853fe81cf77d44f37f0cdd6affba9a83f4d12e987ecdf25b9a"
+    },
+    {
+      "path": "includes/tools/posts/class-create-post.php",
+      "sha256": "8223a2992714d51d5cd9f936ad47129aed255d3295ee3bbd798eafe8454fca7f"
+    },
+    {
+      "path": "includes/tools/posts/class-create-preview-link.php",
+      "sha256": "adfe4e5f5b8a1118dff135ed4897f198875b4a5e5b79f2c497373a0b536fe82f"
+    },
+    {
+      "path": "includes/tools/posts/class-delete-post.php",
+      "sha256": "30130b311248941fea9aaf68fcb35cec441954280fd514f1e6f24ef2a29678fc"
+    },
+    {
+      "path": "includes/tools/posts/class-duplicate-post.php",
+      "sha256": "433ca2821ad2fd00a3943011859a953b645dd4122adf9d1e8ca4078e353e7078"
+    },
+    {
+      "path": "includes/tools/posts/class-get-post-full.php",
+      "sha256": "c175a797751e1309618536e4f559b63b992e20a3ed04f6f8658c5dc989387c87"
+    },
+    {
+      "path": "includes/tools/posts/class-get-post.php",
+      "sha256": "7205dadb9c5da849920ca23baf9e7f491ce547cb651aa63e824045db79330a0b"
+    },
+    {
+      "path": "includes/tools/posts/class-list-posts.php",
+      "sha256": "4c1bfb94da8082bde424689c8cf269529b644c9e7c39b5dfb223d6d6cdc47230"
+    },
+    {
+      "path": "includes/tools/posts/class-replace-in-post.php",
+      "sha256": "ee6819d829300456493da315ec1664e532a3578ff017645db7248e8d4f550fde"
+    },
+    {
+      "path": "includes/tools/posts/class-republish-post.php",
+      "sha256": "29d75dd4cb160f43b5cc48eeba369379c662dce647db8d305cd9059d56965591"
+    },
+    {
+      "path": "includes/tools/posts/class-search-posts.php",
+      "sha256": "9516dd94ecc60d446eddb39235dd9ebd8496991f22adeedcff2c7d3844ba1dcc"
+    },
+    {
+      "path": "includes/tools/posts/class-update-post.php",
+      "sha256": "4a15977a15c9df4e877460b6006cc101b6d5243be9dae0f33aa221ecd57ef703"
+    },
+    {
+      "path": "includes/tools/posts/trait-post-copy-fields.php",
+      "sha256": "6db9112a8af3c63c4d6634f7b94730fff8e22f8823e63f1092b0efd25ca5e751"
+    },
+    {
+      "path": "includes/tools/privileged/class-files-read-query.php",
+      "sha256": "a18b3401007390ac945e2f6f4cbd70e27341cf066126b7d9cf2ddbc419d6ad4d"
+    },
+    {
+      "path": "includes/tools/privileged/class-search-replace-run.php",
+      "sha256": "3285846541e58bc8362c9bd2cba7a0477f16529955ff3e6450e5eb044a8459c0"
+    },
+    {
+      "path": "includes/tools/redirection/class-create-redirect.php",
+      "sha256": "054a2fb1d63e6f4228d9f4833144e718ba70abe9efd5c6b148cb323ababfcf5d"
+    },
+    {
+      "path": "includes/tools/redirection/class-delete-redirects.php",
+      "sha256": "0b20747318b810bc4bbe3a9b76454fab1fefe79889f3de06a6f81d1f69566876"
+    },
+    {
+      "path": "includes/tools/redirection/class-get-redirect.php",
+      "sha256": "53ba3430a0a26c839f8979177d0fb4c3c79d010eece2f9158c8a3c1ca6fb0510"
+    },
+    {
+      "path": "includes/tools/redirection/class-list-404s.php",
+      "sha256": "08ad791401e41c012e43ed6d3268d02819f73df41989780a6d02fcef2f8c1116"
+    },
+    {
+      "path": "includes/tools/redirection/class-list-groups.php",
+      "sha256": "e50b6a17991b483570858891de90fc72c63045b75a6b69fc486a43ea950d3bc8"
+    },
+    {
+      "path": "includes/tools/redirection/class-list-redirects.php",
+      "sha256": "1ec1a74b7f04af2feb8e067127e2ae5463bee4bccfdb1f4a7e8b72d67fea898f"
+    },
+    {
+      "path": "includes/tools/redirection/class-protected-sources.php",
+      "sha256": "4143c7fee67772f3772ae31590b6de8a7a8332d8a7a913cc2dbcbd27c9d950ec"
+    },
+    {
+      "path": "includes/tools/redirection/class-update-redirect.php",
+      "sha256": "7a176bd6a262bf89e5b789ede9d57afc8375119118c1ab1a005cb24bfd9a3d1b"
+    },
+    {
+      "path": "includes/tools/redirection/trait-redirection-rest.php",
+      "sha256": "b1ba770fe40fe1ce49d5bb2a4ff98c5fa3e1a5986b96d181c3b1d33b6f291248"
+    },
+    {
+      "path": "includes/tools/rest/class-rest-delete.php",
+      "sha256": "a0de1c601916cad3b169b8ea9dcfdc209e348756adec571ff9c6b9c671ce34b3"
+    },
+    {
+      "path": "includes/tools/rest/class-rest-read.php",
+      "sha256": "c2a57bcda7175b06b87bef1b8b680244f8463e59048e2ff45ab7bd290d4e0453"
+    },
+    {
+      "path": "includes/tools/rest/class-rest-routes.php",
+      "sha256": "c1db3fb9558dbdb7154f1faf7e9e6637277c81b61f1c18e7861e63566e08a440"
+    },
+    {
+      "path": "includes/tools/rest/class-rest-write.php",
+      "sha256": "40a83bf73e3d25b6e27dba46437c74ba0344c0098c44273defb03be6ccf09ba7"
+    },
+    {
+      "path": "includes/tools/revisions/class-delete-revision.php",
+      "sha256": "ee6f0fa0e9b06a4ae670508eb0086bb9af8fcbe37f767c3ad4c67308d992615e"
+    },
+    {
+      "path": "includes/tools/revisions/class-get-revision.php",
+      "sha256": "619eb6c6389e84982afe8602fb4e345aa1e60042c2657045a8f4e05f4d90c5ed"
+    },
+    {
+      "path": "includes/tools/revisions/class-list-revisions.php",
+      "sha256": "2b3fa9de05a810d887d2844a109d9c1221d88b551adb46ff2b075eba77a80e3b"
+    },
+    {
+      "path": "includes/tools/revisions/class-restore-revision.php",
+      "sha256": "3dcf7b3f806a7af72369995db2ef2b798cc334082184d89150ad2276811a229e"
+    },
+    {
+      "path": "includes/tools/search/class-search.php",
+      "sha256": "e88b5f0b22b61e0f017904114d0eee22bfe51cb6be52e02c556a543fddf75fce"
+    },
+    {
+      "path": "includes/tools/semrush/class-anchors.php",
+      "sha256": "159b933346fe0673a0196ae364f49b5bcba0b2a4b98c8ad3146d123f5adbd3a6"
+    },
+    {
+      "path": "includes/tools/semrush/class-api-units-balance.php",
+      "sha256": "0319f64a37183159a18ce14aecb77a4e82ee9f67fa1d04bd3c905761b76d0bbd"
+    },
+    {
+      "path": "includes/tools/semrush/class-backlinks-overview.php",
+      "sha256": "8f51014a66b81f12e63ea595a8c579de89ff94b4807d8b5a3082cf78d50d9c18"
+    },
+    {
+      "path": "includes/tools/semrush/class-backlinks.php",
+      "sha256": "9997a170219947ee649c61e2cac61eedcf0dda090d1f71c9d4a5ab0852320c59"
+    },
+    {
+      "path": "includes/tools/semrush/class-competitors-organic.php",
+      "sha256": "de324b29571e61154db0c0c99799e0469c6832ce1f19e9ca63dbae9ffcf2a01c"
+    },
+    {
+      "path": "includes/tools/semrush/class-domain-organic-keywords.php",
+      "sha256": "3c0e1c431f8720af7199fd0e3e944b96298fb3e81f6ba261e063148edb29bd9b"
+    },
+    {
+      "path": "includes/tools/semrush/class-domain-overview.php",
+      "sha256": "f9684b05ab29761e2176f6a1864943437b9807ef589017724937150124c501fd"
+    },
+    {
+      "path": "includes/tools/semrush/class-keyword-difficulty.php",
+      "sha256": "548d6b8eb33653b7a4c9da1cd578ed4f30331e4661c07840ceaef1686cbdcc8a"
+    },
+    {
+      "path": "includes/tools/semrush/class-keyword-overview.php",
+      "sha256": "a9f5bd36d0dbc47db537fdd2605494308a231548e24bc201003d204de09c1d6c"
+    },
+    {
+      "path": "includes/tools/semrush/class-phrase-questions.php",
+      "sha256": "a0802e619cb5f9f35c63a57bab20810de823c89b0e1ef48352621ab23f54f949"
+    },
+    {
+      "path": "includes/tools/semrush/class-referring-domains.php",
+      "sha256": "9aa0ce73fd4154cbc57f580f5d70383c7ca72719e7dbf604ef94beb71142b474"
+    },
+    {
+      "path": "includes/tools/semrush/class-related-keywords.php",
+      "sha256": "60ef2258cb1ff18d8be583e7732468e4c9aff965380aa8b2a79667cac7c22065"
+    },
+    {
+      "path": "includes/tools/semrush/class-url-organic-keywords.php",
+      "sha256": "6f5f4f7a65a52d5b645992bbcf012cf2ea09b8dd5cf1ad2a968949bec310a394"
+    },
+    {
+      "path": "includes/tools/seo/aioseo/class-aioseo-get-breadcrumb.php",
+      "sha256": "7563b00977aa33080ba708679892257a4c6182a0028d5f01979d937db286cfd0"
+    },
+    {
+      "path": "includes/tools/seo/aioseo/class-aioseo-get-post-seo.php",
+      "sha256": "037bb42a424cccc47ae31ed408294ff582d4122e6862730a178adb0b72acd5e8"
+    },
+    {
+      "path": "includes/tools/seo/aioseo/class-aioseo-update-post-seo.php",
+      "sha256": "17b55f756cb8bae63bd6ebdd7c4e828f86c004e85e4a87ce7a521830b9993984"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-create-redirect.php",
+      "sha256": "88f78416ee5b2174775535f9b199b62626789ea24f10fe13dd67960fe18d1bbb"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-delete-redirects.php",
+      "sha256": "548870dcb5bfd2360c0b15a3a9fcf74c6df7a46fab3ee123a047141307bd6979"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-get-head.php",
+      "sha256": "b68978ad0022d5d5afb76b1c0d91e628cc4527c11419cf57cf12a8be36f7a57a"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-get-post-seo.php",
+      "sha256": "5dcdc2bee9206d187a4994060af05bb240b7c0cf3aa6ce582848c388437ed9de"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-get-redirect.php",
+      "sha256": "8e6a18da39eb9ae5d850fbb90c9377096aeca90d7022dea5bc014c8bd81e51e5"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-get-settings.php",
+      "sha256": "372cb4a678a91823237e098bc6866a3cc59b1d3d0e8508e81aa34d6f06c50914"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-list-redirects.php",
+      "sha256": "fb2877dcb0915d60a63779acddbf796a76a23c2117f1e3076978ff3856c3e8b2"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-site-settings.php",
+      "sha256": "dc67dd9db235a7cbdf81ebc7789d5029a015062f642c96271ee98d12776c6932"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-update-post-seo.php",
+      "sha256": "6bda4401786eaed5ab3ebd1a86d1523cce4f9c09975bfe202c94ad599a2b85bb"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-update-redirect.php",
+      "sha256": "dda3b9e9ab6aafa65a34accc692feec545a02ed5fd10669ed056ad5214548f75"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/class-rankmath-update-settings.php",
+      "sha256": "2d516b19c863dbeb1eb1b2ec0da4ed8aadd76f8aa350f1cc951fd9563f2820d9"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/trait-rank-math-redirects.php",
+      "sha256": "4055db48a290143e0834a1f5199b64c85a3e7217b2e74b30648b23290ea69e1c"
+    },
+    {
+      "path": "includes/tools/seo/rank-math/trait-rank-math-setup.php",
+      "sha256": "f19cbb2712eba34ad5e0f94723dad47e49e505716b9dc644934058f1d5ca2580"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-get-content-analysis.php",
+      "sha256": "e02ba305c397966baa367656ac94fa2293a202a97011236e703ac1db29234feb"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-get-post-seo.php",
+      "sha256": "6e858165ae82f378faebfe317a89b549e572b6081d1e6aa672abdc0beb5bf10e"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-get-term-seo.php",
+      "sha256": "72ea86886b4912be081b8d855807a0b451f6e33860ab6498992b0caa26efaf9f"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-update-keywords.php",
+      "sha256": "62c3a61b32dce7e5b013807b5130a8616cd5c5ffc01490a31a10c715565dedf9"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-update-robots.php",
+      "sha256": "709df0ae0892f52cf94488921340633923f39715200ede1469dd7a651731d9f5"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-update-social.php",
+      "sha256": "2410cc322ac75ea1c597effcc05f42424cc8e1151ea0e10902cd69cb53eb8a25"
+    },
+    {
+      "path": "includes/tools/seo/seopress/class-seopress-update-title-desc.php",
+      "sha256": "4dbd8491aa65ee3dea4ea5674b793af27ff7445deae03aba4458cd6a4b082294"
+    },
+    {
+      "path": "includes/tools/seo/slim-seo/class-slimseo-get-post-seo.php",
+      "sha256": "b96b318f099f87a94beac5fb7f68dec6063ad4469d419c64ec8e8e8124d9b24c"
+    },
+    {
+      "path": "includes/tools/seo/slim-seo/class-slimseo-update-post-seo.php",
+      "sha256": "c34571324807cd3e8b20eb14a9beef8933e81a48d56bdaedab3de9a4caf0318c"
+    },
+    {
+      "path": "includes/tools/seo/the-seo-framework/class-tsf-get-post-seo.php",
+      "sha256": "ab1c1a98cd171a2633729731660c21349a0ee45d2afcde6b47e921ca0fa85e56"
+    },
+    {
+      "path": "includes/tools/seo/the-seo-framework/class-tsf-update-post-seo.php",
+      "sha256": "00c055643a26c601c8ea7102cb6724f4975f8031a44a5048a982e3a0ae51088c"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-get-head.php",
+      "sha256": "7fbb3f72eafe3f9deabdce037f4c8ebac49d93cb57672e4f56ce64084b60535e"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-get-post-seo.php",
+      "sha256": "b85af3125eb04ea357e8ef53bb9bfbb69bc3745776fd8b12d91dbadeb4f42270"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-get-settings.php",
+      "sha256": "fc9b5b111b94a17451cc4dbd58ba35eb611fe2b374ca11aa14e5309ed8693b63"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-get-term-seo.php",
+      "sha256": "ebbe5d6fa298fb9f59ec1320d8b31dc1bda751209cb6348948963f5e34e3959a"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-image-id.php",
+      "sha256": "d221beba65f90bc019e51c963ca9cb7a6b7c4e628e59378c9b64155610fd4dc9"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-site-settings.php",
+      "sha256": "e8f39b45184571319c240fef7e903ab91b271167ff9ccd015293b4312f57666e"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-update-post-seo.php",
+      "sha256": "bf29a74f1784eb51d31ca133131f07242185e67f775a3f8c1ac307505d19c314"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-update-settings.php",
+      "sha256": "2c574c885825dbce980ebc1583e1de92a6518cf6dbf4c09f92a1991325172753"
+    },
+    {
+      "path": "includes/tools/seo/yoast/class-yoast-update-term-seo.php",
+      "sha256": "c31880cfdcd78ce5f8e07882eb16831bbbc442a35b4b570f607de904f6262dc9"
+    },
+    {
+      "path": "includes/tools/seranking/class-account-balance.php",
+      "sha256": "15ceaec8803eaedb2058974ec95b81a576b7022eac7d3ac6d031c0f68979b745"
+    },
+    {
+      "path": "includes/tools/seranking/class-ai-discover-brand.php",
+      "sha256": "daefc2dd11013a7b5b60ec27bac8ca0992f47239f68064cd014f3e1e68ccc604"
+    },
+    {
+      "path": "includes/tools/seranking/class-ai-overview.php",
+      "sha256": "7cfb6bbc19884cad676bcb2e87155a1a314d3ba8e672620daf39922e4494c406"
+    },
+    {
+      "path": "includes/tools/seranking/class-ai-prompts.php",
+      "sha256": "ae8d319a48c318adbf6fce5bfb30b2e7223145451aba038071e1fbef78329501"
+    },
+    {
+      "path": "includes/tools/seranking/class-backlinks-domain-authority.php",
+      "sha256": "ca281e478c7899377c8e3ac725c592eae8e77a82efa74fd06fc3bddc03e4ae80"
+    },
+    {
+      "path": "includes/tools/seranking/class-backlinks-list.php",
+      "sha256": "8c92363dc66110244d777b36652820a5ea3f012788cd508cf904ee19da4ea366"
+    },
+    {
+      "path": "includes/tools/seranking/class-backlinks-summary.php",
+      "sha256": "ac3da38a7c97af991533cb2fd6387d01b5fe47cf5379d3a145525df85bf930f0"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-competitors.php",
+      "sha256": "ac9e71003078f9da31bbb7ec7d9bd1a5decb1c940aaaee745e53738de3e36059"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-keyword-comparison.php",
+      "sha256": "f4d59a664f31a9235dfe72a13a915a5d010f3adce5fa7a1aebefd9eb0f22a167"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-keywords.php",
+      "sha256": "f3d4742fbbf87698a65cc183691a731fa78a3e228f58c7ff2d2ba82fee83fa1e"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-overview-worldwide.php",
+      "sha256": "8c35f43f1ca6deff88da35210c7df6cfa2d63b99f190a9387b70be7ad762ffb8"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-overview.php",
+      "sha256": "a2269531b338a0ba06d73b9288d5cff7db4457b757281c74d62083eac41d90e3"
+    },
+    {
+      "path": "includes/tools/seranking/class-domain-pages.php",
+      "sha256": "f4118831e71babd6abc57489e515081fdcba8772b189767212ebe356167e186a"
+    },
+    {
+      "path": "includes/tools/seranking/class-keyword-research.php",
+      "sha256": "13e7817c07b8366c021707fea6cb3e6fb02e070e5495de268aaeea0310b72f72"
+    },
+    {
+      "path": "includes/tools/seranking/class-keywords-overview.php",
+      "sha256": "6a3d8aad6c4bca449624b194f108395e65731e6872b4db76bd62f1b65c24dc93"
+    },
+    {
+      "path": "includes/tools/site/class-get-post-statuses.php",
+      "sha256": "65f7c105c1f6ccd387ac2b3a5d380c44f9444ce4eb23fce6ae793290e52a61f9"
+    },
+    {
+      "path": "includes/tools/site/class-get-post-types.php",
+      "sha256": "d56851a1a2c94dcdc16f4e944d85a53d4b9f17bbf2c88342f8af4d4e6c5bc332"
+    },
+    {
+      "path": "includes/tools/site/class-get-site-settings.php",
+      "sha256": "e18f62e353a5df920669fa3b9abe94b068e2ffc6f4462ad77ca4a49a5850f259"
+    },
+    {
+      "path": "includes/tools/site/class-get-taxonomies.php",
+      "sha256": "5a372c8320d9eff1b686d6404f5697751717eaaddd2a2504b251e25ee7a3f254"
+    },
+    {
+      "path": "includes/tools/site/class-list-disabled-tools.php",
+      "sha256": "f9f8243a8f32c15afec05678d7cad3acdfc5f8e836490f4e7e549f024b14a9a0"
+    },
+    {
+      "path": "includes/tools/site/class-update-site-settings.php",
+      "sha256": "3f2882c857dee906efd933783699256ada1673849f7585da64ebc6cecede58f1"
+    },
+    {
+      "path": "includes/tools/site-health/class-get-easy-mcp-diagnostics.php",
+      "sha256": "0fab01df5cf551f89e3f45c8d2fa0af05a003b60b3948ab9e2c4481c74f39db4"
+    },
+    {
+      "path": "includes/tools/site-health/class-get-error-log.php",
+      "sha256": "9ae54a0cf07f2c7035993ead8c512c9f2b6d8db5643a87c0be2bc1dba80c436d"
+    },
+    {
+      "path": "includes/tools/site-health/class-get-site-health.php",
+      "sha256": "757c74439a66de29cbb5febee11ce62aae20d98ed5a77bcb646a4952e9e384ef"
+    },
+    {
+      "path": "includes/tools/site-health/class-list-cron-events.php",
+      "sha256": "d6c2a2f988a93bd36794f49dd733e9cd0bebed43139ea977944b49ab1dece8ec"
+    },
+    {
+      "path": "includes/tools/site-health/class-run-cron-event.php",
+      "sha256": "354f9e65957e166fc75e60d02758f58050be388087aecf8db305428f8f3b4229"
+    },
+    {
+      "path": "includes/tools/site-health/class-site-health-guard.php",
+      "sha256": "0a6431d597a5ceaee5b444b632f4eb0281ac475af430cf39e721ceb07b1da434"
+    },
+    {
+      "path": "includes/tools/site-health/class-update-core.php",
+      "sha256": "272ac3cae3d4d83ea5bca44992460ab3270b9bd1343beb74a12addbeb00b7c19"
+    },
+    {
+      "path": "includes/tools/site-kit/class-ga-list-key-events.php",
+      "sha256": "0c31fb5d092182ddb0c96a1b8e8b60ba2c1cb465e9a51b0ec602c8359d37afa1"
+    },
+    {
+      "path": "includes/tools/site-kit/class-ga-run-report.php",
+      "sha256": "0c54a44f1ddd6442984b028188ddd5921a25901f754d5ab894bfd52921bc7f37"
+    },
+    {
+      "path": "includes/tools/site-kit/class-get-status.php",
+      "sha256": "3d6ef25a8fd29f480fa6dcbcf2e6d8c364db6750cac1c64505cfc4fef451dbf9"
+    },
+    {
+      "path": "includes/tools/site-kit/class-gsc-query-performance.php",
+      "sha256": "96ff6238f2d13a65d57db2eb9f2e34dd8026f74d30950cc4c00cde0a6a1f869a"
+    },
+    {
+      "path": "includes/tools/site-kit/trait-site-kit-rest.php",
+      "sha256": "49d366eb63e33c5973bbb0895daf641754d0c83d0bdf7742896b22cb61dece1d"
+    },
+    {
+      "path": "includes/tools/skills/class-get-skill.php",
+      "sha256": "a01ef1712cd57733c91b56225c2659d33a0eef30736f97e11afe3e342a3ea78f"
+    },
+    {
+      "path": "includes/tools/styles/class-get-global-styles.php",
+      "sha256": "9f66711028b2d6e937a7b9b458d536272a9ae007ae223056da820c9e67b5d790"
+    },
+    {
+      "path": "includes/tools/styles/class-update-global-styles.php",
+      "sha256": "eead230f955722e1f83731cd055924d9b696b705be4268c1b98069f941cb508f"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-count-terms.php",
+      "sha256": "174ecfe42898e5cf38444a7b85a8aa438709a6b72aa498531b9f7d77e21e093f"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-create-category.php",
+      "sha256": "d17adc9a3b5ace0e41bb7ec83d9b7ab46bf27d1961dff9270285c73e5c804891"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-create-tag.php",
+      "sha256": "d0d07b12e026c8ba163cef551c6fd016bc909ae3711d6a71294a17660ecd4757"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-create-term.php",
+      "sha256": "3de7cad5f0e1a8c79aec69c65910d66ecda4a816453a24575b4843f7cd6a59c4"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-delete-category.php",
+      "sha256": "5a37d188ecf770ca8991f83de9f0a67201c2c533a3e7c8c97882a73996fcf193"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-delete-tag.php",
+      "sha256": "ff5fad8e9ed405df6eafa9302e319b5d4af158024501a290a5dd1defd6d05294"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-delete-term-meta.php",
+      "sha256": "790b40b48c77a90b3fdef1d816d988476c1c85894543c4cfe160fdf8eb7dea32"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-delete-term.php",
+      "sha256": "e454f92506c4b37d461355df907ee7552fc8578b0ca077e6aca6dacf42c08978"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-get-category.php",
+      "sha256": "7f89182088ff3828895ebbb2718300143bcaa3632f760be0747958a4e8f05427"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-get-tag.php",
+      "sha256": "35ac20ced8a385d618ae38cc6c84142a12cda6dd27c349ae9affaad5fa881f4c"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-get-term-meta.php",
+      "sha256": "496172ddff833b458380c3526bdc27e92b46a5b5148c3f639d0927c6b40fb025"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-get-term.php",
+      "sha256": "37a66d5283f9daf1408214bfa4a28718da56c2b750affd2131e408cd6ce1d355"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-list-categories.php",
+      "sha256": "b1af2b869a754cf00a828d3971dc1655b318f133c56fcda951da2934a60f518e"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-list-tags.php",
+      "sha256": "430b8ffb4ed3e3fa4e15005ea482ec7baf2a2571027e8592b5480cfd6f432180"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-list-terms.php",
+      "sha256": "b985ecf4399c68517fb2a840c199692541a8a67fa46966d4cda7549a24adf861"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-update-category.php",
+      "sha256": "937b913e54977c9195da98393aaec3d1ff0d0de79456b418a9016c723d8489ae"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-update-tag.php",
+      "sha256": "3c71ae7172528a6b4a94095bee5a9285e2faf4a60a1853c34a8d78bbf03fe3a9"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-update-term-meta.php",
+      "sha256": "c8a8671f67e65a3e47fa913aff8307db88a54b9f44a29bcee1dccc7b6e123c01"
+    },
+    {
+      "path": "includes/tools/taxonomy/class-update-term.php",
+      "sha256": "0c8c7b6b466ca725d98812221cd6e2139e7c9e8b964a51cc7c6075ba7892fc21"
+    },
+    {
+      "path": "includes/tools/taxonomy/trait-term-meta-auth-guard.php",
+      "sha256": "12adf5ef5198e8809858068bed357173446a8a467783272e1c0e592c2335b578"
+    },
+    {
+      "path": "includes/tools/templates/class-get-template.php",
+      "sha256": "63a3e360c92b43a5d8a3ca405e474c8612fb4c49d6083b0b85da30e92f8f8267"
+    },
+    {
+      "path": "includes/tools/templates/class-list-templates.php",
+      "sha256": "cb77977e9313b4c73a1cdb77ac98aee2efbcd11fbb19bd8b540e9b25612fd5d6"
+    },
+    {
+      "path": "includes/tools/templates/class-template-id.php",
+      "sha256": "bc90c71e6cfd7906723e1d925cf808127daac9a89105c7aeede9c8212ee5073a"
+    },
+    {
+      "path": "includes/tools/templates/class-template-type.php",
+      "sha256": "39c3c4d6df55ea1583ac98d4a218e8af15ee6806b6e4bd07dab5a75784380332"
+    },
+    {
+      "path": "includes/tools/templates/class-update-template.php",
+      "sha256": "82168a42b7d97f82765d1bb89d7b11e25b3fda0881f8090b44fc592f7dc1145f"
+    },
+    {
+      "path": "includes/tools/themes/class-delete-theme.php",
+      "sha256": "c944a706fb375a76db7fd3e36f8199ec235da452178b00db7b017c9fa716563c"
+    },
+    {
+      "path": "includes/tools/themes/class-get-active-theme.php",
+      "sha256": "3e9812df35fff1709535bdce5c5d9df2a1daf8d55481ced25e4378190e484eda"
+    },
+    {
+      "path": "includes/tools/themes/class-install-theme.php",
+      "sha256": "ed94e9991d62327b14f9d531cf8d172576d8ff288d116d31b4dcc10a06c47d88"
+    },
+    {
+      "path": "includes/tools/themes/class-list-themes.php",
+      "sha256": "cf2e778a67d3ce32d383be61ac442a54d371dde62df1d793c5501b7a72c63600"
+    },
+    {
+      "path": "includes/tools/themes/class-switch-theme.php",
+      "sha256": "d57c9c0d40cf97aebf04c401b0146d66ce57da8e695a0d4cb13b73b0a829bc2b"
+    },
+    {
+      "path": "includes/tools/themes/class-update-theme.php",
+      "sha256": "0afbccf7550f4e815be7fa233fe22661fadc834fe86732609aa2540261372fd4"
+    },
+    {
+      "path": "includes/tools/trait-narrow-meta-checks.php",
+      "sha256": "aecc2155e723aa63e2d5b4d33d8465a219490ff2f5c42ecd90119ab24f156bd7"
+    },
+    {
+      "path": "includes/tools/trait-narrow-post-steps.php",
+      "sha256": "7d42be02118ed2ba0535e7ba945b3510ec5747b7896e590dc7901ea138b6d716"
+    },
+    {
+      "path": "includes/tools/users/class-create-user.php",
+      "sha256": "9a2c828bbacbe681ea6ffdbea5d74f66b7478f8b0154cd40387620902cd564d8"
+    },
+    {
+      "path": "includes/tools/users/class-delete-user-meta.php",
+      "sha256": "a3cb491f49e994234fbfd6dd1a5c1375acfe4f0eb60f29c9f62b5c417c86e749"
+    },
+    {
+      "path": "includes/tools/users/class-delete-user.php",
+      "sha256": "3136832aafb6cfa71a34a224ce33e9074319fb05d0f43fa2c67d4931a753a886"
+    },
+    {
+      "path": "includes/tools/users/class-get-user-meta.php",
+      "sha256": "1b9d5c98ec126b7982fe3c3820e6e1963aa9b3815c4754671a9211f4b3a19029"
+    },
+    {
+      "path": "includes/tools/users/class-get-user.php",
+      "sha256": "d7c58fd314219a94ca5315731f4981688ef7bd0238e1dfeeb47f64b32bd81be8"
+    },
+    {
+      "path": "includes/tools/users/class-list-users.php",
+      "sha256": "534b7be61eb26d91e15b4aed960586dca963a8765245a3fbf61b29ed4d545105"
+    },
+    {
+      "path": "includes/tools/users/class-update-user-meta.php",
+      "sha256": "4882dcfd0f717c5c62ecc708ff4c2a7cbadbad9c4afa8afa25a04ba1d4df3c8a"
+    },
+    {
+      "path": "includes/tools/users/class-update-user.php",
+      "sha256": "aae9f776d534c266bb2acbe4f774f6516fc3ac827e4c4bf10556c1ce95e2219e"
+    },
+    {
+      "path": "includes/tools/users/trait-user-meta-auth-guard.php",
+      "sha256": "666b4bbb0a8b4e09fc269c4086b38291892be57046c1bb2d8a3e6829743678e8"
+    },
+    {
+      "path": "includes/tools/widgets/class-create-widget.php",
+      "sha256": "e751937cbbf088c8599a17bac4fa38a7b7e25a139fe44f78687d1ee317cab355"
+    },
+    {
+      "path": "includes/tools/widgets/class-delete-widget.php",
+      "sha256": "a2ed40a81e6b31754c7a8c133fae2097f6910782bfc3060e8498bc9aeb2f9575"
+    },
+    {
+      "path": "includes/tools/widgets/class-get-widget.php",
+      "sha256": "13d513a0d5381b2c6c533d1c6ba0b6e56b071c2fbac05893a4e83340264f433d"
+    },
+    {
+      "path": "includes/tools/widgets/class-list-sidebars.php",
+      "sha256": "d291fa9c705a1a1db93eb4886812e7a3abe21c499d317bf5b7bfaadb7fd51d36"
+    },
+    {
+      "path": "includes/tools/widgets/class-list-widget-types.php",
+      "sha256": "e4869588af58f66b5193701f619fabf068948a20d309517e1bbc38783f3fa64a"
+    },
+    {
+      "path": "includes/tools/widgets/class-list-widgets.php",
+      "sha256": "5c4115247a2ea0935742b54db9d2717d1c512a6865eae308486fcd0600513364"
+    },
+    {
+      "path": "includes/tools/widgets/class-update-widget.php",
+      "sha256": "8dd6478744f7cf7af7c27272688324cab50c6d94752117aaacaef18df972bb15"
+    },
+    {
+      "path": "includes/tools/widgets/trait-widget-rest.php",
+      "sha256": "14ae512b48f575b1516eaa3c47111e5877b9de1952a09dd0e670980428d90ae6"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-add-shipping-method.php",
+      "sha256": "30cea58f084430705dc98975ed7aa1ef5688ba902eee813451a6c4ffebba623a"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-batch-update-orders.php",
+      "sha256": "1b7e29edba71b6b2b3b9f4ef6cc9b1fc52e3bb1d4fa4196aba2433a1672d6355"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-batch-update-products.php",
+      "sha256": "ac1dcbfa7e1e67c5de88e06c4128870eee49f0eb8702b99bcb319cf042679b53"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-batch-update-variations.php",
+      "sha256": "3e59c41b4a7fb8f966578803d6075d9401542ab1bc5f6613bdc71af69716dc1e"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-coupon.php",
+      "sha256": "6430dbebca5431964798eed22d1b2e3cfb93d8d1a7a5c954cdf83a4a7b87ccfc"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-customer.php",
+      "sha256": "7e1d083bd6a01e1d92b6ebed3e72967b2727b455df580478c744a74de75fe866"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-order-note.php",
+      "sha256": "a92d05919e80a91035b6e2bd30ba390e2f226116726735e05d117fed77496534"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-order.php",
+      "sha256": "299f4e80ee6435740e7f3eb06c9c258f8be3cb1b4b942a995439621da3539e94"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-product-attribute.php",
+      "sha256": "e18e479f14dd968b66b2db5992f1464a94465fb0e0d0bc5257576290d1afaa77"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-product-variation.php",
+      "sha256": "cd9a8c0e318ecbb85e0166d0f2a6676547ebdf06f9054c30e970d0b759a64767"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-product.php",
+      "sha256": "978a4250c48e41f87482380f5abbaf7c8cf8d3767a9b70ed6f3021d853622088"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-shipping-class.php",
+      "sha256": "74b7a4eeb5bb759dc8220e6f7e557596e5f90bb4d6c281f0c559f3001dc3035f"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-shipping-zone.php",
+      "sha256": "ff6cf1688400c7c19d0eee6d2130ceaff780c4ff47d89070135563928a17a560"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-tax-class.php",
+      "sha256": "02f7a6d8ace6cfc3c2d142284c787b5950a27457aa845009752bc65595ab5868"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-tax-rate.php",
+      "sha256": "306826cb311cf93b08df8744fcfd1e9abd3a68600768658f445defa2f3c79404"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-create-webhook.php",
+      "sha256": "e7c70779e9cf4390234c8f831354f79b932295243c8fe092ba9383a33bee9dca"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-coupon.php",
+      "sha256": "1ed847839e8878636d0373051e97e16e0b3252840da9080d8e3eaf47a8071f4f"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-customer.php",
+      "sha256": "a0c0550a7de95922fb7f06c8f73da824448c0cab22364abcb3a8902fcf9eafff"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-product-variation.php",
+      "sha256": "4886e7baeacd05efdcbd4a35cd5dfab88d06913401d5b045902488246b54be78"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-product.php",
+      "sha256": "618635a0cacb390c5fdd7be9df014443f6974b2cb3f00f956ef8037afaeef230"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-shipping-class.php",
+      "sha256": "158d61964e07f5f6bc4f1876722a2d667f92709211468e65a6c45a6cea8d696d"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-shipping-method.php",
+      "sha256": "c3b19f0a57638c8134d38accb674cc8012305cf139aab07bdb85ec20e70d17e3"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-shipping-zone.php",
+      "sha256": "9ce3fdac9f85429ec847ec8b1f7661fe7beb2f9d1f2b8afcda9cd8f00ca773c5"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-tax-class.php",
+      "sha256": "964d230f50259a9f9616c92e59923256c525264718d02f6018b40cd01e356581"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-tax-rate.php",
+      "sha256": "2b8f53ab079b766ddc369faee132fc27c0f6e4882a31da163c1105b9483f5956"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-delete-webhook.php",
+      "sha256": "fbae183b900ad500d11de9a6b61df8196557884b2404c9e7deb4ee7d44b38e68"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-coupon.php",
+      "sha256": "7f1364c0d413ddd473f1a0d15b1da216f92c9ecab2596f47eb53f4941d686536"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-customer.php",
+      "sha256": "59172416bd18efa3b95f6d4d25d1fd1449abbca327a058d6443642aaa0d68ce1"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-log.php",
+      "sha256": "4910471e40ba46a029c4bd29ce043f501f768295bad943ceba88b6b9596267d9"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-order.php",
+      "sha256": "8a36263b8336996bb79ee3225a12f85f33fe5dc1803607bbce0c00f46bc75c8c"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-product-variation.php",
+      "sha256": "04042eea38c92ca66d64f0085ee7bd9b098175851fd82826550ba7ae81641fbf"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-product.php",
+      "sha256": "5cd89c656abd10be5f06a62d5c9cb804bd9df20e6b5b442c4ff600908dc4da69"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-get-store-settings.php",
+      "sha256": "0c7f69fa60e6bb8de774e7efa27b3f7d0fe2cdcc078d691611d8b03cd59d1bd6"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-countries.php",
+      "sha256": "68db7d53a36dd59480771619a8b61e181f040d6d8f20f556b9244995899fdb54"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-coupons.php",
+      "sha256": "a5fb8a1e40549d2f4a791b0878dc1b73547f8540363f28b0347c12f163b0910f"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-customers.php",
+      "sha256": "0cd1b13ed1cedc4dbe58301f6e94fb112a96151f0eeda80c775fb027d88a99c3"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-logs.php",
+      "sha256": "6068fc56b87cdb67ee59e1e43eec333107d91b914168d330783d3ce6346e46c8"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-order-notes.php",
+      "sha256": "9a1e0967fdf0df434e791304a6035e7c0d435d88336a637da1321dee52e98839"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-order-refunds.php",
+      "sha256": "d4ac146e58f618d150f8affa791f5f7834ec8f9b222733af9cadc3f9bf7e99bb"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-orders.php",
+      "sha256": "90b0fa8bfccf706a58398c0715ca36610dd26ae7f9d2881527e2e2e51ea73f25"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-payment-gateways.php",
+      "sha256": "9ad2a2a020ce59af0838f5028d4f720a4392c70d1c5fa05d026a8a5eefcd1ae6"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-product-attributes.php",
+      "sha256": "a1466be0874671648d77600cfaab3843a8511dead5f41a5c23c27d8041febf3a"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-product-categories.php",
+      "sha256": "28881cae0ffb022d32a3a13f80b2255206d7f11f3098f8b28d5b2bf4ee460bfe"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-product-variations.php",
+      "sha256": "a75346172390feb557e7fba693cc246cfe2dec6bd7fbda4d4fed046083797840"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-products.php",
+      "sha256": "b12a0b72614cca9be94cc5303a3117bd0ff1d0e181880e75d125d656e11598b2"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-shipping-classes.php",
+      "sha256": "b6433fda261efe20598aeb99efaf2ce35e3b63b7f0cfff0a1a60ea87a2738c48"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-shipping-methods.php",
+      "sha256": "a244953287652b527fb1ac99c1f44a860c5df19fa318450fdb3d39f327d66242"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-shipping-zones.php",
+      "sha256": "3dec3d11dbe29315537a66e659a14a98b9a1b1212439b3f58d32e15d3a26f6e5"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-tax-classes.php",
+      "sha256": "65e52c731f1a5826377960fe2ca57b39a9824ccc368ea02640e84bb504322dbc"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-tax-rates.php",
+      "sha256": "65a254053975dac680a52f3d9ff54e2ffc81ae1339e9f7fa2bdb21497dab945c"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-list-webhooks.php",
+      "sha256": "269b15ca31e192265f9dec65d3e90571eb90ca1bee267c622220ee484ac28960"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-report-customers.php",
+      "sha256": "2178664cc4ed565c9d178dbffa65169db6e56d56a98aa36a74878a3371a23a03"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-report-orders.php",
+      "sha256": "23aff72f21e2887c0747c37c4f19d165592bae3e4d09c04dab40c63f98db4a6b"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-report-products.php",
+      "sha256": "3dfd693f5d220c18e7f49c675986ad178846621c4b1405bd42b4675143f74662"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-report-sales.php",
+      "sha256": "688a5f56ec8a6ac26d2b39893efbf9da3ba5ad0093b2a16f9f549fcff120f2a9"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-report-top-sellers.php",
+      "sha256": "886894224205bc2477bfc07a89015e08f83cb46e2a12000c0f41bac961f88792"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-set-product-attributes.php",
+      "sha256": "9479c3eaa13ea6b3b41b24570dc204524b414838b85041ae8c31b5077b0975f4"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-coupon.php",
+      "sha256": "62ee9f20e5617e363cb272a05a1b66fea157ef502491ff20827c9ce4f725c1af"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-customer.php",
+      "sha256": "760c3b6e2d0465bc11bbac02b2ce93eccdd95b32ce3abfc0561effc434cf295f"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-order.php",
+      "sha256": "545505f36ab44c2b78052bbd725f7a1ddc9f9073571a999502458184b695d61a"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-payment-gateway.php",
+      "sha256": "b654f8b43a7233e503c05dca6ee911c8974b0a5207537040888eba14162270f5"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-product-variation.php",
+      "sha256": "3a4a9edbff6c1053947ba12936e13476b0077cc47ee5a2024ea7ed4c603a27e6"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-product.php",
+      "sha256": "8831dcd783d0e63d8209685ca690046f5b736d9f5d9339f1ec42c1ec8154d6af"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-shipping-class.php",
+      "sha256": "c29f7cff0bbd59e2000aa61024c59b24549828b3cb360452dc67bafcfd2fbd4e"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-shipping-method.php",
+      "sha256": "8e091c9f9f5fc94eceaf1d66bb6fb9594404056aa63eb96aa12e4e6287fa456b"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-shipping-zone.php",
+      "sha256": "198ae3d8339e87122edeee70e33acbfba34d0907ebd0e6ac5944df11160470ae"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-store-settings.php",
+      "sha256": "6eb46b37904a712da51d0bd98f9451a563ebc2be352c91e34cca96bea8dd956c"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-tax-rate.php",
+      "sha256": "c47c9b5630a604b9fa029ae6d2617905fa08a514f1c9e044b7a500a45de05879"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-update-webhook.php",
+      "sha256": "4ccdb064c62122d49e18ad8310a1e3ffb5f15d1790b0a2bd2096787c88f1b40b"
+    },
+    {
+      "path": "includes/tools/woocommerce/class-wc-logs.php",
+      "sha256": "fa4adb7fd813e8e5beff9a531628f4a28d8eb7cf37ee6ba32b577275caf5f3df"
+    },
+    {
+      "path": "includes/tools/woocommerce/trait-product-images.php",
+      "sha256": "b62255ed8945009b42a4ce93951e68ddc89296a1e4af431e97a597154e092d67"
+    },
+    {
+      "path": "includes/tools/woocommerce/trait-product-terms.php",
+      "sha256": "281202107e57b30070f7a4aaff103cb1fa2ced995097d027819389c224aecab2"
+    },
+    {
+      "path": "includes/tools/woocommerce/trait-store-setup.php",
+      "sha256": "815f78a8e26087b25c01226434a76abd859e5953de14bd0e39707c789e58a304"
+    },
+    {
+      "path": "assets/approval-card.html",
+      "sha256": "a4e45fd4fe6fbd3f0174541ffa0f4395ef0ce69ff1b11412b2afdefe2f6c398c"
+    },
+    {
+      "path": "assets/build/110.js",
+      "sha256": "c400e092eac04c61804c65135c04e1bc9b4a058b739cc01720fd97890ad80ad4"
+    },
+    {
+      "path": "assets/build/359.js",
+      "sha256": "18331839c334f1bfa6390afaa1dc7e83783061f856c350c124b64bd5c0c66226"
+    },
+    {
+      "path": "assets/build/397.js",
+      "sha256": "78e77e49bafee69180185316689ad35ee246e1ca596e32dc742be5deec1de063"
+    },
+    {
+      "path": "assets/build/432.js",
+      "sha256": "18f1d22a2c481417ad25c1741cdfd11a171ce46588d557a278de47fa894ba5ef"
+    },
+    {
+      "path": "assets/build/446.js",
+      "sha256": "85bf93b9f8ada7f9e6195f2b0acb30bd841921d49c5c4700a16b3dc81fb17138"
+    },
+    {
+      "path": "assets/build/937.js",
+      "sha256": "bafe155ca0da3da88f8a85efd14f119b365fb8aa9ad45d588a610855035a94fb"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-mono-latin-400-normal.2b13cc93.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-mono-latin-500-normal.a1fc5384.woff2",
+      "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-mono-latin-ext-400-normal.081b2e53.woff2",
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-mono-latin-ext-500-normal.c28c19b5.woff2",
+      "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-400-normal.3160b5c6.woff2",
+      "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-500-normal.fcd7b8c3.woff2",
+      "sha256": "0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-600-normal.24bc59b4.woff2",
+      "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-ext-400-normal.11781b13.woff2",
+      "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-ext-500-normal.d8f3e27f.woff2",
+      "sha256": "2846035d85100f84c79393f80f1442d4ee720129ab8b3ffa8969aae281db8c6c"
+    },
+    {
+      "path": "assets/build/fonts/ibm-plex-sans-latin-ext-600-normal.57f2c00d.woff2",
+      "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e"
+    },
+    {
+      "path": "assets/build/index-rtl.css",
+      "sha256": "6d6211f20f10add6275755683b57c0238ec37c409a58b9ceec100f8ae71f3596"
+    },
+    {
+      "path": "assets/build/index.asset.php",
+      "sha256": "2b1c61b4b81a6814b7e281871317371d7a15ddbca56fe21532a81887187bc52c"
+    },
+    {
+      "path": "assets/build/index.css",
+      "sha256": "6d6211f20f10add6275755683b57c0238ec37c409a58b9ceec100f8ae71f3596"
+    },
+    {
+      "path": "assets/build/index.js",
+      "sha256": "f1fd93b1d6a27dda37ba6472d7b18f3377eb02e3ebb51c8b554eb31da33b6f5f"
+    },
+    {
+      "path": "assets/build/page-activity.js",
+      "sha256": "d64e57bd80e2b3a23ccd17787c01240e6d9efb6a0a74406950e0143310e268e5"
+    },
+    {
+      "path": "assets/build/page-connections.js",
+      "sha256": "5d8c503c306f4632581c7f9210a058b634eacfc696a2f3c44b08cb9a9c8c764a"
+    },
+    {
+      "path": "assets/build/page-dashboard.js",
+      "sha256": "5b331b7e33e23be597d97108ace29215f898c5a16f12b5fd14d1d04038f7ddc5"
+    },
+    {
+      "path": "assets/build/page-settings.js",
+      "sha256": "c2a6e9c682725a46989b8441f4ca2e0c59dc82de9f23006d9cbce8ad9a9b66a8"
+    },
+    {
+      "path": "assets/build/page-setup.js",
+      "sha256": "33e49f3b4b128d58ef2be882eacc50caf94e101c291731e6cc4fe8b00747e918"
+    },
+    {
+      "path": "assets/build/page-tools.js",
+      "sha256": "25b77097f9b07deea978b4a41112226be8e5dea6f67cc6edd536a3e5c789a761"
+    },
+    {
+      "path": "assets/css/console.css",
+      "sha256": "d8b41dbecf4fffc91f87a58eedc8bfe12090937cb81c30fc5ba96ff50cf10c3a"
+    },
+    {
+      "path": "assets/css/self-service-keys.css",
+      "sha256": "e502c24fd8f52961c0d7a2e96ad5fb77c7df7195a3d227180c5b90fac4acdfa2"
+    },
+    {
+      "path": "assets/images/icon-256x256.png",
+      "sha256": "7100755e27da0e87acc83b9e300b07a3eca847b9611088f4d3f4d1eb327363a2"
+    },
+    {
+      "path": "assets/js/self-service-keys.js",
+      "sha256": "008e73fcd7bda687f9eca82769e29d3e397111ea563e300b44c76dc088c0183f"
+    },
+    {
+      "path": "assets/skills/release.json",
+      "sha256": "485fc686f5abd65bd8a34b0a43890fdda6ca69d0833b8359dee3e0b7e811599a"
+    },
+    {
+      "path": "assets/skills/release.sig",
+      "sha256": "6edeb2c1fd94a2d0062c7d1e44c3a67b718e8da77673f20ce582f6e8811a94a4"
+    },
+    {
+      "path": "languages/easy-mcp-ai.pot",
+      "sha256": "e6ac621ded404bbe7e10a4ad597129178389a9c5a4783e3f26791ecf4ad14e0e"
+    }
+  ],
+  "excluded": [
+    "standalone plugin entrypoint",
+    "Themeisle SDK and Composer vendor",
+    "uninstall.php"
+  ],
+  "automatic_updates": false
+}

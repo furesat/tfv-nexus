@@ -1,0 +1,4 @@
+Easy MCP AI 2.4.1, Copyright EasyMCPAI and contributors.
+Derived distribution by TFV, 2026.
+GPL-2.0-or-later. See https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Original PHP source notices and bundled WP-CLI license retained.

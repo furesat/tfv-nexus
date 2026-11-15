@@ -44,6 +44,9 @@ final class Editability_Guard {
 	 * Register hooks.
 	 */
 	public static function init() {
+		add_filter( 'tfv_native_mcp_requires_approval', array( __CLASS__, 'requires_approval' ), 20, 3 );
+		add_action( 'tfv_native_mcp_before_tool_call', array( __CLASS__, 'before_tool_call' ), 20, 3 );
+		add_action( 'tfv_native_mcp_after_tool_call', array( __CLASS__, 'after_tool_call' ), 20, 3 );
 		add_filter( 'easy_mcp_ai_requires_approval', array( __CLASS__, 'requires_approval' ), 20, 3 );
 		add_action( 'easy_mcp_ai_before_tool_call', array( __CLASS__, 'before_tool_call' ), 20, 3 );
 		add_action( 'easy_mcp_ai_after_tool_call', array( __CLASS__, 'after_tool_call' ), 20, 3 );
