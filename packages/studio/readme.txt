@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.0
+Stable tag: 0.23.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,14 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.23.1 =
+* Configurator photo mapping editor: choose real option codes from existing Gutenberg steps, including locale-independent code normalization, warnings for duplicates, unknown codes and mutually exclusive selections.
+* Configurator accessibility: photo preview changes are announced to screen readers, thumbnail names include meaningful alt text, and keyboard focus is visible.
+* On mobile and tablets, variant-photo thumbnails stay available as a horizontally scrollable strip instead of disappearing below 900px.
+* Added independent editor and frontend JavaScript regression coverage; no changes to already-saved configuration blocks.
+
+
 
 = 0.23.0 =
 * New: Configurator image match block (tfv/config-photo). Editable rules show exact photos for a model + colour + interior combination; uncovered combinations show the standard image with a notice, never another variant's photo. Works with Undo, Reset and share links (#64).
