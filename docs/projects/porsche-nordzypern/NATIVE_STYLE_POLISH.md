@@ -33,3 +33,7 @@ For *remaining text links outside the header*, use the native WordPress **Site E
 4. Site-8 page screenshots on mobile and desktop remain needed to confirm link decoration and chosen selection appearance. Do not declare them pixel-verified from saved markup alone.
 
 No plugin deployment or PR merge was performed when this report was written.
+
+## Latest staged test record
+
+Exact PR #66 isolated source tests: **77/77 passed** (45 configurator JS, 12 CSS/mobile, 6 Gutenberg editor mocks, 6 private media manifest, 8 site style reference). Added PHP render checks for classic default, soft opt-in and invalid attribute fallback, but no actual PHP/WordPress runtime was executed. A live site8 template update was confirmed in source; screenshots and editor visual roundtrip remain outstanding.
