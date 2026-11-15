@@ -145,7 +145,7 @@ final class Abilities {
 					array(
 						'action'  => array(
 							'type' => 'string',
-							'enum' => array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'cutover-language', 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' ),
+							'enum' => array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'create-synced-pattern', 'cutover-language, 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' ),
 						),
 						'payload' => array(
 							'type'                 => 'object',
@@ -190,6 +190,12 @@ final class Abilities {
 					),
 					array( 'site_id' )
 				),
+			),
+			'list-synced-patterns'    => array(
+				'description' => 'Read the native Gutenberg synced-pattern inventory of one authorized Multisite blog, without revealing content.',
+				'cap'         => 'manage_network',
+				'readonly'    => true,
+				'schema'      => self::input_schema( array( 'site_id' => $site ), array( 'site_id' ) ),
 			),
 			'get-layout-inventory'    => array(
 				'description' => 'Read-only inventory of header/footer template parts, navigation menus and Global Styles for an existing blog.',
@@ -299,6 +305,11 @@ final class Abilities {
 			),
 			'sync-site-layout'        => array(
 				'description' => 'Copy all menus, customized header/footer template parts and Global Styles from one site to another in one confirmed step, with links remapped to the target pages and per-resource rollback.',
+				'cap'         => 'manage_network_options',
+				'schema'      => $write,
+			),
+			'create-synced-pattern'   => array(
+				'description' => 'Create a native WordPress synced pattern from one matching top-level core/group in a selected site page. Preview+confirm, rollback, no page changes. Payload: site_id, source_post_id, title, slug, group_class.',
 				'cap'         => 'manage_network_options',
 				'schema'      => $write,
 			),
@@ -498,6 +509,8 @@ final class Abilities {
 					'languages'      => Core::LOCALES,
 					'assigned_sites' => Links::roots(),
 				);
+			case 'list-synced-patterns':
+				return Pattern_Sync::inventory( (int) $input['site_id'] );
 			case 'get-layout-inventory':
 				return Layout_Sync::inventory( $input['site_id'] );
 			case 'list-pages':
