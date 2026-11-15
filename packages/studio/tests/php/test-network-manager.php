@@ -180,6 +180,21 @@ if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 		T::contains( 'tfv-test-footer', $tfv_pattern_post->post_content, 'Only footer Group content is saved in reusable pattern' );
 		T::lacks( 'Internal test', $tfv_pattern_post->post_content, 'The preview page H1 is not included in footer pattern' );
 		T::error( \TFV\Studio\Network\Pattern_Sync::plan( $tfv_pattern_request ), 'Duplicate synced-pattern slug is rejected' );
+
+		$tfv_pattern_ref_page = Core::on_site( $tfv_site, static function () use ( $tfv_pattern_created ) {
+			return wp_insert_post( wp_slash( array(
+				'post_type'    => 'page',
+				'post_status'  => 'draft',
+				'post_title'   => 'Temporary Pattern Consumer',
+				'post_content' => '<!-- wp:block {"ref":' . (int) $tfv_pattern_created['pattern_id'] . '} /-->',
+			) ), true );
+		} );
+		T::ok( ! is_wp_error( $tfv_pattern_ref_page ), 'Temporary page with a native synced pattern reference created' );
+		T::code( 'tfv_nm_pattern_in_use', \TFV\Studio\Network\Pattern_Sync::restore( $tfv_site, array( 'created' => $tfv_pattern_created['pattern_id'] ) ), 'Rollback refuses to break page using the pattern' );
+		Core::on_site( $tfv_site, static function () use ( $tfv_pattern_ref_page ) {
+			wp_trash_post( (int) $tfv_pattern_ref_page );
+		} );
+
 		$tfv_pattern_rollback = Operations::preview(
 			array( 'action' => 'rollback-operation', 'payload' => array( 'backup_id' => $tfv_pattern_created['backup_id'] ) )
 		);
