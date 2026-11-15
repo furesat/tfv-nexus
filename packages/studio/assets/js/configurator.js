@@ -45,6 +45,9 @@
 		var current = [];
 		var lastImageStep = null;
 		var shown = '';
+		var activeImages = [];
+		var activeImageIndex = 0;
+		var touchOrigin = null;
 		var money = null;
 		if ( data.prices && window.Intl ) {
 			try {
@@ -244,6 +247,8 @@
 			if ( ! img || ! stage || 'IMG' !== stage.tagName ) {
 				return;
 			}
+			activeImages = list;
+			activeImageIndex = at;
 			stage.src = img.src;
 			stage.alt = img.alt || '';
 			stage.hidden = false;
@@ -254,6 +259,31 @@
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
 			} );
 		}
+		// Swipe within the current photo set without hijacking page scrolling.
+		if ( stage && 'IMG' === stage.tagName ) {
+			stage.addEventListener( 'touchstart', function ( event ) {
+				touchOrigin = event.touches.length === 1 ? {
+					x: event.touches[ 0 ].clientX,
+					y: event.touches[ 0 ].clientY
+				} : null;
+			}, { passive: true } );
+			stage.addEventListener( 'touchend', function ( event ) {
+				if ( ! touchOrigin || ! event.changedTouches.length ) {
+					return;
+				}
+				var dx = event.changedTouches[ 0 ].clientX - touchOrigin.x;
+				var dy = event.changedTouches[ 0 ].clientY - touchOrigin.y;
+				touchOrigin = null;
+				if ( activeImages.length < 2 || Math.abs( dx ) < 56 || Math.abs( dx ) <= 1.5 * Math.abs( dy ) ) {
+					return;
+				}
+				show( activeImages, ( activeImageIndex + ( dx < 0 ? 1 : -1 ) + activeImages.length ) % activeImages.length );
+			}, { passive: true } );
+			stage.addEventListener( 'touchcancel', function () {
+				touchOrigin = null;
+			}, { passive: true } );
+		}
+
 		function renderImages() {
 			var set = images();
 			var signature = JSON.stringify( set.list );
