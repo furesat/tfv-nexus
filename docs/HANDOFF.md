@@ -125,3 +125,11 @@ Open:
 - **Installer access blocker:** ChatGPT's currently connected TFV MCP tool surface lacks `wp_install_plugin`, WP-CLI and a private-plugin ZIP install ability. The WordPress.com plugin upload tool does not cover `tfvtech.art`. The owner explicitly requested future live deployments; Claude's installer flow for **0.23.0** used `wp_install_plugin(force:true)`, so Claude or a connected authorized installer should run the checks, merge PR #66, build ZIP `scripts/build-zip.sh`, back up and install **0.23.1**. Do not treat PR creation or merging as a WordPress install.
 - Post-install smoke: `tfv-studio/get-site-context` 0.23.1, site 8 pages 193/194/195, mobile 390px/thumb carousel, interior+exterior selection, reset/share/undo, WordPress Gutenberg option chooser, editor audit 100/100, unrelated sites unaffected, rollback record.
 - Only one PR is desired for this batch, no second PR and no plugin release until the above tests/deploy gates have passed.
+
+## 2026-11-15 · Porsche mobile swipe photo UX (ChatGPT continuation)
+
+- Continued **existing draft PR #66**, no second PR. Added horizontal swipe navigation to the active configurator photo gallery: min **56px** horizontal movement with **1.5x** directional ratio; passive touch handlers do not prevent vertical page scrolling. Opposite swipe navigates back. Existing photo alt/live status stays updated.
+- Active photo set and index update on gallery selection. When trim/colour changes to a fallback photo, a swipe cannot resurrect another model's images. The feature uses existing Media Library image arrays and does not affect block serialization/editability.
+- Added configurator-state regression test for forward/back swipe, vertical scrolling, incidental short touches, model switch to fallback and single-photo behavior.
+- **Verification:** Exact branch JavaScript syntax passed V8. Entire current frontend regression suite executed with an isolated V8 mock DOM runner: **14/14 PASS**, 0 failures. This is NOT standalone Node CLI, WordPress PHP, actual Chromium browser, accessibility/real-device or production testing. Previous PR release blockers remain.
+- Commits: **3b9c5a6** (frontend), **ac8c8c1** (regression). **No merge, ZIP install or WordPress content writes.** Site 8 last verified live on **0.23.0**; real mobile QA needed after authorized 0.23.1 rollout.
