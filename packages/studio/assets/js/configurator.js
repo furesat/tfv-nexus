@@ -259,6 +259,26 @@
 				b.setAttribute( 'aria-current', i === at ? 'true' : 'false' );
 			} );
 		}
+		// Keep a broken or expired media URL from displaying a broken-image icon.
+		// The visitor can retry a thumbnail or select another genuine photo.
+		if ( stage && 'IMG' === stage.tagName ) {
+			stage.addEventListener( 'error', function () {
+				stage.removeAttribute( 'src' );
+				stage.alt = '';
+				stage.hidden = true;
+				activeImages = [];
+				activeImageIndex = 0;
+				touchOrigin = null;
+				shown = '';
+				if ( notice ) {
+					notice.hidden = false;
+					notice.textContent = t.imageLoadFailed || t.noImage || '';
+				}
+				if ( imageStatus ) {
+					imageStatus.textContent = t.imageLoadFailed || t.noImage || '';
+				}
+			} );
+		}
 		// Swipe within the current photo set without hijacking page scrolling.
 		if ( stage && 'IMG' === stage.tagName ) {
 			stage.addEventListener( 'touchstart', function ( event ) {
