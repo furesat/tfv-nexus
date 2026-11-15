@@ -127,6 +127,81 @@ remove_filter( 'pre_option_WPLANG', $tfv_locale_override, 10 );
 T::same( 'de_DE', Core::site_info( $tfv_site )['locale'], 'Locale filter is removed and target blog context is intact' );
 T::same( $original, get_current_blog_id(), 'Locale diagnostics and failed write restore site context' );
 
+// Site-scoped native WordPress synced pattern: source draft remains unchanged,
+// pattern is created only after preview confirmation, rollback removes only it.
+T::ok( isset( Abilities::definitions()['list-synced-patterns'] ), 'Site-scoped synced-pattern inventory is registered' );
+T::ok( isset( Abilities::definitions()['create-synced-pattern'] ), 'Guarded native synced-pattern creator is registered' );
+$tfv_footer_content = '<!-- wp:heading {"level":1} --><h1>Internal test</h1><!-- /wp:heading -->' .
+	'<!-- wp:group {"className":"tfv-test-footer"} --><div class="wp-block-group tfv-test-footer"><!-- wp:paragraph --><p>Editable footer</p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+$tfv_source = Core::on_site(
+	$tfv_site,
+	static function () use ( $tfv_footer_content ) {
+		return wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'Temporary Footer Source',
+			'post_content' => $tfv_footer_content,
+		) ), true );
+	}
+);
+T::ok( ! is_wp_error( $tfv_source ), 'Disposable native footer source page created' );
+$tfv_pattern_request = array(
+	'site_id'        => $tfv_site,
+	'source_post_id' => $tfv_source,
+	'title'          => 'TFV Test Shared Footer',
+	'slug'           => 'tfv-test-shared-footer',
+	'group_class'    => 'tfv-test-footer',
+);
+$tfv_pattern_plan = \TFV\Studio\Network\Pattern_Sync::plan( $tfv_pattern_request );
+T::ok( ! is_wp_error( $tfv_pattern_plan ), 'Synced pattern plan extracts a unique native Gutenberg group' );
+T::error( \TFV\Studio\Network\Pattern_Sync::plan( array_merge( $tfv_pattern_request, array( 'group_class' => 'absent-group' ) ) ), 'Unknown footer group is rejected' );
+$tfv_pattern_preview = Operations::preview( array( 'action' => 'create-synced-pattern', 'payload' => $tfv_pattern_request ) );
+T::ok( ! is_wp_error( $tfv_pattern_preview ), 'Pattern preview remains read-only and gives a one-time token' );
+$tfv_pattern_after_preview = \TFV\Studio\Network\Pattern_Sync::inventory( $tfv_site );
+T::same( 0, count( $tfv_pattern_after_preview['patterns'] ), 'No synced pattern created during preview' );
+if ( ! is_wp_error( $tfv_pattern_preview ) ) {
+	$tfv_pattern_created = Operations::execute(
+		array(
+			'preview_token' => $tfv_pattern_preview['preview_token'],
+			'confirmation'  => $tfv_pattern_preview['confirmation'],
+		),
+		'create-synced-pattern',
+		true
+	);
+	T::ok( ! is_wp_error( $tfv_pattern_created ), 'Confirmed native synced pattern is created' );
+	if ( ! is_wp_error( $tfv_pattern_created ) ) {
+		$tfv_pattern_inventory = \TFV\Studio\Network\Pattern_Sync::inventory( $tfv_site );
+		T::same( $tfv_site, $tfv_pattern_inventory['site_id'], 'Pattern listing stays on target blog' );
+		T::same( (int) $tfv_pattern_created['pattern_id'], (int) $tfv_pattern_inventory['patterns'][0]['id'], 'Pattern appears in its own site inventory' );
+		$tfv_pattern_post = Core::on_site( $tfv_site, static function () use ( $tfv_pattern_created ) {
+			return get_post( $tfv_pattern_created['pattern_id'] );
+		} );
+		T::same( 'wp_block', $tfv_pattern_post->post_type, 'Native synced patterns use wp_block posts' );
+		T::contains( 'tfv-test-footer', $tfv_pattern_post->post_content, 'Only footer Group content is saved in reusable pattern' );
+		T::lacks( 'Internal test', $tfv_pattern_post->post_content, 'The preview page H1 is not included in footer pattern' );
+		T::error( \TFV\Studio\Network\Pattern_Sync::plan( $tfv_pattern_request ), 'Duplicate synced-pattern slug is rejected' );
+		$tfv_pattern_rollback = Operations::preview(
+			array( 'action' => 'rollback-operation', 'payload' => array( 'backup_id' => $tfv_pattern_created['backup_id'] ) )
+		);
+		T::ok( ! is_wp_error( $tfv_pattern_rollback ), 'Pattern creation has a reversible backup' );
+		if ( ! is_wp_error( $tfv_pattern_rollback ) ) {
+			$tfv_pattern_undone = Operations::execute(
+				array(
+					'preview_token' => $tfv_pattern_rollback['preview_token'],
+					'confirmation'  => $tfv_pattern_rollback['confirmation'],
+				),
+				'rollback-operation',
+				true
+			);
+			T::ok( ! is_wp_error( $tfv_pattern_undone ), 'Confirmed rollback trashes only the new pattern' );
+		}
+		T::same( 'draft', Core::on_site( $tfv_site, static function () use ( $tfv_source ) {
+			return get_post_status( $tfv_source );
+		} ), 'Source draft page survives pattern rollback unchanged' );
+	}
+}
+T::same( $original, get_current_blog_id(), 'Synced-pattern flow restores original network blog context' );
+
 require_once ABSPATH . 'wp-admin/includes/ms.php';
 wpmu_delete_blog( $tfv_site, true );
 
