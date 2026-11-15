@@ -327,6 +327,7 @@ final class Library {
 					'summaryTitle' => self::s( '', true ),
 					'stickyTop'    => self::n( 24 ),
 					'imageFit'     => self::s( 'cover' ),
+					'selectionStyle' => self::s( 'classic' ),
 					'imageRatio'   => self::s( '16/9' ),
 					'mobileImageRatio' => self::s( '16/8' ),
 					'undoText'     => self::s( '', true ),
@@ -407,6 +408,10 @@ final class Library {
 							self::f( 'model', 'text', __( 'Model name', 'tfv-dynamic-studio' ) ),
 							self::f( 'baseImages', 'gallery', __( 'Standard images (shown when the selection has no picture of its own)', 'tfv-dynamic-studio' ) ),
 							self::f( 'summaryTitle', 'text', __( 'Summary heading', 'tfv-dynamic-studio' ) ),
+							self::f( 'selectionStyle', 'select', __( 'Selection appearance', 'tfv-dynamic-studio' ), self::opts( array(
+								'classic' => __( 'Classic outlined options', 'tfv-dynamic-studio' ),
+								'soft'    => __( 'Soft selections with round markers', 'tfv-dynamic-studio' ),
+							) ) ),
 							self::f( 'imageFit', 'select', __( 'Vehicle picture framing', 'tfv-dynamic-studio' ), self::opts( array(
 								'cover'   => __( 'Fill frame (crop if needed)', 'tfv-dynamic-studio' ),
 								'contain' => __( 'Show the entire car (no crop)', 'tfv-dynamic-studio' ),
