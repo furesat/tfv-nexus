@@ -90,3 +90,15 @@ Update to private `IMAGE_MANIFEST.json`: `verification` metadata attached to 201
 Scanned raw editable Gutenberg content of all **15 published Porsche pages** plus header template part ID **238**. Compared all on-site URL slugs to the WordPress list of published pages and the canonical homepage: **zero unresolved internal page paths** found. This is a link-target structure check, not a live HTTP click test.
 
 Site-8 mobile CSS includes minimum 44px tap targets for model CTAs and footer navigation and 12px photo-credit text at viewport widths under 600px. All model cards use responsive native column counts. **Actual screenshot pixels / browser layout still could not be accessed in this session**; no claim of visually reviewed mobile UI.
+
+## Live Macan exact-paint correction · 2026-11-15
+
+Because first-party Porsche Newsroom links conclusively verify **only image 203 (source 330472)** as belonging to the *Macan GTS Carmine Red* group, we tightened the **published** Macan configurator's exact-match photos on WordPress site ID 8:
+
+- `macan-gts + rot`: **[203]** instead of [200,201,203,205].
+- `macan-gts + rot + int-schwarz-rot`: **[203,202]** instead of [200,201,203,205,202].
+- `macan-gts + int-schwarz-rot`: **[202]** unchanged.
+- All six existing Macan GTS press photos [200,201,202,203,204,205] remain in the separate normal Gutenberg editorial photo gallery at the bottom of the page; **no media attachments were deleted**.
+- Existing **22** options, all 3 photo rules, page status `publish`, and all other content preserved. Lint succeeded without findings.
+- Guarded rollback backup: `op20261115110152o4ugnm`. Read-back confirmed the exact rules and preserved editorial gallery.
+- Latest editability audit: **100/100**, all **16** published pages, no findings. Live interactive browser and mobile pixel QA remain pending.
