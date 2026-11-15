@@ -1,10 +1,8 @@
 name: TFV Studio 0.23.4 candidate ZIP (one PR only)
 on:
-  pull_request:
-    types: [opened, reopened]
-    branches: [main]
+  push:
+    branches: [feat/studio-integrated-mcp-installer-0234]
     paths:
-      - 'packages/studio/**'
       - '.github/workflows/tfv-studio-0234-candidate.yml'
 
 permissions:
@@ -12,7 +10,7 @@ permissions:
 
 jobs:
   candidate:
-    if: github.head_ref == 'feat/studio-integrated-mcp-installer-0234'
+    if: github.ref == 'refs/heads/feat/studio-integrated-mcp-installer-0234'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
