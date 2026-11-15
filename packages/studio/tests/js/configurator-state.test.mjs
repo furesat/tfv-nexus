@@ -483,6 +483,8 @@ test( 'broken image automatically picks another verified photo from the same gal
 	assert.equal( app.notice(), true );
 	assert.equal( app.imageNotice(), '' );
 	assert.equal( app.imageStatus(), 'Image 2 of 2: Rear photo' );
+	assert.equal( app.photoButtons()[ 1 ].attrs[ 'aria-current' ], 'true' );
+	assert.equal( app.photoButtons()[ 0 ].attrs[ 'aria-current' ], 'false' );
 	app.change( 'gts', true );
 	assert.equal( app.image(), '' );
 	app.swipe( -100 );
@@ -619,4 +621,26 @@ test( 'automatic recovery skips duplicate broken URLs and never enters an endles
 	assert.equal( app.image(), 'valid.jpg' );
 	assert.equal( app.imageStatus(), 'Image 3 of 3' );
 	assert.equal( app.notice(), true );
+} );
+
+
+test( 'a different model gallery clears failure tracking so original photo can retry on Undo', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [
+			{ match: [ 'carrera', 'silver' ], images: [
+				{ src: 'carrera-first.jpg' }, { src: 'carrera-second.jpg' },
+			] },
+			{ match: [ 'gts', 'red' ], images: [ { src: 'gts-red.jpg' } ] },
+		],
+	} );
+	app.imageError();
+	assert.equal( app.image(), 'carrera-second.jpg' );
+	app.change( 'gts', true );
+	app.change( 'red', true );
+	assert.equal( app.image(), 'gts-red.jpg' );
+	app.button( 'undo' );
+	assert.equal( app.image(), '' ); // Unknown GTS+silver combo has no fallback.
+	app.button( 'undo' );
+	assert.equal( app.image(), 'carrera-first.jpg' ); // Original photo may be retried.
+	assert.equal( app.photoButtons()[ 0 ].attrs[ 'aria-current' ], 'true' );
 } );
