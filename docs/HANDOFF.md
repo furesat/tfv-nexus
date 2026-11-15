@@ -99,3 +99,11 @@ Open:
 - Added PHP SSR assertions in `packages/studio/tests/php/test-render.php`; **not yet executed**. Full WordPress PHP single-site/Multisite, PHPCS, editor validation and browser checks have **not** run. A new release **must not** be merged/deployed until they pass.
 - Refer to `docs/projects/porsche-nordzypern/CONFIGURATOR_IMAGE_RULES.md` for editor steps and a verified white 911 Carrera T sample (media IDs 212/213). Do **not** insert `tfv/config-photo` blocks into the live 911/Taycan/Macan pages until a release including the block is deployed.
 - Live network plugin remains **0.22.1**. This iteration made **no WordPress changes**, did **not** merge #65 or upload a plugin ZIP. User has used explicit merge/install commands in separate turns; follow repository safety instructions before any new release.
+
+## 2026-11-15 · Studio 0.23.0 installed on production (Claude)
+
+- Owner asked to deploy PR #65. **Installed 0.23.0** network-wide at ~**2026-11-15 10:27 UTC** (`wp_install_plugin`, `force:true`, SHA-256 `dfc716296b0283f232ca7b0fe0742011c13963f11774229ce9dfeb3e5d898952`, verified). Built from PR #65 branch commit `2946110`; **PR #65 not merged** (still draft).
+- Added in 2946110: language-independent option/rule codes (`Components::option_code`, ß→ss; en_US `sanitize_title('Weiß')` gave `weis` and broke the new PHP render test), PHPCS fixes, version bump + changelog.
+- Tests: JS 12/12; PHP single 1607/1607, Multisite 1873/1874 (only failure: Easy MCP not installed locally); PHPCS clean; editor tree 20 cases/147 blocks valid; `tfv/config-photo` registered and valid in the block editor; Chromium photo matching 10/10 (exact rule, most-specific rule, no leak after model change, fallback + notice, Undo, Reset, share URL, invalid URL); legacy 911/Taycan/Macan rule replicas 36/36.
+- Live: site 8 editability 100/100; configurator pages 193/194/195 and other sites load; network health OK. **No `tfv/config-photo` blocks added to live pages yet** — next step is adding verified rules (e.g. Carrera T + weiss → media 212/213).
+- Rollback: reinstall `dist/tfv-dynamic-studio-0.22.1.zip` from branch `deploy/studio-0.22.1-zip` with `force:true`.
