@@ -82,7 +82,8 @@ function fixture( definitions, url = 'https://example.test/config/', photo = {} 
 			step.opts.push( option );
 		}
 	}
-	const stage = { tagName: 'IMG', src: '', alt: '' };
+	const stage = { tagName: 'IMG', src: '', alt: '', hidden: true,
+		removeAttribute( key ) { if ( key === 'src' ) { this.src = ''; } } };
 	const rules = ( photo.rules || [] ).map( ( rule ) => ( {
 		getAttribute( key ) {
 			if ( key === 'data-match' ) { return rule.match.join( ' ' ); }
@@ -327,4 +328,18 @@ test( 'no matching or invalid mapping cannot leak another model photograph', () 
 	} );
 	assert.equal( app.image(), 'neutral.jpg' );
 	assert.equal( app.notice(), false );
+} );
+
+test( 'when no default image exists, a matching photo can appear then clears on mismatch', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		rules: [
+			{ match: [ 'carrera', 'silver' ], images: [ { src: 'car.jpg', alt: 'Real Carrera' } ] },
+		],
+	} );
+	assert.equal( app.image(), 'car.jpg' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), '' );
+	assert.equal( app.notice(), false );
+	app.button( 'undo' );
+	assert.equal( app.image(), 'car.jpg' );
 } );
