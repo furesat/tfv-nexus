@@ -629,18 +629,26 @@ final class Components {
 				$large = wp_get_attachment_image_url( $id, 'large' );
 				$full  = Render::full_image( $id );
 				$thumb = wp_get_attachment_image_url( $id, 'medium' );
+				$src   = esc_url_raw( ! empty( $full['src'] ) ? $full['src'] : $large );
+				if ( '' === $src ) {
+					continue;
+				}
 				if ( '' === $alt ) {
 					$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 				}
 				$out[] = array(
-					'src'   => $full['src'] ? $full['src'] : $large,
-					'thumb' => $thumb ? $thumb : $large,
+					'src'   => $src,
+					'thumb' => esc_url_raw( $thumb ? $thumb : ( $large ? $large : $src ) ),
 					'alt'   => '' !== $alt ? $alt : $fallback,
 				);
 			} elseif ( ! empty( $item['url'] ) ) {
+				$url = esc_url_raw( $item['url'] );
+				if ( '' === $url ) {
+					continue;
+				}
 				$out[] = array(
-					'src'   => esc_url_raw( $item['url'] ),
-					'thumb' => esc_url_raw( $item['url'] ),
+					'src'   => $url,
+					'thumb' => $url,
 					'alt'   => '' !== $alt ? $alt : $fallback,
 				);
 			}
