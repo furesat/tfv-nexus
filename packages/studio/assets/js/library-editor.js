@@ -54,6 +54,13 @@
     }
     return h(c.TextControl,{key:key,label:label,value:toValue(value,''),onChange:change});
   }
+  // Keep editor choices consistent with the frontend's locale-independent slugs.
+  function normalizedOptionCode(value) {
+    return String(value || '').replace(/<[^>]*>/g,'')
+      .replace(/[ßẞ]/g,'ss').replace(/ı/g,'i')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+      .toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'');
+  }
   // Collect real sibling option codes from the surrounding configurator.
   // This is an editor-only helper; published block attributes stay unchanged.
   function photoRuleChoices(select, clientId) {
@@ -72,8 +79,8 @@
       if (step.name !== 'tfv/config-step') return;
       (step.innerBlocks || []).forEach(function(option) {
         if (option.name !== 'tfv/config-option') return;
-        var code = (option.attributes.code || '').trim();
-        if (!code) return; // The editor must first assign an explicit code.
+        var code = normalizedOptionCode(option.attributes.code || option.attributes.label);
+        if (!code) return;
         choices.push({
           code: code,
           label: (option.attributes.label || code).replace(/<[^>]*>/g, ''),
