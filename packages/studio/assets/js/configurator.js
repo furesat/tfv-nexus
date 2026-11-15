@@ -297,6 +297,9 @@
 			shown = signature;
 			thumbs.innerHTML = '';
 			if ( ! set.list.length && stage && 'IMG' === stage.tagName ) {
+				activeImages = [];
+				activeImageIndex = 0;
+				touchOrigin = null;
 				stage.removeAttribute( 'src' );
 				stage.alt = '';
 				stage.hidden = true;
@@ -318,6 +321,19 @@
 					b.appendChild( pic );
 					b.addEventListener( 'click', function () {
 						show( set.list, i );
+					} );
+					// Native buttons remain tabbable; arrows move between gallery photos.
+					b.addEventListener( 'keydown', function ( event ) {
+						if ( 'ArrowLeft' !== event.key && 'ArrowRight' !== event.key ) {
+							return;
+						}
+						event.preventDefault();
+						var next = ( i + ( 'ArrowRight' === event.key ? 1 : -1 ) + set.list.length ) % set.list.length;
+						show( set.list, next );
+						var buttons = all( 'button', thumbs );
+						if ( buttons[ next ] ) {
+							buttons[ next ].focus();
+						}
 					} );
 					thumbs.appendChild( b );
 				} );
