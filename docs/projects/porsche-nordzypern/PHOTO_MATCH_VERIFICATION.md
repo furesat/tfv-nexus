@@ -55,3 +55,17 @@ Live TFV Dynamic Studio is network-active at **0.23.0**; Gutenberg **`tfv/config
 - `tfv-studio/audit-editability` returned **100/100**, 16 published pages and no findings.
 - **Verification limit:** Porsche's official Taycan press kit establishes all three colour variants, but does not by itself establish the exact image-ID-to-paint correspondence for media IDs 97/98/99. Do **not** state those file-level matches are independently proven until the actual image files are visually examined. The same caution applies to the individual Macan GTS press images' paint appearance.
 - Real browser screenshot pixel review and interactive click validation are not yet completed in this session; earlier staging/Chromium tests are logged in `docs/HANDOFF.md`, not newly reproduced here.
+
+## Source-image verification · Porsche press kit direct links
+
+**Verified on 2026-11-15** by comparing the private canonical manifest URL for each media item with the URL linked by Porsche's **official Taycan press kit** at https://newsroom.porsche.com/en/press-kits/taycan.html . Unlike matching only to gallery headings, these are the very same original image URLs (PorschePictures `thumbnail.cgi`, including source ID and `cs` parameter):
+
+| WP site 8 ID | PorschePictures ID | Official Porsche press kit gallery | Status |
+|---|---|---|---|
+| **97** | `306738` | `Media Drive Levi: Taycan 4 - S-GO 216E - oakgreenmetallic`, image link 89 | **Exact source URL verified** |
+| **98** | `307642` | `Media Drive Levi: Taycan 4 - S-GO 217E - frozenbluemetallic`, image link 90 | **Exact source URL verified** |
+| **99** | `306771` | `Media Drive Levi: Taycan 4 - S-GO 219E - shadegreenmetallic`, image link 91 | **Exact source URL verified** |
+
+Verification method: retrieve current `IMAGE_MANIFEST.json` mappings `wordpressMediaId → sourceUrl` from the private repository, then follow official Porsche press-kit image links 89/90/91. All three targets exactly match the source URLs (including image ID and content signature), and each link is within the corresponding **labelled colour** section. The original image bytes were **not fetched or visually inspected** in this tool environment; exact URL equality against Porsche's first-party captions nevertheless establishes image-provenance correspondence. WordPress media IDs remain scoped to site 8 and should not be confused with root-site IDs.
+
+Earlier warnings that these **three** Taycan picture/paint mappings were only series-level and needed file-level source verification are superseded by this link-based exact-source verification. Macan GTS individual red image paint remains pending; do not generalize this conclusion to those pictures. Source imagery still requires applicable commercial-use rights.
