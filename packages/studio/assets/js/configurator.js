@@ -327,17 +327,26 @@
 		if ( stage && 'IMG' === stage.tagName ) {
 			stage.addEventListener( 'touchstart', function ( event ) {
 				touchOrigin = event.touches.length === 1 ? {
+					id: event.touches[ 0 ].identifier,
 					x: event.touches[ 0 ].clientX,
 					y: event.touches[ 0 ].clientY
 				} : null;
 			}, { passive: true } );
 			stage.addEventListener( 'touchend', function ( event ) {
-				if ( ! touchOrigin || ! event.changedTouches.length ) {
+				// A touchend with no matching finger must never complete a prior swipe.
+				var origin = touchOrigin;
+				touchOrigin = null;
+				if ( ! origin || ! event.changedTouches ) {
 					return;
 				}
-				var dx = event.changedTouches[ 0 ].clientX - touchOrigin.x;
-				var dy = event.changedTouches[ 0 ].clientY - touchOrigin.y;
-				touchOrigin = null;
+				var ended = Array.prototype.filter.call( event.changedTouches, function ( touch ) {
+					return touch.identifier === origin.id;
+				} )[ 0 ];
+				if ( ! ended ) {
+					return;
+				}
+				var dx = ended.clientX - origin.x;
+				var dy = ended.clientY - origin.y;
 				if ( activeImages.length < 2 || Math.abs( dx ) < 56 || Math.abs( dx ) <= 1.5 * Math.abs( dy ) ) {
 					return;
 				}
