@@ -42,6 +42,7 @@ final class Pattern_Sync {
 		$serialized = $found[0];
 		if ( strlen( $serialized ) < 80 || strlen( $serialized ) > self::MAX_CONTENT ||
 			false !== stripos( $serialized, '<!-- wp:html' ) ||
+			false !== stripos( $serialized, '<!-- wp:block' ) ||
 			preg_match( '/<\s*(script|iframe)\b|onerror\s*=|javascript\s*:/i', $serialized ) ) {
 			return new \WP_Error( 'tfv_nm_pattern_markup', 'The group must be bounded, made of native editable Gutenberg blocks and contain no unsafe markup.', array( 'status' => 400 ) );
 		}
@@ -188,6 +189,17 @@ final class Pattern_Sync {
 				$post = $id ? get_post( $id ) : null;
 				if ( ! $post || 'wp_block' !== $post->post_type ) {
 					return new \WP_Error( 'tfv_nm_pattern_missing', 'Only the created synced pattern can be rolled back.', array( 'status' => 409 ) );
+				}
+				// Do not break pages or patterns already referencing this block.
+				global $wpdb;
+				$compact = '%' . $wpdb->esc_like( '"ref":' . $id ) . '%';
+				$spaced  = '%' . $wpdb->esc_like( '"ref": ' . $id ) . '%';
+				$linked  = $wpdb->get_var( $wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE ID <> %d AND post_type IN ('page', 'post', 'wp_template', 'wp_template_part', 'wp_block') AND post_status NOT IN ('trash', 'auto-draft') AND (post_content LIKE %s OR post_content LIKE %s) LIMIT 1",
+					$id, $compact, $spaced
+				) );
+				if ( $linked ) {
+					return new \WP_Error( 'tfv_nm_pattern_in_use', 'Pattern is already referenced in another page or pattern. Remove the references before rollback.', array( 'status' => 409, 'linked_post_id' => (int) $linked ) );
 				}
 				return (bool) wp_trash_post( $id );
 			}
