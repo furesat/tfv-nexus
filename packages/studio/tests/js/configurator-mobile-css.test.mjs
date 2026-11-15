@@ -20,7 +20,7 @@ test( 'keyboard focus remains visible on photo thumbnail buttons', () => {
 } );
 
 test( 'large preview allows vertical native panning while JS handles horizontal photo gestures', () => {
-	assert.ok( css.includes( '.tfv-cfg__image{display:block;width:100%;height:100%;object-fit:cover;touch-action:pan-y pinch-zoom;' ) );
+	assert.ok( css.includes( '.tfv-cfg__image{display:block;width:100%;height:100%;object-fit:var(--tfv-cfg-fit,cover);touch-action:pan-y pinch-zoom;' ) );
 } );
 
 test( 'reduced-motion users do not receive configurator image or thumbnail transitions', () => {
@@ -32,4 +32,13 @@ test( 'large gallery navigation has 44px accessible buttons with proper hidden a
 	assert.ok( css.includes( 'width:44px;height:44px;' ) );
 	assert.ok( css.includes( '.tfv-cfg__nav[hidden],.tfv-cfg__counter[hidden]{display:none}' ) );
 	assert.ok( css.includes( '.tfv-cfg__nav:focus-visible{outline:3px solid ' ) );
+} );
+
+test( 'vehicle framing and responsive gallery proportions are driven by Gutenberg CSS variables', () => {
+	assert.ok( css.includes( 'object-fit:var(--tfv-cfg-fit,cover)' ) );
+	assert.ok( css.includes( 'aspect-ratio:var(--tfv-cfg-ratio,16/9)' ) );
+	assert.ok( css.includes( '.tfv-cfg__stage{aspect-ratio:var(--tfv-cfg-mobile-ratio,16/8)}' ) );
+} );
+test( 'short mobile screens keep vehicle option form reachable', () => {
+	assert.ok( css.includes( '@media(max-width:900px) and (max-height:620px){.tfv-cfg__visual{position:static;top:auto}}' ) );
 } );
