@@ -30,7 +30,7 @@ function node() {
 	};
 }
 
-function fixture( definitions, url = 'https://example.test/config/' ) {
+function fixture( definitions, url = 'https://example.test/config/', photo = {} ) {
 	const steps = [];
 	const options = [];
 	for ( const definition of definitions ) {
@@ -82,8 +82,16 @@ function fixture( definitions, url = 'https://example.test/config/' ) {
 			step.opts.push( option );
 		}
 	}
+	const stage = { tagName: 'IMG', src: '', alt: '' };
+	const rules = ( photo.rules || [] ).map( ( rule ) => ( {
+		getAttribute( key ) {
+			if ( key === 'data-match' ) { return rule.match.join( ' ' ); }
+			if ( key === 'data-images' ) { return JSON.stringify( rule.images ); }
+			return null;
+		},
+	} ) );
 	const fields = {
-		'.tfv-cfg__image': null,
+		'.tfv-cfg__image': stage,
 		'[data-tfv-cfg-thumbs]': node(),
 		'[data-tfv-cfg-notice]': node(),
 		'[data-tfv-cfg-summary]': node(),
@@ -95,12 +103,13 @@ function fixture( definitions, url = 'https://example.test/config/' ) {
 	};
 	const root = {
 		getAttribute( key ) {
-			return key === 'data-tfv-cfg' ? JSON.stringify( { base: [], i18n: {} } ) : null;
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: photo.base || [], i18n: {} } ) : null;
 		},
 		querySelectorAll( selector ) {
 			if ( selector === '[data-tfv-cfg-step]' ) {
 				return steps;
 			}
+			if ( selector === '[data-tfv-cfg-photo]' ) { return rules; }
 			return selector === '[data-tfv-cfg-option]' ? options : [];
 		},
 		querySelector( selector ) { return fields[ selector ] || null; },
@@ -139,7 +148,8 @@ function fixture( definitions, url = 'https://example.test/config/' ) {
 	function button( action ) {
 		fields[ '[data-tfv-cfg-' + action + ']' ].events.click();
 	}
-	return { codes, change, button, url: () => window.location.href };
+	return { codes, change, button, url: () => window.location.href, image: () => stage.src,
+		notice: () => fields[ '[data-tfv-cfg-notice]' ].hidden };
 }
 const model = [
 	{ title: 'Model', options: [
@@ -265,4 +275,56 @@ test( 'Macan Turbo requires Luftfederung, including share URL restore', () => {
 	app.change( 'luftfederung', false );
 	assert.ok( app.codes().includes( 'macan' ) );
 	assert.ok( ! app.codes().includes( 'macan-turbo' ) );
+} );
+
+
+test( 'exact photo rules follow model + paint changes, with safe fallback', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'default-car.jpg', alt: 'Illustrative default' } ],
+		rules: [
+			{ match: [ 'carrera', 'silver' ], images: [ { src: 'carrera-silver.jpg', alt: 'Carrera silver' } ] },
+			{ match: [ 'gts', 'red' ], images: [ { src: 'gts-red.jpg', alt: 'GTS red' } ] },
+			{ match: [ 'carrera', 'silver', 'chrono' ], images: [ { src: 'carrera-silver-chrono.jpg' } ] },
+		],
+	} );
+	assert.equal( app.image(), 'carrera-silver.jpg' );
+	assert.equal( app.notice(), true );
+	app.change( 'chrono', true );
+	assert.equal( app.image(), 'carrera-silver-chrono.jpg' );
+	app.change( 'gts', true );
+	assert.equal( app.image(), 'default-car.jpg' );
+	assert.equal( app.notice(), false );
+	app.change( 'red', true );
+	assert.equal( app.image(), 'gts-red.jpg' );
+	assert.equal( app.notice(), true );
+	app.change( 'silver', true );
+	assert.equal( app.image(), 'default-car.jpg' );
+	assert.equal( app.notice(), false );
+} );
+
+test( 'Undo, Reset and URL restore re-evaluate photo rules, not stale last-step images', () => {
+	const opts = { base: [ { src: 'default.jpg' } ], rules: [
+		{ match: [ 'carrera', 'silver' ], images: [ { src: 'carrera.jpg' } ] },
+		{ match: [ 'gts', 'red' ], images: [ { src: 'gts-red.jpg' } ] },
+	] };
+	const shared = fixture( model, 'https://example.test/config/?cfg=gts,red,wheels,sportabgas', opts );
+	assert.equal( shared.image(), 'gts-red.jpg' );
+	shared.change( 'silver', true );
+	assert.equal( shared.image(), 'default.jpg' );
+	shared.button( 'undo' );
+	assert.equal( shared.image(), 'gts-red.jpg' );
+	shared.button( 'reset' );
+	assert.equal( shared.image(), 'carrera.jpg' );
+} );
+
+test( 'no matching or invalid mapping cannot leak another model photograph', () => {
+	const app = fixture( model, 'https://example.test/config/', {
+		base: [ { src: 'neutral.jpg' } ],
+		rules: [
+			{ match: [ 'unknown-code' ], images: [ { src: 'incorrect.jpg' } ] },
+			{ match: [ 'gts', 'red' ], images: [ { src: 'other-car.jpg' } ] },
+		],
+	} );
+	assert.equal( app.image(), 'neutral.jpg' );
+	assert.equal( app.notice(), false );
 } );
