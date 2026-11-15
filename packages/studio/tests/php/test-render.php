@@ -134,6 +134,8 @@ $tfv_cfg_html = do_blocks(
 T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
+$tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
+T::ok( $tfv_config_type && isset( $tfv_config_type->attributes['noPhotoText'] ), 'no-photo override remains a native editable Gutenberg attribute' );
 T::contains( 'Noch kein Konfigurationsbild verfügbar', \TFV\Studio\Components::render_configurator( array( 'noPhotoText' => 'Noch kein Konfigurationsbild verfügbar' ), '<p>Configured choices</p>' ), 'editor-authored no-photo warning persists into PHP render data' );
 T::contains( 'type="radio"', $tfv_cfg_html, 'single steps use radio buttons' );
 T::contains( 'type="checkbox"', $tfv_cfg_html, 'multiple steps use checkboxes' );
