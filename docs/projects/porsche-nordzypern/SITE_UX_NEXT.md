@@ -71,3 +71,9 @@ The previously saved Macan red GTS gallery is an existing **WordPress mapping**,
 - **Do not remove Gutenberg editor blue block outlines**, because those are authoring controls, not customer-facing design. Do not apply any global `*:focus{outline:none}` rule. Do not paste CSS into root site 1.
 - Rollback: remove the `UI_POLISH.css` section from site-8 Additional CSS or revert the last style revision. No page content or template is modified.
 - Includes 8 additional source CSS tests (`packages/studio/tests/js/porsche-ui-polish.test.mjs`) in the same `npm run test:configurator` suite. Test pass is static/V8, not live browser visual QA.
+
+## Native Gutenberg polish and live header cleanup
+
+**Updated after the earlier CSS blueprint:** The WordPress editability guard **refused to paste handwritten `UI_POLISH.css`** into site-8 Global Styles. No custom CSS was installed. Instead, the **existing native Navigation block** in Porsche site's header template **238** was updated on **site 8 only** with `style.typography.textDecoration = none`, backed by network rollback `op20261115130736vqt3uo`; all 24 Navigation links and eight group blocks remained intact.
+
+A native, Gutenberg-editable `selectionStyle` dropdown was added in draft Studio 0.23.1 to each parent `tfv/configurator` block: `classic` (default, preserves live look) or `soft` (rounded surface, tiny selection dots, no heavy square borders). It is **not yet live**. Once 0.23.1 is tested and installed, set **Soft** individually on Porsche pages 193, 194 and 195. For remaining underlines in text content, prefer native Site Editor link typography settings. See [`NATIVE_STYLE_POLISH.md`](./NATIVE_STYLE_POLISH.md) for precise actions, verification and rollback. The earlier `UI_POLISH.css` remains a design reference, **not the deployment path**.
