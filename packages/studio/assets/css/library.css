@@ -40,3 +40,18 @@ html:not(.tfv-ui-ready) .tfv-flip__face{position:static;backface-visibility:visi
 @media(prefers-reduced-motion:reduce){.tfv-cfg__image,.tfv-cfg__thumb,.tfv-cfg__nav{transition:none}}
 
 @media(max-width:900px) and (max-height:620px){.tfv-cfg__visual{position:static;top:auto}}
+
+
+/* Native, editor-selectable configurator appearance. Classic remains the
+ * default; customers opt in to the understated look in Gutenberg's sidebar. */
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option{border-color:transparent;border-radius:.8rem;box-shadow:none}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option:hover{border-color:transparent;background:color-mix(in srgb,var(--tfv-color-ink,#191919) 5%,transparent)}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option.is-selected,.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option:has(:checked){border-color:transparent;box-shadow:none;background:color-mix(in srgb,var(--tfv-color-ink,#191919) 8%,transparent)}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option.is-selected::after,.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option:has(:checked)::after{content:"";position:absolute;right:.9rem;top:50%;transform:translateY(-50%);width:.45rem;height:.45rem;border-radius:50%;background:var(--tfv-color-ink,currentColor);pointer-events:none}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__option:has(:focus-visible){outline:2px solid var(--tfv-color-accent,currentColor);outline-offset:3px;border-radius:.8rem}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches .tfv-cfg__option,.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches .tfv-cfg__option.is-selected,.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches .tfv-cfg__option:has(:checked){border:0;border-radius:50%;background:transparent;box-shadow:none}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches .tfv-cfg__option.is-selected::after,.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__step--swatches .tfv-cfg__option:has(:checked)::after{top:auto;right:50%;bottom:.25rem;transform:translateX(50%);background:var(--tfv-color-surface,#fff);box-shadow:0 0 0 1px var(--tfv-color-ink,#111)}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb{border:0;border-radius:.7rem;position:relative}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb[aria-current=true],.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb:hover{border-color:transparent}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb[aria-current=true]::after{content:"";position:absolute;left:50%;bottom:.35rem;transform:translateX(-50%);width:.45rem;height:.45rem;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #191919;pointer-events:none}
+.tfv-cfg.tfv-cfg--soft-selection .tfv-cfg__thumb:focus-visible{outline:2px solid var(--tfv-color-accent,currentColor);outline-offset:3px;border-radius:.7rem}
