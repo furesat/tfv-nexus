@@ -692,21 +692,48 @@
           "siteId": 8,
           "wordpressMediaId": 201,
           "ingestion": "uploaded",
-          "sourceId": "326293"
+          "sourceId": "326293",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/the-new-macan-gts.html",
+            "sourceImageId": "326293",
+            "pressKitImageLinkIndex": 2,
+            "colorConfidence": "unverified",
+            "verifiedAt": "2026-11-15",
+            "scope": "first-party Macan GTS model verified; actual paint not verified"
+          }
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=ecb5a2af734461a6&h=582&id=326288&public=1&w=1035",
           "siteId": 8,
           "wordpressMediaId": 202,
           "ingestion": "uploaded",
-          "sourceId": "326288"
+          "sourceId": "326288",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/the-new-macan-gts.html",
+            "sourceImageId": "326288",
+            "pressKitImageLinkIndex": 6,
+            "colorConfidence": "unverified",
+            "verifiedAt": "2026-11-15",
+            "scope": "first-party Macan GTS interior verified; exact upholstery variant not independently verified"
+          }
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=44a61c7ecac4f914&h=812&id=330472&public=1&w=1440",
           "siteId": 8,
           "wordpressMediaId": 203,
           "ingestion": "uploaded",
-          "sourceId": "330472"
+          "sourceId": "330472",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/the-new-macan-gts.html",
+            "sourceImageId": "330472",
+            "pressKitImageLinkIndex": 19,
+            "colorConfidence": "verified-carmine-red",
+            "verifiedAt": "2026-11-15",
+            "scope": "first-party Macan GTS Carmine Red group and exact source URL verified; rights not granted"
+          }
         },
         {
           "sourceUrl": "https://porschepictures.flowcenter.de/pmdb/thumbnail.cgi?crop=1&cs=f8a281fe5a7c47d2&h=812&id=330892&public=1&w=1440",
@@ -720,7 +747,16 @@
           "siteId": 8,
           "wordpressMediaId": 205,
           "ingestion": "uploaded",
-          "sourceId": "326297"
+          "sourceId": "326297",
+          "verification": {
+            "status": "first-party-image-url-verified",
+            "evidenceUrl": "https://newsroom.porsche.com/en/press-kits/the-new-macan-gts.html",
+            "sourceImageId": "326297",
+            "pressKitImageLinkIndex": 28,
+            "colorConfidence": "unverified",
+            "verifiedAt": "2026-11-15",
+            "scope": "first-party Macan GTS model verified; actual paint not verified"
+          }
         }
       ]
     },
