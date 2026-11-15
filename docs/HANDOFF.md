@@ -235,3 +235,9 @@ Open:
 - Safely updated **only** its native block's `style.typography.textDecoration` to `none` through `tfv-network/manage-page`, using an approved no-write preview, one-time confirmation and guarded WordPress revision. Live read-back verified **site 8**, native Navigation attribute, 24 links, eight groups and **all other template content identical**. Backup ID: `op20261115130736vqt3uo`. No other site, content, CSS, or plugin changed.
 - In the same existing Studio **0.23.1 draft PR #66**, introduced a genuinely editable Gutenberg `tfv/configurator.selectionStyle` select: `classic` default and `soft` (rounded quiet choices/swatch/thumbnail dots). Invalid values safely fall back to classic. Added PHP assertions (unrun) and isolated CSS tests. **Not deployed**, do not add this attribute to live 0.23.0 blocks yet.
 - Created `docs/projects/porsche-nordzypern/NATIVE_STYLE_POLISH.md` with live vs staged scope, human editor rollout and rollback. Relabelled `UI_POLISH.css` as **reference-only** to avoid another raw CSS write attempt. Real phone/desktop visual testing still missing. Continue full suite and note test totals once re-run.
+
+## 2026-11-15 · Native polish source checks: 77/77 (ChatGPT)
+
+- Exact draft PR branch re-fetched and tested in isolated V8. **77/77** passed: 45 frontend configurator, **12** CSS/mobile (including soft native selection), 6 Gutenberg editor, 6 Porsche private media integrity, 8 reference style checks. No errors. This is **not** official Node CLI, PHP single/Multisite, PHPCS, E2E browser, WordPress editor save/roundtrip or real iPhone QA.
+- Static source checks confirm `selectionStyle` Gutenberg attr and sidebar field, strict PHP allowlist `classic|soft`, classic default preserved, PHP render assertions added but **not run**.
+- Site8 template 238 live `core/navigation` no-underline attribute was saved and read-back verified. Rollback ID `op20261115130736vqt3uo`; screenshot/pixel verification pending.
