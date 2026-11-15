@@ -687,6 +687,7 @@ final class Components {
 				'imageOf'    => $tx( 'photoCountText', __( 'Image %1$d of %2$d', 'tfv-dynamic-studio' ) ),
 				'prevImage'  => $tx( 'prevImageText', __( 'Previous vehicle photo', 'tfv-dynamic-studio' ) ),
 				'nextImage'  => $tx( 'nextImageText', __( 'Next vehicle photo', 'tfv-dynamic-studio' ) ),
+				'retryImage' => $tx( 'retryImageText', __( 'Retry photo', 'tfv-dynamic-studio' ) ),
 			),
 		);
 		$title   = self::text( $a, 'summaryTitle' );
@@ -696,6 +697,7 @@ final class Components {
 		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--prev" data-tfv-cfg-prev aria-label="' . esc_attr( $data['i18n']['prevImage'] ) . '" hidden><span aria-hidden="true">&#8249;</span></button>';
 		$visual .= '<button type="button" class="tfv-cfg__nav tfv-cfg__nav--next" data-tfv-cfg-next aria-label="' . esc_attr( $data['i18n']['nextImage'] ) . '" hidden><span aria-hidden="true">&#8250;</span></button>';
 		$visual .= '<span class="tfv-cfg__counter" data-tfv-cfg-counter aria-hidden="true" hidden></span>';
+		$visual .= '<button type="button" class="tfv-cfg__retry" data-tfv-cfg-retry hidden>' . esc_html( $data['i18n']['retryImage'] ) . '</button>';
 		$visual .= '<figcaption class="tfv-cfg__notice" data-tfv-cfg-notice hidden></figcaption><span class="screen-reader-text" data-tfv-cfg-image-status role="status" aria-live="polite" aria-atomic="true"></span></figure>';
 		$visual .= '<div class="tfv-cfg__thumbs" data-tfv-cfg-thumbs></div></div>';
 		$price   = $prices ? '<p class="tfv-cfg__price"><span class="tfv-cfg__price-label">' . esc_html( $tx( 'totalText', __( 'Total', 'tfv-dynamic-studio' ) ) ) . '</span> <strong data-tfv-cfg-total></strong></p>' . ( '' !== self::text( $a, 'priceNote' ) ? '<p class="tfv-cfg__price-note">' . esc_html( self::text( $a, 'priceNote' ) ) . '</p>' : '' ) : '';
