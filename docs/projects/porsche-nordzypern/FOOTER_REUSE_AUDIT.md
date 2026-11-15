@@ -31,3 +31,23 @@ These were inspected using the actual **site-8** network-manager `get-page` payl
 - Existing site-8 `tfv/configurator` pages must not be modified by this footer task, and Studio 0.23.1 candidate PR #66 must remain separate from live page approvals.
 
 **Do not mark migrated until every page is re-read and visually validated.**
+
+## 15 Nov: nonpublic Footer Design Lab pilot created
+
+**Live WordPress write, site 8 only, without changing published pages:** created **draft page 343**, slug `footer-design-lab`, title `INTERNE VORSCHAU | Footer Design Lab`, with guarded Network Manager preview/confirmation. Backup ID **`op20261115143916ahrve0`**. The exact saved content was re-read and matches the proposal byte-for-byte. Draft contains only native Gutenberg H1, paragraph and `core/group` blocks, one existing `pk-footer` design copy, 5 link targets, no `<script>` or iframe, and both Porsche Newsroom editorial source caveat and existing `Kai xzzrs, CC BY 4.0` image-credit reference. It has **not been published** or added to navigation.
+
+**Actual native block structure check:** inspected the draft alongside already published pages 4,5,11; all WordPress comment block tags were balanced, block-attribute JSON parsed, div opening/closing tags balanced, and the new draft has one H1. These were static source inspections, **not** a real Gutenberg visual/edit-save/preview E2E test.
+
+### Safer consolidation choice: synced WordPress Pattern
+
+Because the current site's true theme footer is hidden via Global Styles and page-level `pk-footer` groups are in use, a **Synced Pattern** is safer than immediately exposing/changing the global footer template part:
+
+1. In **site 8** Gutenberg editor, open **draft page 343**, select **only the `pk-footer` Group** using List View. Use the block's menu **Create pattern** and enable **Synced**. Give it a distinguishable name such as `Porsche | Footer gemeinsam`. This creates a native WP synced `wp_block` pattern which clients can edit centrally. Do not include the draft lab's H1/instructions in the pattern.
+2. Preview and screenshot the saved pattern on desktop and phone in the private draft. Check source credits, icon attribution, spacing, keyboard focus, exact model/menu links, and that the pattern works even while `.wp-site-blocks>footer{display:none}` is present. **No CSS guard bypass**.
+3. Pilot on the **Service page 11** only, under a guarded revision: replace that page's duplicated final footer Group with an instance of the Synced Pattern. Compare markup and rendered screenshots. Keep all its existing source attributions; the new shared pattern intentionally includes both Newsroom and coat-of-arms source notes.
+4. Expand in small groups only after visual and editability 100/100 QA; preserve any page-specific credits as separate page paragraphs. Remove each old footer **only after** verifying the new pattern is displayed once and is editable.
+5. Leave the native template-part footer hidden until a separate global theme migration is actually tested. Do not simultaneously enable the template footer and install the pattern everywhere.
+
+WordPress documents that **Synced Patterns update everywhere they are used** and can be created via **Create pattern → Synced** in the block editor: https://wordpress.org/documentation/article/reusable-blocks/. This uses Gutenberg rather than custom HTML/CSS.
+
+**Current limitation:** the site-8 Network Manager supports a guarded draft **page** creation but does not expose a site-8-scoped `wp_block` / synced-pattern creator; root-scoped WordPress block tools target **site 1**, and must not be used. Therefore **only the native draft/pilot source** has been created. No shared synced pattern or production footer replacement has been falsely claimed.
