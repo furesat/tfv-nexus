@@ -674,7 +674,7 @@ final class Components {
 				'copied'     => $tx( 'copiedText', __( 'Link copied.', 'tfv-dynamic-studio' ) ),
 				'copyFailed' => __( 'Copy the link from the address bar.', 'tfv-dynamic-studio' ),
 				'noImage'    => $tx( 'noImageText', __( 'Preview: there is no picture of this selection yet. The standard view is shown; colour and equipment may differ.', 'tfv-dynamic-studio' ) ),
-				'imageLoadFailed' => __( 'This photo could not be loaded. Please choose another view.', 'tfv-dynamic-studio' ),
+				'imageLoadFailed' => $tx( 'imageLoadFailedText', __( 'This photo could not be loaded. Try again or choose another view.', 'tfv-dynamic-studio' ) ),
 				'noPhoto'   => $tx( 'noPhotoText', __( 'Preview: there is no photo of this configuration yet.', 'tfv-dynamic-studio' ) ),
 				/* translators: %s: names of the options it clashes with. */
 				'excluded'   => $tx( 'excludedText', __( 'Not available with: %s', 'tfv-dynamic-studio' ) ),
