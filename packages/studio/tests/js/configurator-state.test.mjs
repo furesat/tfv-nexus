@@ -1,0 +1,268 @@
+/**
+ * Dependency and URL-state regression tests for the public configurator script.
+ * Run: node --test tests/js/configurator-state.test.mjs
+ *
+ * This intentionally needs no browser or third-party packages. It models only
+ * the form controls and DOM methods used by assets/js/configurator.js.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+
+const source = readFileSync( new URL( '../../assets/js/configurator.js', import.meta.url ), 'utf8' );
+
+function node() {
+	return {
+		textContent: '',
+		innerHTML: '',
+		hidden: false,
+		disabled: false,
+		children: [],
+		appendChild( child ) { this.children.push( child ); },
+		setAttribute() {},
+		addEventListener( name, fn ) {
+			this.events ||= {};
+			this.events[ name ] = fn;
+		},
+		classList: { toggle() {} },
+		querySelectorAll() { return []; },
+	};
+}
+
+function fixture( definitions, url = 'https://example.test/config/' ) {
+	const steps = [];
+	const options = [];
+	for ( const definition of definitions ) {
+		const step = {
+			attrs: {
+				'data-tfv-cfg-step': definition.multiple ? 'multiple' : 'single',
+				...( definition.imageSource ? { 'data-tfv-cfg-images': '1' } : {} ),
+			},
+			opts: [],
+			getAttribute( key ) { return this.attrs[ key ] ?? null; },
+			hasAttribute( key ) { return this.attrs[ key ] !== undefined; },
+			querySelectorAll( selector ) { return selector === '[data-tfv-cfg-option]' ? this.opts : []; },
+			querySelector( selector ) {
+				if ( selector === '[data-tfv-cfg-value]' ) {
+					return node();
+				}
+				if ( selector === '.tfv-cfg__step-title' ) {
+					return { firstChild: { textContent: definition.title || 'Option' } };
+				}
+				return null;
+			},
+		};
+		steps.push( step );
+		for ( const item of definition.options ) {
+			const control = {
+				checked: !! item.default,
+				events: {},
+				addEventListener( type, callback ) { this.events[ type ] = callback; },
+			};
+			const attrs = {
+				'data-tfv-cfg-option': item.code,
+				'data-label': item.label || item.code,
+				'data-requires': ( item.requires || [] ).join( ' ' ),
+				'data-excludes': ( item.excludes || [] ).join( ' ' ),
+			};
+			const option = {
+				attrs,
+				control,
+				step,
+				getAttribute( key ) { return this.attrs[ key ] ?? null; },
+				hasAttribute( key ) { return this.attrs[ key ] !== undefined; },
+				querySelector( selector ) {
+					return selector === '[data-tfv-cfg-input]' ? control : null;
+				},
+				closest() { return step; },
+				classList: { toggle() {} },
+			};
+			options.push( option );
+			step.opts.push( option );
+		}
+	}
+	const fields = {
+		'.tfv-cfg__image': null,
+		'[data-tfv-cfg-thumbs]': node(),
+		'[data-tfv-cfg-notice]': node(),
+		'[data-tfv-cfg-summary]': node(),
+		'[data-tfv-cfg-total]': node(),
+		'[data-tfv-cfg-message]': node(),
+		'[data-tfv-cfg-undo]': node(),
+		'[data-tfv-cfg-reset]': node(),
+		'[data-tfv-cfg-share]': node(),
+	};
+	const root = {
+		getAttribute( key ) {
+			return key === 'data-tfv-cfg' ? JSON.stringify( { base: [], i18n: {} } ) : null;
+		},
+		querySelectorAll( selector ) {
+			if ( selector === '[data-tfv-cfg-step]' ) {
+				return steps;
+			}
+			return selector === '[data-tfv-cfg-option]' ? options : [];
+		},
+		querySelector( selector ) { return fields[ selector ] || null; },
+		classList: { add() {} },
+	};
+	const document = {
+		readyState: 'complete',
+		documentElement: { lang: 'de' },
+		querySelectorAll( selector ) {
+			return selector === '[data-tfv-cfg]' ? [ root ] : [];
+		},
+		createElement() { return node(); },
+	};
+	const window = {
+		location: { href: url },
+		history: {
+			state: null,
+			replaceState( state, unused, next ) {
+				window.location.href = next;
+			},
+		},
+		Intl,
+	};
+	runInNewContext( source, { document, window, navigator: {}, Intl, URL } );
+	const codes = () => options.filter( ( option ) => option.control.checked )
+		.map( ( option ) => option.attrs[ 'data-tfv-cfg-option' ] );
+	function change( code, checked ) {
+		const item = options.find( ( option ) => option.attrs[ 'data-tfv-cfg-option' ] === code );
+		assert.ok( item, 'option exists: ' + code );
+		if ( checked && item.step.attrs[ 'data-tfv-cfg-step' ] === 'single' ) {
+			item.step.opts.forEach( ( option ) => { option.control.checked = false; } );
+		}
+		item.control.checked = checked;
+		item.control.events.change();
+	}
+	function button( action ) {
+		fields[ '[data-tfv-cfg-' + action + ']' ].events.click();
+	}
+	return { codes, change, button, url: () => window.location.href };
+}
+const model = [
+	{ title: 'Model', options: [
+		{ code: 'carrera', default: true },
+		{ code: 'gts', requires: [ 'sportabgas' ] },
+	] },
+	{ title: 'Farbe', options: [
+		{ code: 'silver', default: true },
+		{ code: 'red' },
+	] },
+	{ title: 'Räder', options: [
+		{ code: 'wheels', default: true },
+		{ code: 'rs', excludes: [ 'winter' ] },
+	] },
+	{ title: 'Pakete', multiple: true, options: [
+		{ code: 'sportabgas' },
+		{ code: 'winter' },
+		{ code: 'chrono' },
+	] },
+];
+
+test( 'required package is added for GTS and unchecking it removes dependent GTS', () => {
+	const app = fixture( model );
+	assert.deepEqual( app.codes(), [ 'carrera', 'silver', 'wheels' ] );
+	app.change( 'gts', true );
+	assert.ok( app.codes().includes( 'sportabgas' ) );
+	app.change( 'sportabgas', false );
+	assert.deepEqual( app.codes(), [ 'carrera', 'silver', 'wheels' ] );
+} );
+
+test( 'later selections win conflicts, Undo and Reset remain consistent', () => {
+	const app = fixture( model );
+	app.change( 'winter', true );
+	app.change( 'rs', true );
+	assert.ok( app.codes().includes( 'rs' ) );
+	assert.ok( ! app.codes().includes( 'winter' ) );
+	app.button( 'undo' );
+	assert.ok( app.codes().includes( 'wheels' ) );
+	assert.ok( app.codes().includes( 'winter' ) );
+	app.button( 'reset' );
+	assert.deepEqual( app.codes(), [ 'carrera', 'silver', 'wheels' ] );
+} );
+
+test( 'sharing an incomplete URL restores all dependencies', () => {
+	const app = fixture( model, 'https://example.test/config/?cfg=gts,red,rs,chrono' );
+	assert.ok( app.codes().includes( 'gts' ) );
+	assert.ok( app.codes().includes( 'sportabgas' ) );
+	assert.ok( app.codes().includes( 'red' ) );
+	assert.ok( new URL( app.url() ).searchParams.get( 'cfg' ).includes( 'sportabgas' ) );
+} );
+
+test( 'malformed conflicting shared links normalize to a valid combination', () => {
+	const app = fixture( model, 'https://example.test/config/?cfg=carrera,silver,rs,winter' );
+	assert.ok( ! ( app.codes().includes( 'rs' ) && app.codes().includes( 'winter' ) ) );
+} );
+
+test( 'transitive dependencies cascade on selection and on uncheck', () => {
+	const app = fixture( [
+		{ title: 'Model', options: [
+			{ code: 'fallback', default: true },
+			{ code: 'a', requires: [ 'b' ] },
+		] },
+		{ title: 'Extras', multiple: true, options: [
+			{ code: 'b', requires: [ 'c' ] },
+			{ code: 'c' },
+		] },
+	] );
+	app.change( 'a', true );
+	assert.deepEqual( app.codes(), [ 'a', 'b', 'c' ] );
+	app.change( 'c', false );
+	assert.deepEqual( app.codes(), [ 'fallback' ] );
+} );
+
+test( 'cyclic requirements are safely rejected', () => {
+	const app = fixture( [
+		{ title: 'Model', options: [
+			{ code: 'default', default: true },
+			{ code: 'a', requires: [ 'b' ] },
+		] },
+		{ title: 'Extra', multiple: true, options: [
+			{ code: 'b', requires: [ 'a' ] },
+		] },
+	] );
+	app.change( 'a', true );
+	assert.deepEqual( app.codes(), [ 'default' ] );
+} );
+
+test( 'Taycan Cross Turismo requires Offroad and reverts when Offroad is removed', () => {
+	const app = fixture( [
+		{ title: 'Modell', options: [
+			{ code: 'limousine', default: true },
+			{ code: 'cross-turismo', requires: [ 'offroad' ] },
+		] },
+		{ title: 'Pakete', multiple: true, options: [
+			{ code: 'offroad' },
+			{ code: 'panorama' },
+		] },
+	] );
+	app.change( 'cross-turismo', true );
+	assert.ok( app.codes().includes( 'offroad' ) );
+	app.change( 'offroad', false );
+	assert.deepEqual( app.codes(), [ 'limousine' ] );
+} );
+
+test( 'Macan Turbo requires Luftfederung, including share URL restore', () => {
+	const definitions = [
+		{ title: 'Modell', options: [
+			{ code: 'macan', default: true },
+			{ code: 'macan-turbo', requires: [ 'luftfederung' ] },
+		] },
+		{ title: 'Pakete', multiple: true, options: [
+			{ code: 'luftfederung' },
+			{ code: 'offroad', excludes: [ 'rad-turbo-aero' ] },
+		] },
+		{ title: 'Räder', options: [
+			{ code: 'rad-macan', default: true },
+			{ code: 'rad-turbo-aero', excludes: [ 'offroad' ] },
+		] },
+	];
+	const app = fixture( definitions, 'https://example.test/config/?cfg=macan-turbo,rad-turbo-aero' );
+	assert.ok( app.codes().includes( 'macan-turbo' ) );
+	assert.ok( app.codes().includes( 'luftfederung' ) );
+	app.change( 'luftfederung', false );
+	assert.ok( app.codes().includes( 'macan' ) );
+	assert.ok( ! app.codes().includes( 'macan-turbo' ) );
+} );

@@ -71,77 +71,120 @@
 				return o.getAttribute( 'data-tfv-cfg-option' );
 			} );
 		}
-		function apply( codes ) {
-			options.forEach( function ( o ) {
-				input( o ).checked = codes.indexOf( o.getAttribute( 'data-tfv-cfg-option' ) ) !== -1;
+		// Build one consistent set of selections for user changes, shared URLs,
+		// Undo and Reset. Requested options have priority in the supplied order.
+		// A choice is accepted only together with all its requirements.
+		function normalize( codes, blocked ) {
+			var rejected = blocked || [];
+			var selected = [];
+
+			function insert( o, existing, stack ) {
+				if ( ! o ) {
+					return null;
+				}
+				var code = o.getAttribute( 'data-tfv-cfg-option' );
+				if ( existing.indexOf( code ) !== -1 ) {
+					return existing;
+				}
+				// An explicitly unchecked requirement must not be re-added.
+				// Reject cyclic/unknown dependencies rather than loop forever.
+				if ( rejected.indexOf( code ) !== -1 || stack.indexOf( code ) !== -1 ) {
+					return null;
+				}
+				var next = existing.slice();
+				var trail = stack.concat( code );
+				var required = words( o.getAttribute( 'data-requires' ) );
+				for ( var i = 0; i < required.length; i++ ) {
+					next = insert( byCode[ required[ i ] ], next, trail );
+					if ( ! next ) {
+						return null;
+					}
+				}
+				for ( var j = 0; j < next.length; j++ ) {
+					var other = byCode[ next[ j ] ];
+					if ( conflicts( o, other ) ||
+						( stepOf( o ) === stepOf( other ) &&
+							'single' === stepOf( o ).getAttribute( 'data-tfv-cfg-step' ) ) ) {
+						return null;
+					}
+				}
+				next.push( code );
+				return next;
+			}
+
+			codes.forEach( function ( code ) {
+				if ( byCode[ code ] ) {
+					selected = insert( byCode[ code ], selected, [] ) || selected;
+				}
 			} );
-			fillSingles( [] );
-		}
-		function conflicts( a, b ) {
-			var ca = a.getAttribute( 'data-tfv-cfg-option' );
-			var cb = b.getAttribute( 'data-tfv-cfg-option' );
-			return words( a.getAttribute( 'data-excludes' ) ).indexOf( cb ) !== -1 || words( b.getAttribute( 'data-excludes' ) ).indexOf( ca ) !== -1;
-		}
-		// A single-choice step must always have a choice: take the first option
-		// that does not clash with the rest of the configuration.
-		function fillSingles( avoid ) {
+			// Radio steps must have exactly one valid choice when possible.
 			steps.forEach( function ( step ) {
 				if ( 'single' !== step.getAttribute( 'data-tfv-cfg-step' ) ) {
 					return;
 				}
 				var own = all( '[data-tfv-cfg-option]', step );
 				if ( own.some( function ( o ) {
-					return input( o ).checked;
+					return selected.indexOf( o.getAttribute( 'data-tfv-cfg-option' ) ) !== -1;
 				} ) ) {
 					return;
 				}
-				var others = chosen();
-				var pick = own.filter( function ( o ) {
-					return avoid.indexOf( o ) === -1 && ! others.some( function ( c ) {
-						return conflicts( o, c );
-					} );
-				} )[ 0 ] || own[ 0 ];
-				if ( pick ) {
-					input( pick ).checked = true;
-				}
-			} );
-		}
-		// Rules after the visitor picked or cleared an option.
-		function resolve( changed ) {
-			var notes = [];
-			if ( ! input( changed ).checked ) {
-				return notes;
-			}
-			var removed = chosen().filter( function ( o ) {
-				return o !== changed && conflicts( o, changed );
-			} );
-			removed.forEach( function ( o ) {
-				input( o ).checked = false;
-			} );
-			if ( removed.length ) {
-				notes.push( format( t.removed || '%1$s: %2$s', label( changed ), removed.map( label ).join( ', ' ) ) );
-			}
-			var added = [];
-			words( changed.getAttribute( 'data-requires' ) ).forEach( function ( code ) {
-				var o = byCode[ code ];
-				if ( o && ! input( o ).checked ) {
-					var out = chosen().filter( function ( c ) {
-						return c !== changed && conflicts( c, o );
-					} );
-					out.forEach( function ( c ) {
-						input( c ).checked = false;
-					} );
-					if ( out.length ) {
-						notes.push( format( t.removed || '%1$s: %2$s', label( o ), out.map( label ).join( ', ' ) ) );
+				own.some( function ( o ) {
+					var next = insert( o, selected, [] );
+					if ( ! next ) {
+						return false;
 					}
-					input( o ).checked = true;
-					added.push( label( o ) );
-				}
+					selected = next;
+					return true;
+				} );
 			} );
+			return selected;
+		}
+		function apply( codes, blocked ) {
+			var accepted = normalize( codes, blocked );
+			options.forEach( function ( o ) {
+				input( o ).checked = accepted.indexOf( o.getAttribute( 'data-tfv-cfg-option' ) ) !== -1;
+			} );
+			return accepted;
+		}
+		function conflicts( a, b ) {
+			var ca = a.getAttribute( 'data-tfv-cfg-option' );
+			var cb = b.getAttribute( 'data-tfv-cfg-option' );
+			return words( a.getAttribute( 'data-excludes' ) ).indexOf( cb ) !== -1 ||
+				words( b.getAttribute( 'data-excludes' ) ).indexOf( ca ) !== -1;
+		}
+		function resolve( changed ) {
+			var code = changed.getAttribute( 'data-tfv-cfg-option' );
+			var checked = input( changed ).checked;
+			var requested = snapshot();
+			var before = current.slice();
+			// The latest user selection wins over an older conflicting choice.
+			if ( checked ) {
+				requested = [ code ].concat( requested.filter( function ( c ) {
+					return c !== code;
+				} ) );
+			}
+			// Clearing a requirement removes dependent options, instead of
+			// silently selecting the just-cleared checkbox again.
+			var after = apply( requested, checked ? [] : [ code ] );
+			var removed = before.filter( function ( c ) {
+				var o = byCode[ c ];
+				return c !== code && after.indexOf( c ) === -1 && o &&
+					( ! checked || stepOf( o ) !== stepOf( changed ) );
+			} ).map( function ( c ) {
+				return label( byCode[ c ] );
+			} );
+			var added = after.filter( function ( c ) {
+				return c !== code && before.indexOf( c ) === -1;
+			} ).map( function ( c ) {
+				return label( byCode[ c ] );
+			} );
+			var notes = [];
+			if ( removed.length ) {
+				notes.push( format( t.removed || '%1$s: %2$s', label( changed ), removed.join( ', ' ) ) );
+			}
 			if ( added.length ) {
 				notes.push( format( t.added || '%s', added.join( ', ' ) ) );
 			}
-			fillSingles( removed );
 			return notes;
 		}
 		function images() {
@@ -270,7 +313,7 @@
 			message.textContent = text || '';
 		}
 
-		var initial = snapshot();
+		var initial = apply( snapshot(), [] );
 		var fromUrl = new URL( window.location.href ).searchParams.get( key );
 		if ( fromUrl ) {
 			var codes = fromUrl.split( ',' ).filter( function ( c ) {
