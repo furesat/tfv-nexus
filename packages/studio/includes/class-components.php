@@ -724,6 +724,17 @@ final class Components {
 
 
 	/**
+	 * Option and photo-rule code: a slug that does not depend on the site language
+	 * (sanitize_title() turns "ß" into "s" on en_US but "ss" on de_DE).
+	 *
+	 * @param mixed $value Raw code or label.
+	 * @return string Slug.
+	 */
+	public static function option_code( $value ) {
+		return is_scalar( $value ) ? sanitize_title( str_replace( array( 'ß', 'ẞ' ), 'ss', (string) $value ) ) : '';
+	}
+
+	/**
 	 * A content-editable media rule. Non-visual frontend data is scoped to its
 	 * own configurator; a rule without images or codes can never show a photo.
 	 *
@@ -737,7 +748,7 @@ final class Components {
 			if ( ! is_scalar( $code ) ) {
 				continue;
 			}
-			$code = sanitize_title( (string) $code );
+			$code = self::option_code( (string) $code );
 			if ( '' !== $code && ! in_array( $code, $match, true ) ) {
 				$match[] = $code;
 			}
@@ -756,10 +767,10 @@ final class Components {
 		if ( '' === $plain ) {
 			return '';
 		}
-		$code   = sanitize_title( self::get( $a, 'code' ) );
-		$code   = '' !== $code ? $code : sanitize_title( $plain );
+		$code   = self::option_code( (string) self::get( $a, 'code' ) );
+		$code   = '' !== $code ? $code : self::option_code( (string) $plain );
 		$list   = static function ( $value ) {
-			return implode( ' ', array_filter( array_map( 'sanitize_title', is_array( $value ) ? $value : array() ) ) );
+			return implode( ' ', array_filter( array_map( array( __CLASS__, 'option_code' ), is_array( $value ) ? $value : array() ) ) );
 		};
 		$color  = (string) self::get( $a, 'color' );
 		$color  = preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color ) ? $color : '';

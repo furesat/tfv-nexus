@@ -519,7 +519,6 @@ final class Library {
 				),
 			),
 
-
 			'tfv/config-photo'   => array(
 				'title'       => __( 'Configurator image match', 'tfv-dynamic-studio' ),
 				'description' => __( 'Show these images only for the selected model, paint and other option codes. The most specific complete match wins.', 'tfv-dynamic-studio' ),
@@ -527,9 +526,9 @@ final class Library {
 				'parent'      => array( 'tfv/configurator' ),
 				'supports'    => $child,
 				'attributes'  => array(
-					'title'   => self::s( '', true ),
-					'match'   => self::a( 'string' ),
-					'images'  => self::a(),
+					'title'  => self::s( '', true ),
+					'match'  => self::a( 'string' ),
+					'images' => self::a(),
 				),
 				'mode'        => 'custom',
 				'titleAttr'   => 'title',
