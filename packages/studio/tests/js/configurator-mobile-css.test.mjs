@@ -1,0 +1,20 @@
+/**
+ * Source regression check: native thumbnail navigation stays available on
+ * narrow mobile/tablet screens, where models often have exterior and interior
+ * photographs for the same exact combination.
+ *
+ * Run: node --test tests/js/configurator-mobile-css.test.mjs
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const css = readFileSync( new URL( '../../assets/css/library.css', import.meta.url ), 'utf8' );
+test( 'configurator mobile gallery keeps thumbnails visible', () => {
+	const mobile = css.slice( css.indexOf( '@media (max-width:900px){.tfv-cfg' ) );
+	assert.ok( mobile.includes( '.tfv-cfg__thumbs{display:flex;' ) );
+	assert.ok( ! mobile.includes( '.tfv-cfg__thumbs{display:none}' ) );
+} );
+test( 'keyboard focus remains visible on photo thumbnail buttons', () => {
+	assert.ok( css.includes( '.tfv-cfg__thumb:focus-visible{outline:3px solid ' ) );
+} );
