@@ -18,3 +18,7 @@ test( 'configurator mobile gallery keeps thumbnails visible', () => {
 test( 'keyboard focus remains visible on photo thumbnail buttons', () => {
 	assert.ok( css.includes( '.tfv-cfg__thumb:focus-visible{outline:3px solid ' ) );
 } );
+
+test( 'large preview allows vertical native panning while JS handles horizontal photo gestures', () => {
+	assert.ok( css.includes( '.tfv-cfg__image{display:block;width:100%;height:100%;object-fit:cover;touch-action:pan-y;' ) );
+} );
