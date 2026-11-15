@@ -125,3 +125,15 @@ test( 'two radio options in one photo rule are rejected with a warning', () => {
 	], match: [ 'carrera', 'gts' ] } );
 	assert.ok( ui.notices.some( n => String( n.children ).includes( 'mutually exclusive' ) ) );
 } );
+
+test( 'German ß option codes and implicit labels use the WordPress frontend slug', () => {
+	const ui = editor( { steps: [
+		{ title: 'Farbe', options: [ { label: 'Weiß', code: 'Weiß' },
+			{ label: 'Dunkelgrün', code: '' } ] },
+	] } );
+	assert.equal( ui.checkboxes.length, 2 );
+	assert.ok( ui.checkboxes[ 0 ].props.label.includes( '(weiss)' ) );
+	assert.ok( ui.checkboxes[ 1 ].props.label.includes( '(dunkelgrun)' ) );
+	ui.checkboxes[ 0 ].props.onChange( true );
+	assert.deepEqual( ui.updated[ 0 ], { match: [ 'weiss' ] } );
+} );
