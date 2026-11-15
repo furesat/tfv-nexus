@@ -145,7 +145,7 @@ final class Abilities {
 					array(
 						'action'  => array(
 							'type' => 'string',
-							'enum' => array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'create-synced-pattern', 'cutover-language, 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' ),
+							'enum' => array( 'create-site', 'update-site', 'configure-language', 'link-translations', 'sync-design', 'sync-content', 'migrate-content', 'sync-layout', 'publish-page', 'rollback-operation', 'migrate-section', 'prepare-site', 'redirect-section', 'configure-root-redirect', 'sync-site-layout', 'manage-page', 'create-synced-pattern', 'cutover-language', 'link-translations-auto', 'manage-navigation', 'update-site-settings', 'upload-media', 'update-global-styles', 'fix-media', 'apply-block-style', 'sync-block-styles' ),
 						),
 						'payload' => array(
 							'type'                 => 'object',
