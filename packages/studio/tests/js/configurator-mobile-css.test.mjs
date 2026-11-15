@@ -46,3 +46,13 @@ test( 'short mobile screens keep vehicle option form reachable', () => {
 test( 'unavailable photo thumbnails have an explicit noninteractive visual state', () => {
 	assert.ok( css.includes( '.tfv-cfg__thumb:disabled{opacity:.25;cursor:not-allowed;border-color:transparent}' ) );
 } );
+
+test( 'hidden failed images cannot reappear due to author display styles', () => {
+	assert.ok( css.includes( '.tfv-cfg__image[hidden]{display:none}' ) );
+} );
+test( 'network recovery action is readable, accessible and hidden until an error', () => {
+	assert.ok( css.includes( '.tfv-cfg__retry{position:absolute;' ) );
+	assert.ok( css.includes( '.tfv-cfg__retry[hidden]{display:none}' ) );
+	assert.ok( css.includes( 'min-height:44px;' ) );
+	assert.ok( css.includes( '.tfv-cfg__retry:focus-visible{outline:3px solid ' ) );
+} );
