@@ -168,7 +168,20 @@ final class Pattern_Sync {
 				if ( is_wp_error( $id ) ) {
 					return $id;
 				}
-				$backup = Operations::save_backup( 'create-synced-pattern', $data['site_id'], array( 'created' => (int) $id ) );
+				$created = $id ? get_post( (int) $id ) : null;
+				if ( ! $created || 'wp_block' !== $created->post_type || 'publish' !== $created->post_status ) {
+					return new \WP_Error( 'tfv_nm_pattern_create_failed', 'WordPress did not create a published native synced pattern.', array( 'status' => 409 ) );
+				}
+				// Record the exact customer-editable version. Rollback must never
+				// delete content that has been edited after this creation.
+				$snapshot = array(
+					'created'        => (int) $id,
+					'content_sha256' => hash( 'sha256', $created->post_content ),
+					'title'          => $created->post_title,
+					'slug'           => $created->post_name,
+					'status'         => $created->post_status,
+				);
+				$backup = Operations::save_backup( 'create-synced-pattern', $data['site_id'], $snapshot );
 				return array( 'site_id' => $data['site_id'], 'pattern_id' => (int) $id, 'pattern_ref' => '<!-- wp:block {"ref":' . (int) $id . '} /-->', 'backup_id' => $backup );
 			}
 		);
@@ -190,6 +203,16 @@ final class Pattern_Sync {
 				if ( ! $post || 'wp_block' !== $post->post_type ) {
 					return new \WP_Error( 'tfv_nm_pattern_missing', 'Only the created synced pattern can be rolled back.', array( 'status' => 409 ) );
 				}
+				// Refuse to destroy a pattern that the editor changed after the backup.
+				// In particular, do not accept older backups without a complete
+				// snapshot: those cannot prove the post is still untouched.
+				if ( empty( $state['content_sha256'] ) || ! isset( $state['title'], $state['slug'], $state['status'] ) ||
+					hash( 'sha256', $post->post_content ) !== $state['content_sha256'] ||
+					$post->post_title !== $state['title'] ||
+					$post->post_name !== $state['slug'] ||
+					$post->post_status !== $state['status'] ) {
+					return new \WP_Error( 'tfv_nm_pattern_edited', 'The pattern has changed since creation. Restore manually after reviewing customer edits.', array( 'status' => 409 ) );
+				}
 				// Do not break pages or patterns already referencing this block.
 				global $wpdb;
 				$compact = '%' . $wpdb->esc_like( '"ref":' . $id ) . '%';
@@ -201,7 +224,11 @@ final class Pattern_Sync {
 				if ( $linked ) {
 					return new \WP_Error( 'tfv_nm_pattern_in_use', 'Pattern is already referenced in another page or pattern. Remove the references before rollback.', array( 'status' => 409, 'linked_post_id' => (int) $linked ) );
 				}
-				return (bool) wp_trash_post( $id );
+				$trashed = wp_trash_post( $id );
+				if ( ! $trashed || is_wp_error( $trashed ) ) {
+					return new \WP_Error( 'tfv_nm_pattern_rollback_failed', 'WordPress could not move the untouched synced pattern to Trash.', array( 'status' => 409 ) );
+				}
+				return true;
 			}
 		);
 	}
