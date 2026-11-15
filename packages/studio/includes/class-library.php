@@ -339,6 +339,7 @@ final class Library {
 					'prevImageText' => self::s( '', true ),
 					'nextImageText' => self::s( '', true ),
 					'photoCountText' => self::s( '', true ),
+					'retryImageText' => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
 					'excludedText' => self::s( '', true ),
 					/* translators: placeholders are shown to the editor literally, as a hint. */
@@ -452,6 +453,7 @@ final class Library {
 							self::f( 'prevImageText', 'text', __( 'Previous photo button (screen reader)', 'tfv-dynamic-studio' ) ),
 							self::f( 'nextImageText', 'text', __( 'Next photo button (screen reader)', 'tfv-dynamic-studio' ) ),
 							self::f( 'photoCountText', 'text', __( 'Photo counter (%1$d = current, %2$d = total)', 'tfv-dynamic-studio' ) ),
+							self::f( 'retryImageText', 'text', __( 'Photo retry button (after a load failure)', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
 							self::f( 'excludedText', 'text', __( 'Clash note (%s = options)', 'tfv-dynamic-studio' ) ),
 							/* translators: placeholders are shown to the editor literally, as a hint. */
