@@ -152,6 +152,17 @@ T::ok( isset( $tfv_config_type->attributes['imageFit'] ), 'image framing is a Gu
 T::ok( isset( $tfv_config_type->attributes['imageRatio'] ), 'desktop image ratio is a Gutenberg attribute' );
 T::ok( isset( $tfv_config_type->attributes['mobileImageRatio'] ), 'mobile image ratio is a Gutenberg attribute' );
 T::contains( 'Previous vehicle photo', $tfv_cfg_html, 'gallery controls are translatable and labelled' );
+$tfv_german_gallery = \TFV\Studio\Components::render_configurator( array(
+	'prevImageText' => 'Vorheriges Fahrzeugfoto',
+	'nextImageText' => 'Nächstes Fahrzeugfoto',
+	'photoCountText' => 'Bild %1$d von %2$d',
+), '<p>Galerie</p>' );
+T::contains( 'Vorheriges Fahrzeugfoto', $tfv_german_gallery, 'native gallery previous button is editor-translatable' );
+T::contains( 'Nächstes Fahrzeugfoto', $tfv_german_gallery, 'native gallery next button is editor-translatable' );
+T::contains( 'Bild %1$d von %2$d', $tfv_german_gallery, 'photo counter is editor-translatable' );
+T::ok( isset( $tfv_config_type->attributes['prevImageText'] ), 'gallery previous label is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['nextImageText'] ), 'gallery next label is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['photoCountText'] ), 'gallery photo count is a native editable attribute' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
 $tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
