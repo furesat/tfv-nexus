@@ -48,3 +48,7 @@ From `IMAGE_MANIFEST.json` at the time of this pass: **243** photo records acros
 Follow `QA_0231.md`: verified rollback ZIP of installed **0.23.0**, exact PR Node + PHP (single + Multisite) + PHPCS, WordPress native-block editor roundtrip, real desktop/390px portrait/landscape and mobile Safari visual checks, site-8 Gutenberg editability **100/100** and unrelated-site smoke. Confirm German `html[lang]` on site 8. Only then merge/install 0.23.1 and apply any site-8 Gutenberg layout settings with a revision/rollback record.
 
 **Do not present the plan above as deployed or visually inspected.**
+
+## Site-8 first on-install configuration (after 0.23.1 release gates)
+
+On the Porsche configurator pages **193/194/195**, choose an appropriate image-fit option in each parent Configurator's **native Gutenberg sidebar**. Start with the existing default *Fill frame*, inspect at 1440px and 390px, then try *Show the entire car* only if photographs are cropped. Use native desktop/mobile ratio controls; verify on landscape phones. The new previous/next buttons and counter appear automatically only for galleries with multiple images, with no hand-coded page fragments. German copy overrides may be entered if the site's language mismatch remains: `prevImageText = Vorheriges Fahrzeugfoto`, `nextImageText = Nächstes Fahrzeugfoto`, `photoCountText = Bild %1$d von %2$d`. Save a revision on **site 8 only**, not the network root. Revalidate 100/100 editability and the published pages' existing photo source rules.
