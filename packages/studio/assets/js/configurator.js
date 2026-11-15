@@ -47,6 +47,7 @@
 		var shown = '';
 		var activeImages = [];
 		var activeImageIndex = 0;
+		var activeExact = true;
 		var touchOrigin = null;
 		var money = null;
 		if ( data.prices && window.Intl ) {
@@ -252,6 +253,11 @@
 			stage.src = img.src;
 			stage.alt = img.alt || '';
 			stage.hidden = false;
+			// Restore the correct notice after a failed image is retried.
+			if ( notice ) {
+				notice.hidden = activeExact;
+				notice.textContent = activeExact ? '' : t.noImage || '';
+			}
 			if ( imageStatus ) {
 				imageStatus.textContent = img.alt || format( t.imageOf || '%1$d / %2$d', at + 1, list.length );
 			}
@@ -306,6 +312,7 @@
 
 		function renderImages() {
 			var set = images();
+			activeExact = set.exact;
 			var signature = JSON.stringify( set.list );
 			if ( notice ) {
 				notice.hidden = set.exact;
