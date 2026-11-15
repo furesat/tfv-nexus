@@ -155,6 +155,20 @@ $tfv_pattern_request = array(
 $tfv_pattern_plan = \TFV\Studio\Network\Pattern_Sync::plan( $tfv_pattern_request );
 T::ok( ! is_wp_error( $tfv_pattern_plan ), 'Synced pattern plan extracts a unique native Gutenberg group' );
 T::error( \TFV\Studio\Network\Pattern_Sync::plan( array_merge( $tfv_pattern_request, array( 'group_class' => 'absent-group' ) ) ), 'Unknown footer group is rejected' );
+$tfv_unsafe_source = Core::on_site(
+	$tfv_site,
+	static function () {
+		return wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'Unsafe Nested HTML Test',
+			'post_content' => '<!-- wp:group {"className":"tfv-test-footer"} --><div class="wp-block-group tfv-test-footer"><!-- wp:html --><div>Classic HTML must not be synchronized by an agent.</div><!-- /wp:html --></div><!-- /wp:group -->',
+		) ), true );
+	}
+);
+T::ok( ! is_wp_error( $tfv_unsafe_source ), 'Unsafe source page created only in disposable Multisite' );
+T::code( 'tfv_nm_pattern_markup', \TFV\Studio\Network\Pattern_Sync::plan( array_merge( $tfv_pattern_request, array( 'source_post_id' => $tfv_unsafe_source, 'slug' => 'tfv-unsafe-pattern-test' ) ) ), 'Nested Custom HTML is not accepted as an editor-owned synced pattern' );
+
 $tfv_pattern_preview = Operations::preview( array( 'action' => 'create-synced-pattern', 'payload' => $tfv_pattern_request ) );
 T::ok( ! is_wp_error( $tfv_pattern_preview ), 'Pattern preview remains read-only and gives a one-time token' );
 $tfv_pattern_after_preview = \TFV\Studio\Network\Pattern_Sync::inventory( $tfv_site );
@@ -228,6 +242,29 @@ if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 		T::same( 'draft', Core::on_site( $tfv_site, static function () use ( $tfv_source ) {
 			return get_post_status( $tfv_source );
 		} ), 'Source draft page survives pattern rollback unchanged' );
+		// A content-transforming on-save hook must never produce false success.
+		$tfv_mutating_filter = static function ( $post_data ) {
+			if ( 'wp_block' === $post_data['post_type'] && 'publish' === $post_data['post_status'] && 'tfv-test-insert-guard' === $post_data['post_name'] ) {
+				$post_data['post_content'] .= ' unexpected on-save mutation';
+			}
+			return $post_data;
+		};
+		$tfv_guard_request = array_merge( $tfv_pattern_request, array( 'slug' => 'tfv-test-insert-guard', 'title' => 'Guarded Footer' ) );
+		$tfv_guard_plan = \TFV\Studio\Network\Pattern_Sync::plan( $tfv_guard_request );
+		T::ok( ! is_wp_error( $tfv_guard_plan ), 'Independent guarded insertion can be previewed' );
+		if ( ! is_wp_error( $tfv_guard_plan ) ) {
+			add_filter( 'wp_insert_post_data', $tfv_mutating_filter, 99, 2 );
+			$tfv_guarded_result = \TFV\Studio\Network\Pattern_Sync::apply( $tfv_guard_plan );
+			remove_filter( 'wp_insert_post_data', $tfv_mutating_filter, 99 );
+			T::code( 'tfv_nm_pattern_insert_changed', $tfv_guarded_result, 'On-save content mutation is detected, not reported as a valid synced pattern' );
+			if ( is_wp_error( $tfv_guarded_result ) ) {
+				$tfv_guarded_id = $tfv_guarded_result->get_error_data()['pattern_id'];
+				T::same( 'trash', Core::on_site( $tfv_site, static function () use ( $tfv_guarded_id ) {
+					return get_post_status( $tfv_guarded_id );
+				} ), 'A rejected freshly created pattern is moved to Trash' );
+			}
+		}
+
 	}
 }
 T::same( $original, get_current_blog_id(), 'Synced-pattern flow restores original network blog context' );
