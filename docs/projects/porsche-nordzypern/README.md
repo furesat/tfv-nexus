@@ -3,6 +3,8 @@
 > **PRIVATE / INTERNAL / AGENT REFERENCE ONLY.**
 > Bu dizin özel GitHub deposundadır. Public WordPress sayfası, müşteri galerisi veya sitemap olarak yayımlanmaz.
 
+- Son canlı site denetimi, düzeltilen bağlantılar ve açık sorunlar: [QA_2026-11-15.md](./QA_2026-11-15.md)
+
 ## Tek kaynak
 
 - Makine-okunur tam bağlantı listesi: [IMAGE_MANIFEST.json](./IMAGE_MANIFEST.json)
