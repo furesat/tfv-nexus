@@ -135,6 +135,8 @@ T::contains( 'data-tfv-cfg=', $tfv_cfg_html, 'configurator renders its data' );
 T::contains( 'data-tfv-cfg-prev', $tfv_cfg_html, 'native previous gallery button is rendered' );
 T::contains( 'data-tfv-cfg-next', $tfv_cfg_html, 'native next gallery button is rendered' );
 T::contains( 'data-tfv-cfg-counter', $tfv_cfg_html, 'visible gallery count is rendered' );
+T::contains( 'data-tfv-cfg-retry', $tfv_cfg_html, 'a retry control exists for failed image networks' );
+T::contains( 'Retry photo', $tfv_cfg_html, 'a translatable gallery retry label is rendered' );
 $tfv_layout_html = \TFV\Studio\Components::render_configurator( array(
 	'imageFit' => 'contain', 'imageRatio' => '3/2', 'mobileImageRatio' => '4/3',
 ), '<p>Editable demo</p>' );
@@ -163,6 +165,7 @@ T::contains( 'Bild %1$d von %2$d', $tfv_german_gallery, 'photo counter is editor
 T::ok( isset( $tfv_config_type->attributes['prevImageText'] ), 'gallery previous label is a native editable attribute' );
 T::ok( isset( $tfv_config_type->attributes['nextImageText'] ), 'gallery next label is a native editable attribute' );
 T::ok( isset( $tfv_config_type->attributes['photoCountText'] ), 'gallery photo count is a native editable attribute' );
+T::ok( isset( $tfv_config_type->attributes['retryImageText'] ), 'gallery retry text is a native editable attribute' );
 T::contains( 'imageLoadFailed', $tfv_cfg_html, 'configurator includes localized missing-image error' );
 T::contains( 'noPhoto', $tfv_cfg_html, 'configurator distinguishes absent photos from an illustrative base' );
 $tfv_config_type = WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/configurator' );
