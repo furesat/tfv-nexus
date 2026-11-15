@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.22.0
+Stable tag: 0.22.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.22.1 =
+* Fix: vehicle configurator no longer keeps invalid selections after a required option is unchecked, or after Undo, Reset and restoring a shared URL (#61, #62).
 
 = 0.22.0 =
 * Slider: new settings "Height as % of the screen" (full-screen heroes) and "Controls on the image, with line indicators" (pause, thin progress lines and arrows over the bottom of the picture).
