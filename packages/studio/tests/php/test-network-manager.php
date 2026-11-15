@@ -179,6 +179,13 @@ if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 		T::same( 'wp_block', $tfv_pattern_post->post_type, 'Native synced patterns use wp_block posts' );
 		T::contains( 'tfv-test-footer', $tfv_pattern_post->post_content, 'Only footer Group content is saved in reusable pattern' );
 		T::lacks( 'Internal test', $tfv_pattern_post->post_content, 'The preview page H1 is not included in footer pattern' );
+		$tfv_pattern_snapshot = array(
+			'created'        => (int) $tfv_pattern_created['pattern_id'],
+			'content_sha256' => hash( 'sha256', $tfv_pattern_post->post_content ),
+			'title'          => $tfv_pattern_post->post_title,
+			'slug'           => $tfv_pattern_post->post_name,
+			'status'         => $tfv_pattern_post->post_status,
+		);
 		T::error( \TFV\Studio\Network\Pattern_Sync::plan( $tfv_pattern_request ), 'Duplicate synced-pattern slug is rejected' );
 
 		$tfv_pattern_ref_page = Core::on_site( $tfv_site, static function () use ( $tfv_pattern_created ) {
@@ -190,10 +197,18 @@ if ( ! is_wp_error( $tfv_pattern_preview ) ) {
 			) ), true );
 		} );
 		T::ok( ! is_wp_error( $tfv_pattern_ref_page ), 'Temporary page with a native synced pattern reference created' );
-		T::code( 'tfv_nm_pattern_in_use', \TFV\Studio\Network\Pattern_Sync::restore( $tfv_site, array( 'created' => $tfv_pattern_created['pattern_id'] ) ), 'Rollback refuses to break page using the pattern' );
+		T::code( 'tfv_nm_pattern_in_use', \TFV\Studio\Network\Pattern_Sync::restore( $tfv_site, $tfv_pattern_snapshot ), 'Rollback refuses to break page using the pattern' );
 		Core::on_site( $tfv_site, static function () use ( $tfv_pattern_ref_page ) {
 			wp_trash_post( (int) $tfv_pattern_ref_page );
 		} );
+		Core::on_site( $tfv_site, static function () use ( $tfv_pattern_created ) {
+			wp_update_post( array( 'ID' => (int) $tfv_pattern_created['pattern_id'], 'post_title' => 'Client Changed Footer' ) );
+		} );
+		T::code( 'tfv_nm_pattern_edited', \TFV\Studio\Network\Pattern_Sync::restore( $tfv_site, $tfv_pattern_snapshot ), 'Pattern rollback refuses to erase subsequent customer edits' );
+		Core::on_site( $tfv_site, static function () use ( $tfv_pattern_created, $tfv_pattern_snapshot ) {
+			wp_update_post( array( 'ID' => (int) $tfv_pattern_created['pattern_id'], 'post_title' => $tfv_pattern_snapshot['title'] ) );
+		} );
+		T::code( 'tfv_nm_pattern_edited', \TFV\Studio\Network\Pattern_Sync::restore( $tfv_site, array( 'created' => $tfv_pattern_created['pattern_id'] ) ), 'Incomplete legacy backup cannot erase a pattern' );
 
 		$tfv_pattern_rollback = Operations::preview(
 			array( 'action' => 'rollback-operation', 'payload' => array( 'backup_id' => $tfv_pattern_created['backup_id'] ) )
