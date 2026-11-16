@@ -44,7 +44,8 @@ T::ok( ! is_wp_error( $ctx ) && isset( $ctx['design']['active_preset'] ), 'edito
 $page = tfv_run( 'create-page', array( 'title' => 'KI Hotel Startseite', 'template' => 'hotel-home', 'status' => 'publish', 'hero' => array( 'heading' => 'Willkommen im <em>Alpenhof</em>' ) ) );
 T::ok( ! is_wp_error( $page ), 'create-page (hotel-home) succeeds' . ( is_wp_error( $page ) ? ': ' . $page->get_error_message() : '' ) );
 $pid = $page['post_id'];
-T::same( 'publish', get_post_status( $pid ), 'editors may publish when they ask for it' );
+T::same( 'draft', get_post_status( $pid ), 'pages with inherited hotel template examples require review before publication' );
+T::ok( ! empty( $page['publish_blocked'] ) && ! empty( $page['sample_content_warnings'] ), 'editors receive precise inherited-template review warnings' );
 T::contains( 'Alpenhof', get_post_field( 'post_content', $pid ), 'hero overrides are merged into the template' );
 T::contains( 'Alpenhof', apply_filters( 'the_content', get_post_field( 'post_content', $pid ) ), 'created page renders the new heading' );
 T::user( 'author' );
