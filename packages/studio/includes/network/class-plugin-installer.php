@@ -577,6 +577,47 @@ final class Plugin_Installer {
 	}
 
 	/**
+	 * Permit a separately opted-in, SHA-pinned GitHub release runner to install.
+	 * Normal production installs still require independent browser approval.
+	 * This does NOT authenticate the caller: permitted() still requires an
+	 * authenticated Network Super Admin with install/update capabilities.
+	 *
+	 * @param array $plan  Actor-bound preview with verified package identity.
+	 * @param array $input Installer confirmation containing the one-use token.
+	 * @return bool
+	 */
+	private static function trusted_ci_release( array $plan, array $input ) {
+		if ( ! defined( 'TFV_NEXUS_CI_AUTO_DEPLOY' ) || true !== TFV_NEXUS_CI_AUTO_DEPLOY
+			|| ! defined( 'TFV_NEXUS_CI_SIGNING_KEY' ) || ! is_string( TFV_NEXUS_CI_SIGNING_KEY )
+			|| strlen( TFV_NEXUS_CI_SIGNING_KEY ) < 32 ) {
+			return false;
+		}
+		$path   = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( '/wp-json/tfv-nexus-deploy/v1/install-plugin' !== $path || 'POST' !== $method ) {
+			return false;
+		}
+		$time = isset( $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] ) ) : '';
+		$sig  = isset( $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] ) ) : '';
+		if ( ! preg_match( '/\A[0-9]{10}\z/D', $time ) || abs( time() - (int) $time ) > 300
+			|| ! preg_match( '/\A[a-f0-9]{64}\z/iD', $sig )
+			|| ! isset( $plan['sha256'], $plan['expected_version'], $input['preview_token'] ) ) {
+			return false;
+		}
+		$message = implode(
+			"\n",
+			array(
+				'tfv-nexus-ci-release-v1',
+				$time,
+				$plan['expected_version'],
+				$plan['sha256'],
+				$input['preview_token'],
+			)
+		);
+		return hash_equals( hash_hmac( 'sha256', $message, TFV_NEXUS_CI_SIGNING_KEY ), strtolower( $sig ) );
+	}
+
+	/**
 	 * Consume the confirmation token and apply the verified package.
 	 *
 	 * @param array $input input.
@@ -613,7 +654,7 @@ final class Plugin_Installer {
 		if ( ! is_array( $plan ) || get_current_user_id() !== (int) $plan['actor'] || ! is_string( $input['confirmation'] ) || ! hash_equals( 'INSTALL TFV STUDIO ' . $plan['expected_version'], $input['confirmation'] ) ) {
 			return self::error( 'tfv_deploy_preview_expired', 'Preview is missing, expired, or belongs to another actor.', 409 );
 		}
-		if ( 'production' === wp_get_environment_type() ) {
+		if ( 'production' === wp_get_environment_type() && ! self::trusted_ci_release( $plan, $input ) ) {
 			$guard = \TFV\Studio\Native\Policy::authorize( get_main_site_id(), 'tfv_nexus_deploy_install', $input, null );
 			if ( is_wp_error( $guard ) ) {
 				return $guard; }
