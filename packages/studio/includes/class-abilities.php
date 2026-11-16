@@ -636,7 +636,7 @@ final class Abilities {
 			),
 			'create-page'                   => array(
 				'label'       => 'Create a page from TFV sections',
-				'description' => 'Creates a new page from a full page template (hotel-home, tour-operator-home, destination-landing) or from a list of pattern slugs. The page is created as a draft unless status "publish" is requested and the user may publish. Returns the page ID, edit URL and preview URL.',
+				'description' => 'Creates a new page from a full page template (hotel-home, tour-operator-home, destination-landing) or from a list of pattern slugs. Pattern media, copy and links inherited unchanged are reported with paths; pages with unreviewed samples remain drafts even when publishing was requested. Returns the page ID, edit URL, preview URL and review warnings.',
 				'capability'  => 'edit_pages',
 				'input'       => array(
 					'title'    => self::str( 'Page title.' ),
@@ -1695,7 +1695,8 @@ final class Abilities {
 			$content = $library[ $slug ]['content'];
 		}
 
-		$blocks = Page_Builder::parse( $content );
+		$blocks          = Page_Builder::parse( $content );
+		$template_blocks = $blocks;
 		if ( ! empty( $input['hero'] ) && is_array( $input['hero'] ) ) {
 			$path = Page_Builder::resolve( $blocks, 'tfv/hero' );
 			if ( is_wp_error( $path ) ) {
@@ -1712,7 +1713,11 @@ final class Abilities {
 			}
 		}
 
-		$status = isset( $input['status'] ) && 'publish' === $input['status'] && current_user_can( 'publish_pages' ) ? 'publish' : 'draft';
+		$warnings       = Template_Review::warnings( $template_blocks, $blocks );
+		$review_required = ! empty( $warnings );
+		$publish_requested = isset( $input['status'] ) && 'publish' === $input['status'];
+		// Only the verified owner/editor can publish inherited samples manually.
+		$status = $publish_requested && ! $review_required && current_user_can( 'publish_pages' ) ? 'publish' : 'draft';
 		$id     = wp_insert_post(
 			wp_slash(
 				array(
@@ -1727,7 +1732,12 @@ final class Abilities {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
-		return self::page_result( get_post( $id ), 'Page created: ' . sanitize_text_field( $input['title'] ) . ' (' . $status . ')' );
+		$result = self::page_result( get_post( $id ), 'Page created: ' . sanitize_text_field( $input['title'] ) . ' (' . $status . ')' );
+		$result['review_required']         = $review_required;
+		$result['sample_content_warnings'] = $warnings;
+		$result['publish_blocked']         = $publish_requested && $review_required;
+		$result['review_note']             = $review_required ? 'This pattern still contains sample media, links or copy. Review each listed block in WordPress before publishing. New pages with samples stay drafts.' : '';
+		return $result;
 	}
 
 	/**
