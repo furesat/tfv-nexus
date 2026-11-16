@@ -232,31 +232,31 @@ final class Package_Stager {
 	 * Download URLs never appear in the returned preview or audit payload.
 	 *
 	 * @param array $input Source URL, SHA-256 and target Studio version.
-	 * @return array|\\WP_Error
+	 * @return array|\WP_Error
 	 */
 	public static function stage_from_url( $input ) {
-		if ( ! \\TFV\\Studio\\Network\\Plugin_Installer::permitted() ) {
-			return new \\WP_Error( 'tfv_stage_denied', 'Network Owner required.', array( 'status' => 403 ) );
+		if ( ! \TFV\\Studio\\Network\\Plugin_Installer::permitted() ) {
+			return new \WP_Error( 'tfv_stage_denied', 'Network Owner required.', array( 'status' => 403 ) );
 		}
 		if ( ! is_array( $input ) || ! isset( $input['download_url'], $input['sha256'], $input['expected_version'] )
 			|| ! is_string( $input['download_url'] ) || strlen( $input['download_url'] ) > 2048
 			|| ! is_string( $input['sha256'] ) || ! preg_match( '/\\A[a-f0-9]{64}\\z/iD', $input['sha256'] )
 			|| ! is_string( $input['expected_version'] ) ) {
-			return new \\WP_Error( 'tfv_stage_source_input', 'HTTPS source, SHA-256 and version required.', array( 'status' => 400 ) );
+			return new \WP_Error( 'tfv_stage_source_input', 'HTTPS source, SHA-256 and version required.', array( 'status' => 400 ) );
 		}
 		$parts = wp_parse_url( $input['download_url'] );
 		$host  = is_array( $parts ) && isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
 		if ( ! is_array( $parts ) || ! isset( $parts['scheme'] ) || 'https' !== strtolower( $parts['scheme'] )
 			|| isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) || isset( $parts['fragment'] )
 			|| ! preg_match( '/(?:^|\\.)oaiusercontent\\.com\\z/D', $host ) ) {
-			return new \\WP_Error( 'tfv_stage_source_host', 'Only signed HTTPS file handoffs from oaiusercontent.com are accepted.', array( 'status' => 400 ) );
+			return new \WP_Error( 'tfv_stage_source_host', 'Only signed HTTPS file handoffs from oaiusercontent.com are accepted.', array( 'status' => 400 ) );
 		}
 		if ( ! function_exists( 'wp_tempnam' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 		$tmp = wp_tempnam( 'tfv-native-source.zip' );
 		if ( ! $tmp ) {
-			return new \\WP_Error( 'tfv_stage_source_temp', 'Cannot allocate transfer file.', array( 'status' => 500 ) );
+			return new \WP_Error( 'tfv_stage_source_temp', 'Cannot allocate transfer file.', array( 'status' => 500 ) );
 		}
 		$response = wp_safe_remote_get(
 			$input['download_url'],
@@ -265,16 +265,16 @@ final class Package_Stager {
 				'redirection'         => 0,
 				'stream'              => true,
 				'filename'            => $tmp,
-				'limit_response_size' => \\TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES + 1,
+				'limit_response_size' => \TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES + 1,
 				'reject_unsafe_urls'  => true,
 			)
 		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response )
 			|| ! is_file( $tmp ) || filesize( $tmp ) < 100
-			|| filesize( $tmp ) > \\TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES
+			|| filesize( $tmp ) > \TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES
 			|| ! hash_equals( strtolower( $input['sha256'] ), hash_file( 'sha256', $tmp ) ) ) {
 			wp_delete_file( $tmp );
-			return new \\WP_Error( 'tfv_stage_source_hash', 'HTTPS transfer failed, exceeds size limit, or has a SHA-256 mismatch.', array( 'status' => 400 ) );
+			return new \WP_Error( 'tfv_stage_source_hash', 'HTTPS transfer failed, exceeds size limit, or has a SHA-256 mismatch.', array( 'status' => 400 ) );
 		}
 		// Issue a normal actor-bound ticket only after download and checksum verification.
 		$ticket = self::issue( array( 'sha256' => $input['sha256'], 'expected_version' => $input['expected_version'] ) );
@@ -288,19 +288,19 @@ final class Package_Stager {
 		$parameters = array();
 		if ( ! is_string( $path ) || ! preg_match( '#/upload/([a-f0-9]{32})$#D', $path, $matches ) || ! is_string( $query ) ) {
 			wp_delete_file( $tmp );
-			return new \\WP_Error( 'tfv_stage_source_ticket', 'Package ticket could not be resolved.', array( 'status' => 500 ) );
+			return new \WP_Error( 'tfv_stage_source_ticket', 'Package ticket could not be resolved.', array( 'status' => 500 ) );
 		}
 		parse_str( $query, $parameters );
 		if ( empty( $parameters['key'] ) ) {
 			wp_delete_file( $tmp );
-			return new \\WP_Error( 'tfv_stage_source_ticket', 'Package ticket key missing.', array( 'status' => 500 ) );
+			return new \WP_Error( 'tfv_stage_source_ticket', 'Package ticket key missing.', array( 'status' => 500 ) );
 		}
 		$body = file_get_contents( $tmp );
 		wp_delete_file( $tmp );
 		if ( ! is_string( $body ) ) {
-			return new \\WP_Error( 'tfv_stage_source_read', 'Verified ZIP could not be read.', array( 'status' => 500 ) );
+			return new \WP_Error( 'tfv_stage_source_read', 'Verified ZIP could not be read.', array( 'status' => 500 ) );
 		}
-		$request = new \\WP_REST_Request( 'POST' );
+		$request = new \WP_REST_Request( 'POST' );
 		$request->set_url_params( array( 'id' => $matches[1] ) );
 		$request->set_query_params( array( 'key' => $parameters['key'] ) );
 		$request->set_body( $body );
@@ -355,7 +355,7 @@ final class Package_Stager {
 					'type'                 => 'object',
 					'additionalProperties' => true,
 				),
-				'permission_callback' => array( '\\TFV\\Studio\\Network\\Plugin_Installer', 'permitted' ),
+				'permission_callback' => array( '\TFV\\Studio\\Network\\Plugin_Installer', 'permitted' ),
 				'execute_callback'    => array( __CLASS__, 'stage_from_url' ),
 				'meta'                => array(
 					'show_in_rest' => true,
