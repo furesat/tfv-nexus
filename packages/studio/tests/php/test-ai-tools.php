@@ -178,6 +178,41 @@ $ctx = \TFV\Studio\Abilities::run( 'get-site-context', array( 'site_id' => $fr )
 T::ok( is_array( $ctx ) && $fr === $ctx['site_id'], 'tfv-studio/get-site-context reads a subsite' . $msg( $ctx ) );
 T::error( \TFV\Studio\Abilities::run( 'get-site-context', array( 'site_id' => 999999 ) ), 'Unknown site refused by studio tools' );
 
+// Pattern-generated content must never silently publish unrelated sample images and CTA links.
+$review = \TFV\Studio\Abilities::run(
+	'create-page',
+	array(
+		'site_id'  => $fr,
+		'title'    => 'Template Review Fixture',
+		'status'   => 'publish',
+		'sections' => array( 'hero-cinematic', 'gallery-carousel', 'cta-dark' ),
+		'hero'     => array(
+			'heading' => 'Brand-specific heading',
+			'text'    => 'A real brand description.',
+		),
+	)
+);
+T::ok( is_array( $review ) && ! empty( $review['review_required'] ) && ! empty( $review['publish_blocked'] ), 'Unreviewed pattern blocked' . ( is_wp_error( $review ) ? ': ' . $review->get_error_message() : '' ) );
+T::same( 'draft', is_array( $review ) ? Core::on_site( $fr, static function () use ( $review ) { return get_post_status( $review['post_id'] ); } ) : '', 'Generated unreviewed page remains a draft' );
+T::ok( is_array( $review ) && count( $review['sample_content_warnings'] ) > 3, 'Inherited pattern content is reported' );
+$types = array_unique( wp_list_pluck( is_array( $review ) ? $review['sample_content_warnings'] : array(), 'type' ) );
+T::ok( in_array( 'sample_media', $types, true ) && in_array( 'sample_link', $types, true ) && in_array( 'sample_text', $types, true ), 'Media, CTA links and copy all have actionable findings' );
+$review_content = \TFV\Studio\Abilities::run( 'create-page', array( 'site_id' => $fr, 'title' => 'Blank Review Fixture', 'status' => 'publish' ) );
+T::ok( is_array( $review_content ) && empty( $review_content['review_required'] ) && 'publish' === Core::on_site( $fr, static function () use ( $review_content ) { return get_post_status( $review_content['post_id'] ); } ), 'No template content does not require sample review' );
+
+$inserted_hero = \TFV\Studio\Abilities::run(
+	'create-page',
+	array(
+		'site_id'  => $fr,
+		'title'    => 'Inserted Hero Template Fixture',
+		'status'   => 'publish',
+		'sections' => array( 'gallery-carousel' ),
+		'hero'     => array( 'heading' => 'Brand-specific heading', 'text' => 'Brand-specific paragraph.' ),
+	)
+);
+$inserted_types = wp_list_pluck( $inserted_hero['sample_content_warnings'], 'type' );
+T::ok( ! empty( $inserted_hero['publish_blocked'] ) && in_array( 'sample_media', $inserted_types, true ), 'Inserted brand-specific hero does not hide gallery sample media' );
+
 // Whole cutover rolls back.
 $cutover = $ai( 'cutover-language', array( 'language' => 'en', 'target_site_id' => $en, 'source_root_page_id' => $roots['en'] ) );
 T::ok( is_array( $cutover ) && $cutover['completed'], 'Re-running cutover-language is safe' . $msg( $cutover ) );
