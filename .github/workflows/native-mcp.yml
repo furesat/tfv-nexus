@@ -120,10 +120,11 @@ jobs:
           npx playwright install --with-deps chromium
           PHP_CLI_SERVER_WORKERS=4 php -S localhost:18992 -t /tmp/native-wp packages/studio/tests/native/router.php > /tmp/native-http.log 2>&1 &
           server_pid=$!
-          trap 'kill "$server_pid"' EXIT
+          trap 'kill "$server_pid"; rm -f /tmp/native-http-fixture.json' EXIT
           for attempt in 1 2 3 4 5; do curl -fsS http://localhost:18992/wp-json/ >/dev/null && break || sleep 1; done
           php packages/studio/tests/native/http-fixture.php
           node packages/studio/tests/native/http.mjs
+          MCP_FIXTURE=/tmp/native-http-fixture.json node packages/studio/tests/mcp/platform.mjs
           php packages/studio/tests/e2e/tree-markup.php > /tmp/native-tree-markup.json
           node packages/studio/tests/e2e/tree-editor.mjs
           node packages/studio/tests/native/control-center.mjs

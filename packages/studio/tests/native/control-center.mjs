@@ -1,5 +1,6 @@
 // Browser validation against disposable WordPress only.
 import { chromium } from 'playwright';
+import {validateOAuth} from './oauth-http.mjs';
 const base = process.env.WP_BASE_URL || 'http://localhost:18992';
 const browser = await chromium.launch({headless:true});
 try {
@@ -17,8 +18,10 @@ try {
   if(!await engine.locator('input[name="enabled"]').isChecked())throw Error('Native engine must be enabled in disposable fixture');
   await page.screenshot({path:process.env.TFV_NATIVE_SCREENSHOT || '/tmp/native-control-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
+  if(!await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))throw Error('Control Center overflows the mobile viewport');
   await page.screenshot({path:'/tmp/native-control-mobile.png',fullPage:true});
   console.log('PASS Network Control Center renders on desktop and mobile');
+  await validateOAuth(page,base);
 } finally {
   await browser.close();
 }

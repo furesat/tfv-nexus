@@ -7,7 +7,8 @@ Baseline: `furesat/tfv-nexus` main `5fe9be4f94e353f23badf5f109acbfd4ad3b7421`.
 PR #68 was already merged. The entire local snapshot matched GitHub blob hashes;
 its reconstructed Git tree was `d4ae57105e0cea45bd0912ae09ceb82d3833ded3`.
 Upstream: Easy MCP AI 2.4.1, `5ec3612afde0b6226348002faa99ce53996585e9`.
-941 runtime files are pinned; 376 statically named tools are inventoried. Those
+941 runtime files are pinned; 360 statically named tools, 15 resources and one
+local skill component are inventoried separately. Those
 counts include optional/conditional tools and do not mean all are exposed or tested.
 
 ## Implemented
@@ -48,10 +49,10 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 
 | Check | Result | Boundary |
 |---|---|---|
-| Native integration, PHP 7.4.33 | 87 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.3.36 | 87 passed, 0 failed | Real WordPress Multisite, in-process REST |
-| Native integration, PHP 8.4.27 | 87 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.5.12 | 87 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 7.4.33 | 88 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.3.36 | 88 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 8.4.27 | 88 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.5.12 | 88 passed, 0 failed | Real WordPress Multisite, in-process REST |
 | Original Studio single-site suite, PHP 8.3 | 1,727 passed, 0 failed | Native engine stays disabled on single site |
 | Original Studio Multisite suite, PHP 8.3 | 2,050 passed, 0 failed | Includes existing pattern/editability regressions |
 | Deployment suite, PHP 8.3 | 18 passed, 0 failed | Real WP upgrader/filesystem/ZIP; HTTP transfer intercepted locally |
@@ -82,6 +83,18 @@ subsite OAuth floor, nested context restoration and content-bearing log isolatio
 were corrected and covered before this candidate report. Resource-scope bypasses
 in inherited resource handlers were also corrected and regression-tested.
 
+## Observed GitHub CI evidence
+
+[Run 43840736899](https://github.com/furesat/tfv-nexus/actions/runs/43840736899)
+passed all five jobs at commit `4e19133de457eb637ddf30e75c47d851e421e3fb`:
+package/build/PHPCS, and MySQL 8.0 Multisite on PHP 7.4, 8.3, 8.4 and 8.5.
+Each PHP job passed 87 native checks, 2,050 Studio assertions and 18 actual
+installer/rollback checks. PHP 8.3 additionally passed nine real HTTP MCP checks,
+20 Gutenberg scenarios / 147 blocks and Control Center desktop/mobile rendering.
+The current follow-up adds explicit wrong-site resource refusal, browser OAuth
+lifecycle, the existing Studio MCP suite and a mobile overflow assertion. Its final
+results must be observed before those additions are described as passed.
+
 ## Feature comparison
 
 The complete per-tool list is [FEATURE-MATRIX.csv](FEATURE-MATRIX.csv), with paths
@@ -110,11 +123,15 @@ and verification status. [INVENTORY.json](INVENTORY.json) is machine-readable.
 This is an implementation review with automated tests, not an independent audit.
 The following gates remain open and block promotion to a stable production release:
 
-1. Real HTTP/HTTPS, proxy/header and ChatGPT/Claude client OAuth validation. Local
-   socket and browser-launch permissions blocked those tests. A MySQL/PHP matrix
-   and browser workflow is supplied; no CI success is claimed until observed.
-2. Real MySQL/MariaDB deployment and restoration verification, beyond SQLite.
-3. Desktop/mobile Control Center and Gutenberg editor E2E over an actual server.
+1. HTTPS/proxy/header and actual ChatGPT/Claude client OAuth validation. Real
+   HTTP discovery/authentication/selected-site isolation passed in GitHub CI;
+   the additional browser PKCE lifecycle test is being validated separately.
+2. Production-host validation and independent restore rehearsal. Disposable MySQL
+   8.0 installation/verified code rollback passed on PHP 7.4, 8.3, 8.4 and 8.5;
+   this does not replace a production database/uploads recovery plan.
+3. Final mobile overflow validation after visual review. Browser editor validation
+   passed 20 scenarios and 147 blocks; desktop/mobile Control Center rendered,
+   but visual review found long audit/hash overflow and prompted a scoped fix.
 4. Optional integration/provider-specific tests. `switch_to_blog()` does not load
    another site's PHP plugins/theme, and provider discovery can depend on main-site
    configuration; a subsite-only integration needs an internal

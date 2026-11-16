@@ -186,7 +186,8 @@ final class Control_Center {
 	public static function render() {
 		if ( ! is_super_admin( get_current_user_id() ) || ! current_user_can( 'manage_network_options' ) ) {
 			wp_die( 'Network Owner required.', 403 ); }
-		echo '<div class="wrap"><h1>TFV Nexus · AI Control Center</h1><p>One native server for this network. Authority is the intersection of OAuth scopes, current WordPress capabilities and the delegation below.</p>';
+		echo '<style>.tfv-native-control table{table-layout:fixed}.tfv-native-control td,.tfv-native-control th,.tfv-native-control code,.tfv-native-control summary{overflow-wrap:anywhere}.tfv-native-control pre{white-space:pre-wrap;overflow-wrap:anywhere}.tfv-native-control input,.tfv-native-control select{max-width:100%;box-sizing:border-box}</style>';
+		echo '<div class="wrap tfv-native-control"><h1>TFV Nexus · AI Control Center</h1><p>One native server for this network. Authority is the intersection of OAuth scopes, current WordPress capabilities and the delegation below.</p>';
 		echo '<p><strong>MCP endpoint:</strong> <code>' . esc_html( get_rest_url( get_main_site_id(), 'tfv-nexus-mcp/v1/mcp' ) ) . '</code></p>';
 		echo '<p>Native: ' . ( Engine::enabled() ? 'enabled' : 'disabled' ) . ' · Legacy: ' . ( defined( 'EASY_MCP_AI_VERSION' ) ? esc_html( EASY_MCP_AI_VERSION ) : 'inactive' ) . ' · Studio: ' . esc_html( TFV_STUDIO_VERSION ) . '</p>';
 		self::start_form( 'engine' );

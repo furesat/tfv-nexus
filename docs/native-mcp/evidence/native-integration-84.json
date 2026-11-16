@@ -324,6 +324,10 @@
       "passed": true
     },
     {
+      "name": "Resources reject another site instead of silently reading main site",
+      "passed": true
+    },
+    {
       "name": "Resource read cannot bypass OAuth tool scope",
       "passed": true
     },
@@ -352,7 +356,7 @@
       "passed": true
     }
   ],
-  "passed": 87,
+  "passed": 88,
   "failed": 0,
   "limitations": [
     "In-process REST dispatch: no HTTP listener in sandbox",

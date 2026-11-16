@@ -9,9 +9,12 @@
  * and a draft page whose first two blocks are a heading and a paragraph.
  * Never run it against a live site.
  */
-const URL_ = process.env.MCP_URL;
-const TOKEN = process.env.MCP_TOKEN;
-const PAGE = Number( process.env.MCP_PAGE );
+import {readFileSync} from 'node:fs';
+const fixture = process.env.MCP_FIXTURE ? JSON.parse(readFileSync(process.env.MCP_FIXTURE,'utf8')) : {};
+const URL_ = process.env.MCP_URL || (fixture.base ? fixture.base + '/wp-json/tfv-nexus-mcp/v1/mcp' : '');
+const TOKEN = process.env.MCP_TOKEN || fixture.token;
+const PAGE = Number( process.env.MCP_PAGE || fixture.page_id );
+const SITE = Number( process.env.MCP_SITE || fixture.site_id || 0 );
 if ( ! URL_ || ! TOKEN || ! PAGE ) {
 	console.error( 'Set MCP_URL, MCP_TOKEN and MCP_PAGE.' );
 	process.exit( 2 );
@@ -40,6 +43,7 @@ async function rpc( method, params = {} ) {
 }
 
 async function call( name, args = {} ) {
+	if ( SITE ) args = { ...args, site_id: SITE };
 	const message = await rpc( 'tools/call', { name, arguments: args } );
 	if ( message.error ) {
 		return { ok: false, text: message.error.message, data: {} };

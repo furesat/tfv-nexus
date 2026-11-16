@@ -1,6 +1,8 @@
 <?php
 // Resources must not be an alternate path around tool scopes or network policy.
 use TFV\Studio\Native\Policy;
+$resourceSite=rpc('resources/read',array('uri'=>'wp://posts/recent','site_id'=>$sid),array('wp_list_posts'));
+ok(isset($resourceSite['error']),'Resources reject another site instead of silently reading main site');
 $resourceDenied=rpc('resources/read',array('uri'=>'wp://posts/recent'),array('wp_list_pages'));
 ok(isset($resourceDenied['error']),'Resource read cannot bypass OAuth tool scope');
 $resourceAllowed=rpc('resources/read',array('uri'=>'wp://posts/recent'),array('wp_list_posts'));

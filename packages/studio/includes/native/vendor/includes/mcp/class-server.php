@@ -1544,6 +1544,7 @@ class Server {
     }
 
     private function handle_resources_list( $id, $params, $token_id, ?array $allowed_tools = null ): array {
+        if ( isset( $params['site_id'] ) && $params['site_id'] !== get_current_blog_id() ) { return JSON_RPC::error_response( $id, Error_Codes::INVALID_PARAMS, 'Resources are main-site scoped. Use site-bound tools for another site.' ); }
         if ( ! \TFV\Studio\Native\Policy::site_allowed( get_current_blog_id() ) ) { return JSON_RPC::error_response( $id, Error_Codes::FORBIDDEN, 'Resource site not authorised.' ); }
         if ( null === $token_id ) {
             return JSON_RPC::error_response( $id, Error_Codes::UNAUTHORIZED, 'Authentication required' );
@@ -1566,6 +1567,7 @@ class Server {
     }
 
     private function handle_resources_read( $id, $params, $token_id, ?array $allowed_tools = null ): array {
+        if ( isset( $params['site_id'] ) && $params['site_id'] !== get_current_blog_id() ) { return JSON_RPC::error_response( $id, Error_Codes::INVALID_PARAMS, 'Resources are main-site scoped. Use site-bound tools for another site.' ); }
         if ( ! \TFV\Studio\Native\Policy::site_allowed( get_current_blog_id() ) ) { return JSON_RPC::error_response( $id, Error_Codes::FORBIDDEN, 'Resource site not authorised.' ); }
         if ( null === $token_id ) {
             return JSON_RPC::error_response( $id, Error_Codes::UNAUTHORIZED, 'Authentication required' );

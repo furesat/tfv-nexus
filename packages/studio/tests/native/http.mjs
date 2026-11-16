@@ -29,5 +29,4 @@ const root=await rpc('tools/call',{name:'wp_list_pages',arguments:{site_id:1,sea
 check(!JSON.stringify(data(root.body)).includes(title),'HTTP main site remains isolated from selected-site content');
 const report={checks,passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,transport:'Real HTTP to disposable WordPress MySQL Multisite'};
 fs.writeFileSync('/tmp/native-http-report.json',JSON.stringify(report,null,2));
-fs.unlinkSync(process.env.TFV_HTTP_FIXTURE||'/tmp/native-http-fixture.json');
 if(report.failed)process.exitCode=1;
