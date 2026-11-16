@@ -111,7 +111,8 @@ jobs:
               raise SystemExit('Missing Studio header')
           p.write_text(text.replace(version.group(1), '0.0.0'))
           PY
-          TFV_TEST_VERSION="$(unzip -p candidate/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | sed -nE 's/^[[:space:]]*\\*[[:space:]]*Version:[[:space:]]*([^[:space:]]+).*$/\\1/p' | head -n1)" TFV_TEST_PACKAGE="$PWD/candidate/tfv-dynamic-studio.zip" php packages/studio/tests/native/deployment.php
+          TFV_TEST_VERSION="$(unzip -p candidate/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | grep -m1 'Version:' | awk '{print $3}')"
+          TFV_TEST_VERSION="$TFV_TEST_VERSION" TFV_TEST_PACKAGE="$PWD/candidate/tfv-dynamic-studio.zip" php packages/studio/tests/native/deployment.php
       - uses: actions/setup-node@v4
         if: matrix.php == '8.3'
         with:
