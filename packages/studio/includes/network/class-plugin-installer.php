@@ -592,13 +592,13 @@ final class Plugin_Installer {
 			|| strlen( TFV_NEXUS_CI_SIGNING_KEY ) < 32 ) {
 			return false;
 		}
-		$path   = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
-		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? (string) $_SERVER['REQUEST_METHOD'] : '';
+		$path   = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		if ( '/wp-json/tfv-nexus-deploy/v1/install-plugin' !== $path || 'POST' !== $method ) {
 			return false;
 		}
-		$time = isset( $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] ) ? (string) $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] : '';
-		$sig  = isset( $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] ) ? (string) $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] : '';
+		$time = isset( $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_TFV_DEPLOY_TIMESTAMP'] ) ) : '';
+		$sig  = isset( $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_TFV_DEPLOY_SIGNATURE'] ) ) : '';
 		if ( ! preg_match( '/\A[0-9]{10}\z/D', $time ) || abs( time() - (int) $time ) > 300
 			|| ! preg_match( '/\A[a-f0-9]{64}\z/iD', $sig )
 			|| ! isset( $plan['sha256'], $plan['expected_version'], $input['preview_token'] ) ) {
