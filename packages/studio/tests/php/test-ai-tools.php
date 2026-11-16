@@ -189,14 +189,13 @@ $review = \TFV\Studio\Abilities::run(
 		'hero'     => array(
 			'heading' => 'Brand-specific heading',
 			'text'    => 'A real brand description.',
-			'imageId' => 12345,
 		),
 	)
 );
-T::ok( is_array( $review ) && ! empty( $review['review_required'] ) && ! empty( $review['publish_blocked'] ), 'Unreviewed pattern media and text block requested publication' );
-T::same( 'draft', Core::on_site( $fr, static function () use ( $review ) { return get_post_status( $review['post_id'] ); } ), 'Generated unreviewed page remains a draft' );
-T::ok( count( $review['sample_content_warnings'] ) > 3, 'Inherited pattern content is reported' );
-$types = array_unique( wp_list_pluck( $review['sample_content_warnings'], 'type' ) );
+T::ok( is_array( $review ) && ! empty( $review['review_required'] ) && ! empty( $review['publish_blocked'] ), 'Unreviewed pattern blocked' . ( is_wp_error( $review ) ? ': ' . $review->get_error_message() : '' ) );
+T::same( 'draft', is_array( $review ) ? Core::on_site( $fr, static function () use ( $review ) { return get_post_status( $review['post_id'] ); } ) : '', 'Generated unreviewed page remains a draft' );
+T::ok( is_array( $review ) && count( $review['sample_content_warnings'] ) > 3, 'Inherited pattern content is reported' );
+$types = array_unique( wp_list_pluck( is_array( $review ) ? $review['sample_content_warnings'] : array(), 'type' ) );
 T::ok( in_array( 'sample_media', $types, true ) && in_array( 'sample_link', $types, true ) && in_array( 'sample_text', $types, true ), 'Media, CTA links and copy all have actionable findings' );
 $review_content = \TFV\Studio\Abilities::run( 'create-page', array( 'site_id' => $fr, 'title' => 'Blank Review Fixture', 'status' => 'publish' ) );
 T::ok( is_array( $review_content ) && empty( $review_content['review_required'] ) && 'publish' === Core::on_site( $fr, static function () use ( $review_content ) { return get_post_status( $review_content['post_id'] ); } ), 'No template content does not require sample review' );
