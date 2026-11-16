@@ -5,7 +5,9 @@ on:
   pull_request:
     paths:
       - 'packages/studio/includes/native/**'
-      - 'packages/studio/includes/network/class-plugin-installer.php'
+      - 'packages/studio/includes/network/**'
+      - 'packages/studio/includes/class-abilities.php'
+      - 'packages/studio/includes/class-delivery.php'
       - 'packages/studio/tests/native/**'
       - 'packages/studio/tests/php/**'
       - '.github/workflows/native-mcp.yml'

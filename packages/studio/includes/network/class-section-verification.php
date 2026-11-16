@@ -16,10 +16,12 @@ final class Section_Verification {
 	/**
 	 * Read a checked target, returning a bounded network report.
 	 *
-	 * @param int $site_id Target ID.
+	 * @param int  $site_id           Target ID.
+	 * @param bool $include_published Permit read-only standalone published-site audit when no migration exists.
+	 * @param int  $page_number       Published pages batch (five pages per call).
 	 * @return array|\WP_Error
 	 */
-	public static function run( $site_id ) {
+	public static function run( $site_id, $include_published = false, $page_number = 1 ) {
 		$site_id = absint( $site_id );
 		$site    = get_site( $site_id );
 		if ( ! $site ) {
@@ -37,8 +39,21 @@ final class Section_Verification {
 				unset( $source_id );
 			}
 		}
+		$scope      = 'mapped';
+		$pagination = array();
+		if ( ! $pages && $include_published ) {
+			$inventory  = self::published_page_inventory( $site_id, $page_number );
+			$pages      = $inventory['pages'];
+			$scope      = 'published';
+			$pagination = array(
+				'page'        => $inventory['page'],
+				'per_page'    => 5,
+				'total_pages' => $inventory['total_pages'],
+				'total'       => $inventory['total'],
+			);
+		}
 		if ( ! $pages ) {
-			return new \WP_Error( 'tfv_nm_verify_empty', 'No migration manifest exists for this target.', array( 'status' => 409 ) );
+			return new \WP_Error( 'tfv_nm_verify_empty', $include_published ? 'No published pages in this batch.' : 'No migration manifest exists for this target.', array( 'status' => 409 ) );
 		}
 		$checked = array();
 		$errors  = array();
@@ -177,8 +192,53 @@ final class Section_Verification {
 			'checked_pages' => count( $checked ),
 			'errors'        => $errors,
 			'error_count'   => count( $errors ),
-			'ready'         => 0 === count( $errors ),
+			'ready'         => 'mapped' === $scope && 0 === count( $errors ),
+			'batch_ready'   => 0 === count( $errors ),
+			'scope'         => $scope,
+			'pagination'    => $pagination,
+			'note'          => 'published' === $scope ? 'Standalone audit checks one bounded batch of published pages; ready is reserved for a complete migration verification. Run each page of the inventory and review errors.' : '',
 			'pages'         => $checked,
+		);
+	}
+
+	/**
+	 * Find a bounded batch of published pages on a standalone Multisite blog.
+	 * This does not change the migration verification gate used during cutover.
+	 *
+	 * @param int $site_id Target blog.
+	 * @param int $page_number Current batch (starts at one).
+	 * @return array
+	 */
+	public static function published_page_inventory( $site_id, $page_number = 1 ) {
+		$page_number = max( 1, (int) $page_number );
+		return Core::on_site(
+			(int) $site_id,
+			static function () use ( $page_number ) {
+				$query = new \WP_Query(
+					array(
+						'post_type'           => 'page',
+						'post_status'         => 'publish',
+						'posts_per_page'      => 5,
+						'paged'               => $page_number,
+						'orderby'             => 'ID',
+						'order'               => 'ASC',
+						'ignore_sticky_posts' => true,
+					)
+				);
+				$pages = array();
+				foreach ( $query->posts as $post ) {
+					$url = get_permalink( $post->ID );
+					if ( is_string( $url ) && $url ) {
+						$pages[ $url ] = array( 'target_page_id' => (int) $post->ID );
+					}
+				}
+				return array(
+					'pages'       => $pages,
+					'page'        => $page_number,
+					'total_pages' => (int) $query->max_num_pages,
+					'total'       => (int) $query->found_posts,
+				);
+			}
 		);
 	}
 

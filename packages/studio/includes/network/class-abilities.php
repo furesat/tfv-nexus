@@ -156,10 +156,19 @@ final class Abilities {
 				),
 			),
 			'verify-site'             => array(
-				'description' => 'Read-only server-side HTTP checks of every mapped destination URL, canonical, alternates, links and media.',
+				'description' => 'Read-only HTTP checks of migrated URLs, or a bounded five-page published-site batch when no migration manifest exists. page selects the batch; output includes scope, pagination, batch_ready and errors.',
 				'cap'         => 'manage_network',
 				'readonly'    => true,
-				'schema'      => self::input_schema( array( 'site_id' => $site ), array( 'site_id' ) ),
+				'schema'      => self::input_schema(
+					array(
+						'site_id' => $site,
+						'page'    => array(
+							'type'    => 'integer',
+							'minimum' => 1,
+						),
+					),
+					array( 'site_id' )
+				),
 			),
 			'list-pages'              => array(
 				'description' => 'Read-only list of pages on any Multisite blog, with status, parent, front-page flag and link. status: publish, draft, pending, private, future, trash or any (default any, which excludes trash).',
@@ -527,7 +536,7 @@ final class Abilities {
 					isset( $input['per_page'] ) ? $input['per_page'] : 25
 				);
 			case 'verify-site':
-				return Section_Verification::run( $input['site_id'] );
+				return Section_Verification::run( $input['site_id'], true, isset( $input['page'] ) ? (int) $input['page'] : 1 );
 			case 'get-sync-preview':
 				$preview = Operations::preview( $input );
 				return is_wp_error( $preview ) ? Assistant::hint( $preview ) : $preview;

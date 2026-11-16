@@ -46,6 +46,9 @@ final class Delivery {
 		$front = (int) get_option( 'page_on_front' );
 		$pages = array();
 		$todo  = array();
+
+		$site_language = get_option( 'WPLANG', '' );
+		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		foreach ( $posts as $post ) {
 			$findings = Editability::content_findings( $post->post_content );
 			$score    = 100;
@@ -77,7 +80,7 @@ final class Delivery {
 			'site'           => array(
 				'name'     => get_bloginfo( 'name' ),
 				'url'      => home_url( '/' ),
-				'language' => get_locale(),
+				'language' => $site_language,
 				'design'   => self::design_name(),
 			),
 			'ready'          => $ready,
@@ -86,7 +89,7 @@ final class Delivery {
 			'site_findings'  => is_wp_error( $site ) ? array() : array_slice( wp_list_pluck( $site['findings'], 'issue' ), 0, 20 ),
 			'pages'          => $pages,
 			'pages_to_fix'   => $todo,
-			'customer_guide' => self::guide( get_locale() ),
+			'customer_guide' => self::guide( $site_language ),
 			'still_to_check' => array(
 				'Look at every page on desktop and mobile (screenshots) before delivery; this report cannot see the design.',
 				'Images: real photos from the media library with alt text in the page language.',
