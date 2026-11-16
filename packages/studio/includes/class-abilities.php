@@ -1705,6 +1705,16 @@ final class Abilities {
 					return $hero;
 				}
 				$blocks = Page_Builder::insert( $blocks, array( $hero ), 'start' );
+				// Preserve comparison paths: this hero was created from user input, not the template.
+				array_unshift(
+					$template_blocks,
+					array(
+						'blockName'   => 'tfv/hero',
+						'attrs'       => array(),
+						'innerBlocks' => array(),
+						'innerHTML'  => '',
+					)
+				);
 			} else {
 				$blocks = Page_Builder::update( $blocks, $path, $input['hero'] );
 				if ( is_wp_error( $blocks ) ) {
