@@ -1,4 +1,4 @@
-# Install and migrate: Studio 0.24.0-rc1
+# Install and migrate: Studio 0.24.0-rc3
 
 Status: release candidate, not an approved production replacement. Never deactivate
 Easy MCP AI just because the new ZIP has been built. Existing content and designs
@@ -47,6 +47,16 @@ allowed through the bounded in-process router; arbitrary eval/shell is refused.
    private storage outside the webroot and returns a verified deployment preview.
    The transfer works with private GitHub artifacts and does not require a public
    release URL or a ZIP attachment in WordPress Media Library.
+   **Native MCP signed file-handoff alternative:** call
+   `tfv-nexus-deploy/stage-from-url` with `download_url` (short-lived HTTPS
+   signed URL under `*.oaiusercontent.com`), the independently computed
+   inner Studio ZIP `sha256`, and `expected_version`. For GitHub Actions
+   artifacts, include `archive_member: "tfv-dynamic-studio.zip"` to unwrap
+   the one expected inner ZIP. The server fetches, checks size and checksum,
+   then uses the same actor-bound, private preview path. It refuses unsafe
+   origins, redirects, non-HTTPS, mismatched SHA, oversized files and unknown
+   members. Signed URLs should never be copied into logs or PR comments.
+
 4. Call `tfv-nexus-deploy/install-plugin` with the returned preview token,
    confirmation and `force: true`. Native calls also require `site_id`.
 5. Production additionally requires the independently queued exact browser approval.

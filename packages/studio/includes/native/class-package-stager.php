@@ -75,6 +75,49 @@ final class Package_Stager {
 				),
 			)
 		);
+
+		wp_register_ability(
+			'tfv-nexus-deploy/stage-from-url',
+			array(
+				'label'               => 'Stage checksum-pinned client ZIP from HTTPS',
+				'description'         => 'Fetch a short-lived HTTPS ZIP from an approved file-handoff host; verify size and SHA-256 and return a guarded deployment preview. No plugin installation.',
+				'category'            => 'tfv-nexus-deploy',
+				'input_schema'        => array(
+					'type'                 => 'object',
+					'properties'           => array(
+						'download_url'     => array( 'type' => 'string' ),
+						'archive_member'   => array(
+							'type' => 'string',
+							'enum' => array( 'tfv-dynamic-studio.zip' ),
+						),
+						'sha256'           => array(
+							'type'    => 'string',
+							'pattern' => '^[a-fA-F0-9]{64}$',
+						),
+						'expected_version' => array( 'type' => 'string' ),
+					),
+					'required'             => array( 'download_url', 'sha256', 'expected_version' ),
+					'additionalProperties' => false,
+				),
+				'output_schema'       => array(
+					'type'                 => 'object',
+					'additionalProperties' => true,
+				),
+				'permission_callback' => array( '\TFV\Studio\Network\Plugin_Installer', 'permitted' ),
+				'execute_callback'    => array( __CLASS__, 'stage_from_url' ),
+				'meta'                => array(
+					'show_in_rest' => true,
+					'annotations'  => array(
+						'readonly'    => false,
+						'destructive' => false,
+					),
+					'mcp'          => array(
+						'public' => true,
+						'type'   => 'tool',
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -215,6 +258,133 @@ final class Package_Stager {
 		} finally {
 			wp_set_current_user( $prior );
 			Deploy_Lock::release(); }
+	}
+
+	/**
+	 * Stage a private client file without requiring the MCP client to send raw HTTP.
+	 * The server fetches only from a narrowly allowed HTTPS handoff origin, pins
+	 * the exact package checksum and uses the same private one-use staging path.
+	 * Download URLs never appear in the returned preview or audit payload.
+	 *
+	 * @param array $input Source URL, SHA-256 and target Studio version.
+	 * @return array|\WP_Error
+	 */
+	public static function stage_from_url( $input ) {
+		if ( ! \TFV\Studio\Network\Plugin_Installer::permitted() ) {
+			return new \WP_Error( 'tfv_stage_denied', 'Network Owner required.', array( 'status' => 403 ) );
+		}
+		if ( ! is_array( $input ) || ! isset( $input['download_url'], $input['sha256'], $input['expected_version'] )
+			|| ! is_string( $input['download_url'] ) || strlen( $input['download_url'] ) > 2048
+			|| ! is_string( $input['sha256'] ) || ! preg_match( '/\\A[a-f0-9]{64}\\z/iD', $input['sha256'] )
+			|| ! is_string( $input['expected_version'] ) ) {
+			return new \WP_Error( 'tfv_stage_source_input', 'HTTPS source, SHA-256 and version required.', array( 'status' => 400 ) );
+		}
+		if ( isset( $input['archive_member'] ) && 'tfv-dynamic-studio.zip' !== $input['archive_member'] ) {
+			return new \WP_Error( 'tfv_stage_source_member', 'Only the Studio ZIP from a GitHub Actions artifact is accepted.', array( 'status' => 400 ) );
+		}
+		$parts = wp_parse_url( $input['download_url'] );
+		$host  = is_array( $parts ) && isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
+		if ( ! is_array( $parts ) || ! isset( $parts['scheme'] ) || 'https' !== strtolower( $parts['scheme'] )
+			|| isset( $parts['user'] ) || isset( $parts['pass'] ) || isset( $parts['port'] ) || isset( $parts['fragment'] )
+			|| ! preg_match( '/(?:^|\\.)oaiusercontent\\.com\\z/D', $host ) ) {
+			return new \WP_Error( 'tfv_stage_source_host', 'Only signed HTTPS file handoffs from oaiusercontent.com are accepted.', array( 'status' => 400 ) );
+		}
+		if ( ! function_exists( 'wp_tempnam' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		$tmp = wp_tempnam( 'tfv-native-source.zip' );
+		if ( ! $tmp ) {
+			return new \WP_Error( 'tfv_stage_source_temp', 'Cannot allocate transfer file.', array( 'status' => 500 ) );
+		}
+		$response = wp_safe_remote_get(
+			$input['download_url'],
+			array(
+				'timeout'             => 60,
+				'redirection'         => 0,
+				'stream'              => true,
+				'filename'            => $tmp,
+				'limit_response_size' => \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES + 1,
+				'reject_unsafe_urls'  => true,
+			)
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response )
+			|| ! is_file( $tmp ) || filesize( $tmp ) < 100
+			|| filesize( $tmp ) > \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES ) {
+			wp_delete_file( $tmp );
+			return new \WP_Error( 'tfv_stage_source_hash', 'HTTPS transfer failed, exceeds size limit, or has a SHA-256 mismatch.', array( 'status' => 400 ) );
+		}
+		if ( isset( $input['archive_member'] ) ) {
+			if ( ! class_exists( '\ZipArchive' ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_zip', 'ZIP extension required.', array( 'status' => 500 ) );
+			}
+			$artifact = new \ZipArchive();
+			if ( true !== $artifact->open( $tmp ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_zip', 'Invalid GitHub Actions archive.', array( 'status' => 400 ) );
+			}
+			$member = $artifact->statName( 'tfv-dynamic-studio.zip' );
+			$valid  = $artifact->count() <= 3 && is_array( $member )
+				&& isset( $member['size'] ) && $member['size'] >= 100
+				&& $member['size'] <= \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES;
+			$inner  = $valid ? $artifact->getFromName( 'tfv-dynamic-studio.zip' ) : false;
+			$artifact->close();
+			if ( ! is_string( $inner ) || ! hash_equals( strtolower( $input['sha256'] ), hash( 'sha256', $inner ) ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_hash', 'Inner Studio ZIP SHA-256 mismatch or invalid archive.', array( 'status' => 400 ) );
+			}
+			$new_tmp = wp_tempnam( 'tfv-native-inner.zip' );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Verified isolated package handoff in private temporary storage.
+			$written = $new_tmp ? file_put_contents( $new_tmp, $inner, LOCK_EX ) : false;
+			unset( $inner );
+			wp_delete_file( $tmp );
+			if ( ! $new_tmp || false === $written || (int) $member['size'] !== $written ) {
+				if ( $new_tmp ) {
+					wp_delete_file( $new_tmp );
+				}
+				return new \WP_Error( 'tfv_stage_artifact_write', 'Cannot stage the verified inner ZIP.', array( 'status' => 500 ) );
+			}
+			$tmp = $new_tmp;
+		}
+		if ( ! hash_equals( strtolower( $input['sha256'] ), hash_file( 'sha256', $tmp ) ) ) {
+			wp_delete_file( $tmp );
+			return new \WP_Error( 'tfv_stage_source_hash', 'ZIP SHA-256 mismatch after transfer.', array( 'status' => 400 ) );
+		}
+		// Issue a normal actor-bound ticket only after download and checksum verification.
+		$ticket = self::issue(
+			array(
+				'sha256'           => $input['sha256'],
+				'expected_version' => $input['expected_version'],
+			)
+		);
+		if ( is_wp_error( $ticket ) ) {
+			wp_delete_file( $tmp );
+			return $ticket;
+		}
+		$path       = wp_parse_url( $ticket['upload_url'], PHP_URL_PATH );
+		$query      = wp_parse_url( $ticket['upload_url'], PHP_URL_QUERY );
+		$matches    = array();
+		$parameters = array();
+		if ( ! is_string( $path ) || ! preg_match( '#/upload/([a-f0-9]{32})$#D', $path, $matches ) || ! is_string( $query ) ) {
+			wp_delete_file( $tmp );
+			return new \WP_Error( 'tfv_stage_source_ticket', 'Package ticket could not be resolved.', array( 'status' => 500 ) );
+		}
+		parse_str( $query, $parameters );
+		if ( empty( $parameters['key'] ) ) {
+			wp_delete_file( $tmp );
+			return new \WP_Error( 'tfv_stage_source_ticket', 'Package ticket key missing.', array( 'status' => 500 ) );
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Exact private temporary ZIP, not a URL.
+		$body = file_get_contents( $tmp );
+		wp_delete_file( $tmp );
+		if ( ! is_string( $body ) ) {
+			return new \WP_Error( 'tfv_stage_source_read', 'Verified ZIP could not be read.', array( 'status' => 500 ) );
+		}
+		$request = new \WP_REST_Request( 'POST' );
+		$request->set_url_params( array( 'id' => $matches[1] ) );
+		$request->set_query_params( array( 'key' => $parameters['key'] ) );
+		$request->set_body( $body );
+		return self::receive( $request );
 	}
 
 	/**
