@@ -34,6 +34,18 @@ $unauth=$server->handle_message(array('jsonrpc'=>'2.0','id'=>2,'method'=>'tools/
 $slug='native-qa-'.strtolower(wp_generate_password(6,false));$created=calltool('tfv_network_create_site',array('site_id'=>1,'slug'=>$slug,'title'=>'Native isolation QA'));$data=payload($created);$sid=(int)($data['site_id']??0);ok($sid>1,'Real network site created through MCP',$created);
 if(!$sid){file_put_contents(getenv('TFV_NATIVE_REPORT')?:'/tmp/native-report.json',json_encode($checks));exit(1);}
 ok(Policy::site_allowed($sid),'New site automatically inherits owner policy');
+
+switch_to_blog($sid);
+update_option('WPLANG','de_DE');
+$standaloneFixture=wp_insert_post(array('post_type'=>'page','post_title'=>'Standalone audit fixture','post_status'=>'publish','post_content'=>'<!-- wp:paragraph --><p>Standalone page.</p><!-- /wp:paragraph -->'));
+restore_current_blog();
+$publishedInventory=\TFV\Studio\Network\Section_Verification::published_page_inventory($sid,1);
+ok(is_array($publishedInventory)&&$publishedInventory['total']>=1&&$publishedInventory['page']===1&&!empty($publishedInventory['pages']),'Standalone network site has bounded published-page inventory',$publishedInventory);
+$siteContext=payload(calltool('wp_ability_tfv_studio_get_site_context',array('site_id'=>$sid)));
+ok(($siteContext['language']??'')==='de_DE','Native Studio context reports the target blog locale',$siteContext['language']??null);
+$siteDelivery=payload(calltool('wp_ability_tfv_studio_get_delivery_report',array('site_id'=>$sid,'limit'=>5)));
+ok(($siteDelivery['site']['language']??'')==='de_DE','Delivery guide uses target blog locale',$siteDelivery['site']['language']??null);
+
 $siteAbility=calltool('wp_ability_tfv_network_get_site',array('site_id'=>$sid));ok(!isset($siteAbility['error'])&&empty($siteAbility['result']['isError']),'Site-bound WordPress Ability receives declared site_id',$siteAbility);
 switch_to_blog($sid);ok(TFV\Studio\Native\Engine::enabled()&&TFV\Studio\MCP\Bridge::available(),'Subsites report the shared native connection without a local server');restore_current_blog();
 $marker='Native isolated page '.wp_generate_password(8,false);
