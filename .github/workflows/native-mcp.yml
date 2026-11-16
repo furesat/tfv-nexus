@@ -9,6 +9,8 @@ on:
       - 'packages/studio/tests/native/**'
       - 'packages/studio/tests/php/**'
       - '.github/workflows/native-mcp.yml'
+      - '.github/workflows/deploy-studio-release.yml'
+      - '.github/scripts/**'
 permissions:
   contents: read
 concurrency:
@@ -19,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test release-client trust boundaries (offline)
+        run: python3 -m unittest discover -s .github/scripts -p 'test_deploy_studio_release.py'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
