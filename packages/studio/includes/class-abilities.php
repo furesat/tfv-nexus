@@ -1712,7 +1712,7 @@ final class Abilities {
 						'blockName'   => 'tfv/hero',
 						'attrs'       => array(),
 						'innerBlocks' => array(),
-						'innerHTML'  => '',
+						'innerHTML'   => '',
 					)
 				);
 			} else {
@@ -1723,8 +1723,8 @@ final class Abilities {
 			}
 		}
 
-		$warnings       = Template_Review::warnings( $template_blocks, $blocks );
-		$review_required = ! empty( $warnings );
+		$warnings          = Template_Review::warnings( $template_blocks, $blocks );
+		$review_required   = ! empty( $warnings );
 		$publish_requested = isset( $input['status'] ) && 'publish' === $input['status'];
 		// Only the verified owner/editor can publish inherited samples manually.
 		$status = $publish_requested && ! $review_required && current_user_can( 'publish_pages' ) ? 'publish' : 'draft';
@@ -1743,6 +1743,7 @@ final class Abilities {
 			return $id;
 		}
 		$result = self::page_result( get_post( $id ), 'Page created: ' . sanitize_text_field( $input['title'] ) . ' (' . $status . ')' );
+
 		$result['review_required']         = $review_required;
 		$result['sample_content_warnings'] = $warnings;
 		$result['publish_blocked']         = $publish_requested && $review_required;
