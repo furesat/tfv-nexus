@@ -553,7 +553,7 @@ foreach ( $saved as $option => $value ) {
 	T::same( false, $gf_switches['guarded-files'], 'Guarded Files is off by default' );
 	T::ok( ! \TFV\Studio\Modules::active( 'guarded-files' ), 'and not active' );
 	T::ok( ! class_exists( 'TFV_Guarded_Files', false ) || defined( 'TFV_GUARDED_FILES_STANDALONE_TEST' ), 'its code is not loaded while off' );
-	T::same( md5_file( TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-guarded-files.php' ), md5_file( dirname( TFV_STUDIO_DIR, 2 ) . '/plugins/tfv-guarded-files/includes/class-tfv-guarded-files.php' ), 'the module code is identical to the reviewed plugin' );
+	T::same( md5_file( TFV_STUDIO_DIR . 'includes/guarded-files/class-tfv-guarded-files.php' ), md5_file( dirname( __DIR__, 4 ) . '/plugins/tfv-guarded-files/includes/class-tfv-guarded-files.php' ), 'the module code is identical to the reviewed plugin source' );
 	// Network policy keeps the stored order, so Easy MCP AI's save check passes.
 	$stored = array( 'other/plugin-a', 'tfv-studio/get-status', 'other/plugin-b', 'tfv-studio/list-patterns' );
 	T::same( $stored, \TFV\Studio\MCP\Bridge::merge_policy( $stored, array( 'tfv-studio/list-patterns', 'tfv-studio/get-status' ) ), 'an unchanged list comes back exactly as stored' );
