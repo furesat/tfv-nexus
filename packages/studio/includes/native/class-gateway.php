@@ -56,7 +56,7 @@ final class Gateway {
 		// site_id is the gateway selector, but some registered Abilities also
 		// require it as their own input. Preserve it only when the tool's
 		// original input schema explicitly declares that property.
-		$tool_schema = method_exists( $tool, 'get_input_schema' ) ? (array) $tool->get_input_schema() : array();
+		$tool_schema     = method_exists( $tool, 'get_input_schema' ) ? (array) $tool->get_input_schema() : array();
 		$tool_properties = isset( $tool_schema['properties'] ) ? (array) $tool_schema['properties'] : array();
 		if ( ! array_key_exists( 'site_id', $tool_properties ) ) {
 			unset( $args['site_id'] );
