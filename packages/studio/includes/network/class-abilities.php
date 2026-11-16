@@ -162,7 +162,10 @@ final class Abilities {
 				'schema'      => self::input_schema(
 					array(
 						'site_id' => $site,
-						'page'    => array( 'type' => 'integer', 'minimum' => 1 ),
+						'page'    => array(
+							'type'    => 'integer',
+							'minimum' => 1,
+						),
 					),
 					array( 'site_id' )
 				),
