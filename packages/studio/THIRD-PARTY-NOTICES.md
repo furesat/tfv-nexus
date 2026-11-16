@@ -23,3 +23,24 @@ TFV Dynamic Studio is licensed GPL-2.0-or-later. It contains code from the proje
 ## Ideas, no code
 
 - **WordPress AI plugin** (GPL-2.0-or-later, https://github.com/WordPress/ai): its "Block Container Label Generation" experiment is the reason `name-sections` exists. No code was taken; TFV Dynamic Studio derives the label from the section's own heading instead of an AI provider.
+
+
+## Native MCP Engine (2026-11-15)
+
+Easy MCP AI 2.4.1 by EasyMCPAI and contributors, GPL-2.0-or-later, from
+https://github.com/Codeinwp/easy-mcp-ai at 5ec3612afde0b6226348002faa99ce53996585e9.
+941 upstream runtime files were frozen, with original SHA-256 values recorded in
+`includes/native/vendor/UPSTREAM-PROVENANCE.json`. Copyright notices and the
+bundled WP-CLI MIT license are retained. A complete GPL text ships alongside.
+IBM Plex font files remain unchanged: Copyright 2017 IBM Corp., Reserved Font
+Name Plex, SIL OFL 1.1, reproduced in assets/build/fonts/OFL.txt.
+
+TFV modifications: independent namespace/constants/hooks/routes/storage, native
+network policy and site context gateway, central issuer tables and media sessions,
+scoped tool discovery, central approvals/audit, and independently guarded deployment.
+The standalone entrypoint, Composer vendor/Themeisle SDK and uninstall code are not
+bundled or booted. Vendor telemetry is disabled. Remote skill synchronisation is
+disabled. Upstream updates require manual review, adaptation and testing.
+All original integration implementations remain pinned in the derivative. External
+providers remain optional and require their own credentials; their live correctness
+is not claimed without integration-specific tests.

@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "HTTP OAuth challenge advertises resource discovery for easy-mcp-ai",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth issuer discovery",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth dynamic client registration",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth browser renders signed scoped consent",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth browser approval returns bound authorization code",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth PKCE exchange succeeds",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth token authenticates MCP",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth read scope cannot create content",
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "transport": "Legacy OAuth remains active alongside native OAuth; legacy refresh/revoke not modified"
+}

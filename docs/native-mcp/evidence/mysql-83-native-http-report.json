@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "HTTP OAuth resource discovery identifies an independent native issuer",
+      "passed": true
+    },
+    {
+      "name": "Parallel legacy root OAuth discovery remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "Native canonical discovery cannot select the legacy OAuth issuer",
+      "passed": true
+    },
+    {
+      "name": "HTTP invalid bearer is rejected",
+      "passed": true
+    },
+    {
+      "name": "HTTP MCP initialise authenticates",
+      "passed": true
+    },
+    {
+      "name": "HTTP MCP discovers network tools",
+      "passed": true
+    },
+    {
+      "name": "HTTP catalogue requires site selection",
+      "passed": true
+    },
+    {
+      "name": "HTTP calls cannot omit site_id",
+      "passed": true
+    },
+    {
+      "name": "HTTP MCP creates selected-site draft",
+      "passed": true
+    },
+    {
+      "name": "HTTP selected site returns its own content",
+      "passed": true
+    },
+    {
+      "name": "HTTP main site remains isolated from selected-site content",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "transport": "Real HTTP to disposable WordPress MySQL Multisite"
+}

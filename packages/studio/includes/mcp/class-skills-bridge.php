@@ -34,6 +34,7 @@ final class Skills_Bridge {
 	 * Register the filter.
 	 */
 	public static function init() {
+		add_filter( 'tfv_native_mcp_skills_directory', array( __CLASS__, 'directory' ), 20 );
 		add_filter( 'easy_mcp_ai_skills_directory', array( __CLASS__, 'directory' ), 20 );
 	}
 

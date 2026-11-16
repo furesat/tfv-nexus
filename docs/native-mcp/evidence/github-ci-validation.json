@@ -1,0 +1,36 @@
+{
+  "run_id": 43845193838,
+  "url": "https://github.com/furesat/tfv-nexus/actions/runs/43845193838",
+  "source_commit": "42b90f6c7b7c923ce0abd4399640aa42b84418c5",
+  "conclusion": "success",
+  "wordpress": "6.9.8",
+  "database": "MySQL 8.0",
+  "jobs": {
+    "package": "success",
+    "multisite 7.4": "success",
+    "multisite 8.3": "success",
+    "multisite 8.4": "success",
+    "multisite 8.5": "success"
+  },
+  "each_php": {
+    "native_checks": 88,
+    "studio_assertions": 2050,
+    "installer_checks": 18
+  },
+  "php_83_http": {
+    "mcp": 11,
+    "studio_mcp": 30,
+    "native_oauth": 11,
+    "legacy_oauth": 8,
+    "legacy_token_retained_after_native_revocation": true,
+    "editor_scenarios": 20,
+    "editor_blocks": 147,
+    "control_center_desktop_mobile": true,
+    "mobile_viewport_overflow": false
+  },
+  "limitations": [
+    "HTTP loopback, not production HTTPS/proxy",
+    "Installer HTTP transfer intercepted; real MySQL/ZIP/filesystem/upgrader and separate bootstrap",
+    "Optional integration credentials not tested"
+  ]
+}

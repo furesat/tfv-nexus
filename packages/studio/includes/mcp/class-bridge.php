@@ -165,7 +165,7 @@ final class Bridge {
 	 * @return bool
 	 */
 	public static function available() {
-		return defined( 'EASY_MCP_AI_VERSION' );
+		return defined( 'EASY_MCP_AI_VERSION' ) || \TFV\Studio\Native\Engine::enabled();
 	}
 
 	/**
@@ -174,11 +174,13 @@ final class Bridge {
 	 * @return array
 	 */
 	public static function status() {
-		$version = self::available() ? (string) EASY_MCP_AI_VERSION : null;
+		$version = defined( 'EASY_MCP_AI_VERSION' ) ? (string) EASY_MCP_AI_VERSION : ( \TFV\Studio\Native\Engine::enabled() ? \TFV\Studio\Native\Engine::VERSION : null );
 		$enabled = self::enabled();
 		$ours    = array_values( array_filter( $enabled, array( __CLASS__, 'is_managed_name' ) ) );
 		return array(
-			'easy_mcp_ai'       => $version,
+			'easy_mcp_ai'       => defined( 'EASY_MCP_AI_VERSION' ) ? (string) EASY_MCP_AI_VERSION : null,
+			'native_mcp'        => \TFV\Studio\Native\Engine::enabled() ? \TFV\Studio\Native\Engine::VERSION : null,
+			'engine_available'  => self::available(),
 			'compatible'        => null !== $version && version_compare( $version, self::MIN_VERSION, '>=' ),
 			'abilities_api'     => function_exists( 'wp_get_abilities' ),
 			'profile'           => self::profile(),

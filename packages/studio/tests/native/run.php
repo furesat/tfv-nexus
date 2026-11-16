@@ -1,0 +1,125 @@
+<?php
+// Disposable real WordPress only. WP_ROOT=/path php tests/native/run.php
+$root=getenv('WP_ROOT');if(!$root||!is_file($root.'/wp-load.php')){fwrite(STDERR,"WP_ROOT required\n");exit(2);}
+$_SERVER['HTTP_HOST']='localhost:18992';$_SERVER['REQUEST_URI']='/';$_SERVER['REMOTE_ADDR']='127.0.0.1';$_SERVER['REQUEST_METHOD']='POST';
+require $root.'/wp-load.php';
+if(!in_array(wp_get_environment_type(),array('local','development','staging'),true)){fwrite(STDERR,"Disposable staging/development only.\n");exit(2);}
+delete_transient('tfv_native_mcp_dcr_rl_'.md5($_SERVER['REMOTE_ADDR']));delete_transient('tfv_native_mcp_dcr_rl_global');
+foreach(array('token','revoke') as $fixtureLimiter){delete_transient('tfv_native_mcp_'.$fixtureLimiter.'_rl_'.md5($_SERVER['REMOTE_ADDR']));delete_transient('tfv_native_mcp_'.$fixtureLimiter.'_rl_global');}
+use TFV\Studio\Native\Policy;
+use TFV\Studio\Native\Gateway;
+use TFV\Studio\Native\Engine;
+use TFV_Native_MCP\OAuth\Authorization_Endpoint;
+$checks=array();function ok($condition,$name,$detail=null){global $checks;$checks[]=array('name'=>$name,'passed'=>(bool)$condition);echo ($condition?'PASS ':'FAIL ').$name.($condition?'':' '.json_encode($detail))."\n";}
+wp_set_current_user(1);Engine::schema();
+$grant=array('enabled'=>true,'mode'=>'owner-autopilot','sites'=>'*','denied_tools'=>array(),'denied_categories'=>array(),'operations'=>array('read','write'));
+update_site_option(Policy::OPTION,array(1=>$grant));
+$reg=new TFV_Native_MCP\Tools\Tool_Registry();$reg->auto_discover();Engine::register_tools($reg);(new TFV_Native_MCP\Tools\Dynamic_Tool_Registrar())->register_to($reg);
+$resources=new TFV_Native_MCP\Resources\Resource_Registry();$resources->auto_discover();
+$tm=new TFV_Native_MCP\Auth\Token_Manager();$token=$tm->create_token('Native integration',1,array('*'));$tid=$token['id'];
+$server=new TFV_Native_MCP\MCP\Server($reg,$resources,$tm);$server->set_request_identity('legacy',1);
+function rpc($method,$params=array(),$allowed=null){global $server,$tid;return $server->handle_message(array('jsonrpc'=>'2.0','id'=>1,'method'=>$method,'params'=>$params),$tid,$allowed);}
+function calltool($name,$args=array(),$allowed=null){return rpc('tools/call',array('name'=>$name,'arguments'=>$args),$allowed);}
+function payload($result){$r=$result['result']??array();if(isset($r['structuredContent']))return $r['structuredContent'];foreach($r['content']??array() as $c){if(($c['type']??'')==='text')return json_decode($c['text'],true);}return $r;}
+$init=rpc('initialize',array('protocolVersion'=>'2025-03-26','capabilities'=>new stdClass(),'clientInfo'=>array('name'=>'native-qa','version'=>'1')));ok(isset($init['result']),'MCP initialise',$init);
+$defs=$reg->get_all_definitions();ok(count($defs)>100,'Full tool catalogue materialises',count($defs));$missing=array();foreach($defs as $def){if(!in_array('site_id',$def['inputSchema']['required']??array(),true))$missing[]=$def['name'];}ok(!$missing,'Every tool schema requires site_id',$missing);
+$status=calltool('tfv_network_status',array('site_id'=>1));ok(!isset($status['error'])&&is_array(get_site_option('tfv_nexus_native_probe')),'Authenticated native status records cutover probe');
+$list=calltool('tfv_network_sites',array('site_id'=>1));ok(!isset($list['error']),'List authorised network sites',$list);
+$missing=calltool('wp_list_pages',array());ok(isset($missing['error']),'Missing site_id rejected',$missing);
+$bad=calltool('wp_list_pages',array('site_id'=>'1'));ok(isset($bad['error']),'String site_id rejected');
+$unauth=$server->handle_message(array('jsonrpc'=>'2.0','id'=>2,'method'=>'tools/call','params'=>array('name'=>'tfv_network_sites','arguments'=>array('site_id'=>1))),null);ok(isset($unauth['error']),'Unauthenticated call rejected');
+$slug='native-qa-'.strtolower(wp_generate_password(6,false));$created=calltool('tfv_network_create_site',array('site_id'=>1,'slug'=>$slug,'title'=>'Native isolation QA'));$data=payload($created);$sid=(int)($data['site_id']??0);ok($sid>1,'Real network site created through MCP',$created);
+if(!$sid){file_put_contents(getenv('TFV_NATIVE_REPORT')?:'/tmp/native-report.json',json_encode($checks));exit(1);}
+ok(Policy::site_allowed($sid),'New site automatically inherits owner policy');
+$siteAbility=calltool('wp_ability_tfv_network_get_site',array('site_id'=>$sid));ok(!isset($siteAbility['error'])&&empty($siteAbility['result']['isError']),'Site-bound WordPress Ability receives declared site_id',$siteAbility);
+switch_to_blog($sid);ok(TFV\Studio\Native\Engine::enabled()&&TFV\Studio\MCP\Bridge::available(),'Subsites report the shared native connection without a local server');restore_current_blog();
+$marker='Native isolated page '.wp_generate_password(8,false);
+$origin=get_current_blog_id();
+$page=calltool('wp_create_page',array('site_id'=>$sid,'title'=>$marker,'content'=>'<!-- wp:paragraph --><p>Only in selected site.</p><!-- /wp:paragraph -->','status'=>'draft'));$p=payload($page);$postid=(int)($p['id']??0);ok($postid>0,'Create Gutenberg page on selected site',$page);ok(get_current_blog_id()===$origin,'Site restored after write');
+switch_to_blog($sid);$local=get_post($postid);restore_current_blog();ok($local&&$local->post_title===$marker,'Selected site holds the page');switch_to_blog($sid);$editability=TFV\Studio\Editability::audit(array('post_id'=>$postid));restore_current_blog();ok(is_array($editability)&&$editability['score']===100,'Native Gutenberg fixture preserves editability score 100',$editability);$main=get_post($postid);ok(!$main||$main->post_title!==$marker,'Main site was not written');
+global $wpdb;$mainAudit=$wpdb->get_blog_prefix(1).'tfv_native_mcp_audit_log';$siteAudit=$wpdb->get_blog_prefix($sid).'tfv_native_mcp_audit_log';
+$foreign=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $mainAudit WHERE arguments LIKE %s",'%'.$wpdb->esc_like($marker).'%'));
+$localAudit=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $siteAudit WHERE arguments LIKE %s",'%'.$wpdb->esc_like($marker).'%'));
+ok($foreign===0&&$localAudit>0,'Content-bearing audit records remain isolated in the selected site');
+$modern=$server->handle_modern_message(array('jsonrpc'=>'2.0','id'=>900,'method'=>'tasks/get','params'=>array('taskId'=>'other-site')), $tid);ok(isset($modern['error']),'Unverified async task interface is held closed');
+$scoped=calltool('wp_create_page',array('site_id'=>$sid,'title'=>'Forbidden scope','content'=>'','status'=>'draft'),array('wp_list_pages'));ok(isset($scoped['error']),'Read token cannot write despite Owner Autopilot',$scoped);
+$badSite=calltool('wp_list_pages',array('site_id'=>999999));ok(isset($badSite['error']),'Unknown site rejected');
+$exception=Gateway::run(1,array('name'=>'wp_list_pages','arguments'=>array('site_id'=>$sid)),$reg->get_tool('wp_list_pages'),function()use($sid){switch_to_blog(1);throw new Exception('fixture');});ok(isset($exception['error'])&&get_current_blog_id()===$origin,'Exception and nested switch restore original site');
+$nested=Gateway::run(1,array('name'=>'wp_list_pages','arguments'=>array('site_id'=>$sid)),$reg->get_tool('wp_list_pages'),function()use($reg){return Gateway::run(1,array('name'=>'wp_list_pages','arguments'=>array('site_id'=>1)),$reg->get_tool('wp_list_pages'),function(){throw new Exception('must never run');});});ok(isset($nested['error'])&&get_current_blog_id()===1,'Nested cross-site call rejected');
+$overRestored=false;Gateway::run(1,array('name'=>'wp_list_pages','arguments'=>array('site_id'=>$sid)),$reg->get_tool('wp_list_pages'),function()use($reg,$sid,&$overRestored){Gateway::run(2,array('name'=>'wp_list_pages','arguments'=>array('site_id'=>$sid)),$reg->get_tool('wp_list_pages'),function(){restore_current_blog();restore_current_blog();return array('result'=>array());});$overRestored=get_current_blog_id()===$sid;return array('result'=>array());});ok($overRestored&&get_current_blog_id()===1,'Misbehaving nested handler cannot corrupt caller blog context');
+$uid=wp_insert_user(array('user_login'=>'native_delegate_'.strtolower(wp_generate_password(6,false)),'user_pass'=>wp_generate_password(32),'user_email'=>wp_generate_password(8,false).'@example.test'));add_user_to_blog($sid,$uid,'administrator');$grants=array(1=>$grant,$uid=>array_merge($grant,array('mode'=>'delegated','sites'=>array($sid))));update_site_option(Policy::OPTION,$grants);wp_set_current_user($uid);
+ok(!Policy::site_allowed(1)&&Policy::site_allowed($sid),'Ordinary admin only sees member/granted sites');$delegated=Policy::authorize(1,'wp_list_pages',array(),$reg->get_tool('wp_list_pages'));ok(is_wp_error($delegated),'Ordinary admin cannot access main site');$network=Policy::authorize($sid,'tfv_network_create_site',array('slug'=>'no','title'=>'No'),$reg->get_tool('tfv_network_create_site'));ok(is_wp_error($network),'Ordinary admin cannot create network site');wp_set_current_user(1);
+$grants[1]['denied_tools']=array('wp_list_pages');update_site_option(Policy::OPTION,$grants);$off=calltool('wp_list_pages',array('site_id'=>$sid));ok(isset($off['error']),'Central tool off switch enforced');$grants[1]=$grant;update_site_option(Policy::OPTION,$grants);
+$rest=calltool('wp_rest_write',array('site_id'=>1,'route'=>'/tfv-nexus-deploy/v1/install-plugin','body'=>array()));ok(isset($rest['error']),'Generic REST cannot bypass deployment gate');
+$critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(is_wp_error($critical)&&$critical->get_error_code()==='tfv_native_human_approval','Destructive operation requires independent human approval');ok(!TFV\Studio\Native\Control_Center::browser_owner(),'OAuth/CLI cannot approve its own request');
+ok(TFV\Studio\Native\Deploy_Lock::acquire(),'Atomic deployment lock acquired');ok(!TFV\Studio\Native\Deploy_Lock::acquire(),'Concurrent deployment lock refused');TFV\Studio\Native\Deploy_Lock::release();
+$discovery=rest_do_request(new WP_REST_Request('GET','/tfv-nexus-mcp/v1/discovery/oauth-protected-resource'));ok($discovery->get_status()===200,'Real REST OAuth discovery',$discovery->get_data());
+$register=new WP_REST_Request('POST','/tfv-nexus-mcp/v1/oauth/register');$register->set_header('content-type','application/json');$register->set_body(wp_json_encode(array('client_name'=>'Native integration QA','redirect_uris'=>array('http://127.0.0.1:54321/callback'),'token_endpoint_auth_method'=>'none','grant_types'=>array('authorization_code','refresh_token','urn:ietf:params:oauth:grant-type:device_code'),'response_types'=>array('code'))));$response=rest_do_request($register);$client=$response->get_data();ok($response->get_status()===201&&!empty($client['client_id']),'OAuth dynamic client registration',$client);
+if(!empty($client['client_id'])){
+ $verifier=str_repeat('a',64);$challenge=rtrim(strtr(base64_encode(hash('sha256',$verifier,true)),'+/','-_'),'=');
+ $scope='mcp:network:read mcp:posts:read mcp:posts:write';
+ $params=array('response_type'=>'code','client_id'=>$client['client_id'],'redirect_uri'=>'http://127.0.0.1:54321/callback','code_challenge'=>$challenge,'code_challenge_method'=>'S256','scope'=>$scope,'state'=>'fixture-state','resource'=>rest_url('tfv-nexus-mcp/v1/mcp'));
+ $auth=new Authorization_Endpoint();$get=new WP_REST_Request('GET');$get->set_query_params($params);$screen=$auth->handle_get($get);ok($screen instanceof WP_REST_Response&&$screen->get_status()===200,'OAuth consent renders',$screen instanceof WP_REST_Response?$screen->get_data():$screen);
+ $post=new WP_REST_Request('POST');$post->set_body_params(array_merge($params,array('_wpnonce'=>wp_create_nonce(Authorization_Endpoint::consent_nonce_action($client['client_id'],'site')),'scope_sig'=>Authorization_Endpoint::sign_scope($client['client_id'],$scope),'consent_action'=>'approve','access_level'=>'custom','scopes'=>explode(' ',$scope))));$accepted=$auth->handle_post($post);$headers=$accepted instanceof WP_REST_Response?$accepted->get_headers():array();parse_str(parse_url($headers['Location']??'',PHP_URL_QUERY)??'',$q);ok(!empty($q['code'])&&($q['state']??'')==='fixture-state','OAuth exact scoped consent issues authorization code',$accepted instanceof WP_REST_Response?$accepted->get_data():$accepted);
+ if(!empty($q['code'])){
+  $exchange=new WP_REST_Request('POST','/tfv-nexus-mcp/v1/oauth/token');$exchange->set_body_params(array('grant_type'=>'authorization_code','client_id'=>$client['client_id'],'redirect_uri'=>$params['redirect_uri'],'code'=>$q['code'],'code_verifier'=>$verifier,'resource'=>$params['resource']));$issued=rest_do_request($exchange);$tokens=$issued->get_data();ok(!empty($tokens['access_token']),'OAuth PKCE code exchange',$tokens);
+  if(!empty($tokens['access_token'])){
+   $validator=new TFV_Native_MCP\OAuth\OAuth_Token_Validator(new TFV_Native_MCP\OAuth\OAuth_Token_Manager());$req=new WP_REST_Request('POST');$req->set_header('authorization','Bearer '.$tokens['access_token']);$identity=$validator->authenticate($req);ok(!is_wp_error($identity)&&in_array('wp_list_pages',$identity['allowed_tools'],true),'OAuth scope validates');
+   require __DIR__.'/oauth-lifecycle.php';
+   $replay=rest_do_request($exchange);ok($replay->get_status()>=400,'OAuth authorization code cannot be replayed');
+  }
+ }
+}
+if(!empty($client['client_id'])){require __DIR__.'/oauth-device.php';}
+// Actual REST transport, using a real stored token and its scope checks.
+$transport=new TFV_Native_MCP\MCP\Transport($server,$tm);
+$request=new WP_REST_Request('POST','/tfv-nexus-mcp/v1/mcp');$request->set_header('content-type','application/json');$request->set_header('accept','application/json');$request->set_header('authorization','Bearer '.$token['raw_token']);$request->set_body(wp_json_encode(array('jsonrpc'=>'2.0','id'=>111,'method'=>'initialize','params'=>array('protocolVersion'=>'2025-03-26','capabilities'=>new stdClass(),'clientInfo'=>array('name'=>'native-wire-qa','version'=>'1')))));
+$wire=$transport->handle_post($request);ok($wire instanceof WP_REST_Response&&$wire->get_status()===200,'Real REST transport authenticates stored native token',$wire instanceof WP_REST_Response?$wire->get_data():$wire);
+$badRequest=clone $request;$badRequest->set_header('authorization','Bearer invalid');$wireBad=$transport->handle_post($badRequest);ok($wireBad instanceof WP_REST_Response&&$wireBad->get_status()===401,'Real REST transport rejects invalid bearer');wp_set_current_user(1);$server->set_request_identity('legacy',1);
+// A nonmember of main can discover tools usable on their authorised subsite.
+wp_set_current_user($uid);$server->set_request_identity('legacy',$uid);$visible=TFV_Native_MCP\MCP\Server::available_tools($reg);ok(in_array('wp_create_page',array_column($visible,'name'),true),'Delegated subsite admin discovers tools without main-site membership');wp_set_current_user(1);$server->set_request_identity('legacy',1);
+$perSite=get_site_option(Policy::OPTION);$perSite[1]['site_rules']=array($sid=>array('operations'=>array('read'),'denied_tools'=>array(),'denied_categories'=>array()));update_site_option(Policy::OPTION,$perSite);
+$siteWrite=calltool('wp_create_page',array('site_id'=>$sid,'title'=>'Denied by site policy','status'=>'draft'));ok(isset($siteWrite['error']),'Per-site read policy overrides global Owner Autopilot writes');
+$siteRead=calltool('wp_list_pages',array('site_id'=>$sid));ok(!isset($siteRead['error'])&&empty($siteRead['result']['isError']),'Per-site read policy still permits reads');
+$perSite[1]=$grant;update_site_option(Policy::OPTION,$perSite);
+wp_set_current_user($uid);ok(TFV_Native_MCP\Auth\Connect_Policy::current_user_can_connect('oauth'),'Enrolled subsite admin can authorise central OAuth without root membership');wp_set_current_user(1);
+// Browser approval is bound to exact arguments and is consumed once.
+$approvalArgs=array('id'=>$postid);$approval=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));
+$hash=Policy::request_hash($sid,'wp_delete_page',$approvalArgs);
+$_COOKIE[LOGGED_IN_COOKIE]=wp_generate_auth_cookie(1,time()+600,'logged_in');
+ok(TFV\Studio\Native\Control_Center::browser_owner(),'Real signed browser cookie is required for approval');
+ok(Policy::approve($hash),'Owner approves exact queued request');
+$changed=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid+1),$reg->get_tool('wp_delete_page'));ok(is_wp_error($changed),'Approval cannot authorise a different object');
+$approved=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));ok(true===$approved,'Exact approval is consumed atomically');
+$again=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));ok(is_wp_error($again),'Approval replay is refused');unset($_COOKIE[LOGGED_IN_COOKIE]);
+// Both direct bytes and two-step binary uploads stay in the selected site.
+$bytes=file_get_contents(TFV_STUDIO_DIR.'assets/demo/inselbucht.jpg');
+$uploaded=calltool('wp_upload_media',array('site_id'=>$sid,'filename'=>'native-qa.jpg','content_base64'=>base64_encode($bytes),'title'=>'Native upload QA','alt_text'=>'Disposable landscape'));$image=payload($uploaded);ok(!empty($image['id']),'Real media upload creates attachment in selected site',$uploaded);
+$link=calltool('wp_upload_media',array('site_id'=>$sid,'filename'=>'native-binary.jpg','size'=>strlen($bytes),'sha256'=>hash('sha256',$bytes)));$linkData=payload($link);ok(!empty($linkData['upload_id'])&&!empty($linkData['upload_url']),'Binary upload link uses central endpoint',$link);
+if(!empty($linkData['upload_id'])){
+ parse_str(parse_url($linkData['upload_url'],PHP_URL_QUERY)??'',$uploadQuery);$receiver=new TFV_Native_MCP\Media_Upload\Upload_Route();$received=$receiver->receive($linkData['upload_id'],$uploadQuery['key']??'', $bytes,'image/jpeg');ok($received[0]===200,'Central binary receiver verifies and stores exact bytes',$received);
+ $wrongSite=calltool('wp_upload_media',array('site_id'=>1,'filename'=>'native-binary.jpg','upload_id'=>$linkData['upload_id']));ok(isset($wrongSite['error'])||!empty($wrongSite['result']['isError']),'Upload session cannot be finalised on another site');
+ $finished=calltool('wp_upload_media',array('site_id'=>$sid,'filename'=>'native-binary.jpg','upload_id'=>$linkData['upload_id']));$finalImage=payload($finished);ok(!empty($finalImage['id']),'Binary upload finalises on original selected site',$finished);
+}
+$ability=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));$abilityData=payload($ability);ok(!empty($abilityData['studio']),'Studio WordPress Ability executes through native MCP',$ability);
+$themeList=calltool('wp_list_themes',array('site_id'=>$sid));ok(!isset($themeList['error'])&&empty($themeList['result']['isError']),'Native theme catalogue executes',$themeList);
+$pluginList=calltool('wp_list_plugins',array('site_id'=>$sid));ok(!isset($pluginList['error'])&&empty($pluginList['result']['isError']),'Native plugin catalogue executes',$pluginList);
+$restContent=calltool('wp_rest_read',array('site_id'=>$sid,'route'=>'/wp/v2/pages'));ok(!isset($restContent['error'])&&empty($restContent['result']['isError']),'Allowlisted REST content read executes on selected site',$restContent);
+$cli=calltool('wp_cli_run',array('site_id'=>$sid,'command'=>'post list --post_type=page --format=json'));ok(!isset($cli['error'])&&empty($cli['result']['isError']),'Controlled read-only WP-CLI executes in Owner Autopilot',$cli);
+$cliBad=calltool('wp_cli_run',array('site_id'=>$sid,'command'=>'eval "echo 1;"'));$cliPayload=payload($cliBad);ok(isset($cliBad['error'])||!empty($cliBad['result']['isError'])||!empty($cliPayload['exit_code']),'Arbitrary CLI eval is rejected',$cliBad);
+// Independent legacy and native namespaces can coexist without sharing tokens.
+if(is_file(WP_PLUGIN_DIR.'/easy-mcp-ai/easy-mcp-ai.php')){
+ require_once WP_PLUGIN_DIR.'/easy-mcp-ai/easy-mcp-ai.php';Easy_MCP_AI\Activator::activate(false,false);
+ $legacyTm=new Easy_MCP_AI\Auth\Token_Manager();$legacyToken=$legacyTm->create_token('Disposable legacy',1,array('*'));
+ ok(!is_wp_error($legacyToken)&&false===$tm->validate_token($legacyToken['raw_token']),'Native refuses legacy token rather than widening old OAuth grants');
+ ok(!is_wp_error($legacyToken)&&false!==$legacyTm->validate_token($legacyToken['raw_token']),'Legacy token remains valid during parallel validation');
+ ok(class_exists('Easy_MCP_AI\MCP\Server')&&class_exists('TFV_Native_MCP\MCP\Server'),'Legacy and native classes coexist without namespace collision');
+}
+
+$log=Policy::calls($sid);ok(count($log)>0,'Central audit includes target site operations');
+require __DIR__.'/resource-isolation.php';
+$_GET['actor']=$uid;$_GET['audit_site']=$sid;ob_start();TFV\Studio\Native\Control_Center::render();$control=ob_get_clean();unset($_GET['actor'],$_GET['audit_site']);
+ok(strpos($control,'readonly value="'.$uid.'"')!==false&&strpos($control,'name="sites" value="'.$sid.'"')!==false,'Control Center loads the selected actor existing delegation');
+ok(strpos($control,'name="audit_site"')!==false&&preg_match('/value="'.$sid.'"\s+selected=/',$control),'Control Center retains selected site audit filter');
+$report=array('php'=>PHP_VERSION,'wordpress'=>get_bloginfo('version'),'multisite'=>is_multisite(),'checks'=>$checks,'passed'=>count(array_filter($checks,function($c){return $c['passed'];})),'failed'=>count(array_filter($checks,function($c){return !$c['passed'];})),'limitations'=>array('In-process REST dispatch: no HTTP listener in sandbox',defined('DB_ENGINE')&&DB_ENGINE==='sqlite'?'SQLite adapter':'MySQL/MariaDB driver','Optional external providers not credential-tested'));
+file_put_contents(getenv('TFV_NATIVE_REPORT')?:'/tmp/native-report.json',json_encode($report,JSON_PRETTY_PRINT));echo json_encode(array_intersect_key($report,array_flip(array('php','wordpress','passed','failed'))))."\n";exit($report['failed']?1:0);

@@ -5,3 +5,7 @@ vendor/
 *.log
 .DS_Store
 tests/e2e/artifacts/
+
+# Pinned native runtime is shipped source, not an installed Composer dependency.
+!includes/native/vendor/
+!includes/native/vendor/**

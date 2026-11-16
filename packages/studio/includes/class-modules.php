@@ -22,6 +22,7 @@ final class Modules {
 	 * is translated before `init`.
 	 */
 	const NEEDS = array(
+		'native-mcp'        => array(),
 		'mcp-bridge'        => array( 'easy-mcp-ai' ),
 		'skills-bridge'     => array( 'easy-mcp-ai' ),
 		'editability-guard' => array(),
@@ -41,6 +42,10 @@ final class Modules {
 	 */
 	public static function all() {
 		return array(
+			'native-mcp'        => array(
+				'label'       => 'Native MCP Engine',
+				'description' => 'Pinned independent network MCP runtime; enabled separately in Network AI Control Center.',
+			),
 			'mcp-bridge'        => array(
 				'label'       => __( 'MCP bridge', 'tfv-dynamic-studio' ),
 				'description' => __( 'Opens the TFV abilities in Easy MCP AI by profile (read, build, full).', 'tfv-dynamic-studio' ),
@@ -73,7 +78,7 @@ final class Modules {
 	public static function has( $dependency ) {
 		switch ( $dependency ) {
 			case 'easy-mcp-ai':
-				return defined( 'EASY_MCP_AI_VERSION' );
+				return defined( 'EASY_MCP_AI_VERSION' ) || \TFV\Studio\Native\Engine::enabled();
 		}
 		return false;
 	}

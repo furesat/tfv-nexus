@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.23.4
+Stable tag: 0.24.0-rc1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,12 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.24.0-rc1 =
+* Bundled independent Native MCP Engine, central Network AI Control Center and actor/site/tool delegation.
+* Exact critical-action approvals, isolated site context and audit/history, private ZIP staging and verified self-update rollback.
+* Easy MCP AI remains active until owner-validated cutover. Candidate release; async tasks and subsite-only integrations remain held/unverified.
+
 
 = 0.23.4 =
 * Built-in Multisite plugin installer: preview a SHA-256 pinned Studio ZIP, then install with explicit confirmation and force:true through the TFV Nexus MCP ability or REST endpoint.

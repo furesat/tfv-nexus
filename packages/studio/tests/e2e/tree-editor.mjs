@@ -6,7 +6,7 @@
  * A block the editor calls invalid is a block
  * the customer cannot edit.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, chmodSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const BASE = process.env.WP_BASE_URL || 'http://localhost:8881';
@@ -16,7 +16,11 @@ const page = await ( await browser.newContext() ).newPage();
 await page.goto( `${ BASE }/wp-login.php` );
 await page.fill( '#user_login', process.env.WP_USER || 'admin' );
 await page.fill( '#user_pass', process.env.WP_PASS || '' );
-await Promise.all( [ page.waitForNavigation(), page.click( '#wp-submit' ) ] );
+await Promise.all( [ page.waitForNavigation( { waitUntil: 'domcontentloaded', timeout: 90000 } ), page.click( '#wp-submit' ) ] );
+if ( process.env.TFV_BROWSER_STATE ) {
+	await page.context().storageState( { path: process.env.TFV_BROWSER_STATE } );
+	chmodSync( process.env.TFV_BROWSER_STATE, 0o600 );
+}
 await page.goto( `${ BASE }/wp-admin/post-new.php?post_type=page` );
 await page.waitForFunction( () => window.wp?.blocks?.getBlockTypes?.().length > 50, null, { timeout: 60000 } );
 const result = await page.evaluate( ( list ) => {

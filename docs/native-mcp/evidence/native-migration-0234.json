@@ -1,0 +1,18 @@
+{
+  "baseline": "Studio 0.23.4 rebuilt from verified main 5fe9be4f94e353f23badf5f109acbfd4ad3b7421",
+  "php": "8.3.36",
+  "wordpress": "6.9.8",
+  "checks": {
+    "Fresh bootstrap reports 0.24.0-rc1": true,
+    "Studio remains network active": true,
+    "Legacy Easy MCP remains network active": true,
+    "Native engine remains disabled until owner opt-in": true,
+    "Legacy OAuth database row is unchanged": true,
+    "Legacy API key remains valid": true,
+    "Legacy OAuth access token remains cryptographically valid": true,
+    "Existing network content and theme settings remain unchanged": true
+  },
+  "passed": 8,
+  "failed": 0,
+  "transport": "Core Plugin_Upgrader; SQLite disposable Multisite; separate PHP bootstrap"
+}

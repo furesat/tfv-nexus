@@ -100,3 +100,8 @@ bağımlılıklar erişilebilir mi · son commit tarihi · WordPress 6.9+/7.x ve
 ## Studio 0.11.1 — 2026-11-13
 
 Added independent network-site creation and an optional network-wide TFV permission/module policy in `packages/studio/`. No third-party code or new dependency was imported. Existing Easy MCP AI public option hooks and native WordPress site creation are used. Source, integration/browser regression tests and [test evidence](testing/2026-11-13-studio-0.11.1/REPORT.md) are included. User explicitly requested GitHub merge; production deployment remains outside this change.
+
+
+## 2026-11-15: Native MCP derivative
+
+See [native architecture and release report](native-mcp/REPORT.md), [per-tool matrix](native-mcp/FEATURE-MATRIX.csv) and [migration instructions](native-mcp/INSTALL-MIGRATE.md). Baseline main 5fe9be4f (PR #68 already merged), upstream 5ec3612a / 2.4.1. Full source runtime pinned, transformed into TFV_Native_MCP; no separate plugin, SDK telemetry or automatic source sync. Source identity and GPL provenance verified; release remains a candidate pending network/HTTP/browser/provider validation.
