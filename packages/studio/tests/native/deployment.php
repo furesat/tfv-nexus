@@ -17,7 +17,7 @@ add_filter('pre_http_request',function($pre,$args,$url)use(&$servePackage,&$heal
  if(strpos($url,'https://localhost/wp-content/uploads/native-package.zip')===0){if(!empty($args['stream'])&&!empty($args['filename']))copy($servePackage,$args['filename']);return array('headers'=>array(),'body'=>'','response'=>array('code'=>200,'message'=>'Fixture package'),'cookies'=>array());}
  return $pre;
 },10,3);
-$input=array('url'=>'https://localhost/wp-content/uploads/native-package.zip','sha256'=>hash_file('sha256',$package),'expected_version'=>'0.24.0-rc1');
+$input=array('url'=>'https://localhost/wp-content/uploads/native-package.zip','sha256'=>hash_file('sha256',$package),'expected_version'=>'0.24.0-rc2');
 $bad=$input;$bad['sha256']=str_repeat('0',64);$denied=Installer::preview($bad);checkdeploy(is_wp_error($denied),'SHA-256 mismatch refused before installation');
 $bad=$input;$bad['url']='http://localhost/unsafe.zip';checkdeploy(is_wp_error(Installer::preview($bad)),'Insecure package URL refused');
 $bad=$input;$bad['expected_version']='0.23.4';checkdeploy(is_wp_error(Installer::preview($bad)),'Non-increasing version refused');
@@ -45,7 +45,7 @@ if(!is_wp_error($preview)){
 $healthFail=false;$preview=Installer::preview($input);checkdeploy(!is_wp_error($preview),'Fresh preview after rollback');
 if(!is_wp_error($preview)){
  $installed=Installer::install(array('preview_token'=>$preview['preview_token'],'confirmation'=>$preview['confirmation'],'force'=>true));checkdeploy(!is_wp_error($installed)&&!empty($installed['installed']),'Real ZIP installation and fresh-process bootstrap pass',is_wp_error($installed)?$installed->get_error_message():$installed);
- checkdeploy(!is_wp_error($installed)&&$installed['version']==='0.24.0-rc1','Installed header matches approved version');
+ checkdeploy(!is_wp_error($installed)&&$installed['version']==='0.24.0-rc2','Installed header matches approved version');
  checkdeploy(is_plugin_active_for_network(Installer::TARGET),'Successful update remains network active');
 }
 $report=array('php'=>PHP_VERSION,'wordpress'=>get_bloginfo('version'),'checks'=>$results,'passed'=>count(array_filter($results,function($r){return $r['passed'];})),'failed'=>count(array_filter($results,function($r){return !$r['passed'];})),'transport'=>'HTTPS package/health transport intercepted locally; real WP filesystem, ZIP extraction, Plugin_Upgrader and separate PHP bootstrap');file_put_contents(getenv('TFV_DEPLOY_REPORT')?:'/tmp/native-deploy-report.json',json_encode($report,JSON_PRETTY_PRINT));echo json_encode(array('passed'=>$report['passed'],'failed'=>$report['failed']))."\n";exit($report['failed']?1:0);
