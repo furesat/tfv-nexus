@@ -35,6 +35,22 @@ $remoteBad=$remoteInput;$remoteBad['sha256']=str_repeat('0',64);$remoteFailed=TF
 $remotePreview=TFV\Studio\Native\Package_Stager::stage_from_url($remoteInput);
 checkdeploy(!is_wp_error($remotePreview)&&!empty($remotePreview['ready'])&&$remotePreview['zip_sha256']===$input['sha256'],'Native MCP signed HTTPS file transfer creates guarded preview',is_wp_error($remotePreview)?$remotePreview->get_error_message():$remotePreview);
 checkdeploy(manifest()===$original,'Remote signed transfer leaves installed files untouched');
+$artifactPath=dirname($root).'/tfv-actions-artifact.zip';
+$artifactZip=new ZipArchive();
+if(true!==$artifactZip->open($artifactPath,ZipArchive::CREATE|ZipArchive::OVERWRITE))throw new Exception('Cannot create disposable nested Actions artifact');
+$artifactZip->addFile($package,'tfv-dynamic-studio.zip');
+$artifactZip->addFromString('tfv-dynamic-studio.zip.sha256',$input['sha256']."  tfv-dynamic-studio.zip\n");
+$artifactZip->close();
+$servePackage=$artifactPath;
+$nestedInput=$remoteInput;$nestedInput['archive_member']='tfv-dynamic-studio.zip';
+$nested=TFV\Studio\Native\Package_Stager::stage_from_url($nestedInput);
+checkdeploy(!is_wp_error($nested)&&!empty($nested['ready'])&&$nested['zip_sha256']===$input['sha256'],'Nested GitHub Actions artifact extracts exact checksum-pinned Studio ZIP',is_wp_error($nested)?$nested->get_error_message():$nested);
+$nestedBad=$nestedInput;$nestedBad['sha256']=str_repeat('f',64);
+checkdeploy(is_wp_error(TFV\Studio\Native\Package_Stager::stage_from_url($nestedBad)),'Wrong inner ZIP checksum rejected');
+$nestedBad=$nestedInput;$nestedBad['archive_member']='../../escape.zip';
+checkdeploy(is_wp_error(TFV\Studio\Native\Package_Stager::stage_from_url($nestedBad)),'Unapproved ZIP member name rejected');
+checkdeploy(manifest()===$original,'Nested artifact staging leaves installed code unchanged');
+$servePackage=$package;unlink($artifactPath);
 $ticket=TFV\Studio\Native\Package_Stager::issue(array('sha256'=>$input['sha256'],'expected_version'=>$input['expected_version']));checkdeploy(!is_wp_error($ticket)&&!empty($ticket['upload_url']),'Private package upload ticket issued without a public release URL');
 if(!is_wp_error($ticket)){
  parse_str(parse_url($ticket['upload_url'],PHP_URL_QUERY)??'',$uploadQuery);preg_match('#/upload/([a-f0-9]{32})#',parse_url($ticket['upload_url'],PHP_URL_PATH),$uploadMatch);
