@@ -44,10 +44,11 @@ final class Delivery {
 			)
 		);
 		$front = (int) get_option( 'page_on_front' );
-		$site_language = get_option( 'WPLANG', '' );
-		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		$pages = array();
 		$todo  = array();
+
+		$site_language = get_option( 'WPLANG', '' );
+		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		foreach ( $posts as $post ) {
 			$findings = Editability::content_findings( $post->post_content );
 			$score    = 100;
