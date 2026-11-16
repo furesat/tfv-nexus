@@ -209,8 +209,8 @@ final class Policy {
 	public static function critical( $name, $category, array $args ) {
 		if ( 'wp_cli_run' === $name ) {
 			return (bool) \TFV_Native_MCP\Cli_Router\Router::classify( isset( $args['command'] ) && is_string( $args['command'] ) ? $args['command'] : '' )->write; }
-		if ( in_array( $name, array( 'wp_ability_tfv_nexus_deploy_install_plugin', 'wp_ability_tfv_nexus_deploy_stage_package', 'wp_ability_tfv_nexus_deploy_preview' ), true ) ) {
-			return false; } // Installer independently enforces exact production approval.
+		if ( in_array( $name, array( 'wp_ability_tfv_nexus_deploy_install_plugin', 'wp_ability_tfv_nexus_deploy_stage_package', 'wp_ability_tfv_nexus_deploy_stage_from_url', 'wp_ability_tfv_nexus_deploy_preview' ), true ) ) {
+			return false; } // Staging creates a verified preview only; installer independently enforces exact production approval.
 		if ( \TFV\Studio\Guard\Editability_Guard::flagged( $name, $args ) ) {
 			return true; }
 		if ( preg_match( '/delete|remove_user|execute_php|search_replace|history_apply|update_core|run_cron|send_email/', $name ) || in_array( $category, array( 'users', 'privileged', 'cli' ), true ) ) {
