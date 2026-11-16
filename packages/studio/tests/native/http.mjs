@@ -13,7 +13,11 @@ async function rpc(method,params={},token=fixture.token){
 }
 function data(body){if(body.result?.structuredContent)return body.result.structuredContent;try{return JSON.parse(body.result?.content?.find(x=>x.type==='text')?.text||'{}');}catch{return {};}}
 const discovery=await fetch(fixture.base+'/wp-json/tfv-nexus-mcp/v1/discovery/oauth-protected-resource');
-const metadata=await discovery.json();check(discovery.ok&&metadata.resource===endpoint,'HTTP OAuth resource discovery identifies the single native endpoint');
+const metadata=await discovery.json();check(discovery.ok&&metadata.resource===endpoint&&metadata.authorization_servers?.[0]===endpoint,'HTTP OAuth resource discovery identifies an independent native issuer');
+const legacyDiscovery=await fetch(fixture.base+'/.well-known/oauth-protected-resource');
+const legacyMetadata=await legacyDiscovery.json();check(legacyDiscovery.ok&&legacyMetadata.resource===fixture.base+'/wp-json/easy-mcp-ai/v1/mcp','Parallel legacy root OAuth discovery remains unchanged');
+const canonical=await fetch(fixture.base+'/.well-known/oauth-protected-resource/wp-json/tfv-nexus-mcp/v1/mcp');
+const canonicalMetadata=await canonical.json();check(canonical.ok&&canonicalMetadata.authorization_servers?.[0]===endpoint,'Native canonical discovery cannot select the legacy OAuth issuer');
 const invalid=await rpc('initialize',{},'invalid');check(invalid.response.status===401,'HTTP invalid bearer is rejected');
 const init=await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'native-http-qa',version:'1'}});check(init.response.ok&&!!init.body.result,'HTTP MCP initialise authenticates');
 const catalogue=await rpc('tools/list');const tools=catalogue.body.result?.tools||[];

@@ -27,7 +27,7 @@ class Discovery {
     }
 
     public function get_protected_resource_metadata( \WP_REST_Request $request ) {
-        return $this->protected_resource_response( self::ISSUER_SITE );
+        return $this->protected_resource_response( self::ISSUER_RESOURCE );
     }
 
     public function get_resource_issuer_protected_resource_metadata( \WP_REST_Request $request ) {
@@ -63,7 +63,7 @@ class Discovery {
     }
 
     public function get_authorization_server_metadata( \WP_REST_Request $request ) {
-        return $this->authorization_server_response( self::ISSUER_SITE, false );
+        return $this->authorization_server_response( self::ISSUER_RESOURCE, false );
     }
 
     public function get_openid_configuration( \WP_REST_Request $request ) {

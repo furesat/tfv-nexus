@@ -10,6 +10,7 @@ class OAuth_Routes {
     const NAMESPACE_V1 = 'tfv-nexus-mcp/v1';
 
     public function register_routes() {
+        add_filter( 'rest_pre_serve_request', array( $this, 'serve_empty_revocation' ), 10, 4 );
 
         register_rest_route(
             self::NAMESPACE_V1,
@@ -118,6 +119,15 @@ class OAuth_Routes {
                 'permission_callback' => '__return_true',
             )
         );
+    }
+
+    public function serve_empty_revocation( $served, $result, $request, $server ) {
+        if ( $served || '/tfv-nexus-mcp/v1/oauth/revoke' !== $request->get_route() || 200 !== $result->get_status() ) {
+            return $served;
+        }
+        // RFC 7009: a 200 response with an empty body. WordPress would otherwise
+        // JSON-encode the empty string, contradicting Content-Length: 0.
+        return true;
     }
 
     public function handle_authorize_redirect( \WP_REST_Request $request ) {

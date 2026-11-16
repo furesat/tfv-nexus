@@ -21,7 +21,12 @@ try {
   if(!await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1))throw Error('Control Center overflows the mobile viewport');
   await page.screenshot({path:'/tmp/native-control-mobile.png',fullPage:true});
   console.log('PASS Network Control Center renders on desktop and mobile');
+  const legacy=await validateOAuth(page,base,'easy-mcp-ai');
+  await page.goto(base+'/wp-admin/network/admin.php?page=tfv-nexus');
   await validateOAuth(page,base);
+  const retained=await page.request.post(legacy.resource,{headers:{Authorization:`Bearer ${legacy.token}`,Accept:'application/json'},data:{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'legacy-retained-qa',version:'1'}}}});
+  if(!retained.ok()||!(await retained.json()).result)throw Error('Legacy OAuth token was invalidated by native OAuth validation');
+  console.log('PASS Legacy OAuth token remains valid after native consent, rotation and revocation');
 } finally {
   await browser.close();
 }
