@@ -604,13 +604,16 @@ final class Plugin_Installer {
 			|| ! isset( $plan['sha256'], $plan['expected_version'], $input['preview_token'] ) ) {
 			return false;
 		}
-		$message = implode( "\n", array(
-			'tfv-nexus-ci-release-v1',
-			$time,
-			$plan['expected_version'],
-			$plan['sha256'],
-			$input['preview_token'],
-		) );
+		$message = implode(
+			"\n",
+			array(
+				'tfv-nexus-ci-release-v1',
+				$time,
+				$plan['expected_version'],
+				$plan['sha256'],
+				$input['preview_token'],
+			)
+		);
 		return hash_equals( hash_hmac( 'sha256', $message, TFV_NEXUS_CI_SIGNING_KEY ), strtolower( $sig ) );
 	}
 
