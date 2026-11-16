@@ -50,7 +50,7 @@ final class Template_Review {
 			$path   = '' === $prefix ? (string) $index : $prefix . '.' . $index;
 			$old    = isset( $original['attrs'] ) && is_array( $original['attrs'] ) ? $original['attrs'] : array();
 			$new    = isset( $current['attrs'] ) && is_array( $current['attrs'] ) ? $current['attrs'] : array();
-			$fields = array( 'heading', 'eyebrow', 'title', 'text', 'subtitle', 'description', 'label', 'imageId', 'imageUrl', 'buttonUrl', 'url' );
+			$fields = array( 'heading', 'eyebrow', 'title', 'text', 'subtitle', 'description', 'label', 'caption', 'imageId', 'imageUrl', 'imageAlt', 'buttonText', 'buttonUrl', 'url' );
 			foreach ( $fields as $field ) {
 				if ( ! empty( $old[ $field ] ) && isset( $new[ $field ] ) && $old[ $field ] === $new[ $field ] ) {
 					$type = in_array( $field, array( 'imageId', 'imageUrl' ), true ) ? 'sample_media' : ( false !== stripos( $field, 'url' ) ? 'sample_link' : 'sample_text' );
@@ -66,10 +66,10 @@ final class Template_Review {
 						continue;
 					}
 					$values = $new[ $field ][ $slot ];
-					$keys   = 'images' === $field ? array( 'id', 'url' ) : array( 'url', 'text' );
+					$keys   = 'images' === $field ? array( 'id', 'url', 'alt', 'caption' ) : array( 'url', 'text' );
 					foreach ( $keys as $key ) {
 						if ( ! empty( $value[ $key ] ) && isset( $values[ $key ] ) && $value[ $key ] === $values[ $key ] ) {
-							$type = 'images' === $field ? 'sample_media' : ( 'url' === $key ? 'sample_link' : 'sample_text' );
+							$type = 'images' === $field ? ( in_array( $key, array( 'id', 'url' ), true ) ? 'sample_media' : 'sample_text' ) : ( 'url' === $key ? 'sample_link' : 'sample_text' );
 							self::add( $warnings, $path, $field . '[' . $slot . '].' . $key, $type, $value[ $key ] );
 						}
 					}
