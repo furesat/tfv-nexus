@@ -86,8 +86,14 @@ final class Package_Stager {
 					'type'                 => 'object',
 					'properties'           => array(
 						'download_url'     => array( 'type' => 'string' ),
-						'archive_member'   => array( 'type' => 'string', 'enum' => array( 'tfv-dynamic-studio.zip' ) ),
-						'sha256'           => array( 'type' => 'string', 'pattern' => '^[a-fA-F0-9]{64}$' ),
+						'archive_member'   => array(
+							'type' => 'string',
+							'enum' => array( 'tfv-dynamic-studio.zip' ),
+						),
+						'sha256'           => array(
+							'type'    => 'string',
+							'pattern' => '^[a-fA-F0-9]{64}$',
+						),
 						'expected_version' => array( 'type' => 'string' ),
 					),
 					'required'             => array( 'download_url', 'sha256', 'expected_version' ),
@@ -101,8 +107,14 @@ final class Package_Stager {
 				'execute_callback'    => array( __CLASS__, 'stage_from_url' ),
 				'meta'                => array(
 					'show_in_rest' => true,
-					'annotations'  => array( 'readonly' => false, 'destructive' => false ),
-					'mcp'          => array( 'public' => true, 'type' => 'tool' ),
+					'annotations'  => array(
+						'readonly'    => false,
+						'destructive' => false,
+					),
+					'mcp'          => array(
+						'public' => true,
+						'type'   => 'tool',
+					),
 				),
 			)
 		);
@@ -268,7 +280,7 @@ final class Package_Stager {
 			return new \WP_Error( 'tfv_stage_source_input', 'HTTPS source, SHA-256 and version required.', array( 'status' => 400 ) );
 		}
 		if ( isset( $input['archive_member'] ) && 'tfv-dynamic-studio.zip' !== $input['archive_member'] ) {
-			return new \\WP_Error( 'tfv_stage_source_member', 'Only the Studio ZIP from a GitHub Actions artifact is accepted.', array( 'status' => 400 ) );
+			return new \WP_Error( 'tfv_stage_source_member', 'Only the Studio ZIP from a GitHub Actions artifact is accepted.', array( 'status' => 400 ) );
 		}
 		$parts = wp_parse_url( $input['download_url'] );
 		$host  = is_array( $parts ) && isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
@@ -312,10 +324,10 @@ final class Package_Stager {
 				return new \WP_Error( 'tfv_stage_artifact_zip', 'Invalid GitHub Actions archive.', array( 'status' => 400 ) );
 			}
 			$member = $artifact->statName( 'tfv-dynamic-studio.zip' );
-			$valid  = $artifact->numFiles <= 3 && is_array( $member )
+			$valid  = $artifact->count() <= 3 && is_array( $member )
 				&& isset( $member['size'] ) && $member['size'] >= 100
 				&& $member['size'] <= \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES;
-			$inner = $valid ? $artifact->getFromName( 'tfv-dynamic-studio.zip' ) : false;
+			$inner  = $valid ? $artifact->getFromName( 'tfv-dynamic-studio.zip' ) : false;
 			$artifact->close();
 			if ( ! is_string( $inner ) || ! hash_equals( strtolower( $input['sha256'] ), hash( 'sha256', $inner ) ) ) {
 				wp_delete_file( $tmp );
@@ -339,14 +351,19 @@ final class Package_Stager {
 			return new \WP_Error( 'tfv_stage_source_hash', 'ZIP SHA-256 mismatch after transfer.', array( 'status' => 400 ) );
 		}
 		// Issue a normal actor-bound ticket only after download and checksum verification.
-		$ticket = self::issue( array( 'sha256' => $input['sha256'], 'expected_version' => $input['expected_version'] ) );
+		$ticket = self::issue(
+			array(
+				'sha256'           => $input['sha256'],
+				'expected_version' => $input['expected_version'],
+			)
+		);
 		if ( is_wp_error( $ticket ) ) {
 			wp_delete_file( $tmp );
 			return $ticket;
 		}
-		$path = wp_parse_url( $ticket['upload_url'], PHP_URL_PATH );
-		$query = wp_parse_url( $ticket['upload_url'], PHP_URL_QUERY );
-		$matches = array();
+		$path       = wp_parse_url( $ticket['upload_url'], PHP_URL_PATH );
+		$query      = wp_parse_url( $ticket['upload_url'], PHP_URL_QUERY );
+		$matches    = array();
 		$parameters = array();
 		if ( ! is_string( $path ) || ! preg_match( '#/upload/([a-f0-9]{32})$#D', $path, $matches ) || ! is_string( $query ) ) {
 			wp_delete_file( $tmp );
@@ -357,6 +374,7 @@ final class Package_Stager {
 			wp_delete_file( $tmp );
 			return new \WP_Error( 'tfv_stage_source_ticket', 'Package ticket key missing.', array( 'status' => 500 ) );
 		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Exact private temporary ZIP, not a URL.
 		$body = file_get_contents( $tmp );
 		wp_delete_file( $tmp );
 		if ( ! is_string( $body ) ) {
