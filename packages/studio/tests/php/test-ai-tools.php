@@ -201,6 +201,19 @@ T::ok( in_array( 'sample_media', $types, true ) && in_array( 'sample_link', $typ
 $review_content = \TFV\Studio\Abilities::run( 'create-page', array( 'site_id' => $fr, 'title' => 'Blank Review Fixture', 'status' => 'publish' ) );
 T::ok( is_array( $review_content ) && empty( $review_content['review_required'] ) && 'publish' === Core::on_site( $fr, static function () use ( $review_content ) { return get_post_status( $review_content['post_id'] ); } ), 'No template content does not require sample review' );
 
+$inserted_hero = \TFV\Studio\Abilities::run(
+	'create-page',
+	array(
+		'site_id'  => $fr,
+		'title'    => 'Inserted Hero Template Fixture',
+		'status'   => 'publish',
+		'sections' => array( 'gallery-carousel' ),
+		'hero'     => array( 'heading' => 'Brand-specific heading', 'text' => 'Brand-specific paragraph.' ),
+	)
+);
+$inserted_types = wp_list_pluck( $inserted_hero['sample_content_warnings'], 'type' );
+T::ok( ! empty( $inserted_hero['publish_blocked'] ) && in_array( 'sample_media', $inserted_types, true ), 'Inserted brand-specific hero does not hide gallery sample media' );
+
 // Whole cutover rolls back.
 $cutover = $ai( 'cutover-language', array( 'language' => 'en', 'target_site_id' => $en, 'source_root_page_id' => $roots['en'] ) );
 T::ok( is_array( $cutover ) && $cutover['completed'], 'Re-running cutover-language is safe' . $msg( $cutover ) );
