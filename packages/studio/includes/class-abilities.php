@@ -1322,10 +1322,12 @@ final class Abilities {
 				$patterns[] = $slug;
 			}
 		}
+		$site_language = get_option( 'WPLANG', '' );
+		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		return array(
 			'plugin_version' => TFV_STUDIO_VERSION,
 			'site'           => get_bloginfo( 'name' ),
-			'language'       => get_locale(),
+			'language'       => $site_language,
 			'design'         => array(
 				'active_preset' => $state['preset'],
 				'overrides'     => $state['overrides'],
