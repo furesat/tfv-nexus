@@ -223,6 +223,31 @@ final class Policy {
 	}
 
 	/**
+	 * Bind each bundled content resource to all equivalent tool scopes.
+	 *
+	 * @param string $uri Resource URI.
+	 * @return array|null Null denies an unknown unscoped resource.
+	 */
+	public static function resource_tools( $uri ) {
+		$map = array(
+			'wp://site/info'                => array( 'wp_get_site_settings' ),
+			'wp://site/reading-settings'    => array( 'wp_get_site_settings' ),
+			'wp://site/discussion-settings' => array( 'wp_get_site_settings' ),
+			'wp://posts/recent'             => array( 'wp_list_posts' ),
+			'wp://users/authors'            => array( 'wp_list_users' ),
+			'wp://media/recent'             => array( 'wp_list_media' ),
+			'wp://site/post-types'          => array( 'wp_get_post_types' ),
+			'wp://taxonomies/all'           => array( 'wp_get_taxonomies' ),
+			'wp://menus/all'                => array( 'wp_list_menus' ),
+			'wp://site/theme-templates'     => array( 'wp_list_templates' ),
+			'wp://site/stats'               => array( 'wp_count_posts', 'wp_list_comments', 'wp_list_users', 'wp_count_terms' ),
+			// Static approval UI contains no site data or approval authority.
+			'ui://tfv-nexus-mcp/approval'   => array(),
+		);
+		return array_key_exists( $uri, $map ) ? $map[ $uri ] : null;
+	}
+
+	/**
 	 * Create a secret-free payload fingerprint for audit.
 	 *
 	 * @param array $args Operation args.

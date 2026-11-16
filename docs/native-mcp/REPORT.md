@@ -23,6 +23,10 @@ counts include optional/conditional tools and do not mean all are exposed or tes
   site grants and original token scopes remain mandatory. No grant expands a token.
 - Main-site authentication; per-site content-bearing audit/history/approval storage.
   Central audit contains site-tagged operation metadata, not other sites' content.
+- Resource reads/listing also intersect equivalent tool scopes, main-site grants,
+  per-site restrictions and capabilities; unknown unscoped resources fail closed.
+  Content resource reads require central audit availability. Resources remain
+  main-site scoped; selected-site data is available through the site-bound tools.
 - Bounded REST allowlist, controlled in-process WP-CLI and exact critical-action
   approvals. Code/privilege/destructive operations and production deployments are
   separately protected. Browser approvals cannot be issued by an OAuth caller.
@@ -44,10 +48,10 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 
 | Check | Result | Boundary |
 |---|---|---|
-| Native integration, PHP 7.4.33 | 82 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.3.36 | 82 passed, 0 failed | Real WordPress Multisite, in-process REST |
-| Native integration, PHP 8.4.27 | 82 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.5.12 | 82 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 7.4.33 | 87 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.3.36 | 87 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 8.4.27 | 87 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.5.12 | 87 passed, 0 failed | Real WordPress Multisite, in-process REST |
 | Original Studio single-site suite, PHP 8.3 | 1,727 passed, 0 failed | Native engine stays disabled on single site |
 | Original Studio Multisite suite, PHP 8.3 | 2,050 passed, 0 failed | Includes existing pattern/editability regressions |
 | Deployment suite, PHP 8.3 | 18 passed, 0 failed | Real WP upgrader/filesystem/ZIP; HTTP transfer intercepted locally |
@@ -75,7 +79,8 @@ Test reruns initially hit the real DCR per-IP rate limit. The disposable-only ru
 now resets its own fixture counters; production rate limiting remains unchanged.
 Earlier implementation findings (negative media ID mapping, single-site boot,
 subsite OAuth floor, nested context restoration and content-bearing log isolation)
-were corrected and covered before this candidate report.
+were corrected and covered before this candidate report. Resource-scope bypasses
+in inherited resource handlers were also corrected and regression-tested.
 
 ## Feature comparison
 

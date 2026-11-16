@@ -324,6 +324,26 @@
       "passed": true
     },
     {
+      "name": "Resource read cannot bypass OAuth tool scope",
+      "passed": true
+    },
+    {
+      "name": "Resource read works with matching post scope",
+      "passed": true
+    },
+    {
+      "name": "Resource catalogue excludes ungranted content scopes",
+      "passed": true
+    },
+    {
+      "name": "Per-site disabled tool also disables equivalent resource",
+      "passed": true
+    },
+    {
+      "name": "Delegated subsite admin cannot read main-site resources",
+      "passed": true
+    },
+    {
       "name": "Control Center loads the selected actor existing delegation",
       "passed": true
     },
@@ -332,7 +352,7 @@
       "passed": true
     }
   ],
-  "passed": 82,
+  "passed": 87,
   "failed": 0,
   "limitations": [
     "In-process REST dispatch: no HTTP listener in sandbox",

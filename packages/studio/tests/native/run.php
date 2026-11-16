@@ -5,6 +5,7 @@ $_SERVER['HTTP_HOST']='localhost:18992';$_SERVER['REQUEST_URI']='/';$_SERVER['RE
 require $root.'/wp-load.php';
 if(!in_array(wp_get_environment_type(),array('local','development','staging'),true)){fwrite(STDERR,"Disposable staging/development only.\n");exit(2);}
 delete_transient('tfv_native_mcp_dcr_rl_'.md5($_SERVER['REMOTE_ADDR']));delete_transient('tfv_native_mcp_dcr_rl_global');
+foreach(array('token','revoke') as $fixtureLimiter){delete_transient('tfv_native_mcp_'.$fixtureLimiter.'_rl_'.md5($_SERVER['REMOTE_ADDR']));delete_transient('tfv_native_mcp_'.$fixtureLimiter.'_rl_global');}
 use TFV\Studio\Native\Policy;
 use TFV\Studio\Native\Gateway;
 use TFV\Studio\Native\Engine;
@@ -115,6 +116,7 @@ if(is_file(WP_PLUGIN_DIR.'/easy-mcp-ai/easy-mcp-ai.php')){
 }
 
 $log=Policy::calls($sid);ok(count($log)>0,'Central audit includes target site operations');
+require __DIR__.'/resource-isolation.php';
 $_GET['actor']=$uid;$_GET['audit_site']=$sid;ob_start();TFV\Studio\Native\Control_Center::render();$control=ob_get_clean();unset($_GET['actor'],$_GET['audit_site']);
 ok(strpos($control,'readonly value="'.$uid.'"')!==false&&strpos($control,'name="sites" value="'.$sid.'"')!==false,'Control Center loads the selected actor existing delegation');
 ok(strpos($control,'name="audit_site"')!==false&&preg_match('/value="'.$sid.'"\s+selected=/',$control),'Control Center retains selected site audit filter');

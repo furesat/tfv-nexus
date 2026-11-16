@@ -1596,8 +1596,12 @@ class Server {
                 sprintf( 'Reading %1$s needs the %2$s tool, which this connection\'s tool list does not include.', $uri, $resource->get_required_tool() )
             );
         }
+        if ( ! \TFV\Studio\Native\Policy::audit( get_current_blog_id(), 'resource/read', array( 'uri' => $uri ), 'started' ) ) {
+            return JSON_RPC::error_response( $id, Error_Codes::INTERNAL_ERROR, 'Resource audit unavailable.' );
+        }
         try {
             $content = $resource->read();
+            \TFV\Studio\Native\Policy::audit( get_current_blog_id(), 'resource/read', array( 'uri' => $uri ), 'success' );
             $entry   = array(
                 'uri'      => $uri,
                 'mimeType' => $resource->get_mime_type(),
@@ -1614,18 +1618,34 @@ class Server {
             }
             return JSON_RPC::success_response( $id, array( 'contents' => array( $entry ) ) );
         } catch ( \Throwable $e ) {
+            \TFV\Studio\Native\Policy::audit( get_current_blog_id(), 'resource/read', array( 'uri' => $uri ), 'failed' );
             return JSON_RPC::error_response( $id, Error_Codes::INTERNAL_ERROR, 'Failed to read resource' );
         }
     }
 
     private function resource_tool_permitted( \TFV_Native_MCP\Resources\Base_Resource $resource, $token_id, ?array $allowed_tools ): bool {
         $tool = $resource->get_required_tool();
-        if ( null === $tool ) {
-            return true;
+        $tools = null === $tool ? \TFV\Studio\Native\Policy::resource_tools( $resource->get_uri() ) : array( $tool );
+        if ( null === $tools ) {
+            return false;
         }
-        return null !== $allowed_tools
-            ? $this->permission_guard->can_use_tool_with_scope( $allowed_tools, $tool )
-            : $this->permission_guard->can_use_tool( $token_id, $tool );
+        $grant = \TFV\Studio\Native\Policy::effective( get_current_blog_id() );
+        if ( ! in_array( 'read', (array) ( $grant['operations'] ?? array() ), true ) ) {
+            return false;
+        }
+        foreach ( $tools as $name ) {
+            $definition = $this->tool_registry->get_tool( $name );
+            if ( ! $definition || in_array( $name, (array) $grant['denied_tools'], true ) || in_array( $definition->get_category(), (array) $grant['denied_categories'], true ) ) {
+                return false;
+            }
+            if ( ! is_super_admin( get_current_user_id() ) && in_array( $definition->get_category(), array( 'users', 'plugins', 'themes', 'cli', 'privileged', 'settings' ), true ) ) {
+                return false;
+            }
+            if ( 'available' !== ( $this->tool_status_for( $token_id, $allowed_tools, $name )['status'] ?? '' ) ) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private function log_refusal( $token_id, $tool_name, $arguments ) {

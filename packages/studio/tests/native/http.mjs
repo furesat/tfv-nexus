@@ -23,9 +23,9 @@ const missing=await rpc('tools/call',{name:'wp_list_pages',arguments:{}});check(
 const title='HTTP isolated '+crypto.randomUUID();
 const created=await rpc('tools/call',{name:'wp_create_page',arguments:{site_id:fixture.site_id,title,content:'<!-- wp:paragraph --><p>HTTP QA</p><!-- /wp:paragraph -->',status:'draft'}});
 const page=data(created.body);check(!!page.id,'HTTP MCP creates selected-site draft');
-const selected=await rpc('tools/call',{name:'wp_list_pages',arguments:{site_id:fixture.site_id,search:title}});
+const selected=await rpc('tools/call',{name:'wp_list_pages',arguments:{site_id:fixture.site_id,search:title,status:'draft'}});
 check(JSON.stringify(data(selected.body)).includes(title),'HTTP selected site returns its own content');
-const root=await rpc('tools/call',{name:'wp_list_pages',arguments:{site_id:1,search:title}});
+const root=await rpc('tools/call',{name:'wp_list_pages',arguments:{site_id:1,search:title,status:'draft'}});
 check(!JSON.stringify(data(root.body)).includes(title),'HTTP main site remains isolated from selected-site content');
 const report={checks,passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,transport:'Real HTTP to disposable WordPress MySQL Multisite'};
 fs.writeFileSync('/tmp/native-http-report.json',JSON.stringify(report,null,2));
