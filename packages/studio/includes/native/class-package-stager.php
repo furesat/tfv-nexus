@@ -235,7 +235,7 @@ final class Package_Stager {
 	 * @return array|\WP_Error
 	 */
 	public static function stage_from_url( $input ) {
-		if ( ! \TFV\\Studio\\Network\\Plugin_Installer::permitted() ) {
+		if ( ! \TFV\Studio\Network\Plugin_Installer::permitted() ) {
 			return new \WP_Error( 'tfv_stage_denied', 'Network Owner required.', array( 'status' => 403 ) );
 		}
 		if ( ! is_array( $input ) || ! isset( $input['download_url'], $input['sha256'], $input['expected_version'] )
@@ -265,13 +265,13 @@ final class Package_Stager {
 				'redirection'         => 0,
 				'stream'              => true,
 				'filename'            => $tmp,
-				'limit_response_size' => \TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES + 1,
+				'limit_response_size' => \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES + 1,
 				'reject_unsafe_urls'  => true,
 			)
 		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response )
 			|| ! is_file( $tmp ) || filesize( $tmp ) < 100
-			|| filesize( $tmp ) > \TFV\\Studio\\Network\\Plugin_Installer::MAX_ZIP_BYTES
+			|| filesize( $tmp ) > \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES
 			|| ! hash_equals( strtolower( $input['sha256'] ), hash_file( 'sha256', $tmp ) ) ) {
 			wp_delete_file( $tmp );
 			return new \WP_Error( 'tfv_stage_source_hash', 'HTTPS transfer failed, exceeds size limit, or has a SHA-256 mismatch.', array( 'status' => 400 ) );
@@ -355,7 +355,7 @@ final class Package_Stager {
 					'type'                 => 'object',
 					'additionalProperties' => true,
 				),
-				'permission_callback' => array( '\TFV\\Studio\\Network\\Plugin_Installer', 'permitted' ),
+				'permission_callback' => array( '\TFV\Studio\Network\Plugin_Installer', 'permitted' ),
 				'execute_callback'    => array( __CLASS__, 'stage_from_url' ),
 				'meta'                => array(
 					'show_in_rest' => true,
