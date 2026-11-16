@@ -1,0 +1,56 @@
+name: Deploy TFV Studio release to WordPress
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tfv-studio-production
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: ${{ !github.event.release.prerelease && !github.event.release.draft }}
+    uses: ./.github/workflows/native-mcp.yml
+    permissions:
+      contents: read
+
+  deploy:
+    name: Verified Native MCP production deploy
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: tfv-production
+    permissions:
+      contents: read
+    env:
+      TFV_WP_URL: ${{ vars.TFV_WP_URL }}
+      TFV_WP_USER: ${{ secrets.TFV_WP_USER }}
+      TFV_WP_APP_PASSWORD: ${{ secrets.TFV_WP_APP_PASSWORD }}
+      TFV_CI_SIGNING_KEY: ${{ secrets.TFV_CI_SIGNING_KEY }}
+    steps:
+      - name: Check out the exact release tag
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Only deploy reviewed commits reachable from main
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = tag
+          git fetch origin main --no-tags
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Download ZIP produced by passing full Native MCP matrix
+        uses: actions/download-artifact@v4
+        with:
+          name: native-mcp-candidate
+          path: candidate
+
+      - name: Upload pinned package and install with backup and rollback checks
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/deploy-studio-release.py candidate/tfv-dynamic-studio.zip
