@@ -93,11 +93,11 @@ final class Template_Review {
 	/**
 	 * Append a compact, user-readable warning with its exact block path.
 	 *
-	 * @param array        $warnings Finding list.
-	 * @param string       $path     Gutenberg path.
-	 * @param string       $field    Attribute or markup field.
-	 * @param string       $type     Media, link or text.
-	 * @param string|int   $value    Default value.
+	 * @param array      $warnings Finding list.
+	 * @param string     $path     Gutenberg path.
+	 * @param string     $field    Attribute or markup field.
+	 * @param string     $type     Media, link or text.
+	 * @param string|int $value    Default value.
 	 */
 	private static function add( &$warnings, $path, $field, $type, $value ) {
 		if ( count( $warnings ) >= 60 ) {
