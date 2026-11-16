@@ -123,6 +123,19 @@ $r = tfv_run( 'insert-section', array( 'post_id' => $fresh['post_id'], 'pattern'
 $outline = tfv_run( 'get-page-outline', array( 'post_id' => $fresh['post_id'] ) );
 T::same( 'core/group', $outline['outline'][0]['block'], 'pattern is inserted at the requested position' );
 
+// Draft patterns return exact review warnings; a published page must never inherit them silently.
+T::ok( ! is_wp_error( $r ) && ! empty( $r['review_required'] ) && ! empty( $r['sample_content_warnings'] ) && ! empty( $r['warning_paths_relative'] ), 'draft insertion reports sample media and copy with relative block paths' );
+$published = tfv_run( 'create-page', array( 'title' => 'Live guard fixture', 'status' => 'publish' ) );
+T::same( 'publish', get_post_status( $published['post_id'] ), 'clean page may publish' );
+$published_before = get_post_field( 'post_content', $published['post_id'] );
+$blocked_pattern = tfv_run( 'insert-section', array( 'post_id' => $published['post_id'], 'pattern' => 'hero-cinematic' ) );
+T::code( 'tfv_sample_pattern_live', $blocked_pattern, 'published page rejects sample-filled pattern' );
+T::same( 409, is_wp_error( $blocked_pattern ) ? $blocked_pattern->get_error_data()['status'] : 0, 'live-pattern guard reports HTTP 409' );
+T::same( $published_before, get_post_field( 'post_content', $published['post_id'] ), 'blocked pattern leaves published content byte-for-byte unchanged' );
+$custom_live = tfv_run( 'insert-section', array( 'post_id' => $published['post_id'], 'block' => 'tfv/hero', 'attributes' => array( 'heading' => 'Verified copy', 'text' => 'Confirmed independent copy.' ) ) );
+T::ok( ! is_wp_error( $custom_live ) && 'publish' === get_post_status( $published['post_id'] ), 'published page still accepts brand-specific editable blocks' );
+
+
 // --- Remove ----------------------------------------------------------------------
 $count = count( array_filter( $outline['outline'], static function ( $e ) { return false === strpos( $e['path'], '.' ); } ) );
 $r     = tfv_run( 'remove-block', array( 'post_id' => $fresh['post_id'], 'block' => '0' ) );
@@ -157,6 +170,17 @@ $list = tfv_run( 'list-collection-items', array( 'collection' => 'tfv_tour', 'co
 T::ok( in_array( 'KI Testtour', wp_list_pluck( $list['items'], 'title' ), true ), 'new entry is listed' );
 $upd = tfv_run( 'save-collection-item', array( 'collection' => 'tfv_tour', 'id' => $item['id'], 'fields' => array( 'price' => '990' ) ) );
 T::contains( '990', $upd['item']['price'], 'entry can be updated' );
+$before_item_title    = get_the_title( $item['id'] );
+$before_item_duration = get_post_meta( $item['id'], 'tfv_duration', true );
+$invalid_update       = tfv_run( 'save-collection-item', array( 'collection' => 'tfv_tour', 'id' => $item['id'], 'title' => 'Must not write', 'fields' => array( 'duration' => '999 Tage' ), 'image_id' => 99999999 ) );
+T::code( 'tfv_invalid_media', $invalid_update, 'collection update rejects an unknown image' );
+T::same( $before_item_title, get_the_title( $item['id'] ), 'invalid image leaves existing item title intact' );
+T::same( $before_item_duration, get_post_meta( $item['id'], 'tfv_duration', true ), 'invalid image leaves collection metadata intact' );
+$drafts_before = (int) wp_count_posts( 'tfv_tour' )->draft;
+$invalid_new   = tfv_run( 'save-collection-item', array( 'collection' => 'tfv_tour', 'title' => 'Must not exist', 'image_id' => 99999999 ) );
+T::code( 'tfv_invalid_media', $invalid_new, 'new collection entry rejects invalid image before creating anything' );
+T::same( $drafts_before, (int) wp_count_posts( 'tfv_tour' )->draft, 'invalid image does not leave a phantom draft entry' );
+
 
 // --- Read abilities --------------------------------------------------------------
 $blocks = tfv_run( 'list-blocks' );
@@ -183,7 +207,7 @@ T::admin();
 T::same( 400, rest_do_request( $request )->get_status(), 'REST mirror validates input against the schema' );
 
 // Cleanup.
-foreach ( array( $pid, $landing['post_id'], $fresh['post_id'], $item['id'] ) as $id ) {
+foreach ( array( $pid, $landing['post_id'], $fresh['post_id'], $published['post_id'], $item['id'] ) as $id ) {
 	wp_delete_post( $id, true );
 }
 wp_delete_attachment( $att, true );
