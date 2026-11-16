@@ -194,9 +194,16 @@ final class Control_Center {
 		submit_button( 'Save engine state', 'secondary', 'submit', false );
 		echo '</form>';
 		echo '<h2>Owner Autopilot & delegated access</h2><p>Routines use the granted tools without repeated prompts. Destruction, arbitrary code, user privilege changes and production code deployment require exact human approval. A grant never expands OAuth scopes.</p>';
-		$g = Policy::grant();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only owner view; saving still requires the signed browser and nonce.
+		$actor = isset( $_GET['actor'] ) ? absint( $_GET['actor'] ) : get_current_user_id();
+		if ( ! get_user_by( 'id', $actor ) ) {
+			$actor = get_current_user_id(); }
+		echo '<form method="get"><input type="hidden" name="page" value="tfv-nexus"><label>Load delegation for user ID <input name="actor" type="number" min="1" value="' . esc_attr( $actor ) . '"></label> ';
+		submit_button( 'Load user policy', 'secondary', 'submit', false );
+		echo '</form>';
+		$g = Policy::grant( $actor );
 		self::start_form( 'grant' );
-		echo '<p><label>User ID <input name="actor_id" type="number" min="1" value="' . esc_attr( get_current_user_id() ) . '"></label> <label><input type="checkbox" name="enabled" value="1" ' . checked( ! empty( $g['enabled'] ), true, false ) . '> Authorise AI</label> <label><input type="checkbox" name="writes" value="1" ' . checked( isset( $g['operations'] ) && in_array( 'write', $g['operations'], true ), true, false ) . '> Routine writes</label></p>';
+		echo '<p><label>User ID <input name="actor_id" type="number" min="1" readonly value="' . esc_attr( $actor ) . '"></label> <label><input type="checkbox" name="enabled" value="1" ' . checked( ! empty( $g['enabled'] ), true, false ) . '> Authorise AI</label> <label><input type="checkbox" name="writes" value="1" ' . checked( isset( $g['operations'] ) && in_array( 'write', $g['operations'], true ), true, false ) . '> Routine writes</label></p>';
 		$sites = isset( $g['sites'] ) ? ( '*' === $g['sites'] ? '*' : implode( ',', $g['sites'] ) ) : '*';
 		echo '<p><label>Site IDs (comma separated, * for Owner including future sites)<br><input class="regular-text" name="sites" value="' . esc_attr( $sites ) . '"></label></p>';
 		foreach ( array(
@@ -258,9 +265,24 @@ final class Control_Center {
 		echo '<input class="large-text" name="request_hash" pattern="[a-f0-9]{64}" required placeholder="SHA-256 request hash">';
 		submit_button( 'Approve this exact request', 'secondary', 'submit', false );
 		echo '</form>';
-		echo '<h2>Central audit (latest 100)</h2><table class="widefat striped"><tr><th>UTC</th><th>Site</th><th>Actor</th><th>Tool</th><th>Status</th></tr>';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only network-owner audit filter.
+		$audit_site = isset( $_GET['audit_site'] ) ? absint( $_GET['audit_site'] ) : 0;
+		$site       = $audit_site ? get_site( $audit_site ) : null;
+		if ( $audit_site && ( ! $site || get_current_network_id() !== (int) $site->network_id ) ) {
+			wp_die( 'Unknown network site.', 400 ); }
+		echo '<h2>Central audit (latest 100)</h2><form method="get"><input type="hidden" name="page" value="tfv-nexus"><label>Filter audit by site <select name="audit_site"><option value="0">All network sites</option>';
+		foreach ( get_sites(
+			array(
+				'network_id' => get_current_network_id(),
+				'number'     => 0,
+			)
+		) as $audit_target ) {
+			echo '<option value="' . esc_attr( $audit_target->blog_id ) . '" ' . selected( $audit_site, (int) $audit_target->blog_id, false ) . '>' . esc_html( $audit_target->blog_id . ' · ' . get_blog_option( $audit_target->blog_id, 'blogname' ) ) . '</option>'; }
+		echo '</select></label> ';
+		submit_button( 'Filter audit', 'secondary', 'submit', false );
+		echo '</form><table class="widefat striped"><tr><th>UTC</th><th>Site</th><th>Actor</th><th>Tool</th><th>Status</th></tr>';
 		if ( Engine::enabled() ) {
-			foreach ( Policy::calls() as $row ) {
+			foreach ( Policy::calls( $audit_site ) as $row ) {
 				echo '<tr>';
 				foreach ( array( 'created_at', 'site_id', 'actor_id', 'tool', 'status' ) as $key ) {
 					echo '<td>' . esc_html( $row[ $key ] ) . '</td>';

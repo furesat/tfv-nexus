@@ -7,7 +7,8 @@ function check(ok,name){checks.push({name,passed:!!ok});console.log(`${ok?'PASS'
 let id=0;
 async function rpc(method,params={},token=fixture.token){
  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream',Authorization:`Bearer ${token}`},body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params})});
- const text=await response.text();const body=text.trim().startsWith('{')?JSON.parse(text):JSON.parse(text.split('\n').find(line=>line.startsWith('data:')).slice(5));
+ const text=await response.text();const event=text.split('\n').find(line=>line.startsWith('data:'));
+ const body=text.trim().startsWith('{')?JSON.parse(text):event?JSON.parse(event.slice(5)):{};
  return {response,body};
 }
 function data(body){if(body.result?.structuredContent)return body.result.structuredContent;try{return JSON.parse(body.result?.content?.find(x=>x.type==='text')?.text||'{}');}catch{return {};}}

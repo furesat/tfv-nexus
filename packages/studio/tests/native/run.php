@@ -115,5 +115,8 @@ if(is_file(WP_PLUGIN_DIR.'/easy-mcp-ai/easy-mcp-ai.php')){
 }
 
 $log=Policy::calls($sid);ok(count($log)>0,'Central audit includes target site operations');
+$_GET['actor']=$uid;$_GET['audit_site']=$sid;ob_start();TFV\Studio\Native\Control_Center::render();$control=ob_get_clean();unset($_GET['actor'],$_GET['audit_site']);
+ok(strpos($control,'readonly value="'.$uid.'"')!==false&&strpos($control,'name="sites" value="'.$sid.'"')!==false,'Control Center loads the selected actor existing delegation');
+ok(strpos($control,'name="audit_site"')!==false&&preg_match('/value="'.$sid.'"\s+selected=/',$control),'Control Center retains selected site audit filter');
 $report=array('php'=>PHP_VERSION,'wordpress'=>get_bloginfo('version'),'multisite'=>is_multisite(),'checks'=>$checks,'passed'=>count(array_filter($checks,function($c){return $c['passed'];})),'failed'=>count(array_filter($checks,function($c){return !$c['passed'];})),'limitations'=>array('In-process REST dispatch: no HTTP listener in sandbox',defined('DB_ENGINE')&&DB_ENGINE==='sqlite'?'SQLite adapter':'MySQL/MariaDB driver','Optional external providers not credential-tested'));
 file_put_contents(getenv('TFV_NATIVE_REPORT')?:'/tmp/native-report.json',json_encode($report,JSON_PRETTY_PRINT));echo json_encode(array_intersect_key($report,array_flip(array('php','wordpress','passed','failed'))))."\n";exit($report['failed']?1:0);

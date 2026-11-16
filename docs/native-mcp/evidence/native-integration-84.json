@@ -322,9 +322,17 @@
     {
       "name": "Central audit includes target site operations",
       "passed": true
+    },
+    {
+      "name": "Control Center loads the selected actor existing delegation",
+      "passed": true
+    },
+    {
+      "name": "Control Center retains selected site audit filter",
+      "passed": true
     }
   ],
-  "passed": 80,
+  "passed": 82,
   "failed": 0,
   "limitations": [
     "In-process REST dispatch: no HTTP listener in sandbox",

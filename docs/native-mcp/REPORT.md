@@ -44,10 +44,10 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 
 | Check | Result | Boundary |
 |---|---|---|
-| Native integration, PHP 7.4.33 | 80 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.3.36 | 80 passed, 0 failed | Real WordPress Multisite, in-process REST |
-| Native integration, PHP 8.4.27 | 80 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.5.12 | 80 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 7.4.33 | 82 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.3.36 | 82 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 8.4.27 | 82 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.5.12 | 82 passed, 0 failed | Real WordPress Multisite, in-process REST |
 | Original Studio single-site suite, PHP 8.3 | 1,727 passed, 0 failed | Native engine stays disabled on single site |
 | Original Studio Multisite suite, PHP 8.3 | 2,050 passed, 0 failed | Includes existing pattern/editability regressions |
 | Deployment suite, PHP 8.3 | 18 passed, 0 failed | Real WP upgrader/filesystem/ZIP; HTTP transfer intercepted locally |
