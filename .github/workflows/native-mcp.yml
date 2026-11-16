@@ -1,6 +1,7 @@
 name: Native MCP release validation
 on:
   workflow_dispatch:
+  workflow_call:
   pull_request:
     paths:
       - 'packages/studio/includes/native/**'
@@ -98,10 +99,15 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('/tmp/native-wp/wp-content/plugins/tfv-dynamic-studio/tfv-dynamic-studio.php')
-          p.write_text(p.read_text().replace('0.24.0-rc3','0.24.0-rc2'))
+          import re
+          p = Path('/tmp/native-wp/wp-content/plugins/tfv-dynamic-studio/tfv-dynamic-studio.php')
+          text = p.read_text()
+          version = re.search(r'^\s*\*\s*Version:\s*(\S+)', text, re.M)
+          if not version:
+              raise SystemExit('Missing Studio header')
+          p.write_text(text.replace(version.group(1), '0.0.0'))
           PY
-          TFV_TEST_PACKAGE="$PWD/candidate/tfv-dynamic-studio.zip" php packages/studio/tests/native/deployment.php
+          TFV_TEST_VERSION="$(unzip -p candidate/tfv-dynamic-studio.zip tfv-dynamic-studio/tfv-dynamic-studio.php | sed -nE 's/^[[:space:]]*\\*[[:space:]]*Version:[[:space:]]*([^[:space:]]+).*$/\\1/p' | head -n1)" TFV_TEST_PACKAGE="$PWD/candidate/tfv-dynamic-studio.zip" php packages/studio/tests/native/deployment.php
       - uses: actions/setup-node@v4
         if: matrix.php == '8.3'
         with:
