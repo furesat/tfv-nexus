@@ -3,12 +3,16 @@ import { chromium } from 'playwright';
 import {validateOAuth} from './oauth-http.mjs';
 const base = process.env.WP_BASE_URL || 'http://localhost:18992';
 const browser = await chromium.launch({headless:true});
+let page;
 try {
-  const page = await browser.newPage({viewport:{width:1440,height:1000}});
-  await page.goto(base + '/wp-login.php');
-  await page.fill('#user_login', process.env.WP_USER || 'native-owner');
-  await page.fill('#user_pass', process.env.WP_PASS || '');
-  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded',timeout:90000}), page.click('#wp-submit')]);
+  const context = await browser.newContext({viewport:{width:1440,height:1000},storageState:process.env.TFV_BROWSER_STATE||undefined});
+  page = await context.newPage();
+  if(!process.env.TFV_BROWSER_STATE){
+    await page.goto(base + '/wp-login.php');
+    await page.fill('#user_login', process.env.WP_USER || 'native-owner');
+    await page.fill('#user_pass', process.env.WP_PASS || '');
+    await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded',timeout:90000}), page.click('#wp-submit')]);
+  }
   await page.goto(base + '/wp-admin/network/admin.php?page=tfv-nexus');
   await page.getByRole('heading', {name:'TFV Nexus · AI Control Center',exact:true}).waitFor();
   await page.getByRole('heading', {name:'Owner Autopilot & delegated access',exact:true}).waitFor();
@@ -27,6 +31,9 @@ try {
   const retained=await page.request.post(legacy.resource,{headers:{Authorization:`Bearer ${legacy.token}`,Accept:'application/json'},data:{jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'legacy-retained-qa',version:'1'}}}});
   if(!retained.ok()||!(await retained.json()).result)throw Error('Legacy OAuth token was invalidated by native OAuth validation');
   console.log('PASS Legacy OAuth token remains valid after native consent, rotation and revocation');
+} catch(error) {
+  if(page)await page.screenshot({path:'/tmp/native-control-failure.png',fullPage:true}).catch(()=>{});
+  throw error;
 } finally {
   await browser.close();
 }
