@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "name": "HTTP OAuth challenge advertises resource discovery for tfv-nexus-mcp",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth issuer discovery",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth dynamic client registration",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth browser renders signed scoped consent",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth browser approval returns bound authorization code",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth PKCE exchange succeeds",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth token authenticates MCP",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth read scope cannot create content",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth rotates tokens without widening scope",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth old access token stops working after rotation",
+      "passed": true
+    },
+    {
+      "name": "HTTP OAuth revocation stops MCP access",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "transport": "Real HTTP and browser consent on disposable WordPress"
+}

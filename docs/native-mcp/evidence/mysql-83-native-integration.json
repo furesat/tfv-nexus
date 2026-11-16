@@ -1,0 +1,366 @@
+{
+    "php": "8.3.36",
+    "wordpress": "6.9.8",
+    "multisite": true,
+    "checks": [
+        {
+            "name": "MCP initialise",
+            "passed": true
+        },
+        {
+            "name": "Full tool catalogue materialises",
+            "passed": true
+        },
+        {
+            "name": "Every tool schema requires site_id",
+            "passed": true
+        },
+        {
+            "name": "Authenticated native status records cutover probe",
+            "passed": true
+        },
+        {
+            "name": "List authorised network sites",
+            "passed": true
+        },
+        {
+            "name": "Missing site_id rejected",
+            "passed": true
+        },
+        {
+            "name": "String site_id rejected",
+            "passed": true
+        },
+        {
+            "name": "Unauthenticated call rejected",
+            "passed": true
+        },
+        {
+            "name": "Real network site created through MCP",
+            "passed": true
+        },
+        {
+            "name": "New site automatically inherits owner policy",
+            "passed": true
+        },
+        {
+            "name": "Subsites report the shared native connection without a local server",
+            "passed": true
+        },
+        {
+            "name": "Create Gutenberg page on selected site",
+            "passed": true
+        },
+        {
+            "name": "Site restored after write",
+            "passed": true
+        },
+        {
+            "name": "Selected site holds the page",
+            "passed": true
+        },
+        {
+            "name": "Native Gutenberg fixture preserves editability score 100",
+            "passed": true
+        },
+        {
+            "name": "Main site was not written",
+            "passed": true
+        },
+        {
+            "name": "Content-bearing audit records remain isolated in the selected site",
+            "passed": true
+        },
+        {
+            "name": "Unverified async task interface is held closed",
+            "passed": true
+        },
+        {
+            "name": "Read token cannot write despite Owner Autopilot",
+            "passed": true
+        },
+        {
+            "name": "Unknown site rejected",
+            "passed": true
+        },
+        {
+            "name": "Exception and nested switch restore original site",
+            "passed": true
+        },
+        {
+            "name": "Nested cross-site call rejected",
+            "passed": true
+        },
+        {
+            "name": "Misbehaving nested handler cannot corrupt caller blog context",
+            "passed": true
+        },
+        {
+            "name": "Ordinary admin only sees member\/granted sites",
+            "passed": true
+        },
+        {
+            "name": "Ordinary admin cannot access main site",
+            "passed": true
+        },
+        {
+            "name": "Ordinary admin cannot create network site",
+            "passed": true
+        },
+        {
+            "name": "Central tool off switch enforced",
+            "passed": true
+        },
+        {
+            "name": "Generic REST cannot bypass deployment gate",
+            "passed": true
+        },
+        {
+            "name": "Destructive operation requires independent human approval",
+            "passed": true
+        },
+        {
+            "name": "OAuth\/CLI cannot approve its own request",
+            "passed": true
+        },
+        {
+            "name": "Atomic deployment lock acquired",
+            "passed": true
+        },
+        {
+            "name": "Concurrent deployment lock refused",
+            "passed": true
+        },
+        {
+            "name": "Real REST OAuth discovery",
+            "passed": true
+        },
+        {
+            "name": "OAuth dynamic client registration",
+            "passed": true
+        },
+        {
+            "name": "OAuth consent renders",
+            "passed": true
+        },
+        {
+            "name": "OAuth exact scoped consent issues authorization code",
+            "passed": true
+        },
+        {
+            "name": "OAuth PKCE code exchange",
+            "passed": true
+        },
+        {
+            "name": "OAuth scope validates",
+            "passed": true
+        },
+        {
+            "name": "OAuth refresh rejects another resource",
+            "passed": true
+        },
+        {
+            "name": "OAuth refresh rotates the token pair",
+            "passed": true
+        },
+        {
+            "name": "OAuth refresh cannot expand the consent scope",
+            "passed": true
+        },
+        {
+            "name": "OAuth rotation invalidates the previous access token",
+            "passed": true
+        },
+        {
+            "name": "Rotated OAuth token retains restricted tools",
+            "passed": true
+        },
+        {
+            "name": "OAuth revocation makes access token unusable",
+            "passed": true
+        },
+        {
+            "name": "Revoked OAuth token pair cannot refresh",
+            "passed": true
+        },
+        {
+            "name": "OAuth authorization code cannot be replayed",
+            "passed": true
+        },
+        {
+            "name": "OAuth device authorization issues user and device codes",
+            "passed": true
+        },
+        {
+            "name": "OAuth device cannot mint tokens before consent",
+            "passed": true
+        },
+        {
+            "name": "OAuth device enforces polling interval",
+            "passed": true
+        },
+        {
+            "name": "OAuth device approval refuses missing browser nonce",
+            "passed": true
+        },
+        {
+            "name": "OAuth device browser handler records scoped consent",
+            "passed": true
+        },
+        {
+            "name": "OAuth device redeems only its approved scopes",
+            "passed": true
+        },
+        {
+            "name": "OAuth device code is consumed once",
+            "passed": true
+        },
+        {
+            "name": "OAuth device token cannot write with read-only consent",
+            "passed": true
+        },
+        {
+            "name": "Real REST transport authenticates stored native token",
+            "passed": true
+        },
+        {
+            "name": "Real REST transport rejects invalid bearer",
+            "passed": true
+        },
+        {
+            "name": "Delegated subsite admin discovers tools without main-site membership",
+            "passed": true
+        },
+        {
+            "name": "Per-site read policy overrides global Owner Autopilot writes",
+            "passed": true
+        },
+        {
+            "name": "Per-site read policy still permits reads",
+            "passed": true
+        },
+        {
+            "name": "Enrolled subsite admin can authorise central OAuth without root membership",
+            "passed": true
+        },
+        {
+            "name": "Real signed browser cookie is required for approval",
+            "passed": true
+        },
+        {
+            "name": "Owner approves exact queued request",
+            "passed": true
+        },
+        {
+            "name": "Approval cannot authorise a different object",
+            "passed": true
+        },
+        {
+            "name": "Exact approval is consumed atomically",
+            "passed": true
+        },
+        {
+            "name": "Approval replay is refused",
+            "passed": true
+        },
+        {
+            "name": "Real media upload creates attachment in selected site",
+            "passed": true
+        },
+        {
+            "name": "Binary upload link uses central endpoint",
+            "passed": true
+        },
+        {
+            "name": "Central binary receiver verifies and stores exact bytes",
+            "passed": true
+        },
+        {
+            "name": "Upload session cannot be finalised on another site",
+            "passed": true
+        },
+        {
+            "name": "Binary upload finalises on original selected site",
+            "passed": true
+        },
+        {
+            "name": "Studio WordPress Ability executes through native MCP",
+            "passed": true
+        },
+        {
+            "name": "Native theme catalogue executes",
+            "passed": true
+        },
+        {
+            "name": "Native plugin catalogue executes",
+            "passed": true
+        },
+        {
+            "name": "Allowlisted REST content read executes on selected site",
+            "passed": true
+        },
+        {
+            "name": "Controlled read-only WP-CLI executes in Owner Autopilot",
+            "passed": true
+        },
+        {
+            "name": "Arbitrary CLI eval is rejected",
+            "passed": true
+        },
+        {
+            "name": "Native refuses legacy token rather than widening old OAuth grants",
+            "passed": true
+        },
+        {
+            "name": "Legacy token remains valid during parallel validation",
+            "passed": true
+        },
+        {
+            "name": "Legacy and native classes coexist without namespace collision",
+            "passed": true
+        },
+        {
+            "name": "Central audit includes target site operations",
+            "passed": true
+        },
+        {
+            "name": "Resources reject another site instead of silently reading main site",
+            "passed": true
+        },
+        {
+            "name": "Resource read cannot bypass OAuth tool scope",
+            "passed": true
+        },
+        {
+            "name": "Resource read works with matching post scope",
+            "passed": true
+        },
+        {
+            "name": "Resource catalogue excludes ungranted content scopes",
+            "passed": true
+        },
+        {
+            "name": "Per-site disabled tool also disables equivalent resource",
+            "passed": true
+        },
+        {
+            "name": "Delegated subsite admin cannot read main-site resources",
+            "passed": true
+        },
+        {
+            "name": "Control Center loads the selected actor existing delegation",
+            "passed": true
+        },
+        {
+            "name": "Control Center retains selected site audit filter",
+            "passed": true
+        }
+    ],
+    "passed": 88,
+    "failed": 0,
+    "limitations": [
+        "In-process REST dispatch: no HTTP listener in sandbox",
+        "MySQL\/MariaDB driver",
+        "Optional external providers not credential-tested"
+    ]
+}

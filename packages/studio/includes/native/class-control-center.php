@@ -186,7 +186,7 @@ final class Control_Center {
 	public static function render() {
 		if ( ! is_super_admin( get_current_user_id() ) || ! current_user_can( 'manage_network_options' ) ) {
 			wp_die( 'Network Owner required.', 403 ); }
-		echo '<style>.tfv-native-control table{table-layout:fixed}.tfv-native-control td,.tfv-native-control th,.tfv-native-control code,.tfv-native-control summary{overflow-wrap:anywhere}.tfv-native-control pre{white-space:pre-wrap;overflow-wrap:anywhere}.tfv-native-control input,.tfv-native-control select{max-width:100%;box-sizing:border-box}</style>';
+		echo '<style>.tfv-native-control table{table-layout:fixed}.tfv-native-control td,.tfv-native-control th,.tfv-native-control code,.tfv-native-control summary{overflow-wrap:anywhere}.tfv-native-control pre{white-space:pre-wrap;overflow-wrap:anywhere}.tfv-native-control input,.tfv-native-control select{max-width:100%;box-sizing:border-box}.tfv-native-audit-scroll{overflow-x:auto;max-width:100%}.tfv-native-control .tfv-native-audit{min-width:720px;table-layout:auto}</style>';
 		echo '<div class="wrap tfv-native-control"><h1>TFV Nexus · AI Control Center</h1><p>One native server for this network. Authority is the intersection of OAuth scopes, current WordPress capabilities and the delegation below.</p>';
 		echo '<p><strong>MCP endpoint:</strong> <code>' . esc_html( get_rest_url( get_main_site_id(), 'tfv-nexus-mcp/v1/mcp' ) ) . '</code></p>';
 		echo '<p>Native: ' . ( Engine::enabled() ? 'enabled' : 'disabled' ) . ' · Legacy: ' . ( defined( 'EASY_MCP_AI_VERSION' ) ? esc_html( EASY_MCP_AI_VERSION ) : 'inactive' ) . ' · Studio: ' . esc_html( TFV_STUDIO_VERSION ) . '</p>';
@@ -281,7 +281,7 @@ final class Control_Center {
 			echo '<option value="' . esc_attr( $audit_target->blog_id ) . '" ' . selected( $audit_site, (int) $audit_target->blog_id, false ) . '>' . esc_html( $audit_target->blog_id . ' · ' . get_blog_option( $audit_target->blog_id, 'blogname' ) ) . '</option>'; }
 		echo '</select></label> ';
 		submit_button( 'Filter audit', 'secondary', 'submit', false );
-		echo '</form><table class="widefat striped"><tr><th>UTC</th><th>Site</th><th>Actor</th><th>Tool</th><th>Status</th></tr>';
+		echo '</form><div class="tfv-native-audit-scroll" tabindex="0" role="region" aria-label="Central audit, scroll horizontally for all columns"><table class="widefat striped tfv-native-audit"><tr><th>UTC</th><th>Site</th><th>Actor</th><th>Tool</th><th>Status</th></tr>';
 		if ( Engine::enabled() ) {
 			foreach ( Policy::calls( $audit_site ) as $row ) {
 				echo '<tr>';
@@ -290,7 +290,7 @@ final class Control_Center {
 				} echo '</tr>';
 			}
 		}
-		echo '</table><h2>Safe migration</h2><p>Connect a second client to the native URL and call tfv_network_status. Test discovery, OAuth, writes, isolation and rollback first. Existing Easy MCP OAuth records remain intact. This checkbox is an owner declaration of completed validation.</p>';
+		echo '</table></div><h2>Safe migration</h2><p>Connect a second client to the native URL and call tfv_network_status. Test discovery, OAuth, writes, isolation and rollback first. Existing Easy MCP OAuth records remain intact. This checkbox is an owner declaration of completed validation.</p>';
 		foreach ( array(
 			'mark-validated' => 'Record completed native validation',
 			'retire-legacy'  => 'Deactivate legacy Easy MCP (retain all records)',

@@ -56,10 +56,11 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 | Original Studio single-site suite, PHP 8.3 | 1,727 passed, 0 failed | Native engine stays disabled on single site |
 | Original Studio Multisite suite, PHP 8.3 | 2,050 passed, 0 failed | Includes existing pattern/editability regressions |
 | Deployment suite, PHP 8.3 | 18 passed, 0 failed | Real WP upgrader/filesystem/ZIP; HTTP transfer intercepted locally |
+| Real 0.23.4 source upgrade, PHP 8.3 | 8 passed, 0 failed | Core ZIP replacement, fresh bootstrap, legacy OAuth/key/content/theme preservation |
 | JS regressions | 77 passed, 0 failed | Configurator/media/manifest/mobile checks |
-| PHP parser compatibility | 1,076 files per version, 0 errors | Actual PHP 7.4, 8.3, 8.4, 8.5 parsers; full bundled PHP |
+| PHP parser compatibility | 1,080 files per version, 0 errors | Actual PHP 7.4, 8.3, 8.4, 8.5 parsers; full bundled PHP |
 | WordPress Coding Standards | Clean | TFV code; pinned vendor formatting excluded explicitly |
-| Gutenberg PHP markup generation | Generated successfully | Browser validation still pending |
+| Gutenberg editor, GitHub PHP 8.3 | 20 scenarios / 147 blocks valid | Actual browser over HTTP |
 | Sample native Gutenberg page | Editability score 100 | Disposable selected-site fixture |
 
 Native checks cover discovery/schema materialisation, PKCE OAuth client registration,
@@ -81,19 +82,33 @@ now resets its own fixture counters; production rate limiting remains unchanged.
 Earlier implementation findings (negative media ID mapping, single-site boot,
 subsite OAuth floor, nested context restoration and content-bearing log isolation)
 were corrected and covered before this candidate report. Resource-scope bypasses
-in inherited resource handlers were also corrected and regression-tested.
+in inherited resource handlers were also corrected and regression-tested. The inherited revocation endpoint
+also advertised zero Content-Length while WordPress emitted a JSON string; native
+revocation now serves an actual empty 200 response. Native resource discovery uses
+a distinct resource issuer so parallel legacy root discovery is preserved.
 
 ## Observed GitHub CI evidence
 
-[Run 43840736899](https://github.com/furesat/tfv-nexus/actions/runs/43840736899)
-passed all five jobs at commit `4e19133de457eb637ddf30e75c47d851e421e3fb`:
+[Run 43845193838](https://github.com/furesat/tfv-nexus/actions/runs/43845193838)
+passed all five jobs at commit `42b90f6c7b7c923ce0abd4399640aa42b84418c5`:
 package/build/PHPCS, and MySQL 8.0 Multisite on PHP 7.4, 8.3, 8.4 and 8.5.
-Each PHP job passed 87 native checks, 2,050 Studio assertions and 18 actual
-installer/rollback checks. PHP 8.3 additionally passed nine real HTTP MCP checks,
-20 Gutenberg scenarios / 147 blocks and Control Center desktop/mobile rendering.
-The current follow-up adds explicit wrong-site resource refusal, browser OAuth
-lifecycle, the existing Studio MCP suite and a mobile overflow assertion. Its final
-results must be observed before those additions are described as passed.
+Each PHP job passed 88 native checks, 2,050 Studio assertions and 18 actual
+installer/rollback checks. PHP 8.3 additionally passed:
+
+- 11 real HTTP MCP/discovery/isolation checks, including both plugins network-active.
+- The existing Studio MCP suite: 30 checks against the native endpoint.
+- Gutenberg editor: 20 scenarios and 147 valid blocks.
+- Desktop/mobile Control Center, including no outer mobile viewport overflow.
+- Native browser OAuth: 11 checks, including challenge-driven discovery, PKCE
+  consent, restricted scopes, rotation, old-token refusal and real revocation.
+- Legacy browser OAuth: 8 checks. Its token still authenticated after native
+  consent, rotation and revocation. Legacy refresh/revocation were not modified.
+
+Machine-readable evidence is in `evidence/github-ci-validation.json` and the
+`evidence/mysql-83-*.json` reports. Subsequent verification for the current branch
+is visible in [PR #69 checks](https://github.com/furesat/tfv-nexus/pull/69/checks).
+The final mobile audit adjustment preserves readable columns inside a keyboard
+focusable horizontal panel instead of breaking every few characters.
 
 ## Feature comparison
 
@@ -103,7 +118,7 @@ and verification status. [INVENTORY.json](INVENTORY.json) is machine-readable.
 | Upstream feature | Nexus counterpart | Verification / current limitation |
 |---|---|---|
 | MCP discovery and tools | Bundled native protocol/runtime | Legacy MCP calls tested; modern async held |
-| OAuth / API keys | Separate native issuer and key ring | Owner PKCE, refresh/revocation and device flows tested; delegated connect policy tested; client-specific HTTP validation pending |
+| OAuth / API keys | Separate native issuer and key ring | PKCE/refresh/revocation/device tested; actual browser HTTP native/legacy coexistence passed; production client-specific HTTPS pending |
 | WordPress Abilities | Native dynamic registrar and Studio abilities | Catalogue and Studio ability execution tested |
 | REST tools | Dedicated tools plus core content-route allowlist | Core read and policy-bypass refusal tested; arbitrary plugin REST intentionally restricted |
 | Content / Gutenberg | Scoped core and TFV tools | Create/list/isolation and editability 100 fixture tested |
@@ -123,22 +138,19 @@ and verification status. [INVENTORY.json](INVENTORY.json) is machine-readable.
 This is an implementation review with automated tests, not an independent audit.
 The following gates remain open and block promotion to a stable production release:
 
-1. HTTPS/proxy/header and actual ChatGPT/Claude client OAuth validation. Real
-   HTTP discovery/authentication/selected-site isolation passed in GitHub CI;
-   the additional browser PKCE lifecycle test is being validated separately.
+1. Production HTTPS/proxy/header and actual ChatGPT/Claude client OAuth validation.
+   Real HTTP discovery, isolated tools and full browser PKCE lifecycle passed in CI
+   with both native and legacy plugins network-active.
 2. Production-host validation and independent restore rehearsal. Disposable MySQL
    8.0 installation/verified code rollback passed on PHP 7.4, 8.3, 8.4 and 8.5;
    this does not replace a production database/uploads recovery plan.
-3. Final mobile overflow validation after visual review. Browser editor validation
-   passed 20 scenarios and 147 blocks; desktop/mobile Control Center rendered,
-   but visual review found long audit/hash overflow and prompted a scoped fix.
-4. Optional integration/provider-specific tests. `switch_to_blog()` does not load
+3. Optional integration/provider-specific tests. `switch_to_blog()` does not load
    another site's PHP plugins/theme, and provider discovery can depend on main-site
    configuration; a subsite-only integration needs an internal
    selected-site bootstrap bridge or explicit network activation/validation.
-5. Site-bound async task execution and delegation-specific approval UX. Async is
+4. Site-bound async task execution and delegation-specific approval UX. Async is
    held closed; delegated users cannot self-approve critical owner-only requests.
-6. Additional OAuth negative/concurrent branches, generic plugin/theme installation and every
+5. Additional OAuth negative/concurrent branches, generic plugin/theme installation and every
    privileged file/history mode need additional branch coverage before full parity.
 
 No full compatibility, full production readiness or completed cutover is asserted.
@@ -155,8 +167,15 @@ unchanged. Use the candidate for isolated validation and retain the working 0.23
 - `python3 scripts/audit-native-import.py /explicit/upstream-snapshot` verifies all
   frozen original hashes and lists the manually adapted files. It never downloads
   or rewrites source.
+- `WP_ROOT=... TFV_TEST_PACKAGE=... php scripts/test-studio-migration.php` tests
+  a separate disposable installation of real 0.23.4 code. The baseline was rebuilt
+  from the verified main snapshot, not simulated by changing only a version header.
+  It validates a stored legacy OAuth token row and its cryptographic validity;
+  actual legacy browser OAuth is covered separately by the HTTP workflow.
 - `.github/workflows/native-mcp.yml` provides a controlled package + MySQL/PHP matrix
   and browser validation workflow. It does not deploy production or merge anything.
 
 See [INSTALL-MIGRATE.md](INSTALL-MIGRATE.md) for installation, automated package
 transfer, policy examples, cutover and crash/rollback recovery instructions.
+
+Turkish installation and migration guide: [KURULUM-VE-GECIS-TR.md](KURULUM-VE-GECIS-TR.md).
