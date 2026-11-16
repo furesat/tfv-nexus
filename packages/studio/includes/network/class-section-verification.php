@@ -39,10 +39,10 @@ final class Section_Verification {
 				unset( $source_id );
 			}
 		}
-		$scope       = 'mapped';
-		$pagination  = array();
+		$scope      = 'mapped';
+		$pagination = array();
 		if ( ! $pages && $include_published ) {
-			$inventory = self::published_page_inventory( $site_id, $page_number );
+			$inventory  = self::published_page_inventory( $site_id, $page_number );
 			$pages      = $inventory['pages'];
 			$scope      = 'published';
 			$pagination = array(
