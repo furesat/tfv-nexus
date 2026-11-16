@@ -86,6 +86,7 @@ final class Package_Stager {
 					'type'                 => 'object',
 					'properties'           => array(
 						'download_url'     => array( 'type' => 'string' ),
+						'archive_member'   => array( 'type' => 'string', 'enum' => array( 'tfv-dynamic-studio.zip' ) ),
 						'sha256'           => array( 'type' => 'string', 'pattern' => '^[a-fA-F0-9]{64}$' ),
 						'expected_version' => array( 'type' => 'string' ),
 					),
@@ -266,6 +267,9 @@ final class Package_Stager {
 			|| ! is_string( $input['expected_version'] ) ) {
 			return new \WP_Error( 'tfv_stage_source_input', 'HTTPS source, SHA-256 and version required.', array( 'status' => 400 ) );
 		}
+		if ( isset( $input['archive_member'] ) && 'tfv-dynamic-studio.zip' !== $input['archive_member'] ) {
+			return new \\WP_Error( 'tfv_stage_source_member', 'Only the Studio ZIP from a GitHub Actions artifact is accepted.', array( 'status' => 400 ) );
+		}
 		$parts = wp_parse_url( $input['download_url'] );
 		$host  = is_array( $parts ) && isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
 		if ( ! is_array( $parts ) || ! isset( $parts['scheme'] ) || 'https' !== strtolower( $parts['scheme'] )
@@ -293,10 +297,46 @@ final class Package_Stager {
 		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response )
 			|| ! is_file( $tmp ) || filesize( $tmp ) < 100
-			|| filesize( $tmp ) > \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES
-			|| ! hash_equals( strtolower( $input['sha256'] ), hash_file( 'sha256', $tmp ) ) ) {
+			|| filesize( $tmp ) > \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES ) {
 			wp_delete_file( $tmp );
 			return new \WP_Error( 'tfv_stage_source_hash', 'HTTPS transfer failed, exceeds size limit, or has a SHA-256 mismatch.', array( 'status' => 400 ) );
+		}
+		if ( isset( $input['archive_member'] ) ) {
+			if ( ! class_exists( '\ZipArchive' ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_zip', 'ZIP extension required.', array( 'status' => 500 ) );
+			}
+			$artifact = new \ZipArchive();
+			if ( true !== $artifact->open( $tmp ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_zip', 'Invalid GitHub Actions archive.', array( 'status' => 400 ) );
+			}
+			$member = $artifact->statName( 'tfv-dynamic-studio.zip' );
+			$valid  = $artifact->numFiles <= 3 && is_array( $member )
+				&& isset( $member['size'] ) && $member['size'] >= 100
+				&& $member['size'] <= \TFV\Studio\Network\Plugin_Installer::MAX_ZIP_BYTES;
+			$inner = $valid ? $artifact->getFromName( 'tfv-dynamic-studio.zip' ) : false;
+			$artifact->close();
+			if ( ! is_string( $inner ) || ! hash_equals( strtolower( $input['sha256'] ), hash( 'sha256', $inner ) ) ) {
+				wp_delete_file( $tmp );
+				return new \WP_Error( 'tfv_stage_artifact_hash', 'Inner Studio ZIP SHA-256 mismatch or invalid archive.', array( 'status' => 400 ) );
+			}
+			$new_tmp = wp_tempnam( 'tfv-native-inner.zip' );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Verified isolated package handoff in private temporary storage.
+			$written = $new_tmp ? file_put_contents( $new_tmp, $inner, LOCK_EX ) : false;
+			unset( $inner );
+			wp_delete_file( $tmp );
+			if ( ! $new_tmp || false === $written || (int) $member['size'] !== $written ) {
+				if ( $new_tmp ) {
+					wp_delete_file( $new_tmp );
+				}
+				return new \WP_Error( 'tfv_stage_artifact_write', 'Cannot stage the verified inner ZIP.', array( 'status' => 500 ) );
+			}
+			$tmp = $new_tmp;
+		}
+		if ( ! hash_equals( strtolower( $input['sha256'] ), hash_file( 'sha256', $tmp ) ) ) {
+			wp_delete_file( $tmp );
+			return new \WP_Error( 'tfv_stage_source_hash', 'ZIP SHA-256 mismatch after transfer.', array( 'status' => 400 ) );
 		}
 		// Issue a normal actor-bound ticket only after download and checksum verification.
 		$ticket = self::issue( array( 'sha256' => $input['sha256'], 'expected_version' => $input['expected_version'] ) );
