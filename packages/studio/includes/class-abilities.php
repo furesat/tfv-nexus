@@ -663,7 +663,7 @@ final class Abilities {
 			),
 			'insert-section'                => array(
 				'label'       => 'Insert a section into a page',
-				'description' => 'Inserts a design pattern (by slug) or a single TFV block (by name with attributes and optional inner_blocks) into a page. Example for animated testimonials: block "tfv/testimonials", attributes {"tfvAnimation":{"entrance":"slide-up","stagger":120}}, inner_blocks [{"attributes":{"quote":"…","name":"…"}}]. Only use real customer quotes.',
+				'description' => 'Inserts a design pattern (by slug) or a single TFV block (by name with attributes and optional inner_blocks) into a page. Draft patterns report inherited examples; published pages reject sample-filled patterns. Example for animated testimonials: block "tfv/testimonials", attributes {"tfvAnimation":{"entrance":"slide-up","stagger":120}}, inner_blocks [{"attributes":{"quote":"…","name":"…"}}]. Only use real customer quotes.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
 					'post_id'      => $post_id,
@@ -1820,13 +1820,38 @@ final class Abilities {
 		} else {
 			return new \WP_Error( 'tfv_missing_input', __( 'Provide either "pattern" or "block".', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
 		}
-		return self::change_page(
+		// A library pattern is illustrative until media, copy and CTAs are reviewed.
+		$sample_warnings = ! empty( $input['pattern'] ) ? Template_Review::warnings( $new, $new ) : array();
+		if ( $sample_warnings ) {
+			$post = Page_Builder::editable_post( $input['post_id'] );
+			if ( is_wp_error( $post ) ) {
+				return $post;
+			}
+			if ( 'publish' === $post->post_status ) {
+				return new \WP_Error(
+					'tfv_sample_pattern_live',
+					__( 'This pattern contains sample content. Insert it into a draft and replace media, links and text before publishing.', 'tfv-dynamic-studio' ),
+					array(
+						'status'                  => 409,
+						'review_required'         => true,
+						'sample_content_warnings' => $sample_warnings,
+					)
+				);
+			}
+		}
+		$result = self::change_page(
 			$input['post_id'],
 			static function ( $blocks ) use ( $new, $position ) {
 				return Page_Builder::insert( $blocks, $new, $position );
 			},
 			$summary
 		);
+		if ( ! is_wp_error( $result ) && ! empty( $input['pattern'] ) ) {
+			$result['review_required']         = ! empty( $sample_warnings );
+			$result['sample_content_warnings'] = $sample_warnings;
+			$result['warning_paths_relative']  = true;
+		}
+		return $result;
 	}
 
 	/**
@@ -2067,6 +2092,11 @@ final class Abilities {
 			$data['post_status'] = 'draft';
 		}
 
+		// Invalid media must not leave behind a partially created or updated item.
+		if ( ! empty( $input['image_id'] ) && ! wp_attachment_is_image( (int) $input['image_id'] ) ) {
+			return new \WP_Error( 'tfv_invalid_media', __( 'image_id is not an image in this site\'s Media Library.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
+		}
+
 		$id = empty( $data['ID'] ) ? wp_insert_post( wp_slash( $data ), true ) : wp_update_post( wp_slash( $data ), true );
 		if ( is_wp_error( $id ) ) {
 			return $id;
@@ -2076,9 +2106,6 @@ final class Abilities {
 			update_post_meta( $id, 'tfv_' . sanitize_key( $key ), is_string( $value ) ? wp_slash( $value ) : $value );
 		}
 		if ( ! empty( $input['image_id'] ) ) {
-			if ( ! wp_attachment_is_image( (int) $input['image_id'] ) ) {
-				return new \WP_Error( 'tfv_invalid_media', __( 'image_id is not an image in this site\'s Media Library.', 'tfv-dynamic-studio' ), array( 'status' => 400 ) );
-			}
 			set_post_thumbnail( $id, (int) $input['image_id'] );
 		}
 
