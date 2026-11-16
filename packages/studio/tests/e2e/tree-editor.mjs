@@ -16,7 +16,7 @@ const page = await ( await browser.newContext() ).newPage();
 await page.goto( `${ BASE }/wp-login.php` );
 await page.fill( '#user_login', process.env.WP_USER || 'admin' );
 await page.fill( '#user_pass', process.env.WP_PASS || '' );
-await Promise.all( [ page.waitForNavigation(), page.click( '#wp-submit' ) ] );
+await Promise.all( [ page.waitForNavigation( { waitUntil: 'domcontentloaded', timeout: 90000 } ), page.click( '#wp-submit' ) ] );
 await page.goto( `${ BASE }/wp-admin/post-new.php?post_type=page` );
 await page.waitForFunction( () => window.wp?.blocks?.getBlockTypes?.().length > 50, null, { timeout: 60000 } );
 const result = await page.evaluate( ( list ) => {

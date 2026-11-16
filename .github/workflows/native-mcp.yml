@@ -118,10 +118,12 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.61.0
           npx playwright install --with-deps chromium
-          php -S localhost:18992 -t /tmp/native-wp packages/studio/tests/native/router.php > /tmp/native-http.log 2>&1 &
+          PHP_CLI_SERVER_WORKERS=4 php -S localhost:18992 -t /tmp/native-wp packages/studio/tests/native/router.php > /tmp/native-http.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           for attempt in 1 2 3 4 5; do curl -fsS http://localhost:18992/wp-json/ >/dev/null && break || sleep 1; done
+          php packages/studio/tests/native/http-fixture.php
+          node packages/studio/tests/native/http.mjs
           php packages/studio/tests/e2e/tree-markup.php > /tmp/native-tree-markup.json
           node packages/studio/tests/e2e/tree-editor.mjs
           node packages/studio/tests/native/control-center.mjs
@@ -129,4 +131,8 @@ jobs:
         if: always()
         with:
           name: native-mcp-php-${{ matrix.php }}
-          path: /tmp/native-*.json
+          path: |
+            /tmp/native-*-report.json
+            /tmp/native-integration.json
+            /tmp/native-deploy.json
+            /tmp/native-control-*.png

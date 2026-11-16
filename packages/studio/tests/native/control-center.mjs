@@ -7,7 +7,7 @@ try {
   await page.goto(base + '/wp-login.php');
   await page.fill('#user_login', process.env.WP_USER || 'native-owner');
   await page.fill('#user_pass', process.env.WP_PASS || '');
-  await Promise.all([page.waitForNavigation(), page.click('#wp-submit')]);
+  await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded',timeout:90000}), page.click('#wp-submit')]);
   await page.goto(base + '/wp-admin/network/admin.php?page=tfv-nexus');
   await page.getByRole('heading', {name:'TFV Nexus · AI Control Center',exact:true}).waitFor();
   await page.getByRole('heading', {name:'Owner Autopilot & delegated access',exact:true}).waitFor();

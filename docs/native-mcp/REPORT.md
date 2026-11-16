@@ -44,10 +44,10 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 
 | Check | Result | Boundary |
 |---|---|---|
-| Native integration, PHP 7.4.33 | 65 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.3.36 | 65 passed, 0 failed | Real WordPress Multisite, in-process REST |
-| Native integration, PHP 8.4.27 | 65 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
-| Native integration, PHP 8.5.12 | 65 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 7.4.33 | 80 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.3.36 | 80 passed, 0 failed | Real WordPress Multisite, in-process REST |
+| Native integration, PHP 8.4.27 | 80 passed, 0 failed | Real WordPress, copied disposable DB, in-process REST |
+| Native integration, PHP 8.5.12 | 80 passed, 0 failed | Real WordPress Multisite, in-process REST |
 | Original Studio single-site suite, PHP 8.3 | 1,727 passed, 0 failed | Native engine stays disabled on single site |
 | Original Studio Multisite suite, PHP 8.3 | 2,050 passed, 0 failed | Includes existing pattern/editability regressions |
 | Deployment suite, PHP 8.3 | 18 passed, 0 failed | Real WP upgrader/filesystem/ZIP; HTTP transfer intercepted locally |
@@ -58,7 +58,8 @@ The operating-system sandbox disallows listening HTTP sockets and Chromium launc
 | Sample native Gutenberg page | Editability score 100 | Disposable selected-site fixture |
 
 Native checks cover discovery/schema materialisation, PKCE OAuth client registration,
-consent/code exchange/scope validation/replay rejection, actual REST authentication,
+consent/code exchange/scope validation/replay rejection, refresh rotation and
+revocation, device issuance/polling/scoped consent/one-use redemption, actual REST authentication,
 site creation and automatic inclusion, ordinary admin boundaries, per-site policy,
 content and audit isolation, signed browser approval and replay rejection, direct
 and binary media upload/site binding, revoked/disabled policy boundaries, controlled
@@ -84,7 +85,7 @@ and verification status. [INVENTORY.json](INVENTORY.json) is machine-readable.
 | Upstream feature | Nexus counterpart | Verification / current limitation |
 |---|---|---|
 | MCP discovery and tools | Bundled native protocol/runtime | Legacy MCP calls tested; modern async held |
-| OAuth / API keys | Separate native issuer and key ring | Owner PKCE flow tested; delegated connect policy tested; device/refresh/revocation branches not fully exercised |
+| OAuth / API keys | Separate native issuer and key ring | Owner PKCE, refresh/revocation and device flows tested; delegated connect policy tested; client-specific HTTP validation pending |
 | WordPress Abilities | Native dynamic registrar and Studio abilities | Catalogue and Studio ability execution tested |
 | REST tools | Dedicated tools plus core content-route allowlist | Core read and policy-bypass refusal tested; arbitrary plugin REST intentionally restricted |
 | Content / Gutenberg | Scoped core and TFV tools | Create/list/isolation and editability 100 fixture tested |
@@ -115,7 +116,7 @@ The following gates remain open and block promotion to a stable production relea
    selected-site bootstrap bridge or explicit network activation/validation.
 5. Site-bound async task execution and delegation-specific approval UX. Async is
    held closed; delegated users cannot self-approve critical owner-only requests.
-6. OAuth refresh/device/revocation, generic plugin/theme installation and every
+6. Additional OAuth negative/concurrent branches, generic plugin/theme installation and every
    privileged file/history mode need additional branch coverage before full parity.
 
 No full compatibility, full production readiness or completed cutover is asserted.
