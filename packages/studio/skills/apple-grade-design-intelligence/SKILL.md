@@ -23,6 +23,14 @@ Apple rules for native platforms do not automatically apply to the web. Glass ma
 ## Phase 1 | ARCHITECT
 Classify platform: web / wordpress-gutenberg / native-ios / native-ipados / native-macos / concept. Define one clear user goal, audience, primary action, brand, product truth, legal claims, content language, mobile context, task flow and conversion. Identify confirmed site/blog ID and permissions, registered core/TFV blocks, media-library IDs and fonts before recommending implementation. Missing information becomes an explicit reversible proposal, not a fabricated fact.
 
+## Required architecture and typographic research (read before making routes)
+The bundled reference documents are part of this skill and copied into the Native MCP skill catalogue:
+- `references/ARCHITECTURE_ATLAS.md`: 12 composition families, three architecture layers, a 7-axis decision vector and a designer's-eye critique method.
+- `references/TYPE_AND_COLOR_ATLAS.md`: nine typography voices, ten color strategies, pairing and licensing guidance, and responsive typography checks.
+- `references/DESIGNERS_EYE_PROTOCOL.md`: first-principles art direction, anti-generic pattern checks and review evidence.
+
+Start from user goal and information architecture. Choose a spatial family before any font or color. Offer three routes that differ meaningfully in spatial grammar, typography voice and media logic, not just palette. Consider the seven design axes and explain what is distinct in each. A style family is not a fixed template, font list or sector default. Never copy a third-party design. The source library teaches composition critique, not Apple-native component rules; always verify web accessibility and WordPress editability separately.
+
 ## Phase 2 | ART DIRECTOR
 Generate THREE substantially different creative directions for the client. Each must vary by actual composition, rhythm, editorial thesis, imagery and visual metaphor, not just swapping palettes. Choose one with concrete business rationale and reveal tradeoffs. Test brand specificity by masking the logo; a generic SaaS/hotel look that could fit anyone is a design failure.
 
