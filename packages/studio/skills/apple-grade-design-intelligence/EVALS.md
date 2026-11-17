@@ -17,3 +17,9 @@
 
 ## Before claiming release ready
 WordPress PHP single-site + multisite tests, MCP tests, PHPCS, Gutenberg editor validation, a staging Native MCP round trip, real customer-role edit/save/reopen and multi-viewport accessibility review are required. This file documents tests; it does NOT assert they ran.
+
+## Reference library regression checks
+- Source index contains 27 individual reference Markdown files, catalogued at 25 distinct URLs.
+- Every catalog entry points to a bundled readable file, HTTPS original reference, and safe summary rather than redistributed source text.
+- The Native MCP mirror text_files() recurses the `references` and `sources` directories and includes Markdown/JSON files.
+- Design creation references the library selectively; restricted/404 source statuses never count as verified source content.

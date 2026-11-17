@@ -106,6 +106,18 @@ $bad_weight['quality']['dimensions'][0]['weight'] = 1;
 $apple_wrong = Skill_Runs::submit( $site['run_id'], 'apple-grade-design-intelligence', $bad_weight );
 T::contains( 'weight', implode( ' ', $apple_wrong['errors'] ), 'Wrong rubric weights rejected' );
 
+// Source library must ship as individual original source records via the Native MCP mirror.
+$source_catalog_path = Skills::dir() . 'apple-grade-design-intelligence/references/sources/catalog.json';
+T::ok( is_readable( $source_catalog_path ), 'Apple-grade source catalog is bundled' );
+$source_catalog = json_decode( file_get_contents( $source_catalog_path ), true );
+T::same( 27, count( $source_catalog['records'] ), 'All 27 source notes are catalogued individually' );
+T::same( 25, $source_catalog['distinct_urls'], '25 distinct research URLs are indexed' );
+foreach ( $source_catalog['records'] as $source ) {
+  T::ok( is_readable( Skills::dir() . 'apple-grade-design-intelligence/references/' . $source['file'] ), 'Source note bundled: ' . $source['slug'] );
+  T::ok( 0 === strpos( $source['url'], 'https://' ), 'Source is an HTTPS reference: ' . $source['slug'] );
+  T::same( false, $source['source_content_copied'], 'Source contains original notes only: ' . $source['slug'] );
+}
+
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
 $off = Skills::select( 'Build a new website for a bakery' );

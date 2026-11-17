@@ -31,6 +31,11 @@ The bundled reference documents are part of this skill and copied into the Nativ
 
 Start from user goal and information architecture. Choose a spatial family before any font or color. Offer three routes that differ meaningfully in spatial grammar, typography voice and media logic, not just palette. Consider the seven design axes and explain what is distinct in each. A style family is not a fixed template, font list or sector default. Never copy a third-party design. The source library teaches composition critique, not Apple-native component rules; always verify web accessibility and WordPress editability separately.
 
+## Mandatory source library
+Read `references/SOURCES_INDEX.md` before architecture decisions. It indexes 27 separately saved source notes and their original URLs; `references/sources/catalog.json` provides a machine-readable catalogue with verification statuses. Inspect only the **relevant** individual source notes for each client: at least one information-architecture source, one composition source, one typography source, and WCAG for web-facing UI. Read `references/EIGHT_TYPOGRAPHIC_SYSTEMS.md` for eight distinct structural grammars, then study `references/ARCHITECTURE_ATLAS.md`, `references/TYPE_AND_COLOR_ATLAS.md` and `references/DESIGNERS_EYE_PROTOCOL.md`.
+
+These source notes are original research summaries, not copies or licenses for upstream materials. Recheck time-sensitive source URLs. `SEARCH_VERIFIED_ACCESS_RESTRICTED` denotes a discovery-only source, not a full content inspection. For every proposed design, cite the actual source URLs that informed a decision, explain the original application, and avoid merely reproducing a popular visual pattern.
+
 ## Phase 2 | ART DIRECTOR
 Generate THREE substantially different creative directions for the client. Each must vary by actual composition, rhythm, editorial thesis, imagery and visual metaphor, not just swapping palettes. Choose one with concrete business rationale and reveal tradeoffs. Test brand specificity by masking the logo; a generic SaaS/hotel look that could fit anyone is a design failure.
 
