@@ -1,5 +1,7 @@
 # TFV Dynamic Studio: guide for AI agents
 
+**FuresArt-specific startup:** For work on the reusable FuresArt → native Gutenberg element library, first read `docs/FURESART-WORKSHOP.md` and `design-elements/furesart-map.json`. That living Markdown log defines exactly what to do next and MUST be updated after every element-audit or implementation step. Never confuse this with importing or converting a whole site.
+
 Read this first. It explains what this plugin lets you do in WordPress, how to call the tools, and the rules that keep every site editable by the customer after delivery.
 
 ## 1. The goal

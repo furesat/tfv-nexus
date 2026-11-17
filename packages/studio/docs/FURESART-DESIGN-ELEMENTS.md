@@ -1,5 +1,7 @@
 # FuresArt → TFV Studio Design Elements
 
+**Work continuity:** Before modifying these components, read and maintain [`FURESART-WORKSHOP.md`](FURESART-WORKSHOP.md). That file is the canonical agent handoff, active-site queue, step-by-step change log and acceptance gate; this document remains the technical design reference.
+
 ## Goal
 **Not a page or site converter.** This initiative increases the *native Gutenberg design vocabulary* of TFV Studio. The FuresArt repo is the ongoing visual/behavioral reference. New WordPress sites are authored from editable elements rather than copies of generated HTML/CSS/JS.
 
