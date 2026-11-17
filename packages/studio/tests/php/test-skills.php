@@ -10,9 +10,9 @@ $runs_before     = get_option( Skill_Runs::OPTION, null );
 delete_site_option( Skills::OPTION );
 $admin = T::admin();
 
-$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'visual-qa-director', 'customer-editability-auditor' );
+$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'design-architecture-director-cloud', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'visual-qa-director', 'customer-editability-auditor' );
 $reg = Skills::registry();
-T::same( $ids, array_keys( $reg['skills'] ), 'Ten skills in working order' );
+T::same( $ids, array_keys( $reg['skills'] ), 'Eleven skills registered, Cloud opt in' );
 foreach ( $reg['skills'] as $id => $skill ) {
 	T::ok( is_readable( $skill['file'] ) && is_readable( $skill['schema'] ) && is_readable( dirname( $skill['file'] ) . '/EXAMPLE.json' ), $id . ': instructions, schema and example ship with the plugin' );
 	T::lacks( 'NOT INTEGRATED', Skills::text( $id ), $id . ': instructions no longer say they are inactive' );
@@ -55,7 +55,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 // Selection.
 wp_set_current_user( $admin );
 $site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
-T::same( $ids, $site['order'], 'A new website uses all ten skills in order' );
+T::same( array_values( array_diff( $ids, array( 'design-architecture-director-cloud' ) ) ), $site['order'], 'Default website keeps ten skill sequence without Cloud' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
 T::ok( strlen( wp_json_encode( $site ) ) < 30000, 'Brief mode keeps the selection small (' . strlen( wp_json_encode( $site ) ) . ' bytes)' );
@@ -270,6 +270,49 @@ $qa_name_required = json_decode( wp_json_encode( $qa_example ) );
 unset( $qa_name_required->checks[0]->name );
 T::ok( (bool) Json_Schema::validate( $qa_name_required, $qa_schema ), 'Every QA check requires an explicit category' );
 
+// Cloud variant must be separate, opt-in, and preserve the entire original v1.4 gate.
+T::same( 'design-architecture-director-cloud', Skills::resolve( 'design architecture director cloud' ), 'Cloud alternative resolves by explicit name' );
+$cloud_opt = Skills::select( 'Create an original bakery website', array( 'design architecture director cloud' ) );
+T::ok( in_array( 'design-architecture-director-cloud', $cloud_opt['order'], true ), 'Explicit opt-in selects the Cloud variant' );
+T::ok( ! in_array( 'design-architecture-director', $cloud_opt['order'], true ), 'Cloud prevents duplicate base architecture pass' );
+$cloud_apple = null;
+foreach ( $cloud_opt['selected'] as $selected_skill ) {
+    if ( 'apple-grade-design-intelligence' === $selected_skill['id'] ) {
+        $cloud_apple = $selected_skill;
+        break;
+    }
+}
+T::ok( is_array( $cloud_apple ) && in_array( 'design-architecture-director-cloud', $cloud_apple['uses_handoffs_of'], true ), 'Apple review receives Cloud instead of base handoff' );
+$base_unmodified = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( 'tfv-design-architecture-director@1.4.0', $base_unmodified->skill, 'Standard v1.4 remains independent and unchanged' );
+$cloud_schema = Skills::schema( 'design-architecture-director-cloud' );
+$cloud_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director-cloud/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $cloud_example, $cloud_schema ), 'Combined Cloud example validates v1.4 inheritance plus new fields' );
+$cloud_sources = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director-cloud', 'part' => 'sources' ) );
+T::same( 27, count( $cloud_sources['sources']['records'] ), 'All original 27 source references are independently accessible in Cloud' );
+$cloud_methods = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director-cloud', 'part' => 'cloud-methods' ) );
+T::ok( false !== strpos( $cloud_methods['cloud_methods'], 'frontend-design' ) && 10 === count( $cloud_methods['cloud_themes']['themes'] ), 'Claude methodology and ten optional theme references are discoverable' );
+$cloud_missing_method = json_decode( wp_json_encode( $cloud_example ), true );
+array_pop( $cloud_missing_method['cloud_methods'] );
+T::ok( (bool) Json_Schema::validate( $cloud_missing_method, $cloud_schema ), 'Cloud six-method coverage cannot omit an entry' );
+$cloud_dupe_method = json_decode( wp_json_encode( $cloud_example ), true );
+$cloud_dupe_method['cloud_methods'][0]['source_id'] = $cloud_dupe_method['cloud_methods'][1]['source_id'];
+$cloud_run = Skills::select( 'Make bakery site', array( 'design architecture director cloud' ) )['run_id'];
+$cloud_result = Skill_Runs::submit( $cloud_run, 'design-architecture-director-cloud', $cloud_dupe_method );
+T::contains( 'six stored Claude methodology', implode( ' ', $cloud_result['errors'] ), 'Duplicate Claude method is rejected at runtime' );
+$cloud_copy = json_decode( wp_json_encode( $cloud_example ), true );
+array_pop( $cloud_copy['source_coverage'] );
+T::ok( (bool) Json_Schema::validate( $cloud_copy, $cloud_schema ), 'Cloud still requires every original source record' );
+$cloud_same_themes = json_decode( wp_json_encode( $cloud_example ), true );
+$cloud_same_themes['theme_studies'][1]['color_strategy'] = $cloud_same_themes['theme_studies'][0]['color_strategy'];
+$cloud_run = Skills::select( 'Make bakery site', array( 'design architecture director cloud' ) )['run_id'];
+$cloud_result = Skill_Runs::submit( $cloud_run, 'design-architecture-director-cloud', $cloud_same_themes );
+T::contains( 'Cloud theme strategy', implode( ' ', $cloud_result['errors'] ), 'Identical theme color grammar is rejected' );
+$cloud_good = json_decode( wp_json_encode( $cloud_example ), true );
+$cloud_run = Skills::select( 'Make bakery site', array( 'design architecture director cloud' ) )['run_id'];
+$cloud_result = Skill_Runs::submit( $cloud_run, 'design-architecture-director-cloud', $cloud_good );
+T::ok( $cloud_result['accepted'], 'Cloud handoff with 27+6 sources and three theme directions passes original semantic gates' );
+
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
 $off = Skills::select( 'Build a new website for a bakery' );
@@ -381,7 +424,7 @@ if ( is_array( $page ) ) {
 }
 $guide = Studio::run( 'get-ai-guide', array() );
 T::contains( 'select-skills', $guide['start'], 'The AI guide starts with select-skills' );
-T::same( 10, count( $guide['skills'] ), 'The AI guide lists the ten skills' );
+T::same( 11, count( $guide['skills'] ), 'The AI guide lists all eleven registered skills' );
 
 if ( is_multisite() ) {
 	$blog = wpmu_create_blog( get_network()->domain, '/tfv-skills-iso/', 'Skills isolation', $admin );

@@ -1,0 +1,277 @@
+{
+  "created_at": "2026-11-17",
+  "origin": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/",
+  "policy": "OPTIONAL, NEVER AUTO-APPLIED",
+  "themes": [
+    {
+      "id": "ocean-depths",
+      "colors": [
+        {
+          "name": "Deep Navy",
+          "hex": "#1a2332"
+        },
+        {
+          "name": "Teal",
+          "hex": "#2d8b8b"
+        },
+        {
+          "name": "Seafoam",
+          "hex": "#a8dadc"
+        },
+        {
+          "name": "Cream",
+          "hex": "#f1faee"
+        }
+      ],
+      "display_candidate": "DejaVu Sans Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/ocean-depths.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "sunset-boulevard",
+      "colors": [
+        {
+          "name": "Burnt Orange",
+          "hex": "#e76f51"
+        },
+        {
+          "name": "Coral",
+          "hex": "#f4a261"
+        },
+        {
+          "name": "Warm Sand",
+          "hex": "#e9c46a"
+        },
+        {
+          "name": "Deep Purple",
+          "hex": "#264653"
+        }
+      ],
+      "display_candidate": "DejaVu Serif Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/sunset-boulevard.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "forest-canopy",
+      "colors": [
+        {
+          "name": "Forest Green",
+          "hex": "#2d4a2b"
+        },
+        {
+          "name": "Sage",
+          "hex": "#7d8471"
+        },
+        {
+          "name": "Olive",
+          "hex": "#a4ac86"
+        },
+        {
+          "name": "Ivory",
+          "hex": "#faf9f6"
+        }
+      ],
+      "display_candidate": "FreeSerif Bold",
+      "body_candidate": "FreeSans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/forest-canopy.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "modern-minimalist",
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#36454f"
+        },
+        {
+          "name": "Slate Gray",
+          "hex": "#708090"
+        },
+        {
+          "name": "Light Gray",
+          "hex": "#d3d3d3"
+        },
+        {
+          "name": "White",
+          "hex": "#ffffff"
+        }
+      ],
+      "display_candidate": "DejaVu Sans Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/modern-minimalist.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "golden-hour",
+      "colors": [
+        {
+          "name": "Mustard Yellow",
+          "hex": "#f4a900"
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#c1666b"
+        },
+        {
+          "name": "Warm Beige",
+          "hex": "#d4b896"
+        },
+        {
+          "name": "Chocolate Brown",
+          "hex": "#4a403a"
+        }
+      ],
+      "display_candidate": "FreeSans Bold",
+      "body_candidate": "FreeSans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/golden-hour.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "arctic-frost",
+      "colors": [
+        {
+          "name": "Ice Blue",
+          "hex": "#d4e4f7"
+        },
+        {
+          "name": "Steel Blue",
+          "hex": "#4a6fa5"
+        },
+        {
+          "name": "Silver",
+          "hex": "#c0c0c0"
+        },
+        {
+          "name": "Crisp White",
+          "hex": "#fafafa"
+        }
+      ],
+      "display_candidate": "DejaVu Sans Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/arctic-frost.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "desert-rose",
+      "colors": [
+        {
+          "name": "Dusty Rose",
+          "hex": "#d4a5a5"
+        },
+        {
+          "name": "Clay",
+          "hex": "#b87d6d"
+        },
+        {
+          "name": "Sand",
+          "hex": "#e8d5c4"
+        },
+        {
+          "name": "Deep Burgundy",
+          "hex": "#5d2e46"
+        }
+      ],
+      "display_candidate": "FreeSans Bold",
+      "body_candidate": "FreeSans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/desert-rose.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "tech-innovation",
+      "colors": [
+        {
+          "name": "Electric Blue",
+          "hex": "#0066ff"
+        },
+        {
+          "name": "Neon Cyan",
+          "hex": "#00ffff"
+        },
+        {
+          "name": "Dark Gray",
+          "hex": "#1e1e1e"
+        },
+        {
+          "name": "White",
+          "hex": "#ffffff"
+        }
+      ],
+      "display_candidate": "DejaVu Sans Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/tech-innovation.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "botanical-garden",
+      "colors": [
+        {
+          "name": "Fern Green",
+          "hex": "#4a7c59"
+        },
+        {
+          "name": "Marigold",
+          "hex": "#f9a620"
+        },
+        {
+          "name": "Terracotta",
+          "hex": "#b7472a"
+        },
+        {
+          "name": "Cream",
+          "hex": "#f5f3ed"
+        }
+      ],
+      "display_candidate": "DejaVu Serif Bold",
+      "body_candidate": "DejaVu Sans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/botanical-garden.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    },
+    {
+      "id": "midnight-galaxy",
+      "colors": [
+        {
+          "name": "Deep Purple",
+          "hex": "#2b1e3e"
+        },
+        {
+          "name": "Cosmic Blue",
+          "hex": "#4a4e8f"
+        },
+        {
+          "name": "Lavender",
+          "hex": "#a490c2"
+        },
+        {
+          "name": "Silver",
+          "hex": "#e6e6fa"
+        }
+      ],
+      "display_candidate": "FreeSans Bold",
+      "body_candidate": "FreeSans",
+      "source_path": "sources/tfv-dynamic-studio/research/anthropic-skills/skills/theme-factory/themes/midnight-galaxy.md",
+      "usage": "REFERENCE_ONLY",
+      "fonts_available": "NOT_VERIFIED",
+      "license": "Apache-2.0 upstream source text; fonts independently licensed"
+    }
+  ]
+}

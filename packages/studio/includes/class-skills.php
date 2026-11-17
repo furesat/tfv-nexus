@@ -10,7 +10,7 @@ namespace TFV\Studio;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The ten agent skills in skills/ guide how an AI agent builds and runs a
+ * The eleven agent skills in skills/ guide how an AI agent builds and runs a
  * site with this plugin: art direction, theme system, experience, sections,
  * interactions, editability audit and operations. Each has instructions
  * (SKILL.md), a handoff schema and an example.
@@ -201,6 +201,11 @@ final class Skills {
 				$add( $id, 'matches: ' . implode( ', ', array_slice( $hits, 0, 4 ) ) );
 			}
 		}
+		// Cloud includes the complete Design Architecture Director core.
+		// It is an opt-in alternative, never a second simultaneous pass.
+		if ( isset( $chosen['design-architecture-director-cloud'] ) && isset( $chosen['design-architecture-director'] ) ) {
+			unset( $chosen['design-architecture-director'] );
+		}
 		$skipped = array();
 		foreach ( array_keys( $chosen ) as $id ) {
 			if ( in_array( $id, $settings['disabled'], true ) && ! in_array( 'requested', $chosen[ $id ], true ) ) {
@@ -213,8 +218,16 @@ final class Skills {
 			if ( ! isset( $chosen[ $id ] ) ) {
 				continue;
 			}
-			$upstream   = array_values( array_intersect( $skill['consumes'], array_keys( $chosen ) ) );
-			$from_site  = array_values( array_diff( $skill['consumes'], array_keys( $chosen ) ) );
+			$consumes = $skill['consumes'];
+			// Downstream reviewers read the selected Cloud handoff in place of
+			// the base architecture handoff, without changing the base registry.
+			if ( isset( $chosen['design-architecture-director-cloud'] ) ) {
+				$consumes = array_map( static function ( $item ) {
+					return 'design-architecture-director' === $item ? 'design-architecture-director-cloud' : $item;
+				}, $consumes );
+			}
+			$upstream   = array_values( array_intersect( $consumes, array_keys( $chosen ) ) );
+			$from_site  = array_values( array_diff( $consumes, array_keys( $chosen ) ) );
 			$selected[] = array(
 				'id'               => $id,
 				'name'             => $skill['name'],
@@ -356,16 +369,20 @@ final class Skills {
 		if ( in_array( $part, array( 'evals', 'all' ), true ) ) {
 			$out['evals'] = $read( $folder . 'EVALS.md' );
 		}
-		if ( 'sources' === $part || ( 'all' === $part && 'design-architecture-director' === $skill ) ) {
-			if ( 'design-architecture-director' !== $skill ) {
-				return new \WP_Error( 'tfv_skills_sources', 'Source atlas is available only for design-architecture-director.', array( 'status' => 400 ) );
+		if ( 'sources' === $part || ( 'all' === $part && in_array( $skill, array( 'design-architecture-director', 'design-architecture-director-cloud' ), true ) ) ) {
+			if ( ! in_array( $skill, array( 'design-architecture-director', 'design-architecture-director-cloud' ), true ) ) {
+				return new \WP_Error( 'tfv_skills_sources', 'Source atlas applies to the architecture skills only.', array( 'status' => 400 ) );
 			}
 			$out['sources'] = Json_Schema::load( $folder . 'references/source-atlas.json' );
+		}
+		if ( 'design-architecture-director-cloud' === $skill && in_array( $part, array( 'cloud-methods', 'all' ), true ) ) {
+			$out['cloud_methods'] = $read( $folder . 'references/CLOUD_METHODS_INDEX.md' );
+			$out['cloud_themes'] = Json_Schema::load( $folder . 'references/claude-themes.json' );
 		}
 		if ( 'quality' === $part ) {
 			$out['quality_standard'] = $read( self::dir() . 'QUALITY_STANDARD.md' );
 		}
-		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality', 'sources' ), true ) ) {
+		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality', 'sources', 'cloud-methods' ), true ) ) {
 			$sections = self::sections( self::text( $skill ) );
 			foreach ( $sections as $title => $body ) {
 				if ( false !== stripos( $title, $part ) ) {
@@ -377,7 +394,7 @@ final class Skills {
 				}
 			}
 			if ( ! isset( $out['section'] ) ) {
-				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, sources, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
+				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, sources, cloud-methods, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
 			}
 		}
 		return $out;
