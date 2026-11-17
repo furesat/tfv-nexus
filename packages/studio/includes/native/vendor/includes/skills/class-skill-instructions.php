@@ -18,6 +18,15 @@ final class Skill_Instructions {
         }
         $limit  = self::MAX_LENGTH - max( 0, (int) $reserve );
         $skills = $served->skills();
+        // Keep the mandatory TFV router discoverable even when the MCP
+        // instructions exceed MAX_LENGTH and secondary skills are truncated.
+        foreach ( $skills as $index => $candidate ) {
+            if ( isset( $candidate['name'] ) && 'tfv-studio' === $candidate['name'] ) {
+                unset( $skills[ $index ] );
+                array_unshift( $skills, $candidate );
+                break;
+            }
+        }
         if ( $can_use_tool ) {
             $how = ' For a multi-step job (reviewing, setting up or restyling the site), first call wp_get_skill with the skill\'s name and follow its steps.';
         } else {
