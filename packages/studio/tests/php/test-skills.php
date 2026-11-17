@@ -171,7 +171,7 @@ T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/BRI
 $portfolio_path = Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json';
 T::ok( is_readable( $portfolio_path ), 'Code-reviewed FuresArt memory bundled' );
 $portfolio_v12 = json_decode( file_get_contents( $portfolio_path ), true );
-T::same( 4, count( $portfolio_v12['entries'] ), 'Exactly four code-reviewed FuresArt examples in baseline' );
+T::same( 5, count( $portfolio_v12['entries'] ), 'Five code-reviewed FuresArt examples in current baseline' );
 T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ), 'Anti-clone signature weights total 100' );
 $arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
 $arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
@@ -255,10 +255,20 @@ $qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_bad_ready );
 T::contains( 'browser_test_run_id', implode( ' ', $qa_result['errors'] ), 'Release approval cannot be claimed with no real browser run' );
 T::contains( 'screenshots', implode( ' ', $qa_result['errors'] ), 'Release approval needs mobile and desktop screenshot references' );
+// Fault injection: inventing paths/URLs cannot certify a browser screenshot.
+$qa_fake_ref = $qa_bad_ready;
+$qa_fake_ref['verification']['browser_test_run_id'] = 'browser-test-fixture';
+$qa_fake_ref['verification']['screenshots'] = array(
+	array( 'viewport' => 375, 'ref' => 'screenshots/mobile.png' ),
+	array( 'viewport' => 1440, 'ref' => 'https://example.test/desktop.png' ),
+);
+$qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_fake_ref );
+T::contains( 'expected wp-media', implode( ' ', $qa_result['errors'] ), 'Arbitrary string screenshot refs are never release evidence' );
 $qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
 $qa_blocked['stage'] = 'RELEASE_GATE';
 $qa_blocked['verdict'] = 'BLOCKED';
-$qa_run = Skills::select( 'Release-gate review, pending real tests' )['run_id'];
+$qa_run = Skills::select( 'Release-gate visual QA review, pending real tests' )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_blocked );
 T::ok( $qa_result['accepted'], 'Incomplete release can be reported honestly as BLOCKED, without fake evidence' );
 $qa_critical = json_decode( wp_json_encode( $qa_example ), true );
@@ -286,7 +296,8 @@ T::error( Studio::run( 'get-skill', array( 'skill' => 'nope' ) ), 'get-skill ref
 T::ok( isset( Studio::run( 'get-skill', array( 'skill' => 'customer-editability-auditor', 'part' => 'quality' ) )['quality_standard'] ), 'Shared quality standard available' );
 
 // Handoffs: every example is accepted in a full run.
-$run = $site['run_id'];
+// Start a fresh run: the selection tests above exceed the bounded 20-run history.
+$run = Skills::select( 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' )['run_id'];
 foreach ( $ids as $id ) {
 	$res = Studio::run( 'submit-skill-handoff', array( 'run_id' => $run, 'skill' => $id, 'handoff_json' => file_get_contents( Skills::dir() . $id . '/EXAMPLE.json' ) ) );
 	T::ok( is_array( $res ) && $res['accepted'], $id . ': example handoff accepted' . ( is_array( $res ) && ! $res['accepted'] ? ' (' . implode( '; ', $res['errors'] ) . ')' : '' ) );
@@ -347,6 +358,8 @@ $res = Skill_Runs::submit( $fix, 'customer-editability-auditor', $fake );
 T::ok( $res['accepted'] && $actual === $res['facts']['measured_score'], 'The true score is accepted and recorded as measured' );
 $st = Skill_Runs::status( $fix );
 T::same( 100 === $actual, $st['gates']['audit_editability_100'], 'Release gate uses the measured score' );
+T::same( false, $st['ready'], 'Measured editability alone cannot satisfy final release readiness' );
+T::same( 'NOT_VERIFIED', $st['gates']['visual_qa_release'], 'Release readiness requires accepted final visual QA, not missing or first-pass review' );
 
 // Permissions and isolation.
 $other = wp_insert_user( array( 'user_login' => 'tfv-skill-author-' . wp_rand( 1000, 999999 ), 'user_pass' => wp_generate_password(), 'role' => 'author' ) );
