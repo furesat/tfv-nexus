@@ -24,6 +24,7 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `submit-skill-handoff`, `get-skill-run` | Return each skill's structured result. It is checked against its schema and the site (registered blocks, this site only, fonts and contrast, the real audit-editability score, evidence for customer edit tests, no hidden instructions). Rejected: fix the named fields. 3 rejections block the skill for the owner. `get-skill-run` shows what is missing and the release gates |
 | `get-ai-guide` | This guide. `topic` returns one section: `goal`, `tools`, `rules`, `workflows`, `network`, `limits`, `errors` |
 | `get-site-context` | **Call before building.** Active design preset and tokens, collections, blocks, patterns, page templates |
+| `get-design-elements` | **Semantic design workshop:** from FuresArt sources, identify reusable registered native Gutenberg blocks/patterns by stable element ID; source CSS selectors and JS function names map to editable attributes, never to pasted page scripts. Status may be only a hypothesis until editor/browser QA. |
 | `get-blueprint-schema`, `validate-blueprint`, `apply-blueprint`, `export-blueprint` | **Site Blueprint**: the preferred way to build or copy a whole site (section 4.1) |
 | `export-theme` | Turn the current design into a standalone WordPress block theme the customer owns (zip, optional install) |
 | `convert-to-core` | Make a page independent of the plugin: TFV blocks become core blocks (cover, columns, gallery, details, buttons). Default: a draft copy |
@@ -105,6 +106,12 @@ Seven skills guide the work, in this order: **full-capability-operator** (plans,
 ### 2.5 The editability guard
 
 Easy MCP AI's general tools are checked too. A call that would write a Custom HTML block, classic (non-block) content, `<style>` or `<script>`, `!important`, per-block custom CSS, or hand-written site CSS (`wp_update_custom_css`) is paused for a person to approve; where approvals are switched off it is refused and nothing is written. Do not rephrase the call to get past it: find the block setting, design token, palette color, block style or pattern that gives the same look.
+
+### FuresArt design vocabulary: CSS/JavaScript behavior reimplemented as editor controls
+
+The *source of inspiration* is `furesat/furesart/tasarimlar/*`. The *actual installed plugin code* is `furesat/tfv-nexus/packages/studio`. Call `get-design-elements` with `id`, `kind` or `source_site`. Use `design-elements/furesart-map.json` as the persistent source/behavior crosswalk. Reuse a core or TFV block first, then registered patterns; only design a new block where a missing spatial composition or interaction justifies it. The names `tfv/kinetic-marquee`, `tfv/editorial-split`, `tfv/feeling-explorer`, `tfv/feeling-item` and `tfv/cinema-scene` are *source-level implementation candidates*, **not evidence** that they are installed until a target site reports them in its registered block list.
+
+Do not embed the source page's CSS/JavaScript in posts. Expose every public-facing content value, image, URL, brand token, animation switch and layout parameter to Gutenberg. A `mapped` catalog record does not imply pixel-identical output. Validate real editor save/reopen, accessible interaction, mobile and screenshot comparisons before reporting production readiness.
 
 ## 3. Rules for sites the customer can edit
 
