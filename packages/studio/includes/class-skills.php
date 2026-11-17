@@ -64,7 +64,7 @@ final class Skills {
 		uasort(
 			$data['skills'],
 			static function ( $a, $b ) {
-				return $a['stage'] - $b['stage'];
+				return $a['stage'] <=> $b['stage'];
 			}
 		);
 		self::$registry = $data;
