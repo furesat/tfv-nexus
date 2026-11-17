@@ -1,0 +1,145 @@
+{
+  "status": "CONCEPT_ONLY",
+  "project": "GÖLGE. Desert House (fictional demonstration)",
+  "visitor": {
+    "audience": "Adults seeking a low-noise, slow desert stay",
+    "starting_state": "overstimulated and uncertain whether a remote stay is comfortable",
+    "job": "choose a peaceful break while knowing room conditions, access and cost",
+    "concern": "Will it be genuinely comfortable and accessible?",
+    "primary_action": "inspect sample rooms and make a clearly demo, non-binding stay estimate"
+  },
+  "emotional_promise": {
+    "core_feeling": "quiet_rest",
+    "secondary_feeling": "wonder",
+    "transformation_before": "city noise and constant demands",
+    "transformation_after": "a sense of stillness and spacious time",
+    "promise": "A shaded courtyard, privacy and unhurried evenings in a conceptual desert guesthouse.",
+    "authentic_anchor": "DESIGN_CONCEPT: rammed-earth passage and shaded water courtyard; no real hotel, address or amenities asserted"
+  },
+  "directions": [
+    {
+      "id": "threshold",
+      "concept": "Threshold",
+      "emotional_mechanism": "Release tension through progression from harsh sun to cool shade",
+      "architectural_route": "sequence of narrow passage photographs, quiet patio view, room facts, night terrace, transparent dates",
+      "distinct_motif": "thresholds; shadow geometry",
+      "tradeoff": "visual immersion may hide logistics, so booking anchor remains visible"
+    },
+    {
+      "id": "atlas",
+      "concept": "Desert Atlas",
+      "emotional_mechanism": "Curiosity through self-guided route exploration",
+      "architectural_route": "topographic index, material details, room position diagrams, tours, comparison, estimator",
+      "distinct_motif": "terrain coordinates and explorable maps",
+      "tradeoff": "abstract geography must not imply a real address"
+    },
+    {
+      "id": "night",
+      "concept": "Night Notebook",
+      "emotional_mechanism": "Wonder through quiet temporal journey from dusk to stars",
+      "architectural_route": "time-based images, gentle room selection, dinner story, sky, date picker",
+      "distinct_motif": "changing light and quiet chapters",
+      "tradeoff": "must respect motion preferences and clear task access"
+    }
+  ],
+  "selected_direction": "threshold",
+  "scenes": [
+    {
+      "id": "s1",
+      "visitor_question": "What experience is this?",
+      "scene_role": "immerse",
+      "target_emotion": "quiet_rest",
+      "proof": "Photo concept: shaded adobe passage and reflecting basin; not a real hotel",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "photography",
+      "headline_mode": "none",
+      "user_action": "Discover the courtyard"
+    },
+    {
+      "id": "s2",
+      "visitor_question": "What does the place feel like?",
+      "scene_role": "humanize",
+      "target_emotion": "relief",
+      "proof": "Original concept images of shadow, grain and water; illustrative only",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "material-detail",
+      "headline_mode": "quiet",
+      "user_action": "View sample rooms"
+    },
+    {
+      "id": "s3",
+      "visitor_question": "What room would fit me?",
+      "scene_role": "compare",
+      "target_emotion": "comfort",
+      "proof": "Room-size, bedding and rate examples labeled DEMO",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "interface",
+      "headline_mode": "descriptive",
+      "user_action": "Select a sample room"
+    },
+    {
+      "id": "s4",
+      "visitor_question": "How might evening unfold?",
+      "scene_role": "imagine",
+      "target_emotion": "wonder",
+      "proof": "Illustrative night sky, not an advertised service",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "photography",
+      "headline_mode": "quiet",
+      "user_action": "See stay details"
+    },
+    {
+      "id": "s5",
+      "visitor_question": "How much would a stay cost?",
+      "scene_role": "decide",
+      "target_emotion": "confidence",
+      "proof": "Clearly fictional sample prices, explicit no-availability declaration",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "interface",
+      "headline_mode": "none",
+      "user_action": "Calculate a nonbinding example total"
+    },
+    {
+      "id": "s6",
+      "visitor_question": "Did I book something?",
+      "scene_role": "reassure",
+      "target_emotion": "relief",
+      "proof": "No reservation/payment happened",
+      "evidence_status": "CONCEPT_ONLY",
+      "dominant_medium": "editorial-prose",
+      "headline_mode": "descriptive",
+      "user_action": "Return to room choices"
+    }
+  ],
+  "proof_to_action": {
+    "promise": "quiet and privacy in a fictional guesthouse concept",
+    "evidence": "illustrative architectural scenes and openly fictional room specs",
+    "objections": [
+      "room details and costs",
+      "road access is unverified in concept"
+    ],
+    "truthful_conversion": "demo quote, not a real reservation"
+  },
+  "visual_translation": {
+    "photo": "shade-to-light threshold sequence",
+    "type": "human quiet text, not repeated all-caps campaign posters",
+    "color": "derive from material evidence and compare accessible semantic palettes; no fixed color equals emotion",
+    "motion": "optional and reduced-motion compliant",
+    "scene_tempo": "airy after compact practical blocks"
+  },
+  "verification": {
+    "first_impression": "NOT_RUN",
+    "audience_interviews": "NOT_RUN",
+    "task_flow": "NOT_RUN",
+    "browser_mobile": "NOT_RUN",
+    "pricing_truth": "CONCEPT_ONLY",
+    "claim_and_image_rights": "CONCEPT_ONLY",
+    "conversion_experiment": "NOT_RUN"
+  },
+  "sources": [
+    "EMO-01",
+    "EMO-02",
+    "EMO-04",
+    "EMO-09"
+  ]
+}

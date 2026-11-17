@@ -1,0 +1,101 @@
+{
+  "project": "KAMM 2800 conceptual Alpine 8-room family lodge, Austrian German/Turkish",
+  "site_type": "hospitality",
+  "primary_message": "The high Alps feel wild outside and warmly human inside; only eight rooms.",
+  "first_useful_action": "Explore rooms and reach an explicitly fictional date/price calculator.",
+  "five_second_hypothesis": "A first-time guest should see a mountain place, understand eight-room family scale, and find room or date navigation; untested with actual visitors.",
+  "source_truth": "Fictional location/building and property details; all images, rooms and prices DEMO.",
+  "scenes": [
+    {
+      "id": "arrival",
+      "scene_role": "immerse",
+      "dominant_medium": "photography",
+      "headline_mode": "quiet",
+      "visitor_question": "Where is this place and what will it feel like to arrive?",
+      "evidence": "Legible illustrative high-Alpine mountain image, explicitly not a property photograph.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Awe and quiet anticipation",
+      "user_action": "Explore the eight rooms",
+      "tempo": "cinematic",
+      "brand_material": "Snow-covered Hohe Tauern ridgeline at dusk, fictional lodge identity"
+    },
+    {
+      "id": "threshold",
+      "scene_role": "humanize",
+      "dominant_medium": "people",
+      "headline_mode": "descriptive",
+      "visitor_question": "Will a tiny family lodge feel personal and welcoming?",
+      "evidence": "Illustrative warm entrance, hands lighting stove or welcoming gesture, labelled as concept.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Belonging and warmth",
+      "user_action": "Read family-host concept",
+      "tempo": "intimate",
+      "brand_material": "Zirbenholz door handle and wool coat drying beside the fireplace"
+    },
+    {
+      "id": "rooms",
+      "scene_role": "compare",
+      "dominant_medium": "interface",
+      "headline_mode": "typographic-data",
+      "visitor_question": "Which room fits my group, capacity and budget?",
+      "evidence": "Three room types with counts 4+2+2, sizes/capacities and example nightly rates.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Confidence",
+      "user_action": "Choose a room type",
+      "tempo": "practical",
+      "brand_material": "Eight brass room keys and measured room details"
+    },
+    {
+      "id": "room-detail",
+      "scene_role": "demonstrate",
+      "dominant_medium": "craft-detail",
+      "headline_mode": "none",
+      "visitor_question": "What exactly would the bed, window and atmosphere look like?",
+      "evidence": "Illustrative interior material detail with precise caption; not proof of existing facility.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Comfort and sensory calm",
+      "user_action": "Inspect room amenities",
+      "tempo": "quiet",
+      "brand_material": "Larch timber grain, linen and window frost on a cold morning"
+    },
+    {
+      "id": "cuisine",
+      "scene_role": "evidence",
+      "dominant_medium": "photography",
+      "headline_mode": "descriptive",
+      "visitor_question": "What would dinner taste like here?",
+      "evidence": "Illustrative alpine dishes with clearly sample seasonal menu and sourcing caveat.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Appetite and hospitality",
+      "user_action": "View the example menu",
+      "tempo": "intimate",
+      "brand_material": "Steam above venison stew and regional Kasnudeln"
+    },
+    {
+      "id": "landscape",
+      "scene_role": "explore",
+      "dominant_medium": "map",
+      "headline_mode": "quiet",
+      "visitor_question": "What can I realistically do here across seasons?",
+      "evidence": "Concept regional map and season-dependent activity notes with real safety caveats.",
+      "evidence_status": "DECLARED",
+      "emotional_intent": "Freedom and anticipation",
+      "user_action": "Compare winter and summer options",
+      "tempo": "immersive",
+      "brand_material": "Contour lines of the Mölltal/Hohe Tauern context, no invented exact address"
+    },
+    {
+      "id": "booking",
+      "scene_role": "convert",
+      "dominant_medium": "interface",
+      "headline_mode": "descriptive",
+      "visitor_question": "What would these dates and rooms cost and what happens next?",
+      "evidence": "Working demo price calculation, honest inventory disclaimer, no real payment or reservation.",
+      "evidence_status": "DEMO",
+      "emotional_intent": "Clarity without pressure",
+      "user_action": "Generate a non-binding example quote",
+      "tempo": "practical",
+      "brand_material": "Room-key visual language echoed in form progress state"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "created": "2026-11-17",
+  "palette_candidates": 9216,
+  "distinct_color_triplets": 9209,
+  "seeds": 24,
+  "harmonies": 8,
+  "tonal_profiles": 8,
+  "variations": 6,
+  "research_source_notes": 12,
+  "algorithm": "HSL/sRGB in Python stdlib; not OKLCH or HCT",
+  "wcag": "Static role contrast checks; real UI remains NOT_RUN",
+  "provenance": "Original, research-informed generation, not a copy of third-party swatches"
+}

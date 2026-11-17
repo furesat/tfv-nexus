@@ -1,0 +1,239 @@
+{
+  "case_id": "lebzelter-building-photos-2026-11-17",
+  "scope": "Photo observation example, not a verified business data sheet",
+  "media_rights": "UNKNOWN; supplied for analysis, permission to publish not established",
+  "photos": [
+    {
+      "id": "P01",
+      "file": "IMG_6455(1).jpeg",
+      "role": "facade-wide",
+      "observed": [
+        "Golden-yellow plaster facade",
+        "dark timber balcony rails",
+        "teal awnings",
+        "visible Hotel Lebzelter lettering"
+      ],
+      "unknown": [
+        "current room count",
+        "room rates"
+      ]
+    },
+    {
+      "id": "P02",
+      "file": "IMG_6456(1).jpeg",
+      "role": "sign-and-balcony-detail",
+      "observed": [
+        "Lebzelter blackletter-style signage",
+        "heart-shaped suspended sign",
+        "dark timber balcony",
+        "teal Hotel Lebzelter awning"
+      ],
+      "unknown": [
+        "verified founding year",
+        "current menu"
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "IMG_6457(1).jpeg",
+      "role": "architecture-detail",
+      "observed": [
+        "balcony timber posts and railing",
+        "painted facade",
+        "scalloped window edging"
+      ],
+      "unknown": [
+        "exact paint color codes"
+      ]
+    },
+    {
+      "id": "P04",
+      "file": "IMG_6458(1).jpeg",
+      "role": "facade-second-view",
+      "observed": [
+        "yellow facade and dark wooden balconies repeated across levels",
+        "streetside entrance row"
+      ],
+      "unknown": [
+        "building age"
+      ]
+    },
+    {
+      "id": "P05",
+      "file": "IMG_6459(1).jpeg",
+      "role": "entrance-and-awning",
+      "observed": [
+        "turquoise Hotel Lebzelter awning",
+        "wooden-framed doors",
+        "decorative lanterns and flowers"
+      ],
+      "unknown": [
+        "whether pictured entrance is in current hotel use"
+      ]
+    },
+    {
+      "id": "P06",
+      "file": "IMG_6460(1).jpeg",
+      "role": "entry-sign-and-type",
+      "observed": [
+        "historic blackletter-style Lebzelter sign",
+        "ornate wood entrance",
+        "adjacent signage for a venue or area"
+      ],
+      "unknown": [
+        "relationship of each venue to hotel operation"
+      ]
+    },
+    {
+      "id": "P07",
+      "file": "IMG_6461(1).jpeg",
+      "role": "vitrine-story",
+      "observed": [
+        "framed historic-looking interior photographs",
+        "small wooden discs arranged into shapes",
+        "Zell am See Kaprun Summer Card Partner print/sign",
+        "small photographed room and dining examples"
+      ],
+      "unknown": [
+        "current Summer Card eligibility",
+        "whether framed photos reflect current rooms"
+      ]
+    },
+    {
+      "id": "P08",
+      "file": "IMG_6462(1).jpeg",
+      "role": "sign-detail",
+      "observed": [
+        "ornate tan-brown beer plaque with 'BIER Frisch vom Fass'",
+        "display figures behind glass",
+        "street reflections in glass"
+      ],
+      "unknown": [
+        "whether beer is currently served by the hotel"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "text": "The facade features yellow plaster and dark timber balconies.",
+      "status": "OBSERVED",
+      "evidence_ids": [
+        "P01",
+        "P04"
+      ],
+      "publish_as_operational_fact": false
+    },
+    {
+      "id": "C02",
+      "text": "The Hotel Lebzelter name appears on an awning.",
+      "status": "OBSERVED",
+      "evidence_ids": [
+        "P01",
+        "P05"
+      ],
+      "publish_as_operational_fact": false
+    },
+    {
+      "id": "C03",
+      "text": "The scene evokes an Alpine heritage guesthouse.",
+      "status": "INFERRED",
+      "evidence_ids": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "publish_as_operational_fact": false
+    },
+    {
+      "id": "C04",
+      "text": "The hotel currently provides the Summer Card as an included benefit.",
+      "status": "UNKNOWN",
+      "evidence_ids": [
+        "P07"
+      ],
+      "publish_as_operational_fact": false
+    },
+    {
+      "id": "C05",
+      "text": "The hotel was founded in the date visible on a nearby restaurant sign.",
+      "status": "UNKNOWN",
+      "evidence_ids": [
+        "P02"
+      ],
+      "publish_as_operational_fact": false
+    },
+    {
+      "id": "C06",
+      "text": "Real-time room availability is known.",
+      "status": "UNKNOWN",
+      "evidence_ids": [],
+      "publish_as_operational_fact": false
+    }
+  ],
+  "brand_dna": {
+    "signature": [
+      "historic Alpine hotel letterforms, only as a restrained display accent",
+      "ochre facade with deep timber structure",
+      "teal awnings and dark trim",
+      "handcrafted doors, heart plaque and carved railings",
+      "vitrine collage and regional hospitality memory"
+    ],
+    "palette_estimated_from_photo": {
+      "facade_ochre": "#E6B74D",
+      "timber_ink": "#282421",
+      "canvas_teal": "#397F81",
+      "old_paper": "#F3EAD8",
+      "wood_brown": "#76543B"
+    },
+    "palette_precision": "ESTIMATED_FROM_PHOTO, not calibrated paint values",
+    "primary_action": "Demo stay inquiry or connected real booking only after confirmation"
+  },
+  "scene_evidence": [
+    {
+      "scene": "arrival",
+      "photo_ids": [
+        "P01",
+        "P05"
+      ],
+      "distinct_design_detail": "yellow facade and true entrance silhouette"
+    },
+    {
+      "scene": "identity",
+      "photo_ids": [
+        "P02",
+        "P06"
+      ],
+      "distinct_design_detail": "sign-paint / blackletter-inspired limited heading and handmade detail"
+    },
+    {
+      "scene": "material",
+      "photo_ids": [
+        "P03",
+        "P04"
+      ],
+      "distinct_design_detail": "timber vertical rhythm echoed in original grid and borders"
+    },
+    {
+      "scene": "memory",
+      "photo_ids": [
+        "P07"
+      ],
+      "distinct_design_detail": "vitrine collage of framed photos, no invented historical timeline"
+    },
+    {
+      "scene": "local-detail",
+      "photo_ids": [
+        "P08"
+      ],
+      "distinct_design_detail": "ornamental plaque shape as original vector form, NOT proof of beer service"
+    }
+  ],
+  "booking_mode": "DEMO_ONLY",
+  "verified_hotel_rates": false,
+  "notes": [
+    "Room photos visible as tiny framed prints are insufficient for a verified full room gallery.",
+    "Partner sticker is only photographed historic/undated evidence; current commercial eligibility requires first-party verification.",
+    "No uploaded photo binaries are repackaged in this Skill."
+  ]
+}

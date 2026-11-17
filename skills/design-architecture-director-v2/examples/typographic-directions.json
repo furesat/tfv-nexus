@@ -1,0 +1,37 @@
+{
+  "project": "Eight-room Alpine villa, Austria (fictional) with functional booking-demo intentions",
+  "message": "A mountain home with eight rooms and an honest high-altitude stay.",
+  "primary_action": "Check dates and view illustrative room pricing, no real reservation.",
+  "candidates": [
+    {
+      "id": "quiet-photo",
+      "type_architecture": "cinematic-quiet",
+      "reading_path": "Immersive property mood -> owners -> room details -> booking demo",
+      "hero_driver": "image",
+      "font_family_count": 1,
+      "has_colored_italic_interruption": false,
+      "uses_generic_mono_kickers": false,
+      "soul_move": "Uninterrupted snowy mountain image and warm single-family whisper typography; copy quietly invites visitors to explore the eight rooms."
+    },
+    {
+      "id": "field-guide",
+      "type_architecture": "archival-fieldguide",
+      "reading_path": "Annotated weather/altitude map -> room inventory -> food -> booking preview",
+      "hero_driver": "diagram",
+      "font_family_count": 2,
+      "has_colored_italic_interruption": false,
+      "uses_generic_mono_kickers": false,
+      "soul_move": "An original illustrated mountain-field notebook with traceable accommodation facts; labels annotate real subjects, not arbitrary section numbers."
+    },
+    {
+      "id": "room-catalogue",
+      "type_architecture": "catalogue-first",
+      "reading_path": "Dates and guests -> eight room choices -> details -> proof -> booking preview",
+      "hero_driver": "tool",
+      "font_family_count": 1,
+      "has_colored_italic_interruption": false,
+      "uses_generic_mono_kickers": false,
+      "soul_move": "A genuine room-and-date finder at first fixation, functional pricing first, with restrained consistent typography and original room imagery."
+    }
+  ]
+}

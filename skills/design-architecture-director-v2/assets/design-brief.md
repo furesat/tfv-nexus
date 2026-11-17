@@ -1,0 +1,21 @@
+# Original Visual Architecture Brief
+
+- Client / product:
+- Who uses it and why:
+- Verified source content:
+- Platform (web, app, WordPress, concept):
+- Main visitor task and CTA:
+- Audience and locales:
+- Source assets + rights:
+- Information architecture model:
+- Competitive visual clichés to avoid:
+- Reference research ledger: `sources_considered` / 27
+- Concept A axes (IA, geometry, type, color, media, density, interaction):
+- Concept B axes:
+- Concept C axes:
+- Pairwise structural difference check:
+- Chosen direction and rationale:
+- Semantic type/color/spacing roles:
+- Mobile layout and UI states:
+- Testing evidence / NOT_RUN:
+- Constraints and launch blockers:

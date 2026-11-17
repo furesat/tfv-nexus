@@ -1,0 +1,364 @@
+{
+  "project": "Fictional local bakery website (design exercise, not a real business)",
+  "platform": "responsive-web",
+  "verification_state": "PROPOSAL_ONLY",
+  "information_architecture": {
+    "type": "hierarchical",
+    "visitor_job": "Choose a fresh bakery item and learn how to order",
+    "navigation": [
+      "products",
+      "ingredients",
+      "about",
+      "contact"
+    ]
+  },
+  "available_content": [
+    "Brand statement",
+    "Products (unverified examples)",
+    "Location and hours unknown"
+  ],
+  "sources_considered": 27,
+  "source_coverage": [
+    {
+      "id": "AGDI-SRC-01",
+      "decision": "CONSTRAINT",
+      "reason": "Applied as a constraint, not copied as a visual template. Audit agency, hierarchy, navigation familiarity and feedback; do not demand Apple-native styling on the web."
+    },
+    {
+      "id": "AGDI-SRC-02",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's reference perspective when comparing the three bakery architectures. Study component anatomy and behavior; create original web equivalents rather than redistributing Apple assets."
+    },
+    {
+      "id": "AGDI-SRC-03",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's reference perspective when comparing the three bakery architectures. Ask what job each visual transition does; plan state changes and the reduced-motion alternative."
+    },
+    {
+      "id": "AGDI-SRC-04",
+      "decision": "CONSTRAINT",
+      "reason": "Applied as a constraint, not copied as a visual template. Treat relevant contrast, keyboard, reflow, labels, focus and target-size criteria as testable hard gates."
+    },
+    {
+      "id": "AGDI-SRC-05",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's critique perspective when comparing the three bakery architectures. Make a designer-eye critique with visible grid lines, first fixation and typographic role clarity."
+    },
+    {
+      "id": "AGDI-SRC-06",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's critique perspective when comparing the three bakery architectures. Critique Gestalt grouping, salience, figure-ground contrast and reading order in each route."
+    },
+    {
+      "id": "AGDI-SRC-07",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Generate different grayscale arrangements of the same brief, then compare hierarchy and narrative rhythm."
+    },
+    {
+      "id": "AGDI-SRC-08",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Choose hierarchical, sequential, associative/webbed or dynamic IA based on task and content."
+    },
+    {
+      "id": "AGDI-SRC-09",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Change asymmetry, column logic, image dominance and breakpoints instead of simply swapping accents."
+    },
+    {
+      "id": "AGDI-SRC-10",
+      "decision": "SOURCE_LIMITED",
+      "reason": "Original external content access was restricted in the research record; using only the stored original summary and not claiming a full article review. Experiment with museum-like whitespace, overlapping editorial compositions and linear mobile fallback."
+    },
+    {
+      "id": "AGDI-SRC-11",
+      "decision": "SOURCE_LIMITED",
+      "reason": "Original external content access was restricted in the research record; using only the stored original summary and not claiming a full article review. Explore running-text line width, optical emphasis, contrasting scales and language expansion."
+    },
+    {
+      "id": "AGDI-SRC-12",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's inspiration perspective when comparing the three bakery architectures. Compare three unrelated compositions; capture analytical descriptions, not copyrighted screenshots for re-use."
+    },
+    {
+      "id": "AGDI-SRC-13",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's inspiration perspective when comparing the three bakery architectures. Reverse-map why a CTA appears where it does and whether each section adds decision value."
+    },
+    {
+      "id": "AGDI-SRC-14",
+      "decision": "CONSTRAINT",
+      "reason": "Applied as a constraint, not copied as a visual template. Check complexity, familiarity, proximity and recoverability; never apply heuristics as guaranteed conversion laws."
+    },
+    {
+      "id": "AGDI-SRC-15",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Test functional grids, scalable spans, gutters and data density; do not impose one column count universally."
+    },
+    {
+      "id": "AGDI-SRC-16",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's typography perspective when comparing the three bakery architectures. Compare the actual glyph anatomy, x-height, widths, weights and multilingual character support."
+    },
+    {
+      "id": "AGDI-SRC-17",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's typography perspective when comparing the three bakery architectures. Compare skeletal structure and stroke details when pairing display, body and utility families."
+    },
+    {
+      "id": "AGDI-SRC-18",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's typography perspective when comparing the three bakery architectures. Specify type roles separately; check letter spacing, line breaks and optical balance at real viewports."
+    },
+    {
+      "id": "AGDI-SRC-19",
+      "decision": "CONSTRAINT",
+      "reason": "Applied as a constraint, not copied as a visual template. Define meaningful semantic typography and color tokens, component variants and exceptions."
+    },
+    {
+      "id": "AGDI-SRC-20",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's typography perspective when comparing the three bakery architectures. Explore an unexpected appropriate category; verify font availability and licensing independently."
+    },
+    {
+      "id": "AGDI-SRC-21",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's typography perspective when comparing the three bakery architectures. Analyze why a found font works in its context; borrow the principle, not a protected asset."
+    },
+    {
+      "id": "AGDI-SRC-22",
+      "decision": "CONSTRAINT",
+      "reason": "Applied as a constraint, not copied as a visual template. Design flexible display, title, body, caption, number and UI labels rather than a single site-wide font size."
+    },
+    {
+      "id": "AGDI-SRC-23",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's critique perspective when comparing the three bakery architectures. Identify one small high-value craft improvement per component, and retest for practical usability."
+    },
+    {
+      "id": "AGDI-SRC-24",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Thumbnail multiple typesetting geometries with identical content before styling."
+    },
+    {
+      "id": "AGDI-SRC-25",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Use original baseline/grid sketches, not copied book pages or dogmatic 12-column recipes."
+    },
+    {
+      "id": "AGDI-SRC-26",
+      "decision": "APPLIED",
+      "reason": "Consulted the original note's architecture perspective when comparing the three bakery architectures. Generate eight small experiments, test logical reading order and select structurally distinct candidates."
+    },
+    {
+      "id": "AGDI-SRC-27",
+      "decision": "SOURCE_LIMITED",
+      "reason": "Original external content access was restricted in the research record; using only the stored original summary and not claiming a full article review. Storyboard longform scroll pacing; preserve keyboard and reduced-motion equivalence."
+    }
+  ],
+  "directions": [
+    {
+      "id": "editorial-craft",
+      "thesis": "A quiet editorial bakery journal that uses real craft stories and large cinematic product closeups.",
+      "family": "editorial/magazine",
+      "geometry": "transitional",
+      "axes": {
+        "information_architecture": "sequential product provenance story",
+        "spatial_grammar": "asymmetric editorial spread and variable text widths",
+        "typography_voice": "warm transitional serif and humanist sans",
+        "color_strategy": "material earth tone with restrained ink",
+        "media_grammar": "licensed macro process photography",
+        "density_rhythm": "spacious longform with deliberate detail breaks",
+        "interaction_model": "simple story navigation and persistent browse CTA"
+      },
+      "font_candidates": [
+        "Lora (display)",
+        "Source Sans 3 (body)"
+      ],
+      "signature": "Flour-dusted detail and measured captions, distinct from ecommerce products.",
+      "mobile": "Stack spreads in semantic reading order; choose separate image crop and type scale.",
+      "tradeoff": "Without genuine photography, it could feel like manufactured artisanal storytelling.",
+      "structured_signature": {
+        "hero_geometry": "editorial-cover",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "lora",
+        "font_body": "source sans 3",
+        "palette_logic": "warm-material"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Cover to craft story then menu list",
+        "zones": [
+          {
+            "name": "Editorial cover",
+            "position": "full bleed asymmetric",
+            "purpose": "Announce product identity and a genuine CTA"
+          },
+          {
+            "name": "Provenance chapter",
+            "position": "continuous editorial",
+            "purpose": "Explain authentic craft with factual captions"
+          },
+          {
+            "name": "Product index",
+            "position": "lower list",
+            "purpose": "Show readable product facts and prices"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|    EDITORIAL FOOD COVER     |\n|-----------------------------|\n| title /     | photo detail |\n| provenance  | caption      |\n|-----------------------------|\n| product list with prices    |\n| product list with prices    |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "serif-led-editorial",
+        "type_accent": "no-contrasting-accent",
+        "label_system": "serif-smallcaps",
+        "surface_family": "warm-paper",
+        "ink_family": "warm-brown",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "editorial-chapters"
+      }
+    },
+    {
+      "id": "market-index",
+      "thesis": "Practical contemporary market: fast discovery, category browsing and truthful product details.",
+      "family": "commerce/catalog",
+      "geometry": "modular",
+      "axes": {
+        "information_architecture": "hierarchical product category discovery",
+        "spatial_grammar": "modular tight-but-clear merchandising grid",
+        "typography_voice": "open geometric sans plus readable humanist text",
+        "color_strategy": "neutral surfaces with product-derived accents",
+        "media_grammar": "consistent licensed product-image crops",
+        "density_rhythm": "compact informative index with obvious prices",
+        "interaction_model": "category filters, quantity control and clear cart"
+      },
+      "font_candidates": [
+        "Outfit (display)",
+        "Noto Sans (body)"
+      ],
+      "signature": "Fast market menu, genuine item descriptions and minimal extra ceremony.",
+      "mobile": "Recompose catalog into a product-first list with persistent accessible CTA.",
+      "tradeoff": "Requires verified prices and a real order flow before production.",
+      "structured_signature": {
+        "hero_geometry": "catalog-first",
+        "product_layout": "indexed-grid",
+        "section_flow": "catalog-filter-first",
+        "spatial_family": "commerce",
+        "font_display": "outfit",
+        "font_body": "noto sans",
+        "palette_logic": "photo-led"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Category selector to product index then story",
+        "zones": [
+          {
+            "name": "Category selector",
+            "position": "top compact",
+            "purpose": "Lead visitors into fast product discovery"
+          },
+          {
+            "name": "Product index",
+            "position": "main gridded",
+            "purpose": "Present consistent item labels and prices"
+          },
+          {
+            "name": "Story rail",
+            "position": "narrow secondary",
+            "purpose": "Provide optional supporting brand information"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n| categories    cart          |\n|-----------------------------|\n| product 01  | product 02   |\n| price/CTA   | price/CTA    |\n|-----------------------------|\n| product 03  | product 04   |\n|-----------------------------|\n| optional story information  |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "sans-only-functional",
+        "type_accent": "typographic-numbering",
+        "label_system": "utility-sans",
+        "surface_family": "bright-white",
+        "ink_family": "neutral-black",
+        "accent_treatment": "product-color",
+        "section_rhythm": "modular-dense"
+      }
+    },
+    {
+      "id": "poster-simit",
+      "thesis": "Bold original market-poster identity with a distinct but usable visual silhouette.",
+      "family": "retro-modern/organic craft",
+      "geometry": "axial",
+      "axes": {
+        "information_architecture": "associative food and brand identity exploration",
+        "spatial_grammar": "off-axis poster headline and asymmetric content anchors",
+        "typography_voice": "expressive slab display and sober grotesk body",
+        "color_strategy": "editorial ink and one vivid action accent",
+        "media_grammar": "original hand-drawn product illustrations",
+        "density_rhythm": "strong pauses and short rhythmic poster blocks",
+        "interaction_model": "direct menu action with light predictable feedback"
+      },
+      "font_candidates": [
+        "Zilla Slab (display)",
+        "IBM Plex Sans (body)"
+      ],
+      "signature": "Geometric sesame-like ornament, not copied brand lettering.",
+      "mobile": "Control word wrapping, vertically align poster marks and maintain readable menu.",
+      "tradeoff": "Poster typography needs careful mobile localization and line-break testing.",
+      "structured_signature": {
+        "hero_geometry": "typographic",
+        "product_layout": "editorial-list",
+        "section_flow": "poster-campaign",
+        "spatial_family": "poster",
+        "font_display": "zilla slab",
+        "font_body": "ibm plex sans",
+        "palette_logic": "saturated-contrast"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Display heading to illustration then item list",
+        "zones": [
+          {
+            "name": "Poster headline",
+            "position": "top typographic",
+            "purpose": "Build a unique branded focal point"
+          },
+          {
+            "name": "Featured illustration",
+            "position": "offset middle",
+            "purpose": "Show original graphic without fake photos"
+          },
+          {
+            "name": "Simple item list",
+            "position": "lower continuous",
+            "purpose": "Offer an accessible unboxed menu"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|        POSTER TYPE          |\n|      EXPRESSIVE TITLE      |\n|-----------------------------|\n|     SIGNATURE DRAWING      |\n|-----------------------------|\n| 01 title ....... price     |\n| 02 title ....... price     |\n|-----------------------------|\n|       SINGLE CTA           |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "poster-display",
+        "type_accent": "display-outline",
+        "label_system": "poster-caps",
+        "surface_family": "saturated-solid",
+        "ink_family": "light-on-dark",
+        "accent_treatment": "electric-accent",
+        "section_rhythm": "poster-panels"
+      }
+    }
+  ],
+  "chosen_direction": "market-index",
+  "choice_rationale": "Food shopping task prioritizes visible products and clear controls; preserve an original friendly voice and real product imagery.",
+  "font_availability": "UNVERIFIED",
+  "accessibility": "NOT_RUN",
+  "browser_visual_review": "NOT_RUN",
+  "customer_editor_roundtrip": "NOT_RUN",
+  "live_status": "NOT_DEPLOYED",
+  "quality_score": null,
+  "creative_brief": {
+    "audience": "People looking for simple local breakfast products.",
+    "desired_feeling": "Friendly and easy to use, with a distinct identity.",
+    "anti_reference": "No repeated split hero and rounded product card grid.",
+    "source": "INFERRED",
+    "questions_asked": [],
+    "uncertainties": [
+      "No real user moodboard or site anti-reference was supplied."
+    ]
+  }
+}

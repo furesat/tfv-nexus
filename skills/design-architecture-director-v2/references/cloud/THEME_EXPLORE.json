@@ -1,0 +1,115 @@
+{
+  "disclaimer": "Source theme examples only. Do not force existing palette, font or trademark. Check actual contrast and rights.",
+  "themes": [
+    {
+      "name": "Ocean Depths",
+      "swatches": [
+        "#1a2332",
+        "#2d8b8b",
+        "#a8dadc",
+        "#f1faee"
+      ],
+      "character": "maritime technical",
+      "layout_experiment": "calm hierarchy, medium density"
+    },
+    {
+      "name": "Sunset Boulevard",
+      "swatches": [
+        "#e76f51",
+        "#f4a261",
+        "#e9c46a",
+        "#264653"
+      ],
+      "character": "expressive warm",
+      "layout_experiment": "dynamic poster, bold accents"
+    },
+    {
+      "name": "Forest Canopy",
+      "swatches": [
+        "#2d4a2b",
+        "#7d8471",
+        "#a4ac86",
+        "#faf9f6"
+      ],
+      "character": "earth grounded",
+      "layout_experiment": "material layering, organic rhythm"
+    },
+    {
+      "name": "Modern Minimalist",
+      "swatches": [
+        "#36454f",
+        "#708090",
+        "#d3d3d3",
+        "#ffffff"
+      ],
+      "character": "cool reduction",
+      "layout_experiment": "neutral data-oriented precision"
+    },
+    {
+      "name": "Golden Hour",
+      "swatches": [
+        "#f4a900",
+        "#c1666b",
+        "#d4b896",
+        "#4a403a"
+      ],
+      "character": "warm autumn",
+      "layout_experiment": "brand storytelling, tactile imagery"
+    },
+    {
+      "name": "Arctic Frost",
+      "swatches": [
+        "#d4e4f7",
+        "#4a6fa5",
+        "#c0c0c0",
+        "#fafafa"
+      ],
+      "character": "cold clarity",
+      "layout_experiment": "clean structure, calm interface"
+    },
+    {
+      "name": "Desert Rose",
+      "swatches": [
+        "#d4a5a5",
+        "#b87d6d",
+        "#e8d5c4",
+        "#5d2e46"
+      ],
+      "character": "soft editorial",
+      "layout_experiment": "lightweight editorial luxury"
+    },
+    {
+      "name": "Tech Innovation",
+      "swatches": [
+        "#0066ff",
+        "#00ffff",
+        "#1e1e1e",
+        "#ffffff"
+      ],
+      "character": "high-chroma technical",
+      "layout_experiment": "high contrast product demos"
+    },
+    {
+      "name": "Botanical Garden",
+      "swatches": [
+        "#4a7c59",
+        "#f9a620",
+        "#b7472a",
+        "#f5f3ed"
+      ],
+      "character": "lively flora",
+      "layout_experiment": "dense color blocks and product photography"
+    },
+    {
+      "name": "Midnight Galaxy",
+      "swatches": [
+        "#2b1e3e",
+        "#4a4e8f",
+        "#a490c2",
+        "#e6e6fa"
+      ],
+      "character": "night chroma",
+      "layout_experiment": "immersive imagery with crisp controls"
+    }
+  ]
+}
