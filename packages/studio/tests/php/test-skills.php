@@ -268,7 +268,7 @@ T::contains( 'expected wp-media', implode( ' ', $qa_result['errors'] ), 'Arbitra
 $qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
 $qa_blocked['stage'] = 'RELEASE_GATE';
 $qa_blocked['verdict'] = 'BLOCKED';
-$qa_run = Skills::select( 'Release-gate review, pending real tests' )['run_id'];
+$qa_run = Skills::select( 'Release-gate visual QA review, pending real tests' )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_blocked );
 T::ok( $qa_result['accepted'], 'Incomplete release can be reported honestly as BLOCKED, without fake evidence' );
 $qa_critical = json_decode( wp_json_encode( $qa_example ), true );
