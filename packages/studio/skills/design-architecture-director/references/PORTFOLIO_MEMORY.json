@@ -37,6 +37,15 @@
         "font_display": "fraunces",
         "font_body": "dm sans",
         "palette_logic": "warm-material"
+      },
+      "visual_dna": {
+        "type_structure": "serif-led-editorial",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "warm-brown",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "giant-headline-bands"
       }
     },
     {
@@ -50,6 +59,15 @@
         "font_display": "archivo black",
         "font_body": "dm sans",
         "palette_logic": "saturated-contrast"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "blue-ink",
+        "accent_treatment": "electric-accent",
+        "section_rhythm": "poster-panels"
       }
     },
     {
@@ -63,6 +81,15 @@
         "font_display": "system sans",
         "font_body": "system sans",
         "palette_logic": "warm-material"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "soft-offwhite",
+        "ink_family": "dark-forest",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "giant-headline-bands"
       }
     },
     {
@@ -76,7 +103,64 @@
         "font_display": "fraunces",
         "font_body": "dm sans",
         "palette_logic": "deep-organic"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "dark-forest",
+        "accent_treatment": "dusty-pastels",
+        "section_rhythm": "giant-headline-bands"
+      }
+    },
+    {
+      "id": "furesart-kose",
+      "source_path": "tasarimlar/kose/index.html",
+      "path": "tasarimlar/kose/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "ibm plex sans",
+        "font_body": "ibm plex sans",
+        "palette_logic": "deep-organic"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "numbered-mono",
+        "surface_family": "soft-offwhite",
+        "ink_family": "dark-forest",
+        "accent_treatment": "dusty-pastels",
+        "section_rhythm": "giant-headline-bands"
       }
     }
-  ]
+  ],
+  "visual_dna_features": {
+    "type_structure": {
+      "weight": 25
+    },
+    "type_accent": {
+      "weight": 15
+    },
+    "label_system": {
+      "weight": 10
+    },
+    "surface_family": {
+      "weight": 15
+    },
+    "ink_family": {
+      "weight": 10
+    },
+    "accent_treatment": {
+      "weight": 15
+    },
+    "section_rhythm": {
+      "weight": 10
+    }
+  },
+  "visual_dna_method": "Manual CSS source + supplied screenshots; these are *estimated* visual grammar labels, not computed font geometry, verified color LCH or pixel similarity.",
+  "visual_dna_review_date": "2026-11-17"
 }

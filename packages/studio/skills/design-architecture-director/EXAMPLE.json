@@ -1,5 +1,5 @@
 {
-  "skill": "tfv-design-architecture-director@1.2.0",
+  "skill": "tfv-design-architecture-director@1.3.0",
   "status": "PROPOSAL_ONLY",
   "objective": "Plan three original mobile-friendly design architectures for a fictional local bakery brand.",
   "site_id": null,
@@ -219,6 +219,15 @@
           }
         ],
         "ascii_thumbnail": "+-----------------------------+\n|       FOOD PHOTO COVER      |\n|-----------------------------|\n| short title | story caption |\n|             | craft details |\n|-----------------------------|\n| item / price / description  |\n| item / price / description  |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "serif-led-editorial",
+        "type_accent": "no-contrasting-accent",
+        "label_system": "serif-smallcaps",
+        "surface_family": "warm-paper",
+        "ink_family": "warm-brown",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "editorial-chapters"
       }
     },
     {
@@ -288,6 +297,15 @@
           }
         ],
         "ascii_thumbnail": "+-----------------------------+\n| categories | cart | help    |\n|-----------------------------|\n| product 01 | product 02    |\n| price +   | price +       |\n|-----------------------------|\n| product 03 | product 04    |\n|-----------------------------|\n| story / optional info rail  |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "sans-only-functional",
+        "type_accent": "typographic-numbering",
+        "label_system": "utility-sans",
+        "surface_family": "bright-white",
+        "ink_family": "neutral-black",
+        "accent_treatment": "product-color",
+        "section_rhythm": "modular-dense"
       }
     },
     {
@@ -357,6 +375,15 @@
           }
         ],
         "ascii_thumbnail": "+-----------------------------+\n|      POSTER HEADLINE        |\n|       BIG TYPE ONLY        |\n|-----------------------------|\n|     ASYMMETRIC DRAWING     |\n|-----------------------------|\n| 01 / title ........ price  |\n| 02 / title ........ price  |\n|-----------------------------|\n|      ORDER ACTION          |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "poster-display",
+        "type_accent": "display-outline",
+        "label_system": "poster-caps",
+        "surface_family": "saturated-solid",
+        "ink_family": "light-on-dark",
+        "accent_treatment": "electric-accent",
+        "section_rhythm": "poster-panels"
       }
     }
   ],

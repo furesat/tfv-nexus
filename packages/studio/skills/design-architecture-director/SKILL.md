@@ -2,7 +2,7 @@
 name: tfv-design-architecture-director
 description: Design Architecture Director for TFV Nexus. Evaluates all 27 research notes to generate distinct web compositions, type voices, color systems and editable, accessible design plans.
 license: GPL-2.0-or-later
-version: 1.2.0
+version: 1.3.0
 ---
 # TFV Design Architecture Director | 27 Sources, One Design Intelligence
 
@@ -23,6 +23,9 @@ For EACH source submit one coverage entry with ID, decision and concrete reason.
 Read `references/BRIEF_WIREFRAME_PROTOCOL.md` and `references/PORTFOLIO_MEMORY.json` before choosing any colors or fonts. First gather up to 3 high-value user preferences when helpful: desired brand feeling, one liked visual reference, and one anti-reference. If answers are not provided, proceed with visibly marked INFERRED assumptions. **Never block the user on a form.**
 
 Next create **three grayscale-first composition wireframes** with named semantic zones and separate reading paths. Check their hero geometry, product layout, and section flow by enum, not vague prose. Differing colors do not count as architecture. Choose font candidates only after this structure-first check. Run the weighted portfolio anti-clone comparison against known code-reviewed designs, reject selected near-copies, and surface any untested visual similarity as a limitation. This is a real handoff validator, not a guarantee of visual originality.
+
+## v1.3 Visual DNA and a second anti-clone gate
+Read `references/VISUAL_DNA_PROTOCOL.md`. The v1.2 structure signature alone cannot detect font **role** repetition (different fonts, same bold sans + italic serif + mono labels) or repeated muted forest/pastel palette grammar. Explicitly define each route's seven-field `visual_dna` independent of font names and hex codes. Compare against five portfolio samples including Köşe. and also compare all 3 proposed routes. At >=75/100 repeated selected visual DNA, change the chosen creative concept. A user-mandated brand identity may justify similarity with a documented review, but don't game the enums. Final judgement requires **actual screenshots**, not just these declared style categories.
 
 ## Design thinking sequence
 1. DISCOVER: identify primary visitor task, target audience, information hierarchy, content truth, language, platform, legal claims, media rights and available assets.

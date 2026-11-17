@@ -381,6 +381,25 @@ final class Skill_Runs {
 					}
 				}
 			}
+			// Visual DNA checks compare categorical design grammar, independent of
+			// font names and hex tokens. Not visual/pixel similarity certification.
+			$dna_keys = array( 'type_structure', 'type_accent', 'label_system', 'surface_family', 'ink_family', 'accent_treatment', 'section_rhythm' );
+			foreach ( $directions as $i => $first ) {
+				foreach ( $directions as $j => $second ) {
+					if ( $j <= $i ) {
+						continue;
+					}
+					$dna_diff = 0;
+					foreach ( $dna_keys as $key ) {
+						if ( $first['visual_dna'][ $key ] !== $second['visual_dna'][ $key ] ) {
+							++$dna_diff;
+						}
+					}
+					if ( $dna_diff < 3 ) {
+						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: visual DNA too similar; vary at least three type/color/rhythm systems beyond font names and hex colors.';
+					}
+				}
+			}
 			$portfolio = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json' );
 			$selected = null;
 			foreach ( $directions as $direction ) {
@@ -411,6 +430,41 @@ final class Skill_Runs {
 					}
 					if ( $score >= 75 || $identical_structure ) {
 						$errors[] = '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+					}
+				}
+				// Independent type-role, palette-relationship and editorial-rhythm review.
+				$chosen_dna = null;
+				foreach ( $directions as $direction ) {
+					if ( $direction['id'] === $data['selected_direction'] ) {
+						$chosen_dna = $direction['visual_dna'];
+						break;
+					}
+				}
+				if ( is_array( $chosen_dna ) && isset( $portfolio['visual_dna_features'] ) ) {
+					$dna_maximum = 0;
+					$dna_nearest = '';
+					foreach ( $portfolio['entries'] as $existing ) {
+						if ( empty( $existing['visual_dna'] ) ) {
+							continue;
+						}
+						$style_similarity = 0;
+						foreach ( $portfolio['visual_dna_features'] as $key => $feature ) {
+							if ( isset( $chosen_dna[ $key ], $existing['visual_dna'][ $key ] ) && $chosen_dna[ $key ] === $existing['visual_dna'][ $key ] ) {
+								$style_similarity += (int) $feature['weight'];
+							}
+						}
+						if ( $style_similarity > $dna_maximum ) {
+							$dna_maximum = $style_similarity;
+							$dna_nearest = $existing['id'];
+						}
+						if ( $style_similarity >= 75 ) {
+							$errors[] = '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
+						}
+					}
+					$facts['portfolio_visual_dna_max'] = $dna_maximum;
+					$facts['portfolio_visual_dna_nearest'] = $dna_nearest;
+					if ( $dna_maximum >= 55 && $dna_maximum < 75 ) {
+						$warnings[] = 'Selected visual DNA is close to ' . $dna_nearest . ' (' . $dna_maximum . '/100 categorical similarity); review real screenshots.';
 					}
 				}
 				$facts['portfolio_signature_max'] = $maximum;

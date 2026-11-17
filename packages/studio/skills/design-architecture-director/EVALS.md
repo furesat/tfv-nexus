@@ -40,3 +40,10 @@ Run real WP single and Multisite PHP tests, MCP skills discovery and get-skill p
 - Asking 0-3 questions is allowed; missing optional preferences never stall work, but their source is INFERRED.
 - The similarity result reports declared signature matches, NOT a real screenshot, perceptual embedding, or copyright analysis.
 - Unit tests must establish the actual comparison math and fail cases before any deployment.
+
+## v1.3 Visual DNA Evals
+- Bold sans + italic serif + uppercase mono and dark green pastel approach must not pass simply because actual font family names changed.
+- Require visual_dna type_structure, type_accent, label_system, surface_family, ink_family, accent_treatment, section_rhythm for each route.
+- Pairwise directions must differ across at least 3 DNA fields; selected route must not collide with 5 known FuresArt portfolio examples at 75+.
+- Static categorical scores are NOT visual/perceptual or rendered CSS verification.
+- Require real mobile/desktop screenshots and a human critique before any "unique" certification.

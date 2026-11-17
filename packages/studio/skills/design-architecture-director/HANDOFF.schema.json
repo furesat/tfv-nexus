@@ -18,7 +18,7 @@
   ],
   "properties": {
     "skill": {
-      "const": "tfv-design-architecture-director@1.2.0"
+      "const": "tfv-design-architecture-director@1.3.0"
     },
     "status": {
       "const": "PROPOSAL_ONLY"
@@ -121,7 +121,8 @@
           "brand_signature",
           "tradeoff",
           "wireframe",
-          "signature"
+          "signature",
+          "visual_dna"
         ],
         "properties": {
           "id": {
@@ -395,6 +396,109 @@
                   "photo-led",
                   "jewel-minimal",
                   "duotone"
+                ]
+              }
+            }
+          },
+          "visual_dna": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type_structure",
+              "type_accent",
+              "label_system",
+              "surface_family",
+              "ink_family",
+              "accent_treatment",
+              "section_rhythm"
+            ],
+            "properties": {
+              "type_structure": {
+                "enum": [
+                  "bold-sans-plus-italic-serif",
+                  "serif-led-editorial",
+                  "sans-only-functional",
+                  "poster-display",
+                  "mono-dominant",
+                  "slab-led",
+                  "humanist-editorial",
+                  "experimental-variable",
+                  "script-led",
+                  "other"
+                ]
+              },
+              "type_accent": {
+                "enum": [
+                  "italic-serif-interruption",
+                  "mono-subhead",
+                  "typographic-numbering",
+                  "no-contrasting-accent",
+                  "script-interruption",
+                  "display-outline",
+                  "underlined-editorial",
+                  "handlettered-detail"
+                ]
+              },
+              "label_system": {
+                "enum": [
+                  "uppercase-mono",
+                  "numbered-mono",
+                  "serif-smallcaps",
+                  "utility-sans",
+                  "poster-caps",
+                  "minimal-none",
+                  "mixed-sans",
+                  "other"
+                ]
+              },
+              "surface_family": {
+                "enum": [
+                  "soft-offwhite",
+                  "warm-paper",
+                  "bright-white",
+                  "dark-solid",
+                  "saturated-solid",
+                  "image-led",
+                  "gray-technical",
+                  "material-texture"
+                ]
+              },
+              "ink_family": {
+                "enum": [
+                  "dark-forest",
+                  "warm-brown",
+                  "neutral-black",
+                  "blue-ink",
+                  "colorful",
+                  "light-on-dark",
+                  "high-chroma",
+                  "other"
+                ]
+              },
+              "accent_treatment": {
+                "enum": [
+                  "dusty-pastels",
+                  "muted-terra",
+                  "electric-accent",
+                  "black-white",
+                  "product-color",
+                  "bright-multicolor",
+                  "jewel-metallic",
+                  "photo-derived",
+                  "other"
+                ]
+              },
+              "section_rhythm": {
+                "enum": [
+                  "giant-headline-bands",
+                  "modular-dense",
+                  "museum-space",
+                  "editorial-chapters",
+                  "poster-panels",
+                  "immersive-photo",
+                  "tool-first",
+                  "full-bleed-sequences",
+                  "technical-list"
                 ]
               }
             }

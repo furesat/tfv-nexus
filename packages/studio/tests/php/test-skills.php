@@ -125,7 +125,7 @@ T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Archit
 $source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
 T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
 T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
-T::same( 'tfv-design-architecture-director@1.2.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+T::same( 'tfv-design-architecture-director@1.3.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
 $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
@@ -203,6 +203,30 @@ T::contains( 'approximate portfolio clone', implode( ' ', $arch_clone_result['er
 $arch_run = Skills::select( 'Design a bakery website' )['run_id'];
 $arch_accepted = Skill_Runs::submit( $arch_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v12 ), true ) );
 T::ok( $arch_accepted['accepted'], 'Distinct catalog-first layout with explicitly inferred brief is accepted' );
+
+// v1.3 visual grammar must not collapse into identical sans/italic/mono and green/pastel DNA.
+$arch_v13 = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_v13, Skills::schema( 'design-architecture-director' ) ), 'v1.3 example with visual DNA is schema-valid' );
+$visual_memory = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json' ), true );
+T::same( 5, count( $visual_memory['entries'] ), 'Köşe adds the fifth CSS-reviewed FuresArt precedent' );
+T::same( 100, array_sum( array_column( $visual_memory['visual_dna_features'], 'weight' ) ), 'Visual DNA weights total 100' );
+$arch_no_dna = json_decode( wp_json_encode( $arch_v13 ) );
+unset( $arch_no_dna->directions[0]->visual_dna );
+T::ok( (bool) Json_Schema::validate( $arch_no_dna, Skills::schema( 'design-architecture-director' ) ), 'Visual DNA is required for every direction' );
+$arch_same_dna = json_decode( wp_json_encode( $arch_v13 ), true );
+$arch_same_dna['directions'][1]['visual_dna'] = $arch_same_dna['directions'][0]['visual_dna'];
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', $arch_same_dna );
+T::contains( 'visual DNA too similar', implode( ' ', $arch_dna_result['errors'] ), 'Diverse wording/font names cannot mask identical visual grammar' );
+$arch_kose_clone = json_decode( wp_json_encode( $arch_v13 ), true );
+$arch_kose = $visual_memory['entries'][4]['visual_dna'];
+$arch_kose_clone['directions'][1]['visual_dna'] = $arch_kose;
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', $arch_kose_clone );
+T::contains( 'visual DNA repeats', implode( ' ', $arch_dna_result['errors'] ), 'Köşe design grammar is rejected even with different literal font names and hex colors' );
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v13 ), true ) );
+T::ok( $arch_dna_result['accepted'], 'Fresh catalog-first functional style passes both architecture and visual-DNA gates' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
