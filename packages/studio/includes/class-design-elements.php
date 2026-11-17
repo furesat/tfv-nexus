@@ -47,7 +47,7 @@ final class Design_Elements {
 					return array(
 						'element'           => $element,
 						'source_repository' => $data['source_repository'],
-						'source_ref'        => $data['source_ref'],
+						'source_ref'        => isset( $element['source_ref'] ) ? $element['source_ref'] : $data['source_ref'],
 					);
 				}
 			}
@@ -67,7 +67,7 @@ final class Design_Elements {
 			'source_ref'        => $data['source_ref'],
 			'sites'             => $data['sites'],
 			'elements'          => $list,
-			'next_step'         => 'Choose an element by stable ID, use its native block/pattern and Gutenberg attributes. Source CSS/JS is reference evidence, not a script to inject. Verify editability and responsive behavior.',
+			'next_step'         => 'First read docs/FURESART-WORKSHOP.md and honor its next exact action. Entries marked source-audited are mapping proposals, NOT installed blocks. Verify actual registered native blocks, editor save and visual fidelity; never inject source CSS/JS.',
 		);
 	}
 }

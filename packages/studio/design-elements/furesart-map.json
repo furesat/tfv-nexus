@@ -42,7 +42,11 @@
     {
       "slug": "golge",
       "path": "tasarimlar/golge/",
-      "status": "awaiting-audit"
+      "status": "source-audited; native-mapping-in-progress",
+      "audit_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "audit_date": "2026-11-18",
+      "next_capability": "tfv.golge.threshold-arrival.v1",
+      "audit_scope": "index.html, style.css, app.js and design-notes.md; editor and visual QA not run"
     },
     {
       "slug": "hatice-ninenin-mantilari",
@@ -346,6 +350,282 @@
       "pattern": "tfv/furesart-cinema-story",
       "translation": "Original CSS image layer, two-level display composition, gradient overlay and giant word are represented by one native dynamic Gutenberg block with direct inspector/RichText controls.",
       "status": "implemented-source-level; runtime-qa-required"
+    },
+    {
+      "id": "tfv.golge.threshold-arrival.v1",
+      "title": "Threshold Arrival with Corner Dock",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".hero-left",
+        ".hero-shade",
+        ".entry-form",
+        ".entry-fields"
+      ],
+      "source_js": [
+        "entryForm submit",
+        "syncFields(origin)",
+        "jumpToBooking()"
+      ],
+      "design_role": "Two corner overlay zones over architectural photography and a floating stay-preview dock",
+      "editable": [
+        "background media ID/alt/focal",
+        "left story",
+        "right editable dock",
+        "overlay gradients",
+        "breakpoint stack"
+      ],
+      "candidate_block": "tfv/hero + tfv/editorial-split; maybe tfv/threshold-arrival",
+      "translation": "G01 test full corner composition first",
+      "sequence": 1,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.courtyard-triptych.v1",
+      "title": "Three-Plane Courtyard",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".courtyard",
+        ".courtyard-story",
+        ".courtyard-photo",
+        ".courtyard-aside"
+      ],
+      "source_js": [],
+      "design_role": "Asymmetric 3-zone still-water editorial spread",
+      "editable": [
+        "photo ID/alt",
+        "story",
+        "aside",
+        "grid proportions",
+        "caption",
+        "responsive order"
+      ],
+      "candidate_block": "tfv/editorial-split + core/group",
+      "translation": "G02 do not turn into generic cards",
+      "sequence": 2,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.doorway-transition.v1",
+      "title": "Doorway Photograph Passage",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".transition",
+        ".transition-view",
+        ".transition-copy"
+      ],
+      "source_js": [],
+      "design_role": "Photographic passage and poetic pause",
+      "editable": [
+        "image ID/alt",
+        "split ratio",
+        "text",
+        "background",
+        "order"
+      ],
+      "candidate_block": "tfv/editorial-split",
+      "translation": "G03 existing split candidate",
+      "sequence": 3,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.room-story-stack.v1",
+      "title": "Alternating Room Editorial Stories",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".room-list",
+        ".room",
+        ".room-reverse",
+        ".room-copy dl"
+      ],
+      "source_js": [
+        "[data-select-room] click"
+      ],
+      "design_role": "Non-card alternating room stories with facts and image index",
+      "editable": [
+        "reorderable room items",
+        "photo ID/alt",
+        "room specs/capacity",
+        "image alternation",
+        "prices"
+      ],
+      "candidate_block": "tfv/cards + core columns; custom nested parent if fidelity needs",
+      "translation": "G04 test real visual difference",
+      "sequence": 4,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.dining-editorial.v1",
+      "title": "Dining Visual/Menu Chapter",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".table-section",
+        ".table-photo",
+        ".table-content",
+        ".menu-entries"
+      ],
+      "source_js": [],
+      "design_role": "Large food photography and fact/menu narrative",
+      "editable": [
+        "image ID/alt",
+        "menu/prices",
+        "split ratio",
+        "typography"
+      ],
+      "candidate_block": "tfv/editorial-split + core/list",
+      "translation": "G05 prefer existing native",
+      "sequence": 5,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.night-bookend.v1",
+      "title": "Desert Night Bookend",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".night",
+        ".night-photo",
+        ".night-kicker",
+        ".night-wording"
+      ],
+      "source_js": [],
+      "design_role": "Quiet full-bleed nocturne and closing story",
+      "editable": [
+        "photo ID/alt",
+        "overlay",
+        "kicker/story",
+        "CTA",
+        "reduced motion"
+      ],
+      "candidate_block": "tfv/cinema-scene",
+      "translation": "G06 validate screenshot parity",
+      "sequence": 6,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.stay-estimator.v1",
+      "title": "Demo Stay Price Estimator",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".entry-form",
+        ".booking",
+        ".booking-layout",
+        ".room-selector",
+        ".booking-message"
+      ],
+      "source_js": [
+        "rooms{}",
+        "syncFields()",
+        "nightsBetween()",
+        "ensureCapacity()",
+        "update()",
+        "bookingForm submit"
+      ],
+      "design_role": "Client-only room/date/guest/extras cost preview, NOT a real reservation system",
+      "editable": [
+        "editable room rates and capacity",
+        "dates",
+        "guest count",
+        "extras",
+        "currency",
+        "totals",
+        "errors",
+        "explicit demo disclaimer"
+      ],
+      "candidate_block": "tfv/inquiry-form only for inquiry; new tfv/stay-estimator when proven necessary",
+      "translation": "G07 no live inventory, payment or false booking",
+      "sequence": 7,
+      "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.golge.locale-nav.v1",
+      "title": "Native DE/TR Language and Responsive Navigation",
+      "type": "mapping",
+      "source_site": "golge",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/golge/index.html",
+        "tasarimlar/golge/style.css",
+        "tasarimlar/golge/app.js",
+        "tasarimlar/golge/design-notes.md"
+      ],
+      "source_selectors": [
+        ".desktop-nav",
+        ".mobile-nav",
+        "[data-language]",
+        "[data-de][data-tr]"
+      ],
+      "source_js": [
+        "setLang()",
+        "closeMenu()",
+        "menuToggle click"
+      ],
+      "design_role": "Small language choice and accessible mobile menu",
+      "editable": [
+        "native language routes/labels",
+        "mobile focus",
+        "font sizes",
+        "menu placement"
+      ],
+      "candidate_block": "core/navigation + TFV native language controls",
+      "translation": "G08 no per-page translation JavaScript",
+      "sequence": 8,
+      "status": "source-audited; not-implemented-or-verified"
     }
   ]
 }

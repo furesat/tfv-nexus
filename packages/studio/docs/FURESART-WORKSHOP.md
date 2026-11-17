@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), audit step. **Next unit of work:** GÖLGE threshold/arrival scene fidelity and editor architecture. **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), source audit recorded; native fidelity feasibility is next. **Next unit of work:** GÖLGE threshold/arrival scene fidelity and editor architecture. **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -57,7 +57,7 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 
 | Source site | State of reusable element work | Next note |
 |---|---|---|
-| GÖLGE `golge` | **ACTIVE, SOURCE AUDIT IN PROGRESS** | Arrival threshold, three-plane courtyard, booking preview |
+| GÖLGE `golge` | **ACTIVE, SOURCE_AUDITED** | Eight mappings G01–G08 recorded; G01 native feasibility next |
 | CCT Erinnerung `cct-erinnerung` | MAPPED / native blocks implemented, visual QA open | Feeling Explorer vs original side-by-side |
 | CCT Art of Driving `cct-art-of-driving` | PARTIALLY MAPPED | Kinetic rhythm / experience switcher / tour data |
 | BLAU STEIN `blau-stein` | PARTIALLY MAPPED | Editorial specimen, product filtering |
@@ -84,7 +84,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 
 **Design brief:** a fictional 12-room desert-edge hotel. The chosen visual metaphor is **Eşik / Threshold**: arriving through architecture, light, shade and silence; no giant marketing headline. The source explicitly describes a *demo* estimator, not a real booking or payment engine. Photos are atmospheric illustrative references rather than verified pictures of an operating hotel.
 
-**Source files to inspect:** `tasarimlar/golge/index.html`, `style.css`, `app.js`, `design-notes.md`. The following motifs are the initial audit checklist, **not all implemented**:
+**Source files to inspect:** `tasarimlar/golge/index.html`, `style.css`, `app.js`, `design-notes.md`. The eight motifs below have source-grounded records in the JSON catalog. These are **not proof of native implementation or visual fidelity**:
 
 | Order | Candidate / source evidence | Reuse vs missing native capability | Planned editor contract | State |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **Missing functional price-preview behavior.** Never pretend an `inquiry-form` makes a booking | Editable room/extras pricing, dates, guests, capacity, tax disclaimer, calculation, errors, explicit *preview only* flag | INVENTORIED, SEPARATE FUNCTIONAL PHASE |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action:** decide whether G01 can be built with existing `tfv/hero` + `tfv/editorial-split` + native form block **without** breaking the source's two-corner layered composition. Prototype in a disposable WordPress editor and record the result in this file. If it cannot, implement an independently editable `tfv/threshold-arrival` parent block with named native child regions. **Do not** silently call a stock hero equivalent to the original.
+**Next exact action (Step 002):** decide whether G01 can be built with existing `tfv/hero` + `tfv/editorial-split` + native form block **without** breaking the source's two-corner layered composition. Prototype in a disposable WordPress editor and record the result in this file. If it cannot, implement an independently editable `tfv/threshold-arrival` parent block with named native child regions. **Do not** silently call a stock hero equivalent to the original.
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -105,6 +105,8 @@ Finish one site's source audit and deliver its reusable components in traceable 
 |---|---|---|---|---|
 | 000 · 2026-11-18 | Established durable workflow ledger and 20-source queue; existing CCT/FuresArt work remains the baseline | `furesat/furesart` main `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8`; Nexus main initially `3b43021038758cf62f03bc3a905a18eb2618c6bc` | Source repo/tree checked. Editor and browser QA for this ledger change **not run** | GÖLGE G01 reusable-layout feasibility |
  
+| 001 · 2026-11-18 | Source-audited GÖLGE and recorded eight native mappings with exact selectors, JS behavior, editable fields, candidates and pinned source revision; none falsely marked as implemented | `design-elements/furesart-map.json`, FuresArt `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` | Source read; WP save/reopen, interaction, accessibility and screenshot QA **NOT RUN** | Step 002: G01 threshold/corner dock Gutenberg feasibility |
+
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 
 ## 7. Recovery prompt for any future AI
