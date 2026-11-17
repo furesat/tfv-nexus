@@ -82,4 +82,21 @@ foreach ( $cases as $name => $ops ) {
 	$out[ $name ] = is_wp_error( $result ) ? 'ERROR: ' . $result->get_error_message() : get_post( $id )->post_content;
 	wp_delete_post( $id, true );
 }
+// Validate every new native FuresArt pattern against actual Gutenberg JS registrations.
+// This catches unknown/missing block types and invalid saved serialization in the browser.
+$tfv_furesart_patterns = \TFV\Studio\Patterns::library();
+foreach (
+	array(
+		'furesart-kinetic-roadster',
+		'furesart-filmic-hero',
+		'furesart-editorial-split',
+		'furesart-feeling-explorer',
+		'furesart-cinema-story',
+	) as $tfv_furesart_slug
+) {
+	$out[ 'FuresArt pattern: ' . $tfv_furesart_slug ] = isset( $tfv_furesart_patterns[ $tfv_furesart_slug ]['content'] )
+		? $tfv_furesart_patterns[ $tfv_furesart_slug ]['content']
+		: 'ERROR: missing FuresArt Gutenberg pattern ' . $tfv_furesart_slug;
+}
+
 echo wp_json_encode( $out );
