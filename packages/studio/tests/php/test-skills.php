@@ -171,7 +171,7 @@ T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/BRI
 $portfolio_path = Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json';
 T::ok( is_readable( $portfolio_path ), 'Code-reviewed FuresArt memory bundled' );
 $portfolio_v12 = json_decode( file_get_contents( $portfolio_path ), true );
-T::same( 4, count( $portfolio_v12['entries'] ), 'Exactly four code-reviewed FuresArt examples in baseline' );
+T::same( 5, count( $portfolio_v12['entries'] ), 'Five reviewed FuresArt source examples in current portfolio memory' );
 T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ), 'Anti-clone signature weights total 100' );
 $arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
 $arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
@@ -258,7 +258,7 @@ T::contains( 'screenshots', implode( ' ', $qa_result['errors'] ), 'Release appro
 $qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
 $qa_blocked['stage'] = 'RELEASE_GATE';
 $qa_blocked['verdict'] = 'BLOCKED';
-$qa_run = Skills::select( 'Release-gate review, pending real tests' )['run_id'];
+$qa_run = Skills::select( 'Release-gate review, pending real tests', array( 'visual qa director' ) )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_blocked );
 T::ok( $qa_result['accepted'], 'Incomplete release can be reported honestly as BLOCKED, without fake evidence' );
 $qa_critical = json_decode( wp_json_encode( $qa_example ), true );

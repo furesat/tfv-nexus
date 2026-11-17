@@ -5,7 +5,7 @@ use TFV\Studio\Patterns;
 
 $catalog = Design_Elements::catalog();
 T::same( 'furesat/furesart', $catalog['source_repository'], 'Source repo is pinned' );
-T::same( 20, count( $catalog['sites'] ), 'Twenty audited inventory design folders registered' );
+T::same( 20, count( $catalog['sites'] ), 'Twenty source design folders inventoried; full audit pending' );
 $seen = array();
 foreach ( $catalog['elements'] as $element ) {
 	T::ok( ! isset( $seen[ $element['id'] ] ), 'Stable ID unique: ' . $element['id'] );

@@ -3,8 +3,8 @@
 ## Goal
 **Not a page or site converter.** This initiative increases the *native Gutenberg design vocabulary* of TFV Studio. The FuresArt repo is the ongoing visual/behavioral reference. New WordPress sites are authored from editable elements rather than copies of generated HTML/CSS/JS.
 
-Source of truth: `furesat/furesart` at recorded commit `1fb1bb06495e16cf8a562a4f7334c1bf06540a2e`.
-Versioned crosswalk: `design-elements/furesart-map.json`. Every entry has a stable ID, source selectors, known JS behavior, Gutenberg target, editable properties, and audited status.
+Source of truth: `furesat/furesart` at recorded commit `03235202db4bb08151aa893dfbd2466019ce2461`.
+Versioned crosswalk: `design-elements/furesart-map.json`. Every entry has a stable ID, source selectors, known JS behavior, Gutenberg target, editable properties, and a clearly labeled implementation or QA status.
 
 ## Phase 1 elements
 | Stable ID | Source | Gutenberg | Technical method |
@@ -27,7 +27,7 @@ MCP discovery: `tfv-studio/get-design-elements` (with optional `id`, `kind`, `so
 5. **Verify:** Gutenberg save/reopen round trip, media IDs/alt text, mobile/tablet/desktop, keyboard, reduced-motion, front-end parity, editability audit.
 6. **Report gaps**, then update the same catalog. `status` distinguishes implemented from a proposed/unvalidated mapping.
 
-The catalog lists all 20 FuresArt design folders at the source commit and marks the ones not yet studied as `awaiting-audit`. New design folders append to this *same* catalog. Avoid spawning per-site special-purpose converters.
+The catalog inventories all 20 FuresArt design folders at the source commit; an inventory is not a full visual audit. Unstudied entries remain `awaiting-audit`. New design folders append to this *same* catalog. Avoid spawning per-site special-purpose converters.
 
 ## Future slices
 1. CCT filmic hero layered text/image controls; experience tabs, route visualization, image-reveal captions.

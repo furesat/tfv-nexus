@@ -79,7 +79,7 @@ return array(
 
 	'furesart-kinetic-roadster' => array(
 		'title'       => __( 'FuresArt · Kinetic roadster ticker', 'tfv-dynamic-studio' ),
-		'categories'  => array( 'tfv-cta' ),
+		'categories'  => array( 'tfv-motion', 'tfv-cta' ),
 		'description' => __( 'Moving typographic band; text, speed, direction, color, size and motion preferences are editable.', 'tfv-dynamic-studio' ),
 		'content'     => M::block( 'tfv/kinetic-marquee', array(
 			'text' => 'Fahrfreude · Freiheit · Entdecken',
