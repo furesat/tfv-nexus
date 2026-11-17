@@ -10,9 +10,9 @@ $runs_before     = get_option( Skill_Runs::OPTION, null );
 delete_site_option( Skills::OPTION );
 $admin = T::admin();
 
-$ids = array( 'full-capability-operator', 'creative-art-director', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
+$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'visual-qa-director', 'customer-editability-auditor' );
 $reg = Skills::registry();
-T::same( $ids, array_keys( $reg['skills'] ), 'Seven skills in working order' );
+T::same( $ids, array_keys( $reg['skills'] ), 'Ten skills in working order' );
 foreach ( $reg['skills'] as $id => $skill ) {
 	T::ok( is_readable( $skill['file'] ) && is_readable( $skill['schema'] ) && is_readable( dirname( $skill['file'] ) . '/EXAMPLE.json' ), $id . ': instructions, schema and example ship with the plugin' );
 	T::lacks( 'NOT INTEGRATED', Skills::text( $id ), $id . ': instructions no longer say they are inactive' );
@@ -55,7 +55,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 // Selection.
 wp_set_current_user( $admin );
 $site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
-T::same( $ids, $site['order'], 'A new website uses all seven skills in order' );
+T::same( $ids, $site['order'], 'A new website uses all ten skills in order' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
 T::ok( strlen( wp_json_encode( $site ) ) < 30000, 'Brief mode keeps the selection small (' . strlen( wp_json_encode( $site ) ) . ' bytes)' );
@@ -81,6 +81,194 @@ foreach ( $reg['skills'] as $s ) {
 }
 T::same( array(), array_diff( $abilities, $allowed ), 'Task text cannot add abilities beyond the registry' );
 T::same( array( 'full-capability-operator', 'customer-editability-auditor' ), $inject['order'], 'Instructions in the task only get the always-on skills' );
+
+// Apple-grade Design Intelligence v2: the proposal can run with no manufactured evidence.
+$apple = Skills::select( 'Make an Apple-grade website for a bakery' );
+T::ok( in_array( 'apple-grade-design-intelligence', $apple['order'], true ), 'Apple-grade is selected for the new site bundle' );
+T::same( 'apple-grade-design-intelligence', Skills::resolve( 'apple design intelligence' ), 'Apple-grade resolves by alias' );
+$apple_schema  = Skills::schema( 'apple-grade-design-intelligence' );
+$apple_example = json_decode( file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $apple_example, $apple_schema ), 'Apple-grade proposal example validates' );
+$apple_false_score = json_decode( wp_json_encode( $apple_example ) );
+$apple_false_score->quality->score_status = 'MEASURED';
+$apple_false_score->quality->score = 98;
+T::ok( (bool) Json_Schema::validate( $apple_false_score, $apple_schema ), 'Apple-grade score claim without evidence rejected' );
+$apple_false_live = json_decode( wp_json_encode( $apple_example ) );
+$apple_false_live->status = 'LIVE_VERIFIED';
+T::ok( (bool) Json_Schema::validate( $apple_false_live, $apple_schema ), 'Apple-grade live claim without evidence rejected' );
+$bad_direction = json_decode( wp_json_encode( $apple_example ), true );
+$bad_direction['chosen_direction'] = 'not-one-of-the-three';
+$apple_wrong = Skill_Runs::submit( $site['run_id'], 'apple-grade-design-intelligence', $bad_direction );
+T::ok( ! $apple_wrong['accepted'], 'Unknown direction is rejected by runtime consistency checks' );
+T::contains( 'chosen_direction', implode( ' ', $apple_wrong['errors'] ), 'Unknown direction emits precise error' );
+$bad_weight = json_decode( wp_json_encode( $apple_example ), true );
+$bad_weight['quality']['dimensions'][0]['weight'] = 1;
+$apple_wrong = Skill_Runs::submit( $site['run_id'], 'apple-grade-design-intelligence', $bad_weight );
+T::contains( 'weight', implode( ' ', $apple_wrong['errors'] ), 'Wrong rubric weights rejected' );
+
+// Source library must ship as individual original source records via the Native MCP mirror.
+$source_catalog_path = Skills::dir() . 'apple-grade-design-intelligence/references/sources/catalog.json';
+T::ok( is_readable( $source_catalog_path ), 'Apple-grade source catalog is bundled' );
+$source_catalog = json_decode( file_get_contents( $source_catalog_path ), true );
+T::same( 27, count( $source_catalog['records'] ), 'All 27 source notes are catalogued individually' );
+T::same( 25, $source_catalog['distinct_urls'], '25 distinct research URLs are indexed' );
+foreach ( $source_catalog['records'] as $source ) {
+  T::ok( is_readable( Skills::dir() . 'apple-grade-design-intelligence/references/' . $source['file'] ), 'Source note bundled: ' . $source['slug'] );
+  T::ok( 0 === strpos( $source['url'], 'https://' ), 'Source is an HTTPS reference: ' . $source['slug'] );
+  T::same( false, $source['source_content_copied'], 'Source contains original notes only: ' . $source['slug'] );
+}
+
+// 27-source design architecture skill: source completeness and structural originality.
+T::same( 'design-architecture-director', Skills::resolve( 'visual architecture director' ), 'Architecture skill alias resolves' );
+$arch = Skills::select( 'Create a new bakery website with three different design directions' );
+T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Architecture skill selected for a full site' );
+$source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
+T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
+T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
+T::same( 'tfv-design-architecture-director@1.4.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+$arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
+$arch_missing = json_decode( wp_json_encode( $arch_example ) );
+array_pop( $arch_missing->source_coverage );
+T::ok( (bool) Json_Schema::validate( $arch_missing, Skills::schema( 'design-architecture-director' ) ), 'Source ledger cannot omit one source' );
+$arch_wrong = json_decode( wp_json_encode( $arch_example ) );
+$arch_wrong->source_coverage[0]->id = 'AGDI-SRC-27';
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_wrong );
+T::contains( 'source_coverage', implode( ' ', $arch_result['errors'] ), 'Duplicate source id is rejected semantically' );
+$arch_same = json_decode( wp_json_encode( $arch_example ), true );
+$arch_same['directions'][1]['axes'] = $arch_same['directions'][0]['axes'];
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_same );
+T::contains( 'at least three axes', implode( ' ', $arch_result['errors'] ), 'Palette reskin masquerading as another direction is rejected' );
+$arch_bad_choice = json_decode( wp_json_encode( $arch_example ), true );
+$arch_bad_choice['selected_direction'] = 'fictional-option';
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_bad_choice );
+T::contains( 'selected_direction', implode( ' ', $arch_result['errors'] ), 'Unknown selected direction rejected' );
+$arch_good = json_decode( wp_json_encode( $arch_example ), true );
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_good );
+T::ok( $arch_result['accepted'], 'Valid complete research handoff accepted' );
+
+// Original small SVG icon hard gate for architecture and Apple-grade skills.
+T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/ORIGINAL_MICRO_ICONS.md' ), 'Architecture skill bundles original SVG icon policy' );
+T::ok( is_readable( Skills::dir() . 'apple-grade-design-intelligence/references/ORIGINAL_MICRO_ICONS.md' ), 'Apple-grade skill bundles original SVG icon policy' );
+T::contains( '✳', file_get_contents( Skills::dir() . 'design-architecture-director/references/ORIGINAL_MICRO_ICONS.md' ), 'Icon policy explicitly calls out decorative glyph errors' );
+T::contains( 'ORIGINAL_MICRO_ICONS.md', file_get_contents( Skills::dir() . 'design-architecture-director/SKILL.md' ), 'Architecture director requires icon quality gate' );
+T::contains( 'ORIGINAL_MICRO_ICONS.md', file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/SKILL.md' ), 'Apple-grade reviewer requires icon gate' );
+$arch_no_svg = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+$arch_no_svg->implementation->icon_system->uses_decorative_glyphs = true;
+T::ok( (bool) Json_Schema::validate( $arch_no_svg, Skills::schema( 'design-architecture-director' ) ), 'Architecture rejects glyph-based icons' );
+$apple_no_svg = json_decode( file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/EXAMPLE.json' ) );
+$apple_no_svg->design_system->icon_system->decorative_unicode = true;
+T::ok( (bool) Json_Schema::validate( $apple_no_svg, Skills::schema( 'apple-grade-design-intelligence' ) ), 'Apple-grade rejects glyph-based icons' );
+
+// Architecture v1.2: typed user brief, grayscale wireframes and portfolio anti-clone.
+$arch_v12 = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_v12, Skills::schema( 'design-architecture-director' ) ), 'v1.2 source complete example validates' );
+T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/BRIEF_WIREFRAME_PROTOCOL.md' ), 'Design brief and wireframe protocol is bundled' );
+$portfolio_path = Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json';
+T::ok( is_readable( $portfolio_path ), 'Code-reviewed FuresArt memory bundled' );
+$portfolio_v12 = json_decode( file_get_contents( $portfolio_path ), true );
+T::same( 4, count( $portfolio_v12['entries'] ), 'Exactly four code-reviewed FuresArt examples in baseline' );
+T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ), 'Anti-clone signature weights total 100' );
+$arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
+$arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
+T::ok( (bool) Json_Schema::validate( $arch_brief_too_long, Skills::schema( 'design-architecture-director' ) ), 'Creative brief allows no more than three questions' );
+$arch_no_thumbnail = json_decode( wp_json_encode( $arch_v12 ) );
+unset( $arch_no_thumbnail->directions[0]->wireframe->ascii_thumbnail );
+T::ok( (bool) Json_Schema::validate( $arch_no_thumbnail, Skills::schema( 'design-architecture-director' ) ), 'Actual grayscale sketch must be supplied, not just a textual layout claim' );
+$arch_missing_wireframe = json_decode( wp_json_encode( $arch_v12 ) );
+unset( $arch_missing_wireframe->directions[0]->wireframe );
+T::ok( (bool) Json_Schema::validate( $arch_missing_wireframe, Skills::schema( 'design-architecture-director' ) ), 'Each direction requires a grayscale-first wireframe' );
+$arch_duplicate_signatures = json_decode( wp_json_encode( $arch_v12 ), true );
+$arch_duplicate_signatures['directions'][1]['signature'] = $arch_duplicate_signatures['directions'][0]['signature'];
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_duplicate_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_duplicate_signatures );
+T::contains( 'signatures are too similar', implode( ' ', $arch_duplicate_result['errors'] ), 'Different prose is not enough to bypass wireframe signature diversity' );
+$arch_color_swap = json_decode( wp_json_encode( $arch_v12 ), true );
+foreach ( array( 'hero_geometry', 'product_layout', 'section_flow' ) as $dimension ) {
+    $arch_color_swap['directions'][1]['signature'][ $dimension ] = $arch_color_swap['directions'][0]['signature'][ $dimension ];
+}
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_color_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_color_swap );
+T::contains( 'signatures are too similar', implode( ' ', $arch_color_result['errors'] ), 'Changing only other style fields cannot bypass identical geometry' );
+$arch_cloned = json_decode( wp_json_encode( $arch_v12 ), true );
+$arch_cloned['directions'][0]['signature'] = $portfolio_v12['entries'][0]['signature'];
+$arch_cloned['selected_direction'] = $arch_cloned['directions'][0]['id'];
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_clone_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_cloned );
+T::contains( 'approximate portfolio clone', implode( ' ', $arch_clone_result['errors'] ), 'POF structure cloned despite new creative prose and background choice' );
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_accepted = Skill_Runs::submit( $arch_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v12 ), true ) );
+T::ok( $arch_accepted['accepted'], 'Distinct catalog-first layout with explicitly inferred brief is accepted' );
+
+// v1.3 visual grammar must not collapse into identical sans/italic/mono and green/pastel DNA.
+$arch_v13 = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_v13, Skills::schema( 'design-architecture-director' ) ), 'v1.3 example with visual DNA is schema-valid' );
+$visual_memory = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json' ), true );
+T::same( 5, count( $visual_memory['entries'] ), 'Köşe adds the fifth CSS-reviewed FuresArt precedent' );
+T::same( 100, array_sum( array_column( $visual_memory['visual_dna_features'], 'weight' ) ), 'Visual DNA weights total 100' );
+$arch_no_dna = json_decode( wp_json_encode( $arch_v13 ) );
+unset( $arch_no_dna->directions[0]->visual_dna );
+T::ok( (bool) Json_Schema::validate( $arch_no_dna, Skills::schema( 'design-architecture-director' ) ), 'Visual DNA is required for every direction' );
+$arch_same_dna = json_decode( wp_json_encode( $arch_v13 ), true );
+$arch_same_dna['directions'][1]['visual_dna'] = $arch_same_dna['directions'][0]['visual_dna'];
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', $arch_same_dna );
+T::contains( 'visual DNA too similar', implode( ' ', $arch_dna_result['errors'] ), 'Diverse wording/font names cannot mask identical visual grammar' );
+$arch_kose_clone = json_decode( wp_json_encode( $arch_v13 ), true );
+$arch_kose = $visual_memory['entries'][4]['visual_dna'];
+$arch_kose_clone['directions'][1]['visual_dna'] = $arch_kose;
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', $arch_kose_clone );
+T::contains( 'visual DNA repeats', implode( ' ', $arch_dna_result['errors'] ), 'Köşe design grammar is rejected even with different literal font names and hex colors' );
+$arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
+$arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v13 ), true ) );
+T::ok( $arch_dna_result['accepted'], 'Fresh catalog-first functional style passes both architecture and visual-DNA gates' );
+
+// Visual QA Director v1.4: preserve good first passes, enforce evidence for readiness.
+T::same( 'visual-qa-director', Skills::resolve( 'visual qa director' ), 'Visual QA alias resolves' );
+$qa_schema  = Skills::schema( 'visual-qa-director' );
+$qa_example = json_decode( file_get_contents( Skills::dir() . 'visual-qa-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $qa_example, $qa_schema ), 'Unrevised one-prompt MIL24 first-pass review with P2 notes is valid' );
+T::ok( is_readable( Skills::dir() . 'visual-qa-director/references/QA_PLAYBOOK.md' ), 'Visual QA testing playbook is bundled' );
+$qa_run = Skills::select( 'Review the first-pass visual quality of a new website' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', json_decode( wp_json_encode( $qa_example ), true ) );
+T::ok( $qa_result['accepted'], 'First-pass concept with honest NOT_RUN checks and P2 issues is accepted' );
+$qa_fake_pass = json_decode( wp_json_encode( $qa_example ), true );
+$qa_fake_pass['checks'][0]['state'] = 'PASS';
+$qa_run = Skills::select( 'Review new website visual QA' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_fake_pass );
+T::contains( 'PASS requires inspected evidence', implode( ' ', $qa_result['errors'] ), 'Untested browser check cannot claim PASS' );
+$qa_duplicate = json_decode( wp_json_encode( $qa_example ), true );
+$qa_duplicate['checks'][1]['name'] = $qa_duplicate['checks'][0]['name'];
+$qa_run = Skills::select( 'Review new website visual QA' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_duplicate );
+T::contains( 'each of eight QA categories', implode( ' ', $qa_result['errors'] ), 'No QA category may be skipped or duplicated' );
+$qa_bad_ready = json_decode( wp_json_encode( $qa_example ), true );
+$qa_bad_ready['stage'] = 'RELEASE_GATE';
+$qa_bad_ready['verdict'] = 'READY_FOR_OWNER_APPROVAL';
+$qa_bad_ready['status'] = 'EVIDENCE_REVIEWED';
+$qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_bad_ready );
+T::contains( 'browser_test_run_id', implode( ' ', $qa_result['errors'] ), 'Release approval cannot be claimed with no real browser run' );
+T::contains( 'screenshots', implode( ' ', $qa_result['errors'] ), 'Release approval needs mobile and desktop screenshot references' );
+$qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
+$qa_blocked['stage'] = 'RELEASE_GATE';
+$qa_blocked['verdict'] = 'BLOCKED';
+$qa_run = Skills::select( 'Release-gate review, pending real tests' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_blocked );
+T::ok( $qa_result['accepted'], 'Incomplete release can be reported honestly as BLOCKED, without fake evidence' );
+$qa_critical = json_decode( wp_json_encode( $qa_example ), true );
+$qa_critical['issues'][0]['severity'] = 'P1';
+$qa_run = Skills::select( 'Visual QA of first prototype' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_critical );
+T::contains( 'unresolved P0/P1', implode( ' ', $qa_result['errors'] ), 'First pass cannot ignore real critical blockers' );
+$qa_name_required = json_decode( wp_json_encode( $qa_example ) );
+unset( $qa_name_required->checks[0]->name );
+T::ok( (bool) Json_Schema::validate( $qa_name_required, $qa_schema ), 'Every QA check requires an explicit category' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
@@ -193,7 +381,7 @@ if ( is_array( $page ) ) {
 }
 $guide = Studio::run( 'get-ai-guide', array() );
 T::contains( 'select-skills', $guide['start'], 'The AI guide starts with select-skills' );
-T::same( 7, count( $guide['skills'] ), 'The AI guide lists the seven skills' );
+T::same( 10, count( $guide['skills'] ), 'The AI guide lists the ten skills' );
 
 if ( is_multisite() ) {
 	$blog = wpmu_create_blog( get_network()->domain, '/tfv-skills-iso/', 'Skills isolation', $admin );

@@ -1,0 +1,104 @@
+{
+  "skill": "tfv-visual-qa-director@1.0.0",
+  "stage": "FIRST_PASS",
+  "status": "REVIEW_ONLY",
+  "site_id": null,
+  "artifact": "FuresArt MİL24 original one-prompt roadside assistance demo HTML",
+  "strengths": [
+    "Strong black/yellow industrial identity with original tow-truck artwork and task-oriented vehicle selection.",
+    "Clear differentiated typography compared with earlier soft editorial FuresArt demos."
+  ],
+  "checks": [
+    {
+      "name": "responsive",
+      "state": "NOT_RUN",
+      "basis": "NOT_RUN",
+      "observation": "No automated real-browser overflow and zoom check has been completed."
+    },
+    {
+      "name": "mobile_fixed_cta",
+      "state": "ISSUE_FOUND",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Source fixed mobile CTA lacks env(safe-area-inset-bottom) sizing."
+    },
+    {
+      "name": "svg_accessibility",
+      "state": "ISSUE_FOUND",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Small inline SVG elements beside labelled controls lack aria-hidden."
+    },
+    {
+      "name": "locale_initialization",
+      "state": "ISSUE_FOUND",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Initial HTML has lang=de-AT while embedded initial text is Turkish."
+    },
+    {
+      "name": "form_flow",
+      "state": "NOT_RUN",
+      "basis": "NOT_RUN",
+      "observation": "Vehicle selection and summary flow have not been exercised in a browser."
+    },
+    {
+      "name": "typography",
+      "state": "ISSUE_FOUND",
+      "basis": "SCREENSHOT_OBSERVED",
+      "observation": "A few small technical labels warrant a mobile readability pass."
+    },
+    {
+      "name": "content_truth",
+      "state": "PASS",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Source identifies the website as a non-operational design demo."
+    },
+    {
+      "name": "editability",
+      "state": "NOT_RUN",
+      "basis": "NOT_RUN",
+      "observation": "Static HTML is not evidence of native Gutenberg customer editability."
+    }
+  ],
+  "issues": [
+    {
+      "id": "QA-001",
+      "severity": "P2",
+      "title": "Mobile CTA safe-area handling",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Mobile sticky yellow bar is fixed to bottom zero without iOS safe-area handling.",
+      "minimal_fix": "Add mobile safe-area aware padding and inspect whether footer/inputs are obscured.",
+      "retest": "Capture iPhone viewport near form, footer and scroll bottom.",
+      "status": "OPEN"
+    },
+    {
+      "id": "QA-002",
+      "severity": "P2",
+      "title": "Decorative inline SVG semantics",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "Small SVG icons beside text links and buttons do not declare aria-hidden.",
+      "minimal_fix": "Add aria-hidden true and focusable false to decorative SVG instances while preserving button labels.",
+      "retest": "Inspect accessibility tree for redundant icon announcements and verify keyboard operation.",
+      "status": "OPEN"
+    },
+    {
+      "id": "QA-003",
+      "severity": "P2",
+      "title": "Initial language markup alignment",
+      "basis": "SOURCE_OBSERVED",
+      "observation": "The HTML document starts with de-AT but initial literal copy is Turkish before locale runtime.",
+      "minimal_fix": "Generate locale-correct initial HTML or correct default lang to initial content and update on switch.",
+      "retest": "Disable JavaScript and inspect document language, then switch markets.",
+      "status": "OPEN"
+    }
+  ],
+  "verdict": "PROMISING_FIRST_PASS",
+  "verification": {
+    "browser_test_run_id": null,
+    "screenshots": [],
+    "reviewer_note": "Source plus user screenshots only; useful first-pass review, no release readiness claim.",
+    "customer_role_roundtrip": "NOT_RUN",
+    "published": false,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null
+  },
+  "platform": "web"
+}

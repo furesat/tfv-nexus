@@ -28,9 +28,12 @@
       ],
       "skills": [
         "creative-art-director",
+        "design-architecture-director",
+        "apple-grade-design-intelligence",
         "block-theme-architect",
         "premium-experience-architect",
-        "premium-gutenberg-pattern-designer"
+        "premium-gutenberg-pattern-designer",
+        "visual-qa-director"
       ]
     },
     "convert": {
@@ -47,8 +50,11 @@
         "umwandeln"
       ],
       "skills": [
+        "design-architecture-director",
         "block-theme-architect",
-        "premium-gutenberg-pattern-designer"
+        "premium-gutenberg-pattern-designer",
+        "apple-grade-design-intelligence",
+        "visual-qa-director"
       ]
     }
   },
@@ -150,6 +156,84 @@
         "kreatif direktör"
       ]
     },
+    "design-architecture-director": {
+      "stage": 1.25,
+      "role": "Studies all 27 saved research references and develops original information architecture, seven-axis visual composition routes, varied font/color logic and WordPress-editable design plans.",
+      "keywords": [
+        "design architecture",
+        "visual architecture",
+        "spatial grammar",
+        "font pairing",
+        "font matrix",
+        "different designs",
+        "grid systems",
+        "typographic systems",
+        "composition systems",
+        "tasarım mimarisi",
+        "tasarim mimarisi",
+        "farklı tasarım",
+        "farkli tasarim",
+        "yeni tasarım stilleri",
+        "renk mimarisi",
+        "kompozisyon analizi",
+        "design directions"
+      ],
+      "consumes": [
+        "creative-art-director"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/list-design-presets",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability",
+        "tfv-studio/get-page-outline"
+      ],
+      "aliases": [
+        "design architecture director",
+        "visual architecture director",
+        "architecture director",
+        "tasarım mimarı",
+        "tasarim mimari skill",
+        "27 source design skill"
+      ]
+    },
+    "apple-grade-design-intelligence": {
+      "stage": 1.5,
+      "role": "Apple-HIG-inspired independent design craft reviewer. Produces three brand-specific art directions, native-editable token guidance, accessibility and evidence-backed visual QA.",
+      "keywords": [
+        "apple-grade",
+        "apple design",
+        "human interface guidelines",
+        "liquid glass",
+        "design intelligence",
+        "design quality",
+        "visual qa",
+        "design scorecard",
+        "apple seviyesinde",
+        "tasarim kalitesi",
+        "tasarım kalitesi",
+        "görsel kalite",
+        "design audit"
+      ],
+      "consumes": [
+        "creative-art-director",
+        "design-architecture-director"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/list-design-presets",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability",
+        "tfv-studio/get-page-outline"
+      ],
+      "aliases": [
+        "apple design intelligence",
+        "apple-grade design",
+        "design intelligence v2",
+        "apple tasarım skill",
+        "tasarım kalite mimarı"
+      ]
+    },
     "block-theme-architect": {
       "stage": 2,
       "role": "Turns the direction into theme.json, palette, fonts, design tokens, block styles, component styles, header, footer and navigation.",
@@ -180,7 +264,8 @@
         "schrift"
       ],
       "consumes": [
-        "creative-art-director"
+        "creative-art-director",
+        "design-architecture-director"
       ],
       "abilities": [
         "tfv-studio/apply-design-preset",
@@ -348,6 +433,49 @@
         "etkileşim mimarı"
       ]
     },
+    "visual-qa-director": {
+      "stage": 5.5,
+      "role": "Staged visual QA after initial design implementation: first-pass creative triage, evidence-led mobile/accessibility/form corrections and strict release readiness verification without publishing authority.",
+      "keywords": [
+        "visual qa",
+        "visual quality",
+        "mobile quality",
+        "mobile bug",
+        "responsive test",
+        "screenshot audit",
+        "safe area",
+        "svg accessibility",
+        "form test",
+        "tasarım kontrol",
+        "tasarim testi",
+        "görsel denetim",
+        "mobil hata",
+        "ilk taslak incele",
+        "kalite kontrolü",
+        "yayın öncesi test",
+        "visual qa director"
+      ],
+      "consumes": [
+        "premium-experience-architect",
+        "premium-gutenberg-pattern-designer",
+        "native-interactive-block-architect",
+        "apple-grade-design-intelligence"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/get-page-outline",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability"
+      ],
+      "aliases": [
+        "visual qa director",
+        "visual quality director",
+        "visual qa",
+        "tasarım kalite kontrol",
+        "görsel kalite denetimi",
+        "mobile qa"
+      ]
+    },
     "customer-editability-auditor": {
       "stage": 6,
       "role": "Checks that the customer can edit everything by hand: audit-editability 100, then a separate customer-role edit, save and reopen test, accessibility and mobile.",
@@ -379,7 +507,8 @@
         "block-theme-architect",
         "premium-experience-architect",
         "premium-gutenberg-pattern-designer",
-        "native-interactive-block-architect"
+        "native-interactive-block-architect",
+        "visual-qa-director"
       ],
       "abilities": [
         "tfv-studio/audit-editability",

@@ -1,0 +1,113 @@
+{
+  "skill": "tfv-apple-grade-design-intelligence@2.0.0",
+  "status": "PROPOSAL_ONLY",
+  "platform": "wordpress-gutenberg",
+  "objective": "Create a joyful independent bakery design with clear product discovery and customer-editable Gutenberg content.",
+  "site_id": null,
+  "directions": [
+    {
+      "id": "editorial",
+      "thesis": "Warm hand-made editorial identity inspired by a daily bakery rhythm.",
+      "distinctive_detail": "Close-up food imagery and minimal factual captions.",
+      "tradeoff": "Needs licensed real product photography."
+    },
+    {
+      "id": "market",
+      "thesis": "Bold typographic product-first layout with clear menus and a lively community feel.",
+      "distinctive_detail": "Asymmetric typography and practical product-first layout.",
+      "tradeoff": "Requires responsive typography testing."
+    },
+    {
+      "id": "heritage",
+      "thesis": "Quiet local-craft bakery look with authentic paper and material cues.",
+      "distinctive_detail": "Uncoated paper rhythm with genuine food imagery.",
+      "tradeoff": "Too much texture could reduce readability."
+    }
+  ],
+  "chosen_direction": "market",
+  "design_system": {
+    "semantic_colors": {
+      "primary": "#27382B",
+      "on_primary": "#FFFFFF",
+      "surface": "#FAF7EF",
+      "ink": "#22312A"
+    },
+    "typography": "Use verified installed fonts and local glyph testing at each breakpoint.",
+    "composition": "Hero with one action, authentic product listing, accessible secondary brand story.",
+    "motion": "Optional micro-interactions with reduced-motion fallbacks.",
+    "editability": "Native Gutenberg blocks for copy, media, CTA, product grid and navigation; no opaque HTML.",
+    "icon_system": {
+      "method": "ORIGINAL_SVG",
+      "decorative_unicode": false,
+      "accessibility": "Icons are original vector paths, decorative ones aria-hidden; icon-only controls have names, focus and states."
+    }
+  },
+  "accessibility": [
+    {
+      "check": "Text and control contrast",
+      "state": "NOT_RUN"
+    },
+    {
+      "check": "Keyboard and focus order",
+      "state": "NOT_RUN"
+    },
+    {
+      "check": "Mobile and tablet layouts",
+      "state": "NOT_RUN"
+    }
+  ],
+  "quality": {
+    "score_status": "NOT_RUN",
+    "dimensions": [
+      {
+        "name": "brand_specificity",
+        "weight": 15,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "typography_hierarchy",
+        "weight": 15,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "composition_rhythm",
+        "weight": 15,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "media_authenticity",
+        "weight": 10,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "user_journey",
+        "weight": 10,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "responsive_finish",
+        "weight": 10,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "accessibility_motion",
+        "weight": 15,
+        "state": "NOT_RUN"
+      },
+      {
+        "name": "content_localization",
+        "weight": 10,
+        "state": "NOT_RUN"
+      }
+    ],
+    "blockers": [
+      "Real asset rights and customer-role roundtrip not checked"
+    ]
+  },
+  "verification": {
+    "test_run_id": null,
+    "evidence": [],
+    "customer_role_roundtrip": "NOT_RUN",
+    "editor_roundtrip_evidence": null
+  }
+}
