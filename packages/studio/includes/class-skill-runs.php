@@ -328,6 +328,55 @@ final class Skill_Runs {
 			}
 		);
 
+
+		// Source-complete architecture research never grants authority. Every stored
+		// reference must be considered exactly once before selecting a visual route.
+		if ( 'design-architecture-director' === $skill ) {
+			$atlas = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
+			$expected = is_array( $atlas ) && isset( $atlas['records'] ) ? wp_list_pluck( $atlas['records'], 'id' ) : array();
+			$used = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
+			if ( 27 !== count( $expected ) || 27 !== count( $used ) || count( $used ) !== count( array_unique( $used ) ) || array_diff( $expected, $used ) || array_diff( $used, $expected ) ) {
+				$errors[] = '$.source_coverage: must cover all 27 bundled AGDI sources exactly once, without invented or duplicate ids.';
+			}
+			foreach ( isset( $data['source_coverage'] ) ? $data['source_coverage'] : array() as $i => $coverage ) {
+				foreach ( isset( $atlas['records'] ) ? $atlas['records'] : array() as $source ) {
+					if ( $source['id'] !== $coverage['id'] ) {
+						continue;
+					}
+					if ( 'SEARCH_VERIFIED_ACCESS_RESTRICTED' === $source['verification'] && 'SOURCE_LIMITED' !== $coverage['decision'] ) {
+						$errors[] = '$.source_coverage[' . $i . ']: a restricted external source must be marked SOURCE_LIMITED.';
+					}
+					break;
+				}
+			}
+			$directions = isset( $data['directions'] ) ? $data['directions'] : array();
+			$ids = wp_list_pluck( $directions, 'id' );
+			if ( count( $ids ) !== count( array_unique( $ids ) ) || ! in_array( $data['selected_direction'], $ids, true ) ) {
+				$errors[] = '$.selected_direction: must name exactly one of three distinct direction ids.';
+			}
+			$axis_names = array( 'information_architecture', 'spatial_grammar', 'typography_voice', 'color_strategy', 'media_grammar', 'density_rhythm', 'interaction_model' );
+			foreach ( $directions as $i => $first ) {
+				foreach ( $directions as $j => $second ) {
+					if ( $j <= $i ) {
+						continue;
+					}
+					$differences = 0;
+					$structural = false;
+					foreach ( $axis_names as $axis ) {
+						if ( Skills::fold( $first['axes'][ $axis ] ) !== Skills::fold( $second['axes'][ $axis ] ) ) {
+							++$differences;
+							if ( in_array( $axis, array( 'spatial_grammar', 'typography_voice' ), true ) ) {
+								$structural = true;
+							}
+						}
+					}
+					if ( $differences < 3 || ! $structural ) {
+						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: routes must differ on at least three axes, including spatial grammar or typography voice.';
+					}
+				}
+			}
+		}
+
 		// Independently check the design quality handoff. This does not certify visual quality.
 		if ( 'apple-grade-design-intelligence' === $skill ) {
 			$directions = isset( $data['directions'] ) ? wp_list_pluck( $data['directions'], 'id' ) : array();

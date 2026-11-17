@@ -10,7 +10,7 @@ namespace TFV\Studio;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The eight agent skills in skills/ guide how an AI agent builds and runs a
+ * The nine agent skills in skills/ guide how an AI agent builds and runs a
  * site with this plugin: art direction, theme system, experience, sections,
  * interactions, editability audit and operations. Each has instructions
  * (SKILL.md), a handoff schema and an example.
@@ -356,10 +356,16 @@ final class Skills {
 		if ( in_array( $part, array( 'evals', 'all' ), true ) ) {
 			$out['evals'] = $read( $folder . 'EVALS.md' );
 		}
+		if ( 'sources' === $part || ( 'all' === $part && 'design-architecture-director' === $skill ) ) {
+			if ( 'design-architecture-director' !== $skill ) {
+				return new \WP_Error( 'tfv_skills_sources', 'Source atlas is available only for design-architecture-director.', array( 'status' => 400 ) );
+			}
+			$out['sources'] = Json_Schema::load( $folder . 'references/source-atlas.json' );
+		}
 		if ( 'quality' === $part ) {
 			$out['quality_standard'] = $read( self::dir() . 'QUALITY_STANDARD.md' );
 		}
-		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality' ), true ) ) {
+		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality', 'sources' ), true ) ) {
 			$sections = self::sections( self::text( $skill ) );
 			foreach ( $sections as $title => $body ) {
 				if ( false !== stripos( $title, $part ) ) {
@@ -371,7 +377,7 @@ final class Skills {
 				}
 			}
 			if ( ! isset( $out['section'] ) ) {
-				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
+				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, sources, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
 			}
 		}
 		return $out;

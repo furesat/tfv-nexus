@@ -36,6 +36,9 @@ Read `references/SOURCES_INDEX.md` before architecture decisions. It indexes 27 
 
 These source notes are original research summaries, not copies or licenses for upstream materials. Recheck time-sensitive source URLs. `SEARCH_VERIFIED_ACCESS_RESTRICTED` denotes a discovery-only source, not a full content inspection. For every proposed design, cite the actual source URLs that informed a decision, explain the original application, and avoid merely reproducing a popular visual pattern.
 
+## Integration with the Design Architecture Director
+When an accepted design-architecture-director handoff exists, treat its three routes, seven-axis differences and complete 27-source research ledger as the architecture input. Review and improve those routes for Apple-inspired craft and WCAG accessibility rather than generating three unrelated options and losing the brand's spatial choices. Maintain a different, independent quality/evidence gate; do not treat source coverage as proof that screenshots or customer-role tests were run.
+
 ## Phase 2 | ART DIRECTOR
 Generate THREE substantially different creative directions for the client. Each must vary by actual composition, rhythm, editorial thesis, imagery and visual metaphor, not just swapping palettes. Choose one with concrete business rationale and reveal tradeoffs. Test brand specificity by masking the logo; a generic SaaS/hotel look that could fit anyone is a design failure.
 

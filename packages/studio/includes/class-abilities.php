@@ -163,12 +163,12 @@ final class Abilities {
 			),
 			'get-skill'                     => array(
 				'label'       => 'Read an agent skill',
-				'description' => 'Full instructions of one skill, or part: instructions (default), schema (its handoff JSON Schema), example, evals, quality (shared quality standard), all, or a section title.',
+				'description' => 'Full instructions of one skill, or part: instructions (default), schema (its handoff JSON Schema), example, evals, quality (shared quality standard), sources (the 27-record Design Architecture Director research atlas), all, or a section title.',
 				'capability'  => 'edit_posts',
 				'readonly'    => true,
 				'input'       => array(
 					'skill' => self::str( 'Skill id, e.g. block-theme-architect.' ),
-					'part'  => self::str( 'instructions, schema, example, evals, quality, all or a section title.' ),
+					'part'  => self::str( 'instructions, schema, example, evals, quality, sources, all or a section title.' ),
 				),
 				'required'    => array( 'skill' ),
 				'callback'    => 'get_skill',
