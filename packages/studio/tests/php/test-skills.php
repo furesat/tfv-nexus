@@ -285,8 +285,15 @@ T::same( 'tfv-premium-gutenberg-pattern-designer@0.1.0', $full['schema']['proper
 T::error( Studio::run( 'get-skill', array( 'skill' => 'nope' ) ), 'get-skill refuses unknown skills' );
 T::ok( isset( Studio::run( 'get-skill', array( 'skill' => 'customer-editability-auditor', 'part' => 'quality' ) )['quality_standard'] ), 'Shared quality standard available' );
 
-// Handoffs: every example is accepted in a full run.
-$run = $site['run_id'];
+// Handoffs: every example is accepted in a fresh full run.
+// Previous selection/negative-case tests intentionally start many runs;
+// Skill_Runs::LIMIT evicts older IDs, so never reuse the initial $site run.
+$handoff_run = Studio::run(
+	'select-skills',
+	array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' )
+);
+T::ok( is_array( $handoff_run ) && isset( $handoff_run['run_id'] ), 'Fresh full-site run exists for all handoff fixtures' );
+$run = $handoff_run['run_id'];
 foreach ( $ids as $id ) {
 	$res = Studio::run( 'submit-skill-handoff', array( 'run_id' => $run, 'skill' => $id, 'handoff_json' => file_get_contents( Skills::dir() . $id . '/EXAMPLE.json' ) ) );
 	T::ok( is_array( $res ) && $res['accepted'], $id . ': example handoff accepted' . ( is_array( $res ) && ! $res['accepted'] ? ' (' . implode( '; ', $res['errors'] ) . ')' : '' ) );
