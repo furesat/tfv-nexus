@@ -19,3 +19,7 @@ This adds a **design decision/quality handoff skill**, not an automated screensh
 ## Verification and rollback
 Required before release: WordPress single-site and multisite PHP test suite, MCP platform tests, PHPCS, editor validation, WordPress staging select/get/submit-skill smoke test, keyboard/contrast/responsive and customer edit roundtrip. Not yet executed by this PR.
 Rollback: revert this PR before deployment; the other seven skills, native blocks and WordPress sites are otherwise unchanged.
+
+
+## New TFV Design Architecture Director (27-source research)
+A ninth agent skill runs after Creative Art Director and before Apple-grade Design Intelligence. It requires every one of the 27 stored research cards to receive an explicit APPLIED, CONSTRAINT, NOT_APPLICABLE or SOURCE_LIMITED decision, and produces three visibly different spatial/type/color directions. The read-only get-skill part=sources exposes its standalone atlas; an original 27-source coverage validator and seven-axis difference gate reject generic reskins. This makes architecture a prerequisite to the Apple-grade QA review, not an alternative to it. Sources remain original summaries linked to their external owners. This is a PR-only source change, not deployed.

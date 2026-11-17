@@ -10,9 +10,9 @@ $runs_before     = get_option( Skill_Runs::OPTION, null );
 delete_site_option( Skills::OPTION );
 $admin = T::admin();
 
-$ids = array( 'full-capability-operator', 'creative-art-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
+$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
 $reg = Skills::registry();
-T::same( $ids, array_keys( $reg['skills'] ), 'Eight skills in working order' );
+T::same( $ids, array_keys( $reg['skills'] ), 'Nine skills in working order' );
 foreach ( $reg['skills'] as $id => $skill ) {
 	T::ok( is_readable( $skill['file'] ) && is_readable( $skill['schema'] ) && is_readable( dirname( $skill['file'] ) . '/EXAMPLE.json' ), $id . ': instructions, schema and example ship with the plugin' );
 	T::lacks( 'NOT INTEGRATED', Skills::text( $id ), $id . ': instructions no longer say they are inactive' );
@@ -55,7 +55,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 // Selection.
 wp_set_current_user( $admin );
 $site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
-T::same( $ids, $site['order'], 'A new website uses all eight skills in order' );
+T::same( $ids, $site['order'], 'A new website uses all nine skills in order' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
 T::ok( strlen( wp_json_encode( $site ) ) < 30000, 'Brief mode keeps the selection small (' . strlen( wp_json_encode( $site ) ) . ' bytes)' );
@@ -117,6 +117,39 @@ foreach ( $source_catalog['records'] as $source ) {
   T::ok( 0 === strpos( $source['url'], 'https://' ), 'Source is an HTTPS reference: ' . $source['slug'] );
   T::same( false, $source['source_content_copied'], 'Source contains original notes only: ' . $source['slug'] );
 }
+
+// 27-source design architecture skill: source completeness and structural originality.
+T::same( 'design-architecture-director', Skills::resolve( 'visual architecture director' ), 'Architecture skill alias resolves' );
+$arch = Skills::select( 'Create a new bakery website with three different design directions' );
+T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Architecture skill selected for a full site' );
+$source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
+T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
+T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
+T::same( 'tfv-design-architecture-director@1.0.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+$arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
+$arch_missing = json_decode( wp_json_encode( $arch_example ) );
+array_pop( $arch_missing->source_coverage );
+T::ok( (bool) Json_Schema::validate( $arch_missing, Skills::schema( 'design-architecture-director' ) ), 'Source ledger cannot omit one source' );
+$arch_wrong = json_decode( wp_json_encode( $arch_example ) );
+$arch_wrong->source_coverage[0]->id = 'AGDI-SRC-27';
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_wrong );
+T::contains( 'source_coverage', implode( ' ', $arch_result['errors'] ), 'Duplicate source id is rejected semantically' );
+$arch_same = json_decode( wp_json_encode( $arch_example ), true );
+$arch_same['directions'][1]['axes'] = $arch_same['directions'][0]['axes'];
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_same );
+T::contains( 'at least three axes', implode( ' ', $arch_result['errors'] ), 'Palette reskin masquerading as another direction is rejected' );
+$arch_bad_choice = json_decode( wp_json_encode( $arch_example ), true );
+$arch_bad_choice['selected_direction'] = 'fictional-option';
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_bad_choice );
+T::contains( 'selected_direction', implode( ' ', $arch_result['errors'] ), 'Unknown selected direction rejected' );
+$arch_good = json_decode( wp_json_encode( $arch_example ), true );
+$arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_good );
+T::ok( $arch_result['accepted'], 'Valid complete research handoff accepted' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
@@ -229,7 +262,7 @@ if ( is_array( $page ) ) {
 }
 $guide = Studio::run( 'get-ai-guide', array() );
 T::contains( 'select-skills', $guide['start'], 'The AI guide starts with select-skills' );
-T::same( 8, count( $guide['skills'] ), 'The AI guide lists the eight skills' );
+T::same( 9, count( $guide['skills'] ), 'The AI guide lists the nine skills' );
 
 if ( is_multisite() ) {
 	$blog = wpmu_create_blog( get_network()->domain, '/tfv-skills-iso/', 'Skills isolation', $admin );
