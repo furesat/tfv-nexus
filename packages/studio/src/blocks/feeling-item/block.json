@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/feeling-item",
+  "version": "0.1.0",
+  "title": "Feeling Explorer Item",
+  "category": "tfv-studio",
+  "parent": [
+    "tfv/feeling-explorer"
+  ],
+  "icon": "format-image",
+  "description": "One editable feeling: navigation label, kicker, heading, story, Media Library photograph and alt text.",
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "New feeling",
+      "role": "content"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "title": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "text": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false
+  },
+  "editorScript": "file:./index.js"
+}

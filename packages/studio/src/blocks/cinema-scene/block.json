@@ -1,0 +1,120 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/cinema-scene",
+  "version": "0.1.0",
+  "title": "Cinematic Story Scene",
+  "category": "tfv-studio",
+  "icon": "format-video",
+  "description": "Layered editorial photo scene: expressive headline, serif highlight, story, action and giant decorative typography.",
+  "keywords": [
+    "cinema",
+    "story",
+    "scene",
+    "film",
+    "watermark",
+    "bildbühne",
+    "sinematik",
+    "fahrgefühl"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "A MOMENT TO REMEMBER",
+      "role": "content"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Every journey begins",
+      "role": "content"
+    },
+    "highlight": {
+      "type": "string",
+      "default": "with a feeling.",
+      "role": "content"
+    },
+    "body": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "watermark": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "overlayColor": {
+      "type": "string",
+      "default": "#061e31"
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 82
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 720
+    },
+    "contentPosition": {
+      "type": "string",
+      "default": "left",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
+    },
+    "imageDrift": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
