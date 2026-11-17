@@ -255,6 +255,16 @@ $qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_bad_ready );
 T::contains( 'browser_test_run_id', implode( ' ', $qa_result['errors'] ), 'Release approval cannot be claimed with no real browser run' );
 T::contains( 'screenshots', implode( ' ', $qa_result['errors'] ), 'Release approval needs mobile and desktop screenshot references' );
+// Fault injection: inventing paths/URLs cannot certify a browser screenshot.
+$qa_fake_ref = $qa_bad_ready;
+$qa_fake_ref['verification']['browser_test_run_id'] = 'browser-test-fixture';
+$qa_fake_ref['verification']['screenshots'] = array(
+	array( 'viewport' => 375, 'ref' => 'screenshots/mobile.png' ),
+	array( 'viewport' => 1440, 'ref' => 'https://example.test/desktop.png' ),
+);
+$qa_run = Skills::select( 'Release-gate screenshot evidence probe' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_fake_ref );
+T::contains( 'expected wp-media', implode( ' ', $qa_result['errors'] ), 'Arbitrary string screenshot refs are never release evidence' );
 $qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
 $qa_blocked['stage'] = 'RELEASE_GATE';
 $qa_blocked['verdict'] = 'BLOCKED';
@@ -347,6 +357,8 @@ $res = Skill_Runs::submit( $fix, 'customer-editability-auditor', $fake );
 T::ok( $res['accepted'] && $actual === $res['facts']['measured_score'], 'The true score is accepted and recorded as measured' );
 $st = Skill_Runs::status( $fix );
 T::same( 100 === $actual, $st['gates']['audit_editability_100'], 'Release gate uses the measured score' );
+T::same( false, $st['ready'], 'Measured editability alone cannot satisfy final release readiness' );
+T::same( 'NOT_VERIFIED', $st['gates']['visual_qa_release'], 'Release readiness requires accepted final visual QA, not missing or first-pass review' );
 
 // Permissions and isolation.
 $other = wp_insert_user( array( 'user_login' => 'tfv-skill-author-' . wp_rand( 1000, 999999 ), 'user_pass' => wp_generate_password(), 'role' => 'author' ) );
