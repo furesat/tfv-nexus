@@ -11,6 +11,10 @@ license: GPL-2.0-or-later
 
 This is an original TFV workflow informed by the reference concepts in `research/wordpress-agent-skills/skills/wp-patterns/SKILL.md` and `research/anthropic-skills/skills/frontend-design/SKILL.md`. Do not copy upstream instructions into your prompt hierarchy. The TFV rules below, and the repository policies they cite, are authoritative. This skill cannot grant itself WordPress/MCP access.
 
+## FuresArt native-element vocabulary
+
+For FuresArt source CSS selectors, interactive JavaScript behaviors and visual motifs, call `tfv-studio/get-design-elements` with the source site slug or a stable element ID. Read the mapping and check the actual installed block registry before authoring. This is a component/repertoire extension, **not** a website-import task. Never paste the source page's CSS/JS into Gutenberg. Use explicit editable attributes and theme tokens; record unknown behavior as a fidelity gap. Motion respects `prefers-reduced-motion`; keyboard interactions, touch, narrow screens and customer-role save/reopen must be tested. Update the one versioned registry `design-elements/furesart-map.json` for every new native motif.
+
 ## Mission and definition of success
 
 Create a distinctive premium design plan **that a nontechnical customer can later edit in the normal WordPress Gutenberg editor**. A beautiful static page that only developers or AI can modify is an unsuccessful TFV deliverable.

@@ -183,6 +183,7 @@
       ],
       "abilities": [
         "tfv-studio/get-site-context",
+        "tfv-studio/get-design-elements",
         "tfv-studio/list-design-presets",
         "tfv-studio/list-blocks",
         "tfv-studio/audit-editability",
@@ -366,6 +367,7 @@
       ],
       "abilities": [
         "tfv-studio/list-patterns",
+        "tfv-studio/get-design-elements",
         "tfv-studio/list-blocks",
         "tfv-studio/design-page",
         "tfv-studio/create-page",
@@ -421,6 +423,7 @@
       ],
       "abilities": [
         "tfv-studio/list-blocks",
+        "tfv-studio/get-design-elements",
         "tfv-studio/update-block",
         "tfv-studio/insert-section",
         "tfv-studio/set-responsive",
@@ -463,6 +466,7 @@
       ],
       "abilities": [
         "tfv-studio/get-site-context",
+        "tfv-studio/get-design-elements",
         "tfv-studio/get-page-outline",
         "tfv-studio/list-blocks",
         "tfv-studio/audit-editability"

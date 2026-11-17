@@ -1,0 +1,53 @@
+.tfv-kinetic-marquee {
+	overflow: hidden;
+	position: relative;
+	isolation: isolate;
+	background: var(--wp--preset--color--accent, #dbbc76);
+	color: var(--wp--preset--color--contrast, #17283a);
+	padding-block: clamp(12px, 2vw, 26px);
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	--tfv-marquee-duration: 32s;
+	--tfv-marquee-size: clamp(1.6rem, 3.4vw, 3.4rem);
+	&.tfv-kinetic-marquee--small { --tfv-marquee-size: clamp(1rem, 1.4vw, 1.5rem); }
+	&.tfv-kinetic-marquee--medium { --tfv-marquee-size: clamp(1.25rem, 2.3vw, 2.4rem); }
+	.tfv-kinetic-marquee__track {
+		display: flex;
+		width: max-content;
+		animation: tfv-marquee-scroll var(--tfv-marquee-duration) linear infinite;
+	}
+	&.tfv-kinetic-marquee--right .tfv-kinetic-marquee__track { animation-direction: reverse; }
+	&.tfv-kinetic-marquee--pause-hover:hover .tfv-kinetic-marquee__track,
+	&.tfv-kinetic-marquee--pause-hover:focus-within .tfv-kinetic-marquee__track { animation-play-state: paused; }
+	.tfv-kinetic-marquee__group { display: inline-flex; flex: none; align-items: center; }
+	.tfv-kinetic-marquee__item {
+		white-space: nowrap;
+		font-size: var(--tfv-marquee-size);
+		font-weight: 750;
+		letter-spacing: -.025em;
+		line-height: 1.12;
+		text-transform: uppercase;
+	}
+	.tfv-kinetic-marquee__separator {
+		display: inline-block;
+		flex: none;
+		margin-inline: clamp(18px, 3vw, 48px);
+		background: currentColor;
+	}
+	.tfv-kinetic-marquee__separator--dot { width: .22rem; height: .22rem; border-radius: 50%; }
+	.tfv-kinetic-marquee__separator--line { width: 2rem; height: 1px; }
+	.tfv-kinetic-marquee__separator--none { width: .5rem; height: 0; background: transparent; }
+	&.tfv-kinetic-marquee--editor {
+		display: flex;
+		overflow: visible;
+		gap: 20px;
+		align-items: center;
+		padding-inline: 20px;
+		flex-wrap: wrap;
+		.tfv-kinetic-marquee__editor-text { font-size: var(--tfv-marquee-size); font-weight: 750; line-height: 1.15; min-width: 180px; }
+		small { font: 400 12px/1.5 sans-serif; opacity: .7; }
+	}
+}
+@keyframes tfv-marquee-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+	.tfv-kinetic-marquee .tfv-kinetic-marquee__track { animation: none; }
+}

@@ -71,6 +71,13 @@ jobs:
         with:
           name: native-mcp-candidate
           path: candidate
+      - name: Ensure WP-CLI is available for disposable tests
+        run: |
+          if ! command -v wp >/dev/null 2>&1; then
+            curl --retry 3 -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /tmp/wp-cli.phar
+            sudo install -m 0755 /tmp/wp-cli.phar /usr/local/bin/wp
+          fi
+          wp --info
       - name: Create disposable WordPress Multisite
         run: |
           mkdir -p /tmp/native-wp

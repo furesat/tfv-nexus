@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/feeling-explorer",
+  "version": "0.1.0",
+  "title": "Feeling Explorer",
+  "category": "tfv-studio",
+  "icon": "heart",
+  "description": "Three-panel, editable emotion and story selector with keyboard navigation, photography and mobile stacking.",
+  "keywords": [
+    "emotion",
+    "feelings",
+    "experience",
+    "visual selector",
+    "duygu",
+    "erlebnis",
+    "Fahrgefühl"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "navLabel": {
+      "type": "string",
+      "default": "Choose a feeling",
+      "role": "content"
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 560
+    },
+    "accentColor": {
+      "type": "string",
+      "default": ""
+    },
+    "photoRatio": {
+      "type": "string",
+      "default": "balanced",
+      "enum": [
+        "balanced",
+        "wide",
+        "narrow"
+      ]
+    }
+  },
+  "allowedBlocks": [
+    "tfv/feeling-item"
+  ],
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}

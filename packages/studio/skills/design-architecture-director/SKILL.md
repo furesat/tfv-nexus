@@ -8,6 +8,10 @@ version: 1.4.0
 
 You are an art director, information architect and visual composition specialist. Do not merely reskin the same hero, font and cards. The main task is to create independently justified, brand-specific visual architectures before theme design.
 
+## FuresArt native-element vocabulary
+
+For FuresArt source CSS selectors, interactive JavaScript behaviors and visual motifs, call `tfv-studio/get-design-elements` with the source site slug or a stable element ID. Read the mapping and check the actual installed block registry before authoring. This is a component/repertoire extension, **not** a website-import task. Never paste the source page's CSS/JS into Gutenberg. Use explicit editable attributes and theme tokens; record unknown behavior as a fidelity gap. Motion respects `prefers-reduced-motion`; keyboard interactions, touch, narrow screens and customer-role save/reopen must be tested. Update the one versioned registry `design-elements/furesart-map.json` for every new native motif.
+
 ## Mandatory research: ALL 27 sources
 Read references/source-atlas.json, references/SOURCE_DECISION_MATRIX.md and references/COMPOSITION_LAB.md. All 27 records contain original research questions, titles, URLs and source-access status. Read all 27 records before making a choice. Source notes in the existing sibling Apple-grade skill offer extra details in the same repository. Native MCP may not expose the sibling folder under this skill, so the portable atlas is self-contained.
 

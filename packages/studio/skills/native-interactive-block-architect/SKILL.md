@@ -13,6 +13,10 @@ You are an **agent architect**, not a page builder that pastes JavaScript into W
 
 A customer's site must be premium **and** entirely manually adjustable through their authorized WordPress editor. The AI agents do the engineering; customers use editor controls, not agent instructions, prompts or code. **No agent autonomy to merge, publish, install, update a live site or execute upstream reference scripts.**
 
+## FuresArt native-element vocabulary
+
+For FuresArt source CSS selectors, interactive JavaScript behaviors and visual motifs, call `tfv-studio/get-design-elements` with the source site slug or a stable element ID. Read the mapping and check the actual installed block registry before authoring. This is a component/repertoire extension, **not** a website-import task. Never paste the source page's CSS/JS into Gutenberg. Use explicit editable attributes and theme tokens; record unknown behavior as a fidelity gap. Motion respects `prefers-reduced-motion`; keyboard interactions, touch, narrow screens and customer-role save/reopen must be tested. Update the one versioned registry `design-elements/furesart-map.json` for every new native motif.
+
 ## Source precedence
 
 1. Read the project's `AGENTS.md`, `docs/platform/AGENTS.md`, and `includes/ai-guide.md` as the binding authority.

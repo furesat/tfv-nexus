@@ -156,7 +156,7 @@ final class Engine {
 	 * @return mixed
 	 */
 	public static function instructions( $text ) {
-		return $text . "\nTFV Native Network: site_id is mandatory on EVERY tool call. List authorised sites with tfv_network_sites first. Never infer a site from an object ID. Owner Autopilot applies only to browser-enrolled actors and allowed sites. Authorised calls run without a separate Network AI Control Center approval prompt. WordPress capabilities, OAuth scopes and site delegation still apply. Never send credentials or secrets to model context.";
+		return $text . "\nFor a TFV Studio design, content or site-building task, first call wp_get_skill with name tfv-studio (the Studio router skill). Follow its order of work, then call the scoped TFV abilities. The design-elements catalogue contains Gutenberg-editable components, not scripts to inject.\nTFV Native Network: site_id is mandatory on EVERY tool call. List authorised sites with tfv_network_sites first. Never infer a site from an object ID. Owner Autopilot applies only to browser-enrolled actors and allowed sites. Authorised calls run without a separate Network AI Control Center approval prompt. WordPress capabilities, OAuth scopes and site delegation still apply. Never send credentials or secrets to model context.";
 	}
 
 	/**

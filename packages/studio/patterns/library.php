@@ -1043,4 +1043,4 @@ $tfv_patterns['page-destination-landing'] = array(
 	),
 );
 
-return $tfv_patterns;
+return array_merge( $tfv_patterns, require TFV_STUDIO_DIR . 'patterns/furesart-library.php' );

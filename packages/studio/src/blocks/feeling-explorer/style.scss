@@ -1,0 +1,57 @@
+.tfv-feeling-explorer {
+	--tfv-feeling-accent: var(--wp--preset--color--tfv-accent, #ffd35a);
+	--tfv-feeling-height: 560px;
+	--tfv-feeling-font: var(--wp--preset--font-family--heading, "Barlow Condensed", sans-serif);
+	position: relative;
+	overflow: hidden;
+	&:not(.has-background) { background: var(--wp--preset--color--tfv-primary, #061e31); }
+	&:not(.has-text-color) { color: #fff; }
+	.tfv-feeling-explorer__frame { display: grid; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.9fr); min-height: var(--tfv-feeling-height); }
+	.tfv-feeling-explorer__nav { display: flex; flex-direction: column; justify-content: stretch; border-right: 1px solid currentColor; padding: clamp(14px, 2vw, 34px) 0; min-width: 0; }
+	.tfv-feeling-explorer__tab {
+		display: grid; grid-template-columns: 30px 1fr 20px; gap: 12px; align-items: center;
+		flex: 1; padding: clamp(14px, 1.7vw, 24px);
+		border-left: 4px solid transparent; text-decoration: none; color: inherit; opacity: .8;
+		font-family: var(--tfv-feeling-font); font-size: clamp(20px, 2.1vw, 31px); font-weight: 750; line-height: 1.08;
+	}
+	.tfv-feeling-explorer__tab:hover, .tfv-feeling-explorer__tab.is-active { opacity: 1; background: #ffffff14; }
+	.tfv-feeling-explorer__tab.is-active { border-color: var(--tfv-feeling-accent); color: var(--tfv-feeling-accent); }
+	.tfv-feeling-explorer__tab:focus-visible { outline: 3px solid var(--tfv-feeling-accent); outline-offset: -4px; }
+	.tfv-feeling-explorer__index { font: 700 12px/1.2 sans-serif; opacity: .75; }
+	.tfv-feeling-explorer__arrow { font-size: .9em; }
+	.tfv-feeling-explorer__panels { min-width: 0; }
+	.tfv-feeling-explorer__panel { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(230px, .72fr); min-height: var(--tfv-feeling-height); }
+	.tfv-feeling-explorer__panel[hidden] { display: none; }
+	.tfv-feeling-explorer__photo { position: relative; min-width: 0; margin: 0; overflow: hidden; }
+	.tfv-feeling-explorer__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.tfv-feeling-explorer__photo:after { content: ''; pointer-events: none; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #061e3144); }
+	.tfv-feeling-explorer__counter { position: absolute; bottom: 22px; left: 24px; z-index: 1; color: #fff; font: 700 12px/1.2 sans-serif; letter-spacing: .15em; }
+	.tfv-feeling-explorer__story { align-self: center; padding: clamp(26px, 3vw, 55px); min-width: 0; }
+	.tfv-feeling-explorer__eyebrow { color: var(--tfv-feeling-accent); font-size: 12px; letter-spacing: .14em; font-weight: 800; }
+	.tfv-feeling-explorer__story h3 { font-family: var(--tfv-feeling-font); font-size: clamp(30px, 3vw, 50px); line-height: 1.04; text-transform: uppercase; margin: 22px 0 18px; }
+	.tfv-feeling-explorer__story p { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; opacity: .88; }
+	&.tfv-feeling-explorer--wide .tfv-feeling-explorer__panel { grid-template-columns: minmax(0, 1.5fr) minmax(220px, .65fr); }
+	&.tfv-feeling-explorer--narrow .tfv-feeling-explorer__panel { grid-template-columns: minmax(0, 1fr) minmax(230px, 1fr); }
+	&.tfv-feeling-explorer--editor { padding: 26px; }
+	.tfv-feeling-explorer__editor-hint { margin: 0 0 18px; font: 400 13px/1.5 sans-serif; }
+	.tfv-feeling-explorer__editor-list > .block-editor-block-list__layout { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+	.tfv-feeling-explorer__editor-item { background: #ffffff14; border: 1px solid #ffffff44; padding: 18px; min-width: 0; }
+	.tfv-feeling-explorer__editor-label { font-family: var(--tfv-feeling-font); font-weight: 800; font-size: 25px; display: block; }
+	.tfv-feeling-explorer__editor-eyebrow { color: var(--tfv-feeling-accent); text-transform: uppercase; font-size: 12px; display: block; margin-top: 12px; }
+	.tfv-feeling-explorer__editor-image { width: 100%; height: 150px; object-fit: cover; margin-top: 12px; }
+}
+@media (max-width: 980px) {
+	.tfv-feeling-explorer .tfv-feeling-explorer__frame { grid-template-columns: minmax(0, 1fr); }
+	.tfv-feeling-explorer .tfv-feeling-explorer__nav { flex-direction: row; overflow-x: auto; border: 0; border-bottom: 1px solid currentColor; padding: 0 8px; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__tab { flex: 0 0 auto; min-width: 145px; grid-template-columns: 1fr; gap: 4px; padding: 16px; font-size: 22px; border-left: 0; border-bottom: 4px solid transparent; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__tab.is-active { border-color: var(--tfv-feeling-accent); }
+	.tfv-feeling-explorer .tfv-feeling-explorer__arrow { display: none; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__panel { min-height: 420px; }
+}
+@media (max-width: 640px) {
+	.tfv-feeling-explorer .tfv-feeling-explorer__panel { grid-template-columns: 1fr; min-height: 0; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__photo { height: clamp(230px, 65vw, 370px); }
+	.tfv-feeling-explorer .tfv-feeling-explorer__story { padding: 28px 22px 36px; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__editor-list > .block-editor-block-list__layout { grid-template-columns: 1fr; }
+	.tfv-feeling-explorer .tfv-feeling-explorer__story h3 { font-size: clamp(28px, 7vw, 42px); }
+}

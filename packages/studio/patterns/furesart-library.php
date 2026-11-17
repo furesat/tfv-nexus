@@ -1,0 +1,123 @@
+<?php
+/**
+ * Reusable FuresArt-inspired Gutenberg compositions (not page imports).
+ *
+ * @package TFV\Studio
+ */
+
+use TFV\Studio\Markup as M;
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
+
+return array(
+	'furesart-cinema-story' => array(
+		'title'       => __( 'FuresArt · Cinematic chapter scene', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial' ),
+		'description' => __( 'Cinematic image, expressive two-tone typographic headline, giant watermark and optional action, all editable.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/cinema-scene', array(
+			'eyebrow' => '02 / DER AUFBRUCH',
+			'heading' => 'Manchmal braucht Freiheit',
+			'highlight' => 'nur einen Zündschlüssel.',
+			'body' => 'Das vertraute Geräusch beim Start. Die ersten Meter. Und plötzlich ist der Alltag nur noch eine Erinnerung im Rückspiegel.',
+			'watermark' => 'LOSFAHREN',
+			'imageUrl' => TFV_STUDIO_URL . 'assets/demo/oldtimer-cabrio.jpg',
+			'imageAlt' => 'Klassischer Wagen während einer Ausfahrt',
+			'overlayColor' => '#061e31',
+			'overlayOpacity' => 85,
+			'minHeight' => 720,
+			'imageDrift' => true,
+			'buttonText' => 'Unsere Geschichte',
+			'buttonUrl' => '#geschichte',
+		) ),
+	),
+
+	'furesart-feeling-explorer' => array(
+		'title'       => __( 'FuresArt · Feeling Explorer (four emotions)', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial' ),
+		'description' => __( 'Three-panel emotional selector: every story and photo is editable and reorderable in Gutenberg.', 'tfv-dynamic-studio' ),
+		'content'     => M::block(
+			'tfv/feeling-explorer',
+			array( 'minHeight' => 560, 'navLabel' => 'Welcher Moment begeistert Sie?' ),
+			implode( "\n\n", array(
+				M::block( 'tfv/feeling-item', array(
+					'label' => 'Der Puls',
+					'eyebrow' => 'DIE FAHRFREUDE',
+					'title' => 'Dieses Kribbeln vor der nächsten Kurve.',
+					'text' => 'Die Hände am Lenkrad. Der Motor antwortet. Und das Lächeln kommt ganz von allein.',
+					'imageUrl' => TFV_STUDIO_URL . 'assets/demo/oldtimer-cabrio.jpg',
+					'imageAlt' => 'Klassischer Wagen auf einer Ausfahrt',
+				) ),
+				M::block( 'tfv/feeling-item', array(
+					'label' => 'Die Freiheit',
+					'eyebrow' => 'DIE WEITE',
+					'title' => 'Plötzlich ist der Horizont wieder offen.',
+					'text' => 'Links die Berge, rechts das Meer. Das Verdeck offen, die Gedanken frei.',
+					'imageUrl' => TFV_STUDIO_URL . 'assets/demo/adria-kuestenstrasse.jpg',
+					'imageAlt' => 'Panoramastraße an der Adriaküste',
+				) ),
+				M::block( 'tfv/feeling-item', array(
+					'label' => 'Die Ruhe',
+					'eyebrow' => 'DAS ANKOMMEN',
+					'title' => 'Ein Halt, für den es keinen Grund braucht.',
+					'text' => 'Ein Espresso im Schatten. Noch ein bisschen bleiben. Der nächste Gang kann warten.',
+					'imageUrl' => TFV_STUDIO_URL . 'assets/demo/sonnenuntergang.jpg',
+					'imageAlt' => 'Warmes Licht am Meer während einer Reise',
+				) ),
+				M::block( 'tfv/feeling-item', array(
+					'label' => 'Das Wir',
+					'eyebrow' => 'DIE BEGEGNUNG',
+					'title' => 'Aus Mitfahrenden werden Weggefährten.',
+					'text' => 'Man spricht zuerst über die Autos. Bald über die Dinge, die wirklich zählen.',
+					'imageUrl' => TFV_STUDIO_URL . 'assets/demo/altstadt-hafen.jpg',
+					'imageAlt' => 'Historischer Hafen und Altstadt',
+				) ),
+			) )
+		),
+	),
+
+	'furesart-kinetic-roadster' => array(
+		'title'       => __( 'FuresArt · Kinetic roadster ticker', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-motion', 'tfv-cta' ),
+		'description' => __( 'Moving typographic band; text, speed, direction, color, size and motion preferences are editable.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/kinetic-marquee', array(
+			'text' => 'Fahrfreude · Freiheit · Entdecken',
+			'direction' => 'left',
+			'duration' => 32,
+			'separator' => 'dot',
+		) ),
+	),
+	'furesart-filmic-hero' => array(
+		'title'       => __( 'FuresArt · Filmic grand touring hero', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-hero' ),
+		'description' => __( 'Layered cinematic image hero paired with kinetic typography; edit through Gutenberg, not source CSS.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/hero', array(
+			'eyebrow' => 'OLDTIMER · FAHRKULTUR · FREIHEIT',
+			'heading' => 'Die Straße ruft.',
+			'text' => 'Nicht nur ankommen. Unterwegs sein, die Landschaft spüren und Geschichten sammeln.',
+			'mediaType' => 'image',
+			'imageUrl' => TFV_STUDIO_URL . 'assets/demo/altstadt-hafen.jpg',
+			'imageAlt' => 'Hafenlandschaft und Altstadt',
+			'overlayStyle' => 'gradient-left',
+			'overlayOpacity' => 58,
+			'kenBurns' => true,
+			'buttons' => array( array( 'text' => 'Entdecken', 'url' => '#entdecken', 'variant' => 'primary' ) ),
+		) ) . "\n\n" . M::block( 'tfv/kinetic-marquee', array( 'text' => 'Erleben · Entdecken · Unterwegs sein' ) ),
+	),
+	'furesart-editorial-split' => array(
+		'title'       => __( 'FuresArt · Art-gallery editorial split', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-about' ),
+		'description' => __( 'Asymmetric split stage inspired by Blau Stein. Both layers are editable native blocks.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'ratio' => '55-45', 'minHeight' => 580 ),
+			M::group(
+				M::paragraph( 'ATELIER / EDITION 01', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Mineralien als <em>Kunst.</em>', 2, 'is-style-tfv-display' ) . "\n\n" .
+				M::paragraph( 'Jedes Stück erzählt seine eigene Geschichte. Entdecken Sie Objekte, die zum Verweilen einladen.' )
+			) . "\n\n" .
+			M::group( M::image( TFV_STUDIO_URL . 'assets/demo/altstadt-hafen.jpg', 'Historische Stadt und Hafen, Motiv austauschbar' ) )
+		),
+	),
+);
+
+// phpcs:enable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature
