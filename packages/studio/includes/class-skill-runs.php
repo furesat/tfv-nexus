@@ -114,11 +114,11 @@ final class Skill_Runs {
 				$next = $skill;
 			}
 		}
-		$blocked = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
-		$audit   = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
-		$qa      = isset( $run['handoffs']['visual-qa-director'] ) ? $run['handoffs']['visual-qa-director'] : array();
-		$qa_data = isset( $qa['data'] ) && is_array( $qa['data'] ) ? $qa['data'] : array();
-		$qa_ready = isset( $qa['state'] ) && 'accepted' === $qa['state']
+		$blocked   = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
+		$audit     = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
+		$qa        = isset( $run['handoffs']['visual-qa-director'] ) ? $run['handoffs']['visual-qa-director'] : array();
+		$qa_data   = isset( $qa['data'] ) && is_array( $qa['data'] ) ? $qa['data'] : array();
+		$qa_ready  = isset( $qa['state'] ) && 'accepted' === $qa['state']
 			&& isset( $qa_data['stage'], $qa_data['status'], $qa_data['verdict'] )
 			&& 'RELEASE_GATE' === $qa_data['stage']
 			&& 'EVIDENCE_REVIEWED' === $qa_data['status']
@@ -126,7 +126,7 @@ final class Skill_Runs {
 			&& isset( $qa['facts']['visual_qa_open_critical'] )
 			&& 'NO' === $qa['facts']['visual_qa_open_critical'];
 		$roundtrip = isset( $audit['roundtrip'] ) ? $audit['roundtrip'] : 'NOT_RUN';
-		$gates   = array(
+		$gates     = array(
 			'all_handoffs_accepted'   => '' === $next,
 			'audit_editability_100'   => isset( $audit['measured_score'] ) ? 100 === (int) $audit['measured_score'] : null,
 			'customer_role_roundtrip' => $roundtrip,
@@ -344,9 +344,9 @@ final class Skill_Runs {
 		// Source-complete architecture research never grants authority. Every stored
 		// reference must be considered exactly once before selecting a visual route.
 		if ( 'design-architecture-director' === $skill ) {
-			$atlas = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
+			$atlas    = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
 			$expected = is_array( $atlas ) && isset( $atlas['records'] ) ? wp_list_pluck( $atlas['records'], 'id' ) : array();
-			$used = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
+			$used     = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
 			if ( 27 !== count( $expected ) || 27 !== count( $used ) || count( $used ) !== count( array_unique( $used ) ) || array_diff( $expected, $used ) || array_diff( $used, $expected ) ) {
 				$errors[] = '$.source_coverage: must cover all 27 bundled AGDI sources exactly once, without invented or duplicate ids.';
 			}
@@ -362,7 +362,7 @@ final class Skill_Runs {
 				}
 			}
 			$directions = isset( $data['directions'] ) ? $data['directions'] : array();
-			$ids = wp_list_pluck( $directions, 'id' );
+			$ids        = wp_list_pluck( $directions, 'id' );
 			if ( count( $ids ) !== count( array_unique( $ids ) ) || ! in_array( $data['selected_direction'], $ids, true ) ) {
 				$errors[] = '$.selected_direction: must name exactly one of three distinct direction ids.';
 			}
@@ -370,14 +370,14 @@ final class Skill_Runs {
 			// Layout-first validation prevents unique prose from disguising a cloned
 			// split hero / card grid. These are structured heuristics, NOT screenshot tests.
 			$structural_keys = array( 'hero_geometry', 'product_layout', 'section_flow' );
-			$signature_keys = array( 'hero_geometry', 'product_layout', 'section_flow', 'spatial_family', 'font_display', 'font_body', 'palette_logic' );
+			$signature_keys  = array( 'hero_geometry', 'product_layout', 'section_flow', 'spatial_family', 'font_display', 'font_body', 'palette_logic' );
 			foreach ( $directions as $i => $first ) {
 				foreach ( $directions as $j => $second ) {
 					if ( $j <= $i ) {
 						continue;
 					}
 					$structural_delta = 0;
-					$full_delta = 0;
+					$full_delta       = 0;
 					foreach ( $signature_keys as $key ) {
 						$a = strtolower( trim( (string) $first['signature'][ $key ] ) );
 						$b = strtolower( trim( (string) $second['signature'][ $key ] ) );
@@ -413,7 +413,7 @@ final class Skill_Runs {
 				}
 			}
 			$portfolio = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json' );
-			$selected = null;
+			$selected  = null;
 			foreach ( $directions as $direction ) {
 				if ( $direction['id'] === $data['selected_direction'] ) {
 					$selected = $direction['signature'];
@@ -421,7 +421,7 @@ final class Skill_Runs {
 				}
 			}
 			if ( is_array( $selected ) && is_array( $portfolio ) && isset( $portfolio['entries'], $portfolio['features'] ) ) {
-				$maximum = 0;
+				$maximum  = 0;
 				$matching = '';
 				foreach ( $portfolio['entries'] as $existing ) {
 					$score = 0;
@@ -437,7 +437,7 @@ final class Skill_Runs {
 						}
 					}
 					if ( $score > $maximum ) {
-						$maximum = $score;
+						$maximum  = $score;
 						$matching = $existing['id'];
 					}
 					if ( $score >= 75 || $identical_structure ) {
@@ -473,14 +473,14 @@ final class Skill_Runs {
 							$errors[] = '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
 						}
 					}
-					$facts['portfolio_visual_dna_max'] = $dna_maximum;
+					$facts['portfolio_visual_dna_max']     = $dna_maximum;
 					$facts['portfolio_visual_dna_nearest'] = $dna_nearest;
 					if ( $dna_maximum >= 55 && $dna_maximum < 75 ) {
 						$warnings[] = 'Selected visual DNA is close to ' . $dna_nearest . ' (' . $dna_maximum . '/100 categorical similarity); review real screenshots.';
 					}
 				}
 				$facts['portfolio_signature_max'] = $maximum;
-				$facts['portfolio_nearest'] = $matching;
+				$facts['portfolio_nearest']       = $matching;
 				if ( $maximum >= 60 && $maximum < 75 ) {
 					$warnings[] = 'Selected architecture is similar to ' . $matching . ' (' . $maximum . '/100 approximate declared signature score); consider a stronger change before implementation.';
 				}
@@ -491,7 +491,7 @@ final class Skill_Runs {
 						continue;
 					}
 					$differences = 0;
-					$structural = false;
+					$structural  = false;
 					foreach ( $axis_names as $axis ) {
 						if ( Skills::fold( $first['axes'][ $axis ] ) !== Skills::fold( $second['axes'][ $axis ] ) ) {
 							++$differences;
@@ -511,8 +511,8 @@ final class Skill_Runs {
 		// pretend to be fully tested. Only release-gate claims require full proof.
 		if ( 'visual-qa-director' === $skill ) {
 			$required = array( 'responsive', 'mobile_fixed_cta', 'svg_accessibility', 'locale_initialization', 'form_flow', 'typography', 'content_truth', 'editability' );
-			$checks = isset( $data['checks'] ) ? $data['checks'] : array();
-			$names = wp_list_pluck( $checks, 'name' );
+			$checks   = isset( $data['checks'] ) ? $data['checks'] : array();
+			$names    = wp_list_pluck( $checks, 'name' );
 			if ( 8 !== count( $checks ) || count( $names ) !== count( array_unique( $names ) ) || array_diff( $required, $names ) || array_diff( $names, $required ) ) {
 				$errors[] = '$.checks: each of eight QA categories must appear exactly once.';
 			}
@@ -558,7 +558,7 @@ final class Skill_Runs {
 				if ( empty( $data['verification']['browser_test_run_id'] ) ) {
 					$errors[] = '$.verification.browser_test_run_id: release evidence is required.';
 				}
-				$mobile = false;
+				$mobile  = false;
 				$desktop = false;
 				foreach ( isset( $data['verification']['screenshots'] ) ? $data['verification']['screenshots'] : array() as $i => $shot ) {
 					// Plain paths/URLs are AI-provided text, not inspected screenshot evidence.
@@ -569,7 +569,7 @@ final class Skill_Runs {
 						continue;
 					}
 					$attachment_id = (int) $match[1];
-					$file = get_attached_file( $attachment_id );
+					$file          = get_attached_file( $attachment_id );
 					if ( 'attachment' !== get_post_type( $attachment_id ) || ! wp_attachment_is_image( $attachment_id ) || ! $file || ! is_file( $file ) || ! is_readable( $file ) ) {
 						$errors[] = '$.verification.screenshots[' . $i . ']: attachment image does not exist or is unreadable on this site.';
 						continue;
@@ -608,7 +608,7 @@ final class Skill_Runs {
 					$errors[] = '$.issues: unresolved P0/P1 blocks readiness for owner approval.';
 				}
 			}
-			$facts['visual_qa_stage'] = $data['stage'];
+			$facts['visual_qa_stage']         = $data['stage'];
 			$facts['visual_qa_open_critical'] = $blocking ? 'YES' : 'NO';
 		}
 
@@ -622,18 +622,18 @@ final class Skill_Runs {
 				$errors[] = '$.chosen_direction: must match a proposed direction id.';
 			}
 			$weights = array(
-				'brand_specificity' => 15,
+				'brand_specificity'    => 15,
 				'typography_hierarchy' => 15,
-				'composition_rhythm' => 15,
-				'media_authenticity' => 10,
-				'user_journey' => 10,
-				'responsive_finish' => 10,
+				'composition_rhythm'   => 15,
+				'media_authenticity'   => 10,
+				'user_journey'         => 10,
+				'responsive_finish'    => 10,
 				'accessibility_motion' => 15,
 				'content_localization' => 10,
 			);
 			$quality = isset( $data['quality'] ) ? $data['quality'] : array();
-			$seen = array();
-			$sum = 0;
+			$seen    = array();
+			$sum     = 0;
 			foreach ( isset( $quality['dimensions'] ) ? $quality['dimensions'] : array() as $i => $dim ) {
 				$name = isset( $dim['name'] ) ? $dim['name'] : '';
 				if ( ! isset( $weights[ $name ] ) || isset( $seen[ $name ] ) ) {
