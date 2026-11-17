@@ -44,7 +44,7 @@
 5. Pick **one smallest reusable capability**. Compare against current core/TFV blocks; record a `reuse / extend / new native block` decision with a why and an editor contract.
 6. On a reviewable feature branch implement that capability with block metadata, editor UI, CSS, server render/view behavior, pattern/demo (when useful), AI catalog and tests. Each independent component gets its own stable element ID.
 7. Validate source build, ZIP package, PHPCS, isolated WP single/Multisite PHP tests, Gutenberg parse/save/reopen, real interaction/keyboard/touch/mobile/reduced-motion, screenshots and editability audit. Mark each result `passed`, `failed`, `not-run` or `blocked` and cite a run/report; do not invent green checks.
-8. **Before committing**, update the active site's matrix row, `Next exact action`, dated log entry and any catalog record. A change affecting FuresArt elements without a ledger update is incomplete.
+8. **Before committing**, update the active site's matrix row, `Next exact action`, dated log entry and any catalog record. The `FuresArt workshop continuity` PR check will reject catalog/pattern edits with no corresponding ledger edit. A change affecting FuresArt elements without a ledger update is incomplete.
 9. Open/update a draft PR; communicate links and proven status. Do not merge, publish, deploy or send an unverified production ZIP autonomously. On interruption, the next agent resumes from the last log entry and the next action below.
 
 **Progress labels:** `INVENTORIED` → `SOURCE_AUDITED` → `MAPPED` → `IMPLEMENTED` → `WP_TESTED` → `VISUALLY_VERIFIED` → `RELEASE_READY`. These labels refer to individual capabilities, **not** the entire source site. `BLOCKED` or `NOT_RUN` can coexist with work in progress.
@@ -97,7 +97,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **Missing functional price-preview behavior.** Never pretend an `inquiry-form` makes a booking | Editable room/extras pricing, dates, guests, capacity, tax disclaimer, calculation, errors, explicit *preview only* flag | INVENTORIED, SEPARATE FUNCTIONAL PHASE |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action (Step 002):** decide whether G01 can be built with existing `tfv/hero` + `tfv/editorial-split` + native form block **without** breaking the source's two-corner layered composition. Prototype in a disposable WordPress editor and record the result in this file. If it cannot, implement an independently editable `tfv/threshold-arrival` parent block with named native child regions. **Do not** silently call a stock hero equivalent to the original.
+**Next exact action (Step 003):** decide whether G01 can be built with existing `tfv/hero` + `tfv/editorial-split` + native form block **without** breaking the source's two-corner layered composition. Prototype in a disposable WordPress editor and record the result in this file. If it cannot, implement an independently editable `tfv/threshold-arrival` parent block with named native child regions. **Do not** silently call a stock hero equivalent to the original.
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -106,6 +106,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | 000 · 2026-11-18 | Established durable workflow ledger and 20-source queue; existing CCT/FuresArt work remains the baseline | `furesat/furesart` main `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8`; Nexus main initially `3b43021038758cf62f03bc3a905a18eb2618c6bc` | Source repo/tree checked. Editor and browser QA for this ledger change **not run** | GÖLGE G01 reusable-layout feasibility |
  
 | 001 · 2026-11-18 | Source-audited GÖLGE and recorded eight native mappings with exact selectors, JS behavior, editable fields, candidates and pinned source revision; none falsely marked as implemented | `design-elements/furesart-map.json`, FuresArt `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` | Source read; WP save/reopen, interaction, accessibility and screenshot QA **NOT RUN** | Step 002: G01 threshold/corner dock Gutenberg feasibility |
+| 002 · 2026-11-18 | Introduced a CI continuity gate: JSON IDs and pinned audited source must remain valid; changes to FuresArt registry or patterns require an accompanying update to this exact MD log | `.github/workflows/furesart-ledger.yml` | Static validation only; new CI will execute on PR. **No editor/runtime verification** | Step 003: G01 original-vs-native corner-stage feasibility |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 
