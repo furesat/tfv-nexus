@@ -1,0 +1,325 @@
+{
+  "schema_version": "2.1",
+  "skill_version": "2.1.0",
+  "run": {
+    "id": "",
+    "author": ""
+  },
+  "project": {
+    "name": "",
+    "purpose": "",
+    "url": "",
+    "source": {
+      "files": [],
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "task": {
+    "kind": "new-site",
+    "target": "static",
+    "brief": "REPLACE WITH ACTUAL USER BRIEF",
+    "languages": [
+      "de",
+      "tr"
+    ],
+    "features": {
+      "images": true,
+      "conversion": true
+    }
+  },
+  "route": {
+    "skill": "design-architecture-director-v2",
+    "version": "2.1.0",
+    "mode": "standard",
+    "kind": "new-site",
+    "target": "static",
+    "flags": {
+      "photos": false,
+      "hospitality": false,
+      "interaction": false
+    },
+    "team": [
+      "master-director",
+      "evidence-analyst",
+      "emotion-strategist",
+      "architecture-director",
+      "narrative-editor",
+      "image-art-director",
+      "typography-director",
+      "color-director",
+      "experience-conversion-designer",
+      "interaction-engineer",
+      "quality-challenger"
+    ],
+    "explicit_required_roles": [],
+    "read_first": [
+      "references/studio/EXECUTION_CONTRACT.md",
+      "references/studio/EVIDENCE_PROTOCOL.md",
+      "references/studio/QUALITY_REPAIR_LOOP.md"
+    ],
+    "on_demand": {
+      "master-director": [
+        "references/studio/EXECUTION_CONTRACT.md"
+      ],
+      "evidence-analyst": [
+        "references/studio/EVIDENCE_PROTOCOL.md"
+      ],
+      "emotion-strategist": [
+        "references/emotion-intelligence/EMOTION_FIRST_PROTOCOL.md"
+      ],
+      "architecture-director": [
+        "references/SCENE_ARCHITECTURE.md",
+        "references/VISUAL_DNA_PROTOCOL.md"
+      ],
+      "narrative-editor": [
+        "references/SCENE_ARCHITECTURE.md"
+      ],
+      "image-art-director": [
+        "references/studio/IMAGE_ART_DIRECTOR.md"
+      ],
+      "typography-director": [
+        "references/TYPOGRAPHY_DIVERSITY_PROTOCOL.md",
+        "references/TYPOGRAPHY_IS_COMPOSITION.md"
+      ],
+      "color-director": [
+        "references/color-intelligence/PALETTE_INTELLIGENCE.md"
+      ],
+      "experience-conversion-designer": [
+        "references/studio/EXECUTION_CONTRACT.md"
+      ],
+      "interaction-engineer": [
+        "references/studio/BROWSER_PROTOCOL.md"
+      ],
+      "quality-challenger": [
+        "references/studio/QUALITY_REPAIR_LOOP.md"
+      ]
+    },
+    "existing_paths": {
+      "references/studio/EXECUTION_CONTRACT.md": true,
+      "references/studio/EVIDENCE_PROTOCOL.md": true,
+      "references/studio/QUALITY_REPAIR_LOOP.md": true,
+      "references/emotion-intelligence/EMOTION_FIRST_PROTOCOL.md": true,
+      "references/SCENE_ARCHITECTURE.md": true,
+      "references/VISUAL_DNA_PROTOCOL.md": true,
+      "references/studio/IMAGE_ART_DIRECTOR.md": true,
+      "references/TYPOGRAPHY_DIVERSITY_PROTOCOL.md": true,
+      "references/TYPOGRAPHY_IS_COMPOSITION.md": true,
+      "references/color-intelligence/PALETTE_INTELLIGENCE.md": true,
+      "references/studio/BROWSER_PROTOCOL.md": true
+    },
+    "limits": {
+      "initial_files": 3,
+      "research_notes_per_question": 6
+    },
+    "note": "PLAN_ONLY. Roles are additive. Catalogs are queried, not dumped into context. Read/execution evidence must be separately recorded."
+  },
+  "research": {
+    "read_ids": [],
+    "considered_27": []
+  },
+  "evidence": [],
+  "emotional_promise": {
+    "starting_state": "",
+    "desired_state": "",
+    "truth_anchor": "",
+    "action": ""
+  },
+  "directions": [],
+  "selection": {
+    "id": "",
+    "rejected": []
+  },
+  "scenes": [],
+  "image_direction": {
+    "shots": []
+  },
+  "typography": {
+    "candidate_families": [],
+    "systems": []
+  },
+  "team": [
+    {
+      "role": "master-director",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "evidence-analyst",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "emotion-strategist",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "architecture-director",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "narrative-editor",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "image-art-director",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "typography-director",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "color-director",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "experience-conversion-designer",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "interaction-engineer",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    },
+    {
+      "role": "quality-challenger",
+      "status": "NOT_RUN",
+      "recommendation": "",
+      "reason": "",
+      "tradeoff": "",
+      "evidence_ids": [],
+      "implementation_refs": []
+    }
+  ],
+  "issues": [],
+  "checks": {
+    "source_truth": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "implementation": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "visual_review": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "originality": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "responsive_reflow": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "images": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "keyboard": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "contrast": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "locale": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "conversion": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "image_direction": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "typography": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    },
+    "media_rights": {
+      "status": "NOT_RUN",
+      "evidence_ids": [],
+      "reason": "Not executed."
+    }
+  },
+  "delivery": {
+    "stage": "PROTOTYPE",
+    "requested_status": "REVIEW_ONLY",
+    "owner_approval": false
+  },
+  "color_direction": {
+    "candidates": [],
+    "tokens": {}
+  },
+  "originality": {
+    "comparisons": [],
+    "memory_scope": {
+      "available_count": null,
+      "basis": "NOT_RUN"
+    }
+  }
+}

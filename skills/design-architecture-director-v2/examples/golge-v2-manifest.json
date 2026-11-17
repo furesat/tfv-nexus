@@ -1,0 +1,377 @@
+{
+  "schema_version": "2.0",
+  "project": {
+    "name": "GÖLGE Desert House",
+    "purpose": "Fictional 12-room Moroccan desert boutique hotel design study"
+  },
+  "mode": "standard",
+  "brief": {
+    "user_job": "Choose a quiet desert retreat and estimate fictional stay cost",
+    "target_feeling": "relief and awe",
+    "conversion_action": "view honest sample stay price",
+    "assumptions": [
+      "All rooms and rates are illustrative"
+    ]
+  },
+  "research": {
+    "considered_27": [
+      {
+        "id": "AGDI-SRC-01",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-02",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-03",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-04",
+        "decision": "CONSTRAINT",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-05",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-06",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-07",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-08",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-09",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-10",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-11",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-12",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-13",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-14",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-15",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-16",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-17",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-18",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-19",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-20",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-21",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-22",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-23",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-24",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-25",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-26",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      },
+      {
+        "id": "AGDI-SRC-27",
+        "decision": "NOT_APPLICABLE",
+        "reason": "Historical research card acknowledged; deeper topical reading depends on user task"
+      }
+    ],
+    "read_ids": []
+  },
+  "evidence": [
+    {
+      "id": "e-01",
+      "status": "CONCEPT_ONLY",
+      "detail": "Hotel does not exist; photos must be labeled atmospheric illustration"
+    }
+  ],
+  "emotional_promise": {
+    "starting_state": "noise and cognitive overload",
+    "desired_state": "shade, coolness and silence",
+    "truth_anchor": "Fictional architecture brief, clearly marked concept",
+    "action": "see rooms and sample stay estimate"
+  },
+  "team": [
+    {
+      "role": "evidence-analyst",
+      "status": "DONE",
+      "recommendation": "Specific evidence-analyst plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "emotion-strategist",
+      "status": "DONE",
+      "recommendation": "Specific emotion-strategist plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "architecture-director",
+      "status": "DONE",
+      "recommendation": "Specific architecture-director plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "narrative-editor",
+      "status": "DONE",
+      "recommendation": "Specific narrative-editor plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "image-art-director",
+      "status": "DONE",
+      "recommendation": "Specific image-art-director plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "typography-director",
+      "status": "DONE",
+      "recommendation": "Specific typography-director plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "color-director",
+      "status": "DONE",
+      "recommendation": "Specific color-director plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "experience-conversion-designer",
+      "status": "DONE",
+      "recommendation": "Specific experience-conversion-designer plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    },
+    {
+      "role": "quality-challenger",
+      "status": "DONE",
+      "recommendation": "Specific quality-challenger plan is required for actual design implementation",
+      "reason": "Fits truth-first brief and staged design routing",
+      "evidence_ids": [
+        "e-01"
+      ],
+      "tradeoff": "No real property photos or actual booking evidence"
+    }
+  ],
+  "directions": [
+    {
+      "id": "esik",
+      "spatial_grammar": "sequential thresholds",
+      "hero_medium": "architectural photo",
+      "emotional_mechanism": "quiet arrival"
+    },
+    {
+      "id": "atlas",
+      "spatial_grammar": "topographic indexed grid",
+      "hero_medium": "illustrated map",
+      "emotional_mechanism": "curiosity and agency"
+    },
+    {
+      "id": "night",
+      "spatial_grammar": "time-sequenced journal",
+      "hero_medium": "night sky gradient",
+      "emotional_mechanism": "awe and reflection"
+    }
+  ],
+  "selection": {
+    "id": "esik",
+    "rationale": "The threshold scene makes shade and arrival tangible without huge poster type",
+    "rejected": [
+      {
+        "id": "atlas",
+        "reason": "Too cartographic for emotional first impression"
+      },
+      {
+        "id": "night",
+        "reason": "Too focused on evening for daytime product evidence"
+      }
+    ]
+  },
+  "image_direction": {
+    "shots": [
+      {
+        "scene": "arrival",
+        "role": "orient",
+        "visual_medium": "illustrative_photo",
+        "subject": "narrow shaded passage ending in a cool courtyard pool",
+        "desktop_focal": "passage and basin",
+        "mobile_focal": "basin visible at 375px",
+        "rights": "CONCEPT_ONLY",
+        "qa_status": "NOT_RUN"
+      }
+    ],
+    "photo_mapping": []
+  },
+  "experience": {
+    "journey": [
+      "arrive",
+      "feel",
+      "rooms",
+      "food",
+      "night",
+      "example booking"
+    ],
+    "critical_action": "compare 12 fictional rooms and calculate demo price"
+  },
+  "dissent": [
+    {
+      "role": "quality-challenger",
+      "severity": "P2",
+      "status": "OPEN",
+      "objection": "Reference photos may depict unrelated buildings; replace for production",
+      "mitigation": "Disclose illustrative nature"
+    }
+  ],
+  "checks": {
+    "source_truth": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "image_provenance": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "mobile_375": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "desktop_1024": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "responsive_overflow": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "keyboard_focus": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "contrast": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "type_locale": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "booking_or_conversion": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "originality_review": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    }
+  },
+  "delivery": {
+    "stage": "PROTOTYPE",
+    "release_status": "REVIEW_ONLY",
+    "owner_approval": false
+  }
+}

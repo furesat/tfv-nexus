@@ -1,0 +1,1164 @@
+{
+  "edition": "2026-11-17-design-radar-wave1",
+  "total_records": 77,
+  "counts": {
+    "base": 27,
+    "typography": 14,
+    "narrative": 15,
+    "radar": 21
+  },
+  "description": "Offline searchable references; upstream URLs may change. Source documents belong to original publishers. No copyrighted articles or font files included. Wave 1 adds first-party checked metadata and original practice notes; external sites remain independently owned.",
+  "cards": [
+    {
+      "id": "AGDI-SRC-01",
+      "group": "base",
+      "publisher": "Apple Human Interface Guidelines",
+      "title": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "path": "sources/01-apple-human-interface-guidelines.md",
+      "topics": [
+        "conversion"
+      ],
+      "access": "VERIFIED",
+      "summary": "Native interface conventions and clear interaction purpose."
+    },
+    {
+      "id": "AGDI-SRC-02",
+      "group": "base",
+      "publisher": "Apple Design Resources",
+      "title": "Apple Design Resources",
+      "url": "https://developer.apple.com/design/resources/",
+      "path": "sources/02-apple-design-resources.md",
+      "topics": [
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Official platform design-kit components explain consistency and adaptive UI."
+    },
+    {
+      "id": "AGDI-SRC-03",
+      "group": "base",
+      "publisher": "Apple Developer Design Videos",
+      "title": "Apple Developer Design Videos",
+      "url": "https://developer.apple.com/videos/design/",
+      "path": "sources/03-apple-developer-design-videos.md",
+      "topics": [
+        "imagery"
+      ],
+      "access": "VERIFIED",
+      "summary": "Design talks illuminate design rationale, transitions and accessibility."
+    },
+    {
+      "id": "AGDI-SRC-04",
+      "group": "base",
+      "publisher": "W3C WCAG 2.2",
+      "title": "W3C WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "path": "sources/04-w3c-wcag-22.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "accessibility",
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Web accessibility has testable criteria rather than a single visual aesthetic."
+    },
+    {
+      "id": "AGDI-SRC-05",
+      "group": "base",
+      "publisher": "Nielsen Norman Group",
+      "title": "Nielsen Norman Group: Good Visual Design Explained",
+      "url": "https://www.nngroup.com/articles/good-visual-design/",
+      "path": "sources/05-nng-good-visual-design.md",
+      "topics": [
+        "typography",
+        "composition",
+        "imagery"
+      ],
+      "access": "VERIFIED",
+      "summary": "Strong interfaces use alignment, hierarchy, space and purposeful imagery."
+    },
+    {
+      "id": "AGDI-SRC-06",
+      "group": "base",
+      "publisher": "Nielsen Norman Group",
+      "title": "Nielsen Norman Group: Principles of Visual Design",
+      "url": "https://www.nngroup.com/articles/principles-visual-design/",
+      "path": "sources/06-nng-five-principles.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "accessibility"
+      ],
+      "access": "VERIFIED",
+      "summary": "Scale, balance, contrast, hierarchy and grouping help explain attention."
+    },
+    {
+      "id": "AGDI-SRC-07",
+      "group": "base",
+      "publisher": "Webflow",
+      "title": "Webflow: Composition in Design",
+      "url": "https://webflow.com/blog/composition-in-design",
+      "path": "sources/07-webflow-composition.md",
+      "topics": [
+        "composition",
+        "conversion"
+      ],
+      "access": "VERIFIED",
+      "summary": "Spatial composition changes the user’s scanning sequence before color does."
+    },
+    {
+      "id": "AGDI-SRC-08",
+      "group": "base",
+      "publisher": "Webflow",
+      "title": "Webflow: Website Structure",
+      "url": "https://webflow.com/blog/website-structure",
+      "path": "sources/08-webflow-website-structure.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Content organization and navigation model must be decided ahead of aesthetics."
+    },
+    {
+      "id": "AGDI-SRC-09",
+      "group": "base",
+      "publisher": "Webflow",
+      "title": "Webflow: Layout Design",
+      "url": "https://webflow.com/blog/layout-design",
+      "path": "sources/09-webflow-layout-design.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "VERIFIED",
+      "summary": "Alternative spatial layouts can convey different priorities with identical content."
+    },
+    {
+      "id": "AGDI-SRC-10",
+      "group": "base",
+      "publisher": "Readymag",
+      "title": "Readymag: Editorial",
+      "url": "https://readymag.com/editorial",
+      "path": "sources/10-readymag-editorial.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "conversion",
+        "accessibility"
+      ],
+      "access": "SEARCH_VERIFIED_ACCESS_RESTRICTED",
+      "summary": "Editorial/freeform visual storytelling can challenge predictable card grids."
+    },
+    {
+      "id": "AGDI-SRC-11",
+      "group": "base",
+      "publisher": "Readymag",
+      "title": "Readymag: Fonts and Typesetting",
+      "url": "https://readymag.com/readymag/readme/fonts/",
+      "path": "sources/11-readymag-readme-fonts.md",
+      "topics": [
+        "typography",
+        "imagery",
+        "accessibility"
+      ],
+      "access": "SEARCH_VERIFIED_ACCESS_RESTRICTED",
+      "summary": "Print-informed typography can shape visual reading pace in long-form stories."
+    },
+    {
+      "id": "AGDI-SRC-12",
+      "group": "base",
+      "publisher": "Siteinspire Website Gallery",
+      "title": "Siteinspire Website Gallery",
+      "url": "https://www.siteinspire.com/websites",
+      "path": "sources/12-siteinspire.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "conversion"
+      ],
+      "access": "VERIFIED",
+      "summary": "Curated sites offer concrete references for multiple visually distinct approaches."
+    },
+    {
+      "id": "AGDI-SRC-13",
+      "group": "base",
+      "publisher": "One Page Love",
+      "title": "One Page Love",
+      "url": "https://onepagelove.com/",
+      "path": "sources/13-one-page-love.md",
+      "topics": [
+        "conversion",
+        "accessibility"
+      ],
+      "access": "VERIFIED",
+      "summary": "One-page sites reveal conversion-focused narrative choices and section sequences."
+    },
+    {
+      "id": "AGDI-SRC-14",
+      "group": "base",
+      "publisher": "Laws of UX",
+      "title": "Laws of UX",
+      "url": "https://lawsofux.com/",
+      "path": "sources/14-laws-of-ux.md",
+      "topics": [
+        "composition",
+        "conversion",
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Choice architecture, cognitive load and feedback affect usability across aesthetics."
+    },
+    {
+      "id": "AGDI-SRC-15",
+      "group": "base",
+      "publisher": "IBM Carbon Design System",
+      "title": "IBM Carbon Design System: 2x Grid",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/guidelines",
+      "path": "sources/15-ibm-carbon-grid.md",
+      "topics": [
+        "composition"
+      ],
+      "access": "VERIFIED",
+      "summary": "Modular layout systems organize dense operational interfaces as well as pages."
+    },
+    {
+      "id": "AGDI-SRC-16",
+      "group": "base",
+      "publisher": "Google Design",
+      "title": "Google Design: Choosing Web Fonts",
+      "url": "https://design.google/library/choosing-web-fonts-beginners-guide",
+      "path": "sources/16-google-design-web-fonts.md",
+      "topics": [
+        "typography"
+      ],
+      "access": "VERIFIED",
+      "summary": "Typeface selection depends on function, available styles, coverage, readability and tone."
+    },
+    {
+      "id": "AGDI-SRC-17",
+      "group": "base",
+      "publisher": "Google Fonts Knowledge",
+      "title": "Google Fonts Knowledge: Typeface Construction Matrix",
+      "url": "https://github.com/google/fonts/blob/main/cc-by-sa/knowledge/modules/choosing_type/lessons/pairing_typefaces_based_on_their_construction_using_the_font_matrix/content.md",
+      "path": "sources/17-google-fonts-font-matrix.md",
+      "topics": [
+        "typography"
+      ],
+      "access": "VERIFIED",
+      "summary": "Typeface pairs should differ or harmonize in their construction intentionally."
+    },
+    {
+      "id": "AGDI-SRC-18",
+      "group": "base",
+      "publisher": "Figma",
+      "title": "Figma: Typography in Design",
+      "url": "https://www.figma.com/resource-library/typography-in-design/",
+      "path": "sources/18-figma-typography.md",
+      "topics": [
+        "typography",
+        "conversion"
+      ],
+      "access": "VERIFIED",
+      "summary": "Line-height, size, spacing and typographic hierarchy determine reading experience."
+    },
+    {
+      "id": "AGDI-SRC-19",
+      "group": "base",
+      "publisher": "Figma",
+      "title": "Figma: Define Your Design System",
+      "url": "https://help.figma.com/hc/en-us/articles/14552740206743-Lesson-2-Define-your-design-system",
+      "path": "sources/19-figma-design-system.md",
+      "topics": [
+        "composition"
+      ],
+      "access": "VERIFIED",
+      "summary": "Foundations and reusable components translate design intent into maintained systems."
+    },
+    {
+      "id": "AGDI-SRC-20",
+      "group": "base",
+      "publisher": "Typewolf",
+      "title": "Typewolf: Font Recommendations",
+      "url": "https://www.typewolf.com/recommendations",
+      "path": "sources/20-typewolf.md",
+      "topics": [
+        "typography"
+      ],
+      "access": "VERIFIED",
+      "summary": "Real typography references expand the field beyond recurring safe sans-serif choices."
+    },
+    {
+      "id": "AGDI-SRC-21",
+      "group": "base",
+      "publisher": "Fonts In Use",
+      "title": "Fonts In Use",
+      "url": "https://fontsinuse.com/",
+      "path": "sources/21-fonts-in-use.md",
+      "topics": [
+        "typography"
+      ],
+      "access": "VERIFIED",
+      "summary": "Real-world uses connect type voice to culture, craft and industry."
+    },
+    {
+      "id": "AGDI-SRC-22",
+      "group": "base",
+      "publisher": "Designsystems.com",
+      "title": "Designsystems.com: Typography Guides",
+      "url": "https://www.designsystems.com/typography-guides/",
+      "path": "sources/22-designsystems-type-guides.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Scalable type roles enable consistency while preserving brand difference."
+    },
+    {
+      "id": "AGDI-SRC-23",
+      "group": "base",
+      "publisher": "Refactoring UI",
+      "title": "Refactoring UI",
+      "url": "https://refactoringui.com/",
+      "path": "sources/23-refactoring-ui.md",
+      "topics": [
+        "conversion"
+      ],
+      "access": "VERIFIED",
+      "summary": "Hierarchy, spacing, color, depth and interaction details can be reviewed systematically."
+    },
+    {
+      "id": "AGDI-SRC-24",
+      "group": "base",
+      "publisher": "AIGA",
+      "title": "AIGA: Typographic and Grid Systems",
+      "url": "https://teachingresource.aiga.org/project/typographic-and-grid-systems/",
+      "path": "sources/24-aiga-type-grids.md",
+      "topics": [
+        "typography",
+        "composition",
+        "imagery"
+      ],
+      "access": "VERIFIED",
+      "summary": "Graphic-design exercises broaden spatial organization beyond familiar web hero layouts."
+    },
+    {
+      "id": "AGDI-SRC-25",
+      "group": "base",
+      "publisher": "Josef Müller-Brockmann",
+      "title": "Josef Müller-Brockmann: Grid Systems in Graphic Design",
+      "url": "https://draw-down.com/products/grid-systems-in-graphic-design",
+      "path": "sources/25-muller-brockmann-grids.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "VERIFIED",
+      "summary": "Modular alignment, column rhythm and deliberate exceptions are design tools."
+    },
+    {
+      "id": "AGDI-SRC-26",
+      "group": "base",
+      "publisher": "Kimberly Elam",
+      "title": "Kimberly Elam: Eight Typographic Systems",
+      "url": "https://teachingresource.aiga.org/project/typographic-and-grid-systems/",
+      "path": "sources/26-kimberly-elam-eight-systems.md",
+      "topics": [
+        "typography",
+        "composition"
+      ],
+      "access": "VERIFIED",
+      "summary": "Axial, radial, dilatational, random, grid, modular, transitional and bilateral geometric organization multiplies composition alternatives."
+    },
+    {
+      "id": "AGDI-SRC-27",
+      "group": "base",
+      "publisher": "Readymag Editorial",
+      "title": "Readymag Editorial: Longform Composition Study",
+      "url": "https://readymag.com/editorial",
+      "path": "sources/27-readymag-editorial-longread.md",
+      "topics": [
+        "composition",
+        "conversion",
+        "accessibility"
+      ],
+      "access": "SEARCH_VERIFIED_ACCESS_RESTRICTED",
+      "summary": "Narrative pacing can alternate immersion, pause, detail and action without repeating boxed sections."
+    },
+    {
+      "id": "TYPE-butterick-font-mixing",
+      "group": "typography",
+      "publisher": "practicaltypography.com",
+      "title": "Typography: butterick font mixing",
+      "url": "https://practicaltypography.com/public/mixing-fonts.html",
+      "path": "extended-research/butterick-font-mixing.md",
+      "topics": [
+        "typography",
+        "composition"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Font mixing is optional; one family can create hierarchy and roles should be stable. Limit intra-paragraph mixing rather than changing voice for each word."
+    },
+    {
+      "id": "TYPE-google-responsive-typography",
+      "group": "typography",
+      "publisher": "web.dev",
+      "title": "Typography: google responsive typography",
+      "url": "https://web.dev/learn/design/typography",
+      "path": "extended-research/google-responsive-typography.md",
+      "topics": [
+        "typography",
+        "composition",
+        "accessibility"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Typographic quality includes line measure, line height, language support, font scaling and real responsive wrapping. Typeface count is a weak proxy."
+    },
+    {
+      "id": "TYPE-google-fluid-baseline-2025",
+      "group": "typography",
+      "publisher": "web.dev",
+      "title": "Responsive: google fluid baseline 2025",
+      "url": "https://web.dev/articles/baseline-in-action-fluid-type",
+      "path": "extended-research/google-fluid-baseline-2025.md",
+      "topics": [
+        "typography",
+        "conversion",
+        "accessibility",
+        "branding"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Recent platform guidance makes user zoom/text preferences part of typography planning; fluid type must preserve user scaling."
+    },
+    {
+      "id": "TYPE-every-layout-axioms",
+      "group": "typography",
+      "publisher": "every-layout.dev",
+      "title": "Composition: every layout axioms",
+      "url": "https://every-layout.dev/rudiments/axioms/",
+      "path": "extended-research/every-layout-axioms.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Layouts should embrace intrinsic wrapping and readable measures; rigid fixed screen designs can fail at zoom or translated content."
+    },
+    {
+      "id": "TYPE-atlassian-applying-type",
+      "group": "typography",
+      "publisher": "atlassian.design",
+      "title": "Typography: atlassian applying type",
+      "url": "https://atlassian.design/foundations/typography/applying-typography",
+      "path": "extended-research/atlassian-applying-type.md",
+      "topics": [
+        "typography",
+        "imagery",
+        "accessibility"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Hierarchy comes from weight, size, roles and context rather than mandatory alternation of font families."
+    },
+    {
+      "id": "TYPE-typotheque-type-systems",
+      "group": "typography",
+      "publisher": "www.typotheque.com",
+      "title": "Typography: typotheque type systems",
+      "url": "https://www.typotheque.com/articles/designing-type-systems",
+      "path": "extended-research/typotheque-type-systems.md",
+      "topics": [
+        "typography",
+        "composition"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Coordinated family systems can include matching expressive/condensed/mono branches; a coherent family can have varied character without pasted-in italic words."
+    },
+    {
+      "id": "TYPE-typotheque-hierarchy-roles",
+      "group": "typography",
+      "publisher": "www.typotheque.com",
+      "title": "Typography: typotheque hierarchy roles",
+      "url": "https://www.typotheque.com/articles/charlie-typeface",
+      "path": "extended-research/typotheque-hierarchy-roles.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Type style, size, color and proximity form a hierarchy together; display typography is one part of communication."
+    },
+    {
+      "id": "TYPE-mdn-grid-layout",
+      "group": "typography",
+      "publisher": "developer.mozilla.org",
+      "title": "Composition: mdn grid layout",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
+      "path": "extended-research/mdn-grid-layout.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Grid controls relationships, layering, and proportion, not merely uniform cards."
+    },
+    {
+      "id": "TYPE-mdn-grid-subgrid",
+      "group": "typography",
+      "publisher": "developer.mozilla.org",
+      "title": "Composition: mdn grid subgrid",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid",
+      "path": "extended-research/mdn-grid-subgrid.md",
+      "topics": [
+        "typography",
+        "composition",
+        "accessibility"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Subgrid can align components to a shared typographic and spatial rhythm while preserving content flexibility."
+    },
+    {
+      "id": "TYPE-smashing-art-direction",
+      "group": "typography",
+      "publisher": "www.smashingmagazine.com",
+      "title": "Art direction: smashing art direction",
+      "url": "https://www.smashingmagazine.com/printed-books/",
+      "path": "extended-research/smashing-art-direction.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "conversion",
+        "branding"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Art direction examines original compositions beyond rectangle-heavy web templates. Public overview only; no access to paid book chapters."
+    },
+    {
+      "id": "TYPE-smashing-reframe-process",
+      "group": "typography",
+      "publisher": "www.smashingmagazine.com",
+      "title": "Process: smashing reframe process",
+      "url": "https://www.smashingmagazine.com/2024/12/three-approaches-amplify-design-projects/",
+      "path": "extended-research/smashing-reframe-process.md",
+      "topics": [
+        "composition",
+        "imagery",
+        "branding"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Change the framing of the design problem before polishing components. Read source as process inspiration, not a universal method."
+    },
+    {
+      "id": "TYPE-ibm-carbon-design-tokens",
+      "group": "typography",
+      "publisher": "www.carbondesignsystem.com",
+      "title": "Systems: ibm carbon design tokens",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "path": "extended-research/ibm-carbon-design-tokens.md",
+      "topics": [
+        "conversion",
+        "accessibility"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Color and semantic UI roles require a design system with interaction and accessible states, not arbitrarily different accent HEX strings."
+    },
+    {
+      "id": "TYPE-designsystems-type-guide",
+      "group": "typography",
+      "publisher": "www.designsystems.com",
+      "title": "Systems: designsystems type guide",
+      "url": "https://www.designsystems.com/typography-guides/",
+      "path": "extended-research/designsystems-type-guide.md",
+      "topics": [
+        "typography",
+        "accessibility"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "Typography guides combine weight, style, size, line-height and responsive behavior into a repeatable hierarchy."
+    },
+    {
+      "id": "TYPE-smashing-ai-product-critique",
+      "group": "typography",
+      "publisher": "www.smashingmagazine.com",
+      "title": "Review: smashing ai product critique",
+      "url": "https://www.smashingmagazine.com/2025/08/beyond-hype-what-ai-can-do-product-design/",
+      "path": "extended-research/smashing-ai-product-critique.md",
+      "topics": [
+        "conversion"
+      ],
+      "access": "public web snippet/page consulted 2026-11-17",
+      "summary": "AI-generated concepts benefit from multiple alternatives and a critical second-pass review; source does not provide evidence of conversion results."
+    },
+    {
+      "id": "NARR-01",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "Using Imagery in Visual Design",
+      "url": "https://www.nngroup.com/articles/imagery-in-visual-design/",
+      "path": "narrative-research/NARR-01-nng-imagery.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-02",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "5 Principles of Visual Design in UX",
+      "url": "https://www.nngroup.com/articles/principles-visual-design/",
+      "path": "narrative-research/NARR-02-nng-visual-hierarchy.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-03",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "Good Visual Design, Explained",
+      "url": "https://www.nngroup.com/articles/good-visual-design/",
+      "path": "narrative-research/NARR-03-nng-useful-imagery.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-04",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "Testing Visual Design: A Comprehensive Guide",
+      "url": "https://www.nngroup.com/articles/testing-visual-design/",
+      "path": "narrative-research/NARR-04-nng-visual-testing.md",
+      "topics": [
+        "composition",
+        "imagery"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-05",
+      "group": "narrative",
+      "publisher": "Smashing Magazine",
+      "title": "Design Principles: Compositional Flow And Rhythm",
+      "url": "https://www.smashingmagazine.com/2015/04/design-principles-compositional-flow-and-rhythm/",
+      "path": "narrative-research/NARR-05-smashing-compositional-flow.md",
+      "topics": [
+        "composition"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-06",
+      "group": "narrative",
+      "publisher": "Smashing Magazine",
+      "title": "Art Directing For The Web With CSS Grid Template Areas",
+      "url": "https://www.smashingmagazine.com/2018/04/art-directing-web-css-grid/",
+      "path": "narrative-research/NARR-06-smashing-art-direction.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-07",
+      "group": "narrative",
+      "publisher": "Smashing Magazine",
+      "title": "Art Direction For The Web Using CSS Shapes",
+      "url": "https://www.smashingmagazine.com/2019/04/art-direction-for-the-web-using-css-shapes/",
+      "path": "narrative-research/NARR-07-smashing-css-shapes.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-08",
+      "group": "narrative",
+      "publisher": "Baymard Institute",
+      "title": "Travel Accommodations UX: 3 High-Level UX Takeaways",
+      "url": "https://baymard.com/research-articles/new-research-travel-accommodations",
+      "path": "narrative-research/NARR-08-baymard-boutique.md",
+      "topics": [
+        "hospitality"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-09",
+      "group": "narrative",
+      "publisher": "Baymard Institute",
+      "title": "Make the Travel Accommodations Booking Search Feature the Primary Content on the Homepage",
+      "url": "https://baymard.com/research-articles/travel-accommodations-booking-search",
+      "path": "narrative-research/NARR-09-baymard-booking.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-10",
+      "group": "narrative",
+      "publisher": "Baymard Institute",
+      "title": "Hotel & Property Rental Ecommerce UX Research",
+      "url": "https://baymard.com/research/travel-accommodations",
+      "path": "narrative-research/NARR-10-baymard-accommodations.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-11",
+      "group": "narrative",
+      "publisher": "U.S. Web Design System",
+      "title": "Using Color",
+      "url": "https://designsystem.digital.gov/design-tokens/color/overview/",
+      "path": "narrative-research/NARR-11-uswds-color.md",
+      "topics": [
+        "composition"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-12",
+      "group": "narrative",
+      "publisher": "W3C WAI",
+      "title": "Understanding Success Criterion 1.4.10 Reflow",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "path": "narrative-research/NARR-12-wcag-reflow.md",
+      "topics": [
+        "composition",
+        "accessibility"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-13",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "Ensure High Contrast for Text Over Images",
+      "url": "https://www.nngroup.com/articles/text-over-images/",
+      "path": "narrative-research/NARR-13-nng-text-on-images.md",
+      "topics": [
+        "typography",
+        "imagery",
+        "accessibility"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-14",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "The Aesthetic-Usability Effect",
+      "url": "https://www.nngroup.com/articles/aesthetic-usability-effect/",
+      "path": "narrative-research/NARR-14-nng-aesthetic-usability.md",
+      "topics": [
+        "conversion",
+        "branding"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "NARR-15",
+      "group": "narrative",
+      "publisher": "Nielsen Norman Group",
+      "title": "Mood Boards in UX: How and Why to Use Them",
+      "url": "https://www.nngroup.com/articles/mood-boards/",
+      "path": "narrative-research/NARR-15-nng-moodboards.md",
+      "topics": [
+        "branding"
+      ],
+      "access": "PUBLIC_READ",
+      "summary": "Read local research note for our design-specific original takeaway and limits."
+    },
+    {
+      "id": "RD-01",
+      "group": "radar",
+      "publisher": "Awwwards",
+      "title": "Website Inspiration Gallery",
+      "url": "https://www.awwwards.com/websites/",
+      "path": "design-radar/sources/RD-01.md",
+      "topics": [
+        "branding",
+        "composition",
+        "imagery"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Gallery explicitly indexes typography, storytelling, photography, hotel, ecommerce and interaction categories.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-02",
+      "group": "radar",
+      "publisher": "Awwwards",
+      "title": "Hotel and Restaurant Design Gallery",
+      "url": "https://www.awwwards.com/websites/hotel-restaurant/",
+      "path": "design-radar/sources/RD-02.md",
+      "topics": [
+        "hospitality",
+        "branding",
+        "imagery"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "A dedicated hotel/restaurant design gallery supplies diverse spatial and art-direction references.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-03",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Design Research and Practice Index",
+      "url": "https://www.smashingmagazine.com/category/design/",
+      "path": "design-radar/sources/RD-03.md",
+      "topics": [
+        "composition",
+        "branding",
+        "conversion"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "This editorial index organizes practical design essays; current listings include AI feature evaluation, naming and interaction design.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-04",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Typography Practice Index",
+      "url": "https://www.smashingmagazine.com/category/typography/",
+      "path": "design-radar/sources/RD-04.md",
+      "topics": [
+        "typography",
+        "accessibility"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "The index includes typography craft, font selection, AI critique and accessibility issues for fluid type.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-05",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Accordion Icons: Which Work Best?",
+      "url": "https://www.smashingmagazine.com/2026/10/accordion-icons-which-work-best/",
+      "path": "design-radar/sources/RD-05.md",
+      "topics": [
+        "accessibility",
+        "composition"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "UI icon direction and accordion click targets deserve deliberate evaluation rather than decorative convenience.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-06",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Addressing Accessibility Concerns With Using Fluid Type",
+      "url": "https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/",
+      "path": "design-radar/sources/RD-06.md",
+      "topics": [
+        "typography",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Viewport-fluid text sizing can conflict with users who enlarge text and should be audited against zoom requirements.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-07",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Should You Actually Add AI To That?",
+      "url": "https://www.smashingmagazine.com/2026/11/should-you-add-ai-audit-product-teams/",
+      "path": "design-radar/sources/RD-07.md",
+      "topics": [
+        "conversion",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "The November 2026 design article questions AI features that save time but create new verification burdens.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-08",
+      "group": "radar",
+      "publisher": "Nielsen Norman Group",
+      "title": "Web UX Study Guide",
+      "url": "https://www.nngroup.com/articles/web-ux-study-guide/",
+      "path": "design-radar/sources/RD-08.md",
+      "topics": [
+        "composition",
+        "conversion",
+        "accessibility"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Structured reading paths cover navigation, reading behavior, form design, search, visual design and ecommerce.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-09",
+      "group": "radar",
+      "publisher": "Baymard Institute",
+      "title": "Travel Accommodation UX Benchmark",
+      "url": "https://baymard.com/ux-benchmark/collections/travel-accommodations",
+      "path": "design-radar/sources/RD-09.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Travel benchmark includes hotel chains, boutique hotels, rental services and booking platforms with differentiated UX measures.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-10",
+      "group": "radar",
+      "publisher": "Baymard Institute",
+      "title": "Travel Accommodation UX Industry Research",
+      "url": "https://baymard.com/industries/travel-accommodations-ux",
+      "path": "design-radar/sources/RD-10.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Accommodation evaluation spans search context, property discovery, room detail and booking checkout.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-11",
+      "group": "radar",
+      "publisher": "Typewolf",
+      "title": "Typewolf Real Web Font Use Gallery",
+      "url": "https://www.typewolf.com/",
+      "path": "design-radar/sources/RD-11.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Real-world font pairings and labeled samples can be browsed by typeface role and contextual use.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-12",
+      "group": "radar",
+      "publisher": "Typewolf",
+      "title": "Adobe Fonts Guide and Less-Used Families",
+      "url": "https://www.typewolf.com/guide-to-adobe-fonts",
+      "path": "design-radar/sources/RD-12.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "The guide emphasizes pairing decisions and lesser-used families, with attention to small-text readability.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-13",
+      "group": "radar",
+      "publisher": "Every Layout",
+      "title": "Intrinsic Responsive Layout Primitives",
+      "url": "https://every-layout.dev/layouts/",
+      "path": "design-radar/sources/RD-13.md",
+      "topics": [
+        "composition",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Documents Stack, Sidebar, Cover, Grid, Frame, Reel and other reusable composition primitives.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-14",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "13 Graphic Design Principles",
+      "url": "https://www.figma.com/resource-library/graphic-design-principles/",
+      "path": "design-radar/sources/RD-14.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Articulates alignment, contrast, balance, hierarchy, white space, rhythm, movement and unity as distinct design decisions.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-15",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "What is Visual Hierarchy?",
+      "url": "https://www.figma.com/resource-library/what-is-visual-hierarchy/",
+      "path": "design-radar/sources/RD-15.md",
+      "topics": [
+        "composition",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Connects hierarchy with user context, medium, scale, proximity, contrast and intentional progression.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-16",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "Consistency in Design",
+      "url": "https://www.figma.com/resource-library/consistency-in-design/",
+      "path": "design-radar/sources/RD-16.md",
+      "topics": [
+        "branding",
+        "composition"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Coherence of navigation, tokens, typography and interaction reduces relearning, even across diverse page layouts.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-17",
+      "group": "radar",
+      "publisher": "Google web.dev",
+      "title": "Learn Responsive Design",
+      "url": "https://web.dev/learn/design/",
+      "path": "design-radar/sources/RD-17.md",
+      "topics": [
+        "accessibility",
+        "composition",
+        "imagery"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Includes lessons on internationalization, macro/micro layouts, images, fonts, interaction and accessibility.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-18",
+      "group": "radar",
+      "publisher": "Google web.dev",
+      "title": "Serve Responsive Images",
+      "url": "https://web.dev/articles/serve-responsive-images/",
+      "path": "design-radar/sources/RD-18.md",
+      "topics": [
+        "imagery",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Responsive image candidates can reduce oversized mobile downloads and improve image loading for key visible content.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-19",
+      "group": "radar",
+      "publisher": "W3C WAI",
+      "title": "What’s New in WCAG 2.2",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+      "path": "design-radar/sources/RD-19.md",
+      "topics": [
+        "accessibility",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Explains additional WCAG 2.2 criteria and implications for interaction, focus and input affordances.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-20",
+      "group": "radar",
+      "publisher": "Laws of UX",
+      "title": "Laws of UX Index",
+      "url": "https://lawsofux.com/laws/",
+      "path": "design-radar/sources/RD-20.md",
+      "topics": [
+        "conversion",
+        "composition"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Collects known UX effects on choices, cognitive load, proximity, aesthetic perception and interaction speed.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    },
+    {
+      "id": "RD-21",
+      "group": "radar",
+      "publisher": "Laws of UX",
+      "title": "Aesthetic-Usability Effect",
+      "url": "https://lawsofux.com/aesthetic-usability-effect/",
+      "path": "design-radar/sources/RD-21.md",
+      "topics": [
+        "branding",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Appealing aesthetics can improve perceived ease of use while concealing genuine usability problems.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Architecture Director Studio 2.1"
+  short_description: "Evidence-led design, testing and repair for every site"
+  default_prompt: "Use $design-architecture-director-v2 to design and verify this site, applying its full specialist workflow and honest evidence gates."

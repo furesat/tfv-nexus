@@ -1,0 +1,202 @@
+{
+  "project": "Fictional local bakery website (design exercise, not a real business)",
+  "directions": [
+    {
+      "id": "editorial-craft",
+      "thesis": "A quiet editorial bakery journal that uses real craft stories and large cinematic product closeups.",
+      "family": "editorial/magazine",
+      "geometry": "transitional",
+      "axes": {
+        "information_architecture": "sequential product provenance story",
+        "spatial_grammar": "asymmetric editorial spread and variable text widths",
+        "typography_voice": "warm transitional serif and humanist sans",
+        "color_strategy": "material earth tone with restrained ink",
+        "media_grammar": "licensed macro process photography",
+        "density_rhythm": "spacious longform with deliberate detail breaks",
+        "interaction_model": "simple story navigation and persistent browse CTA"
+      },
+      "font_candidates": [
+        "Lora (display)",
+        "Source Sans 3 (body)"
+      ],
+      "signature": "Flour-dusted detail and measured captions, distinct from ecommerce products.",
+      "mobile": "Stack spreads in semantic reading order; choose separate image crop and type scale.",
+      "tradeoff": "Without genuine photography, it could feel like manufactured artisanal storytelling.",
+      "structured_signature": {
+        "hero_geometry": "editorial-cover",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "lora",
+        "font_body": "source sans 3",
+        "palette_logic": "warm-material"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Cover to craft story then menu list",
+        "zones": [
+          {
+            "name": "Editorial cover",
+            "position": "full bleed asymmetric",
+            "purpose": "Announce product identity and a genuine CTA"
+          },
+          {
+            "name": "Provenance chapter",
+            "position": "continuous editorial",
+            "purpose": "Explain authentic craft with factual captions"
+          },
+          {
+            "name": "Product index",
+            "position": "lower list",
+            "purpose": "Show readable product facts and prices"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|    EDITORIAL FOOD COVER     |\n|-----------------------------|\n| title /     | photo detail |\n| provenance  | caption      |\n|-----------------------------|\n| product list with prices    |\n| product list with prices    |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "serif-led-editorial",
+        "type_accent": "no-contrasting-accent",
+        "label_system": "serif-smallcaps",
+        "surface_family": "warm-paper",
+        "ink_family": "warm-brown",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "editorial-chapters"
+      }
+    },
+    {
+      "id": "market-index",
+      "thesis": "Practical contemporary market: fast discovery, category browsing and truthful product details.",
+      "family": "commerce/catalog",
+      "geometry": "modular",
+      "axes": {
+        "information_architecture": "hierarchical product category discovery",
+        "spatial_grammar": "modular tight-but-clear merchandising grid",
+        "typography_voice": "open geometric sans plus readable humanist text",
+        "color_strategy": "neutral surfaces with product-derived accents",
+        "media_grammar": "consistent licensed product-image crops",
+        "density_rhythm": "compact informative index with obvious prices",
+        "interaction_model": "category filters, quantity control and clear cart"
+      },
+      "font_candidates": [
+        "Outfit (display)",
+        "Noto Sans (body)"
+      ],
+      "signature": "Fast market menu, genuine item descriptions and minimal extra ceremony.",
+      "mobile": "Recompose catalog into a product-first list with persistent accessible CTA.",
+      "tradeoff": "Requires verified prices and a real order flow before production.",
+      "structured_signature": {
+        "hero_geometry": "catalog-first",
+        "product_layout": "indexed-grid",
+        "section_flow": "catalog-filter-first",
+        "spatial_family": "commerce",
+        "font_display": "outfit",
+        "font_body": "noto sans",
+        "palette_logic": "photo-led"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Category selector to product index then story",
+        "zones": [
+          {
+            "name": "Category selector",
+            "position": "top compact",
+            "purpose": "Lead visitors into fast product discovery"
+          },
+          {
+            "name": "Product index",
+            "position": "main gridded",
+            "purpose": "Present consistent item labels and prices"
+          },
+          {
+            "name": "Story rail",
+            "position": "narrow secondary",
+            "purpose": "Provide optional supporting brand information"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n| categories    cart          |\n|-----------------------------|\n| product 01  | product 02   |\n| price/CTA   | price/CTA    |\n|-----------------------------|\n| product 03  | product 04   |\n|-----------------------------|\n| optional story information  |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "sans-only-functional",
+        "type_accent": "typographic-numbering",
+        "label_system": "utility-sans",
+        "surface_family": "bright-white",
+        "ink_family": "neutral-black",
+        "accent_treatment": "product-color",
+        "section_rhythm": "modular-dense"
+      }
+    },
+    {
+      "id": "poster-simit",
+      "thesis": "Bold original market-poster identity with a distinct but usable visual silhouette.",
+      "family": "retro-modern/organic craft",
+      "geometry": "axial",
+      "axes": {
+        "information_architecture": "associative food and brand identity exploration",
+        "spatial_grammar": "off-axis poster headline and asymmetric content anchors",
+        "typography_voice": "expressive slab display and sober grotesk body",
+        "color_strategy": "editorial ink and one vivid action accent",
+        "media_grammar": "original hand-drawn product illustrations",
+        "density_rhythm": "strong pauses and short rhythmic poster blocks",
+        "interaction_model": "direct menu action with light predictable feedback"
+      },
+      "font_candidates": [
+        "Zilla Slab (display)",
+        "IBM Plex Sans (body)"
+      ],
+      "signature": "Geometric sesame-like ornament, not copied brand lettering.",
+      "mobile": "Control word wrapping, vertically align poster marks and maintain readable menu.",
+      "tradeoff": "Poster typography needs careful mobile localization and line-break testing.",
+      "structured_signature": {
+        "hero_geometry": "typographic",
+        "product_layout": "editorial-list",
+        "section_flow": "poster-campaign",
+        "spatial_family": "poster",
+        "font_display": "zilla slab",
+        "font_body": "ibm plex sans",
+        "palette_logic": "saturated-contrast"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Display heading to illustration then item list",
+        "zones": [
+          {
+            "name": "Poster headline",
+            "position": "top typographic",
+            "purpose": "Build a unique branded focal point"
+          },
+          {
+            "name": "Featured illustration",
+            "position": "offset middle",
+            "purpose": "Show original graphic without fake photos"
+          },
+          {
+            "name": "Simple item list",
+            "position": "lower continuous",
+            "purpose": "Offer an accessible unboxed menu"
+          }
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|        POSTER TYPE          |\n|      EXPRESSIVE TITLE      |\n|-----------------------------|\n|     SIGNATURE DRAWING      |\n|-----------------------------|\n| 01 title ....... price     |\n| 02 title ....... price     |\n|-----------------------------|\n|       SINGLE CTA           |\n+-----------------------------+"
+      },
+      "visual_dna": {
+        "type_structure": "poster-display",
+        "type_accent": "display-outline",
+        "label_system": "poster-caps",
+        "surface_family": "saturated-solid",
+        "ink_family": "light-on-dark",
+        "accent_treatment": "electric-accent",
+        "section_rhythm": "poster-panels"
+      }
+    }
+  ],
+  "chosen_direction": "market-index",
+  "creative_brief": {
+    "audience": "People looking for simple local breakfast products.",
+    "desired_feeling": "Friendly and easy to use, with a distinct identity.",
+    "anti_reference": "No repeated split hero and rounded product card grid.",
+    "source": "INFERRED",
+    "questions_asked": [],
+    "uncertainties": [
+      "No real user moodboard or site anti-reference was supplied."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "skill": "design-architecture-director-cloud",
+  "version": "1.0.0",
+  "inherited_version": "design-architecture-director@1.4.0",
+  "preserves": "All 27 original source notes, validators, Anti-Clone, Visual DNA, Micro SVG Icon Policy, three-stage Visual QA and example handoffs.",
+  "upstream": [
+    {
+      "name": "frontend-design",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+      "original_synthesis": "FRONTEND_ART_DIRECTION.md",
+      "focus": "Brand-specific aesthetic risk, typography as identity, non-template composition, restrained motion, content as interface.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "theme-factory",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md",
+      "original_synthesis": "THEME_EXPLORATION.md",
+      "focus": "Candidate palette and font theme matrix, variation and comparisons, not preselected colors.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "canvas-design",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md",
+      "original_synthesis": "VISUAL_PHILOSOPHY.md",
+      "focus": "Art-movement thinking: form, negative space, visual hierarchy and materiality before templates.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "algorithmic-art",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/algorithmic-art/SKILL.md",
+      "original_synthesis": "GENERATIVE_GRAPHICS.md",
+      "focus": "Seeded generative graphics, parametric controlled variation and optional original brand motifs.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "web-artifacts-builder",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md",
+      "original_synthesis": "BUILD_STRATEGY.md",
+      "focus": "Choose simple HTML or component stack based on interactivity; deliver a functional artifact.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "webapp-testing",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md",
+      "original_synthesis": "BROWSER_QA.md",
+      "focus": "Inspect runtime DOM, screenshots, console and true user interaction with browser automation.",
+      "full_upstream_text_included": false
+    },
+    {
+      "name": "brand-guidelines",
+      "reference_url": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md",
+      "original_synthesis": "BRAND_SAFETY.md",
+      "focus": "Respect an actual client brand; never force source publisher’s brand identity.",
+      "full_upstream_text_included": false
+    }
+  ],
+  "attribution": "This independently authored synthesis is not affiliated with or approved by Anthropic or OpenAI. Links are research attribution only. No font assets, templates or copyrighted artwork bundled."
+}

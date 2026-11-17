@@ -1,0 +1,1802 @@
+{
+  "version": "2.1",
+  "source_revision": "335bd93566bcdef1473dbdd86a3ab4c045305a64",
+  "generated_at": "2026-11-17T17:52:13.583005+00:00",
+  "scope": "all discovered project entrypoints; chronological recency must be established from real history",
+  "available_count": 17,
+  "entries": [
+    {
+      "project": "acht2800",
+      "source_path": "tasarimlar/acht2800/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/acht2800/index.html",
+          "sha256": "1f1516c3846701f7d5f8e93a03961e8cc89fe4e937abef8eb4f9c688c4cb6c09"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Weniger Welt. Mehr Berg."
+        },
+        {
+          "level": "h2",
+          "text": "Draußen ist die Welt wild. Drinnen wartet ein Platz am Feuer."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Berg. Viele Wege."
+        },
+        {
+          "level": "h2",
+          "text": "Acht mal Ankommen."
+        },
+        {
+          "level": "h2",
+          "text": "Wald. Feuer. Teller."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Platz für dich."
+        },
+        {
+          "level": "h2",
+          "text": "Nicht größer. Näher."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "top",
+          "class": "hero"
+        },
+        {
+          "id": "haus",
+          "class": "intro shell"
+        },
+        {
+          "id": "erlebnisse",
+          "class": "terrain"
+        },
+        {
+          "id": "zimmer",
+          "class": "rooms shell"
+        },
+        {
+          "id": "kueche",
+          "class": "dining"
+        },
+        {
+          "id": "buchen",
+          "class": "book-area"
+        },
+        {
+          "id": null,
+          "class": "story shell"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "47% 53%",
+          ".65fr 1.35fr",
+          "repeat(3,1fr)",
+          "repeat(3,minmax(0,1fr))",
+          "49% 51%",
+          ".75fr 1.25fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--serif)"
+        ],
+        "accent_heading_count": 1,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "blau-stein",
+      "source_path": "tasarimlar/blau-stein/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/blau-stein/index.html",
+          "sha256": "076301d8c3c098095f39087ea627248c789abe8d3f21e294160459cfd90f6060"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Die Kunst der Erde."
+        },
+        {
+          "level": "h2",
+          "text": "Nicht gemacht. Gefunden."
+        },
+        {
+          "level": "h2",
+          "text": "Das Steinarchiv."
+        },
+        {
+          "level": "h2",
+          "text": "Zeit ist unser schönstes Material."
+        },
+        {
+          "level": "h2",
+          "text": "In der Natur gibt es keine Wiederholung."
+        },
+        {
+          "level": "h2",
+          "text": "Ein stiller Schatz. Mitten in Salzburg."
+        },
+        {
+          "level": "h2",
+          "text": "Merkliste."
+        },
+        {
+          "level": "h2",
+          "text": ""
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "top",
+          "class": "hero photo-hero"
+        },
+        {
+          "id": "philosophie",
+          "class": "shell editorial"
+        },
+        {
+          "id": "kollektion",
+          "class": "catalog"
+        },
+        {
+          "id": "atelier",
+          "class": "detail-band"
+        },
+        {
+          "id": null,
+          "class": "shell story"
+        },
+        {
+          "id": "besuch",
+          "class": "visit"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        },
+        {
+          "id": "detailModal",
+          "class": "detail-modal"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "53% 47%",
+          "1fr 1fr",
+          "1fr 1.4fr",
+          "224px minmax(0,1fr)",
+          "repeat(3,minmax(0,1fr))",
+          "minmax(0,1fr) auto",
+          "1fr 1fr",
+          "1fr .95fr",
+          "1.1fr .9fr",
+          "1fr auto",
+          "1fr 1fr",
+          "180px minmax(0,1fr)",
+          "repeat(2,minmax(0,1fr))",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "repeat(2,minmax(0,1fr))",
+          ".95fr 1.05fr",
+          "203px minmax(0,1fr)",
+          "repeat(3,minmax(0,1fr))",
+          "repeat(2,minmax(0,1fr))",
+          "repeat(2,minmax(0,1fr))",
+          "repeat(2,minmax(0,1fr))"
+        ],
+        "font_families": [
+          "var(--sans)",
+          "var(--serif)"
+        ],
+        "accent_heading_count": 0,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "deniz-yildizi",
+      "source_path": "tasarimlar/deniz-yildizi/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/deniz-yildizi/index.html",
+          "sha256": "acdb683bede4a8ec820b98e3eec9aec36c21beba0cd5fbf8c4cc8d5fdecbd390"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Palm Beach'te denize sıfır lezzet."
+        },
+        {
+          "level": "h2",
+          "text": "Denizden gelen, ateşte tamamlanan."
+        },
+        {
+          "level": "h2",
+          "text": "İştah açan iki dünya."
+        },
+        {
+          "level": "h2",
+          "text": "Önce deniz. Sonra her şey."
+        },
+        {
+          "level": "h2",
+          "text": "Kıyıda bir yer. Hafızada bir tat."
+        },
+        {
+          "level": "h2",
+          "text": "Masamız hazır. Manzara deniz."
+        },
+        {
+          "level": "h2",
+          "text": "Noch mehr Meer auf der Karte."
+        },
+        {
+          "level": "h2",
+          "text": "Menüde daha fazla deniz."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "lezzetler",
+          "class": "intro-band"
+        },
+        {
+          "id": "menu",
+          "class": "menu-section"
+        },
+        {
+          "id": "mekan",
+          "class": "place-section"
+        },
+        {
+          "id": "hikaye",
+          "class": "story"
+        },
+        {
+          "id": "rezervasyon",
+          "class": "reserve"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "minmax(0,1.07fr) minmax(375px,.93fr)",
+          "1fr 1fr",
+          "repeat(2,minmax(0,1fr))",
+          "42% 58%",
+          "1.2fr .8fr",
+          "1.15fr .75fr .9fr",
+          ".9fr 1.1fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr 1fr",
+          "repeat(2,minmax(0,1fr))",
+          "1.5fr .6fr .8fr",
+          "40% 60%",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--body)"
+        ],
+        "accent_heading_count": 5,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "eiswerk2800",
+      "source_path": "tasarimlar/eiswerk2800/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/eiswerk2800/index.html",
+          "sha256": "867343553ecd0bf7ae5afce93108cd3aae9e1fe2d4351fddf480d6dff4106ec1"
+        },
+        {
+          "path": "tasarimlar/eiswerk2800/style.css",
+          "sha256": "c603d846de62ced21118d95cdaea281ec376b79cc296e707b7d73aea6d9167be"
+        },
+        {
+          "path": "tasarimlar/eiswerk2800/app.js",
+          "sha256": "928e52259adecdd31783a568b1305e0d9074fe979e7b15378ca5d86ece747c8d"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "DIE WELT BLEIBT UNTEN."
+        },
+        {
+          "level": "h2",
+          "text": "HIER OBEN IST WENIGER MEHR."
+        },
+        {
+          "level": "h2",
+          "text": "ACHT TÜREN. ACHTMAL ANKOMMEN."
+        },
+        {
+          "level": "h2",
+          "text": "RAUS INS ECHTE."
+        },
+        {
+          "level": "h2",
+          "text": "DER WALD KOMMT ZU TISCH."
+        },
+        {
+          "level": "h2",
+          "text": "WANN KOMMST DU HOCH?"
+        },
+        {
+          "level": "h2",
+          "text": "So könnte deine Reise aussehen."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "haus",
+          "class": "story section-pad"
+        },
+        {
+          "id": "zimmer",
+          "class": "rooms section-pad"
+        },
+        {
+          "id": "erleben",
+          "class": "experience section-pad"
+        },
+        {
+          "id": "kueche",
+          "class": "food section-pad"
+        },
+        {
+          "id": null,
+          "class": "quote"
+        },
+        {
+          "id": "reservieren",
+          "class": "reservation section-pad"
+        },
+        {
+          "id": null,
+          "class": "closing"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "52% 48%",
+          "repeat(3,minmax(0,1fr))",
+          "1.2fr .8fr",
+          "1fr 1fr",
+          "50% 50%",
+          "1.3fr .7fr",
+          "repeat(4,1fr)",
+          ".95fr 1.05fr",
+          "1fr auto",
+          "1fr .9fr",
+          "repeat(2,minmax(0,1fr))",
+          "1.3fr .6fr 1fr",
+          "1fr 1fr",
+          "repeat(2,1fr)",
+          ".9fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--display)",
+          "var(--serif)",
+          "var(--mono)"
+        ],
+        "accent_heading_count": 6,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "firn2800",
+      "source_path": "tasarimlar/firn2800/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/firn2800/index.html",
+          "sha256": "a65ac55f81f7ee3dd1696daa79f4f5f9b184124084c6314a5100b434b6ed6a67"
+        },
+        {
+          "path": "tasarimlar/firn2800/style.css",
+          "sha256": "4996387570e752f54849b07eaac1b415516ab753027996f82635a01b8113c848"
+        },
+        {
+          "path": "tasarimlar/firn2800/app.js",
+          "sha256": "d55249851db20dda18ef633eb543f7c0d58fb79ac16c6c73765bb4b8522d49e8"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Weit oben. Ganz bei dir."
+        },
+        {
+          "level": "h2",
+          "text": "Manchmal braucht es nur weniger Welt."
+        },
+        {
+          "level": "h2",
+          "text": "Acht Zimmer. Achtmal Zuhause."
+        },
+        {
+          "level": "h2",
+          "text": "Wild. Und wunderbar."
+        },
+        {
+          "level": "h2",
+          "text": "Immer Saison für Staunen."
+        },
+        {
+          "level": "h2",
+          "text": "Der Berg gibt den Takt vor."
+        },
+        {
+          "level": "h2",
+          "text": "Wann sehen wir uns oben?"
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": null,
+          "class": "stat-band wrap"
+        },
+        {
+          "id": "philosophie",
+          "class": "intro section-pad"
+        },
+        {
+          "id": "zimmer",
+          "class": "rooms section-pad"
+        },
+        {
+          "id": "kueche",
+          "class": "food section-pad"
+        },
+        {
+          "id": "erleben",
+          "class": "experience section-pad"
+        },
+        {
+          "id": null,
+          "class": "quote-section"
+        },
+        {
+          "id": "anreise",
+          "class": "arrival section-pad"
+        },
+        {
+          "id": "buchen",
+          "class": "reserve section-pad"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.5fr 1fr 1fr .85fr 1fr",
+          "repeat(3,1fr) 1.25fr",
+          ".23fr 1fr",
+          "repeat(3,minmax(0,1fr))",
+          ".94fr 1.06fr",
+          "repeat(4,minmax(0,1fr))",
+          "1fr .9fr",
+          ".85fr 1.15fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr .65fr 1fr",
+          "repeat(4,1fr)",
+          "repeat(2,1fr)",
+          "repeat(2,minmax(0,1fr))",
+          "repeat(2,1fr)",
+          "1fr",
+          "1fr",
+          "1fr",
+          "repeat(2,1fr)",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr 1fr"
+        ],
+        "font_families": [
+          "var(--sans)"
+        ],
+        "accent_heading_count": 1,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "golge",
+      "source_path": "tasarimlar/golge/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/golge/index.html",
+          "sha256": "6cb8e6ea00f3ccabe1508c04f6e74d0b8f2a1182b8b386dcd1b6f2bbaaffe08a"
+        },
+        {
+          "path": "tasarimlar/golge/style.css",
+          "sha256": "a8a2ef4192d6ba92da5d081a88c570dd7057f5ae417c722f456e718377b1ef02"
+        },
+        {
+          "path": "tasarimlar/golge/app.js",
+          "sha256": "7d33424d37580a86f5c458049fc6a2b9cd681fa13383cd50e196901d479b9bc5"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Hier darf die Welt leiser werden."
+        },
+        {
+          "level": "h2",
+          "text": "Die Ruhe hat verschiedene Aussichten."
+        },
+        {
+          "level": "h2",
+          "text": "Die Wärme des Abends."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Platz in der Stille."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "courtyard",
+          "class": "courtyard section-shell"
+        },
+        {
+          "id": null,
+          "class": "transition"
+        },
+        {
+          "id": "rooms",
+          "class": "rooms section-shell"
+        },
+        {
+          "id": "table",
+          "class": "table-section"
+        },
+        {
+          "id": null,
+          "class": "fire"
+        },
+        {
+          "id": "night",
+          "class": "night"
+        },
+        {
+          "id": "booking",
+          "class": "booking section-shell"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1fr 1fr .65fr 53px",
+          "24% 42% 1fr",
+          "58% 42%",
+          "53% 1fr",
+          "1fr 53%",
+          "52% 48%",
+          "1fr .83fr",
+          "1fr 1fr",
+          "20% 45% 1fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "1fr 1fr 53px",
+          "1fr 1fr 46px"
+        ],
+        "font_families": [
+          "var(--font)"
+        ],
+        "accent_heading_count": 0,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "hatice-ninenin-mantilari",
+      "source_path": "tasarimlar/hatice-ninenin-mantilari/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/hatice-ninenin-mantilari/index.html",
+          "sha256": "16370dfa561b94f887c00abaa257de8d4ddec71d84a658d140bf0688c64a610e"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Bir tabak mantı, bir ömür hatıra."
+        },
+        {
+          "level": "h2",
+          "text": "Her güzel şey biraz emek ister."
+        },
+        {
+          "level": "h2",
+          "text": "Bugün tencerede ne var?"
+        },
+        {
+          "level": "h2",
+          "text": "Tarifler eskimez. Güzel anılar da."
+        },
+        {
+          "level": "h2",
+          "text": "Yolunuz Cunda'ya düşerse..."
+        },
+        {
+          "level": "h2",
+          "text": "Sofra notum"
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "top",
+          "class": "hero"
+        },
+        {
+          "id": "hikaye",
+          "class": "story"
+        },
+        {
+          "id": "menu",
+          "class": "menu-section"
+        },
+        {
+          "id": "mutfak",
+          "class": "ritual"
+        },
+        {
+          "id": "cunda",
+          "class": "visit"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1fr auto 1fr",
+          "minmax(250px,.8fr) minmax(480px,1.38fr) minmax(175px,.5fr)",
+          ".92fr 1fr",
+          "1.2fr .8fr",
+          "78px minmax(0,1fr) auto",
+          ".78fr 1.22fr",
+          "70px 1fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "1fr auto",
+          ".9fr 1.2fr",
+          "1fr auto",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "60px minmax(0,1fr)"
+        ],
+        "font_families": [
+          "var(--sans)"
+        ],
+        "accent_heading_count": 1,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "kamm2800",
+      "source_path": "tasarimlar/kamm2800/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/kamm2800/index.html",
+          "sha256": "6874012e5a18783a6c4e203677465d50e460eabccec0f1a7dec7338b67af0e8f"
+        },
+        {
+          "path": "tasarimlar/kamm2800/style.css",
+          "sha256": "d6d0226181e7eb0eaeee3ee1dae37dc8ac2fa8333720dbcf3ebaf5a20462d44d"
+        },
+        {
+          "path": "tasarimlar/kamm2800/app.js",
+          "sha256": "0dee04ef59d4057df33eddb57f27c7121c4a80cb4ff4e7a7c3aca60367f8d038"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "HIER OBEN BLEIBT DIE WELT STILL."
+        },
+        {
+          "level": "h2",
+          "text": "Acht Schlüssel. Ein Zuhause über den Wolken."
+        },
+        {
+          "level": "h2",
+          "text": "NUR ACHT. GENAU RICHTIG."
+        },
+        {
+          "level": "h2",
+          "text": "DRAUSSEN IST DAS EIGENTLICHE LEBEN."
+        },
+        {
+          "level": "h2",
+          "text": "WILD. WÄRMEND. EHRLICH."
+        },
+        {
+          "level": "h2",
+          "text": "ACHT ZIMMER. DEINE GESCHICHTE."
+        },
+        {
+          "level": "h2",
+          "text": "DER BERG WARTET NICHT. ER IST EINFACH DA."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": null,
+          "class": "stat-bar"
+        },
+        {
+          "id": "haus",
+          "class": "intro section-pad"
+        },
+        {
+          "id": "zimmer",
+          "class": "rooms section-pad"
+        },
+        {
+          "id": "abenteuer",
+          "class": "outside"
+        },
+        {
+          "id": "kueche",
+          "class": "kitchen"
+        },
+        {
+          "id": "buchung",
+          "class": "booking section-pad"
+        },
+        {
+          "id": null,
+          "class": "closing"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1fr 1fr 1fr 1.5fr",
+          "1.1fr .9fr",
+          "repeat(3,minmax(0,1fr))",
+          "1.3fr .7fr",
+          "repeat(4,minmax(0,1fr))",
+          "46% 54%",
+          "1fr 1fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "repeat(2,1fr)",
+          "repeat(3,1fr)",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [],
+        "accent_heading_count": 0,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "kanat",
+      "source_path": "tasarimlar/kanat/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/kanat/index.html",
+          "sha256": "a1cd57d167840b9fffd19f6364e506ff56bc42f1ebcb433e1078e5211eea21d3"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Hayata biraz kanat kat."
+        },
+        {
+          "level": "h2",
+          "text": "Her tüyde başka bir karakter."
+        },
+        {
+          "level": "h2",
+          "text": "Kanat dışında bir dünya daha."
+        },
+        {
+          "level": "h2",
+          "text": "Küçük ihtiyaçlar. Büyük mutluluklar."
+        },
+        {
+          "level": "h2",
+          "text": "Sevmek, anlamakla başlar."
+        },
+        {
+          "level": "h2",
+          "text": "Taş sokaklar, renkli kanatlar."
+        },
+        {
+          "level": "h2",
+          "text": "Noch mehr Tierwissen."
+        },
+        {
+          "level": "h2",
+          "text": "Daha fazla hayvan bilgisi."
+        },
+        {
+          "level": "h2",
+          "text": "Demo sepetin."
+        },
+        {
+          "level": "h2",
+          "text": "Türü yakından tanı."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "papaganlar",
+          "class": "wrap"
+        },
+        {
+          "id": "dostlar",
+          "class": "wrap categories"
+        },
+        {
+          "id": "magaza",
+          "class": "shop"
+        },
+        {
+          "id": "bakim",
+          "class": "wrap care"
+        },
+        {
+          "id": "kaleici",
+          "class": "place"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.04fr .96fr",
+          "1fr 330px",
+          "repeat(4,minmax(0,1fr))",
+          "1.25fr 1fr 1fr",
+          "1fr 300px",
+          "repeat(3,minmax(0,1fr))",
+          ".9fr 1.1fr",
+          "55px 1fr",
+          "1fr 1fr",
+          "1.2fr 1fr 1fr",
+          "1fr auto",
+          "240px 1fr",
+          "repeat(3,minmax(0,1fr))",
+          "repeat(3,minmax(0,1fr))",
+          "1fr 1fr 1fr",
+          "1fr",
+          "1fr",
+          "repeat(2,minmax(0,1fr))",
+          "repeat(2,minmax(0,1fr))",
+          "repeat(2,minmax(0,1fr))",
+          "1fr",
+          "1fr",
+          "1.4fr 1fr",
+          "35px 1fr",
+          "1fr 1fr",
+          "1fr",
+          "1.2fr 1fr 1fr 1fr",
+          "repeat(2,minmax(0,1fr))"
+        ],
+        "font_families": [
+          "var(--font)",
+          "var(--mono)",
+          "var(--display)"
+        ],
+        "accent_heading_count": 6,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "kirinti",
+      "source_path": "tasarimlar/kirinti/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/kirinti/index.html",
+          "sha256": "8c99cccaa4c3a3c20f8cb2bc4f78bd5f4c57088310b3a1873904c7e78530613f"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "BİR ISIRIK DAHA."
+        },
+        {
+          "level": "h2",
+          "text": "BUGÜN ne yesek?"
+        },
+        {
+          "level": "h2",
+          "text": "BİR GÜN güzel BAŞLAR."
+        },
+        {
+          "level": "h2",
+          "text": "BİR DE çay OLSUN."
+        },
+        {
+          "level": "h2",
+          "text": "Noch ein Frühstück?"
+        },
+        {
+          "level": "h2",
+          "text": "Bir kahvaltı daha?"
+        },
+        {
+          "level": "h2",
+          "text": "SEPETİM (0)"
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "menu",
+          "class": "section"
+        },
+        {
+          "id": "hikaye",
+          "class": "story"
+        },
+        {
+          "id": "kombin",
+          "class": "combo"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.13fr .87fr",
+          "repeat(3,minmax(0,1fr))",
+          "1fr auto",
+          "1fr 1fr",
+          "1fr .9fr",
+          "1fr auto",
+          "1fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--font-text)",
+          "var(--font-display)",
+          "var(--font-serif)"
+        ],
+        "accent_heading_count": 1,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "kivrik",
+      "source_path": "tasarimlar/kivrik/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/kivrik/index.html",
+          "sha256": "94eeae7b661466fae9567ef004e88dcc2e9bb0ac8d5c3d547ce378b77e051039"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "HAYAT ÇITIR güzel."
+        },
+        {
+          "level": "h2",
+          "text": "Az malzeme. Çok mutluluk."
+        },
+        {
+          "level": "h2",
+          "text": "Azıcık nostalji. Bolca bugün."
+        },
+        {
+          "level": "h2",
+          "text": "Simit kann mehr."
+        },
+        {
+          "level": "h2",
+          "text": "Simitin daha fazlası var."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero wrap"
+        },
+        {
+          "id": "sim2-menu",
+          "class": "section wrap"
+        },
+        {
+          "id": "sim2-story",
+          "class": "story wrap"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.04fr .96fr",
+          "repeat(4,minmax(0,1fr))",
+          "1fr .9fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif",
+          "Georgia,\"Times New Roman\",serif",
+          "Georgia,serif"
+        ],
+        "accent_heading_count": 3,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "kose",
+      "source_path": "tasarimlar/kose/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/kose/index.html",
+          "sha256": "1646e0561c1fb0ab9f1b5154eb6ed53f894c7e64b00c23930efee15897b55bc8"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Mahallenin iyi hali ."
+        },
+        {
+          "level": "h2",
+          "text": "Biraz daha yakın. Biraz daha insan."
+        },
+        {
+          "level": "h2",
+          "text": "İyi bir eczane deneyimi nasıl hissettirir?"
+        },
+        {
+          "level": "h2",
+          "text": "Küçük sorular. Net başlangıçlar."
+        },
+        {
+          "level": "h2",
+          "text": "Önce insan. Sonra her şey."
+        },
+        {
+          "level": "h2",
+          "text": "Kısa cevaplar, net sınırlar."
+        },
+        {
+          "level": "h2",
+          "text": "Bir köşe Kadıköy'de."
+        },
+        {
+          "level": "h2",
+          "text": "Weitere Wissensnotizen."
+        },
+        {
+          "level": "h2",
+          "text": "Yeni bilgi notları."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "ust",
+          "class": "hero wrap"
+        },
+        {
+          "id": "yaklasim",
+          "class": "section wrap"
+        },
+        {
+          "id": "bilgi-notlari",
+          "class": "section notes-section"
+        },
+        {
+          "id": null,
+          "class": "manifesto"
+        },
+        {
+          "id": "sorular",
+          "class": "section wrap faq"
+        },
+        {
+          "id": "kadikoy",
+          "class": "location"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "minmax(0,1.38fr) minmax(260px,.62fr)",
+          "125px minmax(0,1fr) 150px 24px",
+          "80px minmax(0,1fr) 180px 32px",
+          "1.1fr .9fr",
+          "240px 1fr",
+          "1fr 1fr",
+          "1fr 2fr",
+          "170px 1fr",
+          "80px 1fr 120px 22px",
+          "1fr",
+          "42px minmax(0,1fr) 20px",
+          "35px minmax(0,1fr) 28px",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--sans)",
+          "var(--serif)"
+        ],
+        "accent_heading_count": 7,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "lebzelter",
+      "source_path": "tasarimlar/lebzelter/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/lebzelter/index.html",
+          "sha256": "5a93d910db06d42fc6b14404a5adb3c77b750fa89d14e5d3b4f67638b64ef0b8"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Seit 1482. Lebendig."
+        },
+        {
+          "level": "h2",
+          "text": "Manche Häuser haben eine Seele."
+        },
+        {
+          "level": "h2",
+          "text": "Nicht nur die Fassade. Jedes Detail."
+        },
+        {
+          "level": "h2",
+          "text": "Erst Honig. Dann Heimat."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Zimmer. Ein Zuhause."
+        },
+        {
+          "level": "h2",
+          "text": "Wo ein Bier zur Geschichte wird."
+        },
+        {
+          "level": "h2",
+          "text": "Der See vor der Tür. Die Berge im Blick."
+        },
+        {
+          "level": "h2",
+          "text": "Ein bisschen Geschichte. Ein gutes Stück Urlaub."
+        },
+        {
+          "level": "h2",
+          "text": "Ein paar Tage in Zell?"
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "type-studio"
+        },
+        {
+          "id": "start",
+          "class": "hero"
+        },
+        {
+          "id": "geschichte",
+          "class": "section"
+        },
+        {
+          "id": null,
+          "class": "details"
+        },
+        {
+          "id": null,
+          "class": "section dark-story"
+        },
+        {
+          "id": "zimmer",
+          "class": "section"
+        },
+        {
+          "id": "genuss",
+          "class": "tavern"
+        },
+        {
+          "id": "region",
+          "class": "section region"
+        },
+        {
+          "id": null,
+          "class": "end-cta"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "minmax(0,.91fr) minmax(0,1.09fr)",
+          "1fr 1fr",
+          "repeat(3,1fr)",
+          "1.06fr .94fr",
+          "92px 1fr",
+          "1.18fr .82fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          ".9fr 1.1fr",
+          "1.4fr 1fr 1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "70px 1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "repeat(3,minmax(0,1fr))",
+          "repeat(9,1fr)",
+          "1fr 1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--sans)",
+          "Georgia,serif",
+          "var(--serif)",
+          "var(--label)"
+        ],
+        "accent_heading_count": 7,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "mil24",
+      "source_path": "tasarimlar/mil24/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/mil24/index.html",
+          "sha256": "90944e12180e5abd33b601f55b41b1b806254fe2bd59996b1e5e6a5e7781073a"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "YOLDA KALMA."
+        },
+        {
+          "level": "h2",
+          "text": "NEYLE YOLDASIN?"
+        },
+        {
+          "level": "h2",
+          "text": "YOLUN HER HALİ."
+        },
+        {
+          "level": "h2",
+          "text": "HER KİLOMETREDE YENİDEN BAŞLAMAK İÇİN."
+        },
+        {
+          "level": "h2",
+          "text": "3 ADIM. TEK HEDEF."
+        },
+        {
+          "level": "h2",
+          "text": "YARDIM BURADAN BAŞLAR."
+        },
+        {
+          "level": "h2",
+          "text": "KISA CEVAPLAR."
+        },
+        {
+          "level": "h2",
+          "text": "Szenarien weiterdenken."
+        },
+        {
+          "level": "h2",
+          "text": "Senaryoları genişlet."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "top",
+          "class": "hero"
+        },
+        {
+          "id": "araclar",
+          "class": "vehicle-chooser"
+        },
+        {
+          "id": "hizmetler",
+          "class": "services"
+        },
+        {
+          "id": null,
+          "class": "image-break"
+        },
+        {
+          "id": "nasil",
+          "class": "process"
+        },
+        {
+          "id": "talep",
+          "class": "request"
+        },
+        {
+          "id": "sorular",
+          "class": "faq"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.06fr .94fr",
+          "repeat(4,1fr)",
+          ".6fr 1fr",
+          "1.15fr 1fr 1fr",
+          "1.4fr .6fr",
+          "repeat(3,1fr)",
+          ".72fr 1fr",
+          "repeat(2,minmax(0,1fr))",
+          ".7fr 1fr",
+          "repeat(2,1fr)",
+          "repeat(2,1fr)",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [
+          "var(--font)"
+        ],
+        "accent_heading_count": 0,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "pof",
+      "source_path": "tasarimlar/pof/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/pof/index.html",
+          "sha256": "4fd6a1d63d3381efe0535f2e9f68d74a1f097ebfe03a05da0a60f5c02a15ecf5"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Güne pof diye başla."
+        },
+        {
+          "level": "h2",
+          "text": "Tepsinin yıldızları."
+        },
+        {
+          "level": "h2",
+          "text": "Hamur işi değil, küçük bir mutluluk."
+        },
+        {
+          "level": "h2",
+          "text": "Die Backstube entdecken"
+        },
+        {
+          "level": "h2",
+          "text": "Fırını keşfet"
+        },
+        {
+          "level": "h2",
+          "text": "Sepetin."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "wrap hero"
+        },
+        {
+          "id": "menu",
+          "class": "wrap menu"
+        },
+        {
+          "id": "hikaye",
+          "class": "story"
+        },
+        {
+          "id": "fures-weiter",
+          "class": "fures-extra"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "1.02fr .98fr",
+          "repeat(4,minmax(0,1fr))",
+          "1fr 1fr",
+          "1fr 1fr",
+          "repeat(2,minmax(0,1fr))"
+        ],
+        "font_families": [
+          "var(--sans)",
+          "var(--serif)"
+        ],
+        "accent_heading_count": 2,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "riedenhaus",
+      "source_path": "tasarimlar/riedenhaus/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/riedenhaus/index.html",
+          "sha256": "73f061b196d6ba4cbacba7ae66b02b542c6057c6afeb0a9bcb248ae31d7770fe"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Wo Wein zu Hause ist."
+        },
+        {
+          "level": "h2",
+          "text": "Es gibt Orte, die man nicht nur besucht. Man bleibt ein bisschen länger."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Glas Steiermark."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Tisch. Viele Geschichten."
+        },
+        {
+          "level": "h2",
+          "text": "Bleib doch über Nacht."
+        },
+        {
+          "level": "h2",
+          "text": "Gute Dinge brauchen Zeit."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Tag am Hof."
+        },
+        {
+          "level": "h2",
+          "text": "Komm auf ein Glas vorbei."
+        },
+        {
+          "level": "h2",
+          "text": "Wir freuen uns."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": "start",
+          "class": "hero"
+        },
+        {
+          "id": null,
+          "class": "intro shell"
+        },
+        {
+          "id": "weine",
+          "class": "wines"
+        },
+        {
+          "id": "weinstube",
+          "class": "double weinstube"
+        },
+        {
+          "id": "gaestehaus",
+          "class": "rooms shell"
+        },
+        {
+          "id": "geschichte",
+          "class": "double story"
+        },
+        {
+          "id": null,
+          "class": "experiences shell"
+        },
+        {
+          "id": null,
+          "class": "end-cta"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "49% 51%",
+          "32% 68%",
+          "1fr 1fr",
+          "repeat(3,minmax(0,1fr))",
+          "50% 50%",
+          "40% 1fr",
+          "1fr 1fr",
+          "48% 52%",
+          "repeat(3,1fr)",
+          "1.5fr 1fr 1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "repeat(2,minmax(0,1fr))",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1.3fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr",
+          "1fr"
+        ],
+        "font_families": [],
+        "accent_heading_count": 4,
+        "mono_label_system": true
+      },
+      "rendered_evidence": []
+    },
+    {
+      "project": "st-hippolyt",
+      "source_path": "tasarimlar/st-hippolyt/index.html",
+      "source_files": [
+        {
+          "path": "tasarimlar/st-hippolyt/index.html",
+          "sha256": "92d076a6147b6bd692e44b8cb94f7dbb6b0adae23ed8b78e3942f5512ae86fe8"
+        },
+        {
+          "path": "tasarimlar/st-hippolyt/style.css",
+          "sha256": "0f30e8288a725a0f7b1022f95e8738257a584462b9e5e5ce9020b6b33722083f"
+        },
+        {
+          "path": "tasarimlar/st-hippolyt/app.js",
+          "sha256": "785b68e3e09bfbb384b0ad9f66d0a38f0e1d94b605391837d06aa12ef6c11ff9"
+        }
+      ],
+      "basis": "SOURCE_OBSERVED_NOT_RENDERED",
+      "heading_structure": [
+        {
+          "level": "h1",
+          "text": "Stein. Zeit. Stille."
+        },
+        {
+          "level": "h2",
+          "text": "Manche Orte erzählen ihre Geschichte nicht laut. Sie bewahren sie."
+        },
+        {
+          "level": "h2",
+          "text": "Jahrhunderte in Stein."
+        },
+        {
+          "level": "h2",
+          "text": "Schau noch einmal hin."
+        },
+        {
+          "level": "h2",
+          "text": "Nicht alles, was bleibt, muss laut sein."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Ort. Viele Blickwinkel."
+        },
+        {
+          "level": "h2",
+          "text": "Ein Ort zum Entdecken."
+        }
+      ],
+      "section_sequence": [
+        {
+          "id": null,
+          "class": "hero"
+        },
+        {
+          "id": "intro",
+          "class": "intro section"
+        },
+        {
+          "id": "geschichte",
+          "class": "history section"
+        },
+        {
+          "id": "details",
+          "class": "details"
+        },
+        {
+          "id": null,
+          "class": "pause"
+        },
+        {
+          "id": "galerie",
+          "class": "gallery-section section"
+        },
+        {
+          "id": "besuch",
+          "class": "visit"
+        },
+        {
+          "id": null,
+          "class": "furesart-language-dock"
+        }
+      ],
+      "descriptors": {
+        "grid_column_declarations": [
+          "51% 49%",
+          "1fr 2fr 1.15fr",
+          "1.5fr .5fr",
+          "34% 1fr 50px",
+          "1.2fr .85fr .95fr",
+          "1.45fr .55fr",
+          "1.3fr .7fr",
+          "1.15fr .85fr",
+          ".8fr 2fr",
+          "repeat(3,minmax(0,1fr))",
+          "1fr 1fr",
+          "1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr 1fr",
+          "1fr",
+          "1fr 1fr",
+          "1fr 35px",
+          "1fr"
+        ],
+        "font_families": [],
+        "accent_heading_count": 0,
+        "mono_label_system": false
+      },
+      "rendered_evidence": []
+    }
+  ],
+  "limitations": [
+    "source descriptors are not computed styles",
+    "no automated beauty or image similarity score",
+    "attach actual full-page screens and review composition before originality approval"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "snapshot_date": "2026-11-17",
+  "seed_count": 104,
+  "source_of_truth": "https://api.fontsource.org/v1/fonts",
+  "optional_google_mirror": "https://github.com/hasinhayder/google-fonts",
+  "google_mirror_reported_count": 1938,
+  "google_mirror_last_updated": "2026-04-10T17:53:56Z",
+  "copyright": "Metadata and independently authored classification only. No typeface binaries.",
+  "category_note": "Official API categories are broad; construction tags apply only to manually reviewed seed examples. No automatic guess is verified.",
+  "groups": {
+    "Tarihî / Gotik": 12,
+    "Editoryal / Kitap": 12,
+    "Slab / Zanaat": 10,
+    "Hümanist / Sıcak": 12,
+    "Geometrik / Modern": 12,
+    "Dar / Endüstriyel": 12,
+    "Deneysel / Ekspresif": 12,
+    "El Yazısı / Organik": 12,
+    "Mono / Bilgi": 10
+  },
+  "construction_tags": [
+    "blackletter",
+    "calligraphic-sign",
+    "condensed-poster",
+    "didone-high-contrast",
+    "expressive-grotesk",
+    "friendly-soft",
+    "geometric-system",
+    "handmade-casual",
+    "heavy-slab",
+    "heritage-inscription",
+    "humanist-reading",
+    "industrial-technical",
+    "monospace-information",
+    "oldstyle-book",
+    "organic-editorial",
+    "slab-craft"
+  ],
+  "language_warning": "latin-ext is only a preliminary filter; DE/TR specimen must render in browser for every chosen style and weight."
+}
