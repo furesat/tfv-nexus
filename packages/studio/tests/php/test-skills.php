@@ -125,7 +125,7 @@ T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Archit
 $source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
 T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
 T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
-T::same( 'tfv-design-architecture-director@1.0.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+T::same( 'tfv-design-architecture-director@1.1.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
 $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
