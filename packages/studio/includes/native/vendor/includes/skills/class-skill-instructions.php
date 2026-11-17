@@ -18,6 +18,15 @@ final class Skill_Instructions {
         }
         $limit  = self::MAX_LENGTH - max( 0, (int) $reserve );
         $skills = $served->skills();
+        // The Studio router must remain discoverable when the 2 KB
+        // instruction limit trims the rest of an alphabetic skill list.
+        foreach ( $skills as $index => $skill ) {
+            if ( 'tfv-studio' === $skill['name'] ) {
+                unset( $skills[ $index ] );
+                array_unshift( $skills, $skill );
+                break;
+            }
+        }
         if ( $can_use_tool ) {
             $how = ' For a multi-step job (reviewing, setting up or restyling the site), first call wp_get_skill with the skill\'s name and follow its steps.';
         } else {

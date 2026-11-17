@@ -41,6 +41,8 @@ scoped tool discovery, central approvals/audit, and independently guarded deploy
 The standalone entrypoint, Composer vendor/Themeisle SDK and uninstall code are not
 bundled or booted. Vendor telemetry is disabled. Remote skill synchronisation is
 disabled. Upstream updates require manual review, adaptation and testing.
+**Studio router instruction-order adaptation:** `includes/native/vendor/includes/skills/class-skill-instructions.php` promotes the bundled `tfv-studio` router in the MCP initialize skill listing, because the upstream 2,000-character instruction budget could otherwise truncate it after alphabetized design skills. No skill is removed, no capability or permission is changed, and users can still request any authorized skill through `wp_get_skill`. This is a TFV-specific change to the pinned GPL derivative.
+
 All original integration implementations remain pinned in the derivative. External
 providers remain optional and require their own credentials; their live correctness
 is not claimed without integration-specific tests.
