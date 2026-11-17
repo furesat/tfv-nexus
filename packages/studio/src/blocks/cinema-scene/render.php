@@ -29,11 +29,16 @@ if ( ! empty( $attributes['imageId'] ) ) {
 	if ( '' === $tfv_alt ) {
 		$tfv_alt = (string) get_post_meta( (int) $attributes['imageId'], '_wp_attachment_image_alt', true );
 	}
-	$tfv_media = wp_get_attachment_image( (int) $attributes['imageId'], 'full', false, array(
+	$tfv_media = wp_get_attachment_image(
+		(int) $attributes['imageId'],
+		'full',
+		false,
+		array(
 			'class'   => 'tfv-cinema-scene__image',
 			'alt'     => $tfv_alt,
 			'loading' => 'lazy',
-		) );
+		)
+	);
 } elseif ( ! empty( $attributes['imageUrl'] ) ) {
 	$tfv_media = '<img class="tfv-cinema-scene__image" src="' . esc_url( $attributes['imageUrl'] ) . '" alt="' . esc_attr( $tfv_alt ) . '" loading="lazy" decoding="async">';
 }
