@@ -97,5 +97,6 @@
     "reviewer_note": "Source plus user screenshots only; useful first-pass review, no release readiness claim.",
     "customer_role_roundtrip": "NOT_RUN",
     "published": false
-  }
+  },
+  "platform": "web"
 }

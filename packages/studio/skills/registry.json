@@ -32,7 +32,8 @@
         "apple-grade-design-intelligence",
         "block-theme-architect",
         "premium-experience-architect",
-        "premium-gutenberg-pattern-designer"
+        "premium-gutenberg-pattern-designer",
+        "visual-qa-director"
       ]
     },
     "convert": {
@@ -52,7 +53,8 @@
         "design-architecture-director",
         "block-theme-architect",
         "premium-gutenberg-pattern-designer",
-        "apple-grade-design-intelligence"
+        "apple-grade-design-intelligence",
+        "visual-qa-director"
       ]
     }
   },
@@ -431,6 +433,49 @@
         "etkileşim mimarı"
       ]
     },
+    "visual-qa-director": {
+      "stage": 5.5,
+      "role": "Staged visual QA after initial design implementation: first-pass creative triage, evidence-led mobile/accessibility/form corrections and strict release readiness verification without publishing authority.",
+      "keywords": [
+        "visual qa",
+        "visual quality",
+        "mobile quality",
+        "mobile bug",
+        "responsive test",
+        "screenshot audit",
+        "safe area",
+        "svg accessibility",
+        "form test",
+        "tasarım kontrol",
+        "tasarim testi",
+        "görsel denetim",
+        "mobil hata",
+        "ilk taslak incele",
+        "kalite kontrolü",
+        "yayın öncesi test",
+        "visual qa director"
+      ],
+      "consumes": [
+        "premium-experience-architect",
+        "premium-gutenberg-pattern-designer",
+        "native-interactive-block-architect",
+        "apple-grade-design-intelligence"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/get-page-outline",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability"
+      ],
+      "aliases": [
+        "visual qa director",
+        "visual quality director",
+        "visual qa",
+        "tasarım kalite kontrol",
+        "görsel kalite denetimi",
+        "mobile qa"
+      ]
+    },
     "customer-editability-auditor": {
       "stage": 6,
       "role": "Checks that the customer can edit everything by hand: audit-editability 100, then a separate customer-role edit, save and reopen test, accessibility and mobile.",
@@ -462,7 +507,8 @@
         "block-theme-architect",
         "premium-experience-architect",
         "premium-gutenberg-pattern-designer",
-        "native-interactive-block-architect"
+        "native-interactive-block-architect",
+        "visual-qa-director"
       ],
       "abilities": [
         "tfv-studio/audit-editability",

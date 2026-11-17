@@ -2,7 +2,7 @@
 name: tfv-design-architecture-director
 description: Design Architecture Director for TFV Nexus. Evaluates all 27 research notes to generate distinct web compositions, type voices, color systems and editable, accessible design plans.
 license: GPL-2.0-or-later
-version: 1.3.0
+version: 1.4.0
 ---
 # TFV Design Architecture Director | 27 Sources, One Design Intelligence
 
@@ -52,6 +52,9 @@ Before composing any hero, CTA, badge, brand detail or interactive control, read
 
 ## ANTI-GENERIC GATE
 Check whether all candidates share: same giant centered headline, split image hero, off-white with orange accents, identical grotesk font, rounded 3-column card grids, repeated pills, generic reveal animation, fabricated testimonials. These may be correct for a particular brief but REQUIRE explanation. A distinctive architecture should still look like its client's business after the logo is hidden.
+
+## v1.4 post-build Visual QA handoff (not a creative constraint)
+The new `visual-qa-director` runs **after the first usable implementation**, not before creative choices. For a one-prompt prototype, use FIRST_PASS to preserve its art direction and return a few practical improvements, marking untested checks NOT_RUN. On iteration test real screenshots and flows; at final release use RELEASE_GATE evidence. The architecture stage does not pre-emptively ban bold typography, unusual layouts or original expressive art.
 
 ## Outputs and limitations
 Submit one valid handoff against HANDOFF.schema.json with all 27 source decisions, three distinct visual routes, selected direction, structural IA and an editable Gutenberg implementation concept. Never treat copied inspiration as ownership or source notes as verified external page content. No extra plugin, permissions, merge, deployment or live site change. Publishing, installation and cutover require separate owner approval, preview, backup and rollback.

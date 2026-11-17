@@ -13,7 +13,8 @@
     "checks",
     "issues",
     "verdict",
-    "verification"
+    "verification",
+    "platform"
   ],
   "properties": {
     "skill": {
@@ -237,6 +238,13 @@
           "const": false
         }
       }
+    },
+    "platform": {
+      "enum": [
+        "web",
+        "wordpress-gutenberg",
+        "concept"
+      ]
     }
   }
 }

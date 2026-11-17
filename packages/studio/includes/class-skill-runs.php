@@ -495,6 +495,89 @@ final class Skill_Runs {
 			}
 		}
 
+
+		// Visual QA is progressive: a strong one-prompt first pass must not
+		// pretend to be fully tested. Only release-gate claims require full proof.
+		if ( 'visual-qa-director' === $skill ) {
+			$required = array( 'responsive', 'mobile_fixed_cta', 'svg_accessibility', 'locale_initialization', 'form_flow', 'typography', 'content_truth', 'editability' );
+			$checks = isset( $data['checks'] ) ? $data['checks'] : array();
+			$names = wp_list_pluck( $checks, 'name' );
+			if ( 8 !== count( $checks ) || count( $names ) !== count( array_unique( $names ) ) || array_diff( $required, $names ) || array_diff( $names, $required ) ) {
+				$errors[] = '$.checks: each of eight QA categories must appear exactly once.';
+			}
+			foreach ( $checks as $i => $check ) {
+				$state = isset( $check['state'] ) ? $check['state'] : '';
+				$basis = isset( $check['basis'] ) ? $check['basis'] : '';
+				if ( 'PASS' === $state && in_array( $basis, array( 'NOT_RUN', 'UX_HYPOTHESIS' ), true ) ) {
+					$errors[] = '$.checks[' . $i . ']: PASS requires inspected evidence, not assumptions.';
+				}
+				if ( 'NOT_RUN' === $state && 'NOT_RUN' !== $basis ) {
+					$errors[] = '$.checks[' . $i . ']: untested check must use NOT_RUN evidence basis.';
+				}
+				if ( 'BROWSER_TESTED' === $basis && ( empty( $check['evidence_ref'] ) || empty( $data['verification']['browser_test_run_id'] ) ) ) {
+					$errors[] = '$.checks[' . $i . ']: browser-tested result needs a real evidence reference and browser run id.';
+				}
+			}
+			$issue_ids = wp_list_pluck( isset( $data['issues'] ) ? $data['issues'] : array(), 'id' );
+			if ( count( $issue_ids ) !== count( array_unique( $issue_ids ) ) ) {
+				$errors[] = '$.issues: issue IDs must be unique.';
+			}
+			$blocking = false;
+			foreach ( isset( $data['issues'] ) ? $data['issues'] : array() as $issue ) {
+				if ( 'OPEN' === $issue['status'] && in_array( $issue['severity'], array( 'P0', 'P1' ), true ) ) {
+					$blocking = true;
+				}
+			}
+			$release = 'RELEASE_GATE' === $data['stage'] || 'READY_FOR_OWNER_APPROVAL' === $data['verdict'];
+			if ( 'FIRST_PASS' === $data['stage'] && ( 'REVIEW_ONLY' !== $data['status'] || ! in_array( $data['verdict'], array( 'PROMISING_FIRST_PASS', 'ITERATE', 'BLOCKED' ), true ) ) ) {
+				$errors[] = '$.stage: first-pass design review must stay REVIEW_ONLY with a non-release verdict.';
+			}
+			if ( $blocking && in_array( $data['verdict'], array( 'PROMISING_FIRST_PASS', 'READY_FOR_OWNER_APPROVAL' ), true ) ) {
+				$errors[] = '$.verdict: unresolved P0/P1 cannot be given a favorable verdict.';
+			}
+			if ( $release ) {
+				if ( 'RELEASE_GATE' !== $data['stage'] || 'EVIDENCE_REVIEWED' !== $data['status'] ) {
+					$errors[] = '$.stage: release review needs RELEASE_GATE stage and EVIDENCE_REVIEWED status.';
+				}
+				if ( empty( $data['verification']['browser_test_run_id'] ) ) {
+					$errors[] = '$.verification.browser_test_run_id: release evidence is required.';
+				}
+				$mobile = false;
+				$desktop = false;
+				foreach ( isset( $data['verification']['screenshots'] ) ? $data['verification']['screenshots'] : array() as $shot ) {
+					if ( ! empty( $shot['ref'] ) && $shot['viewport'] <= 375 ) {
+						$mobile = true;
+					}
+					if ( ! empty( $shot['ref'] ) && $shot['viewport'] >= 1024 ) {
+						$desktop = true;
+					}
+				}
+				if ( ! $mobile || ! $desktop ) {
+					$errors[] = '$.verification.screenshots: measured mobile <=375 and desktop >=1024 evidence is required.';
+				}
+				foreach ( $checks as $i => $check ) {
+					if ( 'PASS' !== $check['state'] || empty( $check['evidence_ref'] ) || 'NOT_RUN' === $check['basis'] || 'UX_HYPOTHESIS' === $check['basis'] ) {
+						$errors[] = '$.checks[' . $i . ']: release requires verified PASS with direct evidence for every category.';
+					}
+				}
+				foreach ( array( 'responsive', 'mobile_fixed_cta', 'form_flow' ) as $must_browser ) {
+					foreach ( $checks as $check ) {
+						if ( $must_browser === $check['name'] && 'BROWSER_TESTED' !== $check['basis'] ) {
+							$errors[] = '$.checks: ' . $must_browser . ' requires an actual browser test at release.';
+						}
+					}
+				}
+				if ( 'wordpress-gutenberg' === $data['platform'] && 'PASS' !== $data['verification']['customer_role_roundtrip'] ) {
+					$errors[] = '$.verification.customer_role_roundtrip: WordPress release needs actual customer-role save/reopen PASS.';
+				}
+				if ( 'READY_FOR_OWNER_APPROVAL' === $data['verdict'] && $blocking ) {
+					$errors[] = '$.issues: unresolved P0/P1 blocks readiness for owner approval.';
+				}
+			}
+			$facts['visual_qa_stage'] = $data['stage'];
+			$facts['visual_qa_open_critical'] = $blocking ? 'YES' : 'NO';
+		}
+
 		// Independently check the design quality handoff. This does not certify visual quality.
 		if ( 'apple-grade-design-intelligence' === $skill ) {
 			$directions = isset( $data['directions'] ) ? wp_list_pluck( $data['directions'], 'id' ) : array();

@@ -10,7 +10,7 @@ namespace TFV\Studio;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The nine agent skills in skills/ guide how an AI agent builds and runs a
+ * The ten agent skills in skills/ guide how an AI agent builds and runs a
  * site with this plugin: art direction, theme system, experience, sections,
  * interactions, editability audit and operations. Each has instructions
  * (SKILL.md), a handoff schema and an example.
