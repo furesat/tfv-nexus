@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/editorial-split",
+  "version": "0.1.0",
+  "title": "Editorial Split Stage",
+  "category": "tfv-studio",
+  "icon": "columns",
+  "description": "Two independently editable Gutenberg content layers in a dramatic responsive split-stage layout.",
+  "keywords": [
+    "asymmetric",
+    "editorial",
+    "split",
+    "split-screen",
+    "stage",
+    "blau stein",
+    "layer"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "ratio": {
+      "type": "string",
+      "default": "55-45",
+      "enum": [
+        "50-50",
+        "55-45",
+        "65-35",
+        "40-60"
+      ]
+    },
+    "gap": {
+      "type": "string",
+      "default": "none",
+      "enum": [
+        "none",
+        "small",
+        "large"
+      ]
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "mobileOrder": {
+      "type": "string",
+      "default": "normal",
+      "enum": [
+        "normal",
+        "reverse"
+      ]
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 560
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "anchor": true,
+    "className": true,
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
