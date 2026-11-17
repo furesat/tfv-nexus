@@ -1,0 +1,61 @@
+name: FuresArt workshop continuity
+
+on:
+  pull_request:
+    paths:
+      - 'packages/studio/design-elements/furesart-map.json'
+      - 'packages/studio/patterns/furesart-library.php'
+      - 'packages/studio/docs/FURESART-WORKSHOP.md'
+      - '.github/workflows/furesart-ledger.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-ledger:
+    name: Ensure reusable design work is resumable
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate design catalog and mandatory living Markdown update
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          root = pathlib.Path("packages/studio")
+          catalog_path = root / "design-elements/furesart-map.json"
+          ledger_path = root / "docs/FURESART-WORKSHOP.md"
+          data = json.loads(catalog_path.read_text(encoding="utf-8"))
+          ledger = ledger_path.read_text(encoding="utf-8")
+          items = data.get("elements", [])
+          sites = data.get("sites", [])
+
+          ids = [element.get("id") for element in items]
+          assert len(ids) == len(set(ids)) and all(ids), "Stable element IDs must be present and unique"
+          slugs = [site.get("slug") for site in sites]
+          assert len(slugs) == len(set(slugs)) and all(slugs), "Source-site slugs must be unique"
+          assert len(sites) >= 20, "Do not drop audited FuresArt source folders"
+          for key in ("## 1. Exact mission", "## 3. Agent restart protocol", "## 6. One-step change record", "**Next exact action"):
+              assert key in ledger, f"Missing continuity requirement: {key}"
+          for item in items:
+              if item.get("source_site") == "golge":
+                  assert item.get("source_ref") and item.get("source_selectors"), "GOLGE elements must carry source evidence"
+                  assert item.get("status") != "implemented", "Source audit is not proof of implementation"
+
+          base = os.environ.get("BASE_SHA", "")
+          if not base:
+              raise SystemExit("Missing PR base commit")
+          paths = subprocess.check_output(["git", "diff", "--name-only", f"{base}...HEAD"], text=True).splitlines()
+          tracked_changes = {
+              "packages/studio/design-elements/furesart-map.json",
+              "packages/studio/patterns/furesart-library.php",
+          }
+          if any(path in tracked_changes for path in paths):
+              if "packages/studio/docs/FURESART-WORKSHOP.md" not in paths:
+                  raise SystemExit("FuresArt catalog/pattern changed without updating the mandatory living workshop Markdown log")
+          print(f"FuresArt continuity OK: {len(sites)} sites, {len(items)} named elements, ledger present and updated when required.")
+          PY

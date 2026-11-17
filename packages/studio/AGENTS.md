@@ -1,6 +1,8 @@
 # Rules for AI agents working on TFV Dynamic Studio
 
 Read this before you change code in this repository or a WordPress site that runs the plugin.
+
+**For the FuresArt design-component project, mandatory continuity:** open `docs/FURESART-WORKSHOP.md` in full, then `design-elements/furesart-map.json`, before touching code. Respect its active source-site, next step and evidence log. Every FuresArt component/registry/pattern change must update that same Markdown file and its machine-readable map where applicable. Do not replace it with a new ad-hoc prompt or a website converter.
 The platform rules (authority, approvals, change records) are in `docs/platform/AGENTS.md` and apply as well.
 
 ## The quality bar: excellent design, editability 100
