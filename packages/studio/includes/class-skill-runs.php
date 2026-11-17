@@ -328,6 +328,53 @@ final class Skill_Runs {
 			}
 		);
 
+		// Independently check the design quality handoff. This does not certify visual quality.
+		if ( 'apple-grade-design-intelligence' === $skill ) {
+			$directions = isset( $data['directions'] ) ? wp_list_pluck( $data['directions'], 'id' ) : array();
+			if ( count( $directions ) !== count( array_unique( $directions ) ) ) {
+				$errors[] = '$.directions: duplicate direction id.';
+			}
+			if ( ! in_array( isset( $data['chosen_direction'] ) ? $data['chosen_direction'] : '', $directions, true ) ) {
+				$errors[] = '$.chosen_direction: must match a proposed direction id.';
+			}
+			$weights = array(
+				'brand_specificity' => 15,
+				'typography_hierarchy' => 15,
+				'composition_rhythm' => 15,
+				'media_authenticity' => 10,
+				'user_journey' => 10,
+				'responsive_finish' => 10,
+				'accessibility_motion' => 15,
+				'content_localization' => 10,
+			);
+			$quality = isset( $data['quality'] ) ? $data['quality'] : array();
+			$seen = array();
+			$sum = 0;
+			foreach ( isset( $quality['dimensions'] ) ? $quality['dimensions'] : array() as $i => $dim ) {
+				$name = isset( $dim['name'] ) ? $dim['name'] : '';
+				if ( ! isset( $weights[ $name ] ) || isset( $seen[ $name ] ) ) {
+					$errors[] = '$.quality.dimensions[' . $i . '].name: unknown or duplicate rubric dimension.';
+					continue;
+				}
+				$seen[ $name ] = true;
+				if ( ! isset( $dim['weight'] ) || (int) $dim['weight'] !== $weights[ $name ] ) {
+					$errors[] = '$.quality.dimensions[' . $i . '].weight: incorrect rubric weight.';
+				}
+				if ( 'MEASURED' === $quality['score_status'] ) {
+					$sum += $weights[ $name ] * (int) $dim['rating'] / 4;
+				}
+			}
+			if ( count( $seen ) !== count( $weights ) ) {
+				$errors[] = '$.quality.dimensions: all eight rubric dimensions are required.';
+			}
+			if ( 'MEASURED' === $quality['score_status'] && isset( $quality['score'] ) && (int) $quality['score'] !== (int) round( $sum ) ) {
+				$errors[] = '$.quality.score: does not match weighted dimension ratings.';
+			}
+			if ( 'PROPOSAL_ONLY' !== $data['status'] && 'MEASURED' !== $quality['score_status'] ) {
+				$errors[] = '$.status: staging/live verification requires a measured quality review.';
+			}
+		}
+
 		if ( 'block-theme-architect' === $skill && isset( $data['design']['proposed_tokens'] ) ) {
 			$tokens = $data['design']['proposed_tokens'];
 			$fonts  = Design_System::fonts();

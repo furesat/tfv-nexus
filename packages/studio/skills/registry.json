@@ -28,6 +28,7 @@
       ],
       "skills": [
         "creative-art-director",
+        "apple-grade-design-intelligence",
         "block-theme-architect",
         "premium-experience-architect",
         "premium-gutenberg-pattern-designer"
@@ -48,7 +49,8 @@
       ],
       "skills": [
         "block-theme-architect",
-        "premium-gutenberg-pattern-designer"
+        "premium-gutenberg-pattern-designer",
+        "apple-grade-design-intelligence"
       ]
     }
   },
@@ -148,6 +150,42 @@
         "art direction skill",
         "sanat yönetmeni",
         "kreatif direktör"
+      ]
+    },
+    "apple-grade-design-intelligence": {
+      "stage": 1.5,
+      "role": "Apple-HIG-inspired independent design craft reviewer. Produces three brand-specific art directions, native-editable token guidance, accessibility and evidence-backed visual QA.",
+      "keywords": [
+        "apple-grade",
+        "apple design",
+        "human interface guidelines",
+        "liquid glass",
+        "design intelligence",
+        "design quality",
+        "visual qa",
+        "design scorecard",
+        "apple seviyesinde",
+        "tasarim kalitesi",
+        "tasarım kalitesi",
+        "görsel kalite",
+        "design audit"
+      ],
+      "consumes": [
+        "creative-art-director"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/list-design-presets",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability",
+        "tfv-studio/get-page-outline"
+      ],
+      "aliases": [
+        "apple design intelligence",
+        "apple-grade design",
+        "design intelligence v2",
+        "apple tasarım skill",
+        "tasarım kalite mimarı"
       ]
     },
     "block-theme-architect": {
