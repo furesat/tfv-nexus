@@ -14,8 +14,7 @@ $checks=array();function ok($condition,$name,$detail=null){global $checks;$check
 wp_set_current_user(1);Engine::schema();
 $grant=array('enabled'=>true,'mode'=>'owner-autopilot','sites'=>'*','denied_tools'=>array(),'denied_categories'=>array(),'operations'=>array('read','write'));
 update_site_option(Policy::OPTION,array(1=>$grant));
-// Removed legacy standalone human-approval classification test.
-// Removed legacy standalone human-approval classification test.
+// The former standalone secondary-approval classification is intentionally removed.
 
 $reg=new TFV_Native_MCP\Tools\Tool_Registry();$reg->auto_discover();Engine::register_tools($reg);(new TFV_Native_MCP\Tools\Dynamic_Tool_Registrar())->register_to($reg);
 $resources=new TFV_Native_MCP\Resources\Resource_Registry();$resources->auto_discover();
