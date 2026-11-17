@@ -47,3 +47,6 @@ Run real WP single and Multisite PHP tests, MCP skills discovery and get-skill p
 - Pairwise directions must differ across at least 3 DNA fields; selected route must not collide with 5 known FuresArt portfolio examples at 75+.
 - Static categorical scores are NOT visual/perceptual or rendered CSS verification.
 - Require real mobile/desktop screenshots and a human critique before any "unique" certification.
+
+## v1.4 companion staged Visual QA Director
+After the first usable creative implementation, Visual QA Director runs FIRST_PASS without blocking promising design for minor P2/P3 suggestions, then ITERATION for evidence-led fixes, then RELEASE_GATE only with actual browser evidence and owner approval handled separately. See visual-qa-director/SKILL.md and its stage-specific negative tests.

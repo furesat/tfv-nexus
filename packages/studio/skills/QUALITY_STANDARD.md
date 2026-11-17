@@ -1,6 +1,6 @@
 # TFV Agent Skills: Quality Standard and Release Gates
 
-**Applies to all 9 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
+**Applies to all 10 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
 
 ## Two independent outputs, never conflated
 
@@ -84,7 +84,7 @@ For every page, section and interaction, agents must provide:
 
 **Cross-agent handoff is blocked** if any component lacks an edit-owner mapping. If a new block is required, hand off an explicit `NEW_BLOCK_PROPOSAL`; never silently fill gaps with arbitrary HTML or a fictitious block name.
 
-## Nine-role review sequence
+## Ten-role review sequence
 
 1. **Creative Art Director:** produce two materially different routes (not two palettes), choose with business rationale, map the chosen direction to source-valid token proposals and authorized media.
 2. **Design Architecture Director:** Evaluate all 27 registered research cards for applicability, select three structurally distinct visual directions with different typography and color logic, document the full source ledger and recommend one original architecture before token design.
@@ -93,8 +93,8 @@ For every page, section and interaction, agents must provide:
 5. **Premium Gutenberg Pattern Designer:** turn the design into an editable block tree, no anonymous opaque markup, list the exact owner/UI for each heading, CTA, media item and responsive decision.
 6. **Native Interactive Block Architect:** use the **target's runtime registry**, including live `tfv/slider`/`tfv/tabs`/`tfv/accordion` where registered. Define keyboard, touch, state, no-JS, pause/motion and fallback; editor tests stay `NOT_RUN` until done.
 7. **Premium Experience Architect:** connect routes, section components, translations, lead/inquiry outcomes and navigation as one user journey; test references and handoff IDs for inconsistencies.
-8. **Customer Editability Auditor:** independently test role, save/reopen, frontend and mobile in staging. Report actual static audit score separately and surface every blocker.
-9. **Full-Capability Operator:** coordinate the approved tasks, exact blog IDs, permissions, change preview, backups/rollback and honest completion state; never self-grant authority.
+8. **Visual QA Director:** First-pass creative triage, then browser evidence and targeted repair, then release-gate checks; never confuse a single-prompt concept with tested production.\n9. **Customer Editability Auditor:** independently test role, save/reopen, frontend and mobile in staging. Report actual static audit score separately and surface every blocker.
+10. **Full-Capability Operator:** coordinate the approved tasks, exact blog IDs, permissions, change preview, backups/rollback and honest completion state; never self-grant authority.
 
 ## Regression checks and failure policy
 

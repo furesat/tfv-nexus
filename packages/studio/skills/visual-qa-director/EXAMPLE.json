@@ -96,7 +96,9 @@
     "screenshots": [],
     "reviewer_note": "Source plus user screenshots only; useful first-pass review, no release readiness claim.",
     "customer_role_roundtrip": "NOT_RUN",
-    "published": false
+    "published": false,
+    "test_run_id": null,
+    "editor_roundtrip_evidence": null
   },
   "platform": "web"
 }

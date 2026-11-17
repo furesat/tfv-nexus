@@ -10,9 +10,9 @@ $runs_before     = get_option( Skill_Runs::OPTION, null );
 delete_site_option( Skills::OPTION );
 $admin = T::admin();
 
-$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
+$ids = array( 'full-capability-operator', 'creative-art-director', 'design-architecture-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'visual-qa-director', 'customer-editability-auditor' );
 $reg = Skills::registry();
-T::same( $ids, array_keys( $reg['skills'] ), 'Nine skills in working order' );
+T::same( $ids, array_keys( $reg['skills'] ), 'Ten skills in working order' );
 foreach ( $reg['skills'] as $id => $skill ) {
 	T::ok( is_readable( $skill['file'] ) && is_readable( $skill['schema'] ) && is_readable( dirname( $skill['file'] ) . '/EXAMPLE.json' ), $id . ': instructions, schema and example ship with the plugin' );
 	T::lacks( 'NOT INTEGRATED', Skills::text( $id ), $id . ': instructions no longer say they are inactive' );
@@ -55,7 +55,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 // Selection.
 wp_set_current_user( $admin );
 $site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
-T::same( $ids, $site['order'], 'A new website uses all nine skills in order' );
+T::same( $ids, $site['order'], 'A new website uses all ten skills in order' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
 T::ok( strlen( wp_json_encode( $site ) ) < 30000, 'Brief mode keeps the selection small (' . strlen( wp_json_encode( $site ) ) . ' bytes)' );
@@ -125,7 +125,7 @@ T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Archit
 $source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
 T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
 T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
-T::same( 'tfv-design-architecture-director@1.3.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+T::same( 'tfv-design-architecture-director@1.4.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
 $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
@@ -227,6 +227,48 @@ T::contains( 'visual DNA repeats', implode( ' ', $arch_dna_result['errors'] ), '
 $arch_v13_run = Skills::select( 'Create an original bakery website' )['run_id'];
 $arch_dna_result = Skill_Runs::submit( $arch_v13_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v13 ), true ) );
 T::ok( $arch_dna_result['accepted'], 'Fresh catalog-first functional style passes both architecture and visual-DNA gates' );
+
+// Visual QA Director v1.4: preserve good first passes, enforce evidence for readiness.
+T::same( 'visual-qa-director', Skills::resolve( 'visual qa director' ), 'Visual QA alias resolves' );
+$qa_schema  = Skills::schema( 'visual-qa-director' );
+$qa_example = json_decode( file_get_contents( Skills::dir() . 'visual-qa-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $qa_example, $qa_schema ), 'Unrevised one-prompt MIL24 first-pass review with P2 notes is valid' );
+T::ok( is_readable( Skills::dir() . 'visual-qa-director/references/QA_PLAYBOOK.md' ), 'Visual QA testing playbook is bundled' );
+$qa_run = Skills::select( 'Review the first-pass visual quality of a new website' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', json_decode( wp_json_encode( $qa_example ), true ) );
+T::ok( $qa_result['accepted'], 'First-pass concept with honest NOT_RUN checks and P2 issues is accepted' );
+$qa_fake_pass = json_decode( wp_json_encode( $qa_example ), true );
+$qa_fake_pass['checks'][0]['state'] = 'PASS';
+$qa_run = Skills::select( 'Review new website visual QA' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_fake_pass );
+T::contains( 'PASS requires inspected evidence', implode( ' ', $qa_result['errors'] ), 'Untested browser check cannot claim PASS' );
+$qa_duplicate = json_decode( wp_json_encode( $qa_example ), true );
+$qa_duplicate['checks'][1]['name'] = $qa_duplicate['checks'][0]['name'];
+$qa_run = Skills::select( 'Review new website visual QA' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_duplicate );
+T::contains( 'each of eight QA categories', implode( ' ', $qa_result['errors'] ), 'No QA category may be skipped or duplicated' );
+$qa_bad_ready = json_decode( wp_json_encode( $qa_example ), true );
+$qa_bad_ready['stage'] = 'RELEASE_GATE';
+$qa_bad_ready['verdict'] = 'READY_FOR_OWNER_APPROVAL';
+$qa_bad_ready['status'] = 'EVIDENCE_REVIEWED';
+$qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_bad_ready );
+T::contains( 'browser_test_run_id', implode( ' ', $qa_result['errors'] ), 'Release approval cannot be claimed with no real browser run' );
+T::contains( 'screenshots', implode( ' ', $qa_result['errors'] ), 'Release approval needs mobile and desktop screenshot references' );
+$qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
+$qa_blocked['stage'] = 'RELEASE_GATE';
+$qa_blocked['verdict'] = 'BLOCKED';
+$qa_run = Skills::select( 'Release-gate review, pending real tests' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_blocked );
+T::ok( $qa_result['accepted'], 'Incomplete release can be reported honestly as BLOCKED, without fake evidence' );
+$qa_critical = json_decode( wp_json_encode( $qa_example ), true );
+$qa_critical['issues'][0]['severity'] = 'P1';
+$qa_run = Skills::select( 'Visual QA of first prototype' )['run_id'];
+$qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_critical );
+T::contains( 'unresolved P0/P1', implode( ' ', $qa_result['errors'] ), 'First pass cannot ignore real critical blockers' );
+$qa_name_required = json_decode( wp_json_encode( $qa_example ) );
+unset( $qa_name_required->checks[0]->name );
+T::ok( (bool) Json_Schema::validate( $qa_name_required, $qa_schema ), 'Every QA check requires an explicit category' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
@@ -339,7 +381,7 @@ if ( is_array( $page ) ) {
 }
 $guide = Studio::run( 'get-ai-guide', array() );
 T::contains( 'select-skills', $guide['start'], 'The AI guide starts with select-skills' );
-T::same( 9, count( $guide['skills'] ), 'The AI guide lists the nine skills' );
+T::same( 10, count( $guide['skills'] ), 'The AI guide lists the ten skills' );
 
 if ( is_multisite() ) {
 	$blog = wpmu_create_blog( get_network()->domain, '/tfv-skills-iso/', 'Skills isolation', $admin );

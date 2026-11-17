@@ -528,7 +528,12 @@ final class Skill_Runs {
 					$blocking = true;
 				}
 			}
-			$release = 'RELEASE_GATE' === $data['stage'] || 'READY_FOR_OWNER_APPROVAL' === $data['verdict'];
+			// A blocked release audit is itself a valid, useful report. Only a
+			// claimed READY verdict must satisfy every proof requirement.
+			$release = 'READY_FOR_OWNER_APPROVAL' === $data['verdict'];
+			if ( 'RELEASE_GATE' === $data['stage'] && ! in_array( $data['verdict'], array( 'BLOCKED', 'ITERATE', 'READY_FOR_OWNER_APPROVAL' ), true ) ) {
+				$errors[] = '$.verdict: release gate must either remain blocked/iterating or present complete evidence for owner approval.';
+			}
 			if ( 'FIRST_PASS' === $data['stage'] && ( 'REVIEW_ONLY' !== $data['status'] || ! in_array( $data['verdict'], array( 'PROMISING_FIRST_PASS', 'ITERATE', 'BLOCKED' ), true ) ) ) {
 				$errors[] = '$.stage: first-pass design review must stay REVIEW_ONLY with a non-release verdict.';
 			}
@@ -567,7 +572,7 @@ final class Skill_Runs {
 						}
 					}
 				}
-				if ( 'wordpress-gutenberg' === $data['platform'] && 'PASS' !== $data['verification']['customer_role_roundtrip'] ) {
+				if ( 'wordpress-gutenberg' === $data['platform'] && ( 'PASS' !== $data['verification']['customer_role_roundtrip'] || empty( $data['verification']['test_run_id'] ) || empty( $data['verification']['editor_roundtrip_evidence'] ) ) ) {
 					$errors[] = '$.verification.customer_role_roundtrip: WordPress release needs actual customer-role save/reopen PASS.';
 				}
 				if ( 'READY_FOR_OWNER_APPROVAL' === $data['verdict'] && $blocking ) {

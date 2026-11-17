@@ -189,7 +189,9 @@
         "screenshots",
         "reviewer_note",
         "customer_role_roundtrip",
-        "published"
+        "published",
+        "test_run_id",
+        "editor_roundtrip_evidence"
       ],
       "properties": {
         "browser_test_run_id": {
@@ -236,6 +238,20 @@
         },
         "published": {
           "const": false
+        },
+        "test_run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5
+        },
+        "editor_roundtrip_evidence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5
         }
       }
     },
