@@ -116,13 +116,26 @@ final class Skill_Runs {
 		}
 		$blocked = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
 		$audit   = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
-		$ready   = '' === $next && ! $blocked;
+		$qa      = isset( $run['handoffs']['visual-qa-director'] ) ? $run['handoffs']['visual-qa-director'] : array();
+		$qa_data = isset( $qa['data'] ) && is_array( $qa['data'] ) ? $qa['data'] : array();
+		$qa_ready = isset( $qa['state'] ) && 'accepted' === $qa['state']
+			&& isset( $qa_data['stage'], $qa_data['status'], $qa_data['verdict'] )
+			&& 'RELEASE_GATE' === $qa_data['stage']
+			&& 'EVIDENCE_REVIEWED' === $qa_data['status']
+			&& 'READY_FOR_OWNER_APPROVAL' === $qa_data['verdict']
+			&& isset( $qa['facts']['visual_qa_open_critical'] )
+			&& 'NO' === $qa['facts']['visual_qa_open_critical'];
+		$roundtrip = isset( $audit['roundtrip'] ) ? $audit['roundtrip'] : 'NOT_RUN';
 		$gates   = array(
 			'all_handoffs_accepted'   => '' === $next,
 			'audit_editability_100'   => isset( $audit['measured_score'] ) ? 100 === (int) $audit['measured_score'] : null,
-			'customer_role_roundtrip' => isset( $audit['roundtrip'] ) ? $audit['roundtrip'] : 'NOT_RUN',
+			'customer_role_roundtrip' => $roundtrip,
+			'visual_qa_release'       => $qa_ready ? 'PASS' : 'NOT_VERIFIED',
 			'design_review'           => 'NOT_MEASURED: the 90/100 design standard is scored by a person on screenshots (skills/QUALITY_STANDARD.md).',
 		);
+		// Accepted planning handoffs or a static 100 score are never release proof.
+		$ready = '' === $next && ! $blocked && true === $gates['audit_editability_100']
+			&& 'PASS' === $roundtrip && $qa_ready;
 		return array(
 			'run_id'  => $run['id'],
 			'task'    => $run['task'],
@@ -131,8 +144,8 @@ final class Skill_Runs {
 			'next'    => $next,
 			'blocked' => $blocked,
 			'gates'   => $gates,
-			'ready'   => $ready && true === $gates['audit_editability_100'],
-			'summary' => $ready ? ( true === $gates['audit_editability_100'] ? 'All handoffs accepted and audit-editability is 100. Customer-role edit test: ' . $gates['customer_role_roundtrip'] . '.' : 'All handoffs accepted; audit-editability is not 100 yet.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
+			'ready'   => $ready,
+			'summary' => $ready ? 'All release gates verified; READY FOR OWNER APPROVAL only, not published.' : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : ( '' !== $next ? 'Next: ' . $next . '.' : 'Not release ready: requires editability 100, customer-role roundtrip PASS, and accepted RELEASE_GATE Visual QA with verified evidence.' ) ),
 		);
 	}
 
@@ -549,11 +562,29 @@ final class Skill_Runs {
 				}
 				$mobile = false;
 				$desktop = false;
-				foreach ( isset( $data['verification']['screenshots'] ) ? $data['verification']['screenshots'] : array() as $shot ) {
-					if ( ! empty( $shot['ref'] ) && $shot['viewport'] <= 375 ) {
+				foreach ( isset( $data['verification']['screenshots'] ) ? $data['verification']['screenshots'] : array() as $i => $shot ) {
+					// Plain paths/URLs are AI-provided text, not inspected screenshot evidence.
+					// Release screenshots must be actual readable images on this WP site.
+					$ref = isset( $shot['ref'] ) ? (string) $shot['ref'] : '';
+					if ( ! preg_match( '/^wp-media:([1-9][0-9]*)$/', $ref, $match ) || get_current_blog_id() !== $site ) {
+						$errors[] = '$.verification.screenshots[' . $i . ']: expected wp-media:<attachment_id> on the run site, not an unverified path or URL.';
+						continue;
+					}
+					$attachment_id = (int) $match[1];
+					$file = get_attached_file( $attachment_id );
+					if ( 'attachment' !== get_post_type( $attachment_id ) || ! wp_attachment_is_image( $attachment_id ) || ! $file || ! is_file( $file ) || ! is_readable( $file ) ) {
+						$errors[] = '$.verification.screenshots[' . $i . ']: attachment image does not exist or is unreadable on this site.';
+						continue;
+					}
+					$size = @getimagesize( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- malformed evidence must fail closed.
+					if ( ! is_array( $size ) || (int) $size[0] !== (int) $shot['viewport'] || (int) $size[1] < 1 ) {
+						$errors[] = '$.verification.screenshots[' . $i . ']: decoded image size does not match the claimed viewport.';
+						continue;
+					}
+					if ( $shot['viewport'] <= 375 ) {
 						$mobile = true;
 					}
-					if ( ! empty( $shot['ref'] ) && $shot['viewport'] >= 1024 ) {
+					if ( $shot['viewport'] >= 1024 ) {
 						$desktop = true;
 					}
 				}
