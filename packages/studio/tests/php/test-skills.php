@@ -171,7 +171,7 @@ T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/BRI
 $portfolio_path = Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json';
 T::ok( is_readable( $portfolio_path ), 'Code-reviewed FuresArt memory bundled' );
 $portfolio_v12 = json_decode( file_get_contents( $portfolio_path ), true );
-T::same( 4, count( $portfolio_v12['entries'] ), 'Exactly four code-reviewed FuresArt examples in baseline' );
+T::same( 5, count( $portfolio_v12['entries'] ), 'Five code-reviewed FuresArt examples in current baseline' );
 T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ), 'Anti-clone signature weights total 100' );
 $arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
 $arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
@@ -296,7 +296,8 @@ T::error( Studio::run( 'get-skill', array( 'skill' => 'nope' ) ), 'get-skill ref
 T::ok( isset( Studio::run( 'get-skill', array( 'skill' => 'customer-editability-auditor', 'part' => 'quality' ) )['quality_standard'] ), 'Shared quality standard available' );
 
 // Handoffs: every example is accepted in a full run.
-$run = $site['run_id'];
+// Start a fresh run: the selection tests above exceed the bounded 20-run history.
+$run = Skills::select( 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' )['run_id'];
 foreach ( $ids as $id ) {
 	$res = Studio::run( 'submit-skill-handoff', array( 'run_id' => $run, 'skill' => $id, 'handoff_json' => file_get_contents( Skills::dir() . $id . '/EXAMPLE.json' ) ) );
 	T::ok( is_array( $res ) && $res['accepted'], $id . ': example handoff accepted' . ( is_array( $res ) && ! $res['accepted'] ? ' (' . implode( '; ', $res['errors'] ) . ')' : '' ) );
