@@ -1,5 +1,5 @@
 {
-  "skill": "tfv-design-architecture-director@1.4.0",
+  "skill": "tfv-design-architecture-director-cloud@1.0.0",
   "status": "PROPOSAL_ONLY",
   "objective": "Plan three original mobile-friendly design architectures for a fictional local bakery brand.",
   "site_id": null,
@@ -423,5 +423,69 @@
     "uncertainties": [
       "No real client moodboard or preferred/avoided website examples were supplied."
     ]
-  }
+  },
+  "cloud_methods": [
+    {
+      "source_id": "frontend-design",
+      "decision": "APPLIED",
+      "rationale": "Subject-grounded copy and type system avoid the standard AI card-and-headline recipe."
+    },
+    {
+      "source_id": "theme-factory",
+      "decision": "APPLIED",
+      "rationale": "Three semantic themes are compared as hypotheses, not inherited fixed palettes."
+    },
+    {
+      "source_id": "canvas-design",
+      "decision": "APPLIED",
+      "rationale": "Named original form and material philosophy drives composition before fonts."
+    },
+    {
+      "source_id": "web-artifacts-builder",
+      "decision": "APPLIED",
+      "rationale": "Working UI states and platform-specific implementation will be validated later."
+    },
+    {
+      "source_id": "algorithmic-art",
+      "decision": "NOT_APPLICABLE",
+      "rationale": "No generative animation is required for the bakery shopping experience."
+    },
+    {
+      "source_id": "brand-guidelines",
+      "decision": "CONSTRAINT",
+      "rationale": "Client identity wins; Anthropic company fonts and colors must not be imported."
+    }
+  ],
+  "visual_philosophy": {
+    "name": "Honest Momentum",
+    "meaning": "An independent bakery presented through reliable everyday shopping rather than decorative slogans.",
+    "form_space": "Product indexing is primary with compact asymmetric spans and calm readable whitespace.",
+    "color_material": "Real bread imagery guides product color, avoiding recycled dark forest and dusty pastels.",
+    "type_rationale": "A readable sans-first typographic system rejects reflexive bold sans plus italic serif interruption.",
+    "focal_point": "Visible product choices and prices become the first fixation, ahead of any oversized hero.",
+    "motion_budget": "Interaction feedback only, no autoplay; reduced-motion support is retained."
+  },
+  "theme_studies": [
+    {
+      "name": "Product-first whites",
+      "color_strategy": "White canvas, near-black readable ink, truthful product-derived highlights.",
+      "typography_structure": "Humanist sans roles and verified numeric prices, without ornamental italic accents.",
+      "reference_theme": "NONE",
+      "decision": "Selected for an honest shopping path and strong foreground hierarchy."
+    },
+    {
+      "name": "Electric dark",
+      "color_strategy": "Deep carbon surfaces with electric blue accent and calibrated light foreground.",
+      "typography_structure": "Compact neo-grotesk display and sober functional body text.",
+      "reference_theme": "tech-innovation",
+      "decision": "Rejected because the technical mood conflicts with bakery warmth."
+    },
+    {
+      "name": "Editorial photo",
+      "color_strategy": "Actual bakery-image-driven neutrals plus restrained high-contrast editorial accent.",
+      "typography_structure": "Serif title hierarchy without split-word italic tricks and readable sans metadata.",
+      "reference_theme": "NONE",
+      "decision": "Keep for a brand story page; not ideal as the primary catalog experience."
+    }
+  ]
 }

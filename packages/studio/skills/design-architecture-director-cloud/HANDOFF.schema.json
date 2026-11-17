@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "TFV Design Architecture Director v1.0.0 source-complete handoff",
+  "title": "TFV Design Architecture Director Cloud v1.0, complete TFV v1.4 and 6 Claude methods",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,11 +14,14 @@
     "selected_direction",
     "implementation",
     "verification",
-    "creative_brief"
+    "creative_brief",
+    "cloud_methods",
+    "visual_philosophy",
+    "theme_studies"
   ],
   "properties": {
     "skill": {
-      "const": "tfv-design-architecture-director@1.4.0"
+      "const": "tfv-design-architecture-director-cloud@1.0.0"
     },
     "status": {
       "const": "PROPOSAL_ONLY"
@@ -650,6 +653,136 @@
           "items": {
             "type": "string",
             "minLength": 5
+          }
+        }
+      }
+    },
+    "cloud_methods": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "decision",
+          "rationale"
+        ],
+        "properties": {
+          "source_id": {
+            "enum": [
+              "frontend-design",
+              "theme-factory",
+              "canvas-design",
+              "web-artifacts-builder",
+              "algorithmic-art",
+              "brand-guidelines"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "APPLIED",
+              "CONSTRAINT",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 15
+          }
+        }
+      }
+    },
+    "visual_philosophy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "meaning",
+        "form_space",
+        "color_material",
+        "type_rationale",
+        "focal_point",
+        "motion_budget"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 65
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 18
+        },
+        "form_space": {
+          "type": "string",
+          "minLength": 20
+        },
+        "color_material": {
+          "type": "string",
+          "minLength": 20
+        },
+        "type_rationale": {
+          "type": "string",
+          "minLength": 20
+        },
+        "focal_point": {
+          "type": "string",
+          "minLength": 20
+        },
+        "motion_budget": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "theme_studies": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "color_strategy",
+          "typography_structure",
+          "reference_theme",
+          "decision"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 4
+          },
+          "color_strategy": {
+            "type": "string",
+            "minLength": 15
+          },
+          "typography_structure": {
+            "type": "string",
+            "minLength": 15
+          },
+          "reference_theme": {
+            "enum": [
+              "NONE",
+              "ocean-depths",
+              "sunset-boulevard",
+              "forest-canopy",
+              "modern-minimalist",
+              "golden-hour",
+              "arctic-frost",
+              "desert-rose",
+              "tech-innovation",
+              "botanical-garden",
+              "midnight-galaxy"
+            ]
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 15
           }
         }
       }

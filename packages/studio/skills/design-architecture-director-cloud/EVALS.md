@@ -50,3 +50,11 @@ Run real WP single and Multisite PHP tests, MCP skills discovery and get-skill p
 
 ## v1.4 companion staged Visual QA Director
 After the first usable creative implementation, Visual QA Director runs FIRST_PASS without blocking promising design for minor P2/P3 suggestions, then ITERATION for evidence-led fixes, then RELEASE_GATE only with actual browser evidence and owner approval handled separately. See visual-qa-director/SKILL.md and its stage-specific negative tests.
+
+## Cloud coverage, inherited gates and semantic difference
+- The complete TFV v1.4 core and all 27 research notes are preserved and readable independently of another Skill.
+- All six Claude methods appear exactly once and carry APPLIED, CONSTRAINT or NOT_APPLICABLE reasoning; fake missing/duplicate IDs are rejected.
+- Three theme studies are required; exact theme names are optional reference hints, never mandatory fonts/colors.
+- Preserve base 27-source completeness, structural diversity, Visual DNA, icon generation, anti-clone and editable WordPress rules.
+- Do not import Anthropic corporate brand styles into a client site by default.
+- Optional p5/generative and React/Tailwind methods cannot override native block editor requirements.
