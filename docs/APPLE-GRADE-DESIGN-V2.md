@@ -1,0 +1,21 @@
+# Apple-grade Design Intelligence v2 integration
+
+Target: TFV Nexus plugin, `packages/studio/`. This is an independently authored skill inspired by publicly documented Apple HIG and W3C accessibility guidance, not an Apple product or endorsement.
+
+## Wiring
+The native `Skills::registry()` reads `skills/apple-grade-design-intelligence/`. The existing site bundle selects it between creative art direction and block theme work (stage 1.5). WordPress's Native MCP Skills Bridge discovers its SKILL.md, while `tfv-studio/get-skill` returns full instructions, handoff schema, example and evaluations. No additional plugin, token scope or privileged abilities.
+
+## Behaviors
+1. Three truly distinct brand-specific creative routes with recorded tradeoffs.
+2. A tokenized, accessible, responsive and native-block-editable plan.
+3. Eight-category 100-point scorecard; score forbidden without measured evidence.
+4. Rejects invalid direction, duplicate/incorrect rubric fields and incorrect weighted results.
+5. A separate WP editability score of 100 and actual customer-role save/reopen remain essential release gates.
+6. No live production publishing, plugin installation, merge or network cutover from skill instructions alone.
+
+## Scope
+This adds a **design decision/quality handoff skill**, not an automated screenshot capture service, new design block engine or official Apple component implementation. Runtime testing requires a real site/browser and client-role permissions.
+
+## Verification and rollback
+Required before release: WordPress single-site and multisite PHP test suite, MCP platform tests, PHPCS, editor validation, WordPress staging select/get/submit-skill smoke test, keyboard/contrast/responsive and customer edit roundtrip. Not yet executed by this PR.
+Rollback: revert this PR before deployment; the other seven skills, native blocks and WordPress sites are otherwise unchanged.

@@ -10,9 +10,9 @@ $runs_before     = get_option( Skill_Runs::OPTION, null );
 delete_site_option( Skills::OPTION );
 $admin = T::admin();
 
-$ids = array( 'full-capability-operator', 'creative-art-director', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
+$ids = array( 'full-capability-operator', 'creative-art-director', 'apple-grade-design-intelligence', 'block-theme-architect', 'premium-experience-architect', 'premium-gutenberg-pattern-designer', 'native-interactive-block-architect', 'customer-editability-auditor' );
 $reg = Skills::registry();
-T::same( $ids, array_keys( $reg['skills'] ), 'Seven skills in working order' );
+T::same( $ids, array_keys( $reg['skills'] ), 'Eight skills in working order' );
 foreach ( $reg['skills'] as $id => $skill ) {
 	T::ok( is_readable( $skill['file'] ) && is_readable( $skill['schema'] ) && is_readable( dirname( $skill['file'] ) . '/EXAMPLE.json' ), $id . ': instructions, schema and example ship with the plugin' );
 	T::lacks( 'NOT INTEGRATED', Skills::text( $id ), $id . ': instructions no longer say they are inactive' );
@@ -55,7 +55,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 // Selection.
 wp_set_current_user( $admin );
 $site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
-T::same( $ids, $site['order'], 'A new website uses all seven skills in order' );
+T::same( $ids, $site['order'], 'A new website uses all eight skills in order' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
 T::ok( strlen( wp_json_encode( $site ) ) < 30000, 'Brief mode keeps the selection small (' . strlen( wp_json_encode( $site ) ) . ' bytes)' );
@@ -81,6 +81,30 @@ foreach ( $reg['skills'] as $s ) {
 }
 T::same( array(), array_diff( $abilities, $allowed ), 'Task text cannot add abilities beyond the registry' );
 T::same( array( 'full-capability-operator', 'customer-editability-auditor' ), $inject['order'], 'Instructions in the task only get the always-on skills' );
+
+// Apple-grade Design Intelligence v2: the proposal can run with no manufactured evidence.
+$apple = Skills::select( 'Make an Apple-grade website for a bakery' );
+T::ok( in_array( 'apple-grade-design-intelligence', $apple['order'], true ), 'Apple-grade is selected for the new site bundle' );
+T::same( 'apple-grade-design-intelligence', Skills::resolve( 'apple design intelligence' ), 'Apple-grade resolves by alias' );
+$apple_schema  = Skills::schema( 'apple-grade-design-intelligence' );
+$apple_example = json_decode( file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $apple_example, $apple_schema ), 'Apple-grade proposal example validates' );
+$apple_false_score = json_decode( wp_json_encode( $apple_example ) );
+$apple_false_score->quality->score_status = 'MEASURED';
+$apple_false_score->quality->score = 98;
+T::ok( (bool) Json_Schema::validate( $apple_false_score, $apple_schema ), 'Apple-grade score claim without evidence rejected' );
+$apple_false_live = json_decode( wp_json_encode( $apple_example ) );
+$apple_false_live->status = 'LIVE_VERIFIED';
+T::ok( (bool) Json_Schema::validate( $apple_false_live, $apple_schema ), 'Apple-grade live claim without evidence rejected' );
+$bad_direction = json_decode( wp_json_encode( $apple_example ), true );
+$bad_direction['chosen_direction'] = 'not-one-of-the-three';
+$apple_wrong = Skill_Runs::submit( $site['run_id'], 'apple-grade-design-intelligence', $bad_direction );
+T::ok( ! $apple_wrong['accepted'], 'Unknown direction is rejected by runtime consistency checks' );
+T::contains( 'chosen_direction', implode( ' ', $apple_wrong['errors'] ), 'Unknown direction emits precise error' );
+$bad_weight = json_decode( wp_json_encode( $apple_example ), true );
+$bad_weight['quality']['dimensions'][0]['weight'] = 1;
+$apple_wrong = Skill_Runs::submit( $site['run_id'], 'apple-grade-design-intelligence', $bad_weight );
+T::contains( 'weight', implode( ' ', $apple_wrong['errors'] ), 'Wrong rubric weights rejected' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
@@ -193,7 +217,7 @@ if ( is_array( $page ) ) {
 }
 $guide = Studio::run( 'get-ai-guide', array() );
 T::contains( 'select-skills', $guide['start'], 'The AI guide starts with select-skills' );
-T::same( 7, count( $guide['skills'] ), 'The AI guide lists the seven skills' );
+T::same( 8, count( $guide['skills'] ), 'The AI guide lists the eight skills' );
 
 if ( is_multisite() ) {
 	$blog = wpmu_create_blog( get_network()->domain, '/tfv-skills-iso/', 'Skills isolation', $admin );

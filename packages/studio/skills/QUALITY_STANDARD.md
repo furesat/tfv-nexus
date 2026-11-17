@@ -1,6 +1,6 @@
 # TFV Agent Skills: Quality Standard and Release Gates
 
-**Applies to all 7 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
+**Applies to all 8 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
 
 ## Two independent outputs, never conflated
 
@@ -78,15 +78,16 @@ For every page, section and interaction, agents must provide:
 
 **Cross-agent handoff is blocked** if any component lacks an edit-owner mapping. If a new block is required, hand off an explicit `NEW_BLOCK_PROPOSAL`; never silently fill gaps with arbitrary HTML or a fictitious block name.
 
-## Seven-role review sequence
+## Eight-role review sequence
 
 1. **Creative Art Director:** produce two materially different routes (not two palettes), choose with business rationale, map the chosen direction to source-valid token proposals and authorized media.
-2. **Block Theme Architect:** map identity to `theme.json` and TFV tokens. Validate real font keys, values, contrast, theme-layer precedence and template-part permissions.
-3. **Premium Gutenberg Pattern Designer:** turn the design into an editable block tree, no anonymous opaque markup, list the exact owner/UI for each heading, CTA, media item and responsive decision.
-4. **Native Interactive Block Architect:** use the **target's runtime registry**, including live `tfv/slider`/`tfv/tabs`/`tfv/accordion` where registered. Define keyboard, touch, state, no-JS, pause/motion and fallback; editor tests stay `NOT_RUN` until done.
-5. **Premium Experience Architect:** connect routes, section components, translations, lead/inquiry outcomes and navigation as one user journey; test references and handoff IDs for inconsistencies.
-6. **Customer Editability Auditor:** independently test role, save/reopen, frontend and mobile in staging. Report actual static audit score separately and surface every blocker.
-7. **Full-Capability Operator:** coordinate the approved tasks, exact blog IDs, permissions, change preview, backups/rollback and honest completion state; never self-grant authority.
+2. **Apple-grade Design Intelligence:** Independently choose among three brand-specific art directions, specify craft and accessible responsive criteria, and hand off an evidence-aware design contract to the theme architect.
+3. **Block Theme Architect:** map identity to `theme.json` and TFV tokens. Validate real font keys, values, contrast, theme-layer precedence and template-part permissions.
+4. **Premium Gutenberg Pattern Designer:** turn the design into an editable block tree, no anonymous opaque markup, list the exact owner/UI for each heading, CTA, media item and responsive decision.
+5. **Native Interactive Block Architect:** use the **target's runtime registry**, including live `tfv/slider`/`tfv/tabs`/`tfv/accordion` where registered. Define keyboard, touch, state, no-JS, pause/motion and fallback; editor tests stay `NOT_RUN` until done.
+6. **Premium Experience Architect:** connect routes, section components, translations, lead/inquiry outcomes and navigation as one user journey; test references and handoff IDs for inconsistencies.
+7. **Customer Editability Auditor:** independently test role, save/reopen, frontend and mobile in staging. Report actual static audit score separately and surface every blocker.
+8. **Full-Capability Operator:** coordinate the approved tasks, exact blog IDs, permissions, change preview, backups/rollback and honest completion state; never self-grant authority.
 
 ## Regression checks and failure policy
 

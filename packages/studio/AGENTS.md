@@ -14,7 +14,7 @@ One standard never excuses the other. Do not trade editability for looks with CS
 
 ### Agent skills
 
-Seven agent skills ship in `skills/` and are loaded by the plugin (`TFV\Studio\Skills`). Start every task with `tfv-studio/select-skills`, follow the skills in the order it returns and submit each handoff with `submit-skill-handoff`. The owner sets always-on and switched-off skills in TFV Studio → AI & MCP; a user can ask for a skill by name. Changing a skill needs a pull request with `tests/php/test-skills.php` passing. A skill never grants permissions.
+Eight agent skills ship in `skills/` and are loaded by the plugin (`TFV\Studio\Skills`). Start every task with `tfv-studio/select-skills`, follow the skills in the order it returns and submit each handoff with `submit-skill-handoff`. The owner sets always-on and switched-off skills in TFV Studio → AI & MCP; a user can ask for a skill by name. Changing a skill needs a pull request with `tests/php/test-skills.php` passing. A skill never grants permissions.
 
 ### For work on WordPress sites
 
