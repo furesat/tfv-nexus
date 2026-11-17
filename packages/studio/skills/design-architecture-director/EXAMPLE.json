@@ -1,5 +1,5 @@
 {
-  "skill": "tfv-design-architecture-director@1.1.0",
+  "skill": "tfv-design-architecture-director@1.2.0",
   "status": "PROPOSAL_ONLY",
   "objective": "Plan three original mobile-friendly design architectures for a fictional local bakery brand.",
   "site_id": null,
@@ -183,7 +183,42 @@
       "palette_rationale": "Warm surfaces evoke craft but contrast and real image tones will govern tokens.",
       "responsive_plan": "Convert double spreads to ordered editorial chapters on narrow viewports.",
       "brand_signature": "Ingredient and bakery process captions become a distinctive story spine.",
-      "tradeoff": "Requires genuine food photography and factual provenance to avoid false claims."
+      "tradeoff": "Requires genuine food photography and factual provenance to avoid false claims.",
+      "signature": {
+        "hero_geometry": "editorial-cover",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "lora",
+        "font_body": "source sans 3",
+        "palette_logic": "warm-material"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Start at an asymmetrically cropped product cover, continue through provenance chapters, then reach the compact selection and honest action.",
+        "zones": [
+          {
+            "name": "Cover image",
+            "position": "top full-width left",
+            "purpose": "Show authentic baker imagery and concise primary action."
+          },
+          {
+            "name": "Headline column",
+            "position": "offset top-right",
+            "purpose": "State the local identity with quiet editorial hierarchy."
+          },
+          {
+            "name": "Ingredient story",
+            "position": "middle continuous",
+            "purpose": "Provide trust through verifiable ingredients and captions."
+          },
+          {
+            "name": "Menu narrative",
+            "position": "lower editorial list",
+            "purpose": "Present the products with readable pricing and descriptions."
+          }
+        ]
+      }
     },
     {
       "id": "market-utility",
@@ -216,7 +251,42 @@
       "palette_rationale": "Keep controls and purchasing prominent; color comes from product photography.",
       "responsive_plan": "Switch to accessible product list/card layout without hiding prices or quantity controls.",
       "brand_signature": "Locally grounded product taxonomy and clear bread-first shopping decisions.",
-      "tradeoff": "Needs clear product metadata and a truthful, functioning checkout to go live."
+      "tradeoff": "Needs clear product metadata and a truthful, functioning checkout to go live.",
+      "signature": {
+        "hero_geometry": "catalog-first",
+        "product_layout": "indexed-grid",
+        "section_flow": "catalog-filter-first",
+        "spatial_family": "commerce",
+        "font_display": "outfit",
+        "font_body": "noto sans",
+        "palette_logic": "photo-led"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Begin with category navigation and real products, compare prices immediately, then explore secondary details only if needed.",
+        "zones": [
+          {
+            "name": "Category selector",
+            "position": "top horizontal",
+            "purpose": "Bring common product categories before the hero marketing text."
+          },
+          {
+            "name": "Product index",
+            "position": "main flexible grid",
+            "purpose": "Allow immediate item discovery with consistent labels and prices."
+          },
+          {
+            "name": "Compact story rail",
+            "position": "right secondary rail",
+            "purpose": "Explain the bakery without competing with ordering actions."
+          },
+          {
+            "name": "Order and details",
+            "position": "lower list region",
+            "purpose": "Keep the checkout and information accessible and predictable."
+          }
+        ]
+      }
     },
     {
       "id": "poster-craft",
@@ -249,7 +319,42 @@
       "palette_rationale": "One striking accent and ink-based surfaces form a recognizable but legible poster system.",
       "responsive_plan": "Stack poster hierarchy with intentional heading breaks and stable semantic order.",
       "brand_signature": "One expressive wordmark and asymmetrical sesame-inspired line art, not Apple lookalike.",
-      "tradeoff": "Expressive headings may be too dense for multilingual mobile layouts."
+      "tradeoff": "Expressive headings may be too dense for multilingual mobile layouts.",
+      "signature": {
+        "hero_geometry": "typographic",
+        "product_layout": "editorial-list",
+        "section_flow": "poster-campaign",
+        "spatial_family": "poster",
+        "font_display": "zilla slab",
+        "font_body": "ibm plex sans",
+        "palette_logic": "saturated-contrast"
+      },
+      "wireframe": {
+        "grayscale_first": true,
+        "reading_path": "Lead with expressive lettering, follow a single highlighted product and short print-style list, and end on a clear ordering action.",
+        "zones": [
+          {
+            "name": "Campaign headline",
+            "position": "top poster grid",
+            "purpose": "Make the letterform itself the visual focal point."
+          },
+          {
+            "name": "Illustrated signature",
+            "position": "middle offset field",
+            "purpose": "Place original product illustration independent of stock food imagery."
+          },
+          {
+            "name": "Small product index",
+            "position": "lower border list",
+            "purpose": "Keep products legible as a simple, unboxed typographic list."
+          },
+          {
+            "name": "Order action",
+            "position": "bottom high-contrast",
+            "purpose": "Offer one obvious action without decorative interaction."
+          }
+        ]
+      }
     }
   ],
   "selected_direction": "market-utility",
@@ -278,5 +383,15 @@
     "customer_role_roundtrip": "NOT_RUN",
     "release_ready": false,
     "evidence": []
+  },
+  "creative_brief": {
+    "audience": "Local bakery customers seeking quick breakfast and a straightforward way to browse.",
+    "desired_feeling": "Welcoming, original, appetizing and easy to scan.",
+    "anti_reference": "Avoid another copy of the standard left-copy/right-image hero with three product cards.",
+    "source": "INFERRED",
+    "questions_asked": [],
+    "uncertainties": [
+      "No real client moodboard or preferred/avoided website examples were supplied."
+    ]
   }
 }

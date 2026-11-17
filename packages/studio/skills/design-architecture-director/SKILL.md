@@ -2,7 +2,7 @@
 name: tfv-design-architecture-director
 description: Design Architecture Director for TFV Nexus. Evaluates all 27 research notes to generate distinct web compositions, type voices, color systems and editable, accessible design plans.
 license: GPL-2.0-or-later
-version: 1.1.0
+version: 1.2.0
 ---
 # TFV Design Architecture Director | 27 Sources, One Design Intelligence
 
@@ -18,6 +18,11 @@ For EACH source submit one coverage entry with ID, decision and concrete reason.
 - SOURCE_LIMITED: original page was not fully accessible, so only repository note and contextual question used.
 
 **Using every source does NOT mean forcing all 27 aesthetic influences into a single website.** It means deliberate, auditable consideration of every source. Sources 10, 11 and 27 were indexed but direct retrieval was restricted; never pretend to have read their full external articles. Sources 24 and 26 share one URL, as do 10 and 27. 27 research cards are 25 distinct upstream URLs.
+
+## Creative Brief → Wireframe → Anti-Clone (v1.2 required)
+Read `references/BRIEF_WIREFRAME_PROTOCOL.md` and `references/PORTFOLIO_MEMORY.json` before choosing any colors or fonts. First gather up to 3 high-value user preferences when helpful: desired brand feeling, one liked visual reference, and one anti-reference. If answers are not provided, proceed with visibly marked INFERRED assumptions. **Never block the user on a form.**
+
+Next create **three grayscale-first composition wireframes** with named semantic zones and separate reading paths. Check their hero geometry, product layout, and section flow by enum, not vague prose. Differing colors do not count as architecture. Choose font candidates only after this structure-first check. Run the weighted portfolio anti-clone comparison against known code-reviewed designs, reject selected near-copies, and surface any untested visual similarity as a limitation. This is a real handoff validator, not a guarantee of visual originality.
 
 ## Design thinking sequence
 1. DISCOVER: identify primary visitor task, target audience, information hierarchy, content truth, language, platform, legal claims, media rights and available assets.

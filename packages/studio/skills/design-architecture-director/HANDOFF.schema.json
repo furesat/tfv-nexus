@@ -13,11 +13,12 @@
     "directions",
     "selected_direction",
     "implementation",
-    "verification"
+    "verification",
+    "creative_brief"
   ],
   "properties": {
     "skill": {
-      "const": "tfv-design-architecture-director@1.1.0"
+      "const": "tfv-design-architecture-director@1.2.0"
     },
     "status": {
       "const": "PROPOSAL_ONLY"
@@ -118,7 +119,9 @@
           "palette_rationale",
           "responsive_plan",
           "brand_signature",
-          "tradeoff"
+          "tradeoff",
+          "wireframe",
+          "signature"
         ],
         "properties": {
           "id": {
@@ -246,6 +249,149 @@
           "tradeoff": {
             "type": "string",
             "minLength": 15
+          },
+          "wireframe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "grayscale_first",
+              "reading_path",
+              "zones"
+            ],
+            "properties": {
+              "grayscale_first": {
+                "const": true
+              },
+              "reading_path": {
+                "type": "string",
+                "minLength": 20
+              },
+              "zones": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 9,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "position",
+                    "purpose"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 4
+                    },
+                    "position": {
+                      "type": "string",
+                      "minLength": 5
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 10
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "signature": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hero_geometry",
+              "product_layout",
+              "section_flow",
+              "spatial_family",
+              "font_display",
+              "font_body",
+              "palette_logic"
+            ],
+            "properties": {
+              "hero_geometry": {
+                "enum": [
+                  "split",
+                  "typographic",
+                  "full-bleed",
+                  "catalog-first",
+                  "editorial-cover",
+                  "asymmetric-collage",
+                  "index-first",
+                  "dashboard",
+                  "immersive",
+                  "illustrated-scene",
+                  "none"
+                ]
+              },
+              "product_layout": {
+                "enum": [
+                  "cards",
+                  "editorial-list",
+                  "comparison-table",
+                  "masonry",
+                  "immersive-story",
+                  "indexed-grid",
+                  "catalog-table",
+                  "single-product",
+                  "none"
+                ]
+              },
+              "section_flow": {
+                "enum": [
+                  "hero-catalog-story",
+                  "catalog-filter-first",
+                  "editorial-chapters",
+                  "visual-journey",
+                  "archive-index",
+                  "tool-first",
+                  "poster-campaign",
+                  "dashboard-workflow",
+                  "gallery-first",
+                  "interactive-story"
+                ]
+              },
+              "spatial_family": {
+                "enum": [
+                  "editorial",
+                  "poster",
+                  "swiss",
+                  "museum",
+                  "commerce",
+                  "cinematic",
+                  "organic",
+                  "brutalist",
+                  "technical",
+                  "experimental",
+                  "architectural"
+                ]
+              },
+              "font_display": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 80
+              },
+              "font_body": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 80
+              },
+              "palette_logic": {
+                "enum": [
+                  "warm-material",
+                  "saturated-contrast",
+                  "deep-organic",
+                  "tonal-monochrome",
+                  "editorial-ink",
+                  "cool-technical",
+                  "complementary",
+                  "pastel-multi",
+                  "photo-led",
+                  "jewel-minimal",
+                  "duotone"
+                ]
+              }
+            }
           }
         }
       }
@@ -347,6 +493,54 @@
         "evidence": {
           "type": "array",
           "maxItems": 0
+        }
+      }
+    },
+    "creative_brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "desired_feeling",
+        "anti_reference",
+        "source",
+        "questions_asked",
+        "uncertainties"
+      ],
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 8
+        },
+        "desired_feeling": {
+          "type": "string",
+          "minLength": 5
+        },
+        "anti_reference": {
+          "type": "string",
+          "minLength": 5
+        },
+        "source": {
+          "enum": [
+            "USER",
+            "MIXED",
+            "INFERRED"
+          ]
+        },
+        "questions_asked": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
         }
       }
     }

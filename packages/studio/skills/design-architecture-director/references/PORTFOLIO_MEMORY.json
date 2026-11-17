@@ -1,0 +1,82 @@
+{
+  "version": "2026-11-17-furesart-code-review-v1",
+  "source": "Read-only HTML/CSS source inspection of furesat/furesart main, 2026-11-17. Visual screenshot / accessibility / image similarity checks NOT_RUN.",
+  "scope": "FuresArt demo portfolio only; these are approximate structural labels, not proven pixel or user-test measurements. New client brands may justifiably share conventional patterns.",
+  "features": {
+    "hero_geometry": {
+      "weight": 25
+    },
+    "product_layout": {
+      "weight": 20
+    },
+    "section_flow": {
+      "weight": 15
+    },
+    "spatial_family": {
+      "weight": 15
+    },
+    "font_display": {
+      "weight": 10
+    },
+    "font_body": {
+      "weight": 10
+    },
+    "palette_logic": {
+      "weight": 5
+    }
+  },
+  "entries": [
+    {
+      "id": "furesart-pof",
+      "path": "tasarimlar/pof/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "fraunces",
+        "font_body": "dm sans",
+        "palette_logic": "warm-material"
+      }
+    },
+    {
+      "id": "furesart-kirinti",
+      "path": "tasarimlar/kirinti/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "poster",
+        "font_display": "archivo black",
+        "font_body": "dm sans",
+        "palette_logic": "saturated-contrast"
+      }
+    },
+    {
+      "id": "furesart-kivrik",
+      "path": "tasarimlar/kivrik/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "system sans",
+        "font_body": "system sans",
+        "palette_logic": "warm-material"
+      }
+    },
+    {
+      "id": "furesart-kanat",
+      "path": "tasarimlar/kanat/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "fraunces",
+        "font_body": "dm sans",
+        "palette_logic": "deep-organic"
+      }
+    }
+  ]
+}

@@ -355,6 +355,70 @@ final class Skill_Runs {
 				$errors[] = '$.selected_direction: must name exactly one of three distinct direction ids.';
 			}
 			$axis_names = array( 'information_architecture', 'spatial_grammar', 'typography_voice', 'color_strategy', 'media_grammar', 'density_rhythm', 'interaction_model' );
+			// Layout-first validation prevents unique prose from disguising a cloned
+			// split hero / card grid. These are structured heuristics, NOT screenshot tests.
+			$structural_keys = array( 'hero_geometry', 'product_layout', 'section_flow' );
+			$signature_keys = array( 'hero_geometry', 'product_layout', 'section_flow', 'spatial_family', 'font_display', 'font_body', 'palette_logic' );
+			foreach ( $directions as $i => $first ) {
+				foreach ( $directions as $j => $second ) {
+					if ( $j <= $i ) {
+						continue;
+					}
+					$structural_delta = 0;
+					$full_delta = 0;
+					foreach ( $signature_keys as $key ) {
+						$a = strtolower( trim( (string) $first['signature'][ $key ] ) );
+						$b = strtolower( trim( (string) $second['signature'][ $key ] ) );
+						if ( $a !== $b ) {
+							++$full_delta;
+							if ( in_array( $key, $structural_keys, true ) ) {
+								++$structural_delta;
+							}
+						}
+					}
+					if ( $structural_delta < 2 || $full_delta < 4 ) {
+						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: signatures are too similar; change at least two structural choices and four signature fields.';
+					}
+				}
+			}
+			$portfolio = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json' );
+			$selected = null;
+			foreach ( $directions as $direction ) {
+				if ( $direction['id'] === $data['selected_direction'] ) {
+					$selected = $direction['signature'];
+					break;
+				}
+			}
+			if ( is_array( $selected ) && is_array( $portfolio ) && isset( $portfolio['entries'], $portfolio['features'] ) ) {
+				$maximum = 0;
+				$matching = '';
+				foreach ( $portfolio['entries'] as $existing ) {
+					$score = 0;
+					foreach ( $portfolio['features'] as $key => $feature ) {
+						if ( isset( $existing['signature'][ $key ], $selected[ $key ] ) && strtolower( trim( (string) $existing['signature'][ $key ] ) ) === strtolower( trim( (string) $selected[ $key ] ) ) ) {
+							$score += (int) $feature['weight'];
+						}
+					}
+					$identical_structure = true;
+					foreach ( $structural_keys as $key ) {
+						if ( $selected[ $key ] !== $existing['signature'][ $key ] ) {
+							$identical_structure = false;
+						}
+					}
+					if ( $score > $maximum ) {
+						$maximum = $score;
+						$matching = $existing['id'];
+					}
+					if ( $score >= 75 || $identical_structure ) {
+						$errors[] = '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+					}
+				}
+				$facts['portfolio_signature_max'] = $maximum;
+				$facts['portfolio_nearest'] = $matching;
+				if ( $maximum >= 60 && $maximum < 75 ) {
+					$warnings[] = 'Selected architecture is similar to ' . $matching . ' (' . $maximum . '/100 approximate declared signature score); consider a stronger change before implementation.';
+				}
+			}
 			foreach ( $directions as $i => $first ) {
 				foreach ( $directions as $j => $second ) {
 					if ( $j <= $i ) {

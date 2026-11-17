@@ -30,3 +30,13 @@ Run real WP single and Multisite PHP tests, MCP skills discovery and get-skill p
 - Reject icon fonts, CSS pseudo-element Unicode arrows and SVG text emojis as evasions.
 - Require a verified registered editable WordPress icon asset/block where applicable. Never silently use Custom HTML.
 - A static glyph scan alone is not full accessibility review.
+
+## v1.2 Anti-Clone regression requirements
+- Three routes with different prose but identical structural enum signatures are REJECTED.
+- Three routes with different colors and fonts but identical hero/product/section-flow structures are REJECTED.
+- A selected direction resembling POF/KIRINTI/KIVRIK/KANAT at 75+ weighted declared signature points is REJECTED and names the matching precedent.
+- Structural identity in hero/product/section-flow is rejected even when fonts and palette differ.
+- A distinct catalog-first/indexed-grid candidate is accepted as a proposal with honest INFERRED brief.
+- Asking 0-3 questions is allowed; missing optional preferences never stall work, but their source is INFERRED.
+- The similarity result reports declared signature matches, NOT a real screenshot, perceptual embedding, or copyright analysis.
+- Unit tests must establish the actual comparison math and fail cases before any deployment.
