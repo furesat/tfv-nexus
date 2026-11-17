@@ -1,0 +1,161 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/stay-estimator",
+  "version": "0.1.0",
+  "title": "Demo Stay Price Estimator",
+  "category": "tfv-studio",
+  "icon": "calculator",
+  "description": "Client-side, non-booking hotel price preview with editable room types, guest limits, date range and extras.",
+  "keywords": [
+    "estimator",
+    "hotel",
+    "price",
+    "room",
+    "stay",
+    "demo",
+    "booking-preview"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Unverbindliche Kostenvorschau",
+      "role": "content"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Ein Beispiel für den Gesamtpreis Ihres Aufenthalts. Kein Buchungssystem.",
+      "role": "content"
+    },
+    "roomOptions": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Avlu",
+          "price": 190,
+          "maxGuests": 2,
+          "note": "28 m²"
+        },
+        {
+          "name": "Sahara",
+          "price": 250,
+          "maxGuests": 3,
+          "note": "38 m²"
+        },
+        {
+          "name": "Horizon",
+          "price": 340,
+          "maxGuests": 4,
+          "note": "52 m²"
+        }
+      ],
+      "role": "content"
+    },
+    "extraOptions": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Frühstück",
+          "price": 18
+        },
+        {
+          "name": "Abendessen",
+          "price": 42
+        }
+      ],
+      "role": "content"
+    },
+    "currency": {
+      "type": "string",
+      "default": "EUR"
+    },
+    "locale": {
+      "type": "string",
+      "default": "de-AT"
+    },
+    "maxNights": {
+      "type": "number",
+      "default": 30
+    },
+    "arrivalLabel": {
+      "type": "string",
+      "default": "Anreise",
+      "role": "content"
+    },
+    "departureLabel": {
+      "type": "string",
+      "default": "Abreise",
+      "role": "content"
+    },
+    "guestsLabel": {
+      "type": "string",
+      "default": "Gäste",
+      "role": "content"
+    },
+    "roomLabel": {
+      "type": "string",
+      "default": "Zimmer wählen",
+      "role": "content"
+    },
+    "extrasLabel": {
+      "type": "string",
+      "default": "Zusatzleistungen pro Person/Nacht",
+      "role": "content"
+    },
+    "totalLabel": {
+      "type": "string",
+      "default": "Beispielgesamtpreis",
+      "role": "content"
+    },
+    "nightsLabel": {
+      "type": "string",
+      "default": "Nächte",
+      "role": "content"
+    },
+    "calculateLabel": {
+      "type": "string",
+      "default": "Preisvorschau berechnen",
+      "role": "content"
+    },
+    "invalidLabel": {
+      "type": "string",
+      "default": "Bitte gültige Reisedaten wählen.",
+      "role": "content"
+    },
+    "capacityLabel": {
+      "type": "string",
+      "default": "Für diese Gästezahl ist keine Zimmerkategorie geeignet.",
+      "role": "content"
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "Unverbindliche Design-Demo. Keine Reservierung, keine Verfügbarkeitsprüfung, keine Zahlung, keine Datenübertragung. Beispielpreise ohne Steuern.",
+      "role": "content"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
