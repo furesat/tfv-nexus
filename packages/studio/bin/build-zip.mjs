@@ -22,6 +22,7 @@ const include = [
 	'LICENSE',
 	'includes',
 	'patterns',
+	'design-elements',
 	'skills',
 	'mcp-skills',
 	'THIRD-PARTY-NOTICES.md',

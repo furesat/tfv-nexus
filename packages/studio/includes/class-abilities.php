@@ -126,6 +126,18 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'get-design-elements'           => array(
+				'label'       => 'Discover FuresArt design elements',
+				'description' => 'Discover named native Gutenberg design blocks with source CSS selectors, JS behaviors and editor control mappings. Use these reusable elements in NEW designs; never paste the original page code into WordPress.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'id'          => self::str( 'Optional stable element ID, e.g. tfv.feeling-explorer.v1.' ),
+					'kind'        => self::str( 'Optional element type: block, mapping or pattern.' ),
+					'source_site' => self::str( 'Optional source folder slug, e.g. cct-erinnerung.' ),
+				),
+				'callback'    => 'design_elements',
+			),
 			'get-ai-guide'                  => array(
 				'label'       => 'Get the AI guide',
 				'description' => 'START HERE. How to work with this plugin: all tools, how network writes work, the rules that keep the site editable by the customer, step-by-step workflows, MCP limits and error handling. Optional topic: goal, tools, rules, workflows, network, limits, errors.',
@@ -989,6 +1001,16 @@ final class Abilities {
 				return $result;
 			}
 		);
+	}
+
+	/**
+	 * Discover native design elements with stable references to source CSS/JS.
+	 *
+	 * @param array $input Optional design element catalog filters.
+	 * @return array|\WP_Error
+	 */
+	private static function design_elements( $input ) {
+		return Design_Elements::discover( $input );
 	}
 
 	/* ------------------------------------------------------------------ Read */

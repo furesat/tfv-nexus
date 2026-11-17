@@ -48,6 +48,8 @@ final class Patterns {
 			'tfv-contact'      => __( 'TFV · Contact', 'tfv-dynamic-studio' ),
 			'tfv-cta'          => __( 'TFV · Call to action', 'tfv-dynamic-studio' ),
 			'tfv-footer'       => __( 'TFV · Footer', 'tfv-dynamic-studio' ),
+			'tfv-motion'       => __( 'TFV · Motion & rhythm', 'tfv-dynamic-studio' ),
+			'tfv-editorial'    => __( 'TFV · Editorial compositions', 'tfv-dynamic-studio' ),
 		);
 	}
 
