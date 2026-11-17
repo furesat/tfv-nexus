@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TFV Design Architecture Director v1.0.0 source-complete handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "status",
+    "objective",
+    "site_id",
+    "information_architecture",
+    "source_coverage",
+    "directions",
+    "selected_direction",
+    "implementation",
+    "verification"
+  ],
+  "properties": {
+    "skill": {
+      "const": "tfv-design-architecture-director@1.0.0"
+    },
+    "status": {
+      "const": "PROPOSAL_ONLY"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 15
+    },
+    "site_id": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "information_architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "primary_user_task",
+        "content_priority",
+        "navigation_strategy"
+      ],
+      "properties": {
+        "model": {
+          "enum": [
+            "hierarchical",
+            "sequential",
+            "associative",
+            "dynamic"
+          ]
+        },
+        "primary_user_task": {
+          "type": "string",
+          "minLength": 10
+        },
+        "content_priority": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 3
+          }
+        },
+        "navigation_strategy": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    },
+    "source_coverage": {
+      "type": "array",
+      "minItems": 27,
+      "maxItems": 27,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "decision",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AGDI-SRC-(0[1-9]|1[0-9]|2[0-7])$"
+          },
+          "decision": {
+            "enum": [
+              "APPLIED",
+              "CONSTRAINT",
+              "NOT_APPLICABLE",
+              "SOURCE_LIMITED"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 15
+          }
+        }
+      }
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "visual_thesis",
+          "family",
+          "composition_system",
+          "axes",
+          "type_candidates",
+          "palette_rationale",
+          "responsive_plan",
+          "brand_signature",
+          "tradeoff"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "minLength": 3
+          },
+          "visual_thesis": {
+            "type": "string",
+            "minLength": 20
+          },
+          "family": {
+            "type": "string",
+            "minLength": 5
+          },
+          "composition_system": {
+            "enum": [
+              "axial",
+              "radial",
+              "dilatational",
+              "random",
+              "grid",
+              "modular",
+              "transitional",
+              "bilateral"
+            ]
+          },
+          "axes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "information_architecture",
+              "spatial_grammar",
+              "typography_voice",
+              "color_strategy",
+              "media_grammar",
+              "density_rhythm",
+              "interaction_model"
+            ],
+            "properties": {
+              "information_architecture": {
+                "type": "string",
+                "minLength": 4
+              },
+              "spatial_grammar": {
+                "type": "string",
+                "minLength": 4
+              },
+              "typography_voice": {
+                "type": "string",
+                "minLength": 4
+              },
+              "color_strategy": {
+                "type": "string",
+                "minLength": 4
+              },
+              "media_grammar": {
+                "type": "string",
+                "minLength": 4
+              },
+              "density_rhythm": {
+                "type": "string",
+                "minLength": 4
+              },
+              "interaction_model": {
+                "type": "string",
+                "minLength": 4
+              }
+            }
+          },
+          "type_candidates": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "voice",
+                "font_candidate",
+                "availability"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "display",
+                    "body",
+                    "utility"
+                  ]
+                },
+                "voice": {
+                  "type": "string",
+                  "minLength": 4
+                },
+                "font_candidate": {
+                  "type": "string",
+                  "minLength": 3
+                },
+                "availability": {
+                  "enum": [
+                    "UNVERIFIED",
+                    "VERIFIED"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 5
+                }
+              }
+            }
+          },
+          "palette_rationale": {
+            "type": "string",
+            "minLength": 15
+          },
+          "responsive_plan": {
+            "type": "string",
+            "minLength": 15
+          },
+          "brand_signature": {
+            "type": "string",
+            "minLength": 15
+          },
+          "tradeoff": {
+            "type": "string",
+            "minLength": 15
+          }
+        }
+      }
+    },
+    "selected_direction": {
+      "type": "string",
+      "minLength": 3
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "native_block_strategy",
+        "editable_fields",
+        "token_strategy",
+        "accessibility_plan",
+        "media_provenance"
+      ],
+      "properties": {
+        "native_block_strategy": {
+          "type": "string",
+          "minLength": 15
+        },
+        "editable_fields": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 4
+          }
+        },
+        "token_strategy": {
+          "type": "string",
+          "minLength": 15
+        },
+        "accessibility_plan": {
+          "type": "string",
+          "minLength": 15
+        },
+        "media_provenance": {
+          "type": "string",
+          "minLength": 15
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_quality",
+        "responsive_review",
+        "customer_role_roundtrip",
+        "release_ready",
+        "evidence"
+      ],
+      "properties": {
+        "design_quality": {
+          "const": "NOT_RUN"
+        },
+        "responsive_review": {
+          "enum": [
+            "NOT_RUN",
+            "OBSERVED"
+          ]
+        },
+        "customer_role_roundtrip": {
+          "const": "NOT_RUN"
+        },
+        "release_ready": {
+          "const": false
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    }
+  }
+}
