@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tfv_a = wp_parse_args(
+$tfv_a           = wp_parse_args(
 	$attributes,
 	array(
 		'imageId'        => 0,
