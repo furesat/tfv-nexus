@@ -176,6 +176,9 @@ T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ),
 $arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
 $arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
 T::ok( (bool) Json_Schema::validate( $arch_brief_too_long, Skills::schema( 'design-architecture-director' ) ), 'Creative brief allows no more than three questions' );
+$arch_no_thumbnail = json_decode( wp_json_encode( $arch_v12 ) );
+unset( $arch_no_thumbnail->directions[0]->wireframe->ascii_thumbnail );
+T::ok( (bool) Json_Schema::validate( $arch_no_thumbnail, Skills::schema( 'design-architecture-director' ) ), 'Actual grayscale sketch must be supplied, not just a textual layout claim' );
 $arch_missing_wireframe = json_decode( wp_json_encode( $arch_v12 ) );
 unset( $arch_missing_wireframe->directions[0]->wireframe );
 T::ok( (bool) Json_Schema::validate( $arch_missing_wireframe, Skills::schema( 'design-architecture-director' ) ), 'Each direction requires a grayscale-first wireframe' );

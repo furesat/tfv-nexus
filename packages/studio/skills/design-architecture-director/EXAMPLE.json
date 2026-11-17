@@ -217,7 +217,8 @@
             "position": "lower editorial list",
             "purpose": "Present the products with readable pricing and descriptions."
           }
-        ]
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|       FOOD PHOTO COVER      |\n|-----------------------------|\n| short title | story caption |\n|             | craft details |\n|-----------------------------|\n| item / price / description  |\n| item / price / description  |\n+-----------------------------+"
       }
     },
     {
@@ -285,7 +286,8 @@
             "position": "lower list region",
             "purpose": "Keep the checkout and information accessible and predictable."
           }
-        ]
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n| categories | cart | help    |\n|-----------------------------|\n| product 01 | product 02    |\n| price +   | price +       |\n|-----------------------------|\n| product 03 | product 04    |\n|-----------------------------|\n| story / optional info rail  |\n+-----------------------------+"
       }
     },
     {
@@ -353,7 +355,8 @@
             "position": "bottom high-contrast",
             "purpose": "Offer one obvious action without decorative interaction."
           }
-        ]
+        ],
+        "ascii_thumbnail": "+-----------------------------+\n|      POSTER HEADLINE        |\n|       BIG TYPE ONLY        |\n|-----------------------------|\n|     ASYMMETRIC DRAWING     |\n|-----------------------------|\n| 01 / title ........ price  |\n| 02 / title ........ price  |\n|-----------------------------|\n|      ORDER ACTION          |\n+-----------------------------+"
       }
     }
   ],

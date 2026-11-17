@@ -37,3 +37,6 @@ Explore unfamiliar type *families* using real type construction, not recycled DM
 
 ## Step 6: Critique, then make
 Only after three grayscale wireframes pass structured diversity and the selected direction clears memory checks should the agent decide type, color, media grammar and build the site. Real screenshots, keyboard and a11y verification stay NOT_RUN until executed. This system does not certify originality or visual quality automatically.
+
+## Mandatory tangible sketch
+Every wireframe handoff contains an ASCII `ascii_thumbnail` with at least 60 characters showing major spatial blocks and reading order, independent of colors and fonts. This is a useful grayscale proxy, NOT a substitute for real mobile/desktop screenshots after implementation.

@@ -256,7 +256,8 @@
             "required": [
               "grayscale_first",
               "reading_path",
-              "zones"
+              "zones",
+              "ascii_thumbnail"
             ],
             "properties": {
               "grayscale_first": {
@@ -293,6 +294,11 @@
                     }
                   }
                 }
+              },
+              "ascii_thumbnail": {
+                "type": "string",
+                "minLength": 60,
+                "maxLength": 800
               }
             }
           },
