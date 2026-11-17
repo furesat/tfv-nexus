@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02 in WP, then implement G07 demonstration stay estimator (not booking). **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02 in WP, then implement G07 demonstration stay estimator (not booking). **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -61,24 +61,50 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 | CCT Erinnerung `cct-erinnerung` | MAPPED / native blocks implemented, visual QA open | Feeling Explorer vs original side-by-side |
 | CCT Art of Driving `cct-art-of-driving` | PARTIALLY MAPPED | Kinetic rhythm / experience switcher / tour data |
 | BLAU STEIN `blau-stein` | PARTIALLY MAPPED | Editorial specimen, product filtering |
-| ACHT 2800 `acht2800` | INVENTORIED | Audit after GÖLGE |
-| Deniz Yıldızı `deniz-yildizi` | INVENTORIED | Audit |
-| EISWERK 2800 `eiswerk2800` | INVENTORIED | Audit |
-| FIRN 2800 `firn2800` | INVENTORIED | Audit |
-| Hatice Ninenin Mantıları `hatice-ninenin-mantilari` | INVENTORIED | Audit |
-| KAMM 2800 `kamm2800` | INVENTORIED | Audit |
-| KANAT `kanat` | INVENTORIED | Audit |
-| Kırıntı `kirinti` | INVENTORIED | Audit |
-| Kıvrık `kivrik` | INVENTORIED | Audit |
-| Köşe `kose` | INVENTORIED | Audit |
-| Lebzelter `lebzelter` | INVENTORIED | Audit |
-| MIL24 `mil24` | INVENTORIED | Audit |
-| POF `pof` | INVENTORIED | Audit |
-| QUARTA `quarta` | INVENTORIED | Audit |
-| Riedenhaus `riedenhaus` | INVENTORIED | Audit |
-| St. Hippolyt `st-hippolyt` | INVENTORIED | Audit |
+| ACHT 2800 `acht2800` | SOURCE RECONNAISSANCE | Audit after GÖLGE |
+| Deniz Yıldızı `deniz-yildizi` | SOURCE RECONNAISSANCE | Audit |
+| EISWERK 2800 `eiswerk2800` | SOURCE RECONNAISSANCE | Audit |
+| FIRN 2800 `firn2800` | SOURCE RECONNAISSANCE | Audit |
+| Hatice Ninenin Mantıları `hatice-ninenin-mantilari` | SOURCE RECONNAISSANCE | Audit |
+| KAMM 2800 `kamm2800` | SOURCE RECONNAISSANCE | Audit |
+| KANAT `kanat` | SOURCE RECONNAISSANCE | Audit |
+| Kırıntı `kirinti` | SOURCE RECONNAISSANCE | Audit |
+| Kıvrık `kivrik` | SOURCE RECONNAISSANCE | Audit |
+| Köşe `kose` | SOURCE RECONNAISSANCE | Audit |
+| Lebzelter `lebzelter` | SOURCE RECONNAISSANCE | Audit |
+| MIL24 `mil24` | SOURCE RECONNAISSANCE | Audit |
+| POF `pof` | SOURCE RECONNAISSANCE | Audit |
+| QUARTA `quarta` | SOURCE RECONNAISSANCE | Audit |
+| Riedenhaus `riedenhaus` | SOURCE RECONNAISSANCE | Audit |
+| St. Hippolyt `st-hippolyt` | SOURCE RECONNAISSANCE | Audit |
 
-Finish one site's source audit and deliver its reusable components in traceable slices before switching the active site. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
+Source discovery of other sites is now recorded in the machine-readable catalog, but **native implementation continues one capability at a time**, beginning with GÖLGE. Every remaining site still requires real editor, CSS, interaction and screenshot QA before claiming conversion. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
+
+## 4A. Cross-site source reconnaissance (not implementation)
+
+FuresArt source pinned to `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` was inspected for all 20 site folders. In this pass 17 previously less-documented designs gained two source-selector-grounded machine-readable candidates each (**34 new catalog mappings**). The two CCT designs already have native mappings, and GÖLGE has its eight detailed work items. **Candidate status does not mean native code exists.** Original designs are fictional concept studies unless verified otherwise, and photo/illustration licensing is never transferred by this audit.
+
+| Site | Emotional/structural identity | Two strongest reusable element candidates |
+|---|---|---|
+| `acht2800` | Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel | `alpine-altitude-stage`, `seasonal-stay-controls` |
+| `blau-stein` | Museum photography, mineral taxonomy, indexed accession system and careful photo credit provenance | `specimen-cabinet`, `specimen-dialog` |
+| `deniz-yildizi` | Open-coast restaurant story, illustrated wave rhythm, light aqua and food red | `coastal-menu`, `terrace-story` |
+| `eiswerk2800` | Ice and altitude, winter hospitality and experiential room/meal choices | `winter-activities`, `winter-rate-preview` |
+| `firn2800` | Architectural quiet, mountain data labels and modular lodging estimator | `mountain-statband`, `mountain-quote` |
+| `hatice-ninenin-mantilari` | Hand-drawn mantı still life, familial prose, editorial dishes and illustrative demo order | `illustrated-family-table`, `family-menu-selection` |
+| `kamm2800` | Topographic field-guide, altitude measurements and expedition typography | `topographic-field-notes`, `villa-quote` |
+| `kanat` | Bird-shop categories and care information with an accessible filter and cart demo | `bird-collection`, `bird-cart` |
+| `kirinti` | Bakery pieces, hearty combo sections and local demonstration basket | `crumb-bakery-story`, `crumb-cart` |
+| `kivrik` | Simit illustration, tightly focused product story and demo product selection | `simit-illustration`, `simit-selection` |
+| `kose` | A pharmacy-themed editorial concept: restrained typographic manifesto, notes, searchable questions | `pharmacy-manifesto`, `pharmacy-faq` |
+| `lebzelter` | Traditional facade, brewery/tavern and deliberately different type direction routes | `heritage-type-route`, `tavern-stay` |
+| `mil24` | Roadside assistance as industrial operations board rather than luxury template | `vehicle-picker`, `assistance-request` |
+| `pof` | Art-directed poğaça illustrations, kitchen story and reversible menu demo basket | `pastry-gallery`, `pastry-cart` |
+| `quarta` | Viennese nocturne, classical dining theatre and fine typographic hierarchy | `vienna-nocturne`, `viennese-menu` |
+| `riedenhaus` | Vineyard editorial, tasting narrative and six-room guesthouse | `vineyard-bottle-story`, `weinstube-guesthouse` |
+| `st-hippolyt` | Monumental stone architecture, date-indexed documentary history and quiet visual pauses | `church-chronicle`, `chapel-photo-dialog` |
+
+**Cross-site candidates for true reusable implementation:** shared demo stay estimator (ACHT, EISWERK, FIRN, KAMM, GÖLGE); editable filterable product/collection experience (BLAU STEIN, KANAT, KÖŞE); accessible local basket preview (Hatice, KANAT, Kırıntı, Kıvrık, POF); typography route presets (Lebzelter); documentary timeline and media detail (St. Hippolyt); vehicle-type service selector (MIL24). These are **not** current plugin capabilities merely because they are catalogued. Scope each as a native feature with accessible interactions and source-specific QA before saying it works.
 
 ## 5. Active site: GÖLGE / Desert House
 
@@ -109,6 +135,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | 002 · 2026-11-18 | Introduced a CI continuity gate: JSON IDs and pinned audited source must remain valid; changes to FuresArt registry or patterns require an accompanying update to this exact MD log | `.github/workflows/furesart-ledger.yml` | Static validation only; new CI will execute on PR. **No editor/runtime verification** | Step 003: G01 original-vs-native corner-stage feasibility |
 | 003 · 2026-11-18 | Compared existing single-zone `tfv/hero` and two-zone `tfv/editorial-split` architecture to GÖLGE source `.hero-left` / `.entry-form`. Implemented `tfv/threshold-stage` with two editable native Gutenberg regions, media library and responsive overlays. Added native insertable `furesart-golge-threshold` pattern and PHP source contracts | `src/blocks/threshold-stage/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Source-level implementation. WP build/e2e, visual fidelity and editability **NOT YET RUN** | Step 004: validate G01 in isolated Gutenberg; then G02 courtyard triptych |
 | 004 · 2026-11-18 | Added native `tfv/story-triptych` G02 with three independently editable core/group planes and mobile/crop controls; reused existing `tfv/editorial-split` for G03/G05 and part of G04 and `tfv/cinema-scene` for G06; added five reusable GÖLGE patterns, AI mappings and PHP assertions. G04 selectors/dynamic capacity are still pending | `src/blocks/story-triptych/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Code submitted for PR CI; editor round-trip, visual screenshot match and editability audit **not yet verified** | Step 005: validate then G07 estimator |
+| 005 · 2026-11-18 | Sequential source reconnaissance of 17 additional FuresArt designs; logged **34 source-grounded native-element proposals** with selectors, seen JS functions, editable contracts and cross-brand reuse candidates. CCT and GÖLGE existing mappings preserved | `design-elements/furesart-map.json`, FuresArt `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` | Sources inspected; only reconnaissance. **No new native code from these 17 sites, no browser parity or editor QA claimed** | Step 006: finish testing GÖLGE native G01/G02 and build shared estimator before moving to next source |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 

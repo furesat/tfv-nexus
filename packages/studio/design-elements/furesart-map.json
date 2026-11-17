@@ -7,12 +7,20 @@
     {
       "slug": "acht2800",
       "path": "tasarimlar/acht2800/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "blau-stein",
       "path": "tasarimlar/blau-stein/",
-      "status": "partially-mapped"
+      "status": "partially-mapped",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Museum photography, mineral taxonomy, indexed accession system and careful photo credit provenance",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "cct-art-of-driving",
@@ -27,17 +35,29 @@
     {
       "slug": "deniz-yildizi",
       "path": "tasarimlar/deniz-yildizi/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Open-coast restaurant story, illustrated wave rhythm, light aqua and food red",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "eiswerk2800",
       "path": "tasarimlar/eiswerk2800/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Ice and altitude, winter hospitality and experiential room/meal choices",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "firn2800",
       "path": "tasarimlar/firn2800/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Architectural quiet, mountain data labels and modular lodging estimator",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "golge",
@@ -51,62 +71,110 @@
     {
       "slug": "hatice-ninenin-mantilari",
       "path": "tasarimlar/hatice-ninenin-mantilari/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Hand-drawn mantı still life, familial prose, editorial dishes and illustrative demo order",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "kamm2800",
       "path": "tasarimlar/kamm2800/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Topographic field-guide, altitude measurements and expedition typography",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "kanat",
       "path": "tasarimlar/kanat/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Bird-shop categories and care information with an accessible filter and cart demo",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "kirinti",
       "path": "tasarimlar/kirinti/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Bakery pieces, hearty combo sections and local demonstration basket",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "kivrik",
       "path": "tasarimlar/kivrik/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Simit illustration, tightly focused product story and demo product selection",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "kose",
       "path": "tasarimlar/kose/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "A pharmacy-themed editorial concept: restrained typographic manifesto, notes, searchable questions",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "lebzelter",
       "path": "tasarimlar/lebzelter/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Traditional facade, brewery/tavern and deliberately different type direction routes",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "mil24",
       "path": "tasarimlar/mil24/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Roadside assistance as industrial operations board rather than luxury template",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "pof",
       "path": "tasarimlar/pof/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Art-directed poğaça illustrations, kitchen story and reversible menu demo basket",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "quarta",
       "path": "tasarimlar/quarta/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Viennese nocturne, classical dining theatre and fine typographic hierarchy",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "riedenhaus",
       "path": "tasarimlar/riedenhaus/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Vineyard editorial, tasting narrative and six-room guesthouse",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     },
     {
       "slug": "st-hippolyt",
       "path": "tasarimlar/st-hippolyt/",
-      "status": "awaiting-audit"
+      "status": "source-reconnaissance; full-audit-pending",
+      "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "recon_date": "2026-11-18",
+      "recon_note": "Monumental stone architecture, date-indexed documentary history and quiet visual pauses",
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
     }
   ],
   "elements": [
@@ -638,6 +706,995 @@
       "translation": "G08 no per-page translation JavaScript",
       "sequence": 8,
       "status": "source-audited; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.acht2800.alpine-altitude-stage.v1",
+      "title": "Elevation-Driven Alpine Photo Stage",
+      "type": "mapping",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html",
+        "tasarimlar/acht2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".hero-art",
+        ".hero-stamp"
+      ],
+      "source_js": [],
+      "design_role": "High-altitude graphic hero with factual marker and mountain photography",
+      "editable": [
+        "media ID/alt",
+        "elevation label",
+        "typography",
+        "gradient",
+        "responsive focus"
+      ],
+      "candidate_block": "tfv/hero + native positioned copy",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.acht2800.seasonal-stay-controls.v1",
+      "title": "Season-Aware Demo Stay Preview",
+      "type": "mapping",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html",
+        "tasarimlar/acht2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".book-area",
+        ".rooms-grid"
+      ],
+      "source_js": [
+        "calculate()",
+        "setSeason()"
+      ],
+      "design_role": "Date/season/rate estimate, no live availability",
+      "editable": [
+        "season choices",
+        "night counts",
+        "guest count",
+        "room pricing",
+        "currency",
+        "explicit estimate"
+      ],
+      "candidate_block": "shared native stay-estimator candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.blau-stein.specimen-cabinet.v1",
+      "title": "Editorial Specimen Catalogue",
+      "type": "mapping",
+      "source_site": "blau-stein",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/blau-stein/index.html",
+        "tasarimlar/blau-stein/design-notes.md"
+      ],
+      "source_selectors": [
+        ".catalog-layout",
+        ".filters",
+        ".stones"
+      ],
+      "source_js": [
+        "render()",
+        "saveList()"
+      ],
+      "design_role": "Catalog search/filter/saved choices with photographic evidence; no real inventory",
+      "editable": [
+        "filter labels",
+        "taxonomies",
+        "media IDs/alt",
+        "prices",
+        "saved view",
+        "licence attribution"
+      ],
+      "candidate_block": "core/query + TFV collections, missing product-filter control",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.blau-stein.specimen-dialog.v1",
+      "title": "Accessible Specimen Detail",
+      "type": "mapping",
+      "source_site": "blau-stein",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/blau-stein/index.html",
+        "tasarimlar/blau-stein/design-notes.md"
+      ],
+      "source_selectors": [
+        ".detail-modal",
+        ".detail-band",
+        ".detail-img"
+      ],
+      "source_js": [
+        "render()",
+        "updateCount()"
+      ],
+      "design_role": "Modal specimen detail with metadata and photo rights, keyboard Escape/focus",
+      "editable": [
+        "image detail",
+        "title/specifications",
+        "provenance",
+        "close keyboard",
+        "focus restore"
+      ],
+      "candidate_block": "core/details or native modal component to be evaluated",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.deniz-yildizi.coastal-menu.v1",
+      "title": "Coastal Menu and Illustrated Rhythm",
+      "type": "mapping",
+      "source_site": "deniz-yildizi",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/deniz-yildizi/index.html",
+        "tasarimlar/deniz-yildizi/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".hero-left",
+        ".menu-section",
+        ".menu-card"
+      ],
+      "source_js": [],
+      "design_role": "Coastal open-air imagery and clear fish/meat menu grouping",
+      "editable": [
+        "food images/alt",
+        "category labels",
+        "menu item/price",
+        "wave decoration",
+        "mobile layout"
+      ],
+      "candidate_block": "tfv/hero + tfv/cards + editable wave motif candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.deniz-yildizi.terrace-story.v1",
+      "title": "Terrace Photograph Narrative",
+      "type": "mapping",
+      "source_site": "deniz-yildizi",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/deniz-yildizi/index.html",
+        "tasarimlar/deniz-yildizi/design-notes.md"
+      ],
+      "source_selectors": [
+        ".terrace-photo",
+        ".place-section",
+        ".story-art"
+      ],
+      "source_js": [],
+      "design_role": "A short hospitality narrative anchored in photo and hand-drawn sea gestures",
+      "editable": [
+        "photo crop",
+        "caption",
+        "narrative",
+        "palette",
+        "responsive order"
+      ],
+      "candidate_block": "tfv/editorial-split + native image/paragraph",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.eiswerk2800.winter-activities.v1",
+      "title": "Activity and Dining Selection",
+      "type": "mapping",
+      "source_site": "eiswerk2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/eiswerk2800/index.html",
+        "tasarimlar/eiswerk2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".experience",
+        ".food",
+        ".rooms"
+      ],
+      "source_js": [
+        "renderActivities()",
+        "renderFood()"
+      ],
+      "design_role": "Experience and dining selection with responsive photographic cards",
+      "editable": [
+        "activities",
+        "images/alt",
+        "selection state",
+        "categories",
+        "language"
+      ],
+      "candidate_block": "tfv/cards + native toggle control candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.eiswerk2800.winter-rate-preview.v1",
+      "title": "Winter Stay Quote Preview",
+      "type": "mapping",
+      "source_site": "eiswerk2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/eiswerk2800/index.html",
+        "tasarimlar/eiswerk2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".reservation",
+        ".quote"
+      ],
+      "source_js": [
+        "calc()",
+        "dayCount()"
+      ],
+      "design_role": "Date/room/activities calculation for a fictional alpine hotel",
+      "editable": [
+        "dates",
+        "room type",
+        "night counts",
+        "add-ons",
+        "local totals"
+      ],
+      "candidate_block": "shared native stay-estimator candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.firn2800.mountain-statband.v1",
+      "title": "Mountain Height and Rooms Index",
+      "type": "mapping",
+      "source_site": "firn2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/firn2800/index.html",
+        "tasarimlar/firn2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".stat-band",
+        ".rooms"
+      ],
+      "source_js": [],
+      "design_role": "Split photograph with facts and quiet altitude microtypography",
+      "editable": [
+        "elevation facts",
+        "room photo/alt",
+        "label sizes",
+        "spacing"
+      ],
+      "candidate_block": "tfv/hero + core/group + tfv/cards",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.firn2800.mountain-quote.v1",
+      "title": "Room and Activity Quote",
+      "type": "mapping",
+      "source_site": "firn2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/firn2800/index.html",
+        "tasarimlar/firn2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".quote-section",
+        ".reserve"
+      ],
+      "source_js": [
+        "calculate()",
+        "renderPreview()"
+      ],
+      "design_role": "Room/night activity price preview, no claim of live booking",
+      "editable": [
+        "date validation",
+        "capacity",
+        "activities",
+        "totals",
+        "availability caveat"
+      ],
+      "candidate_block": "shared native stay-estimator candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.hatice-ninenin-mantilari.illustrated-family-table.v1",
+      "title": "Illustrated Family Table",
+      "type": "mapping",
+      "source_site": "hatice-ninenin-mantilari",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/hatice-ninenin-mantilari/index.html",
+        "tasarimlar/hatice-ninenin-mantilari/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".story",
+        ".ritual"
+      ],
+      "source_js": [],
+      "design_role": "Warm illustrated center-plate storytelling with intimate marginal notes",
+      "editable": [
+        "art asset ID/alt",
+        "note typography",
+        "story",
+        "recipe steps",
+        "mobile stacking"
+      ],
+      "candidate_block": "tfv/story-triptych + native image/SVG asset rights review",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.hatice-ninenin-mantilari.family-menu-selection.v1",
+      "title": "Family Menu with Demo Basket",
+      "type": "mapping",
+      "source_site": "hatice-ninenin-mantilari",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/hatice-ninenin-mantilari/index.html",
+        "tasarimlar/hatice-ninenin-mantilari/design-notes.md"
+      ],
+      "source_selectors": [
+        ".menu-section"
+      ],
+      "source_js": [
+        "renderBasket()",
+        "changeQty()"
+      ],
+      "design_role": "Readable menu filter and local demonstration item selection, no real checkout",
+      "editable": [
+        "categories",
+        "ingredients",
+        "prices",
+        "quantity",
+        "cart drawer",
+        "dialog keyboard"
+      ],
+      "candidate_block": "tfv/cards + reusable demo basket interaction candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kamm2800.topographic-field-notes.v1",
+      "title": "Alpine Field-Guide Narrative",
+      "type": "mapping",
+      "source_site": "kamm2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kamm2800/index.html",
+        "tasarimlar/kamm2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".stat-bar",
+        ".outside"
+      ],
+      "source_js": [],
+      "design_role": "Altitude and topographic line language without generic card bento",
+      "editable": [
+        "landscape media ID/alt",
+        "elevation",
+        "measures",
+        "labels",
+        "topo illustration"
+      ],
+      "candidate_block": "tfv/hero + tfv/timeline + custom divider motif",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kamm2800.villa-quote.v1",
+      "title": "Villa Stay Cost Preview",
+      "type": "mapping",
+      "source_site": "kamm2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kamm2800/index.html",
+        "tasarimlar/kamm2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".rooms",
+        ".booking"
+      ],
+      "source_js": [
+        "calculate()",
+        "daysBetween()"
+      ],
+      "design_role": "No-backend guest and room calculations in a fictional villa",
+      "editable": [
+        "rooms",
+        "dates",
+        "capacity",
+        "pricing",
+        "disclaimer"
+      ],
+      "candidate_block": "shared native stay-estimator candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kanat.bird-collection.v1",
+      "title": "Bird Species and Care Collection",
+      "type": "mapping",
+      "source_site": "kanat",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kanat/index.html"
+      ],
+      "source_selectors": [
+        ".categories",
+        ".shop",
+        ".care"
+      ],
+      "source_js": [
+        "filterBirds()"
+      ],
+      "design_role": "Filterable species and care information, visually grouped by category",
+      "editable": [
+        "filter taxonomy",
+        "species",
+        "photos/alt",
+        "care notes",
+        "mobile cards"
+      ],
+      "candidate_block": "TFV collections + filter native UI candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kanat.bird-cart.v1",
+      "title": "Shop-Basket Demo Drawer",
+      "type": "mapping",
+      "source_site": "kanat",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kanat/index.html"
+      ],
+      "source_selectors": [
+        ".shop"
+      ],
+      "source_js": [
+        "renderCart()",
+        "writeCart()",
+        "focusTrap()"
+      ],
+      "design_role": "Keyboard accessible reversible example cart",
+      "editable": [
+        "quantity",
+        "total",
+        "drawer",
+        "focus trap",
+        "close behavior",
+        "clear order demo"
+      ],
+      "candidate_block": "native demo basket interaction candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kirinti.crumb-bakery-story.v1",
+      "title": "Bakery Story and Combo",
+      "type": "mapping",
+      "source_site": "kirinti",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kirinti/index.html"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".story",
+        ".combo"
+      ],
+      "source_js": [],
+      "design_role": "Food still-life hero with a repeatable menu/combination sequence",
+      "editable": [
+        "food images",
+        "combo price",
+        "copy",
+        "section rhythm"
+      ],
+      "candidate_block": "tfv/hero + tfv/cards + tfv/editorial-split",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kirinti.crumb-cart.v1",
+      "title": "Bakery Demo Basket",
+      "type": "mapping",
+      "source_site": "kirinti",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kirinti/index.html"
+      ],
+      "source_selectors": [
+        ".combo"
+      ],
+      "source_js": [
+        "renderCart()",
+        "openCart()",
+        "closeCart()"
+      ],
+      "design_role": "Local-only food basket preview",
+      "editable": [
+        "quantities",
+        "selection",
+        "drawer",
+        "keyboard close"
+      ],
+      "candidate_block": "reusable demo basket interaction candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kivrik.simit-illustration.v1",
+      "title": "Hand-Drawn Circular Food Story",
+      "type": "mapping",
+      "source_site": "kivrik",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kivrik/index.html"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".story"
+      ],
+      "source_js": [
+        "svgSimit()"
+      ],
+      "design_role": "Craft food illustration as an independently editable image asset",
+      "editable": [
+        "SVG/illustration provenance",
+        "title",
+        "crop",
+        "type",
+        "mobile"
+      ],
+      "candidate_block": "tfv/hero + native core/image",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kivrik.simit-selection.v1",
+      "title": "Simple Illustrated Food Picker",
+      "type": "mapping",
+      "source_site": "kivrik",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kivrik/index.html"
+      ],
+      "source_selectors": [
+        ".section",
+        ".story"
+      ],
+      "source_js": [
+        "render()"
+      ],
+      "design_role": "Local illustrated item selection without purchase backend",
+      "editable": [
+        "items",
+        "pricing",
+        "feedback",
+        "accessible selection"
+      ],
+      "candidate_block": "tfv/cards + demo basket candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kose.pharmacy-manifesto.v1",
+      "title": "Editorial Care Manifesto",
+      "type": "mapping",
+      "source_site": "kose",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kose/index.html",
+        "tasarimlar/kose/design-notes.md"
+      ],
+      "source_selectors": [
+        ".manifesto",
+        ".notes-section",
+        ".hero"
+      ],
+      "source_js": [],
+      "design_role": "Long-form trust/care information without medical diagnosis or false service claims",
+      "editable": [
+        "editorial text",
+        "small annotations",
+        "typography",
+        "legal links"
+      ],
+      "candidate_block": "tfv/editorial-split + core/paragraph",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.kose.pharmacy-faq.v1",
+      "title": "Searchable Care Questions",
+      "type": "mapping",
+      "source_site": "kose",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/kose/index.html",
+        "tasarimlar/kose/design-notes.md"
+      ],
+      "source_selectors": [
+        ".faq",
+        ".notes-section"
+      ],
+      "source_js": [
+        "norm()",
+        "render()"
+      ],
+      "design_role": "Search/filter read-only public information; no prescriptions or medical diagnosis",
+      "editable": [
+        "questions",
+        "answers",
+        "search",
+        "keyboard focus",
+        "legal disclosure"
+      ],
+      "candidate_block": "core/details + native filter UI candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.lebzelter.heritage-type-route.v1",
+      "title": "Heritage Typography Route",
+      "type": "mapping",
+      "source_site": "lebzelter",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/lebzelter/index.html",
+        "tasarimlar/lebzelter/design-notes.md"
+      ],
+      "source_selectors": [
+        ".type-studio",
+        ".hero",
+        ".dark-story"
+      ],
+      "source_js": [
+        "changeTypeRoute()"
+      ],
+      "design_role": "Explicit style routes for blackletter/manuscript/alpine-poster typography",
+      "editable": [
+        "font pairs",
+        "wordmark",
+        "heading measure",
+        "responsive type",
+        "contrast"
+      ],
+      "candidate_block": "TFV theme design tokens + typographic preset selectors",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.lebzelter.tavern-stay.v1",
+      "title": "Tavern Rooms and Inquiry",
+      "type": "mapping",
+      "source_site": "lebzelter",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/lebzelter/index.html",
+        "tasarimlar/lebzelter/design-notes.md"
+      ],
+      "source_selectors": [
+        ".tavern",
+        ".rooms",
+        ".end-cta"
+      ],
+      "source_js": [
+        "updateSummary()",
+        "validDates()"
+      ],
+      "design_role": "Coordinated guesthouse, tavern and room flow",
+      "editable": [
+        "menu and rooms",
+        "image alt",
+        "pricing disclaimers",
+        "dates",
+        "CTA"
+      ],
+      "candidate_block": "tfv/editorial-split + tfv/cards + inquiry-form",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.mil24.vehicle-picker.v1",
+      "title": "Heavy/Light Vehicle Operations Selector",
+      "type": "mapping",
+      "source_site": "mil24",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/mil24/index.html",
+        "tasarimlar/mil24/design-notes.md"
+      ],
+      "source_selectors": [
+        ".vehicle-chooser",
+        ".services",
+        ".process"
+      ],
+      "source_js": [
+        "change listener"
+      ],
+      "design_role": "Car, truck and bus selection with a quick service request path",
+      "editable": [
+        "vehicle types",
+        "service options",
+        "step order",
+        "urgent CTA",
+        "mobile layout"
+      ],
+      "candidate_block": "TFV cards + new accessible vehicle segmented chooser",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.mil24.assistance-request.v1",
+      "title": "Emergency Assistance Steps",
+      "type": "mapping",
+      "source_site": "mil24",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/mil24/index.html",
+        "tasarimlar/mil24/design-notes.md"
+      ],
+      "source_selectors": [
+        ".request",
+        ".faq"
+      ],
+      "source_js": [
+        "submit listener"
+      ],
+      "design_role": "Accessible contact/description form, not a live dispatch service",
+      "editable": [
+        "form labels",
+        "vehicle input",
+        "priority explanation",
+        "email/no-backend disclosure"
+      ],
+      "candidate_block": "tfv/inquiry-form + core/details",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.pof.pastry-gallery.v1",
+      "title": "Illustrated Poğaça Product Gallery",
+      "type": "mapping",
+      "source_site": "pof",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/pof/index.html"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".menu",
+        ".story"
+      ],
+      "source_js": [
+        "renderProducts()"
+      ],
+      "design_role": "Original illustration-led food product story",
+      "editable": [
+        "illustrations",
+        "item names",
+        "ingredients",
+        "prices",
+        "responsive crop"
+      ],
+      "candidate_block": "tfv/cards + tfv/editorial-split",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.pof.pastry-cart.v1",
+      "title": "Poğaça Demo Basket",
+      "type": "mapping",
+      "source_site": "pof",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/pof/index.html"
+      ],
+      "source_selectors": [
+        ".menu"
+      ],
+      "source_js": [
+        "renderCart()",
+        "openCart()",
+        "closeCart()"
+      ],
+      "design_role": "Cart preview without checkout or inventory",
+      "editable": [
+        "quantities",
+        "prices",
+        "drawer",
+        "keyboard behavior"
+      ],
+      "candidate_block": "reusable demo basket candidate",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.quarta.vienna-nocturne.v1",
+      "title": "Vienna Nocturne Dining Stage",
+      "type": "mapping",
+      "source_site": "quarta",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/quarta/index.html",
+        "tasarimlar/quarta/design-notes.md"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".photo-story"
+      ],
+      "source_js": [],
+      "design_role": "Atmospheric evening narrative with image-led serif type",
+      "editable": [
+        "photos/alt",
+        "deep overlay",
+        "font family",
+        "editorial pacing"
+      ],
+      "candidate_block": "tfv/cinema-scene + tfv/editorial-split",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.quarta.viennese-menu.v1",
+      "title": "High-Contrast Fine Dining Menu",
+      "type": "mapping",
+      "source_site": "quarta",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/quarta/index.html",
+        "tasarimlar/quarta/design-notes.md"
+      ],
+      "source_selectors": [
+        ".menu",
+        ".book"
+      ],
+      "source_js": [
+        "submit listener"
+      ],
+      "design_role": "Quiet fine dining menu and book CTA, fictional Michelin claims excluded",
+      "editable": [
+        "courses",
+        "prices",
+        "allergens",
+        "reservation disclaimer"
+      ],
+      "candidate_block": "core/groups + tfv/inquiry-form",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.riedenhaus.vineyard-bottle-story.v1",
+      "title": "Vineyard Wine/Bottle Editorial",
+      "type": "mapping",
+      "source_site": "riedenhaus",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/riedenhaus/index.html",
+        "tasarimlar/riedenhaus/design-notes.md"
+      ],
+      "source_selectors": [
+        ".wines",
+        ".double",
+        ".story"
+      ],
+      "source_js": [],
+      "design_role": "Vineyard landscape + editorial bottle sequence",
+      "editable": [
+        "images/alt",
+        "bottle illustration",
+        "wine descriptions",
+        "editorial position"
+      ],
+      "candidate_block": "tfv/story-triptych + core/image + tfv/editorial-split",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.riedenhaus.weinstube-guesthouse.v1",
+      "title": "Wine Tavern and Guesthouse",
+      "type": "mapping",
+      "source_site": "riedenhaus",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/riedenhaus/index.html",
+        "tasarimlar/riedenhaus/design-notes.md"
+      ],
+      "source_selectors": [
+        ".weinstube",
+        ".rooms",
+        ".experiences"
+      ],
+      "source_js": [
+        "submit listener"
+      ],
+      "design_role": "Wine/stay/restaurant narrative with honest demo inquiry",
+      "editable": [
+        "room types",
+        "wine experiences",
+        "menu",
+        "booking disclosure"
+      ],
+      "candidate_block": "tfv/cards + tfv/inquiry-form",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.st-hippolyt.church-chronicle.v1",
+      "title": "Architectural Chronicle and Clock Detail",
+      "type": "mapping",
+      "source_site": "st-hippolyt",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/st-hippolyt/index.html",
+        "tasarimlar/st-hippolyt/design-notes.md"
+      ],
+      "source_selectors": [
+        ".history",
+        ".details",
+        ".pause"
+      ],
+      "source_js": [],
+      "design_role": "Chronological architecture exhibit with high legibility and evidence/archival tone",
+      "editable": [
+        "date/year",
+        "image rights",
+        "close detail",
+        "longform captions",
+        "mobile timeline"
+      ],
+      "candidate_block": "tfv/timeline + tfv/editorial-split + tfv/cinema-scene",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.st-hippolyt.chapel-photo-dialog.v1",
+      "title": "Accessible Architectural Photo Cabinet",
+      "type": "mapping",
+      "source_site": "st-hippolyt",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/st-hippolyt/index.html",
+        "tasarimlar/st-hippolyt/design-notes.md"
+      ],
+      "source_selectors": [
+        ".gallery-section",
+        ".details"
+      ],
+      "source_js": [
+        "closeModal()",
+        "setLang()"
+      ],
+      "design_role": "Historical photo gallery with keyboard dialog and source licensing",
+      "editable": [
+        "photo ID/alt",
+        "captions",
+        "license links",
+        "escape/focus",
+        "mobile"
+      ],
+      "candidate_block": "tfv/gallery + modal/lightbox behavior check",
+      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
+      "status": "source-reconnaissance; not-implemented-or-verified"
     }
-  ]
+  ],
+  "source_reconnaissance": {
+    "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+    "scanned_at": "2026-11-18",
+    "total_design_folders": 20,
+    "method": "FuresArt design notes, source index sections and interaction signatures inspected; original CSS and rendered screenshots still pending per-site. Only specific implemented statuses count as native Gutenberg code.",
+    "mapped_recon_sites": 17
+  }
 }
