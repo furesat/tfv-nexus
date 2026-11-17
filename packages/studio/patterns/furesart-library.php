@@ -12,6 +12,30 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
 
 return array(
+	'furesart-golge-threshold' => array(
+		'title'       => __( 'FuresArt · Architectural threshold arrival', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-hero', 'tfv-editorial' ),
+		'description' => __( 'An immersive photograph with two separate editable corner zones. Add your own media and optional native form to the right dock.', 'tfv-dynamic-studio' ),
+		'content'     => M::block(
+			'tfv/threshold-stage',
+			array(
+				'overlayStyle' => 'balanced',
+				'overlayOpacity' => 65,
+				'minHeight' => 760,
+			),
+			M::group(
+				M::paragraph( '01 / EIN ORT ZUM ANKOMMEN', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Die Stille hat hier Raum.', 2, 'is-style-tfv-display' ) . "\n\n" .
+				M::paragraph( 'Hinter den Mauern beginnt ein anderer Rhythmus. Hier darf der Tag leiser werden.' )
+			) . "\n\n" .
+			M::group(
+				M::paragraph( 'UNVERBINDLICHER EINBLICK', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Ihre Zeit beginnt hier.', 3 ) . "\n\n" .
+				M::paragraph( 'Ersetzen Sie diesen Bereich durch eigene Gutenberg-Blöcke oder ein echtes Anfrageformular. Dieses Muster enthält keine Buchung oder Verfügbarkeitsprüfung.' )
+			)
+		),
+	),
+
 	'furesart-cinema-story' => array(
 		'title'       => __( 'FuresArt · Cinematic chapter scene', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-editorial' ),

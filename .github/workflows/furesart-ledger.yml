@@ -5,6 +5,7 @@ on:
     paths:
       - 'packages/studio/design-elements/furesart-map.json'
       - 'packages/studio/patterns/furesart-library.php'
+      - 'packages/studio/src/blocks/**'
       - 'packages/studio/docs/FURESART-WORKSHOP.md'
       - '.github/workflows/furesart-ledger.yml'
 
@@ -54,7 +55,7 @@ jobs:
               "packages/studio/design-elements/furesart-map.json",
               "packages/studio/patterns/furesart-library.php",
           }
-          if any(path in tracked_changes for path in paths):
+          if any(path in tracked_changes or path.startswith("packages/studio/src/blocks/") for path in paths):
               if "packages/studio/docs/FURESART-WORKSHOP.md" not in paths:
                   raise SystemExit("FuresArt catalog/pattern changed without updating the mandatory living workshop Markdown log")
           print(f"FuresArt continuity OK: {len(sites)} sites, {len(items)} named elements, ledger present and updated when required.")

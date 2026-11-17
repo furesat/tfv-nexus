@@ -42,10 +42,10 @@
     {
       "slug": "golge",
       "path": "tasarimlar/golge/",
-      "status": "source-audited; native-mapping-in-progress",
+      "status": "partially-implemented; visual-qa-pending",
       "audit_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "audit_date": "2026-11-18",
-      "next_capability": "tfv.golge.threshold-arrival.v1",
+      "next_capability": "tfv.golge.courtyard-triptych.v1",
       "audit_scope": "index.html, style.css, app.js and design-notes.md; editor and visual QA not run"
     },
     {
@@ -354,7 +354,7 @@
     {
       "id": "tfv.golge.threshold-arrival.v1",
       "title": "Threshold Arrival with Corner Dock",
-      "type": "mapping",
+      "type": "block",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -384,9 +384,11 @@
         "breakpoint stack"
       ],
       "candidate_block": "tfv/hero + tfv/editorial-split; maybe tfv/threshold-arrival",
-      "translation": "G01 test full corner composition first",
+      "translation": "Reusable native two-corner block with two independently editable core/group InnerBlocks, image ID, alt text, focal position, overlay, height and mobile stacking. Right corner is an open native Gutenberg dock, not copied booking demo JavaScript.",
       "sequence": 1,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented; editor-save-and-visual-fidelity-not-verified",
+      "block": "tfv/threshold-stage",
+      "pattern": "tfv/furesart-golge-threshold"
     },
     {
       "id": "tfv.golge.courtyard-triptych.v1",
