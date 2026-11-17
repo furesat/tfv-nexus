@@ -12,6 +12,80 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
 
 return array(
+	'furesart-golge-courtyard' => array(
+		'title'       => __( 'FuresArt · Quiet courtyard triptych', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial' ),
+		'description' => __( 'Three independent editable Gutenberg regions: narrative above, large photo, reflective side note.', 'tfv-dynamic-studio' ),
+		'content'     => M::block(
+			'tfv/story-triptych',
+			array( 'columnBias' => 'courtyard', 'photoRatio' => 1.48 ),
+			M::group(
+				M::paragraph( '02 / EIN ORT ZUM BLEIBEN', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Licht, Schatten und ein wenig Zeit.', 2, 'is-style-tfv-display' ) . "\n\n" .
+				M::paragraph( 'Ein stiller Platz. Eine Geschichte zwischen den Räumen.' )
+			) . "\n\n" .
+			M::group( M::image( TFV_STUDIO_URL . 'assets/demo/sonnenuntergang.jpg', 'Austauschbares atmosphärisches Referenzmotiv' ) ) . "\n\n" .
+			M::group( M::paragraph( 'Manchmal braucht ein guter Augenblick nur ein wenig Schatten und die Freiheit, länger zu bleiben.' ) )
+		),
+	),
+	'furesart-golge-doorway' => array(
+		'title'       => __( 'FuresArt · Passage into the next chapter', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial' ),
+		'description' => __( 'A photographic threshold and concise words, composed from native two-column Gutenberg blocks.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'ratio' => '55-45', 'minHeight' => 540 ),
+			M::group( M::image( TFV_STUDIO_URL . 'assets/demo/sonnenuntergang.jpg', 'Austauschbares Licht- und Landschaftsmotiv' ) ) . "\n\n" .
+			M::group(
+				M::paragraph( 'WEITERGEHEN / 03', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Hinter jeder Tür ein anderer Blick.', 2 ) . "\n\n" .
+				M::paragraph( 'Nicht schneller. Nur bewusster.' )
+			)
+		),
+	),
+	'furesart-golge-room-editorial' => array(
+		'title'       => __( 'FuresArt · Alternating room editorial', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-rooms', 'tfv-editorial' ),
+		'description' => __( 'An edit-friendly room or product story, repeat and reverse to alternate the editorial rhythm.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'ratio' => '55-45', 'minHeight' => 560 ),
+			M::group( M::image( TFV_STUDIO_URL . 'assets/demo/sonnenuntergang.jpg', 'Austauschbares Beispielmotiv für ein Zimmer' ) ) . "\n\n" .
+			M::group(
+				M::paragraph( '01 / EIN RAUM FÜR SICH', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Ruhe. Wärme. Weite.', 2, 'is-style-tfv-display' ) . "\n\n" .
+				M::paragraph( 'Ein Raum, in dem nicht viel geschehen muss.' ) . "\n\n" .
+				M::paragraph( 'Größe, Ausstattung und Preis hier durch tatsächliche Angaben ersetzen.' )
+			)
+		),
+	),
+	'furesart-golge-dining' => array(
+		'title'       => __( 'FuresArt · Dining image and menu chapter', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-about' ),
+		'description' => __( 'A large image and simple editable menu narrative for restaurants, wineries and boutique hospitality.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'ratio' => '55-45', 'minHeight' => 560 ),
+			M::group( M::image( TFV_STUDIO_URL . 'assets/demo/sonnenuntergang.jpg', 'Austauschbares Bild für eine Speise- oder Tischszene' ) ) . "\n\n" .
+			M::group(
+				M::paragraph( '04 / AM TISCH', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Der Abend darf bleiben.', 2 ) . "\n\n" .
+				M::paragraph( 'Ein guter Tisch braucht keine Eile.' ) . "\n\n" .
+				M::paragraph( 'Menü und Preise werden als normale Gutenberg-Absätze gepflegt. Beispielwerte hier ersetzen.' )
+			)
+		),
+	),
+	'furesart-golge-night' => array(
+		'title'       => __( 'FuresArt · Desert night cinematic bookend', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-hero' ),
+		'description' => __( 'A quiet cinematic closing scene with independently editable imagery, story, action and overlay.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/cinema-scene', array(
+			'eyebrow' => '05 / DIE STILLE DER NACHT',
+			'heading' => 'Manche Nächte',
+			'highlight' => 'vergisst man nicht.',
+			'body' => 'Draußen wird es still. Und drinnen beginnt das Ankommen.',
+			'imageAlt' => '',
+			'overlayColor' => '#111a28',
+			'overlayOpacity' => 88,
+			'minHeight' => 760,
+			'imageDrift' => false,
+		) ),
+	),
+
 	'furesart-golge-threshold' => array(
 		'title'       => __( 'FuresArt · Architectural threshold arrival', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-hero', 'tfv-editorial' ),

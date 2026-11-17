@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01 and implement G02 Courtyard Triptych from GÖLGE. **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02 in WP, then implement G07 demonstration stay estimator (not booking). **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -57,7 +57,7 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 
 | Source site | State of reusable element work | Next note |
 |---|---|---|
-| GÖLGE `golge` | **ACTIVE, G01 IMPLEMENTED (QA OPEN)** | Native `tfv/threshold-stage` created; G02 Courtyard Triptych next |
+| GÖLGE `golge` | **ACTIVE, G01/G02 IMPLEMENTED, G03/G05/G06 AS PATTERNS; QA OPEN** | G07 estimator next; room list G04 remains a partial pattern |
 | CCT Erinnerung `cct-erinnerung` | MAPPED / native blocks implemented, visual QA open | Feeling Explorer vs original side-by-side |
 | CCT Art of Driving `cct-art-of-driving` | PARTIALLY MAPPED | Kinetic rhythm / experience switcher / tour data |
 | BLAU STEIN `blau-stein` | PARTIALLY MAPPED | Editorial specimen, product filtering |
@@ -89,15 +89,15 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | Order | Candidate / source evidence | Reuse vs missing native capability | Planned editor contract | State |
 |---|---|---|---|---|
 | G01 | Threshold arrival: `.hero`, `.hero-left`, `.hero-shade`, `.entry-form` | Existing `tfv/hero` has a single content zone; `tfv/editorial-split` does not layer two corners over one background. **New `tfv/threshold-stage`** | Media Library ID/alt, 5 focal positions, overlay strength/style, minimum height, mobile order, 2 separately editable native `core/group` regions, optional form manually inserted | IMPLEMENTED IN SOURCE, EDITOR & VISUAL QA OPEN |
-| G02 | Three-plane courtyard: `.courtyard`, `.courtyard-story`, `.courtyard-photo`, `.courtyard-aside` | Test `tfv/editorial-split` + core groups before new block | Independent image/story/aside, overlap/track proportions, caption and focus order | INVENTORIED |
-| G03 | Passage/doorway chapter: `.transition`, `.transition-view`, `.transition-copy` | Existing `tfv/editorial-split` may cover | Image, ratio, quote, accent and breakpoint order | INVENTORIED |
-| G04 | Alternating room editorial: `.room`, `.room-reverse`, `.room-copy dl` | Check `tfv/cards` but avoid forcing original magazine layout into card grid | Reorderable room items, media, facts, alternating visual order, capacity, disclosure | INVENTORIED |
-| G05 | Food chapter: `.table-section`, `.table-photo`, `.menu-entries` | Prefer editorial split + native lists | Editable menu/price list, image, image/text split, accessible label | INVENTORIED |
-| G06 | Night bookend: `.night`, `.night-photo`, `.night-wording` | Test existing `tfv/cinema-scene` with no fake media | Photo/overlay, kicker, gentle motion toggle, typography, story and CTA | INVENTORIED |
+| G02 | Three-plane courtyard: `.courtyard`, `.courtyard-story`, `.courtyard-photo`, `.courtyard-aside` | Two-column split cannot reproduce three staggered planes; **new `tfv/story-triptych`** | Three native core/group regions; photo core/image with alt, CSS grid tracks, photo aspect ratio, gap and mobile-first controls | IMPLEMENTED IN SOURCE, VISUAL QA OPEN |
+| G03 | Passage/doorway chapter: `.transition`, `.transition-view`, `.transition-copy` | Reuse existing `tfv/editorial-split` | `furesart-golge-doorway` native editable split pattern | PATTERN IMPLEMENTED, VISUAL QA OPEN |
+| G04 | Alternating room editorial: `.room`, `.room-reverse`, `.room-copy dl` | Use reversible `tfv/editorial-split` per room; separate dynamic room-list work | `furesart-golge-room-editorial` pattern; editable media and copy, reverse toggle | PARTIAL PATTERN, ROOM SELECTION NOT BUILT |
+| G05 | Food chapter: `.table-section`, `.table-photo`, `.menu-entries` | Reuse native split + core image/text | `furesart-golge-dining` pattern, editable menu copy and image | PATTERN IMPLEMENTED, VISUAL QA OPEN |
+| G06 | Night bookend: `.night`, `.night-photo`, `.night-wording` | Reuse existing `tfv/cinema-scene` | `furesart-golge-night` pattern, image intentionally unset until appropriate licensed photo | PATTERN IMPLEMENTED, VISUAL QA OPEN |
 | G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **Missing functional price-preview behavior.** Never pretend an `inquiry-form` makes a booking | Editable room/extras pricing, dates, guests, capacity, tax disclaimer, calculation, errors, explicit *preview only* flag | INVENTORIED, SEPARATE FUNCTIONAL PHASE |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action (Step 004):** run release candidate build and disposable WP editor save/reopen for G01 `tfv/threshold-stage`, including an inserted right-hand `tfv/inquiry-form` only on a real inquiry demo. Verify desktop/mobile screenshot geometry and `audit-editability=100`. Then decide G02 three-column courtyard native `core/group`/`tfv/editorial-split` vs a new re-orderable `tfv/story-triptych` block. No claim of visual parity until comparison.
+**Next exact action (Step 005):** validate compiled block JS/CSS and WP save/reopen for `tfv/threshold-stage` and `tfv/story-triptych`; run mobile/keyboard/reduced-motion and visual source-to-preview checks with `audit-editability=100`. Then G07: implement an explicitly demo-only reusable native stay estimator (no real reservation, no payment, no personal data). The gallery patterns G03–G06 must also be visually reviewed before release.
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -108,6 +108,7 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | 001 · 2026-11-18 | Source-audited GÖLGE and recorded eight native mappings with exact selectors, JS behavior, editable fields, candidates and pinned source revision; none falsely marked as implemented | `design-elements/furesart-map.json`, FuresArt `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` | Source read; WP save/reopen, interaction, accessibility and screenshot QA **NOT RUN** | Step 002: G01 threshold/corner dock Gutenberg feasibility |
 | 002 · 2026-11-18 | Introduced a CI continuity gate: JSON IDs and pinned audited source must remain valid; changes to FuresArt registry or patterns require an accompanying update to this exact MD log | `.github/workflows/furesart-ledger.yml` | Static validation only; new CI will execute on PR. **No editor/runtime verification** | Step 003: G01 original-vs-native corner-stage feasibility |
 | 003 · 2026-11-18 | Compared existing single-zone `tfv/hero` and two-zone `tfv/editorial-split` architecture to GÖLGE source `.hero-left` / `.entry-form`. Implemented `tfv/threshold-stage` with two editable native Gutenberg regions, media library and responsive overlays. Added native insertable `furesart-golge-threshold` pattern and PHP source contracts | `src/blocks/threshold-stage/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Source-level implementation. WP build/e2e, visual fidelity and editability **NOT YET RUN** | Step 004: validate G01 in isolated Gutenberg; then G02 courtyard triptych |
+| 004 · 2026-11-18 | Added native `tfv/story-triptych` G02 with three independently editable core/group planes and mobile/crop controls; reused existing `tfv/editorial-split` for G03/G05 and part of G04 and `tfv/cinema-scene` for G06; added five reusable GÖLGE patterns, AI mappings and PHP assertions. G04 selectors/dynamic capacity are still pending | `src/blocks/story-triptych/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Code submitted for PR CI; editor round-trip, visual screenshot match and editability audit **not yet verified** | Step 005: validate then G07 estimator |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 

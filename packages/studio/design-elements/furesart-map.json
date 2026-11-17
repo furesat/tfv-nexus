@@ -45,7 +45,7 @@
       "status": "partially-implemented; visual-qa-pending",
       "audit_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "audit_date": "2026-11-18",
-      "next_capability": "tfv.golge.courtyard-triptych.v1",
+      "next_capability": "tfv.golge.stay-estimator.v1",
       "audit_scope": "index.html, style.css, app.js and design-notes.md; editor and visual QA not run"
     },
     {
@@ -393,7 +393,7 @@
     {
       "id": "tfv.golge.courtyard-triptych.v1",
       "title": "Three-Plane Courtyard",
-      "type": "mapping",
+      "type": "block",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -419,14 +419,16 @@
         "responsive order"
       ],
       "candidate_block": "tfv/editorial-split + core/group",
-      "translation": "G02 do not turn into generic cards",
+      "translation": "Source's three-plane CSS grid becomes three native core/group InnerBlocks with editable image/alt via core/image, photo ratio, column balance, gap and mobile order.",
       "sequence": 2,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented; editor-and-visual-qa-not-verified",
+      "block": "tfv/story-triptych",
+      "pattern": "tfv/furesart-golge-courtyard"
     },
     {
       "id": "tfv.golge.doorway-transition.v1",
       "title": "Doorway Photograph Passage",
-      "type": "mapping",
+      "type": "pattern",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -450,14 +452,16 @@
         "order"
       ],
       "candidate_block": "tfv/editorial-split",
-      "translation": "G03 existing split candidate",
+      "translation": "Reusable native image and text chapter via existing TFV editorial split and core Image/Group.",
       "sequence": 3,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented-as-pattern; visual-qa-not-verified",
+      "block": "tfv/editorial-split",
+      "pattern": "tfv/furesart-golge-doorway"
     },
     {
       "id": "tfv.golge.room-story-stack.v1",
       "title": "Alternating Room Editorial Stories",
-      "type": "mapping",
+      "type": "pattern",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -484,14 +488,16 @@
         "prices"
       ],
       "candidate_block": "tfv/cards + core columns; custom nested parent if fidelity needs",
-      "translation": "G04 test real visual difference",
+      "translation": "One editable alternating room/story pattern using existing split controls; full list/availability interaction remains future work.",
       "sequence": 4,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "partial-pattern-only; multi-item-stacking-and-selection-not-implemented",
+      "block": "tfv/editorial-split",
+      "pattern": "tfv/furesart-golge-room-editorial"
     },
     {
       "id": "tfv.golge.dining-editorial.v1",
       "title": "Dining Visual/Menu Chapter",
-      "type": "mapping",
+      "type": "pattern",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -515,14 +521,16 @@
         "typography"
       ],
       "candidate_block": "tfv/editorial-split + core/list",
-      "translation": "G05 prefer existing native",
+      "translation": "Existing native editorial split plus core image and text replace fixed static dining markup.",
       "sequence": 5,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented-as-pattern; visual-qa-not-verified",
+      "block": "tfv/editorial-split",
+      "pattern": "tfv/furesart-golge-dining"
     },
     {
       "id": "tfv.golge.night-bookend.v1",
       "title": "Desert Night Bookend",
-      "type": "mapping",
+      "type": "pattern",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -547,9 +555,11 @@
         "reduced motion"
       ],
       "candidate_block": "tfv/cinema-scene",
-      "translation": "G06 validate screenshot parity",
+      "translation": "Existing cinematic scene used for nocturnal bookend with edit controls, image alt and reduced-motion.",
       "sequence": 6,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented-as-pattern; actual-night-media-and-visual-qa-pending",
+      "block": "tfv/cinema-scene",
+      "pattern": "tfv/furesart-golge-night"
     },
     {
       "id": "tfv.golge.stay-estimator.v1",
