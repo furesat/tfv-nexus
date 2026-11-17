@@ -1,6 +1,6 @@
 # TFV Agent Skills: Quality Standard and Release Gates
 
-**Applies to all 10 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
+**Applies to all 11 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
 
 ## Two independent outputs, never conflated
 
@@ -84,7 +84,7 @@ For every page, section and interaction, agents must provide:
 
 **Cross-agent handoff is blocked** if any component lacks an edit-owner mapping. If a new block is required, hand off an explicit `NEW_BLOCK_PROPOSAL`; never silently fill gaps with arbitrary HTML or a fictitious block name.
 
-## Ten-role review sequence
+## Eleven-skill review sequence (10 roles per normal task)
 
 1. **Creative Art Director:** produce two materially different routes (not two palettes), choose with business rationale, map the chosen direction to source-valid token proposals and authorized media.
 2. **Design Architecture Director:** Evaluate all 27 registered research cards for applicability, select three structurally distinct visual directions with different typography and color logic, document the full source ledger and recommend one original architecture before token design.

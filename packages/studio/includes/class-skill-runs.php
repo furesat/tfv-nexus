@@ -331,8 +331,8 @@ final class Skill_Runs {
 
 		// Source-complete architecture research never grants authority. Every stored
 		// reference must be considered exactly once before selecting a visual route.
-		if ( 'design-architecture-director' === $skill ) {
-			$atlas = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
+		if ( in_array( $skill, array( 'design-architecture-director', 'design-architecture-director-cloud' ), true ) ) {
+			$atlas = Json_Schema::load( Skills::dir() . $skill . '/references/source-atlas.json' );
 			$expected = is_array( $atlas ) && isset( $atlas['records'] ) ? wp_list_pluck( $atlas['records'], 'id' ) : array();
 			$used = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
 			if ( 27 !== count( $expected ) || 27 !== count( $used ) || count( $used ) !== count( array_unique( $used ) ) || array_diff( $expected, $used ) || array_diff( $used, $expected ) ) {
@@ -495,6 +495,28 @@ final class Skill_Runs {
 			}
 		}
 
+
+
+		// Cloud extends but may never bypass the complete 27-source core.
+		if ( 'design-architecture-director-cloud' === $skill ) {
+			$method_ids = array( 'frontend-design', 'theme-factory', 'canvas-design', 'web-artifacts-builder', 'algorithmic-art', 'brand-guidelines' );
+			$methods = isset( $data['cloud_methods'] ) ? (array) $data['cloud_methods'] : array();
+			$given_ids = wp_list_pluck( $methods, 'source_id' );
+			if ( 6 !== count( $given_ids ) || count( $given_ids ) !== count( array_unique( $given_ids ) ) || array_diff( $method_ids, $given_ids ) || array_diff( $given_ids, $method_ids ) ) {
+				$errors[] = '$.cloud_methods: all six stored Claude methodology records must appear exactly once.';
+			}
+			$themes = isset( $data['theme_studies'] ) ? (array) $data['theme_studies'] : array();
+			foreach ( $themes as $i => $a ) {
+				foreach ( $themes as $j => $b ) {
+					if ( $j <= $i ) {
+						continue;
+					}
+					if ( strtolower( trim( (string) $a['color_strategy'] ) ) === strtolower( trim( (string) $b['color_strategy'] ) ) || strtolower( trim( (string) $a['typography_structure'] ) ) === strtolower( trim( (string) $b['typography_structure'] ) ) ) {
+						$errors[] = '$.theme_studies[' . $i . '] and [' . $j . ']: each Cloud theme strategy must have distinct typography and color logic.';
+					}
+				}
+			}
+		}
 
 		// Visual QA is progressive: a strong one-prompt first pass must not
 		// pretend to be fully tested. Only release-gate claims require full proof.

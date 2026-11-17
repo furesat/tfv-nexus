@@ -197,6 +197,37 @@
         "27 source design skill"
       ]
     },
+    "design-architecture-director-cloud": {
+      "stage": 1.3,
+      "role": "Opt-in Design Architecture Director Cloud: preserves all v1.4 source, anti-clone and QA constraints and adds six independently adapted Claude design methods, visual philosophy and diverse themes.",
+      "keywords": [
+        "design architecture director cloud",
+        "claude design architecture director",
+        "cloud visual design skill",
+        "tfv design cloud",
+        "tasarım cloud skill",
+        "tasarim cloud skill"
+      ],
+      "consumes": [
+        "creative-art-director"
+      ],
+      "abilities": [
+        "tfv-studio/get-site-context",
+        "tfv-studio/list-design-presets",
+        "tfv-studio/list-blocks",
+        "tfv-studio/audit-editability",
+        "tfv-studio/get-page-outline"
+      ],
+      "aliases": [
+        "design architecture director cloud",
+        "tfv design cloud",
+        "cloud tasarım mimarı",
+        "cloud tasarim mimari",
+        "claude design architecture",
+        "claude design skill",
+        "cloud design director"
+      ]
+    },
     "apple-grade-design-intelligence": {
       "stage": 1.5,
       "role": "Apple-HIG-inspired independent design craft reviewer. Produces three brand-specific art directions, native-editable token guidance, accessibility and evidence-backed visual QA.",
