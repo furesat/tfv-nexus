@@ -262,7 +262,7 @@ $qa_fake_ref['verification']['screenshots'] = array(
 	array( 'viewport' => 375, 'ref' => 'screenshots/mobile.png' ),
 	array( 'viewport' => 1440, 'ref' => 'https://example.test/desktop.png' ),
 );
-$qa_run = Skills::select( 'Release-gate screenshot evidence probe' )['run_id'];
+$qa_run = Skills::select( 'Release-gate visual QA review' )['run_id'];
 $qa_result = Skill_Runs::submit( $qa_run, 'visual-qa-director', $qa_fake_ref );
 T::contains( 'expected wp-media', implode( ' ', $qa_result['errors'] ), 'Arbitrary string screenshot refs are never release evidence' );
 $qa_blocked = json_decode( wp_json_encode( $qa_example ), true );
