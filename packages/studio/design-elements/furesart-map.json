@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0.0",
+  "source_repository": "furesat/furesart",
+  "source_ref": "03235202db4bb08151aa893dfbd2466019ce2461",
+  "design_site_root": "tasarimlar/",
+  "sites": [
+    {
+      "slug": "acht2800",
+      "path": "tasarimlar/acht2800/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "blau-stein",
+      "path": "tasarimlar/blau-stein/",
+      "status": "partially-mapped"
+    },
+    {
+      "slug": "cct-art-of-driving",
+      "path": "tasarimlar/cct-art-of-driving/",
+      "status": "partially-mapped"
+    },
+    {
+      "slug": "cct-erinnerung",
+      "path": "tasarimlar/cct-erinnerung/",
+      "status": "partially-mapped"
+    },
+    {
+      "slug": "deniz-yildizi",
+      "path": "tasarimlar/deniz-yildizi/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "eiswerk2800",
+      "path": "tasarimlar/eiswerk2800/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "firn2800",
+      "path": "tasarimlar/firn2800/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "golge",
+      "path": "tasarimlar/golge/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "hatice-ninenin-mantilari",
+      "path": "tasarimlar/hatice-ninenin-mantilari/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "kamm2800",
+      "path": "tasarimlar/kamm2800/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "kanat",
+      "path": "tasarimlar/kanat/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "kirinti",
+      "path": "tasarimlar/kirinti/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "kivrik",
+      "path": "tasarimlar/kivrik/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "kose",
+      "path": "tasarimlar/kose/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "lebzelter",
+      "path": "tasarimlar/lebzelter/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "mil24",
+      "path": "tasarimlar/mil24/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "pof",
+      "path": "tasarimlar/pof/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "quarta",
+      "path": "tasarimlar/quarta/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "riedenhaus",
+      "path": "tasarimlar/riedenhaus/",
+      "status": "awaiting-audit"
+    },
+    {
+      "slug": "st-hippolyt",
+      "path": "tasarimlar/st-hippolyt/",
+      "status": "awaiting-audit"
+    }
+  ],
+  "elements": [
+    {
+      "id": "tfv.kinetic-marquee.v1",
+      "title": "Kinetic Marquee",
+      "type": "block",
+      "block": "tfv/kinetic-marquee",
+      "source_site": "cct-art-of-driving",
+      "source_files": [
+        "tasarimlar/cct-art-of-driving/style.css",
+        "tasarimlar/cct-art-of-driving/app.js"
+      ],
+      "source_selectors": [
+        ".drive-ticker",
+        ".ticker-track"
+      ],
+      "source_js": [
+        "CSS keyframes: tickerMove"
+      ],
+      "design_role": "rhythm / transition / typography",
+      "editable": [
+        "text",
+        "direction",
+        "duration",
+        "size",
+        "separator",
+        "pauseOnHover",
+        "Gutenberg text/color/font/padding"
+      ],
+      "pattern": "tfv/furesart-kinetic-roadster",
+      "translation": "behavioral mapping: CSS animation retained as native scoped block style, no foreign page JS",
+      "status": "implemented"
+    },
+    {
+      "id": "tfv.editorial-split.v1",
+      "title": "Editorial Split Stage",
+      "type": "block",
+      "block": "tfv/editorial-split",
+      "source_site": "blau-stein",
+      "source_files": [
+        "tasarimlar/blau-stein/index.html"
+      ],
+      "source_selectors": [
+        ".hero",
+        ".hero-left",
+        ".hero-art",
+        ".editorial"
+      ],
+      "source_js": [],
+      "design_role": "dramatic asymmetric image/text composition",
+      "editable": [
+        "two native InnerBlocks columns",
+        "ratio",
+        "gap",
+        "minHeight",
+        "reverse",
+        "mobileOrder",
+        "Gutenberg color/spacing"
+      ],
+      "pattern": "tfv/furesart-editorial-split",
+      "translation": "CSS grid becomes supported layout and native InnerBlocks; source artwork is not copied",
+      "status": "implemented"
+    },
+    {
+      "id": "tfv.filmic-hero.v1",
+      "title": "Filmic Road Hero",
+      "type": "pattern",
+      "pattern": "tfv/furesart-filmic-hero",
+      "block": "tfv/hero",
+      "source_site": "cct-art-of-driving",
+      "source_files": [
+        "tasarimlar/cct-art-of-driving/style.css",
+        "tasarimlar/cct-art-of-driving/app.js"
+      ],
+      "source_selectors": [
+        ".drive-hero",
+        ".hero-picture",
+        ".hero-shadow",
+        ".hero-center"
+      ],
+      "source_js": [
+        "home()"
+      ],
+      "design_role": "emotional first impression / layered picture / high contrast",
+      "editable": [
+        "hero heading",
+        "eyebrow",
+        "intro",
+        "buttons",
+        "media IDs",
+        "focal point",
+        "overlay",
+        "position",
+        "motion"
+      ],
+      "translation": "existing TFV hero native attributes; no generic HTML injection",
+      "status": "implemented-as-pattern"
+    },
+    {
+      "id": "tfv.experience-tabs.v1",
+      "title": "Emotion Selector",
+      "type": "mapping",
+      "block": "tfv/tabs",
+      "source_site": "cct-art-of-driving",
+      "source_files": [
+        "tasarimlar/cct-art-of-driving/app.js"
+      ],
+      "source_selectors": [
+        ".feel-explorer",
+        ".feel-selector",
+        ".feel-tab"
+      ],
+      "source_js": [
+        "experiences",
+        "feel-tab data-feel"
+      ],
+      "design_role": "emotion exploration / tabs with pictures and copy",
+      "editable": [
+        "tab titles",
+        "tab panels",
+        "images",
+        "colors",
+        "responsive settings"
+      ],
+      "translation": "existing tfv/tabs plus editable tab blocks; per-tab image/state needs fidelity tests",
+      "status": "existing-block-mapping-not-yet-validated"
+    },
+    {
+      "id": "tfv.tour-grid.v1",
+      "title": "Grand Touring Cards",
+      "type": "mapping",
+      "block": "tfv/cards",
+      "source_site": "cct-art-of-driving",
+      "source_files": [
+        "tasarimlar/cct-art-of-driving/app.js"
+      ],
+      "source_selectors": [
+        ".trip-grid",
+        ".trip-card"
+      ],
+      "source_js": [
+        "TOUR",
+        "tripCard",
+        "tripGrid"
+      ],
+      "design_role": "trip collection and route browsing",
+      "editable": [
+        "tfv_tour collection",
+        "card style",
+        "image",
+        "title",
+        "description",
+        "buttons",
+        "responsive columns"
+      ],
+      "translation": "map JS TOUR data to WordPress collection; not copied automatically",
+      "status": "existing-block-mapping-not-yet-validated"
+    },
+    {
+      "id": "tfv.feeling-explorer.v1",
+      "title": "Feeling Explorer",
+      "type": "block",
+      "block": "tfv/feeling-explorer",
+      "child_block": "tfv/feeling-item",
+      "source_site": "cct-erinnerung",
+      "source_files": [
+        "tasarimlar/cct-erinnerung/index.html",
+        "tasarimlar/cct-erinnerung/style.css",
+        "tasarimlar/cct-erinnerung/app.js"
+      ],
+      "source_selectors": [
+        ".feel-explorer",
+        ".feel-selector",
+        ".feel-tab",
+        ".feel-image",
+        ".feel-text"
+      ],
+      "source_js": [
+        "experiences[]",
+        "setupFeelings()",
+        "[data-feel] click, image/copy state update"
+      ],
+      "design_role": "interactive three-stage emotional storytelling: choice → photo → memory",
+      "editable": [
+        "number and order of feeling-item blocks",
+        "label",
+        "eyebrow",
+        "title",
+        "text",
+        "imageId",
+        "imageAlt",
+        "navLabel",
+        "accentColor",
+        "minHeight",
+        "photoRatio",
+        "Gutenberg color and spacing"
+      ],
+      "pattern": "tfv/furesart-feeling-explorer",
+      "translation": "source JS-driven DOM replacements are rebuilt as accessible Gutenberg child blocks with server-rendered panels and progressively enhanced tabs. No imported source script.",
+      "status": "implemented-source-level; runtime-qa-required"
+    },
+    {
+      "id": "tfv.cinematic-story.v1",
+      "title": "Cinematic Story Scene",
+      "type": "block",
+      "block": "tfv/cinema-scene",
+      "source_site": "cct-erinnerung",
+      "source_files": [
+        "tasarimlar/cct-erinnerung/style.css",
+        "tasarimlar/cct-erinnerung/app.js"
+      ],
+      "source_selectors": [
+        ".cinema-section",
+        ".cinema-image",
+        ".cinema-body",
+        ".cinema-big-word",
+        ".cinema-section:after"
+      ],
+      "source_js": [
+        "CSS hover image scale, no custom state handler"
+      ],
+      "design_role": "sensorial chapter break with layered image, emotionally weighted typography and monumental word",
+      "editable": [
+        "eyebrow",
+        "heading",
+        "highlight",
+        "body",
+        "watermark",
+        "buttonText",
+        "buttonUrl",
+        "imageId",
+        "imageAlt",
+        "overlayColor",
+        "overlayOpacity",
+        "minHeight",
+        "contentPosition",
+        "imageDrift",
+        "Gutenberg color/spacing"
+      ],
+      "pattern": "tfv/furesart-cinema-story",
+      "translation": "Original CSS image layer, two-level display composition, gradient overlay and giant word are represented by one native dynamic Gutenberg block with direct inspector/RichText controls.",
+      "status": "implemented-source-level; runtime-qa-required"
+    }
+  ]
+}
