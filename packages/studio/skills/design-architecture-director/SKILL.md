@@ -30,6 +30,15 @@ For EACH source submit one coverage entry with ID, decision and concrete reason.
 8. NATIVE DELIVERY PLAN: Gutenberg blocks, fonts and assets must be verified against real installed WordPress capabilities. Define editable element-to-attribute map; do not use opaque Custom HTML layouts, fabricated blocks, inaccessible gestures or fake reviews. Include responsive 320/375/768/1024/1440, focus, keyboard, alt text, text expansion, reduced motion and no-JS behavior.
 9. CRITIQUE AND VERIFY: screen recognition, hierarchy, alignment, image truth, mobile recomposition and editability. If there is no live evidence, label NOT_RUN. Do not award subjective quality scores in this Skill. The Apple-grade skill audits craft after receiving this architecture handoff.
 
+## Mandatory iconography policy | NO EMOJI / NO GLYPH ICONS
+**HARD DESIGN GATE:** Never generate or approve emoji, smileys, dingbats, Unicode pictographs, text stars, hearts, decorative arrows, checkmarks, flag emoji or emoji-style bullets as website UI icons. This includes brand marks, hero accents, navigation, buttons, banners, carousels, empty states, alerts and toasts. Decorative text symbols are not a professional icon system. A font glyph rendering as a monochrome icon is still not an acceptable substitute.
+
+Instead, design a small, original, brand-specific **SVG icon family** (typically 16/20/24px, aligned viewBoxes, consistent stroke weight/optical size, defined hover/focus states). Reuse a real, installed/verified SVG icon asset or licensed icon component when appropriate. Keep SVG source assets local where possible, track authorship and rights, and avoid copying restricted third-party icons or Apple SF Symbols without confirming license. Icons must inherit the site's semantic colors, have appropriate contrast, render at mobile and 200% text zoom, and never require emoji fonts.
+
+Decorative icons use `aria-hidden="true"` and meaningful control labels stay in real text; icon-only interactive controls need an accessible name (`aria-label` or visually hidden text). Never replace critical information with an icon alone. Preserve actual prose, prices, units, mathematical notation and legally required marks; this rule prohibits **pictographs used as design assets**, not normal written language.
+
+**Acceptance gate:** Before any design handoff or release, inspect source and rendered UI for literal emoji/pictographic glyphs (including Unicode arrow and star substitutes) in icon roles, then verify the SVG alternatives, keyboard access and semantics. If any remain, mark `BLOCKER_TO_LAUNCH`, correct and recheck. A descriptive plan is not proof that rendered icons were verified.
+
 ## ANTI-GENERIC GATE
 Check whether all candidates share: same giant centered headline, split image hero, off-white with orange accents, identical grotesk font, rounded 3-column card grids, repeated pills, generic reveal animation, fabricated testimonials. These may be correct for a particular brief but REQUIRE explanation. A distinctive architecture should still look like its client's business after the logo is hidden.
 

@@ -49,6 +49,9 @@ Specify semantic tokens for background, surface, surface-alt, ink, muted text, p
 
 Design for readable body text, consistent alignment, headline shape, appropriate word lengths in TR/DE/EN/FR/HR, Turkish diacritics, translated expansion, 200% text resize and applicable 400% zoom/reflow. Record rights and provenance of images, typography, references and icons.
 
+## Mandatory iconography gate
+Never pass through emojis, smileys, decorative Unicode stars, arrows, hearts, ticks or icon-font glyphs as visual interface icons, even when they look monochrome. Reject them at design review. Create or choose consistent, rights-cleared SVG assets or verified accessible native icon components, with aligned viewBoxes, optical sizing, semantic colors, keyboard-visible focus states where interactive and proper `aria-hidden` / accessible-name treatment. Audit actual generated markup and rendered interface, not just the concept text. The policy applies to navigation, brand accents, product actions, banners, status and empty states. Genuine text punctuation, copyright marks and mathematical characters are not UI icons.
+
 ## Phase 4 | COMPONENT CONTRACTS
 For every interactive unit define: purpose, registered block name (or explicitly NEW_BLOCK_PROPOSAL), WordPress editing location and required customer role, states (default, hover, focus, selected, disabled, loading, error, empty, success), keyboard handling, pointer/touch behavior, accessible name, reduced motion and no-JS fallback. User actions must be reversible or confirmable. Never invent working checkout, reservations, operating hours, rankings, testimonials, customer photos or prices.
 

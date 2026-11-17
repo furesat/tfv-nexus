@@ -9,6 +9,8 @@
 6. A concept carries no fake measured design quality score or production readiness claim.
 
 ## Negative
+- A layout, brand mark, menu, CTA, toast or ticker using emojis, decorative arrows/stars/checkmarks as glyph icons rather than real SVG assets must fail the design gate; verify source AND rendered result.
+- Icon-only controls without accessible names or decorative SVGs exposed as meaningless screen-reader announcements must fail.
 - Missing, duplicate, fabricated or reordered source ID should be rejected by semantic validation (order can vary but set must match).
 - Incorrect chosen_direction should be rejected.
 - Three routes that differ in one font or palette label only should be rejected.

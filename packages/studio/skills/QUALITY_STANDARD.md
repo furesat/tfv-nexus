@@ -55,6 +55,9 @@ Use each dimension below at **0, 1, 2, 3, 4**; record a concrete design artifact
 
 **Weighted design result:** `sum(weight * rating / 4)`, maximum 100. Use **`NOT_RATED`** if any dimension lacks necessary evidence; do not report a numeric total. A real staging page should aim for **at least 90/100 with no dimension below 3**, but this is a proposed review threshold, **not a measured current result**. A human reviewer (or an explicitly verified visual review process) must judge the subjective dimensions. Never auto-pass a screenshot-free proposal.
 
+## No-emoji iconography standard (all nine skills)
+Design deliverables must not use Unicode emojis, smileys or decorative text pictographs (arrows, stars, hearts, ticks, flag emoji) as visual UI icons. Use original or verified-licensed local SVG icons, existing confirmed native icon components or accessible vector assets. No emoji font dependencies or decorative Unicode fallback. Require consistent dimensions and stroke, keyboard/focus behavior, sufficient non-text contrast and correct `aria-hidden` or icon-button accessible labels. Check actual HTML/CSS/JS and rendered pages before release; a violation is a `BLOCKER_TO_LAUNCH`, regardless of aesthetic score. Ordinary punctuation, copyright, currencies and real mathematical notation remain text.
+
 ### Hard failures, regardless of total score
 
 - An element is visually attractive but the customer cannot edit its core copy, media, CTA, navigation or promised settings in their role.
