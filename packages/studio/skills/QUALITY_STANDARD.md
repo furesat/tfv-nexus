@@ -60,6 +60,9 @@ Design deliverables must not use Unicode emojis, smileys or decorative text pict
 
 ### Hard failures, regardless of total score
 
+- Emoji, smileys or decorative Unicode arrows/symbols posing as UI icons or branding. Replace with original small SVG icons and correct accessible names; check actual block editability.
+
+
 - An element is visually attractive but the customer cannot edit its core copy, media, CTA, navigation or promised settings in their role.
 - Broken keyboard navigation/focus, inaccessible interactive controls, reduced-motion override missing when needed, illegible critical text or missing meaningful fallback.
 - A generated scene presented as factual proof of a property, customer, vehicle, booking, award or price; unlicensed media or invented review/testimonial.

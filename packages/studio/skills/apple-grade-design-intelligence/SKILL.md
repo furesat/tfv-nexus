@@ -44,6 +44,9 @@ Generate THREE substantially different creative directions for the client. Each 
 
 The Kıvrık simit shop from the V2 experiment is a creative example, not a design template. Its oversized editorial typography, toasted paper atmosphere and product illustration must NOT be reused blindly across clients. Avoid default white-with-glass, giant rounded cards, stock textures and repeated identical grids.
 
+## Original micro-icons, NO emojis
+**HARD GATE:** Read `references/ORIGINAL_MICRO_ICONS.md`. Never place emoji/smileys, ornamental characters (✳, ✦, ✨, ★, ❤️), Unicode arrows (↗, ↘, ↑, →, ➜) or dingbat checkmarks (✓, ✔) as UI icons, buttons, badges, CTA marks or branding. These are typographic glyph substitutes, not designed assets. Generate small original SVG icon paths or use a properly licensed consistent vector icon system, with 16/20/24 px optical sizing, semantic currentColor, coherent strokes and accurate aria labeling. In WordPress use native editable registered blocks/assets, never opaque Custom HTML as a workaround. Any decorative glyph shortcut is a P1 design blocker regardless of numeric design score. Review HTML/JS/CSS/SVG text and frontend screenshot before approval. Legitimate currency/maths and meaningful textual symbols are not restricted.
+
 ## Phase 3 | DESIGN SYSTEM AND TYPOGRAPHY
 Specify semantic tokens for background, surface, surface-alt, ink, muted text, primary/on-primary, accent/on-accent, borders, feedback and focus. Choose type, scale, line-length, rhythm, spacing, radii, depth and meaningful motion. All WordPress fonts and block settings must exist on target installation. Use real Global Styles and theme.json, native Gutenberg attributes, pattern structure and InnerBlocks. Do not hide content or layout in Custom HTML or rely on arbitrary CSS overrides.
 

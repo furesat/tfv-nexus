@@ -262,7 +262,8 @@
         "editable_fields",
         "token_strategy",
         "accessibility_plan",
-        "media_provenance"
+        "media_provenance",
+        "icon_system"
       ],
       "properties": {
         "native_block_strategy": {
@@ -288,6 +289,32 @@
         "media_provenance": {
           "type": "string",
           "minLength": 15
+        },
+        "icon_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rendering",
+            "uses_decorative_glyphs",
+            "accessible_controls",
+            "size_plan"
+          ],
+          "properties": {
+            "rendering": {
+              "const": "ORIGINAL_SVG"
+            },
+            "uses_decorative_glyphs": {
+              "const": false
+            },
+            "accessible_controls": {
+              "type": "string",
+              "minLength": 20
+            },
+            "size_plan": {
+              "type": "string",
+              "minLength": 10
+            }
+          }
         }
       }
     },

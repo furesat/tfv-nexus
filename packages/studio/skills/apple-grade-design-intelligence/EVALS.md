@@ -23,3 +23,9 @@ WordPress PHP single-site + multisite tests, MCP tests, PHPCS, Gutenberg editor 
 - Every catalog entry points to a bundled readable file, HTTPS original reference, and safe summary rather than redistributed source text.
 - The Native MCP mirror text_files() recurses the `references` and `sources` directories and includes Markdown/JSON files.
 - Design creation references the library selectively; restricted/404 source statuses never count as verified source content.
+
+## Micro-icon anti-emoji gate
+- All decorative icons must be independently drawn SVG or compatible licensed vector assets.
+- `✳ ↗ ★ ✓ ❤️` as nav icons, CTAs or brand motifs must block release.
+- Verify 16/20/24px optical sizing, accessible icon-only buttons, currentColor, states and native-editable assets.
+- Treat repeated fake sparkle branding as a design failure rather than a valid premium style.

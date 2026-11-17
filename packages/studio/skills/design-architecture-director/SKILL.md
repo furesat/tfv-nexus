@@ -2,7 +2,7 @@
 name: tfv-design-architecture-director
 description: Design Architecture Director for TFV Nexus. Evaluates all 27 research notes to generate distinct web compositions, type voices, color systems and editable, accessible design plans.
 license: GPL-2.0-or-later
-version: 1.0.0
+version: 1.1.0
 ---
 # TFV Design Architecture Director | 27 Sources, One Design Intelligence
 
@@ -38,6 +38,9 @@ Instead, design a small, original, brand-specific **SVG icon family** (typically
 Decorative icons use `aria-hidden="true"` and meaningful control labels stay in real text; icon-only interactive controls need an accessible name (`aria-label` or visually hidden text). Never replace critical information with an icon alone. Preserve actual prose, prices, units, mathematical notation and legally required marks; this rule prohibits **pictographs used as design assets**, not normal written language.
 
 **Acceptance gate:** Before any design handoff or release, inspect source and rendered UI for literal emoji/pictographic glyphs (including Unicode arrow and star substitutes) in icon roles, then verify the SVG alternatives, keyboard access and semantics. If any remain, mark `BLOCKER_TO_LAUNCH`, correct and recheck. A descriptive plan is not proof that rendered icons were verified.
+
+## MANDATORY SVG micro-icon rule
+Before composing any hero, CTA, badge, brand detail or interactive control, read `references/ORIGINAL_MICRO_ICONS.md`. Do not substitute emoji or Unicode decorative symbols (such as ✳, ↗, ✨, ★, → or checkmarks) for graphic design. Independently draw purposeful small SVG icons with consistent 16/20/24 px optical sizes, viewBox, vector paths, currentColor, focus semantics and accessible names. For WordPress, map every icon to an actually registered editable component or properly licensed editable media asset, not opaque Custom HTML. In page QA, scan rendered DOM, generated HTML/CSS/JS and pseudo-element content for prohibited glyphs. A found glyph shortcut BLOCKS handoff until changed to an original accessible vector icon. Currency/math/text are not icons.
 
 ## ANTI-GENERIC GATE
 Check whether all candidates share: same giant centered headline, split image hero, off-white with orange accents, identical grotesk font, rounded 3-column card grids, repeated pills, generic reveal animation, fabricated testimonials. These may be correct for a particular brief but REQUIRE explanation. A distinctive architecture should still look like its client's business after the logo is hidden.

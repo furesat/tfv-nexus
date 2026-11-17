@@ -22,3 +22,11 @@
 
 ## Smoke and release gates
 Run real WP single and Multisite PHP tests, MCP skills discovery and get-skill part=sources, editor validation, PHPCS and customer-role edit/save/reopen on isolated staging. No line in this file claims those tests ran. PR must stay draft/unmerged until user authorizes release.
+
+## Micro-icon regression (mandatory)
+- Reject CTA labels with decorative ↗, ✳ or emoji as a stand-in for an icon.
+- Accept original 20px SVG path icons with currentColor, consistent strokes and aria-hidden beside labelled text.
+- Accept meaningful currencies, mathematical signs and ordinary prose.
+- Reject icon fonts, CSS pseudo-element Unicode arrows and SVG text emojis as evasions.
+- Require a verified registered editable WordPress icon asset/block where applicable. Never silently use Custom HTML.
+- A static glyph scan alone is not full accessibility review.

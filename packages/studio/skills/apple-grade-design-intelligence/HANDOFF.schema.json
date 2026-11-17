@@ -95,7 +95,8 @@
         "typography",
         "composition",
         "motion",
-        "editability"
+        "editability",
+        "icon_system"
       ],
       "properties": {
         "semantic_colors": {
@@ -121,6 +122,27 @@
         "editability": {
           "type": "string",
           "minLength": 12
+        },
+        "icon_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "decorative_unicode",
+            "accessibility"
+          ],
+          "properties": {
+            "method": {
+              "const": "ORIGINAL_SVG"
+            },
+            "decorative_unicode": {
+              "const": false
+            },
+            "accessibility": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
         }
       }
     },

@@ -264,7 +264,13 @@
     ],
     "token_strategy": "Use editable semantic colors, type roles and grid spacing through theme.json and TFV design tokens.",
     "accessibility_plan": "Plan keyboard focus, contrast, predictable errors, reduced motion, 320px reflow; run tests separately.",
-    "media_provenance": "Demo images are concepts only; verify customer media rights and IDs before any real publication."
+    "media_provenance": "Demo images are concepts only; verify customer media rights and IDs before any real publication.",
+    "icon_system": {
+      "rendering": "ORIGINAL_SVG",
+      "uses_decorative_glyphs": false,
+      "accessible_controls": "Decorative SVG aria-hidden and focusable=false, icon-only controls have explicit aria-label and keyboard focus.",
+      "size_plan": "Custom 16/20/24 CSS px icons, consistent stroke weights and currentColor."
+    }
   },
   "verification": {
     "design_quality": "NOT_RUN",

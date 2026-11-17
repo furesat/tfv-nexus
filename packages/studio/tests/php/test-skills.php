@@ -151,6 +151,19 @@ $arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
 $arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_good );
 T::ok( $arch_result['accepted'], 'Valid complete research handoff accepted' );
 
+// Original small SVG icon hard gate for architecture and Apple-grade skills.
+T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/ORIGINAL_MICRO_ICONS.md' ), 'Architecture skill bundles original SVG icon policy' );
+T::ok( is_readable( Skills::dir() . 'apple-grade-design-intelligence/references/ORIGINAL_MICRO_ICONS.md' ), 'Apple-grade skill bundles original SVG icon policy' );
+T::contains( '✳', file_get_contents( Skills::dir() . 'design-architecture-director/references/ORIGINAL_MICRO_ICONS.md' ), 'Icon policy explicitly calls out decorative glyph errors' );
+T::contains( 'ORIGINAL_MICRO_ICONS.md', file_get_contents( Skills::dir() . 'design-architecture-director/SKILL.md' ), 'Architecture director requires icon quality gate' );
+T::contains( 'ORIGINAL_MICRO_ICONS.md', file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/SKILL.md' ), 'Apple-grade reviewer requires icon gate' );
+$arch_no_svg = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+$arch_no_svg->implementation->icon_system->uses_decorative_glyphs = true;
+T::ok( (bool) Json_Schema::validate( $arch_no_svg, Skills::schema( 'design-architecture-director' ) ), 'Architecture rejects glyph-based icons' );
+$apple_no_svg = json_decode( file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/EXAMPLE.json' ) );
+$apple_no_svg->design_system->icon_system->decorative_unicode = true;
+T::ok( (bool) Json_Schema::validate( $apple_no_svg, Skills::schema( 'apple-grade-design-intelligence' ) ), 'Apple-grade rejects glyph-based icons' );
+
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
 $off = Skills::select( 'Build a new website for a bakery' );
