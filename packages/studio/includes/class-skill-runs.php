@@ -341,7 +341,6 @@ final class Skill_Runs {
 			}
 		);
 
-
 		// Source-complete architecture research never grants authority. Every stored
 		// reference must be considered exactly once before selecting a visual route.
 		if ( 'design-architecture-director' === $skill ) {
@@ -508,7 +507,6 @@ final class Skill_Runs {
 			}
 		}
 
-
 		// Visual QA is progressive: a strong one-prompt first pass must not
 		// pretend to be fully tested. Only release-gate claims require full proof.
 		if ( 'visual-qa-director' === $skill ) {
@@ -653,7 +651,7 @@ final class Skill_Runs {
 			if ( count( $seen ) !== count( $weights ) ) {
 				$errors[] = '$.quality.dimensions: all eight rubric dimensions are required.';
 			}
-			if ( 'MEASURED' === $quality['score_status'] && isset( $quality['score'] ) && (int) $quality['score'] !== (int) round( $sum ) ) {
+			if ( 'MEASURED' === $quality['score_status'] && isset( $quality['score'] ) && 0 !== ( (int) $quality['score'] - (int) round( $sum ) ) ) {
 				$errors[] = '$.quality.score: does not match weighted dimension ratings.';
 			}
 			if ( 'PROPOSAL_ONLY' !== $data['status'] && 'MEASURED' !== $quality['score_status'] ) {
