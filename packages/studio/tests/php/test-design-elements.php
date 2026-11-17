@@ -44,3 +44,56 @@ T::contains( 'Das Wir', $feeling_html, 'Fourth feeling remains in no-JS server r
 $cinema_html = do_blocks( $patterns['furesart-cinema-story']['content'] );
 T::contains( 'tfv-cinema-scene__watermark', $cinema_html, 'Cinematic scene exposes editable visual watermark' );
 T::contains( 'Unsere Geschichte', $cinema_html, 'Cinematic CTA is server-rendered' );
+
+
+// Real WordPress save/reload of edited and reordered native child blocks.
+$tfv_edited_feelings = parse_blocks( $patterns['furesart-feeling-explorer']['content'] );
+$tfv_edited_feelings[0]['innerBlocks'][0]['attrs']['label'] = 'Der Aufbruch';
+$tfv_edited_feelings[0]['innerBlocks'][0]['attrs']['text'] = 'Die neue Geschichte wird im Editor gepflegt.';
+$tfv_last_feeling = array_pop( $tfv_edited_feelings[0]['innerBlocks'] );
+array_unshift( $tfv_edited_feelings[0]['innerBlocks'], $tfv_last_feeling );
+$tfv_fsave = wp_insert_post(
+	wp_slash(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'TFV Feeling Explorer editability test',
+			'post_content' => serialize_blocks( $tfv_edited_feelings ),
+		)
+	),
+	true
+);
+T::ok( ! is_wp_error( $tfv_fsave ) && $tfv_fsave > 0, 'Editable Feeling Explorer saved as a WordPress draft' );
+if ( ! is_wp_error( $tfv_fsave ) && $tfv_fsave > 0 ) {
+	$tfv_freload = parse_blocks( get_post_field( 'post_content', $tfv_fsave ) );
+	T::same( 'tfv/feeling-explorer', $tfv_freload[0]['blockName'], 'Feeling parent survives WordPress save/reload' );
+	T::same( 'Das Wir', $tfv_freload[0]['innerBlocks'][0]['attrs']['label'], 'Reordered feeling items retain new order' );
+	T::same( 'Der Aufbruch', $tfv_freload[0]['innerBlocks'][1]['attrs']['label'], 'Inline edited label remains editable on reload' );
+	T::contains( 'Die neue Geschichte', $tfv_freload[0]['innerBlocks'][1]['attrs']['text'], 'Edited narrative survives persistence' );
+	T::contains( 'Der Aufbruch', do_blocks( get_post_field( 'post_content', $tfv_fsave ) ), 'Edited feeling renders for visitors' );
+	wp_delete_post( $tfv_fsave, true );
+}
+
+// Independent cinema attributes must also survive a real WordPress draft save.
+$tfv_cinema_edit = parse_blocks( $patterns['furesart-cinema-story']['content'] );
+$tfv_cinema_edit[0]['attrs']['heading'] = 'Die Straße erzählt';
+$tfv_cinema_edit[0]['attrs']['watermark'] = 'FREIHEIT';
+$tfv_cinema_save = wp_insert_post(
+	wp_slash(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'TFV Cinema Scene editability test',
+			'post_content' => serialize_blocks( $tfv_cinema_edit ),
+		)
+	),
+	true
+);
+T::ok( ! is_wp_error( $tfv_cinema_save ) && $tfv_cinema_save > 0, 'Cinematic scene saves as an editable draft' );
+if ( ! is_wp_error( $tfv_cinema_save ) && $tfv_cinema_save > 0 ) {
+	$tfv_cinema_reload = parse_blocks( get_post_field( 'post_content', $tfv_cinema_save ) );
+	T::same( 'Die Straße erzählt', $tfv_cinema_reload[0]['attrs']['heading'], 'Edited scene heading persists' );
+	T::same( 'FREIHEIT', $tfv_cinema_reload[0]['attrs']['watermark'], 'Decorative layer remains independently editable' );
+	T::contains( 'FREIHEIT', do_blocks( get_post_field( 'post_content', $tfv_cinema_save ) ), 'Edited decorative layer renders' );
+	wp_delete_post( $tfv_cinema_save, true );
+}
