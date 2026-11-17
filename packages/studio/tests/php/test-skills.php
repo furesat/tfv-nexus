@@ -125,7 +125,7 @@ T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Archit
 $source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
 T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
 T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
-T::same( 'tfv-design-architecture-director@1.1.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+T::same( 'tfv-design-architecture-director@1.2.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
 $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
@@ -163,6 +163,43 @@ T::ok( (bool) Json_Schema::validate( $arch_no_svg, Skills::schema( 'design-archi
 $apple_no_svg = json_decode( file_get_contents( Skills::dir() . 'apple-grade-design-intelligence/EXAMPLE.json' ) );
 $apple_no_svg->design_system->icon_system->decorative_unicode = true;
 T::ok( (bool) Json_Schema::validate( $apple_no_svg, Skills::schema( 'apple-grade-design-intelligence' ) ), 'Apple-grade rejects glyph-based icons' );
+
+// Architecture v1.2: typed user brief, grayscale wireframes and portfolio anti-clone.
+$arch_v12 = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
+T::same( array(), Json_Schema::validate( $arch_v12, Skills::schema( 'design-architecture-director' ) ), 'v1.2 source complete example validates' );
+T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/BRIEF_WIREFRAME_PROTOCOL.md' ), 'Design brief and wireframe protocol is bundled' );
+$portfolio_path = Skills::dir() . 'design-architecture-director/references/PORTFOLIO_MEMORY.json';
+T::ok( is_readable( $portfolio_path ), 'Code-reviewed FuresArt memory bundled' );
+$portfolio_v12 = json_decode( file_get_contents( $portfolio_path ), true );
+T::same( 4, count( $portfolio_v12['entries'] ), 'Exactly four code-reviewed FuresArt examples in baseline' );
+T::same( 100, array_sum( array_column( $portfolio_v12['features'], 'weight' ) ), 'Anti-clone signature weights total 100' );
+$arch_brief_too_long = json_decode( wp_json_encode( $arch_v12 ) );
+$arch_brief_too_long->creative_brief->questions_asked = array( 'a question', 'second question', 'third question', 'fourth question' );
+T::ok( (bool) Json_Schema::validate( $arch_brief_too_long, Skills::schema( 'design-architecture-director' ) ), 'Creative brief allows no more than three questions' );
+$arch_missing_wireframe = json_decode( wp_json_encode( $arch_v12 ) );
+unset( $arch_missing_wireframe->directions[0]->wireframe );
+T::ok( (bool) Json_Schema::validate( $arch_missing_wireframe, Skills::schema( 'design-architecture-director' ) ), 'Each direction requires a grayscale-first wireframe' );
+$arch_duplicate_signatures = json_decode( wp_json_encode( $arch_v12 ), true );
+$arch_duplicate_signatures['directions'][1]['signature'] = $arch_duplicate_signatures['directions'][0]['signature'];
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_duplicate_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_duplicate_signatures );
+T::contains( 'signatures are too similar', implode( ' ', $arch_duplicate_result['errors'] ), 'Different prose is not enough to bypass wireframe signature diversity' );
+$arch_color_swap = json_decode( wp_json_encode( $arch_v12 ), true );
+foreach ( array( 'hero_geometry', 'product_layout', 'section_flow' ) as $dimension ) {
+    $arch_color_swap['directions'][1]['signature'][ $dimension ] = $arch_color_swap['directions'][0]['signature'][ $dimension ];
+}
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_color_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_color_swap );
+T::contains( 'signatures are too similar', implode( ' ', $arch_color_result['errors'] ), 'Changing only other style fields cannot bypass identical geometry' );
+$arch_cloned = json_decode( wp_json_encode( $arch_v12 ), true );
+$arch_cloned['directions'][0]['signature'] = $portfolio_v12['entries'][0]['signature'];
+$arch_cloned['selected_direction'] = $arch_cloned['directions'][0]['id'];
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_clone_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_cloned );
+T::contains( 'approximate portfolio clone', implode( ' ', $arch_clone_result['errors'] ), 'POF structure cloned despite new creative prose and background choice' );
+$arch_run = Skills::select( 'Design a bakery website' )['run_id'];
+$arch_accepted = Skill_Runs::submit( $arch_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_v12 ), true ) );
+T::ok( $arch_accepted['accepted'], 'Distinct catalog-first layout with explicitly inferred brief is accepted' );
 
 // Owner settings.
 Skills::save_settings( array( 'always_on' => array( 'customer-editability-auditor' ), 'disabled' => array( 'creative-art-director' ) ) );
