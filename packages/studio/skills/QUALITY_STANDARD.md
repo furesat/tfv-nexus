@@ -106,3 +106,6 @@ For every page, section and interaction, agents must provide:
 Regression priority **P0:** unapproved write, credential disclosure, data loss, invented real booking, malicious script. **P1:** fake editability, missing blocks, broken link, inaccessible interaction, wrong language-site overwrite. **P2:** inconsistent design, repetitive cards, color/motion polish, minor mobile density.
 
 A P0/P1 is a **release blocker**. Do not fix a failure by weakening an assertion or renaming a gate. Produce a corrected design/code proposal and re-test. Maintain the **single PR #35**, docs-only `[skip ci]`, and no plugin runtime or WordPress write without separate approval.
+
+## Optional Cloud design research skill
+Design Architecture Director Cloud is opt-in and independently registered. It contains the unchanged v1.4 core, every one of the 27 research references and all semantic Anti-Clone/Visual-DNA/icon/QA requirements, plus six adapted Claude methods and ten optional theme references. When selected it replaces, rather than duplicates, the base architecture stage. The new method catalogue cannot authorize site writes, plugin installs, deployment or vendor brand reuse.
