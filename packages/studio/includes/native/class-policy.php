@@ -1,6 +1,6 @@
 <?php
 /**
- * Central delegation, isolation, audit and exact human approval.
+ * Central delegation, isolation and audit.
  *
  * @package TFV\Studio
  */
@@ -146,7 +146,7 @@ final class Policy {
 	}
 
 	/**
-	 * Enforce module, tool, operation and exact human approval policies.
+	 * Enforce module, tool and operation permissions.
 	 *
 	 * @param mixed $site_id Operation site id.
 	 * @param mixed $name Operation name.
@@ -171,55 +171,14 @@ final class Policy {
 		}
 		if ( 'tfv_network_create_site' === $name && ( ! is_super_admin( get_current_user_id() ) || '*' !== $g['sites'] ) ) {
 			return new \WP_Error( 'tfv_native_network_denied', 'Creating sites requires an unrestricted Network Owner grant.' ); }
-		// Generic REST must not bypass delegation, approvals, code or network policy.
+		// Generic REST must not bypass delegation, code or network policy.
 		if ( in_array( $name, array( 'wp_rest_write', 'wp_rest_delete', 'wp_rest_read' ), true ) ) {
 			$route = isset( $args['route'] ) ? $args['route'] : ( isset( $args['path'] ) ? $args['path'] : '' );
 			if ( ! is_string( $route ) || ! preg_match( '#^/wp/v2/(posts|pages|media|categories|tags)(?:/\d+)?$#D', $route ) ) {
 				return new \WP_Error( 'tfv_native_rest_guard', 'Use dedicated tools. Generic REST is limited to core content routes.' );
 			}
 		}
-		$unknown_write = 'write' === $operation && 0 === strpos( $name, 'wp_ability_' ) && 0 !== strpos( $name, 'wp_ability_tfv_studio_' ) && 0 !== strpos( $name, 'wp_ability_tfv_nexus_deploy_' );
-		if ( ( self::critical( $name, $category, $args ) || $unknown_write ) && ! self::consume_approval( $site_id, $name, $args ) ) {
-			$hash = self::request_hash( $site_id, $name, $args );
-			set_site_transient(
-				'tfv_native_request_' . $hash,
-				array(
-					'actor'   => get_current_user_id(),
-					'site_id' => $site_id,
-					'tool'    => $name,
-					'hash'    => $hash,
-					'summary' => self::summary( $args ),
-					'preview' => \TFV_Native_MCP\Text_Redactor::redact_value( $args ),
-				),
-				600
-			);
-			return new \WP_Error( 'tfv_native_human_approval', 'Exact human approval required in Network Admin AI Control Center. Request ' . $hash );
-		}
 		return true;
-	}
-
-	/**
-	 * Classify operations that need independent human approval.
-	 *
-	 * @param mixed $name Operation name.
-	 * @param mixed $category Operation category.
-	 * @param array $args Operation args.
-	 * @return mixed
-	 */
-	public static function critical( $name, $category, array $args ) {
-		if ( 'wp_cli_run' === $name ) {
-			return (bool) \TFV_Native_MCP\Cli_Router\Router::classify( isset( $args['command'] ) && is_string( $args['command'] ) ? $args['command'] : '' )->write; }
-		if ( in_array( $name, array( 'wp_ability_tfv_nexus_deploy_install_plugin', 'wp_ability_tfv_nexus_deploy_stage_package', 'wp_ability_tfv_nexus_deploy_stage_from_url', 'wp_ability_tfv_nexus_deploy_preview' ), true ) ) {
-			return false; } // Staging creates a verified preview only; installer independently enforces exact production approval.
-		if ( \TFV\Studio\Guard\Editability_Guard::flagged( $name, $args ) ) {
-			return true; }
-		if ( preg_match( '/delete|remove_user|execute_php|search_replace|history_apply|update_core|run_cron|send_email/', $name ) || in_array( $category, array( 'users', 'privileged', 'cli' ), true ) ) {
-			return true;
-		}
-		if ( 'wp_cli_run' === $name || preg_match( '/install.plugin|update.plugin|install.theme|update.theme|activate.plugin|deactivate.plugin|switch.theme|nexus.deploy/', $name ) ) {
-			return 'production' === wp_get_environment_type();
-		}
-		return ! empty( $args['force_delete'] ) || ! empty( $args['force'] ) || isset( $args['role'] ) || isset( $args['roles'] );
 	}
 
 	/**
@@ -241,24 +200,10 @@ final class Policy {
 			'wp://menus/all'                => array( 'wp_list_menus' ),
 			'wp://site/theme-templates'     => array( 'wp_list_templates' ),
 			'wp://site/stats'               => array( 'wp_count_posts', 'wp_list_comments', 'wp_list_users', 'wp_count_terms' ),
-			// Static approval UI contains no site data or approval authority.
+			// Static compatibility UI contains no site data or authority.
 			'ui://tfv-nexus-mcp/approval'   => array(),
 		);
 		return array_key_exists( $uri, $map ) ? $map[ $uri ] : null;
-	}
-
-	/**
-	 * Create a secret-free payload fingerprint for audit.
-	 *
-	 * @param array $args Operation args.
-	 * @return mixed
-	 */
-	private static function summary( array $args ) {
-		// Never put values, tokens, passwords or raw code in a review or audit.
-		return array(
-			'argument_names' => array_keys( $args ),
-			'payload_sha256' => hash( 'sha256', wp_json_encode( $args ) ),
-		);
 	}
 
 	/**
@@ -289,53 +234,6 @@ final class Policy {
 			}
 		}
 		return $value;
-	}
-
-	/**
-	 * Record an expiring approval from a verified owner browser.
-	 *
-	 * @param mixed $hash Operation hash.
-	 * @return mixed
-	 */
-	public static function approve( $hash ) {
-		if ( ! Control_Center::browser_owner() || ! preg_match( '/^[a-f0-9]{64}$/D', $hash ) ) {
-			return false;
-		}
-		$request = get_site_transient( 'tfv_native_request_' . $hash );
-		if ( ! is_array( $request ) || get_current_user_id() !== (int) $request['actor'] ) {
-			return false;
-		}
-		// add_option is an atomic INSERT. Approval consumption uses DELETE CAS.
-		return add_network_option(
-			get_current_network_id(),
-			'tfv_native_approval_' . $hash,
-			array(
-				'expires' => time() + 300,
-				'request' => $hash,
-			)
-		);
-	}
-
-	/**
-	 * Atomically consume the exact actor-bound approval once.
-	 *
-	 * @param mixed $site Operation site.
-	 * @param mixed $tool Operation tool.
-	 * @param array $args Operation args.
-	 * @return mixed
-	 */
-	private static function consume_approval( $site, $tool, array $args ) {
-		$hash = self::request_hash( $site, $tool, $args );
-		$key  = 'tfv_native_approval_' . $hash;
-		$row  = get_network_option( get_current_network_id(), $key );
-		if ( ! is_array( $row ) || time() > $row['expires'] ) {
-			return false;
-		}
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Owner-scoped plugin tables; prepared values; fresh reads/CAS required for isolation.
-		$deleted = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE site_id=%d AND meta_key=%s AND meta_value=%s", get_current_network_id(), $key, maybe_serialize( $row ) ) );
-		wp_cache_delete( get_current_network_id() . ':' . $key, 'site-options' );
-		return 1 === $deleted;
 	}
 
 	/**

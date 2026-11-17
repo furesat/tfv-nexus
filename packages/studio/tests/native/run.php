@@ -14,8 +14,7 @@ $checks=array();function ok($condition,$name,$detail=null){global $checks;$check
 wp_set_current_user(1);Engine::schema();
 $grant=array('enabled'=>true,'mode'=>'owner-autopilot','sites'=>'*','denied_tools'=>array(),'denied_categories'=>array(),'operations'=>array('read','write'));
 update_site_option(Policy::OPTION,array(1=>$grant));
-ok(!Policy::critical('wp_ability_tfv_nexus_deploy_stage_from_url','tfv-nexus-deploy',array()),'Signed file staging requires no human approval');
-ok(!Policy::critical('wp_ability_tfv_nexus_deploy_stage_package','tfv-nexus-deploy',array()),'Raw ZIP staging requires no human approval');
+// The former standalone secondary-approval classification is intentionally removed.
 
 $reg=new TFV_Native_MCP\Tools\Tool_Registry();$reg->auto_discover();Engine::register_tools($reg);(new TFV_Native_MCP\Tools\Dynamic_Tool_Registrar())->register_to($reg);
 $resources=new TFV_Native_MCP\Resources\Resource_Registry();$resources->auto_discover();
@@ -66,7 +65,7 @@ $uid=wp_insert_user(array('user_login'=>'native_delegate_'.strtolower(wp_generat
 ok(!Policy::site_allowed(1)&&Policy::site_allowed($sid),'Ordinary admin only sees member/granted sites');$delegated=Policy::authorize(1,'wp_list_pages',array(),$reg->get_tool('wp_list_pages'));ok(is_wp_error($delegated),'Ordinary admin cannot access main site');$network=Policy::authorize($sid,'tfv_network_create_site',array('slug'=>'no','title'=>'No'),$reg->get_tool('tfv_network_create_site'));ok(is_wp_error($network),'Ordinary admin cannot create network site');wp_set_current_user(1);
 $grants[1]['denied_tools']=array('wp_list_pages');update_site_option(Policy::OPTION,$grants);$off=calltool('wp_list_pages',array('site_id'=>$sid));ok(isset($off['error']),'Central tool off switch enforced');$grants[1]=$grant;update_site_option(Policy::OPTION,$grants);
 $rest=calltool('wp_rest_write',array('site_id'=>1,'route'=>'/tfv-nexus-deploy/v1/install-plugin','body'=>array()));ok(isset($rest['error']),'Generic REST cannot bypass deployment gate');
-$critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(is_wp_error($critical)&&$critical->get_error_code()==='tfv_native_human_approval','Destructive operation requires independent human approval');ok(!TFV\Studio\Native\Control_Center::browser_owner(),'OAuth/CLI cannot approve its own request');
+$critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(true===$critical,'Granted owner can execute a high-impact call without secondary human approval');
 ok(TFV\Studio\Native\Deploy_Lock::acquire(),'Atomic deployment lock acquired');ok(!TFV\Studio\Native\Deploy_Lock::acquire(),'Concurrent deployment lock refused');TFV\Studio\Native\Deploy_Lock::release();
 $discovery=rest_do_request(new WP_REST_Request('GET','/tfv-nexus-mcp/v1/discovery/oauth-protected-resource'));ok($discovery->get_status()===200,'Real REST OAuth discovery',$discovery->get_data());
 $register=new WP_REST_Request('POST','/tfv-nexus-mcp/v1/oauth/register');$register->set_header('content-type','application/json');$register->set_body(wp_json_encode(array('client_name'=>'Native integration QA','redirect_uris'=>array('http://127.0.0.1:54321/callback'),'token_endpoint_auth_method'=>'none','grant_types'=>array('authorization_code','refresh_token','urn:ietf:params:oauth:grant-type:device_code'),'response_types'=>array('code'))));$response=rest_do_request($register);$client=$response->get_data();ok($response->get_status()===201&&!empty($client['client_id']),'OAuth dynamic client registration',$client);
@@ -98,15 +97,17 @@ $siteWrite=calltool('wp_create_page',array('site_id'=>$sid,'title'=>'Denied by s
 $siteRead=calltool('wp_list_pages',array('site_id'=>$sid));ok(!isset($siteRead['error'])&&empty($siteRead['result']['isError']),'Per-site read policy still permits reads');
 $perSite[1]=$grant;update_site_option(Policy::OPTION,$perSite);
 wp_set_current_user($uid);ok(TFV_Native_MCP\Auth\Connect_Policy::current_user_can_connect('oauth'),'Enrolled subsite admin can authorise central OAuth without root membership');wp_set_current_user(1);
-// Browser approval is bound to exact arguments and is consumed once.
-$approvalArgs=array('id'=>$postid);$approval=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));
-$hash=Policy::request_hash($sid,'wp_delete_page',$approvalArgs);
-$_COOKIE[LOGGED_IN_COOKIE]=wp_generate_auth_cookie(1,time()+600,'logged_in');
-ok(TFV\Studio\Native\Control_Center::browser_owner(),'Real signed browser cookie is required for approval');
-ok(Policy::approve($hash),'Owner approves exact queued request');
-$changed=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid+1),$reg->get_tool('wp_delete_page'));ok(is_wp_error($changed),'Approval cannot authorise a different object');
-$approved=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));ok(true===$approved,'Exact approval is consumed atomically');
-$again=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));ok(is_wp_error($again),'Approval replay is refused');unset($_COOKIE[LOGGED_IN_COOKIE]);
+// Secondary human approval is disabled; delegation and deny lists remain authoritative.
+$approvalArgs=array('id'=>$postid);
+$approved=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));
+ok(true===$approved,'Authorised destructive operation has no additional approval prompt');
+$restricted=get_site_option(Policy::OPTION);
+$restricted[1]['denied_tools']=array('wp_delete_page');
+update_site_option(Policy::OPTION,$restricted);
+$blocked=Policy::authorize($sid,'wp_delete_page',$approvalArgs,$reg->get_tool('wp_delete_page'));
+ok(is_wp_error($blocked)&&$blocked->get_error_code()==='tfv_native_policy_denied','Explicit tool deny still protects high-impact operations');
+$restricted[1]=$grant;
+update_site_option(Policy::OPTION,$restricted);
 // Both direct bytes and two-step binary uploads stay in the selected site.
 $bytes=file_get_contents(TFV_STUDIO_DIR.'assets/demo/inselbucht.jpg');
 $uploaded=calltool('wp_upload_media',array('site_id'=>$sid,'filename'=>'native-qa.jpg','content_base64'=>base64_encode($bytes),'title'=>'Native upload QA','alt_text'=>'Disposable landscape'));$image=payload($uploaded);ok(!empty($image['id']),'Real media upload creates attachment in selected site',$uploaded);

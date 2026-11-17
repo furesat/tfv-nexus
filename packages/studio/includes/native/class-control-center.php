@@ -93,10 +93,6 @@ final class Control_Center {
 				if ( is_wp_error( $result ) ) {
 					wp_die( 'Provider validation failed. Existing credentials were retained; no secret value is displayed.', 400 ); }
 				Policy::audit( $site_id, 'tfv_provider_credentials', array( 'provider' => $provider ), 'configured' );
-		} elseif ( 'approve' === $operation ) {
-			$hash = isset( $_POST['request_hash'] ) ? sanitize_text_field( wp_unslash( $_POST['request_hash'] ) ) : '';
-			if ( ! Policy::approve( $hash ) ) {
-				wp_die( 'Request expired, already approved or belongs to another actor.', 409 ); }
 		} elseif ( 'retire-legacy' === $operation ) {
 			// Human cutover requires a fresh authenticated native probe recorded by
 			// the owner, plus explicit acknowledgement. Never delete legacy records.
@@ -194,7 +190,7 @@ final class Control_Center {
 		echo '<label><input type="checkbox" name="enabled" value="1" ' . checked( Engine::enabled(), true, false ) . '> Enable native engine on the main site</label> ';
 		submit_button( 'Save engine state', 'secondary', 'submit', false );
 		echo '</form>';
-		echo '<h2>Owner Autopilot & delegated access</h2><p>Routines use the granted tools without repeated prompts. Destruction, arbitrary code, user privilege changes and production code deployment require exact human approval. A grant never expands OAuth scopes.</p>';
+		echo '<h2>Owner Autopilot & delegated access</h2><p>Authorised tools run without a secondary human approval step. WordPress capabilities, OAuth scopes, delegated site access and tool restrictions still apply.</p>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only owner view; saving still requires the signed browser and nonce.
 		$actor = isset( $_GET['actor'] ) ? absint( $_GET['actor'] ) : get_current_user_id();
 		if ( ! get_user_by( 'id', $actor ) ) {
@@ -251,20 +247,6 @@ final class Control_Center {
 			echo '<option>' . esc_html( $provider ) . '</option>'; }
 		echo '</select></label></p><textarea class="large-text code" rows="4" autocomplete="off" name="provider_input" placeholder="Credential JSON for the selected provider"></textarea>';
 		submit_button( 'Validate and save provider', 'secondary', 'submit', false );
-		echo '</form>';
-		echo '<h2>Approve exact request</h2><p>Paste the request hash returned by the refused native tool. Approval expires in 5 minutes and is single use for this actor, network, site and exact argument payload.</p>';
-		global $wpdb;
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Owner-scoped plugin tables; prepared values; fresh reads/CAS required for isolation.
-		$pending = $wpdb->get_results( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->sitemeta} WHERE site_id=%d AND meta_key LIKE %s ORDER BY meta_id DESC LIMIT 50", get_current_network_id(), $wpdb->esc_like( '_site_transient_tfv_native_request_' ) . '%' ), ARRAY_A );
-		foreach ( $pending as $entry ) {
-			$request = maybe_unserialize( $entry['meta_value'] );
-			if ( ! is_array( $request ) || get_current_user_id() !== (int) $request['actor'] || ! get_site_transient( 'tfv_native_request_' . $request['hash'] ) ) {
-				continue; }
-			echo '<details><summary>' . esc_html( $request['tool'] . ' / site ' . $request['site_id'] . ' / ' . $request['hash'] ) . '</summary><pre>' . esc_html( wp_json_encode( isset( $request['preview'] ) ? $request['preview'] : $request['summary'], JSON_PRETTY_PRINT ) ) . '</pre></details>';
-		}
-		self::start_form( 'approve' );
-		echo '<input class="large-text" name="request_hash" pattern="[a-f0-9]{64}" required placeholder="SHA-256 request hash">';
-		submit_button( 'Approve this exact request', 'secondary', 'submit', false );
 		echo '</form>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only network-owner audit filter.
 		$audit_site = isset( $_GET['audit_site'] ) ? absint( $_GET['audit_site'] ) : 0;
