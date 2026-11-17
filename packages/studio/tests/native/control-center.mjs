@@ -17,7 +17,12 @@ try {
   await page.getByRole('heading', {name:'TFV Nexus · AI Control Center',exact:true}).waitFor();
   await page.getByRole('heading', {name:'Owner Autopilot & delegated access',exact:true}).waitFor();
   await page.locator('textarea[name="site_rules"]').waitFor();
-  await page.locator('input[name="request_hash"]').waitFor();
+  const grant = page.locator('form').filter({has:page.locator('input[name="operation"][value="grant"]')});
+  await grant.locator('input[name="writes"]').waitFor();
+  if (await page.locator('input[name="request_hash"]').count()) {
+    throw Error('Removed secondary approval form must not be rendered');
+  }
+  await page.getByText('Authorised tools run without a secondary human approval step.', {exact:false}).waitFor();
   const engine = page.locator('form').filter({has:page.locator('input[name="operation"][value="engine"]')});
   if(!await engine.locator('input[name="enabled"]').isChecked())throw Error('Native engine must be enabled in disposable fixture');
   await page.screenshot({path:process.env.TFV_NATIVE_SCREENSHOT || '/tmp/native-control-desktop.png',fullPage:true});
