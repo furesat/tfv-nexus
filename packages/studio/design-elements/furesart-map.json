@@ -71,7 +71,7 @@
     {
       "slug": "hatice-ninenin-mantilari",
       "path": "tasarimlar/hatice-ninenin-mantilari/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partially-implemented; design-fidelity-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Hand-drawn mantı still life, familial prose, editorial dishes and illustrative demo order",
@@ -98,7 +98,7 @@
     {
       "slug": "kirinti",
       "path": "tasarimlar/kirinti/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partially-implemented; design-fidelity-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Bakery pieces, hearty combo sections and local demonstration basket",
@@ -107,7 +107,7 @@
     {
       "slug": "kivrik",
       "path": "tasarimlar/kivrik/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partially-implemented; design-fidelity-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Simit illustration, tightly focused product story and demo product selection",
@@ -143,7 +143,7 @@
     {
       "slug": "pof",
       "path": "tasarimlar/pof/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partially-implemented; design-fidelity-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Art-directed poğaça illustrations, kitchen story and reversible menu demo basket",
@@ -1042,7 +1042,7 @@
     {
       "id": "tfv.hatice-ninenin-mantilari.family-menu-selection.v1",
       "title": "Family Menu with Demo Basket",
-      "type": "mapping",
+      "type": "block",
       "source_site": "hatice-ninenin-mantilari",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -1066,8 +1066,10 @@
         "dialog keyboard"
       ],
       "candidate_block": "tfv/cards + reusable demo basket interaction candidate",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Reusable Gutenberg local-only quantity basket with editable priced entries, accessible native dialog and a visible fictional-use disclaimer; no payment, inventory, order dispatch, personal data or network API. The original brand-specific animations/art direction are not imported.",
+      "status": "native-demo-basket-implemented; live-browser-and-original-parity-qa-pending",
+      "block": "tfv/demo-basket",
+      "pattern": "tfv/furesart-hatice-demo-menu"
     },
     {
       "id": "tfv.kamm2800.topographic-field-notes.v1",
@@ -1218,7 +1220,7 @@
     {
       "id": "tfv.kirinti.crumb-cart.v1",
       "title": "Bakery Demo Basket",
-      "type": "mapping",
+      "type": "block",
       "source_site": "kirinti",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -1240,8 +1242,10 @@
         "keyboard close"
       ],
       "candidate_block": "reusable demo basket interaction candidate",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Reusable Gutenberg local-only quantity basket with editable priced entries, accessible native dialog and a visible fictional-use disclaimer; no payment, inventory, order dispatch, personal data or network API. The original brand-specific animations/art direction are not imported.",
+      "status": "native-demo-basket-implemented; live-browser-and-original-parity-qa-pending",
+      "block": "tfv/demo-basket",
+      "pattern": "tfv/furesart-kirinti-demo-basket"
     },
     {
       "id": "tfv.kivrik.simit-illustration.v1",
@@ -1274,7 +1278,7 @@
     {
       "id": "tfv.kivrik.simit-selection.v1",
       "title": "Simple Illustrated Food Picker",
-      "type": "mapping",
+      "type": "block",
       "source_site": "kivrik",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -1295,8 +1299,10 @@
         "accessible selection"
       ],
       "candidate_block": "tfv/cards + demo basket candidate",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Reusable Gutenberg local-only quantity basket with editable priced entries, accessible native dialog and a visible fictional-use disclaimer; no payment, inventory, order dispatch, personal data or network API. The original brand-specific animations/art direction are not imported.",
+      "status": "native-demo-basket-implemented; live-browser-and-original-parity-qa-pending",
+      "block": "tfv/demo-basket",
+      "pattern": "tfv/furesart-kivrik-simit-demo"
     },
     {
       "id": "tfv.kose.pharmacy-manifesto.v1",
@@ -1506,7 +1512,7 @@
     {
       "id": "tfv.pof.pastry-cart.v1",
       "title": "Poğaça Demo Basket",
-      "type": "mapping",
+      "type": "block",
       "source_site": "pof",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -1528,8 +1534,10 @@
         "keyboard behavior"
       ],
       "candidate_block": "reusable demo basket candidate",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Reusable Gutenberg local-only quantity basket with editable priced entries, accessible native dialog and a visible fictional-use disclaimer; no payment, inventory, order dispatch, personal data or network API. The original brand-specific animations/art direction are not imported.",
+      "status": "native-demo-basket-implemented; live-browser-and-original-parity-qa-pending",
+      "block": "tfv/demo-basket",
+      "pattern": "tfv/furesart-pof-pastry-demo"
     },
     {
       "id": "tfv.quarta.vienna-nocturne.v1",

@@ -23,6 +23,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-st
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimator' ), 'Demo stay estimator is registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/collection-explorer' ), 'Native Collection Explorer Gutenberg block registered' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/demo-basket' ), 'Editable local demonstration basket registered as native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -74,6 +75,20 @@ T::contains( 'Bergkristall', $tfv_specimen_html, 'Specimen catalog renders edita
 T::contains( 'data-tfv-entry', $tfv_specimen_html, 'Specimen records exposed for progressive search' );
 $tfv_collection_element = Design_Elements::discover( array( 'id' => 'tfv.blau-stein.specimen-cabinet.v1' ) );
 T::same( 'tfv/collection-explorer', $tfv_collection_element['element']['block'], 'AI finds mapped native catalog block' );
+
+
+foreach ( array( 'furesart-hatice-demo-menu', 'furesart-kirinti-demo-basket', 'furesart-kivrik-simit-demo', 'furesart-pof-pastry-demo' ) as $tfv_basket_slug ) {
+	T::ok( isset( $patterns[ $tfv_basket_slug ] ), 'Demo basket pattern registered: ' . $tfv_basket_slug );
+	T::ok( has_block( 'tfv/demo-basket', $patterns[ $tfv_basket_slug ]['content'] ), 'Pattern contains editable native basket: ' . $tfv_basket_slug );
+	T::ok( ! has_block( 'core/html', $patterns[ $tfv_basket_slug ]['content'] ), 'Demo basket pattern has no injected HTML: ' . $tfv_basket_slug );
+}
+$tfv_basket_html = do_blocks( $patterns['furesart-hatice-demo-menu']['content'] );
+T::contains( 'data-tfv-demo-basket', $tfv_basket_html, 'Basket server-renders local-only enhancement root' );
+T::contains( 'data-tfv-add', $tfv_basket_html, 'Basket provides add-item controls' );
+T::contains( '<dialog', $tfv_basket_html, 'Accessible native dialog markup rendered' );
+T::contains( 'keine echte Bestellung', $tfv_basket_html, 'Visitor sees non-commerce disclaimer' );
+$tfv_basket_element = Design_Elements::discover( array( 'id' => 'tfv.hatice-ninenin-mantilari.family-menu-selection.v1' ) );
+T::same( 'tfv/demo-basket', $tfv_basket_element['element']['block'], 'AI maps family menu selection to demo basket' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );
