@@ -25,6 +25,65 @@ function calltool($name,$args=array(),$allowed=null){return rpc('tools/call',arr
 function payload($result){$r=$result['result']??array();if(isset($r['structuredContent']))return $r['structuredContent'];foreach($r['content']??array() as $c){if(($c['type']??'')==='text')return json_decode($c['text'],true);}return $r;}
 $init=rpc('initialize',array('protocolVersion'=>'2025-03-26','capabilities'=>new stdClass(),'clientInfo'=>array('name'=>'native-qa','version'=>'1')));ok(isset($init['result']),'MCP initialise',$init);
 $defs=$reg->get_all_definitions();ok(count($defs)>100,'Full tool catalogue materialises',count($defs));$missing=array();foreach($defs as $def){if(!in_array('site_id',$def['inputSchema']['required']??array(),true))$missing[]=$def['name'];}ok(!$missing,'Every tool schema requires site_id',$missing);
+// Every registered Studio Ability must be reachable through the native
+// MCP catalogue, not just listed in a PHP settings screen.
+$native_names = array_column( $defs, 'name' );
+$registered_studio = array_values( array_filter(
+    array_keys( wp_get_abilities() ),
+    static function ( $name ) {
+        return 0 === strpos( $name, 'tfv-studio/' );
+    }
+) );
+$missing_studio = array();
+foreach ( $registered_studio as $ability_name ) {
+    $tool_name = 'wp_ability_' . str_replace( array( '/', '-' ), '_', $ability_name );
+    if ( ! in_array( $tool_name, $native_names, true ) ) {
+        $missing_studio[] = $ability_name;
+    }
+}
+ok( ! $missing_studio, 'Every registered Studio Ability is native-MCP discoverable', $missing_studio );
+// Prove the key Studio feature providers actually return data via MCP.
+$elements_response = calltool( 'wp_ability_tfv_studio_get_design_elements', array(
+    'site_id' => 1,
+    'source_site' => 'golge',
+) );
+$elements_data = payload( $elements_response );
+ok( empty( $elements_response['error'] ) && ! empty( $elements_data['elements'] ), 'FuresArt native design-element registry is readable over MCP' );
+
+$studio_capabilities = calltool( 'wp_ability_tfv_studio_get_design_capabilities', array(
+    'site_id' => 1,
+    'block' => 'tfv/hero',
+) );
+$capabilities_data = payload( $studio_capabilities );
+ok( empty( $studio_capabilities['error'] ) && ! empty( $capabilities_data['blocks']['tfv/hero'] ), 'Nexus MCP returns registered Studio block attributes' );
+
+ok( in_array( 'wp_ability_tfv_studio_preview_design', $native_names, true ), 'Read-only compiler preview is a native MCP tool' );
+ok( in_array( 'wp_ability_tfv_studio_compile_design', $native_names, true ), 'Draft-only compiler is a native MCP tool' );
+
+// The preview must work over the real MCP transport without changing posts.
+$compiler_document = array(
+    'schema' => \TFV\Studio\Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array( 'type' => 'heading', 'text' => 'Native MCP compiler check' ),
+        array( 'type' => 'paragraph', 'text' => 'Editable WordPress text' ),
+    ),
+);
+$preview = calltool( 'wp_ability_tfv_studio_preview_design', array(
+    'site_id' => 1,
+    'document' => $compiler_document,
+) );
+$preview_data = payload( $preview );
+ok( empty( $preview['error'] ) && ! empty( $preview_data['ready_for_draft'] ) && false !== strpos( (string) ( $preview_data['markup'] ?? '' ), 'wp:heading' ), 'Native MCP executes read-only compiler preview', $preview_data );
+
+// Source features without native equivalents must never be silently imported.
+$compiler_bad_document = $compiler_document;
+$compiler_bad_document['dependencies'] = array( 'javascript' => array( '/unmapped.js' ) );
+$blocked_preview = calltool( 'wp_ability_tfv_studio_preview_design', array(
+    'site_id'  => 1,
+    'document' => $compiler_bad_document,
+) );
+$blocked_data = payload( $blocked_preview );
+ok( empty( $blocked_data['ready_for_draft'] ) && ! empty( $blocked_data['report']['blockers'] ), 'Nexus preview fails closed on external JavaScript' );
 $status=calltool('tfv_network_status',array('site_id'=>1));ok(!isset($status['error'])&&is_array(get_site_option('tfv_nexus_native_probe')),'Authenticated native status records cutover probe');
 $list=calltool('tfv_network_sites',array('site_id'=>1));ok(!isset($list['error']),'List authorised network sites',$list);
 $missing=calltool('wp_list_pages',array());ok(isset($missing['error']),'Missing site_id rejected',$missing);

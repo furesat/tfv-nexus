@@ -88,6 +88,13 @@ foreach ( array( 'en', 'fr', 'hr' ) as $lang ) {
 	}
 	$target      = wpmu_create_blog( get_network()->domain, $path, 'CCT ' . strtoupper( $lang ), get_current_user_id() );
 	$tfv_blogs[] = $target;
+	// This freshly created disposable site may receive a default static front
+	// page from WordPress/network bootstrap. Clear only its front-page pointer
+	// so migration tests an empty target; production collision guards stay strict.
+	Core::on_site( $target, static function () {
+		update_option( 'page_on_front', 0 );
+		update_option( 'show_on_front', 'posts' );
+	} );
 	$section     = $build( $lang );
 	$plan        = Section_Migration::plan( array( 'source_site_id' => $source, 'source_root_page_id' => $section['root'], 'target_site_id' => $target, 'mode' => 'draft', 'overwrite_policy' => 'skip' ) );
 	T::ok( is_array( $plan ), "$lang: migration plan created" . ( is_wp_error( $plan ) ? ': ' . $plan->get_error_message() : '' ) );

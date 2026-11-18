@@ -36,6 +36,11 @@ jobs:
           tools: composer
       - run: npm ci --no-audit --no-fund && npm run build && npm run zip && npm run test:configurator
         working-directory: packages/studio
+      - name: Syntax-check Design Compiler capture and visual comparison CLI
+        working-directory: packages/studio
+        run: |
+          node --check bin/capture-design.mjs
+          node --check bin/compare-design.mjs
       - run: composer install --no-interaction --prefer-dist && vendor/bin/phpcs
         working-directory: packages/studio
       - run: sha256sum tfv-dynamic-studio.zip > tfv-dynamic-studio.zip.sha256
@@ -144,6 +149,14 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"; rm -f /tmp/native-http-fixture.json /tmp/native-browser-state.json' EXIT
           for attempt in 1 2 3 4 5; do curl -fsS http://localhost:18992/wp-json/ >/dev/null && break || sleep 1; done
+          # Browser capture -> versioned IR -> real Nexus Studio compiler.
+          node packages/studio/bin/capture-design.mjs "file://$PWD/packages/studio/tests/e2e/fixtures/compiler-source-class.html" /tmp/native-design-ir-class.json main
+          php packages/studio/tests/e2e/verify-captured-ir.php /tmp/native-wp /tmp/native-design-ir-class.json
+          node packages/studio/bin/capture-design.mjs "file://$PWD/packages/studio/tests/e2e/fixtures/compiler-source-blocked.html" /tmp/native-design-ir-blocked.json main
+          php packages/studio/tests/e2e/verify-captured-ir.php /tmp/native-wp /tmp/native-design-ir-blocked.json blocked
+          node packages/studio/bin/capture-design.mjs "file://$PWD/packages/studio/tests/e2e/fixtures/compiler-source-mobile.html" /tmp/native-design-ir-mobile.json main
+          php packages/studio/tests/e2e/verify-captured-ir.php /tmp/native-wp /tmp/native-design-ir-mobile.json responsive
+          node packages/studio/bin/compare-design.mjs "file://$PWD/packages/studio/tests/e2e/fixtures/compiler-source.html" "file://$PWD/packages/studio/tests/e2e/fixtures/compiler-source.html" /tmp/native-design-selfdiff
           php packages/studio/tests/native/http-fixture.php
           node packages/studio/tests/native/http.mjs
           MCP_FIXTURE=/tmp/native-http-fixture.json node packages/studio/tests/mcp/platform.mjs

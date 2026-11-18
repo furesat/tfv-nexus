@@ -17,7 +17,10 @@ try {
   await page.getByRole('heading', {name:'TFV Nexus · AI Control Center',exact:true}).waitFor();
   await page.getByRole('heading', {name:'Owner Autopilot & delegated access',exact:true}).waitFor();
   await page.locator('textarea[name="site_rules"]').waitFor();
-  await page.locator('input[name="request_hash"]').waitFor();
+  // Owner Autopilot has no obsolete secondary request approval form.
+  // Check delegated access and owner-only engine controls instead.
+  if (!await page.locator('input[name="operation"][value="grant"]').count()) throw Error('Delegated access grant form is missing');
+  if (await page.locator('input[name="request_hash"]').count()) throw Error('Obsolete secondary approval field unexpectedly present');
   const engine = page.locator('form').filter({has:page.locator('input[name="operation"][value="engine"]')});
   if(!await engine.locator('input[name="enabled"]').isChecked())throw Error('Native engine must be enabled in disposable fixture');
   await page.screenshot({path:process.env.TFV_NATIVE_SCREENSHOT || '/tmp/native-control-desktop.png',fullPage:true});

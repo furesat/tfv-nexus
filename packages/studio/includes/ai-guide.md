@@ -30,6 +30,7 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `get-blueprint-schema`, `validate-blueprint`, `apply-blueprint`, `export-blueprint` | **Site Blueprint**: the preferred way to build or copy a whole site (section 4.1) |
 | `export-theme` | Turn the current design into a standalone WordPress block theme the customer owns (zip, optional install) |
 | `convert-to-core` | Make a page independent of the plugin: TFV blocks become core blocks (cover, columns, gallery, details, buttons). Default: a draft copy |
+| `preview-design` / `compile-design` | **TFV Nexus Design Compiler (experimental):** read-only versioned HTML/React design IR analysis and guarded new Gutenberg draft creation. Captured source CSS/JS remain fidelity blockers unless native mappings are verified; see `docs/DESIGN-COMPILER.md`. Use `preview-design` first. No site overwrite or publishing. |
 | `design-page` | **AI Designer.** Describe the page in words (DE/EN/TR): industry, design and sections are chosen, and an editable block page is built. Then fill the texts with `update-block`. `dry_run` returns only the plan |
 | `list-site-kits`, `install-site-kit`, `remove-site-kit` | Ready-made sites: pages, menu, header, footer and design in one call (boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa, agency) |
 | `list-theme-parts`, `apply-theme-part`, `restore-theme-part`, `set-page-template` | **Theme Builder.** Header and footer designs, page templates `tfv-landing` (full width), `tfv-page`, `tfv-detail` and `tfv-canvas` |
