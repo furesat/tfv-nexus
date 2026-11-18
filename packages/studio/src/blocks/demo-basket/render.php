@@ -9,27 +9,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tfv_a          = wp_parse_args(
+$tfv_a        = wp_parse_args(
 	$attributes,
 	array(
-		'heading'      => 'Ausgewählte Stücke',
-		'intro'        => '',
-		'cartLabel'    => 'Merkliste öffnen',
-		'addLabel'     => 'Hinzufügen',
-		'removeLabel'  => 'Entfernen',
-		'emptyLabel'   => 'Noch keine Auswahl.',
-		'totalLabel'   => 'Beispielsumme',
-		'closeLabel'   => 'Schließen',
-		'disclaimer'   => 'Reine Design-Demo. Keine Bestellung, Bezahlung oder Datenübertragung.',
-		'currency'     => 'EUR',
-		'locale'       => 'de-AT',
-		'items'        => array(),
+		'heading'       => 'Ausgewählte Stücke',
+		'intro'         => '',
+		'cartLabel'     => 'Merkliste öffnen',
+		'addLabel'      => 'Hinzufügen',
+		'removeLabel'   => 'Entfernen',
+		'emptyLabel'    => 'Noch keine Auswahl.',
+		'totalLabel'    => 'Beispielsumme',
+		'closeLabel'    => 'Schließen',
+		'disclaimer'    => 'Reine Design-Demo. Keine Bestellung, Bezahlung oder Datenübertragung.',
+		'currency'      => 'EUR',
+		'locale'        => 'de-AT',
+		'items'         => array(),
 	)
 );
-$tfv_items      = array();
-$tfv_currency   = strtoupper( (string) $tfv_a['currency'] );
-$tfv_locale     = (string) $tfv_a['locale'];
-$tfv_labels     = array();
+$tfv_items    = array();
+$tfv_currency = strtoupper( (string) $tfv_a['currency'] );
+$tfv_locale   = (string) $tfv_a['locale'];
+$tfv_labels   = array();
 
 if ( ! preg_match( '/^[A-Z]{3}$/', $tfv_currency ) ) {
 	$tfv_currency = 'EUR';
@@ -55,7 +55,7 @@ foreach ( array_slice( (array) $tfv_a['items'], 0, 40 ) as $tfv_item ) {
 foreach ( array( 'cartLabel', 'addLabel', 'removeLabel', 'emptyLabel', 'totalLabel', 'closeLabel' ) as $tfv_key ) {
 	$tfv_labels[ $tfv_key ] = sanitize_text_field( (string) $tfv_a[ $tfv_key ] );
 }
-$tfv_config     = array_merge(
+$tfv_config  = array_merge(
 	array(
 		'items'    => $tfv_items,
 		'currency' => $tfv_currency,
@@ -63,8 +63,8 @@ $tfv_config     = array_merge(
 	),
 	$tfv_labels
 );
-$tfv_uid        = wp_unique_id( 'tfv-demo-basket-' );
-$tfv_wrapper    = get_block_wrapper_attributes( array( 'class' => 'tfv-demo-basket' ) );
+$tfv_uid     = wp_unique_id( 'tfv-demo-basket-' );
+$tfv_wrapper = get_block_wrapper_attributes( array( 'class' => 'tfv-demo-basket' ) );
 
 echo '<section ' . $tfv_wrapper . ' data-tfv-demo-basket data-tfv-config="' . esc_attr( wp_json_encode( $tfv_config ) ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WP wrapper and escaped JSON.
 echo '<header class="tfv-demo-basket__header"><h2>' . esc_html( $tfv_a['heading'] ) . '</h2><p>' . esc_html( $tfv_a['intro'] ) . '</p></header>';
