@@ -99,6 +99,16 @@ test( 'duplicate names fail closed rather than selecting an arbitrary card', () 
     assert.equal( f.rooms[ 0 ].lastEvent, undefined );
 } );
 
+test( 'duplicate room labels still fail closed when only one is eligible', () => {
+    const f = fixture( { names: [ 'Standard', 'Standard', 'Suite' ], capacities: [ 2, 4, 4 ], guests: 4 } );
+    assert.equal( f.rooms[ 0 ].disabled, true );
+    f.rooms[ 1 ].checked = false;
+    f.rooms[ 2 ].checked = true;
+    f.click( 'Standard' );
+    assert.equal( f.rooms[ 2 ].checked, true );
+    assert.equal( f.rooms[ 1 ].lastEvent, undefined );
+} );
+
 test( 'room above guest capacity is not selected', () => {
     const f = fixture( { guests: 4 } );
     assert.equal( f.rooms[ 0 ].disabled, true );
