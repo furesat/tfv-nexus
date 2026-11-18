@@ -86,6 +86,28 @@ try {
     assert.ok( reopened.some( ( b ) => b.name === 'tfv/editorial-split' ),
         'Native editable dining split must remain a Gutenberg block' );
     assert.equal( reopened.filter( ( b ) => b.isValid === false ).length, 0, 'No invalid Gutenberg blocks' );
+    // Capture real isolated WordPress frontend renderings for subsequent source-side visual QA.
+    // These screenshots are review evidence, NOT a claim of pixel parity.
+    for ( const [ label, width, height ] of [
+        [ 'desktop', 1440, 900 ],
+        [ 'tablet', 820, 1000 ],
+        [ 'mobile', 390, 844 ],
+    ] ) {
+        await page.setViewportSize( { width, height } );
+        await page.goto( base + '/?page_id=' + saved.id + '&preview=true' );
+        await page.waitForLoadState( 'domcontentloaded' );
+        assert.ok( await page.getByText( expected.room, { exact: false } ).count() > 0,
+            'Frontend ' + label + ' must show edited Gutenberg room title' );
+        assert.ok( await page.getByText( expected.food, { exact: false } ).count() > 0,
+            'Frontend ' + label + ' must show edited kitchen dish' );
+        const dimensions = await page.evaluate( () => ( {
+            doc: document.documentElement.scrollWidth,
+            viewport: document.documentElement.clientWidth,
+        } ) );
+        assert.ok( dimensions.doc <= dimensions.viewport + 2,
+            'No horizontal overflow at ' + label + ': ' + JSON.stringify( dimensions ) );
+        await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
+    }
     console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
 } finally {
     await browser.close();
