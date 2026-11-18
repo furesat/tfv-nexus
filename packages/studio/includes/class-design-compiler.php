@@ -253,6 +253,75 @@ final class Design_Compiler {
 	}
 
 	/**
+	 * Compile a manual TFV card container with editable native child cards.
+	 *
+	 * Only the registered tfv/cards > tfv/card contract is permitted in v1.
+	 * Arbitrary nested TFV blocks or external layout markup must fail closed.
+	 *
+	 * @param array  $node   Normalized parent IR.
+	 * @param array  $attrs  Validated parent Gutenberg attributes.
+	 * @param array  $report Mutable quality report.
+	 * @param string $path   Parent IR path.
+	 * @return string Serialized nested native blocks.
+	 */
+	private static function compile_native_cards( $node, $attrs, &$report, $path ) {
+		$children = isset( $node['children'] ) ? $node['children'] : array();
+		if ( ! self::is_list( $children ) || count( $children ) < 1 || count( $children ) > 12 ) {
+			self::blocker( $report, 'invalid_native_cards', $path, 'Manual card grids require 1-12 ordered tfv/card children.' );
+			return '';
+		}
+		if ( 'manual' !== ( isset( $attrs['source'] ) ? $attrs['source'] : 'manual' ) ) {
+			self::blocker( $report, 'unsupported_native_children', $path, 'Collection-backed cards do not accept manual child cards.' );
+			return '';
+		}
+		$parent_type = \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/cards' );
+		$child_type  = \WP_Block_Type_Registry::get_instance()->get_registered( 'tfv/card' );
+		if ( ! $parent_type || ! $child_type || ! in_array( 'tfv/card', (array) $parent_type->allowed_blocks, true ) || ! in_array( 'tfv/cards', (array) $child_type->parent, true ) ) {
+			self::blocker( $report, 'unregistered_component_contract', $path, 'Registered editor metadata must allow tfv/card inside tfv/cards.' );
+			return '';
+		}
+		$inner = array();
+		foreach ( $children as $index => $child ) {
+			$child_path = $path . '/children/' . $index;
+			if ( ! is_array( $child ) || 'tfv-block' !== ( isset( $child['type'] ) ? $child['type'] : '' ) || 'tfv/card' !== ( isset( $child['name'] ) ? $child['name'] : '' ) ) {
+				self::blocker( $report, 'invalid_native_card_child', $child_path, 'Only registered tfv/card children are allowed in manual card grids.' );
+				continue;
+			}
+			// All visual and behavioral facts must be represented by editor attributes.
+			if ( array_diff( array_keys( $child ), array( 'type', 'name', 'attributes' ) ) ) {
+				self::blocker( $report, 'unmapped_native_card_source', $child_path, 'Unmapped CSS, interactions or nested children on a card require a native mapping.' );
+				continue;
+			}
+			$child_attrs = Page_Builder::prepare_attributes( 'tfv/card', isset( $child['attributes'] ) ? $child['attributes'] : array() );
+			if ( is_wp_error( $child_attrs ) ) {
+				self::blocker( $report, 'invalid_native_card_attributes', $child_path, $child_attrs->get_error_message() );
+				continue;
+			}
+			if ( empty( $child_attrs['title'] ) || ! is_string( $child_attrs['title'] ) || '' === trim( wp_strip_all_tags( $child_attrs['title'] ) ) ) {
+				self::blocker( $report, 'missing_native_card_title', $child_path, 'Each editor card needs a non-empty visible title.' );
+				continue;
+			}
+			$image_id  = isset( $child_attrs['imageId'] ) ? (int) $child_attrs['imageId'] : 0;
+			$image_url = isset( $child_attrs['imageUrl'] ) ? (string) $child_attrs['imageUrl'] : '';
+			if ( ( $image_url && ! $image_id ) || ( $image_id && ( empty( $child_attrs['imageAlt'] ) || ! wp_attachment_is_image( $image_id ) ) ) ) {
+				self::blocker( $report, 'unmapped_native_card_media', $child_path, 'Card images must have a valid local Media Library ID and descriptive alt text.' );
+				continue;
+			}
+			if ( ! empty( $child_attrs['buttonText'] ) && empty( $child_attrs['buttonUrl'] ) ) {
+				self::blocker( $report, 'unmapped_native_card_link', $child_path, 'A visible card action needs a safe native link target.' );
+				continue;
+			}
+			self::converted( $report, 'tfv/card' );
+			$inner[] = Markup::block( 'tfv/card', $child_attrs );
+		}
+		if ( ! $inner ) {
+			return '';
+		}
+		self::converted( $report, 'tfv/cards' );
+		return Markup::block( 'tfv/cards', $attrs, implode( "\n\n", $inner ) );
+	}
+
+	/**
 	 * Compile a semantic node; unsupported features must not disappear silently.
 	 *
 	 * @param array  $node   Source node.
@@ -450,14 +519,22 @@ final class Design_Compiler {
 					self::blocker( $report, 'unregistered_component', $path, 'An explicit registered TFV block mapping is required.' );
 					return '';
 				}
+				// A child-only block cannot be imported at the document root.
+				if ( 'tfv/card' === $name ) {
+					self::blocker( $report, 'native_card_parent_required', $path, 'A tfv/card must be inside a manual tfv/cards container.' );
+					return '';
+				}
 				$attrs = isset( $node['attributes'] ) ? $node['attributes'] : array();
 				$clean = Page_Builder::prepare_attributes( $name, $attrs );
 				if ( is_wp_error( $clean ) ) {
 					self::blocker( $report, 'invalid_component', $path, $clean->get_error_message() );
 					return '';
 				}
-				if ( ! empty( $node['children'] ) ) {
-					self::blocker( $report, 'component_children_unmapped', $path, 'Nested TFV component mapping requires its registered InnerBlocks schema.' );
+				if ( 'tfv/cards' === $name && 'manual' === ( isset( $clean['source'] ) ? $clean['source'] : 'manual' ) ) {
+					return self::compile_native_cards( $node, $clean, $report, $path );
+				}
+				if ( isset( $node['children'] ) ) {
+					self::blocker( $report, 'component_children_unmapped', $path, 'Only the verified manual tfv/cards > tfv/card editor contract accepts nested children.' );
 					return '';
 				}
 				self::converted( $report, $name );

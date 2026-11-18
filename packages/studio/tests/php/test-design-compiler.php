@@ -217,5 +217,69 @@ $duplicate_css = $aligned;
 $duplicate_css['nodes'][0]['children'][0]['source_style'] = 'text-align:left;text-align:center;';
 T::ok( ! Design_Compiler::compile( $duplicate_css )['ready_for_draft'], 'Ambiguous duplicate declarations cannot be imported' );
 
+/*
+ * Merge integration: ACHT room categories can be compiled from real native
+ * Studio parent/child editor block contracts, never copied as raw source HTML.
+ */
+$native_room_tree = array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array(
+            'type'       => 'tfv-block',
+            'name'       => 'tfv/cards',
+            'attributes' => array( 'source' => 'manual', 'layout' => 'grid', 'columns' => 3, 'columnsTablet' => 2, 'columnsMobile' => 1 ),
+            'children'   => array(
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Lärchenkammer', 'badge' => '3 ZIMMER', 'price' => '189 €', 'buttonText' => 'Preisbeispiel', 'buttonUrl' => '#acht-stay-preview' ) ),
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Schneefenster', 'badge' => '3 ZIMMER', 'price' => '249 €' ) ),
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Gipfelstube', 'badge' => '2 SUITEN', 'price' => '329 €' ) ),
+            ),
+        ),
+    ),
+);
+$native_room_result = Design_Compiler::compile( $native_room_tree );
+T::ok( is_array( $native_room_result ) && $native_room_result['ready_for_draft'], 'Compiler creates native nested ACHT room cards without dropping native layout settings' );
+if ( is_array( $native_room_result ) ) {
+    $room_blocks = parse_blocks( $native_room_result['markup'] );
+    T::same( 'tfv/cards', $room_blocks[0]['blockName'], 'Parent card grid is registered native TFV block' );
+    T::same( 3, count( $room_blocks[0]['innerBlocks'] ), 'All three independently editable room cards survive nested serialization' );
+    T::same( 'tfv/card', $room_blocks[0]['innerBlocks'][1]['blockName'], 'Each child is a real editor card, not static HTML' );
+    T::same( 2, $room_blocks[0]['attrs']['columnsTablet'], 'Tablet layout remains editable' );
+    T::same( 1, $room_blocks[0]['attrs']['columnsMobile'], 'Mobile layout remains editable' );
+    T::same( '249 €', $room_blocks[0]['innerBlocks'][1]['attrs']['price'], 'Native room prices survive Gutenberg parsing' );
+    T::same( 'unverified', $native_room_result['report']['visual_fidelity'], 'A correct block tree is not proof of original-vs-Studio visual parity' );
+    $room_blocks[0]['innerBlocks'][0]['attrs']['title'] = 'Kundenseitig geändert';
+    $saved_room_post = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_title' => 'Compiler Room Tree Test', 'post_content' => serialize_blocks( $room_blocks ) ) ), true );
+    T::ok( ! is_wp_error( $saved_room_post ) && $saved_room_post > 0, 'Customer-edited card tree can be saved in an isolated WordPress draft' );
+    if ( ! is_wp_error( $saved_room_post ) ) {
+        $saved_room_tree = parse_blocks( get_post( $saved_room_post )->post_content );
+        T::same( 'Kundenseitig geändert', $saved_room_tree[0]['innerBlocks'][0]['attrs']['title'], 'Edited card title survives save and reopen' );
+        wp_delete_post( $saved_room_post, true );
+    }
+}
+$orphan_room = $native_room_tree;
+$orphan_room['nodes'] = $orphan_room['nodes'][0]['children'];
+T::ok( ! Design_Compiler::compile( $orphan_room )['ready_for_draft'], 'Orphan tfv/card cannot appear outside its native parent' );
+$wrong_room_child = $native_room_tree;
+$wrong_room_child['nodes'][0]['children'][1]['name'] = 'tfv/hero';
+T::ok( ! Design_Compiler::compile( $wrong_room_child )['ready_for_draft'], 'Unsupported TFV child block is rejected' );
+$styled_room_child = $native_room_tree;
+$styled_room_child['nodes'][0]['children'][0]['source_style'] = 'transform:rotate(3deg)';
+T::ok( ! Design_Compiler::compile( $styled_room_child )['ready_for_draft'], 'Unmapped CSS on a nested card blocks unsafe import' );
+$foreign_room_image = $native_room_tree;
+$foreign_room_image['nodes'][0]['children'][0]['attributes']['imageUrl'] = 'https://example.org/unlicensed.jpg';
+T::ok( ! Design_Compiler::compile( $foreign_room_image )['ready_for_draft'], 'Remote image cannot be silently rendered without a local image Media ID' );
+$too_many_room_cards = $native_room_tree;
+$too_many_room_cards['nodes'][0]['children'] = array_fill( 0, 13, $native_room_tree['nodes'][0]['children'][0] );
+T::ok( ! Design_Compiler::compile( $too_many_room_cards )['ready_for_draft'], 'Unbounded child card trees are rejected' );
+$collection_cards = $native_room_tree;
+$collection_cards['nodes'][0]['attributes']['source'] = 'collection';
+T::ok( ! Design_Compiler::compile( $collection_cards )['ready_for_draft'], 'Dynamic collection cards cannot silently accept manual source children' );
+$empty_room_cards = $native_room_tree;
+$empty_room_cards['nodes'][0]['children'] = array();
+T::ok( ! Design_Compiler::compile( $empty_room_cards )['ready_for_draft'], 'Missing native inner cards are rejected' );
+$untitled_room_cards = $native_room_tree;
+unset( $untitled_room_cards['nodes'][0]['children'][0]['attributes']['title'] );
+T::ok( ! Design_Compiler::compile( $untitled_room_cards )['ready_for_draft'], 'Native card requires visible, editable title' );
+
 $bad_mode = Studio::run( 'compile-design', array( 'document' => $source, 'mode' => 'publish' ) );
 T::error( $bad_mode, 'Publish mode is forbidden' );

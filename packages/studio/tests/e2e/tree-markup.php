@@ -124,4 +124,27 @@ $out['Nexus Design Compiler native output'] = ! is_wp_error( $tfv_compiler_outpu
 	? $tfv_compiler_output['markup']
 	: 'ERROR: Design Compiler fixture rejected or its output is not editor-ready';
 
+
+// The Design Compiler must produce real editable nested native TFV cards,
+// with a responsive parent grid, not flattened HTML or three orphan blocks.
+$native_card_ir = array(
+    'schema' => \TFV\Studio\Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array(
+            'type'       => 'tfv-block',
+            'name'       => 'tfv/cards',
+            'attributes' => array( 'source' => 'manual', 'layout' => 'grid', 'columns' => 3, 'columnsTablet' => 2, 'columnsMobile' => 1 ),
+            'children'   => array(
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Lärchenkammer', 'badge' => '3 ZIMMER', 'price' => '189 €' ) ),
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Schneefenster', 'badge' => '3 ZIMMER', 'price' => '249 €' ) ),
+                array( 'type' => 'tfv-block', 'name' => 'tfv/card', 'attributes' => array( 'title' => 'Gipfelstube', 'badge' => '2 SUITEN', 'price' => '329 €' ) ),
+            ),
+        ),
+    ),
+);
+$native_card_result = \TFV\Studio\Design_Compiler::compile( $native_card_ir );
+$out['Nexus Compiler nested room cards'] = ! is_wp_error( $native_card_result ) && ! empty( $native_card_result['ready_for_draft'] )
+    ? $native_card_result['markup']
+    : 'ERROR: Native room cards must compile into editable Gutenberg children';
+
 echo wp_json_encode( $out );
