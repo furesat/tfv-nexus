@@ -105,7 +105,7 @@ final class Markup {
 		$classes = array( $class_name );
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
-			$classes[] = 'has-text-align-' . $text_align;
+			$classes[]          = 'has-text-align-' . $text_align;
 		}
 		if ( $responsive ) {
 			$attrs['tfvResponsive'] = $responsive;
