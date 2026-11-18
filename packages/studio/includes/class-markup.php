@@ -75,7 +75,7 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
-		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$family  = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
 		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
 			$attrs['fontFamily'] = $family;
 			$class_name          = trim( $class_name . ' has-' . $family . '-font-family' );
@@ -278,6 +278,8 @@ final class Markup {
 	 * @param string $alt   Alt text.
 	 * @param int    $id    Attachment ID (0 = external/bundled image).
 	 * @param string $class_name Extra class.
+	 * @param string $caption Caption text.
+	 * @param string $caption_style Overlay or normal caption display.
 	 * @return string
 	 */
 	public static function image( $url, $alt = '', $id = 0, $class_name = 'is-style-tfv-frame', $caption = '', $caption_style = '' ) {
