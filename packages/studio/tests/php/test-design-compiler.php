@@ -107,6 +107,45 @@ $mapped = Design_Compiler::compile( array(
     ) ),
 ) );
 T::ok( is_array( $mapped ) && $mapped['ready_for_draft'] && count( $mapped['report']['source_mappings'] ) === 1, 'Versioned FuresArt design element maps to a registered editable TFV component' );
+
+// The merged FuresArt catalogue now contains independently editable registered Studio blocks.
+// Referencing a registered TFV block with valid native editor attributes is structurally supported.
+$native_workshop = Design_Compiler::compile( array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes' => array(
+        array( 'type' => 'tfv-block', 'name' => 'tfv/editorial-poster-stage', 'attributes' => array(
+            'lineOne' => 'Weniger', 'lineTwo' => 'Welt.', 'accentLine' => 'Mehr Berg.', 'ratio' => '47-53',
+        ) ),
+        array( 'type' => 'tfv-block', 'name' => 'tfv/seasonal-explorer', 'attributes' => array(
+            'heading' => 'Ein Berg. Viele Wege.', 'defaultSeason' => 'winter',
+        ) ),
+        array( 'type' => 'tfv-block', 'name' => 'tfv/room-story', 'attributes' => array(
+            'name' => 'Lärchenkammer', 'priceValue' => '€189',
+        ) ),
+    ),
+) );
+T::ok( is_array( $native_workshop ) && $native_workshop['ready_for_draft'], 'Nexus Design Compiler can use actual registered FuresArt native Gutenberg elements' );
+if ( is_array( $native_workshop ) ) {
+    T::same( 'unverified', $native_workshop['report']['visual_fidelity'], 'Native component conversion still requires real source-to-editor visual QA' );
+    // WordPress parse_blocks() may preserve inter-block whitespace as a NULL-name freeform node.
+    $workshop_blocks = array_values( array_filter(
+        parse_blocks( $native_workshop['markup'] ),
+        static function ( $candidate ) {
+            return ! empty( $candidate['blockName'] );
+        }
+    ) );
+    T::same( 'tfv/editorial-poster-stage', $workshop_blocks[0]['blockName'], 'ACHT typographic poster is a serialized native block' );
+    T::same( 'tfv/seasonal-explorer', $workshop_blocks[1]['blockName'], 'ACHT seasons are preserved as independent native block' );
+    T::same( 'tfv/room-story', $workshop_blocks[2]['blockName'], 'GÖLGE room story is an individually editable native block' );
+    T::same( '47-53', $workshop_blocks[0]['attrs']['ratio'], 'Poster ratio survives the compiler as an editor attribute' );
+}
+// Catalogue candidates with source-implemented but not verified status cannot bypass source-ID fidelity gate.
+$unverified_acht_id = Design_Compiler::compile( array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes' => array( array( 'type' => 'design-element', 'id' => 'tfv.acht2800.alpine-altitude-stage.v1' ) ),
+) );
+T::ok( is_array( $unverified_acht_id ) && ! $unverified_acht_id['ready_for_draft'], 'Source-only ACHT design ID stays blocked until implementation QA status is promoted' );
+
 $unknown_id = Design_Compiler::compile( array(
     'schema' => Design_Compiler::SCHEMA,
     'nodes' => array( array( 'type' => 'design-element', 'id' => 'tfv.nonexistent.v1' ) ),
@@ -177,7 +216,6 @@ T::lacks( 'javascript:alert(1)', $injection_css_result['markup'], 'Source CSS is
 $duplicate_css = $aligned;
 $duplicate_css['nodes'][0]['children'][0]['source_style'] = 'text-align:left;text-align:center;';
 T::ok( ! Design_Compiler::compile( $duplicate_css )['ready_for_draft'], 'Ambiguous duplicate declarations cannot be imported' );
-
 
 /*
  * Merge integration: ACHT room categories can be compiled from real native
