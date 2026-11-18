@@ -1,0 +1,148 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/seasonal-explorer",
+  "version": "0.1.0",
+  "title": "Seasonal Experience Explorer",
+  "category": "tfv-studio",
+  "icon": "calendar-alt",
+  "description": "Two independently editable seasonal story collections with accessible no-JS fallback and an atmospheric image.",
+  "keywords": [
+    "season",
+    "winter",
+    "summer",
+    "alpine",
+    "activity",
+    "experience"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "DIE NATUR GIBT DEN TAKT VOR",
+      "role": "content"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Ein Berg. Viele Wege.",
+      "role": "content"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Je nach Jahreszeit verändert sich das Erlebnis.",
+      "role": "content"
+    },
+    "winterLabel": {
+      "type": "string",
+      "default": "WINTER",
+      "role": "content"
+    },
+    "summerLabel": {
+      "type": "string",
+      "default": "SOMMER",
+      "role": "content"
+    },
+    "defaultSeason": {
+      "type": "string",
+      "default": "winter",
+      "enum": [
+        "winter",
+        "summer"
+      ]
+    },
+    "winterItems": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Gletscherski",
+          "description": "Pistenvergnügen in der Region Mölltaler Gletscher, auf Höhen bis über 3.000 Meter."
+        },
+        {
+          "title": "Schneeschuh-Spuren",
+          "description": "Geführte Touren nur bei sicheren Bedingungen und freigegebenen Routen."
+        },
+        {
+          "title": "Sternenruhe",
+          "description": "Klare Nächte, warme Decken und ein weiter Sternenhimmel."
+        }
+      ],
+      "role": "content"
+    },
+    "summerItems": {
+      "type": "array",
+      "default": [
+        {
+          "title": "Gipfelwanderungen",
+          "description": "Markierte Wege und Bergpanorama, sofern Saison und Wetter es erlauben."
+        },
+        {
+          "title": "Natur entdecken",
+          "description": "Geführte Erlebnisse im Nationalpark-Umfeld, mit Rücksicht auf sensible Lebensräume."
+        },
+        {
+          "title": "Wilde Wasser",
+          "description": "Tagesausflüge Richtung Raggaschlucht und Mölltal."
+        }
+      ],
+      "role": "content"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageCaption": {
+      "type": "string",
+      "default": "BERGE SIND KEIN PROGRAMM. SIE SIND EIN GEFÜHL.",
+      "role": "content"
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "Beispiel-Erlebnisse. Outdoor-Aktivitäten sind wetter- und sicherheitsabhängig.",
+      "role": "content"
+    },
+    "tone": {
+      "type": "string",
+      "default": "paper",
+      "enum": [
+        "paper",
+        "wine",
+        "night"
+      ]
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

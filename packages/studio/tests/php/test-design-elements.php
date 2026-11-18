@@ -25,6 +25,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimat
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/collection-explorer' ), 'Native Collection Explorer Gutenberg block registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/demo-basket' ), 'Editable local demonstration basket registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/room-story' ), 'Editorial Room Story is native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/seasonal-explorer' ), 'Alpine Seasonal Explorer registers as native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -110,6 +111,27 @@ $tfv_room_map = Design_Elements::discover( array( 'id' => 'tfv.golge.room-story-
 T::same( 'tfv/room-story', $tfv_room_map['element']['block'], 'AI source catalog points G04 to reusable native Room Story' );
 $tfv_price_tree = parse_blocks( $patterns['furesart-golge-estimator']['content'] );
 T::same( 'golge-price-preview', $tfv_price_tree[0]['attrs']['anchor'], 'Paired demo estimator has matching accessible hash target' );
+
+T::ok( isset( $patterns['furesart-acht-seasonal-almanac'] ), 'ACHT seasonal stories registered as reusable Gutenberg pattern' );
+T::ok( isset( $patterns['furesart-acht-stay-preview'] ), 'ACHT stay example registered as reusable Gutenberg pattern' );
+T::ok( has_block( 'tfv/seasonal-explorer', $patterns['furesart-acht-seasonal-almanac']['content'] ), 'ACHT activities use native seasonal control' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-acht-seasonal-almanac']['content'] ), 'ACHT seasonal pattern avoids Custom HTML' );
+$tfv_acht_seasons = do_blocks( $patterns['furesart-acht-seasonal-almanac']['content'] );
+T::contains( 'data-tfv-seasonal-explorer', $tfv_acht_seasons, 'Alpine experiences render accessible two-season control root' );
+T::contains( 'data-tfv-season-panel="winter"', $tfv_acht_seasons, 'Winter text is readable without JavaScript' );
+T::contains( 'data-tfv-season-panel="summer"', $tfv_acht_seasons, 'Summer text is readable without JavaScript' );
+T::contains( 'Gipfelwanderungen', $tfv_acht_seasons, 'Source-grounded summer content preserved' );
+$tfv_acht_pricing_tree = parse_blocks( $patterns['furesart-acht-stay-preview']['content'] );
+$tfv_acht_season_tree = parse_blocks( $patterns['furesart-acht-seasonal-almanac']['content'] );
+T::same( 3, count( $tfv_acht_season_tree[0]['attrs']['winterItems'] ), 'ACHT winter source captures three editable activities' );
+T::same( 3, count( $tfv_acht_season_tree[0]['attrs']['summerItems'] ), 'ACHT summer source captures three editable activities' );
+T::same( 'wine', $tfv_acht_season_tree[0]['attrs']['tone'], 'ACHT retains the source oxblood editorial atmosphere' );
+T::same( 'tfv/stay-estimator', $tfv_acht_pricing_tree[0]['blockName'], 'ACHT rate preview reuses native estimator' );
+T::same( 21, $tfv_acht_pricing_tree[0]['attrs']['maxNights'], 'ACHT retains original max stay' );
+T::same( 3, count( $tfv_acht_pricing_tree[0]['attrs']['roomOptions'] ), 'ACHT has exactly three sample room categories' );
+T::same( 329, $tfv_acht_pricing_tree[0]['attrs']['roomOptions'][2]['price'], 'Peak suite sample rate matches original' );
+$tfv_acht_element = Design_Elements::discover( array( 'id' => 'tfv.acht2800.seasonal-experience-switch.v1' ) );
+T::same( 'tfv/seasonal-explorer', $tfv_acht_element['element']['block'], 'AI maps source winter/summer switch to native component' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );

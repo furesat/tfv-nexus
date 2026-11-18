@@ -148,6 +148,52 @@ return array(
 			)
 		),
 	),
+	'furesart-acht-seasonal-almanac' => array(
+		'title'       => __( 'FuresArt · ACHT winter and summer almanac', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-services' ),
+		'description' => __( 'Native winter/summer activity selector with editable stories, accessible pressed buttons and optional photo.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/seasonal-explorer', array(
+			'heading'    => 'Ein Berg. Viele Wege.',
+			'tone'       => 'wine',
+			'eyebrow'    => 'DIE NATUR GIBT DEN TAKT VOR',
+			'intro'      => 'Vom ersten Schwung auf dem Gletscher bis zum letzten Blick in einen klaren Sternenhimmel.',
+			'winterLabel' => 'WINTER',
+			'summerLabel' => 'SOMMER',
+			'winterItems' => array(
+				array( 'title' => 'Gletscherski', 'description' => 'Pistenvergnügen in der Region Mölltaler Gletscher, auf Höhen bis über 3.000 Meter.' ),
+				array( 'title' => 'Schneeschuh-Spuren', 'description' => 'Geführte Touren nur bei sicheren Bedingungen und freigegebenen Routen.' ),
+				array( 'title' => 'Sternenruhe', 'description' => 'Klare Nächte, warme Decken und ein weiter Sternenhimmel.' ),
+			),
+			'summerItems' => array(
+				array( 'title' => 'Gipfelwanderungen', 'description' => 'Markierte Wege und Bergpanorama, sofern Saison und Wetter es erlauben.' ),
+				array( 'title' => 'Natur entdecken', 'description' => 'Geführte Erlebnisse im Nationalpark-Umfeld, mit Rücksicht auf sensible Lebensräume.' ),
+				array( 'title' => 'Wilde Wasser', 'description' => 'Tagesausflüge Richtung Raggaschlucht und Mölltal.' ),
+			),
+			'disclaimer' => 'ACHT. 2800 ist eine fiktive Designstudie. Unternehmungen im Hochgebirge hängen von Wetter, Lawinenlage und gesicherten Wegen ab. Bilder sind illustrative Beispiele.',
+		) ),
+	),
+	'furesart-acht-stay-preview' => array(
+		'title'       => __( 'FuresArt · ACHT 2800 sample mountain stay', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-rooms', 'tfv-pricing' ),
+		'description' => __( 'Editable example rate comparison for fictional eight-room mountain guesthouse. No live availability or booking.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/stay-estimator', array(
+			'anchor'       => 'acht-stay-preview',
+			'heading'      => 'Stell dir deinen Aufenthalt zusammen.',
+			'intro'        => 'Eine unverbindliche Beispielsumme. Keine Reservierung, keine Zahlung.',
+			'roomOptions'  => array(
+				array( 'name' => 'Lärchenkammer', 'price' => 189, 'maxGuests' => 2, 'note' => '3 Zimmer · Beispiel' ),
+				array( 'name' => 'Schneefenster', 'price' => 249, 'maxGuests' => 2, 'note' => '3 Zimmer · Beispiel' ),
+				array( 'name' => 'Gipfelstube', 'price' => 329, 'maxGuests' => 4, 'note' => '2 Zimmer · Beispiel' ),
+			),
+			'extraOptions' => array(
+				array( 'name' => 'Bergfrühstück', 'price' => 22 ),
+				array( 'name' => 'Abendliche Wildküche', 'price' => 45 ),
+			),
+			'maxNights'    => 21,
+			'disclaimer'   => 'Fiktive Designstudie. Acht Zimmer insgesamt: 3 Lärchenkammer, 3 Schneefenster, 2 Gipfelstube. Preise nur Beispiele, keine Zimmerverfügbarkeit, kein echter Buchungsvorgang, keine Zahlung und keine personenbezogene Datenübertragung. Saisonwahl ändert keine Preise.',
+		) ),
+	),
+
 	'furesart-golge-room-stories' => array(
 		'title'       => __( 'FuresArt · Three alternating room stories', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-rooms', 'tfv-editorial' ),

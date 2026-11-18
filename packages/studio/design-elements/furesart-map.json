@@ -7,11 +7,12 @@
     {
       "slug": "acht2800",
       "path": "tasarimlar/acht2800/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partial-native-seasonal-and-rate-patterns; visual-and-editor-QA-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel",
-      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN"
+      "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN",
+      "next_capability": "tfv.acht2800.alpine-altitude-stage.v1"
     },
     {
       "slug": "blau-stein",
@@ -740,7 +741,7 @@
     {
       "id": "tfv.acht2800.seasonal-stay-controls.v1",
       "title": "Season-Aware Demo Stay Preview",
-      "type": "mapping",
+      "type": "pattern",
       "source_site": "acht2800",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -764,10 +765,12 @@
         "currency",
         "explicit estimate"
       ],
-      "candidate_block": "tfv/stay-estimator (implemented generic core; this source's specific seasons/activity behavior not yet migrated)",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified",
-      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison."
+      "candidate_block": "tfv/stay-estimator (reused; NOT seasonal rate adjustment)",
+      "translation": "Original ACHT source switches *activities*, not room rates. Reuse tfv/stay-estimator with 3 fictional room categories (3+3+2=8), illustrative rates 189/249/329 EUR, extras 22/45 EUR per guest/night, max 21 nights; no seasonal price override. Requires editor/browser QA.",
+      "status": "implemented-generic-demo-estimator-pattern; original-Acht-specific-browser-QA-pending",
+      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison.",
+      "block": "tfv/stay-estimator",
+      "pattern": "tfv/furesart-acht-stay-preview"
     },
     {
       "id": "tfv.blau-stein.specimen-cabinet.v1",
@@ -1706,6 +1709,41 @@
       "candidate_block": "tfv/gallery + modal/lightbox behavior check",
       "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
       "status": "source-reconnaissance; not-implemented-or-verified"
+    },
+    {
+      "id": "tfv.acht2800.seasonal-experience-switch.v1",
+      "title": "ACHT Winter/Summer Editorial Activity Switch",
+      "type": "block",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html",
+        "tasarimlar/acht2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".season-picker",
+        "[data-season-btn]",
+        ".exp-grid",
+        "#seasonContent",
+        ".terrain-photo"
+      ],
+      "source_js": [
+        "setSeason()",
+        "words[lang][season]"
+      ],
+      "design_role": "Accessible seasonal discovery with three curated stories for winter or summer; not a rate calculator",
+      "editable": [
+        "winter and summer activity titles/descriptions",
+        "season labels and initial season",
+        "optional photo ID/alt and caption",
+        "intro/safety copy",
+        "palette/spacing through Gutenberg"
+      ],
+      "block": "tfv/seasonal-explorer",
+      "pattern": "tfv/furesart-acht-seasonal-almanac",
+      "candidate_block": "tfv/seasonal-explorer",
+      "translation": "Reusable Gutenberg-native winter/summer narratives as independent arrays; source changes text inside three activity nodes. Standalone progressive enhancement uses aria-pressed buttons, two readable lists without JavaScript, and no invented seasonal pricing.",
+      "status": "implemented-in-source; browser-and-visual-QA-pending"
     }
   ],
   "source_reconnaissance": {
