@@ -26,6 +26,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/collection-e
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/demo-basket' ), 'Editable local demonstration basket registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/room-story' ), 'Editorial Room Story is native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/seasonal-explorer' ), 'Alpine Seasonal Explorer registers as native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/editorial-poster-stage' ), 'Two-plane Editorial Poster Stage registers as native block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -132,6 +133,23 @@ T::same( 3, count( $tfv_acht_pricing_tree[0]['attrs']['roomOptions'] ), 'ACHT ha
 T::same( 329, $tfv_acht_pricing_tree[0]['attrs']['roomOptions'][2]['price'], 'Peak suite sample rate matches original' );
 $tfv_acht_element = Design_Elements::discover( array( 'id' => 'tfv.acht2800.seasonal-experience-switch.v1' ) );
 T::same( 'tfv/seasonal-explorer', $tfv_acht_element['element']['block'], 'AI maps source winter/summer switch to native component' );
+
+T::ok( isset( $patterns['furesart-acht-editorial-poster'] ), 'ACHT typographic entrance pattern is registered' );
+T::ok( has_block( 'tfv/editorial-poster-stage', $patterns['furesart-acht-editorial-poster']['content'] ), 'ACHT poster pattern uses native Gutenberg editor controls' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-acht-editorial-poster']['content'] ), 'ACHT poster has no custom HTML' );
+$tfv_acht_poster_tree = parse_blocks( $patterns['furesart-acht-editorial-poster']['content'] );
+T::same( 'tfv/editorial-poster-stage', $tfv_acht_poster_tree[0]['blockName'], 'Native 2-plane editorial poster parent is serialized' );
+T::same( '47-53', $tfv_acht_poster_tree[0]['attrs']['ratio'], 'Source 47/53 layout is an editor attribute' );
+T::same( 2, count( $tfv_acht_poster_tree[0]['attrs']['facts'] ), 'Two independent poster facts preserve source metadata' );
+T::same( '', $tfv_acht_poster_tree[0]['attrs']['imageUrl'], 'No unlicensed source photograph is imported' );
+$tfv_acht_poster_html = do_blocks( $patterns['furesart-acht-editorial-poster']['content'] );
+T::contains( 'tfv-editorial-poster-stage__stamp', $tfv_acht_poster_html, 'Photo art stamp stays independently configurable' );
+T::contains( '<h1 class="tfv-editorial-poster-stage__heading">', $tfv_acht_poster_html, 'Poster emits accessible single main heading' );
+T::contains( 'Mehr Berg.', $tfv_acht_poster_html, 'ACHT special typographic line is visible in native output' );
+T::contains( 'href="#zimmer"', $tfv_acht_poster_html, 'Editable CTA keeps original room section target' );
+T::contains( 'ROOMS ONLY', $tfv_acht_poster_html, 'Illustrative stamp text preserved' );
+$tfv_poster_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.alpine-altitude-stage.v1' ) );
+T::same( 'tfv/editorial-poster-stage', $tfv_poster_map['element']['block'], 'AI maps ACHT poster architecture to native reusable block' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );

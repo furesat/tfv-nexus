@@ -1,0 +1,217 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/editorial-poster-stage",
+  "version": "0.1.0",
+  "title": "Editorial Poster Stage",
+  "category": "tfv-studio",
+  "icon": "cover-image",
+  "description": "Two-plane typographic poster and art-direction photograph with an editable stamp, caption, facts, and call to action.",
+  "keywords": [
+    "poster",
+    "almanac",
+    "altitude",
+    "editorial",
+    "hero",
+    "dual",
+    "photograph"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "kickerLeft": {
+      "type": "string",
+      "default": "REGION · EIN ORT",
+      "role": "content"
+    },
+    "kickerRight": {
+      "type": "string",
+      "default": "46° N / 2.800 M",
+      "role": "content"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "EIN RÜCKZUGSORT",
+      "role": "content"
+    },
+    "lineOne": {
+      "type": "string",
+      "default": "Weniger",
+      "role": "content"
+    },
+    "lineTwo": {
+      "type": "string",
+      "default": "Welt.",
+      "role": "content"
+    },
+    "accentLine": {
+      "type": "string",
+      "default": "Mehr Berg.",
+      "role": "content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Ein besonderer Ort und ein weiter Blick.",
+      "role": "content"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Mehr entdecken",
+      "role": "content"
+    },
+    "ctaHref": {
+      "type": "string",
+      "default": ""
+    },
+    "facts": {
+      "type": "array",
+      "default": [
+        {
+          "number": "08",
+          "label": "ZIMMER"
+        },
+        {
+          "number": "2800",
+          "label": "METER"
+        }
+      ],
+      "role": "content"
+    },
+    "footnote": {
+      "type": "string",
+      "default": "WO DIE ZEIT LANGSAMER WIRD",
+      "role": "content"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageFocus": {
+      "type": "string",
+      "default": "center",
+      "enum": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "stampTop": {
+      "type": "string",
+      "default": "EST. / DEMO",
+      "role": "content"
+    },
+    "stampNumber": {
+      "type": "string",
+      "default": "08",
+      "role": "content"
+    },
+    "stampBottom": {
+      "type": "string",
+      "default": "ROOMS ONLY",
+      "role": "content"
+    },
+    "photoKicker": {
+      "type": "string",
+      "default": "EIN BESONDERER ORT",
+      "role": "content"
+    },
+    "photoCaption": {
+      "type": "string",
+      "default": "Der Berg gehört dir.",
+      "role": "content"
+    },
+    "photoRegion": {
+      "type": "string",
+      "default": "HOHE TAUERN / REGION",
+      "role": "content"
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 740
+    },
+    "ratio": {
+      "type": "string",
+      "default": "47-53",
+      "enum": [
+        "47-53",
+        "50-50",
+        "42-58",
+        "55-45"
+      ]
+    },
+    "photoSide": {
+      "type": "string",
+      "default": "right",
+      "enum": [
+        "right",
+        "left"
+      ]
+    },
+    "mobileOrder": {
+      "type": "string",
+      "default": "story-first",
+      "enum": [
+        "story-first",
+        "photo-first"
+      ]
+    },
+    "tone": {
+      "type": "string",
+      "default": "almanac",
+      "enum": [
+        "almanac",
+        "night",
+        "neutral"
+      ]
+    },
+    "typography": {
+      "type": "string",
+      "default": "heritage",
+      "enum": [
+        "heritage",
+        "modern",
+        "technical"
+      ]
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
