@@ -259,7 +259,7 @@ final class Markup {
 	 * @param string $class_name Extra class.
 	 * @return string
 	 */
-	public static function image( $url, $alt = '', $id = 0, $class_name = 'is-style-tfv-frame' ) {
+	public static function image( $url, $alt = '', $id = 0, $class_name = 'is-style-tfv-frame', $caption = '', $caption_style = '' ) {
 		$attrs = array();
 		if ( $id ) {
 			$attrs['id'] = (int) $id;
@@ -269,10 +269,14 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
+		if ( $caption_style && 'overlay' !== $caption_style && 'below' !== $caption_style ) {
+			return '';
+		}
+		$figcaption = '' !== $caption ? '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' : '';
 		return self::block(
 			'image',
 			$attrs,
-			'<figure class="' . self::cls( array( 'wp-block-image', 'size-large', $class_name ) ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . ( $id ? ' class="wp-image-' . (int) $id . '"' : '' ) . '/></figure>'
+			'<figure class="' . self::cls( array( 'wp-block-image', 'size-large', $class_name ) ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . ( $id ? ' class="wp-image-' . (int) $id . '"' : '' ) . '/>' . $figcaption . '</figure>'
 		);
 	}
 
