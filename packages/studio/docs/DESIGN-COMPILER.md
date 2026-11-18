@@ -2,7 +2,7 @@
 
 For future agents and module handoffs, maintain [the implementation ledger](DESIGN-COMPILER-CONTINUITY.md) after each stage.
 
-Status: **draft-only, not a production-ready site converter**. The versioned input is validated against `includes/design-ir.schema.json` using the existing TFV JSON Schema validator. Unknown keys fail closed. The first compiler lives in `includes/class-design-compiler.php`; its WordPress Abilities/REST entry point is `tfv-studio/compile-design`.
+Status: **draft-only, not a production-ready site converter**. The versioned input is validated against `includes/design-ir.schema.json` using the existing TFV JSON Schema validator. Unknown keys fail closed. The first compiler lives in `includes/class-design-compiler.php`; its **Nexus-native MCP entry points** are `tfv-studio/preview-design` (read-only) and `tfv-studio/compile-design` (dry-run or new draft). They are automatically discovered by Nexus from the registered WordPress Abilities API after the updated Studio module is deployed.
 
 ## Why this architecture
 
@@ -26,7 +26,7 @@ node bin/capture-design.mjs https://staging.example.com ./design-ir.json main
 
 If there is no `main`, the adapter falls back to `document.body`. For offline fixtures, a `file://` URL is also accepted. To map a source anchor/button intentionally into `core/buttons`, mark it `data-tfv-button` (and use `data-href` on button elements). Ordinary navigation links remain unsupported instead of silently becoming buttons; standalone loose text remains unsupported rather than being silently rearranged. The adapter opens the page in headless Chromium; source JS executes **only in that separate browser process**, not inside WordPress. Avoid credentials or sensitive production URLs.
 
-Take the resulting JSON and invoke the existing Abilities API through MCP or its authenticated REST adapter:
+Take the resulting JSON to **TFV Nexus native MCP**, specify the intended `site_id` on every call, and invoke the read-only `tfv-studio/preview-design` ability first. The documented payload below may also be used with the write-classified `compile-design` ability in `dry_run` mode, but read-only MCP delegation should use `preview-design`:
 
 ```json
 {
@@ -52,7 +52,7 @@ Take the resulting JSON and invoke the existing Abilities API through MCP or its
 
 Response: `markup` (serialized Gutenberg), `ready_for_draft`, `report.converted`, `report.blockers` with path and reason, `report.visual_fidelity = "unverified"`.
 
-Use `{ "document": ..., "mode": "draft", "title": "Preview" }` to create a NEW draft. A blocker causes HTTP 409, and no draft is written. `mode=publish` is deliberately unsupported. Restoring/undoing is simply discarding the new draft.
+Use `tfv-studio/compile-design` with `{ "document": ..., "mode": "draft", "title": "Preview", "site_id": <authorized ID> }` to create a NEW draft through Nexus write delegation. A blocker causes HTTP 409, and no draft is written. `mode=publish` is deliberately unsupported. Restoring/undoing is simply discarding the new draft.
 
 **This is not an automatic pixel parity guarantee.** Even when `ready_for_draft=true`, neither visual QA nor WordPress editor validation has been run. The current compiler never reports an editability score.
 
@@ -113,6 +113,8 @@ A dedicated offline source fixture at `tests/e2e/fixtures/compiler-source.html` 
 - `tests/e2e/native-blocks.mjs` validates compiler fixtures from `tests/e2e/design-compiler-native.php` in the actual Gutenberg editor. The isolated kit preview workflow runs this via headless Chromium. Passing means the tested markup is editor-valid, **not** that arbitrary source designs are pixel-perfect.
 - `tests/e2e/css-compare.mjs` and browser screenshots compare source and converted preview.
 - Run `audit-editability` on the draft site, and require **100/100** for customer delivery.
+
+Nexus 2.4.1-tfv.1 dynamically discovers WordPress registered abilities on the main-site MCP server; the gateway requires an explicit authorized `site_id`, checks network delegation, actor capability and OAuth scopes, and restores blog context. Do not bypass this gateway or install a separate MCP server. The live Studio version will NOT expose these new abilities until this Nexus repository branch is reviewed, merged and deployed with explicit authorization.
 
 No live WordPress site was modified by the code in this branch. GitHub is the proposed source change. Rollback: decline the PR or revert its merge commit; imported draft pages are separately removable.
 
