@@ -103,6 +103,7 @@ return array(
 		'categories'  => array( 'tfv-pricing', 'tfv-rooms' ),
 		'description' => __( 'An editable example-only cost estimate: dates, guests, room rates and optional extras. No reservation, payment or visitor data transfer.', 'tfv-dynamic-studio' ),
 		'content'     => M::block( 'tfv/stay-estimator', array(
+			'anchor'       => 'golge-price-preview',
 			'heading'      => 'Was kostet ein Aufenthalt im Beispiel?',
 			'intro'        => 'Wählen Sie Reisedaten und eine Zimmerart für eine rein illustrative Vorschau.',
 			'roomOptions'  => array(
@@ -147,6 +148,64 @@ return array(
 			)
 		),
 	),
+	'furesart-golge-room-stories' => array(
+		'title'       => __( 'FuresArt · Three alternating room stories', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-rooms', 'tfv-editorial' ),
+		'description' => __( 'Three reorderable native Room Story blocks with photos, narrative, room facts and optional linked example-price estimator.', 'tfv-dynamic-studio' ),
+		'content'     => M::group(
+			M::block( 'tfv/room-story', array(
+				'eyebrow'         => '05 ZIMMER · INNENHOF',
+				'name'            => 'Avlu',
+				'description'     => 'Ein Rückzugsort direkt am stillen Hof. Morgens fällt das Licht ganz langsam hinein.',
+				'imageIndex'      => '01 / 03',
+				'facts'           => array(
+					array( 'label' => 'Größe', 'value' => '28 m²' ),
+					array( 'label' => 'Blick', 'value' => 'Innenhof' ),
+					array( 'label' => 'Bett', 'value' => 'Kingsize · 2 Gäste' ),
+				),
+				'priceLabel'      => 'ab / Nacht · Beispiel',
+				'priceValue'      => '€190',
+				'estimatorAnchor' => 'golge-price-preview',
+				'imageAlt'        => 'Atmosphärisches Beispielbild für ein Zimmer mit Innenhofblick',
+				'disclaimer'      => 'Fiktive Zimmerbeschreibung und Preis. Foto vor Veröffentlichung ersetzen.',
+			) ) . "\n\n" .
+			M::block( 'tfv/room-story', array(
+				'eyebrow'         => '04 ZIMMER · DÜNENBLICK',
+				'name'            => 'Sahara',
+				'description'     => 'Mehr Weite, tiefer Schatten. Die Farben des Tages wandern über die Wände.',
+				'imageIndex'      => '02 / 03',
+				'reverse'         => true,
+				'facts'           => array(
+					array( 'label' => 'Größe', 'value' => '38 m²' ),
+					array( 'label' => 'Blick', 'value' => 'Dünen' ),
+					array( 'label' => 'Bett', 'value' => 'Kingsize + Daybed · 3 Gäste' ),
+				),
+				'priceLabel'      => 'ab / Nacht · Beispiel',
+				'priceValue'      => '€250',
+				'estimatorAnchor' => 'golge-price-preview',
+				'imageAlt'        => 'Atmosphärisches Beispielbild für ein Zimmer mit Dünenblick',
+				'disclaimer'      => 'Fiktive Zimmerbeschreibung und Preis. Foto vor Veröffentlichung ersetzen.',
+			) ) . "\n\n" .
+			M::block( 'tfv/room-story', array(
+				'eyebrow'         => '03 SUITEN · PRIVATTERRASSE',
+				'name'            => 'Horizon',
+				'description'     => 'Ein eigener Außenraum für die kühlste Stunde des Tages. Und für die dunkelste Nacht.',
+				'imageIndex'      => '03 / 03',
+				'facts'           => array(
+					array( 'label' => 'Größe', 'value' => '52 m²' ),
+					array( 'label' => 'Blick', 'value' => 'Dünen & Himmel' ),
+					array( 'label' => 'Bett', 'value' => 'King + Schlafsofa · 4 Gäste' ),
+				),
+				'priceLabel'      => 'ab / Nacht · Beispiel',
+				'priceValue'      => '€340',
+				'estimatorAnchor' => 'golge-price-preview',
+				'imageAlt'        => 'Atmosphärisches Beispielbild für eine Suite mit Terrasse',
+				'disclaimer'      => 'Fiktive Zimmerbeschreibung und Preis. Foto vor Veröffentlichung ersetzen.',
+			) ),
+			array( 'class' => 'tfv-room-story-list', 'align' => 'wide' )
+		),
+	),
+
 	'furesart-golge-room-editorial' => array(
 		'title'       => __( 'FuresArt · Alternating room editorial', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-rooms', 'tfv-editorial' ),
