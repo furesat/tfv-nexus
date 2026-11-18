@@ -1,0 +1,141 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/room-story",
+  "version": "0.1.0",
+  "title": "Editorial Room Story",
+  "category": "tfv-studio",
+  "icon": "welcome-view-site",
+  "description": "Individually editable alternating room-story photograph, narrative, definition facts, sample price and optional linked demo estimator.",
+  "keywords": [
+    "room",
+    "hotel",
+    "editorial",
+    "alternating",
+    "story",
+    "accommodation"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "name": {
+      "type": "string",
+      "default": "Zimmer",
+      "role": "content"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "EIN RÜCKZUGSORT",
+      "role": "content"
+    },
+    "description": {
+      "type": "string",
+      "default": "Ein Raum, in dem man langsamer werden darf.",
+      "role": "content"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageIndex": {
+      "type": "string",
+      "default": "01 / 03",
+      "role": "content"
+    },
+    "imageFocus": {
+      "type": "string",
+      "default": "center",
+      "enum": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Größe",
+          "value": "28 m²"
+        },
+        {
+          "label": "Blick",
+          "value": "Innenhof"
+        },
+        {
+          "label": "Bett",
+          "value": "Kingsize · 2 Gäste"
+        }
+      ],
+      "role": "content"
+    },
+    "priceLabel": {
+      "type": "string",
+      "default": "ab / Nacht · Beispiel",
+      "role": "content"
+    },
+    "priceValue": {
+      "type": "string",
+      "default": "€190",
+      "role": "content"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "Zimmer für Preisvorschau wählen",
+      "role": "content"
+    },
+    "estimatorAnchor": {
+      "type": "string",
+      "default": ""
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 460
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "Fiktives Designbeispiel. Keine echten Zimmer oder Preise.",
+      "role": "content"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
