@@ -188,6 +188,36 @@ final class Design_Compiler {
 						$mapped          = 'textAlign';
 					}
 					break;
+				case 'font-family':
+					// Only exact locally bundled font families are accepted.
+					// Fallback lists stay in the theme.json font stack.
+					if ( preg_match( '/^["\\\']?(Playfair Display|DM Sans|Barlow Condensed)["\\\']?(?:\\s*,.*)?$/i', $value, $font_match ) ) {
+						$family = strtolower( $font_match[1] );
+						$slug   = str_replace( ' ', '-', $family );
+						if ( isset( Design_System::fonts()[ $slug ] ) ) {
+							$styles['typography']['fontFamily'] = 'tfv-font-' . $slug;
+							$mapped                            = 'fontFamily';
+						}
+					}
+					break;
+				case 'font-weight':
+					if ( preg_match( '/^(400|500|600|700|800)$/', $value ) ) {
+						$styles['typography']['fontWeight'] = $value;
+						$mapped                            = 'style.typography.fontWeight';
+					}
+					break;
+				case 'letter-spacing':
+					if ( preg_match( '/^-?(?:0|[0-9]{1,2})(?:\\.[0-9]{1,3})?(?:px|em)$/', $value ) ) {
+						$styles['typography']['letterSpacing'] = $value;
+						$mapped                               = 'style.typography.letterSpacing';
+					}
+					break;
+				case 'font-style':
+					if ( in_array( strtolower( $value ), array( 'normal', 'italic' ), true ) ) {
+						$styles['typography']['fontStyle'] = strtolower( $value );
+						$mapped                          = 'style.typography.fontStyle';
+					}
+					break;
 				case 'font-size':
 					if ( preg_match( '/^([0-9]{1,3})(?:\.([0-9]{1,3}))?(px|rem|em)$/i', $value, $size ) ) {
 						$number = (float) $size[1] + ( isset( $size[2] ) ? (float) ( '0.' . $size[2] ) : 0 );
