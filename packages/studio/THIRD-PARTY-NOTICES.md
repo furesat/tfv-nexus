@@ -44,3 +44,13 @@ disabled. Upstream updates require manual review, adaptation and testing.
 **TFV MCP router ordering:** The bundled native Skill_Instructions builder places `tfv-studio` first inside the 2,000-character initialize instruction budget so the canonical entrypoint is not truncated. Other skill permissions and availability are unchanged; this is a local, reviewable adaptation of the pinned GPL derivative.\n\nAll original integration implementations remain pinned in the derivative. External
 providers remain optional and require their own credentials; their live correctness
 is not claimed without integration-specific tests.
+
+
+## Barlow Condensed self-hosted webfonts (2026-11-18)
+
+- Typeface: Barlow Condensed by The Barlow Project Authors (Jeremy Tribby).
+- Source: https://github.com/fontsource/font-files/tree/main/fonts/google/barlow-condensed
+- Licence: SIL Open Font License 1.1. The full redistributed notice is at `assets/fonts/OFL-Barlow-Condensed.txt`.
+- Included: original WOFF2 Latin and Latin-ext normal style, weights 400/500/600/700/800. No binary modifications.
+- Delivery: local plugin assets via WordPress theme.json font-family declarations, no external font CDN or tracking calls.
+- Reference: https://fontsource.org/fonts/barlow-condensed/about
