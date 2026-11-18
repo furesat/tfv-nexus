@@ -22,6 +22,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/cinema-scene
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-stage' ), 'Threshold Stage is registered as a native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimator' ), 'Demo stay estimator is registered as native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/collection-explorer' ), 'Native Collection Explorer Gutenberg block registered' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -62,6 +63,17 @@ T::contains( 'data-tfv-room', $tfv_estimator_html, 'Estimator has native room op
 T::contains( 'Keine Buchung', $tfv_estimator_html, 'Estimator clearly disclaims real reservations' );
 $tfv_estimator_element = Design_Elements::discover( array( 'id' => 'tfv.golge.stay-estimator.v1' ) );
 T::same( 'tfv/stay-estimator', $tfv_estimator_element['element']['block'], 'AI maps G07 to reusable native estimator' );
+
+foreach ( array( 'furesart-blau-specimen-cabinet', 'furesart-kanat-care-collection' ) as $tfv_collection_slug ) {
+	T::ok( isset( $patterns[ $tfv_collection_slug ] ), 'Native collection pattern exists: ' . $tfv_collection_slug );
+	T::ok( ! has_block( 'core/html', $patterns[ $tfv_collection_slug ]['content'] ), 'Collection pattern uses no injected HTML: ' . $tfv_collection_slug );
+}
+$tfv_specimen_html = do_blocks( $patterns['furesart-blau-specimen-cabinet']['content'] );
+T::contains( 'data-tfv-collection-explorer', $tfv_specimen_html, 'Filterable catalog has no-JS native content' );
+T::contains( 'Bergkristall', $tfv_specimen_html, 'Specimen catalog renders editable records' );
+T::contains( 'data-tfv-entry', $tfv_specimen_html, 'Specimen records exposed for progressive search' );
+$tfv_collection_element = Design_Elements::discover( array( 'id' => 'tfv.blau-stein.specimen-cabinet.v1' ) );
+T::same( 'tfv/collection-explorer', $tfv_collection_element['element']['block'], 'AI finds mapped native catalog block' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );

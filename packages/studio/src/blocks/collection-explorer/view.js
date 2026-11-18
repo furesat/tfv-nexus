@@ -8,6 +8,7 @@ function init( root ) {
     const search = root.querySelector( '[data-tfv-search]' );
     const category = root.querySelector( '[data-tfv-category]' );
     const count = root.querySelector( '[data-tfv-results]' );
+    const empty = root.querySelector( '[data-tfv-empty]' );
     const cards = [ ...root.querySelectorAll( '[data-tfv-entry]' ) ];
     if ( !search || !category || !count ) return;
     function update() {
@@ -23,6 +24,7 @@ function init( root ) {
         } );
         const label = count.dataset.tfvLabel || 'Treffer';
         count.textContent = visible + ' ' + label;
+        if ( empty ) empty.hidden = visible !== 0;
     }
     search.addEventListener( 'input', update );
     category.addEventListener( 'change', update );
