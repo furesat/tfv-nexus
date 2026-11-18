@@ -133,6 +133,7 @@
 	font-weight: var(--tfv-card-title-weight, var(--tfv-heading-weight, 500));
 	letter-spacing: var(--tfv-card-title-tracking, var(--tfv-heading-tracking, -0.01em));
 	line-height: var(--tfv-card-title-line-height, 1.15);
+	overflow-wrap: anywhere;
 	text-transform: var(--tfv-heading-transform, none);
 	color: var(--tfv-card-title-color, inherit);
 }
@@ -199,6 +200,7 @@
 
 .tfv-card__footer {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: flex-end;
 	justify-content: space-between;
 	gap: 1rem;
@@ -216,6 +218,7 @@
 }
 
 .tfv-card__price-value {
+	white-space: nowrap;
 	font-family: var(--tfv-card-price-font, var(--tfv-font-heading, Georgia, serif));
 	font-size: 1.5rem;
 	font-weight: var(--tfv-heading-weight, 500);
@@ -241,7 +244,10 @@
 	letter-spacing: var(--tfv-button-tracking, 0.01em);
 	text-decoration: none;
 	text-transform: var(--tfv-button-transform, none);
-	white-space: nowrap;
+	max-width: 100%;
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 	color: var(--tfv-card-link-color, inherit);
 
 	&:hover {

@@ -124,7 +124,36 @@ try {
         } ) );
         assert.ok( dimensions.doc <= dimensions.viewport + 2,
             'No horizontal overflow at ' + label + ': ' + JSON.stringify( dimensions ) );
+        // A document-level overflow check alone misses children clipped by an
+        // overflow:hidden card. Assert the actual CTA, title and price rectangles.
+        const layout = await page.evaluate( () => {
+            const split = document.querySelector( '.tfv-editorial-split' );
+            const panels = split ? [ ...split.children ].filter( ( el ) => el.classList.contains( 'wp-block-group' ) ) : [];
+            const rects = panels.map( ( el ) => {
+                const r = el.getBoundingClientRect();
+                return { top: Math.round( r.top ), bottom: Math.round( r.bottom ), left: Math.round( r.left ) };
+            } );
+            const stacked = rects.length === 2 && rects[ 1 ].top >= rects[ 0 ].bottom - 2;
+            const clipped = [];
+            document.querySelectorAll( '.tfv-card' ).forEach( ( card, cardIndex ) => {
+                const outer = card.getBoundingClientRect();
+                [ '.tfv-card__title', '.tfv-card__price-value', '.tfv-card__link' ].forEach( ( selector ) => {
+                    const item = card.querySelector( selector );
+                    if ( !item ) return;
+                    const rect = item.getBoundingClientRect();
+                    if ( rect.left < outer.left - 2 || rect.right > outer.right + 2 ) {
+                        clipped.push( cardIndex + ':' + selector + ':' + Math.round( rect.right - outer.right ) );
+                    }
+                } );
+            } );
+            return { panelCount: rects.length, rects, stacked, clipped };
+        } );
+        // Keep screenshot evidence even when an assertion fails.
         await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
+        assert.equal( layout.panelCount, 2, label + ' must render two editable editorial group panels: ' + JSON.stringify( layout ) );
+        assert.equal( layout.stacked, label === 'mobile',
+            label + ' editorial panels should be ' + ( label === 'mobile' ? 'stacked' : 'side-by-side' ) + ': ' + JSON.stringify( layout ) );
+        assert.deepEqual( layout.clipped, [], label + ' room card content must not clip: ' + JSON.stringify( layout.clipped ) );
     }
     console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
 } finally {
