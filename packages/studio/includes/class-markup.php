@@ -75,7 +75,7 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
-		$family  = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
 		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
 			$attrs['fontFamily'] = $family;
 			$class_name          = trim( $class_name . ' has-' . $family . '-font-family' );
@@ -109,7 +109,7 @@ final class Markup {
 	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
 		$attrs   = $class_name ? array( 'className' => $class_name ) : array();
 		$classes = array( $class_name );
-		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$family  = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
 		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
 			$attrs['fontFamily'] = $family;
 			$classes[]           = 'has-' . $family . '-font-family';
