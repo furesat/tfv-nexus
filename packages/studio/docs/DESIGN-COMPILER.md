@@ -136,3 +136,15 @@ No live WordPress site was modified by the code in this branch. GitHub is the pr
 5. Multi-page/site plans, asset upload review, translation-safe URLs, rollback and no-write previews.
 
 The release gate is **design excellent + editability 100**, not merely “the compiler returned some HTML.”
+
+
+## ACHT Wilde Küche native fidelity slice (experimental, awaiting actual source comparison)
+
+The FuresArt ACHT 2800 restaurant source contains a `.dining` 49%/51% editorial layout, a five-item menu with right-aligned standalone prices, Playfair Display/Barlow Condensed/DM Sans typography, and a photographic caption over the image. This slice introduces:
+
+- `tfv/editorial-split` 49/51 preset and editable 860px stacking breakpoint, with two validated, separate editable `core/group` InnerBlocks regions in Design IR.
+- Editor-controllable, self-hosted OFL font-family presets for source typography. The Compiler only accepts approved exact font names and checked native font weight / tracking / italic properties; unknown CSS still fails closed.
+- A toggleable `core/image` caption overlay block style, preserving the caption in an editable `figcaption`; the Compiler requires a valid local Media Library ID and meaningful alt text.
+- Native `core/columns` with right-aligned `core/paragraph` price labels for source menu rows, and editor-controlled background colors in the pattern.
+
+This is **not** a generic HTML/CSS/React import. The capture adapter still refuses arbitrary CSS selectors, source scripts and unsupported interaction states. The FuresArt dining pattern does not invent or distribute a photo license. A green CI run does not prove source-vs-target pixel parity, site deployment or customer-role editing. Check the real LAB site after an authorised plugin deployment, then rerun the original full source IR through the MCP preview before claiming any reduction from its 12 recorded blockers.
