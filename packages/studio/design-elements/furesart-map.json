@@ -16,7 +16,7 @@
     {
       "slug": "blau-stein",
       "path": "tasarimlar/blau-stein/",
-      "status": "partially-mapped",
+      "status": "partially-implemented; source-fidelity-and-interaction-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Museum photography, mineral taxonomy, indexed accession system and careful photo credit provenance",
@@ -89,7 +89,7 @@
     {
       "slug": "kanat",
       "path": "tasarimlar/kanat/",
-      "status": "source-reconnaissance; full-audit-pending",
+      "status": "partially-implemented; source-fidelity-and-interaction-qa-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Bird-shop categories and care information with an accessible filter and cart demo",
@@ -772,7 +772,7 @@
     {
       "id": "tfv.blau-stein.specimen-cabinet.v1",
       "title": "Editorial Specimen Catalogue",
-      "type": "mapping",
+      "type": "block",
       "source_site": "blau-stein",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -798,8 +798,10 @@
         "licence attribution"
       ],
       "candidate_block": "core/query + TFV collections, missing product-filter control",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Searchable, category-filtered native server-rendered catalog with editable records, native Media Library images/alt, source attribution and accessible details. Original inventory/modal/cart are NOT migrated.",
+      "status": "implemented-generic-native-collection; site-data-and-visual-qa-not-verified",
+      "block": "tfv/collection-explorer",
+      "pattern": "tfv/furesart-blau-specimen-cabinet"
     },
     {
       "id": "tfv.blau-stein.specimen-dialog.v1",
@@ -1129,7 +1131,7 @@
     {
       "id": "tfv.kanat.bird-collection.v1",
       "title": "Bird Species and Care Collection",
-      "type": "mapping",
+      "type": "block",
       "source_site": "kanat",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -1152,8 +1154,10 @@
         "mobile cards"
       ],
       "candidate_block": "TFV collections + filter native UI candidate",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "translation": "Searchable, category-filtered native server-rendered catalog with editable records, native Media Library images/alt, source attribution and accessible details. Original inventory/modal/cart are NOT migrated.",
+      "status": "implemented-generic-native-collection; site-data-and-visual-qa-not-verified",
+      "block": "tfv/collection-explorer",
+      "pattern": "tfv/furesart-kanat-care-collection"
     },
     {
       "id": "tfv.kanat.bird-cart.v1",

@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, PR #87 merged; sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02/G07 in WP, then complete G04 alternating room list behavior and start next source site. **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, PRs #87 and #88 merged; sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02/G07 in WP, then complete G04 alternating room list behavior and start next source site. **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -32,7 +32,7 @@
 | Agent discovery | `tfv-studio/get-design-elements` (check actual installed abilities before using it) |
 
 - Source inventory was inspected against FuresArt `main` commit `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` on 2026-11-18. Original catalog `source_ref` still pins the earlier baseline; individual newly audited records must include their **own** `source_ref` when audited at a later commit.
-- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PRs #84 and #87 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
+- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PRs #84, #87 and #88 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
 - Existing implemented candidates: `tfv/kinetic-marquee`, `tfv/editorial-split`, `tfv/feeling-explorer`/`tfv/feeling-item`, `tfv/cinema-scene`, plus patterns. Their presence in Git is **not** proof that every customer's live Studio has them or that original-vs-native screenshots match.
 
 ## 3. Agent restart protocol, exactly this order
@@ -106,6 +106,10 @@ FuresArt source pinned to `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` was inspect
 
 **Cross-site candidates for true reusable implementation:** shared demo stay estimator (ACHT, EISWERK, FIRN, KAMM, GÖLGE); editable filterable product/collection experience (BLAU STEIN, KANAT, KÖŞE); accessible local basket preview (Hatice, KANAT, Kırıntı, Kıvrık, POF); typography route presets (Lebzelter); documentary timeline and media detail (St. Hippolyt); vehicle-type service selector (MIL24). These are **not** current plugin capabilities merely because they are catalogued. Scope each as a native feature with accessible interactions and source-specific QA before saying it works.
 
+## 4B. Shared collection interaction slice (source not fully converted)
+
+Reusable native `tfv/collection-explorer` implements a genuine progressive search + category filter for specimen/care listings. It maps to BLAU STEIN's specimen cabinet and KANAT's species collection with independent Gutenberg editor fields and media-picker controls; both are **source implementations requiring browser and customer editability QA**. Native `<details>` replaces modal-only interaction for keyboard/no-JS resilience. It **does not** import a store, cart, payment, verified goods, exact stock or original photo licence. The source patterns contain explicitly illustrative records and intentionally omit unlicensed imagery.
+
 ## 5. Active site: GÖLGE / Desert House
 
 **Design brief:** a fictional 12-room desert-edge hotel. The chosen visual metaphor is **Eşik / Threshold**: arriving through architecture, light, shade and silence; no giant marketing headline. The source explicitly describes a *demo* estimator, not a real booking or payment engine. Photos are atmospheric illustrative references rather than verified pictures of an operating hotel.
@@ -123,7 +127,7 @@ FuresArt source pinned to `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` was inspect
 | G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **New `tfv/stay-estimator` native Gutenberg block**, separate from email inquiry; no backend | Editable room/extras pricing, dates, guests, currency, capacity, disclaimer, local calculations, accessible error message | SOURCE IMPLEMENTED, REAL-BROWSER QA OPEN |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action (Step 009):** validate compile and real WP save/reopen of `tfv/threshold-stage`, `tfv/story-triptych`, and `tfv/stay-estimator`. Test estimator date/guest/room-capacity/optional-extras totals in a browser with keyboard, no-JS, and mobile; verify no network submission and `audit-editability=100`. Then complete G04 repeatable room narrative and move site-by-site through the recorded source queue. Existing G03–G06 patterns still await visual parity.
+**Next exact action (Step 014):** validate compile and real WP save/reopen of `tfv/threshold-stage`, `tfv/story-triptych`, and `tfv/stay-estimator`. Test estimator date/guest/room-capacity/optional-extras totals in a browser with keyboard, no-JS, and mobile; verify no network submission and `audit-editability=100`. Then complete G04 repeatable room narrative and move site-by-site through the recorded source queue. Existing G03–G06 patterns still await visual parity.
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -143,6 +147,9 @@ FuresArt source pinned to `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` was inspect
 | 008 · 2026-11-18 | Adjusted estimator's WordPress PHP coding-standard alignment to unblock the package gate | `src/blocks/stay-estimator/render.php` | Prior package CI: 0 errors and 22 formatting warnings; corrected source pending CI | Rerun PR #88 package, isolate any remaining PHP/JS faults |
 | 009 · 2026-11-18 | History-preserving merge with current `main` after #87 merge; copied cross-site source reconnaissance, estimator block, pattern, tests and reconciled all dated workshop log entries. | PR #88, `src/blocks/stay-estimator/*` and catalog | Full CI and browser QA pending | Run #88 package/Multisite checks and merge only after code validation |
 | 010 · 2026-11-18 | Corrected 11 remaining PHPCS key-alignment warnings in nested room/extras/config arrays of `tfv/stay-estimator` | `src/blocks/stay-estimator/render.php` | Previous #88 package failed only 11 spacing warnings; fix submitted, new CI pending | Validate package then WP tests; merge #88 on acceptable gates |
+| 011 · 2026-11-18 | Built reusable native `tfv/collection-explorer` for BLAU STEIN and KANAT: editable object/care entries, taxonomy/search, alt/credits and native expandable details, with two distinct no-inventory patterns; never an ecommerce checkout | `src/blocks/collection-explorer/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json` and PHP assertions | Source code implemented; no browser or actual-photo provenance QA performed | PR package/Multisite validation, merge when acceptable; continue GÖLGE G04 and subsequent sites |
+| 012 · 2026-11-18 | Forward-ported shared stay estimator PHPCS fixes from PR #88 to the next BLAU STEIN/KANAT collection slice so branches remain testable independently | `src/blocks/stay-estimator/render.php` | PR #89 CI pending; no production or browser claims | Review collection block and CI after PR #88 merge |
+| 013 · 2026-11-18 | Preserved full development branch history and merged current main (PR #88) into collection branch. Fixed Collection Explorer WordPress PHPCS issues: two variable alignments and expanded media API array. | PR #89; `src/blocks/collection-explorer/render.php` | Previous #89 package failed on 1 array declaration error + 2 warnings; corrected source pending CI | Validate package/Multisite and merge source slice when acceptable |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 

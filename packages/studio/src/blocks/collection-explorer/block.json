@@ -1,0 +1,121 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/collection-explorer",
+  "version": "0.1.0",
+  "title": "Editable Collection Explorer",
+  "category": "tfv-studio",
+  "icon": "grid-view",
+  "description": "Native editable searchable/categorized gallery of objects, specimens or products, with no fake checkout or inventory.",
+  "keywords": [
+    "collection",
+    "search",
+    "catalog",
+    "taxonomies",
+    "specimens",
+    "museum"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Entdecken Sie die Sammlung",
+      "role": "content"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Eine kuratierte Übersicht zum Erkunden.",
+      "role": "content"
+    },
+    "searchLabel": {
+      "type": "string",
+      "default": "Suche",
+      "role": "content"
+    },
+    "searchPlaceholder": {
+      "type": "string",
+      "default": "Name oder Beschreibung suchen",
+      "role": "content"
+    },
+    "categoryLabel": {
+      "type": "string",
+      "default": "Kategorie",
+      "role": "content"
+    },
+    "allLabel": {
+      "type": "string",
+      "default": "Alle Kategorien",
+      "role": "content"
+    },
+    "detailLabel": {
+      "type": "string",
+      "default": "Mehr erfahren",
+      "role": "content"
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "Keine passenden Einträge gefunden.",
+      "role": "content"
+    },
+    "resultsLabel": {
+      "type": "string",
+      "default": "Treffer",
+      "role": "content"
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "Illustrierte Designstudie. Daten und Bilder dienen nur als austauschbare Beispiele.",
+      "role": "content"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Objekt Eins",
+          "category": "A",
+          "description": "Ein kurzes Beispiel für einen kuratierten Eintrag.",
+          "priceLabel": "",
+          "credit": "",
+          "imageId": 0,
+          "imageUrl": "",
+          "imageAlt": ""
+        },
+        {
+          "name": "Objekt Zwei",
+          "category": "B",
+          "description": "Ein weiterer Eintrag mit editierbaren Angaben.",
+          "priceLabel": "",
+          "credit": "",
+          "imageId": 0,
+          "imageUrl": "",
+          "imageAlt": ""
+        }
+      ],
+      "role": "content"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

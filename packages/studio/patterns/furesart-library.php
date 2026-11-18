@@ -12,6 +12,36 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
 
 return array(
+	'furesart-blau-specimen-cabinet' => array(
+		'title'       => __( 'FuresArt · Curated mineral cabinet', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-gallery' ),
+		'description' => __( 'Search and categorize independently editable specimen records, including credits and accessible details. No verified stock or sales.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/collection-explorer', array(
+			'heading'    => 'BLAU STEIN. · Objektarchiv',
+			'intro'      => 'Ein kuratierter Blick auf Formen, Strukturen und Materialien. Illustrative Beispielobjekte, kein verifizierter Warenbestand.',
+			'items'      => array(
+				array( 'name' => 'Bergkristall', 'category' => 'Quarz', 'description' => 'Transparenter Quarz. Alle Herkunfts-, Maß- und Preisangaben sind im Beispiel bewusst weggelassen.', 'priceLabel' => 'Anschauungsobjekt', 'credit' => 'Eigenes lizenziertes Foto vor Veröffentlichung ergänzen.', 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Amethyst', 'category' => 'Quarz', 'description' => 'Violette Varietät des Quarzes. Beispielobjekt für den editierbaren Filter.', 'priceLabel' => '', 'credit' => 'Beispiel ohne Herkunfts- oder Bestandsnachweis.', 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Malachit', 'category' => 'Kupfermineral', 'description' => 'Grüne charakteristische Bänderung. Illustrativer Katalogeintrag ohne Produktanspruch.', 'priceLabel' => '', 'credit' => 'Eigenes lizenziertes Foto vor Veröffentlichung ergänzen.', 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Fiktive Designstudie. Keine geprüften Einzelstücke, Preise oder Lagerbestände. Bilder müssen mit Rechten und Quellnachweis ergänzt werden.',
+		) ),
+	),
+	'furesart-kanat-care-collection' => array(
+		'title'       => __( 'FuresArt · Species and care collection', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-gallery' ),
+		'description' => __( 'Filterable, locally editable species and care index; no sale, stock or animal health claims.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/collection-explorer', array(
+			'heading'    => 'KANAT. · Arten entdecken',
+			'intro'      => 'Ein übersichtlicher Wegweiser für eine illustrative Vogelsammlung.',
+			'items'      => array(
+				array( 'name' => 'Wellensittich', 'category' => 'Sittiche', 'description' => 'Kleine, soziale Vögel mit hoher Bewegungs- und Beschäftigungsfreude.', 'priceLabel' => '', 'credit' => '', 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Nymphensittich', 'category' => 'Sittiche', 'description' => 'Ein sozialer australischer Sittich. Die Informationen ersetzen keine fachkundige Haltungsberatung.', 'priceLabel' => '', 'credit' => '', 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Demobeispiele, kein Tierbestand und keine Verkaufsfunktion. Tierhaltung benötigt fachkundige Beratung.',
+		) ),
+	),
+
 	'furesart-golge-estimator' => array(
 		'title'       => __( 'FuresArt · Demonstration stay price preview', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-pricing', 'tfv-rooms' ),
