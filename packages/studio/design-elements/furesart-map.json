@@ -1794,7 +1794,7 @@
       "block": "tfv/cards",
       "pattern": "tfv/furesart-acht-room-categories",
       "status": "implemented-native-cards-with-optional-estimator-preselection; editor-browser-and-visual-QA-pending",
-      "translation": "Three TFV cards remain editable in a 3/2/1 responsive grid, with native links to #acht-stay-preview and optional exact-name preselection of the associated estimator category. The name must match a unique option. JS enhancement leaves the anchor navigation intact when disabled or unavailable; no reservation or payment. No source-hotlinked imagery."
+      "translation": "Three TFV cards remain editable in a 3/2/1 responsive grid, with native links to #acht-stay-preview and optional exact-name preselection of the associated estimator category. The name must match a unique option. JS enhancement leaves the anchor navigation intact when disabled or unavailable; no reservation or payment. No source-hotlinked imagery. Responsive layout QA Step 025: global card/Editorial Split CSS corrected for narrow layouts; CI browser screenshot verification pending."
     },
     {
       "id": "tfv.acht2800.wildkueche-menu.v1",
@@ -1832,7 +1832,7 @@
       "block": "tfv/editorial-split",
       "pattern": "tfv/furesart-acht-wildkueche-menu",
       "status": "implemented-native-pattern; licensed-photo-and-browser-visual-QA-pending",
-      "translation": "Use the existing editable 50/50 Editorial Split instead of cloning the 49/51 source CSS. Five original menu rows become native Gutenberg Columns with individual heading/ingredient/price controls; image is deliberately not hotlinked and must be inserted via WordPress Media Library. No imported scripts, real restaurant, or published page."
+      "translation": "Use the existing editable 50/50 Editorial Split instead of cloning the 49/51 source CSS. Five original menu rows become native Gutenberg Columns with individual heading/ingredient/price controls; image is deliberately not hotlinked and must be inserted via WordPress Media Library. No imported scripts, real restaurant, or published page. Responsive layout QA Step 025: global card/Editorial Split CSS corrected for narrow layouts; CI browser screenshot verification pending."
     },
     {
       "id": "tfv.acht2800.room-card-estimator-selection.v1",
