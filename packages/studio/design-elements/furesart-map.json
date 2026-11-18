@@ -7,12 +7,12 @@
     {
       "slug": "acht2800",
       "path": "tasarimlar/acht2800/",
-      "status": "partial-native-hero-seasonal-and-rate-patterns; visual-and-editor-QA-pending",
+      "status": "partial-native-poster-seasonal-room-cards-and-rate-patterns; visual-and-editor-QA-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel",
       "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN",
-      "next_capability": "tfv.acht2800.editorial-room-grid.v1"
+      "next_capability": "tfv.acht2800.alpine-dining-menu.v1"
     },
     {
       "slug": "blau-stein",
@@ -1756,6 +1756,44 @@
       "candidate_block": "tfv/seasonal-explorer",
       "translation": "Reusable Gutenberg-native winter/summer narratives as independent arrays; source changes text inside three activity nodes. Standalone progressive enhancement uses aria-pressed buttons, two readable lists without JavaScript, and no invented seasonal pricing.",
       "status": "implemented-in-source; browser-and-visual-QA-pending"
+    },
+    {
+      "id": "tfv.acht2800.room-category-grid.v1",
+      "title": "Three Editorial Alpine Room Category Cards",
+      "type": "pattern",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html",
+        "tasarimlar/acht2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".rooms-grid",
+        ".room",
+        ".room-image",
+        ".room-tag",
+        ".room-meta",
+        ".room-price",
+        ".room-pick"
+      ],
+      "source_js": [
+        "document.querySelectorAll(\".room-pick\") click"
+      ],
+      "design_role": "Three named room choices with image tag, metadata, demo price and link to cost preview",
+      "editable": [
+        "reorder/add/remove room cards",
+        "Media Library photo IDs and alt",
+        "badge and name",
+        "description and features",
+        "sample price",
+        "button label and URL",
+        "responsive 3/2/1 card layout"
+      ],
+      "candidate_block": "reuse existing tfv/cards + three tfv/card children; no new block",
+      "block": "tfv/cards",
+      "pattern": "tfv/furesart-acht-room-categories",
+      "status": "partially-implemented-native-cards; source automatic room selection NOT implemented; no browser/editor screenshot QA",
+      "translation": "Reuse TFV native 3/2/1 responsive card grid with individual names, 3+3+2 fictional rooms, source prices €189/249/329 and no source-hotlinked photos. Group id #zimmer resolves source poster CTA; each card navigates to calculator id #acht-stay-preview. Unlike original `.room-pick`, these links do NOT select the corresponding calculator radio; record as functionality gap, not fidelity passed."
     }
   ],
   "source_reconnaissance": {

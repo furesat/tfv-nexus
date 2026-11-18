@@ -148,6 +148,71 @@ return array(
 			)
 		),
 	),
+	'furesart-acht-room-categories' => array(
+		'title'       => __( 'FuresArt · ACHT three editable room cards', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-rooms', 'tfv-editorial' ),
+		'description' => __( 'Three individually editable cards; eight illustrative rooms and non-transactional price preview.', 'tfv-dynamic-studio' ),
+		'content'     => M::group(
+			M::heading( 'Acht mal Ankommen.', 2 ) . "\n\n" .
+			M::paragraph( 'Drei Zimmerarten, insgesamt genau acht Rückzugsorte. Warme Naturmaterialien statt großer Hotelgesten.' ) . "\n\n" .
+			M::block( 'tfv/cards', array(
+				'source'        => 'manual',
+				'layout'        => 'grid',
+				'columns'       => 3,
+				'columnsTablet' => 2,
+				'columnsMobile' => 1,
+				'cardStyle'     => 'outline',
+				'imageRatio'    => '4/3',
+				'hover'         => 'lift',
+			),
+				M::block( 'tfv/card', array(
+				'title'       => 'Lärchenkammer',
+				'badge'       => '3 ZIMMER',
+				'text'        => 'Ein ruhiger Rückzugsort mit warmem Holz, Wolldecken und Bergluft.',
+				'features'    => array( '01 / 18 M² · 1–2 P', 'Maximal 2 Gäste' ),
+				'pricePrefix' => 'ab',
+				'price'       => '189 €',
+				'priceSuffix' => 'pro Nacht · Beispiel',
+				'buttonText'  => 'Beispielpreis vergleichen',
+				'buttonUrl'   => '#acht-stay-preview',
+				'imageId'     => 0,
+				'imageUrl'    => '',
+				'imageAlt'    => 'Foto vor Veröffentlichung lizenzgerecht ergänzen',
+			) ) . "\n\n" .
+				M::block( 'tfv/card', array(
+				'title'       => 'Schneefenster',
+				'badge'       => '3 ZIMMER',
+				'text'        => 'Mehr Raum für lange Morgen und das Panorama vor dem Fenster.',
+				'features'    => array( '02 / 26 M² · 1–2 P', 'Maximal 2 Gäste' ),
+				'pricePrefix' => 'ab',
+				'price'       => '249 €',
+				'priceSuffix' => 'pro Nacht · Beispiel',
+				'buttonText'  => 'Beispielpreis vergleichen',
+				'buttonUrl'   => '#acht-stay-preview',
+				'imageId'     => 0,
+				'imageUrl'    => '',
+				'imageAlt'    => 'Foto vor Veröffentlichung lizenzgerecht ergänzen',
+			) ) . "\n\n" .
+				M::block( 'tfv/card', array(
+				'title'       => 'Gipfelstube',
+				'badge'       => '2 SUITEN',
+				'text'        => 'Für kleine Familien, große Aussichten und Nächte, die man behalten möchte.',
+				'features'    => array( '03 / 39 M² · 1–4 P', 'Maximal 4 Gäste' ),
+				'pricePrefix' => 'ab',
+				'price'       => '329 €',
+				'priceSuffix' => 'pro Nacht · Beispiel',
+				'buttonText'  => 'Beispielpreis vergleichen',
+				'buttonUrl'   => '#acht-stay-preview',
+				'imageId'     => 0,
+				'imageUrl'    => '',
+				'imageAlt'    => 'Foto vor Veröffentlichung lizenzgerecht ergänzen',
+			) )
+			) . "\n\n" .
+			M::paragraph( 'ACHT. 2800 ist eine fiktive Designstudie. Alle Zimmer, Preise und Bilder sind illustrative Muster. Karten öffnen die unverbindliche Preisvorschau, aber wählen die Zimmerart dort nicht automatisch aus. Bitte eigenes oder lizenziertes Bild ergänzen.' ),
+			array( 'align' => 'wide', 'anchor' => 'zimmer', 'class' => 'tfv-acht-room-preview' )
+		),
+	),
+
 	'furesart-acht-editorial-poster' => array(
 		'title'       => __( 'FuresArt · ACHT Alpine Editorial Poster', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-editorial', 'tfv-hero' ),
