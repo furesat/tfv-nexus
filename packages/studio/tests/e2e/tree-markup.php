@@ -92,6 +92,11 @@ foreach (
 		'furesart-editorial-split',
 		'furesart-feeling-explorer',
 		'furesart-cinema-story',
+		'furesart-acht-editorial-poster',
+		'furesart-acht-seasonal-almanac',
+		'furesart-acht-room-categories',
+		'furesart-acht-wildkueche-menu',
+		'furesart-acht-stay-preview',
 	) as $tfv_furesart_slug
 ) {
 	$out[ 'FuresArt pattern: ' . $tfv_furesart_slug ] = isset( $tfv_furesart_patterns[ $tfv_furesart_slug ]['content'] )
