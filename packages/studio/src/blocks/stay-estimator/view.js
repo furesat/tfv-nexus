@@ -104,9 +104,9 @@ function init( root ) {
         const card = link.closest( '[data-tfv-estimator-room]' );
         const wanted = card?.dataset?.tfvEstimatorRoom?.trim();
         if ( !wanted ) return;
-        const matches = rooms.filter( ( radio ) => radio.dataset.tfvRoomName === wanted && !radio.disabled );
+        const matches = rooms.filter( ( radio ) => radio.dataset.tfvRoomName === wanted );
         // Duplicate names or a disabled option must never silently select the wrong category.
-        if ( matches.length !== 1 ) return;
+        if ( matches.length !== 1 || matches[ 0 ].disabled ) return;
         matches[ 0 ].checked = true;
         matches[ 0 ].dispatchEvent( new Event( 'change', { bubbles: true } ) );
         matches[ 0 ].focus( { preventScroll: true } );
