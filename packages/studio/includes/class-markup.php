@@ -62,9 +62,10 @@ final class Markup {
 	 * @param string $text  Inline HTML.
 	 * @param int    $level Heading level.
 	 * @param string $class_name Extra class (block style).
+	 * @param string $text_align WordPress-native text alignment (optional).
 	 * @return string
 	 */
-	public static function heading( $text, $level = 2, $class_name = '' ) {
+	public static function heading( $text, $level = 2, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
 		$attrs = array();
 		if ( 2 !== $level ) {
 			$attrs['level'] = $level;
@@ -72,7 +73,19 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
-		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s">%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name ) ), $text ) );
+		$align_class = '';
+		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
+			$attrs['textAlign'] = $text_align;
+			$align_class = 'has-text-align-' . $text_align;
+		}
+		if ( $responsive ) {
+			$attrs['tfvResponsive'] = $responsive;
+		}
+		$css = self::native_typography_css( $typography );
+		if ( $css ) {
+			$attrs['style'] = array( 'typography' => $typography );
+		}
+		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s"%4$s>%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name, $align_class ) ), $text, $css ? ' style="' . esc_attr( $css ) . '"' : '' ) );
 	}
 
 	/**
@@ -80,11 +93,41 @@ final class Markup {
 	 *
 	 * @param string $text  Inline HTML.
 	 * @param string $class_name Extra class (block style).
+	 * @param string $text_align WordPress-native text alignment (optional).
 	 * @return string
 	 */
-	public static function paragraph( $text, $class_name = '' ) {
+	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
 		$attrs = $class_name ? array( 'className' => $class_name ) : array();
-		return self::block( 'paragraph', $attrs, '<p' . ( $class_name ? ' class="' . self::cls( array( $class_name ) ) . '"' : '' ) . '>' . $text . '</p>' );
+		$classes = array( $class_name );
+		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
+			$attrs['textAlign'] = $text_align;
+			$classes[] = 'has-text-align-' . $text_align;
+		}
+		if ( $responsive ) {
+			$attrs['tfvResponsive'] = $responsive;
+		}
+		$css = self::native_typography_css( $typography );
+		if ( $css ) {
+			$attrs['style'] = array( 'typography' => $typography );
+		}
+		return self::block( 'paragraph', $attrs, '<p' . ( array_filter( $classes ) ? ' class="' . self::cls( $classes ) . '"' : '' ) . ( $css ? ' style="' . esc_attr( $css ) . '"' : '' ) . '>' . $text . '</p>' );
+	}
+
+	/**
+	 * Produce WordPress-native CSS only from validated typography values.
+	 *
+	 * @param array $style Supported fontSize and lineHeight attributes.
+	 * @return string Inline CSS in the order Gutenberg serializes it.
+	 */
+	private static function native_typography_css( $style ) {
+		$css = array();
+		if ( ! empty( $style['fontSize'] ) && preg_match( '/^[0-9]{1,3}(?:\.[0-9]{1,3})?(?:px|rem|em)$/i', $style['fontSize'] ) ) {
+			$css[] = 'font-size:' . $style['fontSize'];
+		}
+		if ( ! empty( $style['lineHeight'] ) && preg_match( '/^[0-9](?:\.[0-9]{1,2})?$/', $style['lineHeight'] ) ) {
+			$css[] = 'line-height:' . $style['lineHeight'];
+		}
+		return implode( ';', $css );
 	}
 
 	/**
