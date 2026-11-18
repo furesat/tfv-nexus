@@ -25,7 +25,10 @@
 	}
 }
 @media (max-width: 781px) {
+	// Match the more-specific desktop ratio modifiers too. Without this selector
+	// --ratio-50-50 / --ratio-65-35 wins the cascade on narrow screens.
 	.tfv-editorial-split,
+	.tfv-editorial-split[class*="tfv-editorial-split--ratio-"],
 	.tfv-editorial-split:is(.block-editor-block-list__block) > .block-editor-inner-blocks > .block-editor-block-list__layout {
 		grid-template-columns: minmax(0, 1fr);
 		min-height: 0;
