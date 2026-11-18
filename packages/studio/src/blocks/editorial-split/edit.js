@@ -38,6 +38,11 @@ export default function Edit( { attributes: a, setAttributes } ) {
 							{ value: '65-35', label: '65 / 35' },
 							{ value: '40-60', label: '40 / 60' },
 						] } onChange={ ( ratio ) => setAttributes( { ratio } ) } />
+					<SelectControl label={ __( 'Mobile stacking breakpoint', 'tfv-dynamic-studio' ) } value={ a.collapseAt || '781' }
+						options={ [
+							{ value: '781', label: '781px' },
+							{ value: '860', label: '860px' },
+						] } onChange={ ( collapseAt ) => setAttributes( { collapseAt } ) } />
 					<SelectControl label={ __( 'Gap', 'tfv-dynamic-studio' ) } value={ a.gap }
 						options={ [
 							{ value: 'none', label: __( 'None', 'tfv-dynamic-studio' ) },
