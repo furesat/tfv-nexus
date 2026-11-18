@@ -1,0 +1,67 @@
+.tfv-stay-estimator {
+    --tfv-estimator-line: var(--wp--preset--color--contrast, #35423c);
+    border: 1px solid color-mix(in srgb, var(--tfv-estimator-line) 24%, transparent);
+    padding: clamp(20px, 4vw, 52px);
+    color: var(--wp--preset--color--contrast, #24352d);
+    background: var(--wp--preset--color--base, #faf7ef);
+    box-sizing: border-box;
+
+    &__intro { max-width: 52rem; margin-bottom: clamp(24px, 3vw, 48px); }
+    &__intro > strong { display: block; font-size: clamp(28px, 3.6vw, 54px); font-weight: 500; line-height: 1.15; }
+    &__intro > p { max-width: 42rem; line-height: 1.65; }
+
+    &__layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(24px, 5vw, 64px); }
+    &__form { min-width: 0; display: grid; gap: 20px; }
+    &__date-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    &__date-grid label { display: grid; gap: 8px; font-size: 0.85rem; }
+    input[type="date"], select {
+        font: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 44px;
+        background: transparent;
+        color: inherit;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: 0;
+        padding: 8px;
+    }
+    fieldset { min-width: 0; padding: 0; margin: 0; border: 0; display: grid; gap: 10px; }
+    legend { font-weight: 600; margin-bottom: 12px; }
+    &__choice {
+        display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; cursor: pointer;
+        padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        input { margin-top: 4px; accent-color: currentColor; }
+        small { opacity: 0.7; display: block; font-size: 0.8rem; }
+    }
+    &__summary {
+        background: color-mix(in srgb, var(--wp--preset--color--contrast, #25342c) 7%, transparent);
+        padding: clamp(20px, 2.5vw, 36px);
+        align-self: start;
+        min-width: 0;
+        border-top: 2px solid currentColor;
+    }
+    &__total { font-size: clamp(28px, 3vw, 46px); margin-top: 12px; display: block; font-variant-numeric: tabular-nums; }
+    &__message { min-height: 1.5em; font-size: 0.88rem; }
+    &__notice { max-width: 72rem; opacity: 0.75; margin-top: 26px; font-size: 0.83rem; line-height: 1.6; }
+    &__calculate {
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 0;
+        font: inherit;
+        min-height: 48px;
+        background: var(--wp--preset--color--contrast, #28342c);
+        color: var(--wp--preset--color--base, #fff);
+        cursor: pointer;
+        &:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    }
+    &__preview { opacity: 0.85; }
+    @media (max-width: 781px) {
+        &__layout { grid-template-columns: minmax(0, 1fr); }
+        &__date-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        &__date-grid label:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 400px) {
+        &__date-grid { grid-template-columns: minmax(0, 1fr); }
+        &__date-grid label:last-child { grid-column: auto; }
+    }
+}

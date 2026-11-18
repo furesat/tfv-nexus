@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, one-source-site-at-a-time. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02 in WP, then implement G07 demonstration stay estimator (not booking). **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, PR #87 merged; sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** GÖLGE (`tasarimlar/golge`), G01 native component implemented; editor and image parity checks remain open. **Next unit of work:** validate G01/G02/G07 in WP, then complete G04 alternating room list behavior and start next source site. **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -32,7 +32,7 @@
 | Agent discovery | `tfv-studio/get-design-elements` (check actual installed abilities before using it) |
 
 - Source inventory was inspected against FuresArt `main` commit `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` on 2026-11-18. Original catalog `source_ref` still pins the earlier baseline; individual newly audited records must include their **own** `source_ref` when audited at a later commit.
-- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PR #84 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
+- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PRs #84 and #87 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
 - Existing implemented candidates: `tfv/kinetic-marquee`, `tfv/editorial-split`, `tfv/feeling-explorer`/`tfv/feeling-item`, `tfv/cinema-scene`, plus patterns. Their presence in Git is **not** proof that every customer's live Studio has them or that original-vs-native screenshots match.
 
 ## 3. Agent restart protocol, exactly this order
@@ -57,28 +57,54 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 
 | Source site | State of reusable element work | Next note |
 |---|---|---|
-| GÖLGE `golge` | **ACTIVE, G01/G02 IMPLEMENTED, G03/G05/G06 AS PATTERNS; QA OPEN** | G07 estimator next; room list G04 remains a partial pattern |
+| GÖLGE `golge` | **ACTIVE, G01/G02/G07 IMPLEMENTED; G03/G05/G06 PATTERNS; QA OPEN** | G07 demo cost preview ready in source; G04 repeating room storytelling remains partial |
 | CCT Erinnerung `cct-erinnerung` | MAPPED / native blocks implemented, visual QA open | Feeling Explorer vs original side-by-side |
 | CCT Art of Driving `cct-art-of-driving` | PARTIALLY MAPPED | Kinetic rhythm / experience switcher / tour data |
 | BLAU STEIN `blau-stein` | PARTIALLY MAPPED | Editorial specimen, product filtering |
-| ACHT 2800 `acht2800` | INVENTORIED | Audit after GÖLGE |
-| Deniz Yıldızı `deniz-yildizi` | INVENTORIED | Audit |
-| EISWERK 2800 `eiswerk2800` | INVENTORIED | Audit |
-| FIRN 2800 `firn2800` | INVENTORIED | Audit |
-| Hatice Ninenin Mantıları `hatice-ninenin-mantilari` | INVENTORIED | Audit |
-| KAMM 2800 `kamm2800` | INVENTORIED | Audit |
-| KANAT `kanat` | INVENTORIED | Audit |
-| Kırıntı `kirinti` | INVENTORIED | Audit |
-| Kıvrık `kivrik` | INVENTORIED | Audit |
-| Köşe `kose` | INVENTORIED | Audit |
-| Lebzelter `lebzelter` | INVENTORIED | Audit |
-| MIL24 `mil24` | INVENTORIED | Audit |
-| POF `pof` | INVENTORIED | Audit |
-| QUARTA `quarta` | INVENTORIED | Audit |
-| Riedenhaus `riedenhaus` | INVENTORIED | Audit |
-| St. Hippolyt `st-hippolyt` | INVENTORIED | Audit |
+| ACHT 2800 `acht2800` | SOURCE RECONNAISSANCE | Audit after GÖLGE |
+| Deniz Yıldızı `deniz-yildizi` | SOURCE RECONNAISSANCE | Audit |
+| EISWERK 2800 `eiswerk2800` | SOURCE RECONNAISSANCE | Audit |
+| FIRN 2800 `firn2800` | SOURCE RECONNAISSANCE | Audit |
+| Hatice Ninenin Mantıları `hatice-ninenin-mantilari` | SOURCE RECONNAISSANCE | Audit |
+| KAMM 2800 `kamm2800` | SOURCE RECONNAISSANCE | Audit |
+| KANAT `kanat` | SOURCE RECONNAISSANCE | Audit |
+| Kırıntı `kirinti` | SOURCE RECONNAISSANCE | Audit |
+| Kıvrık `kivrik` | SOURCE RECONNAISSANCE | Audit |
+| Köşe `kose` | SOURCE RECONNAISSANCE | Audit |
+| Lebzelter `lebzelter` | SOURCE RECONNAISSANCE | Audit |
+| MIL24 `mil24` | SOURCE RECONNAISSANCE | Audit |
+| POF `pof` | SOURCE RECONNAISSANCE | Audit |
+| QUARTA `quarta` | SOURCE RECONNAISSANCE | Audit |
+| Riedenhaus `riedenhaus` | SOURCE RECONNAISSANCE | Audit |
+| St. Hippolyt `st-hippolyt` | SOURCE RECONNAISSANCE | Audit |
 
-Finish one site's source audit and deliver its reusable components in traceable slices before switching the active site. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
+Source discovery of other sites is now recorded in the machine-readable catalog, but **native implementation continues one capability at a time**, beginning with GÖLGE. Every remaining site still requires real editor, CSS, interaction and screenshot QA before claiming conversion. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
+
+## 4A. Cross-site source reconnaissance (not implementation)
+
+FuresArt source pinned to `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` was inspected for all 20 site folders. In this pass 17 previously less-documented designs gained two source-selector-grounded machine-readable candidates each (**34 new catalog mappings**). The two CCT designs already have native mappings, and GÖLGE has its eight detailed work items. **Candidate status does not mean native code exists.** Original designs are fictional concept studies unless verified otherwise, and photo/illustration licensing is never transferred by this audit.
+
+| Site | Emotional/structural identity | Two strongest reusable element candidates |
+|---|---|---|
+| `acht2800` | Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel | `alpine-altitude-stage`, `seasonal-stay-controls` |
+| `blau-stein` | Museum photography, mineral taxonomy, indexed accession system and careful photo credit provenance | `specimen-cabinet`, `specimen-dialog` |
+| `deniz-yildizi` | Open-coast restaurant story, illustrated wave rhythm, light aqua and food red | `coastal-menu`, `terrace-story` |
+| `eiswerk2800` | Ice and altitude, winter hospitality and experiential room/meal choices | `winter-activities`, `winter-rate-preview` |
+| `firn2800` | Architectural quiet, mountain data labels and modular lodging estimator | `mountain-statband`, `mountain-quote` |
+| `hatice-ninenin-mantilari` | Hand-drawn mantı still life, familial prose, editorial dishes and illustrative demo order | `illustrated-family-table`, `family-menu-selection` |
+| `kamm2800` | Topographic field-guide, altitude measurements and expedition typography | `topographic-field-notes`, `villa-quote` |
+| `kanat` | Bird-shop categories and care information with an accessible filter and cart demo | `bird-collection`, `bird-cart` |
+| `kirinti` | Bakery pieces, hearty combo sections and local demonstration basket | `crumb-bakery-story`, `crumb-cart` |
+| `kivrik` | Simit illustration, tightly focused product story and demo product selection | `simit-illustration`, `simit-selection` |
+| `kose` | A pharmacy-themed editorial concept: restrained typographic manifesto, notes, searchable questions | `pharmacy-manifesto`, `pharmacy-faq` |
+| `lebzelter` | Traditional facade, brewery/tavern and deliberately different type direction routes | `heritage-type-route`, `tavern-stay` |
+| `mil24` | Roadside assistance as industrial operations board rather than luxury template | `vehicle-picker`, `assistance-request` |
+| `pof` | Art-directed poğaça illustrations, kitchen story and reversible menu demo basket | `pastry-gallery`, `pastry-cart` |
+| `quarta` | Viennese nocturne, classical dining theatre and fine typographic hierarchy | `vienna-nocturne`, `viennese-menu` |
+| `riedenhaus` | Vineyard editorial, tasting narrative and six-room guesthouse | `vineyard-bottle-story`, `weinstube-guesthouse` |
+| `st-hippolyt` | Monumental stone architecture, date-indexed documentary history and quiet visual pauses | `church-chronicle`, `chapel-photo-dialog` |
+
+**Cross-site candidates for true reusable implementation:** shared demo stay estimator (ACHT, EISWERK, FIRN, KAMM, GÖLGE); editable filterable product/collection experience (BLAU STEIN, KANAT, KÖŞE); accessible local basket preview (Hatice, KANAT, Kırıntı, Kıvrık, POF); typography route presets (Lebzelter); documentary timeline and media detail (St. Hippolyt); vehicle-type service selector (MIL24). These are **not** current plugin capabilities merely because they are catalogued. Scope each as a native feature with accessible interactions and source-specific QA before saying it works.
 
 ## 5. Active site: GÖLGE / Desert House
 
@@ -94,10 +120,10 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | G04 | Alternating room editorial: `.room`, `.room-reverse`, `.room-copy dl` | Use reversible `tfv/editorial-split` per room; separate dynamic room-list work | `furesart-golge-room-editorial` pattern; editable media and copy, reverse toggle | PARTIAL PATTERN, ROOM SELECTION NOT BUILT |
 | G05 | Food chapter: `.table-section`, `.table-photo`, `.menu-entries` | Reuse native split + core image/text | `furesart-golge-dining` pattern, editable menu copy and image | PATTERN IMPLEMENTED, VISUAL QA OPEN |
 | G06 | Night bookend: `.night`, `.night-photo`, `.night-wording` | Reuse existing `tfv/cinema-scene` | `furesart-golge-night` pattern, image intentionally unset until appropriate licensed photo | PATTERN IMPLEMENTED, VISUAL QA OPEN |
-| G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **Missing functional price-preview behavior.** Never pretend an `inquiry-form` makes a booking | Editable room/extras pricing, dates, guests, capacity, tax disclaimer, calculation, errors, explicit *preview only* flag | INVENTORIED, SEPARATE FUNCTIONAL PHASE |
+| G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **New `tfv/stay-estimator` native Gutenberg block**, separate from email inquiry; no backend | Editable room/extras pricing, dates, guests, currency, capacity, disclaimer, local calculations, accessible error message | SOURCE IMPLEMENTED, REAL-BROWSER QA OPEN |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action (Step 005):** validate compiled block JS/CSS and WP save/reopen for `tfv/threshold-stage` and `tfv/story-triptych`; run mobile/keyboard/reduced-motion and visual source-to-preview checks with `audit-editability=100`. Then G07: implement an explicitly demo-only reusable native stay estimator (no real reservation, no payment, no personal data). The gallery patterns G03–G06 must also be visually reviewed before release.
+**Next exact action (Step 009):** validate compile and real WP save/reopen of `tfv/threshold-stage`, `tfv/story-triptych`, and `tfv/stay-estimator`. Test estimator date/guest/room-capacity/optional-extras totals in a browser with keyboard, no-JS, and mobile; verify no network submission and `audit-editability=100`. Then complete G04 repeatable room narrative and move site-by-site through the recorded source queue. Existing G03–G06 patterns still await visual parity.
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -111,6 +137,12 @@ Finish one site's source audit and deliver its reusable components in traceable 
 | 004 · 2026-11-18 | Added native `tfv/story-triptych` G02 with three independently editable core/group planes and mobile/crop controls; reused existing `tfv/editorial-split` for G03/G05 and part of G04 and `tfv/cinema-scene` for G06; added five reusable GÖLGE patterns, AI mappings and PHP assertions. G04 selectors/dynamic capacity are still pending | `src/blocks/story-triptych/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Code submitted for PR CI; editor round-trip, visual screenshot match and editability audit **not yet verified** | Step 005: validate then G07 estimator |
 | 004a · 2026-11-18 | Addressed PHPCS gate on native renderer alignment; format-only change, no functional claims | `src/blocks/threshold-stage/render.php` | Previous package CI failed PHPCS; new run pending. No WP/visual release claim | Step 005: WP editor save/reopen and future estimator |
 | 004b · 2026-11-18 | Fixed escaped PHP namespace in G01/G02 integration assertions discovered by all four PHP Multisite runs | `tests/php/test-design-elements.php` | Package/PHPCS passed at prior SHA; Multisite parser failed; corrected source pending rerun | Rerun PHP Multisite 7.4, 8.3, 8.4 and 8.5 |
+| 005 · 2026-11-18 | Sequential source reconnaissance of 17 additional FuresArt designs; logged **34 source-grounded native-element proposals** with selectors, seen JS functions, editable contracts and cross-brand reuse candidates. CCT and GÖLGE existing mappings preserved | `design-elements/furesart-map.json`, FuresArt `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` | Sources inspected; only reconnaissance. **No new native code from these 17 sites, no browser parity or editor QA claimed** | Step 006: finish testing GÖLGE native G01/G02 and build shared estimator before moving to next source |
+| 006 · 2026-11-18 | Added reusable `tfv/stay-estimator` Gutenberg block with editable room categories, capacity, nights, extra prices, currencies and visitor labels, plus a GÖLGE-specific explicitly fictional example pattern. Local-only JS, no payment/booking/network or visitor data storage. Cross-mapped common Alpine cost-preview candidates | `src/blocks/stay-estimator/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, `tests/php/test-design-elements.php` | Source implementation, **browser behavior and saved-editor state NOT RUN**; CI to run on PR | Step 007: verify 3 native blocks in WP, then G04 room story |
+| 007 · 2026-11-18 | Carried forward G01/G02 renderer and PHP test lint fixes into the cross-site estimator branch, and aligned estimator defaults with WordPress coding style | `tests/php/test-design-elements.php`, `src/blocks/*/render.php` | Prior G01/G02 branch had a PHP parser failure from escaped namespaces; this branch corrects it. CI not run yet | Open separate cross-site PR; run package and Multisite |
+| 008 · 2026-11-18 | Adjusted estimator's WordPress PHP coding-standard alignment to unblock the package gate | `src/blocks/stay-estimator/render.php` | Prior package CI: 0 errors and 22 formatting warnings; corrected source pending CI | Rerun PR #88 package, isolate any remaining PHP/JS faults |
+| 009 · 2026-11-18 | History-preserving merge with current `main` after #87 merge; copied cross-site source reconnaissance, estimator block, pattern, tests and reconciled all dated workshop log entries. | PR #88, `src/blocks/stay-estimator/*` and catalog | Full CI and browser QA pending | Run #88 package/Multisite checks and merge only after code validation |
+| 010 · 2026-11-18 | Corrected 11 remaining PHPCS key-alignment warnings in nested room/extras/config arrays of `tfv/stay-estimator` | `src/blocks/stay-estimator/render.php` | Previous #88 package failed only 11 spacing warnings; fix submitted, new CI pending | Validate package then WP tests; merge #88 on acceptable gates |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 

@@ -12,6 +12,26 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
 
 return array(
+	'furesart-golge-estimator' => array(
+		'title'       => __( 'FuresArt · Demonstration stay price preview', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-pricing', 'tfv-rooms' ),
+		'description' => __( 'An editable example-only cost estimate: dates, guests, room rates and optional extras. No reservation, payment or visitor data transfer.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/stay-estimator', array(
+			'heading'      => 'Was kostet ein Aufenthalt im Beispiel?',
+			'intro'        => 'Wählen Sie Reisedaten und eine Zimmerart für eine rein illustrative Vorschau.',
+			'roomOptions'  => array(
+				array( 'name' => 'Avlu', 'price' => 190, 'maxGuests' => 2, 'note' => '28 m² · Beispielzimmer' ),
+				array( 'name' => 'Sahara', 'price' => 250, 'maxGuests' => 3, 'note' => '38 m² · Beispielzimmer' ),
+				array( 'name' => 'Horizon', 'price' => 340, 'maxGuests' => 4, 'note' => '52 m² · Beispielzimmer' ),
+			),
+			'extraOptions' => array(
+				array( 'name' => 'Frühstück', 'price' => 18 ),
+				array( 'name' => 'Abendessen', 'price' => 42 ),
+			),
+			'disclaimer'   => 'Fiktive Designstudie. Alle Zimmer, Preise und Leistungen sind frei erfundene Beispiele. Keine Buchung, Verfügbarkeitsprüfung oder Datenübertragung. Steuern werden nicht berechnet.',
+		) ),
+	),
+
 	'furesart-golge-courtyard' => array(
 		'title'       => __( 'FuresArt · Quiet courtyard triptych', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-editorial' ),
