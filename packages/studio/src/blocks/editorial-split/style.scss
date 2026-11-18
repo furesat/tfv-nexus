@@ -5,6 +5,7 @@
 	min-height: var(--tfv-split-height, 560px);
 	--tfv-split-pad: clamp(25px, 5vw, 90px);
 	&.tfv-editorial-split--ratio-50-50 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	&.tfv-editorial-split--ratio-49-51 { grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); }
 	&.tfv-editorial-split--ratio-65-35 { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); }
 	&.tfv-editorial-split--ratio-40-60 { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
 	&.tfv-editorial-split--gap-small { gap: var(--wp--preset--spacing--30, 16px); }
