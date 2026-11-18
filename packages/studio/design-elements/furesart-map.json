@@ -1847,10 +1847,10 @@
         ".room-pick",
         "[data-room]",
         "#buchen",
-        "#roomType"
+        "#room"
       ],
       "source_js": [
-        ".room-pick click selects a named room, then scrolls into booking-preview section"
+        ".room-pick click sets native source #room by data-room key, lowers guests when above room capacity and recalculates; native opt-in preselection differs by failing closed"
       ],
       "design_role": "Accessible progressive link from a reusable room card to an editable local-only stay estimate",
       "editable": [
@@ -1865,7 +1865,7 @@
       "block": "tfv/card",
       "pattern": "tfv/furesart-acht-room-categories",
       "status": "source-implemented; browser-visual-and-customer-editability-QA-pending",
-      "translation": "Optional same-page #anchor card link carries editor-configured exact room name. Existing estimator script finds only a unique eligible radio within the target instance and dispatches the native change event, preserving all price calculations. Duplicates, missing names, disabled rooms, other pages and modifier clicks do not change room selection. Plain anchor still navigates without JavaScript."
+      "translation": "Optional same-page #anchor card link carries editor-configured exact room name. Existing estimator script finds only a unique eligible radio within the target instance and dispatches the native change event, preserving all price calculations. Duplicates, missing names, disabled rooms, other pages and modifier clicks do not change room selection. Plain anchor still navigates without JavaScript. Unlike the source, the WordPress implementation does not silently lower the guest count when capacity conflicts."
     }
   ],
   "source_reconnaissance": {
