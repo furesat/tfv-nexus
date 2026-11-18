@@ -190,7 +190,7 @@ final class Design_Compiler {
 					break;
 				case 'font-family':
 					// Accept only a bundled first-choice family and its fallback stack.
-					$first = trim( explode( ',', $value )[0], " \\t\\n\\r\\0\\x0B\\\"'" );
+					$first = trim( trim( explode( ',', $value )[0] ), chr( 34 ) . chr( 39 ) );
 					$family_slug = array(
 						'Playfair Display' => 'playfair-display',
 						'DM Sans'          => 'dm-sans',
