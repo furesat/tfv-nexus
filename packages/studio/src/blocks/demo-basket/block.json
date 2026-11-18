@@ -1,0 +1,122 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/demo-basket",
+  "version": "0.1.0",
+  "title": "Local Demo Basket",
+  "category": "tfv-studio",
+  "icon": "cart",
+  "description": "Editable menu/product cards with a local-only quantity basket and accessible dialog. No checkout, payment, inventory, or network.",
+  "keywords": [
+    "basket",
+    "menu",
+    "demo cart",
+    "food",
+    "products",
+    "quantity"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Ausgewählte Stücke",
+      "role": "content"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Eine kleine Auswahl zum Entdecken.",
+      "role": "content"
+    },
+    "cartLabel": {
+      "type": "string",
+      "default": "Merkliste öffnen",
+      "role": "content"
+    },
+    "addLabel": {
+      "type": "string",
+      "default": "Hinzufügen",
+      "role": "content"
+    },
+    "removeLabel": {
+      "type": "string",
+      "default": "Entfernen",
+      "role": "content"
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "Noch keine Auswahl.",
+      "role": "content"
+    },
+    "totalLabel": {
+      "type": "string",
+      "default": "Beispielsumme",
+      "role": "content"
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Schließen",
+      "role": "content"
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "Reine Design-Demo. Keine Bestellung, Bezahlung oder Datenübertragung.",
+      "role": "content"
+    },
+    "currency": {
+      "type": "string",
+      "default": "EUR"
+    },
+    "locale": {
+      "type": "string",
+      "default": "de-AT"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Produkt 1",
+          "category": "Beispiel",
+          "description": "Ein editierbarer Menüpunkt.",
+          "price": 9,
+          "imageId": 0,
+          "imageUrl": "",
+          "imageAlt": ""
+        },
+        {
+          "name": "Produkt 2",
+          "category": "Beispiel",
+          "description": "Eine zweite Auswahl.",
+          "price": 12,
+          "imageId": 0,
+          "imageUrl": "",
+          "imageAlt": ""
+        }
+      ],
+      "role": "content"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
