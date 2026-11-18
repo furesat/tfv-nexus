@@ -12,18 +12,18 @@ defined( 'ABSPATH' ) || exit;
 $tfv_a        = wp_parse_args(
 	$attributes,
 	array(
-		'heading'       => 'Ausgewählte Stücke',
-		'intro'         => '',
-		'cartLabel'     => 'Merkliste öffnen',
-		'addLabel'      => 'Hinzufügen',
-		'removeLabel'   => 'Entfernen',
-		'emptyLabel'    => 'Noch keine Auswahl.',
-		'totalLabel'    => 'Beispielsumme',
-		'closeLabel'    => 'Schließen',
-		'disclaimer'    => 'Reine Design-Demo. Keine Bestellung, Bezahlung oder Datenübertragung.',
-		'currency'      => 'EUR',
-		'locale'        => 'de-AT',
-		'items'         => array(),
+		'heading'     => 'Ausgewählte Stücke',
+		'intro'       => '',
+		'cartLabel'   => 'Merkliste öffnen',
+		'addLabel'    => 'Hinzufügen',
+		'removeLabel' => 'Entfernen',
+		'emptyLabel'  => 'Noch keine Auswahl.',
+		'totalLabel'  => 'Beispielsumme',
+		'closeLabel'  => 'Schließen',
+		'disclaimer'  => 'Reine Design-Demo. Keine Bestellung, Bezahlung oder Datenübertragung.',
+		'currency'    => 'EUR',
+		'locale'      => 'de-AT',
+		'items'       => array(),
 	)
 );
 $tfv_items    = array();
