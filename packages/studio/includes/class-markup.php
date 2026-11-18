@@ -96,6 +96,8 @@ final class Markup {
 	 * @param string $text  Inline HTML.
 	 * @param string $class_name Extra class (block style).
 	 * @param string $text_align WordPress-native text alignment (optional).
+	 * @param array  $typography Native typography attributes.
+	 * @param array  $responsive TFV responsive controls.
 	 * @return string
 	 */
 	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
