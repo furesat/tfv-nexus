@@ -39,10 +39,10 @@ foreach ( array_slice( (array) $tfv_a['roomOptions'], 0, 15 ) as $tfv_room ) {
 		continue;
 	}
 	$tfv_rooms[] = array(
-		'name'           => sanitize_text_field( isset( $tfv_room['name'] ) ? (string) $tfv_room['name'] : '' ),
-		'note'           => sanitize_text_field( isset( $tfv_room['note'] ) ? (string) $tfv_room['note'] : '' ),
-		'price'          => max( 0, min( 100000, (float) ( isset( $tfv_room['price'] ) ? $tfv_room['price'] : 0 ) ) ),
-		'maxGuests'      => max( 1, min( 12, (int) ( isset( $tfv_room['maxGuests'] ) ? $tfv_room['maxGuests'] : 1 ) ) ),
+		'name'      => sanitize_text_field( isset( $tfv_room['name'] ) ? (string) $tfv_room['name'] : '' ),
+		'note'      => sanitize_text_field( isset( $tfv_room['note'] ) ? (string) $tfv_room['note'] : '' ),
+		'price'     => max( 0, min( 100000, (float) ( isset( $tfv_room['price'] ) ? $tfv_room['price'] : 0 ) ) ),
+		'maxGuests' => max( 1, min( 12, (int) ( isset( $tfv_room['maxGuests'] ) ? $tfv_room['maxGuests'] : 1 ) ) ),
 	);
 }
 foreach ( array_slice( (array) $tfv_a['extraOptions'], 0, 10 ) as $tfv_extra ) {
@@ -50,8 +50,8 @@ foreach ( array_slice( (array) $tfv_a['extraOptions'], 0, 10 ) as $tfv_extra ) {
 		continue;
 	}
 	$tfv_extras[] = array(
-		'name'           => sanitize_text_field( isset( $tfv_extra['name'] ) ? (string) $tfv_extra['name'] : '' ),
-		'price'          => max( 0, min( 10000, (float) ( isset( $tfv_extra['price'] ) ? $tfv_extra['price'] : 0 ) ) ),
+		'name'  => sanitize_text_field( isset( $tfv_extra['name'] ) ? (string) $tfv_extra['name'] : '' ),
+		'price' => max( 0, min( 10000, (float) ( isset( $tfv_extra['price'] ) ? $tfv_extra['price'] : 0 ) ) ),
 	);
 }
 $tfv_currency = strtoupper( (string) $tfv_a['currency'] );
@@ -68,11 +68,11 @@ foreach ( array( 'arrivalLabel', 'departureLabel', 'guestsLabel', 'roomLabel', '
 }
 $tfv_config     = array_merge(
 	array(
-		'rooms'          => $tfv_rooms,
-		'extras'         => $tfv_extras,
-		'currency'       => $tfv_currency,
-		'locale'         => $tfv_locale,
-		'maxNights'      => max( 1, min( 60, (int) $tfv_a['maxNights'] ) ),
+		'rooms'     => $tfv_rooms,
+		'extras'    => $tfv_extras,
+		'currency'  => $tfv_currency,
+		'locale'    => $tfv_locale,
+		'maxNights' => max( 1, min( 60, (int) $tfv_a['maxNights'] ) ),
 	),
 	$tfv_labels
 );
