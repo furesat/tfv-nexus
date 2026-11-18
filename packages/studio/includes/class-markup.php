@@ -75,6 +75,12 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
+		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
+			$attrs['fontFamily'] = $family;
+			$class_name          = trim( $class_name . ' has-' . $family . '-font-family' );
+		}
+		unset( $typography['fontFamily'] );
 		$align_class = '';
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
@@ -103,6 +109,12 @@ final class Markup {
 	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
 		$attrs   = $class_name ? array( 'className' => $class_name ) : array();
 		$classes = array( $class_name );
+		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
+			$attrs['fontFamily'] = $family;
+			$classes[]           = 'has-' . $family . '-font-family';
+		}
+		unset( $typography['fontFamily'] );
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
 			$classes[]          = 'has-text-align-' . $text_align;
@@ -130,6 +142,15 @@ final class Markup {
 		}
 		if ( ! empty( $style['lineHeight'] ) && preg_match( '/^[0-9](?:\.[0-9]{1,2})?$/', $style['lineHeight'] ) ) {
 			$css[] = 'line-height:' . $style['lineHeight'];
+		}
+		if ( ! empty( $style['fontWeight'] ) && preg_match( '/^(400|500|600|700|800)$/', $style['fontWeight'] ) ) {
+			$css[] = 'font-weight:' . $style['fontWeight'];
+		}
+		if ( ! empty( $style['letterSpacing'] ) && preg_match( '/^-?(?:0|[0-9]{1,2})(?:\\.[0-9]{1,3})?(?:px|em)$/', $style['letterSpacing'] ) ) {
+			$css[] = 'letter-spacing:' . $style['letterSpacing'];
+		}
+		if ( ! empty( $style['fontStyle'] ) && in_array( $style['fontStyle'], array( 'normal', 'italic' ), true ) ) {
+			$css[] = 'font-style:' . $style['fontStyle'];
 		}
 		return implode( ';', $css );
 	}
