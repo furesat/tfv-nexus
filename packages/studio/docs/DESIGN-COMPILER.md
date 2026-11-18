@@ -1,8 +1,17 @@
 # TFV Design Compiler v1 (experimental)
 
-For future agents and module handoffs, maintain [the implementation ledger](DESIGN-COMPILER-CONTINUITY.md) after each stage.
+For future agents and module handoffs, maintain the existing [FuresArt → TFV Studio living workshop and handoff](FURESART-WORKSHOP.md) after each stage. Do not create or reference a second continuity ledger.
 
 Status: **draft-only, not a production-ready site converter**. The versioned input is validated against `includes/design-ir.schema.json` using the existing TFV JSON Schema validator. Unknown keys fail closed. The first compiler lives in `includes/class-design-compiler.php`; its **Nexus-native MCP entry points** are `tfv-studio/preview-design` (read-only) and `tfv-studio/compile-design` (dry-run or new draft). They are automatically discovered by Nexus from the registered WordPress Abilities API after the updated Studio module is deployed.
+
+## Studio's native block catalogue: integration with the FuresArt workshop
+
+Merged into TFV Nexus `main` via [PR #92](https://github.com/furesat/tfv-nexus/pull/92), merge `caa0586d0e409ae4ea005c94ec33269c0e05e135`. The FuresArt component workshop keeps its **single** 20-site / 51-entry catalogue, with the native GÖLGE and ACHT blocks also on `main` after #93-#95. The compiler runs through Nexus' registered WordPress Abilities and site delegation, **not** its own MCP server. Source capture remains a separately invoked browser/CLI workflow, not an MCP ability that remotely fetches arbitrary URLs.
+
+- `tfv-block` IR nodes can request a **registered, attribute-valid** TFV Studio component such as `tfv/editorial-poster-stage`, `tfv/seasonal-explorer` or `tfv/room-story`, using editor-exposed attributes. This serializes independent native blocks, **not an HTML clone**.
+- `design-element` source IDs are deliberately **fail-closed** unless the catalog entry's status is exactly `implemented`. ACHT's source-implemented-but-still-unverified mappings are **not** automatically considered pixel-perfect or suitable for direct source-ID conversion. Do not weaken this gate to make the catalogue appear completed.
+- `tfv/cards` with editable `tfv/card` child blocks, and other nested components, require their approved Gutenberg pattern/InnerBlocks route. Compiler v1 intentionally rejects unverified arbitrary children within `tfv-block` nodes.
+- A green CI run means structural integration/WordPress-level tests passed. Browser source-to-target screenshot fidelity at desktop/tablet/mobile, commercial media licensing, full editability and live production installation are **not** established by CI.
 
 ## Why this architecture
 
