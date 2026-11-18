@@ -192,6 +192,9 @@ Original `.rooms-grid` comprises 3 illustrated cards, labeled 3/3/2 units, with 
 
 | 024b · 2026-11-18 | First full PR #99 CI: package/security/continuity and PHP 7.4/8.4/8.5 passed; PHP 8.3 Gutenberg browser failed locating the card and dining heading immediately after resetBlocks. Revised test to find stable client IDs from the parsed WordPress block tree before editor updates, with an explicit inventory of actual fixture headings on future mismatch. This repairs the test harness, not visual fidelity. | PR #99 CI https://github.com/furesat/tfv-nexus/actions/runs/44269056103 ; tests/e2e/acht-editor-roundtrip.mjs | Actual error: Cannot locate real Gutenberg room/card and dining heading. New CI must verify editor save/reopen and screenshots. | Inspect new browser result, correct remaining failures and rerun whole gate |
 
+
+| 024c · 2026-11-18 | PR #99 merged to main at cf5dfadb before its PHP 8.3 editor-browser gate passed; opened focused follow-up PR #100 from the unmerged test-harness repair. Corrected Native MCP workflow pull_request path filter so future edits in tests/e2e trigger browser jobs rather than only workshop-continuity checks; added Node syntax check for the ACHT browser test. | PR #100; `.github/workflows/native-mcp.yml`, `tests/e2e/acht-editor-roundtrip.mjs` | Root cause of original browser fixture lookup not yet fully proven, latest CI and browser QA still required. Only tests/CI/ledger changed in PR #100, no production site writes. | Verify green real-editor roundtrip and responsive screenshots before merging |
+
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 
 ## 7. Recovery prompt for any future AI
