@@ -127,3 +127,26 @@ No live WordPress site was modified by the code in this branch. GitHub is the pr
 5. Multi-page/site plans, asset upload review, translation-safe URLs, rollback and no-write previews.
 
 The release gate is **design excellent + editability 100**, not merely “the compiler returned some HTML.”
+
+## Native nested TFV blocks: manual card grids (experimental)
+
+The first **reviewed InnerBlocks contract** is `tfv/cards` (manual source) containing 1–12 `tfv/card` children, each with independently editable WordPress block attributes. The compiler checks the registered parent `allowedBlocks` and child `parent` metadata before serializing. The three ACHT room categories (3/3/2 rooms) use the existing card grid controls for 3/2/1 desktop/tablet/mobile columns, not new bespoke source CSS or one flattened HTML blob.
+
+Example normalized IR:
+
+```json
+{
+  "schema": "tfv.design-ir.v1",
+  "nodes": [{
+    "type": "tfv-block", "name": "tfv/cards",
+    "attributes": {"source": "manual", "layout": "grid", "columns": 3, "columnsTablet": 2, "columnsMobile": 1},
+    "children": [
+      {"type": "tfv-block", "name": "tfv/card", "attributes": {"title": "Lärchenkammer", "price": "189 €"}},
+      {"type": "tfv-block", "name": "tfv/card", "attributes": {"title": "Schneefenster", "price": "249 €"}},
+      {"type": "tfv-block", "name": "tfv/card", "attributes": {"title": "Gipfelstube", "price": "329 €"}}
+    ]
+  }]
+}
+```
+
+Unregistered/mis-parented children, foreign images lacking a local WordPress media ID + alt, missing titles, styles/behavior that cannot be mapped, oversize card lists, mixed collection/manual content, and orphan `tfv/card` fail closed. Card actions require a safe URL. Purely image-less editor cards are allowed; this does **not** imply photography parity or a completed ACHT source migration. PHP save/reopen and browser editor tests verify block structure, but source screenshots, interaction parity and actual user editability audit remain required before delivery.
