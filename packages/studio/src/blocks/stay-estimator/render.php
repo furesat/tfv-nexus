@@ -9,27 +9,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tfv_a = wp_parse_args(
+$tfv_a          = wp_parse_args(
 	$attributes,
 	array(
-		'heading'        => 'Unverbindliche Kostenvorschau',
-		'intro'          => '',
-		'roomOptions'    => array(),
-		'extraOptions'   => array(),
-		'currency'       => 'EUR',
-		'locale'         => 'de-AT',
-		'maxNights'      => 30,
-		'arrivalLabel'   => 'Anreise',
-		'departureLabel' => 'Abreise',
-		'guestsLabel'    => 'Gäste',
-		'roomLabel'      => 'Zimmer wählen',
-		'extrasLabel'    => 'Zusatzleistungen pro Person/Nacht',
-		'totalLabel'     => 'Beispielgesamtpreis',
-		'nightsLabel'    => 'Nächte',
-		'calculateLabel' => 'Preisvorschau berechnen',
-		'invalidLabel'  => 'Bitte gültige Reisedaten wählen.',
-		'capacityLabel' => 'Für diese Gästezahl ist keine Zimmerkategorie geeignet.',
-		'disclaimer'    => 'Nur eine Demo. Keine Reservierung, keine Verfügbarkeitsprüfung und keine Datenübertragung.',
+		'heading'           => 'Unverbindliche Kostenvorschau',
+		'intro'             => '',
+		'roomOptions'       => array(),
+		'extraOptions'      => array(),
+		'currency'          => 'EUR',
+		'locale'            => 'de-AT',
+		'maxNights'         => 30,
+		'arrivalLabel'      => 'Anreise',
+		'departureLabel'    => 'Abreise',
+		'guestsLabel'       => 'Gäste',
+		'roomLabel'         => 'Zimmer wählen',
+		'extrasLabel'       => 'Zusatzleistungen pro Person/Nacht',
+		'totalLabel'        => 'Beispielgesamtpreis',
+		'nightsLabel'       => 'Nächte',
+		'calculateLabel'    => 'Preisvorschau berechnen',
+		'invalidLabel'      => 'Bitte gültige Reisedaten wählen.',
+		'capacityLabel'     => 'Für diese Gästezahl ist keine Zimmerkategorie geeignet.',
+		'disclaimer'        => 'Nur eine Demo. Keine Reservierung, keine Verfügbarkeitsprüfung und keine Datenübertragung.',
 	)
 );
 $tfv_rooms  = array();

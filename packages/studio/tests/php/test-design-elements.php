@@ -19,8 +19,8 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/editorial-sp
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/feeling-explorer' ), 'Feeling Explorer parent registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/feeling-item' ), 'Feeling Explorer child registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/cinema-scene' ), 'Cinematic Story Scene registered' );
-T::ok( \\WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-stage' ), 'Threshold Stage is registered as a native Gutenberg block' );
-T::ok( \\WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-stage' ), 'Threshold Stage is registered as a native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimator' ), 'Demo stay estimator is registered as native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
