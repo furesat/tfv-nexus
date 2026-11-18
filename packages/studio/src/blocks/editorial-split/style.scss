@@ -35,3 +35,14 @@
 	.tfv-editorial-split--mobile-reverse > :first-child { order: 2; }
 	.tfv-editorial-split--mobile-reverse > :nth-child(2) { order: 1; }
 }
+
+@media (max-width: 860px) {
+	.tfv-editorial-split--collapse-860,
+	.tfv-editorial-split--collapse-860:is(.block-editor-block-list__block) > .block-editor-inner-blocks > .block-editor-block-list__layout {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+	}
+	.tfv-editorial-split--collapse-860 > .wp-block-group {
+		padding: clamp(20px, 5vw, 48px);
+	}
+}
