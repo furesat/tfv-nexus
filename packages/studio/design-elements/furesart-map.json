@@ -65,7 +65,7 @@
       "status": "partially-implemented; visual-qa-pending",
       "audit_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "audit_date": "2026-11-18",
-      "next_capability": "tfv.golge.stay-estimator.v1",
+      "next_capability": "tfv.golge.room-story-stack.v1",
       "audit_scope": "index.html, style.css, app.js and design-notes.md; editor and visual QA not run"
     },
     {
@@ -632,7 +632,7 @@
     {
       "id": "tfv.golge.stay-estimator.v1",
       "title": "Demo Stay Price Estimator",
-      "type": "mapping",
+      "type": "block",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -668,9 +668,11 @@
         "explicit demo disclaimer"
       ],
       "candidate_block": "tfv/inquiry-form only for inquiry; new tfv/stay-estimator when proven necessary",
-      "translation": "G07 no live inventory, payment or false booking",
+      "translation": "Reusable server-rendered accessible native Gutenberg block. Room types, rates, capacity, extras, currency, labels and disclaimer editable in inspector. Frontend calculations run locally with no network calls or true bookings.",
       "sequence": 7,
-      "status": "source-audited; not-implemented-or-verified"
+      "status": "implemented; CI-and-real-browser-interaction-not-yet-verified",
+      "block": "tfv/stay-estimator",
+      "pattern": "tfv/furesart-golge-estimator"
     },
     {
       "id": "tfv.golge.locale-nav.v1",
@@ -762,9 +764,10 @@
         "currency",
         "explicit estimate"
       ],
-      "candidate_block": "shared native stay-estimator candidate",
+      "candidate_block": "tfv/stay-estimator (implemented generic core; this source's specific seasons/activity behavior not yet migrated)",
       "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "status": "source-reconnaissance; not-implemented-or-verified",
+      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison."
     },
     {
       "id": "tfv.blau-stein.specimen-cabinet.v1",
@@ -943,9 +946,10 @@
         "add-ons",
         "local totals"
       ],
-      "candidate_block": "shared native stay-estimator candidate",
+      "candidate_block": "tfv/stay-estimator (implemented generic core; this source's specific seasons/activity behavior not yet migrated)",
       "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "status": "source-reconnaissance; not-implemented-or-verified",
+      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison."
     },
     {
       "id": "tfv.firn2800.mountain-statband.v1",
@@ -1000,9 +1004,10 @@
         "totals",
         "availability caveat"
       ],
-      "candidate_block": "shared native stay-estimator candidate",
+      "candidate_block": "tfv/stay-estimator (implemented generic core; this source's specific seasons/activity behavior not yet migrated)",
       "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "status": "source-reconnaissance; not-implemented-or-verified",
+      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison."
     },
     {
       "id": "tfv.hatice-ninenin-mantilari.illustrated-family-table.v1",
@@ -1116,9 +1121,10 @@
         "pricing",
         "disclaimer"
       ],
-      "candidate_block": "shared native stay-estimator candidate",
+      "candidate_block": "tfv/stay-estimator (implemented generic core; this source's specific seasons/activity behavior not yet migrated)",
       "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "status": "source-reconnaissance; not-implemented-or-verified",
+      "reuse_note": "Shared no-backend estimator available; requires source-specific QA, season/add-on mapping and original screenshot comparison."
     },
     {
       "id": "tfv.kanat.bird-collection.v1",

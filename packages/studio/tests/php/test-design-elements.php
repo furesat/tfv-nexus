@@ -21,6 +21,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/feeling-item
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/cinema-scene' ), 'Cinematic Story Scene registered' );
 T::ok( \\WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-stage' ), 'Threshold Stage is registered as a native Gutenberg block' );
 T::ok( \\WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimator' ), 'Demo stay estimator is registered as native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -51,6 +52,16 @@ T::contains( 'tfv-story-triptych__planes', $tfv_triptych_html, 'Triptych renders
 T::contains( 'Licht, Schatten', $tfv_triptych_html, 'Triptych narrative is rendered' );
 $tfv_triptych_element = Design_Elements::discover( array( 'id' => 'tfv.golge.courtyard-triptych.v1' ) );
 T::same( 'tfv/story-triptych', $tfv_triptych_element['element']['block'], 'AI maps G02 into the new reusable block' );
+
+T::ok( isset( $patterns['furesart-golge-estimator'] ), 'Native illustrative GÖLGE estimator pattern exists' );
+T::ok( has_block( 'tfv/stay-estimator', $patterns['furesart-golge-estimator']['content'] ), 'GÖLGE estimator pattern has native price preview' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-golge-estimator']['content'] ), 'GÖLGE estimator is not pasted HTML' );
+$tfv_estimator_html = do_blocks( $patterns['furesart-golge-estimator']['content'] );
+T::contains( 'data-tfv-stay-estimator', $tfv_estimator_html, 'Estimator exposes client behavior root' );
+T::contains( 'data-tfv-room', $tfv_estimator_html, 'Estimator has native room options' );
+T::contains( 'Keine Buchung', $tfv_estimator_html, 'Estimator clearly disclaims real reservations' );
+$tfv_estimator_element = Design_Elements::discover( array( 'id' => 'tfv.golge.stay-estimator.v1' ) );
+T::same( 'tfv/stay-estimator', $tfv_estimator_element['element']['block'], 'AI maps G07 to reusable native estimator' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );

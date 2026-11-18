@@ -36,22 +36,16 @@
       "type": "array",
       "default": [
         {
-          "name": "Avlu",
-          "price": 190,
+          "name": "Zimmer Standard",
+          "price": 120,
           "maxGuests": 2,
-          "note": "28 m²"
+          "note": "Beispielzimmer"
         },
         {
-          "name": "Sahara",
-          "price": 250,
-          "maxGuests": 3,
-          "note": "38 m²"
-        },
-        {
-          "name": "Horizon",
-          "price": 340,
+          "name": "Zimmer Groß",
+          "price": 180,
           "maxGuests": 4,
-          "note": "52 m²"
+          "note": "Beispielzimmer"
         }
       ],
       "role": "content"
@@ -62,10 +56,6 @@
         {
           "name": "Frühstück",
           "price": 18
-        },
-        {
-          "name": "Abendessen",
-          "price": 42
         }
       ],
       "role": "content"
