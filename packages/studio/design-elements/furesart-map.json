@@ -7,12 +7,12 @@
     {
       "slug": "acht2800",
       "path": "tasarimlar/acht2800/",
-      "status": "partial-native-seasonal-and-rate-patterns; visual-and-editor-QA-pending",
+      "status": "partial-native-hero-seasonal-and-rate-patterns; visual-and-editor-QA-pending",
       "recon_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "recon_date": "2026-11-18",
       "recon_note": "Mountain elevation as an operating coordinate and calm alpine lifestyle, not a generic ski hotel",
       "recon_scope": "HTML sections, design-notes where available, and JS interaction signatures scanned; detailed full-CSS/rendered screenshot audit NOT RUN",
-      "next_capability": "tfv.acht2800.alpine-altitude-stage.v1"
+      "next_capability": "tfv.acht2800.editorial-room-grid.v1"
     },
     {
       "slug": "blau-stein",
@@ -712,8 +712,8 @@
     },
     {
       "id": "tfv.acht2800.alpine-altitude-stage.v1",
-      "title": "Elevation-Driven Alpine Photo Stage",
-      "type": "mapping",
+      "title": "Editorial Altitude Poster with Illustrated Mountain Stage",
+      "type": "block",
       "source_site": "acht2800",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -722,21 +722,33 @@
       ],
       "source_selectors": [
         ".hero",
+        ".hero-copy",
+        ".hero-top",
+        ".hero-heading",
+        ".hero-foot",
+        ".hero-facts",
         ".hero-art",
-        ".hero-stamp"
+        ".hero-stamp",
+        ".hero-caption"
       ],
       "source_js": [],
-      "design_role": "High-altitude graphic hero with factual marker and mountain photography",
+      "design_role": "Two-plane 47/53 typographic poster and mountain photograph, circular edition stamp, two indexed facts, independently editable media caption and CTA",
       "editable": [
-        "media ID/alt",
-        "elevation label",
-        "typography",
-        "gradient",
-        "responsive focus"
+        "three editorial headline lines, kicker and subheading",
+        "photo Media Library ID/alt/focal point",
+        "photo side and desktop split ratio",
+        "mobile image/story order",
+        "stamp top/number/bottom and photo caption",
+        "two to six poster facts and footline",
+        "CTA text and fragment",
+        "paper/oxblood/night theme, typography direction and height",
+        "fiction/source disclaimer"
       ],
-      "candidate_block": "tfv/hero + native positioned copy",
-      "translation": "AI design recipe / implementation candidate. Check existing native core and TFV blocks first; never import or embed original HTML/CSS/JS. Requires source QA and Gutenberg editability test.",
-      "status": "source-reconnaissance; not-implemented-or-verified"
+      "candidate_block": "tfv/editorial-poster-stage (new; existing tfv/hero + editorial-split cannot model nested stamp/caption + poster facts as editor controls)",
+      "translation": "Reusable 2-plane editorial archetype: dynamic server-rendered Gutenberg attributes and RichText, three line h1 with italic accent, two micro labels/footline, optional active CTA, fact strip, native Media Library photo with object-position controls, watermark-style stamp and photo caption; responsive photo side/ratio/order, design tones and typographic variants. No raw Custom HTML. Original unlicensed Unsplash media not included. Existing tfv/hero has single image-backed content region and editorial-split lacks overlay-stamp/photo-caption metadata; new component justified. Actual visual pixel parity and save/reopen not yet checked.",
+      "status": "implemented-native-poster-pattern; isolated-editor-browser-and-visual-fidelity-QA-pending",
+      "block": "tfv/editorial-poster-stage",
+      "pattern": "tfv/furesart-acht-editorial-poster"
     },
     {
       "id": "tfv.acht2800.seasonal-stay-controls.v1",
