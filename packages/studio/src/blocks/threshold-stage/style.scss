@@ -1,0 +1,123 @@
+.tfv-threshold-stage {
+    --tfv-threshold-height: 760px;
+    --tfv-threshold-opacity: 0.65;
+    position: relative;
+    min-height: var(--tfv-threshold-height);
+    width: 100%;
+    isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--wp--preset--color--contrast, #3f473f);
+    color: var(--wp--preset--color--base, #fff);
+
+    &__media,
+    &__veil {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &__media {
+        z-index: -2;
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__veil {
+        z-index: -1;
+        background:
+            linear-gradient(90deg, rgba(7, 15, 15, var(--tfv-threshold-opacity)) 0%, transparent 55%),
+            linear-gradient(0deg, rgba(7, 15, 15, var(--tfv-threshold-opacity)) 0%, transparent 52%);
+    }
+
+    &--overlay-bottom &__veil {
+        background: linear-gradient(0deg, rgba(7, 15, 15, var(--tfv-threshold-opacity)), transparent 70%);
+    }
+
+    &--overlay-left &__veil {
+        background: linear-gradient(90deg, rgba(7, 15, 15, var(--tfv-threshold-opacity)), transparent 75%);
+    }
+
+    &--overlay-none &__veil { display: none; }
+
+    &__regions {
+        min-height: var(--tfv-threshold-height);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(47%, 550px));
+        align-items: end;
+        gap: clamp(24px, 4vw, 90px);
+        padding: clamp(80px, 12vh, 145px) clamp(20px, 4.4vw, 78px) clamp(24px, 4vw, 48px);
+        box-sizing: border-box;
+
+        > * { min-width: 0; box-sizing: border-box; }
+
+        > :first-child {
+            padding: 0 0 clamp(8px, 3vw, 40px);
+            background: transparent;
+        }
+
+        > :nth-child(2) {
+            max-width: 100%;
+            padding: clamp(20px, 2.4vw, 32px);
+            background: var(--wp--preset--color--base, #f8f4ea);
+            color: var(--wp--preset--color--contrast, #26302a);
+            box-shadow: 0 20px 70px rgba(11, 22, 23, 0.3);
+        }
+
+        > :nth-child(n+3) { grid-column: 1 / -1; }
+    }
+
+    // The editor adds one structural wrapper around the true nested Gutenberg groups.
+    &__regions.block-editor-inner-blocks > .block-editor-block-list__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(47%, 550px));
+        gap: clamp(24px, 4vw, 90px);
+        align-items: end;
+        width: 100%;
+        min-height: calc(var(--tfv-threshold-height) - 170px);
+
+        > :first-child { min-width: 0; }
+        > :nth-child(2) {
+            min-width: 0;
+            padding: clamp(20px, 2.4vw, 32px);
+            background: var(--wp--preset--color--base, #f8f4ea);
+            color: var(--wp--preset--color--contrast, #26302a);
+            box-shadow: 0 20px 70px rgba(11, 22, 23, 0.3);
+        }
+    }
+
+    @media (max-width: 781px) {
+        min-height: 0;
+
+        &__regions,
+        &__regions.block-editor-inner-blocks > .block-editor-block-list__layout {
+            min-height: 0;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        &__regions {
+            padding: clamp(110px, 20vh, 200px) 20px 28px;
+            > :first-child { padding: 0; }
+            > :nth-child(2) { width: 100%; }
+        }
+
+        &--mobile-dock-first &__regions > :first-child,
+        &--mobile-dock-first &__regions.block-editor-inner-blocks > .block-editor-block-list__layout > :first-child {
+            order: 2;
+        }
+
+        &--mobile-dock-first &__regions > :nth-child(2),
+        &--mobile-dock-first &__regions.block-editor-inner-blocks > .block-editor-block-list__layout > :nth-child(2) {
+            order: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &, * { scroll-behavior: auto; animation: none; transition: none; }
+    }
+}

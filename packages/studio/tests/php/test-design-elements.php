@@ -19,11 +19,39 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/editorial-sp
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/feeling-explorer' ), 'Feeling Explorer parent registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/feeling-item' ), 'Feeling Explorer child registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/cinema-scene' ), 'Cinematic Story Scene registered' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/threshold-stage' ), 'Threshold Stage is registered as a native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-triptych' ), 'Three-plane Story Triptych registered as native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
 	T::ok( ! has_block( 'core/html', $patterns[ $slug ]['content'] ), 'Pattern avoids Custom HTML: ' . $slug );
 }
+T::ok( isset( $patterns['furesart-golge-threshold'] ), 'GÖLGE architectural threshold pattern is registered' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-golge-threshold']['content'] ), 'Threshold composition is native Gutenberg only' );
+$tfv_threshold_tree = parse_blocks( $patterns['furesart-golge-threshold']['content'] );
+T::same( 'tfv/threshold-stage', $tfv_threshold_tree[0]['blockName'], 'Threshold Stage serializes as a registered native parent' );
+T::same( 2, count( $tfv_threshold_tree[0]['innerBlocks'] ), 'Story and dock are independently editable core groups' );
+T::same( 'core/group', $tfv_threshold_tree[0]['innerBlocks'][1]['blockName'], 'Second corner is a native Gutenberg group' );
+$tfv_threshold_html = do_blocks( $patterns['furesart-golge-threshold']['content'] );
+T::contains( 'tfv-threshold-stage__regions', $tfv_threshold_html, 'Frontend keeps the two editable corner regions' );
+T::contains( 'Ihre Zeit beginnt hier', $tfv_threshold_html, 'Frontend renders native editable dock copy' );
+$tfv_threshold_element = Design_Elements::discover( array( 'id' => 'tfv.golge.threshold-arrival.v1' ) );
+T::same( 'tfv/threshold-stage', $tfv_threshold_element['element']['block'], 'Semantic catalog maps G01 to new Gutenberg block' );
+T::same( '3e8799a6c9e0bb0d04abc16a283d929d57acc1f8', $tfv_threshold_element['source_ref'], 'Audited GÖLGE mapping reports its own source commit' );
+
+foreach ( array( 'furesart-golge-courtyard', 'furesart-golge-doorway', 'furesart-golge-room-editorial', 'furesart-golge-dining', 'furesart-golge-night' ) as $tfv_golge_slug ) {
+	T::ok( isset( $patterns[ $tfv_golge_slug ] ), 'GÖLGE editorial Gutenberg pattern exists: ' . $tfv_golge_slug );
+	T::ok( ! has_block( 'core/html', $patterns[ $tfv_golge_slug ]['content'] ), 'GÖLGE pattern contains no Custom HTML: ' . $tfv_golge_slug );
+}
+$tfv_triptych_tree = parse_blocks( $patterns['furesart-golge-courtyard']['content'] );
+T::same( 'tfv/story-triptych', $tfv_triptych_tree[0]['blockName'], 'Three-plane courtyard has correct native parent' );
+T::same( 3, count( $tfv_triptych_tree[0]['innerBlocks'] ), 'Courtyard has three independently editable group planes' );
+$tfv_triptych_html = do_blocks( $patterns['furesart-golge-courtyard']['content'] );
+T::contains( 'tfv-story-triptych__planes', $tfv_triptych_html, 'Triptych renders native three-plane grid' );
+T::contains( 'Licht, Schatten', $tfv_triptych_html, 'Triptych narrative is rendered' );
+$tfv_triptych_element = Design_Elements::discover( array( 'id' => 'tfv.golge.courtyard-triptych.v1' ) );
+T::same( 'tfv/story-triptych', $tfv_triptych_element['element']['block'], 'AI maps G02 into the new reusable block' );
+
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );
 T::ok( is_wp_error( Design_Elements::discover( array( 'id' => 'missing' ) ) ), 'Unknown semantic ID rejected' );

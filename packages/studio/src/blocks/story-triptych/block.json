@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/story-triptych",
+  "version": "0.1.0",
+  "title": "Three-Plane Story",
+  "category": "tfv-studio",
+  "icon": "columns",
+  "description": "Editable three-plane photographic editorial composition: story, dominant image, small marginal note.",
+  "keywords": [
+    "triptych",
+    "courtyard",
+    "three-plane",
+    "editorial",
+    "asymmetric",
+    "story"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "columnBias": {
+      "type": "string",
+      "default": "courtyard",
+      "enum": [
+        "courtyard",
+        "photo-wide",
+        "balanced"
+      ]
+    },
+    "photoRatio": {
+      "type": "number",
+      "default": 1.48
+    },
+    "mobileOrder": {
+      "type": "string",
+      "default": "story-first",
+      "enum": [
+        "story-first",
+        "photo-first"
+      ]
+    },
+    "gap": {
+      "type": "string",
+      "default": "medium",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

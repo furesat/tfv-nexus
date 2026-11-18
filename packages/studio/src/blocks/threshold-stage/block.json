@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "tfv/threshold-stage",
+  "version": "0.1.0",
+  "title": "Threshold Stage",
+  "category": "tfv-studio",
+  "icon": "cover-image",
+  "description": "Architectural full-bleed photo with two independently editable Gutenberg story and dock corner zones.",
+  "keywords": [
+    "threshold",
+    "arrival",
+    "architecture",
+    "dual corner",
+    "furesart",
+    "golge"
+  ],
+  "textdomain": "tfv-dynamic-studio",
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    },
+    "imageId": {
+      "type": "number",
+      "default": 0,
+      "role": "content"
+    },
+    "imageUrl": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageAlt": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "imageFocus": {
+      "type": "string",
+      "default": "center",
+      "enum": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "overlayStyle": {
+      "type": "string",
+      "default": "balanced",
+      "enum": [
+        "balanced",
+        "bottom",
+        "left",
+        "none"
+      ]
+    },
+    "overlayOpacity": {
+      "type": "number",
+      "default": 65
+    },
+    "minHeight": {
+      "type": "number",
+      "default": 760
+    },
+    "mobileOrder": {
+      "type": "string",
+      "default": "story-first",
+      "enum": [
+        "story-first",
+        "dock-first"
+      ]
+    }
+  },
+  "supports": {
+    "align": [
+      "full",
+      "wide"
+    ],
+    "anchor": true,
+    "html": false,
+    "color": {
+      "background": true,
+      "text": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
