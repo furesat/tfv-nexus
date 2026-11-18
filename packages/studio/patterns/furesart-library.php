@@ -284,7 +284,7 @@ return array(
 		'title'       => __( 'FuresArt · ACHT Wildküche editorial menu', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-editorial', 'tfv-about' ),
 		'description' => __( 'Editable split-stage Alpine kitchen story with five native menu rows and a replaceable Media Library photo slot. Example prices only.', 'tfv-dynamic-studio' ),
-		'content'     => M::block( 'tfv/editorial-split', array( 'align' => 'full', 'ratio' => '49-51', 'minHeight' => 780, 'anchor' => 'kueche' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'align' => 'full', 'ratio' => '49-51', 'collapseAt' => '860', 'minHeight' => 780, 'anchor' => 'kueche' ),
 			M::group(
 				M::paragraph( 'FOTOPLATZHALTER / Eigenes oder lizenziertes Küchenfoto als Bild-Block einsetzen.', 'is-style-tfv-eyebrow' ) . "\n\n" .
 				M::paragraph( 'SYMBOLBILD · SAISONALE KÜCHE' )
