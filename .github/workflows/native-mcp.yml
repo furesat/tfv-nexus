@@ -10,6 +10,7 @@ on:
       - 'packages/studio/includes/class-delivery.php'
       - 'packages/studio/tests/native/**'
       - 'packages/studio/tests/php/**'
+      - 'packages/studio/tests/e2e/**'
       - '.github/workflows/native-mcp.yml'
       - '.github/workflows/deploy-studio-release.yml'
       - '.github/scripts/**'
@@ -41,6 +42,7 @@ jobs:
         run: |
           node --check bin/capture-design.mjs
           node --check bin/compare-design.mjs
+          node --check tests/e2e/acht-editor-roundtrip.mjs
       - run: composer install --no-interaction --prefer-dist && vendor/bin/phpcs
         working-directory: packages/studio
       - run: sha256sum tfv-dynamic-studio.zip > tfv-dynamic-studio.zip.sha256

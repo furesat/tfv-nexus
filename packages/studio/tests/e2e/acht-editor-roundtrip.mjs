@@ -34,7 +34,6 @@ try {
         const blocks = window.wp.blocks.parse( roomPattern + '\n\n' + menuPattern );
         const editor = window.wp.data.dispatch( 'core/block-editor' );
         const post = window.wp.data.dispatch( 'core/editor' );
-        editor.resetBlocks( blocks );
         function findBlock( children, predicate ) {
             for ( const child of children ) {
                 if ( predicate( child ) ) return child;
@@ -43,13 +42,32 @@ try {
             }
             return null;
         }
-        const room = findBlock( window.wp.data.select( 'core/block-editor' ).getBlocks(),
+        // WordPress block parse supplies the actual client IDs. The block-editor store
+        // can briefly expose stale content immediately after resetBlocks(), so resolve
+        // the test targets from the verified parsed tree before dispatching the update.
+        const room = findBlock( blocks,
             ( b ) => b.name === 'tfv/card' && b.attributes.title === 'Lärchenkammer' );
-        const food = findBlock( window.wp.data.select( 'core/block-editor' ).getBlocks(),
-            ( b ) => b.name === 'core/heading' && b.attributes.content === 'Hirschragout aus dem Kupfertopf' );
-        if ( !room || !food ) throw new Error( 'Cannot locate real Gutenberg room/card and dining heading' );
+        const food = findBlock( blocks,
+            ( b ) => b.name === 'core/heading' && ( b.attributes.content || '' ).includes( 'Hirschragout aus dem Kupfertopf' ) );
+        if ( !room || !food ) {
+            const names = [];
+            const walk = ( items ) => items.forEach( ( b ) => {
+                if ( b.name === 'tfv/card' || b.name === 'core/heading' ) {
+                    names.push( b.name + ':' + String( b.attributes.title || b.attributes.content || '' ).slice( 0, 80 ) );
+                }
+                walk( b.innerBlocks || [] );
+            } );
+            walk( blocks );
+            throw new Error( 'ACHT fixture missing target native blocks: ' + names.join( ' | ' ) );
+        }
+        editor.resetBlocks( blocks );
         editor.updateBlockAttributes( room.clientId, { title: expected.room } );
         editor.updateBlockAttributes( food.clientId, { content: expected.food } );
+        const updated = window.wp.data.select( 'core/block-editor' );
+        if ( updated.getBlockAttributes( room.clientId )?.title !== expected.room ||
+             updated.getBlockAttributes( food.clientId )?.content !== expected.food ) {
+            throw new Error( 'Block-editor store did not accept ACHT editable content changes' );
+        }
         post.editPost( { title: 'TFV ACHT Gutenberg browser persistence QA', status: 'draft' } );
         await post.savePost();
         const selector = window.wp.data.select( 'core/editor' );
