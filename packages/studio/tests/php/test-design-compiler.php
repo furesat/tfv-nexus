@@ -74,6 +74,17 @@ $safe = Design_Compiler::compile( $malicious );
 T::lacks( '<script', $safe['markup'], 'Script element is stripped from inline text' );
 T::lacks( 'javascript:', $safe['markup'], 'Javascript URL is stripped from inline text' );
 
+$native_preview = Studio::run( 'preview-design', array( 'document' => $source ) );
+T::ok( is_array( $native_preview ) && $native_preview['ready_for_draft'] && ! isset( $native_preview['post_id'] ), 'Nexus read-only preview-design returns native blocks without writing' );
+if ( function_exists( 'wp_get_ability' ) ) {
+    T::ok( (bool) wp_get_ability( 'tfv-studio/preview-design' ), 'Read-only preview-design is in native WordPress Abilities registry' );
+    T::ok( (bool) wp_get_ability( 'tfv-studio/compile-design' ), 'Draft-only compile-design is in native WordPress Abilities registry' );
+}
+if ( function_exists( 'wp_get_abilities' ) && did_action( 'init' ) ) {
+    $nexus_tools = \TFV\Studio\Native\Engine::abilities( array() );
+    T::ok( in_array( 'tfv-studio/preview-design', $nexus_tools, true ) && in_array( 'tfv-studio/compile-design', $nexus_tools, true ), 'Nexus native MCP auto-discovers both registered compiler abilities' );
+}
+
 $ability = Studio::run( 'compile-design', array( 'document' => $source ) );
 T::ok( is_array( $ability ) && $ability['ready_for_draft'] && ! isset( $ability['post_id'] ), 'Ability dry-run does not write anything' );
 
