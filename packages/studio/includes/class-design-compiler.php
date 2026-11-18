@@ -190,7 +190,7 @@ final class Design_Compiler {
 					break;
 				case 'font-family':
 					// Accept only a bundled first-choice family and its fallback stack.
-					$first = trim( trim( explode( ',', $value )[0] ), chr( 34 ) . chr( 39 ) );
+					$first       = trim( trim( explode( ',', $value )[0] ), chr( 34 ) . chr( 39 ) );
 					$family_slug = array(
 						'Playfair Display' => 'playfair-display',
 						'DM Sans'          => 'dm-sans',
@@ -198,25 +198,25 @@ final class Design_Compiler {
 					);
 					if ( isset( $family_slug[ $first ] ) ) {
 						$styles['typography']['fontFamily'] = 'tfv-font-' . $family_slug[ $first ];
-						$mapped                            = 'fontFamily';
+						$mapped                             = 'fontFamily';
 					}
 					break;
 				case 'font-weight':
 					if ( preg_match( '/^(400|500|600|700|800)$/', $value ) ) {
 						$styles['typography']['fontWeight'] = $value;
-						$mapped                            = 'style.typography.fontWeight';
+						$mapped                             = 'style.typography.fontWeight';
 					}
 					break;
 				case 'letter-spacing':
 					if ( preg_match( '/^-?(?:0|[0-9]{1,2})(?:\\.[0-9]{1,3})?(?:px|em)$/', $value ) ) {
 						$styles['typography']['letterSpacing'] = $value;
-						$mapped                               = 'style.typography.letterSpacing';
+						$mapped                                = 'style.typography.letterSpacing';
 					}
 					break;
 				case 'font-style':
 					if ( in_array( strtolower( $value ), array( 'normal', 'italic' ), true ) ) {
 						$styles['typography']['fontStyle'] = strtolower( $value );
-						$mapped                          = 'style.typography.fontStyle';
+						$mapped                            = 'style.typography.fontStyle';
 					}
 					break;
 				case 'font-size':
