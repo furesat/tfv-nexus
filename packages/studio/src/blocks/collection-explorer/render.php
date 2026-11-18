@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tfv_a = wp_parse_args(
+$tfv_a          = wp_parse_args(
 	$attributes,
 	array(
 		'heading'           => 'Entdecken Sie die Sammlung',
@@ -32,7 +32,7 @@ foreach ( array_slice( (array) $tfv_a['items'], 0, 100 ) as $tfv_entry ) {
 	if ( ! is_array( $tfv_entry ) ) {
 		continue;
 	}
-	$tfv_item = array(
+	$tfv_item      = array(
 		'name'        => sanitize_text_field( (string) ( isset( $tfv_entry['name'] ) ? $tfv_entry['name'] : '' ) ),
 		'category'    => sanitize_text_field( (string) ( isset( $tfv_entry['category'] ) ? $tfv_entry['category'] : '' ) ),
 		'description' => sanitize_textarea_field( (string) ( isset( $tfv_entry['description'] ) ? $tfv_entry['description'] : '' ) ),
@@ -71,7 +71,15 @@ foreach ( $tfv_entries as $tfv_item ) {
 	echo '<article class="tfv-collection-explorer__card" data-tfv-entry data-tfv-category="' . esc_attr( $tfv_item['category'] ) . '" data-tfv-search="' . esc_attr( $tfv_search ) . '">';
 	$tfv_img = '';
 	if ( $tfv_item['imageId'] && wp_attachment_is_image( $tfv_item['imageId'] ) ) {
-		$tfv_img = wp_get_attachment_image( $tfv_item['imageId'], 'medium_large', false, array( 'alt' => $tfv_item['imageAlt'], 'loading' => 'lazy' ) );
+		$tfv_img = wp_get_attachment_image(
+			$tfv_item['imageId'],
+			'medium_large',
+			false,
+			array(
+				'alt'     => $tfv_item['imageAlt'],
+				'loading' => 'lazy',
+			)
+		);
 	} elseif ( $tfv_item['imageUrl'] ) {
 		$tfv_img = '<img src="' . esc_url( $tfv_item['imageUrl'] ) . '" alt="' . esc_attr( $tfv_item['imageAlt'] ) . '" loading="lazy" />';
 	}
