@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * every compiled draft still requires browser comparison + editability audit.
  */
 final class Design_Compiler {
-	const SCHEMA = 'tfv.design-ir.v1';
+	const SCHEMA    = 'tfv.design-ir.v1';
 	const MAX_NODES = 1200;
 	const MAX_DEPTH = 24;
 	const MAX_BYTES = 524288;
@@ -68,7 +68,7 @@ final class Design_Compiler {
 			'editability_audit'     => 'unverified',
 			'requires_manual_qa'    => true,
 		);
-		$deps = isset( $document['dependencies'] ) && is_array( $document['dependencies'] ) ? $document['dependencies'] : array();
+		$deps   = isset( $document['dependencies'] ) && is_array( $document['dependencies'] ) ? $document['dependencies'] : array();
 		foreach ( array( 'css', 'javascript', 'animations', 'fonts', 'external_assets', 'responsive_rules', 'interactions' ) as $dependency ) {
 			if ( ! empty( $deps[ $dependency ] ) ) {
 				self::blocker( $report, 'unmapped_dependency', '/dependencies/' . $dependency, 'Source ' . $dependency . ' requires explicit native mapping and visual QA.' );
@@ -78,7 +78,7 @@ final class Design_Compiler {
 		if ( '' === trim( $markup ) ) {
 			self::blocker( $report, 'empty_design', '/nodes', 'Design produced no editable blocks.' );
 		}
-		$ready  = ! $report['blockers'] && '' !== trim( $markup );
+		$ready = ! $report['blockers'] && '' !== trim( $markup );
 		return array(
 			'schema'          => self::SCHEMA,
 			'ready_for_draft' => $ready,
@@ -163,7 +163,7 @@ final class Design_Compiler {
 			'align'      => '',
 			'typography' => array(),
 		);
-		$seen = array();
+		$seen   = array();
 		foreach ( explode( ';', (string) $declarations ) as $declaration ) {
 			$declaration = trim( $declaration );
 			if ( '' === $declaration ) {
@@ -427,7 +427,7 @@ final class Design_Compiler {
 					self::blocker( $report, 'unmapped_design_element', $path, 'Stable design element ID has no implemented block mapping.' );
 					return '';
 				}
-				$entry = $matched['element'];
+				$entry                       = $matched['element'];
 				$report['source_mappings'][] = array(
 					'id'         => $id,
 					'block'      => $entry['block'],
