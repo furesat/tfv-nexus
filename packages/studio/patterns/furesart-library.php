@@ -159,6 +159,16 @@ return array(
 			'intro'      => 'Vom ersten Schwung auf dem Gletscher bis zum letzten Blick in einen klaren Sternenhimmel.',
 			'winterLabel' => 'WINTER',
 			'summerLabel' => 'SOMMER',
+			'winterItems' => array(
+				array( 'title' => 'Gletscherski', 'description' => 'Pistenvergnügen in der Region Mölltaler Gletscher, auf Höhen bis über 3.000 Meter.' ),
+				array( 'title' => 'Schneeschuh-Spuren', 'description' => 'Geführte Touren nur bei sicheren Bedingungen und freigegebenen Routen.' ),
+				array( 'title' => 'Sternenruhe', 'description' => 'Klare Nächte, warme Decken und ein weiter Sternenhimmel.' ),
+			),
+			'summerItems' => array(
+				array( 'title' => 'Gipfelwanderungen', 'description' => 'Markierte Wege und Bergpanorama, sofern Saison und Wetter es erlauben.' ),
+				array( 'title' => 'Natur entdecken', 'description' => 'Geführte Erlebnisse im Nationalpark-Umfeld, mit Rücksicht auf sensible Lebensräume.' ),
+				array( 'title' => 'Wilde Wasser', 'description' => 'Tagesausflüge Richtung Raggaschlucht und Mölltal.' ),
+			),
 			'disclaimer' => 'ACHT. 2800 ist eine fiktive Designstudie. Unternehmungen im Hochgebirge hängen von Wetter, Lawinenlage und gesicherten Wegen ab. Bilder sind illustrative Beispiele.',
 		) ),
 	),

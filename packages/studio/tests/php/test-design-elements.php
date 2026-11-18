@@ -122,6 +122,10 @@ T::contains( 'data-tfv-season-panel="winter"', $tfv_acht_seasons, 'Winter text i
 T::contains( 'data-tfv-season-panel="summer"', $tfv_acht_seasons, 'Summer text is readable without JavaScript' );
 T::contains( 'Gipfelwanderungen', $tfv_acht_seasons, 'Source-grounded summer content preserved' );
 $tfv_acht_pricing_tree = parse_blocks( $patterns['furesart-acht-stay-preview']['content'] );
+$tfv_acht_season_tree = parse_blocks( $patterns['furesart-acht-seasonal-almanac']['content'] );
+T::same( 3, count( $tfv_acht_season_tree[0]['attrs']['winterItems'] ), 'ACHT winter source captures three editable activities' );
+T::same( 3, count( $tfv_acht_season_tree[0]['attrs']['summerItems'] ), 'ACHT summer source captures three editable activities' );
+T::same( 'wine', $tfv_acht_season_tree[0]['attrs']['tone'], 'ACHT retains the source oxblood editorial atmosphere' );
 T::same( 'tfv/stay-estimator', $tfv_acht_pricing_tree[0]['blockName'], 'ACHT rate preview reuses native estimator' );
 T::same( 21, $tfv_acht_pricing_tree[0]['attrs']['maxNights'], 'ACHT retains original max stay' );
 T::same( 3, count( $tfv_acht_pricing_tree[0]['attrs']['roomOptions'] ), 'ACHT has exactly three sample room categories' );
