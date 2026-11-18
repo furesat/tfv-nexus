@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tfv.studio/schema/design-ir-v1.json",
+  "title": "TFV Design IR v1",
+  "description": "A versioned, fail-closed source-design intermediate representation for the TFV Gutenberg Design Compiler. Unmapped CSS, JavaScript and behavioral dependencies are blockers.",
+  "type": "object",
+  "required": [
+    "schema",
+    "nodes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "tfv.design-ir.v1"
+    },
+    "source": {
+      "type": "object"
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "css": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "javascript": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "fonts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "external_assets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "responsive_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      },
+      "maxItems": 1200
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "maxItems": 1200
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "url"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "outline": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 1200
+        },
+        "text": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "url": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "media_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "width": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "source_class": {
+          "type": "string"
+        },
+        "source_style": {
+          "type": "string"
+        },
+        "behavior": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "source_tag": {
+          "type": "string"
+        },
+        "responsive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mobile"
+          ],
+          "properties": {
+            "mobile": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "textAlign"
+              ],
+              "properties": {
+                "textAlign": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
