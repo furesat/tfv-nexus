@@ -12,6 +12,62 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Arrays.MultipleStatementAlignment,WordPress.Arrays.ArrayDeclarationSpacing,PEAR.Functions.FunctionCallSignature -- Compact nested pattern fixtures; native block structure is integration-tested.
 
 return array(
+	'furesart-hatice-demo-menu' => array(
+		'title'       => __( 'Hatice Nine · Family dish demo', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-pricing' ),
+		'description' => __( 'Editable local-only illustrative menu selection; keyboard dialog, quantities and pricing without checkout or personal data.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/demo-basket', array(
+			'heading'    => 'Hatice Nine · Family dish demo',
+			'intro'      => 'Eine freundliche illustrative Auswahl hausgemachter Teigtaschen.',
+			'items'      => array(
+				array( 'name' => 'Klassische Mantı', 'category' => 'Hausgemacht', 'description' => 'Illustratives Beispiel, Text und Bild im Editor frei austauschbar.', 'price' => 12, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Kräuter-Mantı', 'category' => 'Hausgemacht', 'description' => 'Ein weiterer frei editierbarer Vorschauartikel ohne echte Bestandsangaben.', 'price' => 14, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Fiktive Menü-Demo. Kein Betrieb, keine echte Bestellung oder Zahlung.',
+		) ),
+	),
+	'furesart-kirinti-demo-basket' => array(
+		'title'       => __( 'Kırıntı · Bakery sample selection', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-pricing' ),
+		'description' => __( 'Editable local-only illustrative menu selection; keyboard dialog, quantities and pricing without checkout or personal data.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/demo-basket', array(
+			'heading'    => 'Kırıntı · Bakery sample selection',
+			'intro'      => 'Kleine Backwaren, eine unverbindliche Auswahl, kein Warenkorb mit Checkout.',
+			'items'      => array(
+				array( 'name' => 'Börek', 'category' => 'Herzhaft', 'description' => 'Illustratives Beispiel, Text und Bild im Editor frei austauschbar.', 'price' => 5, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Peynirli Poğaça', 'category' => 'Herzhaft', 'description' => 'Ein weiterer frei editierbarer Vorschauartikel ohne echte Bestandsangaben.', 'price' => 4, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Nur illustrative Bäckerei-Demo; Preise frei erfunden, keine Bestellung.',
+		) ),
+	),
+	'furesart-kivrik-simit-demo' => array(
+		'title'       => __( 'Kıvrık · Simit selection', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-pricing' ),
+		'description' => __( 'Editable local-only illustrative menu selection; keyboard dialog, quantities and pricing without checkout or personal data.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/demo-basket', array(
+			'heading'    => 'Kıvrık · Simit selection',
+			'intro'      => 'Ein unkomplizierter Einblick in Sesamgebäck als Designbeispiel.',
+			'items'      => array(
+				array( 'name' => 'Klassischer Simit', 'category' => 'Simit', 'description' => 'Illustratives Beispiel, Text und Bild im Editor frei austauschbar.', 'price' => 3, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Sesamkringel', 'category' => 'Simit', 'description' => 'Ein weiterer frei editierbarer Vorschauartikel ohne echte Bestandsangaben.', 'price' => 4, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Erfundene Artikel, keine tatsächliche Bestellung, keine Datenübertragung.',
+		) ),
+	),
+	'furesart-pof-pastry-demo' => array(
+		'title'       => __( 'POF · Illustrated pastry cart', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-pricing' ),
+		'description' => __( 'Editable local-only illustrative menu selection; keyboard dialog, quantities and pricing without checkout or personal data.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/demo-basket', array(
+			'heading'    => 'POF · Illustrated pastry cart',
+			'intro'      => 'Ein kleines Muster für austauschbare Poğaça-Geschmacksrichtungen.',
+			'items'      => array(
+				array( 'name' => 'Peynirli Poğaça', 'category' => 'Peynirli', 'description' => 'Illustratives Beispiel, Text und Bild im Editor frei austauschbar.', 'price' => 4, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+				array( 'name' => 'Patatesli Poğaça', 'category' => 'Peynirli', 'description' => 'Ein weiterer frei editierbarer Vorschauartikel ohne echte Bestandsangaben.', 'price' => 4, 'imageId' => 0, 'imageUrl' => '', 'imageAlt' => '' ),
+			),
+			'disclaimer' => 'Nur eine Design-Demo: keine Verfügbarkeit, Bezahlung oder Bestellung.',
+		) ),
+	),
 	'furesart-blau-specimen-cabinet' => array(
 		'title'       => __( 'FuresArt · Curated mineral cabinet', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-editorial', 'tfv-gallery' ),
