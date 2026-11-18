@@ -133,7 +133,7 @@ $out['Nexus Design Compiler native output'] = ! is_wp_error( $tfv_compiler_outpu
 // Source-grounded ACHT editorial split compiled from Design IR into
 // independently editable Gutenberg panels, price and font family.
 $acht_compiler_ir = array(
-    'schema' => \TFV\\Studio\\Design_Compiler::SCHEMA,
+    'schema' => \TFV\Studio\Design_Compiler::SCHEMA,
     'nodes'  => array(
         array(
             'type' => 'tfv-block', 'name' => 'tfv/editorial-split',
@@ -151,7 +151,7 @@ $acht_compiler_ir = array(
         ),
     ),
 );
-$acht_compiled = \TFV\\Studio\\Design_Compiler::compile( $acht_compiler_ir );
+$acht_compiled = \TFV\Studio\Design_Compiler::compile( $acht_compiler_ir );
 $out['Nexus Compiler ACHT Wilde Kueche'] = ! is_wp_error( $acht_compiled ) && ! empty( $acht_compiled['ready_for_draft'] )
     ? $acht_compiled['markup']
     : 'ERROR: ACHT visual fidelity fixture did not compile into native blocks';
