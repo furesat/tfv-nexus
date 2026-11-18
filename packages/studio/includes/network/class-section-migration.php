@@ -353,7 +353,9 @@ final class Section_Migration {
 			$result    = Core::on_site(
 				$target,
 				static function () use ( $path, $target_id, $source, $source_id, $page, $parent, $data, &$state ) {
-					$existing = $path ? get_page_by_path( $path, OBJECT, 'page' ) : get_post( (int) get_option( 'page_on_front' ) );
+					// get_post( 0 ) falls back to the global post in WordPress; it is NOT an empty-front-page lookup.
+					$front_id = (int) get_option( 'page_on_front' );
+					$existing = $path ? get_page_by_path( $path, OBJECT, 'page' ) : ( $front_id > 0 ? get_post( $front_id ) : null );
 					if ( $target_id ) {
 						$old = get_post( $target_id );
 						if ( ! $old || 'page' !== $old->post_type || 'trash' === $old->post_status || ( 'publish' === $old->post_status && 'publish' !== $data['mode'] ) ) {
