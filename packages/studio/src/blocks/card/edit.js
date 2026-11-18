@@ -157,6 +157,14 @@ export default function Edit( {
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
 					/>
+					<TextControl
+						label={ __( 'Price estimator room', 'tfv-dynamic-studio' ) }
+						help={ __( 'Optional: exact room name in the linked Demo Stay Price Estimator. Only same-page #anchor links trigger selection. Without JavaScript, the link still works.', 'tfv-dynamic-studio' ) }
+						value={ a.estimatorRoomName || '' }
+						onChange={ ( estimatorRoomName ) => setAttributes( { estimatorRoomName } ) }
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+					/>
 					<LinkField
 						label={ __( 'Link target', 'tfv-dynamic-studio' ) }
 						url={ a.buttonUrl }
