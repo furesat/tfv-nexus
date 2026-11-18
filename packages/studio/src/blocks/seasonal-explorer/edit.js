@@ -3,7 +3,7 @@ import { useBlockProps, InspectorControls, MediaUpload, MediaUploadCheck } from 
 import { PanelBody, TextControl, SelectControl, Button } from '@wordpress/components';
 
 export default function Edit( { attributes: a, setAttributes } ) {
-	const blockProps = useBlockProps( { className: 'tfv-seasonal-explorer' } );
+	const blockProps = useBlockProps( { className: 'tfv-seasonal-explorer tfv-seasonal-explorer--' + a.tone } );
 	const replaceItem = ( key, index, patch ) => {
 		const next = [ ...a[ key ] ];
 		next[ index ] = { ...next[ index ], ...patch };
@@ -26,6 +26,12 @@ export default function Edit( { attributes: a, setAttributes } ) {
 						<TextControl key={ key } label={ __( label, 'tfv-dynamic-studio' ) }
 							value={ a[ key ] || '' } onChange={ ( value ) => setAttributes( { [ key ]: value } ) } />
 					) ) }
+					<SelectControl label={ __( 'Visual atmosphere', 'tfv-dynamic-studio' ) } value={ a.tone }
+						options={ [
+							{ value: 'paper', label: __( 'Mineral paper', 'tfv-dynamic-studio' ) },
+							{ value: 'wine', label: __( 'Warm oxblood editorial', 'tfv-dynamic-studio' ) },
+							{ value: 'night', label: __( 'Deep slate night', 'tfv-dynamic-studio' ) },
+						] } onChange={ ( tone ) => setAttributes( { tone } ) } />
 					<SelectControl label={ __( 'Default season', 'tfv-dynamic-studio' ) }
 						value={ a.defaultSeason }
 						options={ [ { value: 'winter', label: a.winterLabel }, { value: 'summer', label: a.summerLabel } ] }

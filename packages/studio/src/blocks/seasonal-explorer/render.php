@@ -18,6 +18,7 @@ $tfv_a          = wp_parse_args(
 		'winterLabel'   => 'Winter',
 		'summerLabel'   => 'Sommer',
 		'defaultSeason' => 'winter',
+		'tone'          => 'paper',
 		'winterItems'   => array(),
 		'summerItems'   => array(),
 		'imageId'       => 0,
@@ -28,8 +29,9 @@ $tfv_a          = wp_parse_args(
 	)
 );
 $tfv_season     = 'summer' === $tfv_a['defaultSeason'] ? 'summer' : 'winter';
+$tfv_tone       = in_array( $tfv_a['tone'], array( 'paper', 'wine', 'night' ), true ) ? $tfv_a['tone'] : 'paper';
 $tfv_uid        = wp_unique_id( 'tfv-season-' );
-$tfv_wrapper    = get_block_wrapper_attributes( array( 'class' => 'tfv-seasonal-explorer' ) );
+$tfv_wrapper    = get_block_wrapper_attributes( array( 'class' => 'tfv-seasonal-explorer tfv-seasonal-explorer--' . $tfv_tone ) );
 $tfv_image_html = '';
 
 if ( ! empty( $tfv_a['imageId'] ) && wp_attachment_is_image( (int) $tfv_a['imageId'] ) ) {

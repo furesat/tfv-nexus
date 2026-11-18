@@ -114,6 +114,15 @@
       "type": "string",
       "default": "Beispiel-Erlebnisse. Outdoor-Aktivitäten sind wetter- und sicherheitsabhängig.",
       "role": "content"
+    },
+    "tone": {
+      "type": "string",
+      "default": "paper",
+      "enum": [
+        "paper",
+        "wine",
+        "night"
+      ]
     }
   },
   "supports": {

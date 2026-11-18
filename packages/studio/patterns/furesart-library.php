@@ -154,6 +154,7 @@ return array(
 		'description' => __( 'Native winter/summer activity selector with editable stories, accessible pressed buttons and optional photo.', 'tfv-dynamic-studio' ),
 		'content'     => M::block( 'tfv/seasonal-explorer', array(
 			'heading'    => 'Ein Berg. Viele Wege.',
+			'tone'       => 'wine',
 			'eyebrow'    => 'DIE NATUR GIBT DEN TAKT VOR',
 			'intro'      => 'Vom ersten Schwung auf dem Gletscher bis zum letzten Blick in einen klaren Sternenhimmel.',
 			'winterLabel'=> 'WINTER',
