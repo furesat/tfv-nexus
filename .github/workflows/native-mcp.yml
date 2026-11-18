@@ -173,3 +173,4 @@ jobs:
             /tmp/native-integration.json
             /tmp/native-deploy.json
             /tmp/native-control-*.png
+            /tmp/native-acht-*.png
