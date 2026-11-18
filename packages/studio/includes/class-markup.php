@@ -63,6 +63,8 @@ final class Markup {
 	 * @param int    $level Heading level.
 	 * @param string $class_name Extra class (block style).
 	 * @param string $text_align WordPress-native text alignment (optional).
+	 * @param array  $typography Native typography attributes.
+	 * @param array  $responsive TFV responsive settings.
 	 * @return string
 	 */
 	public static function heading( $text, $level = 2, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
@@ -76,7 +78,7 @@ final class Markup {
 		$align_class = '';
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
-			$align_class = 'has-text-align-' . $text_align;
+			$align_class        = 'has-text-align-' . $text_align;
 		}
 		if ( $responsive ) {
 			$attrs['tfvResponsive'] = $responsive;
@@ -97,7 +99,7 @@ final class Markup {
 	 * @return string
 	 */
 	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
-		$attrs = $class_name ? array( 'className' => $class_name ) : array();
+		$attrs   = $class_name ? array( 'className' => $class_name ) : array();
 		$classes = array( $class_name );
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
