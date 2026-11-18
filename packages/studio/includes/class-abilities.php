@@ -1143,7 +1143,10 @@ final class Abilities {
 			return new \WP_Error(
 				'tfv_design_fidelity_blocked',
 				'This design has unmapped CSS, behavior, assets or components. Review the blockers before importing.',
-				array( 'status' => 409, 'report' => $result['report'] )
+				array(
+					'status' => 409,
+					'report' => $result['report'],
+				)
 			);
 		}
 		$title = isset( $input['title'] ) ? sanitize_text_field( $input['title'] ) : '';
@@ -1153,12 +1156,17 @@ final class Abilities {
 		if ( ! current_user_can( 'edit_pages' ) ) {
 			return new \WP_Error( 'tfv_design_forbidden', 'No permission to create a page.', array( 'status' => 403 ) );
 		}
-		$post_id = wp_insert_post( wp_slash( array(
-			'post_type'    => 'page',
-			'post_status'  => 'draft',
-			'post_title'   => $title,
-			'post_content' => $result['markup'],
-		) ), true );
+		$post_id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'draft',
+					'post_title'   => $title,
+					'post_content' => $result['markup'],
+				)
+			),
+			true
+		);
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
 		}
