@@ -65,7 +65,7 @@
       "status": "partially-implemented; visual-qa-pending",
       "audit_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "audit_date": "2026-11-18",
-      "next_capability": "tfv.golge.room-story-stack.v1",
+      "next_capability": "tfv.golge.navigation-language.v1",
       "audit_scope": "index.html, style.css, app.js and design-notes.md; editor and visual QA not run"
     },
     {
@@ -529,7 +529,7 @@
     {
       "id": "tfv.golge.room-story-stack.v1",
       "title": "Alternating Room Editorial Stories",
-      "type": "pattern",
+      "type": "block",
       "source_site": "golge",
       "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
       "source_files": [
@@ -556,11 +556,11 @@
         "prices"
       ],
       "candidate_block": "tfv/cards + core columns; custom nested parent if fidelity needs",
-      "translation": "One editable alternating room/story pattern using existing split controls; full list/availability interaction remains future work.",
+      "translation": "Existing TFV editorial-split cannot render the source's semantic definition list + individual price/room selection faithfully. New independently editable and Gutenberg-reorderable tfv/room-story dynamic block with Media Library ID/alt, photo focal point, mobile image-first stack, editable facts/price, alternating visual direction, and optional link to matching tfv/stay-estimator room by name. Photos omitted pending licensing; original real availability not implied.",
       "sequence": 4,
-      "status": "partial-pattern-only; multi-item-stacking-and-selection-not-implemented",
-      "block": "tfv/editorial-split",
-      "pattern": "tfv/furesart-golge-room-editorial"
+      "status": "implemented-native-pattern-with-linked-demo-room-selection; real-browser-visual-QA-not-run",
+      "block": "tfv/room-story",
+      "pattern": "tfv/furesart-golge-room-stories"
     },
     {
       "id": "tfv.golge.dining-editorial.v1",

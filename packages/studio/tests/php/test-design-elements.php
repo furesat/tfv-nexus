@@ -24,6 +24,7 @@ T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/story-tripty
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/stay-estimator' ), 'Demo stay estimator is registered as native Gutenberg block' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/collection-explorer' ), 'Native Collection Explorer Gutenberg block registered' );
 T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/demo-basket' ), 'Editable local demonstration basket registered as native Gutenberg block' );
+T::ok( \WP_Block_Type_Registry::get_instance()->is_registered( 'tfv/room-story' ), 'Editorial Room Story is native Gutenberg block' );
 $patterns = Patterns::library();
 foreach ( array( 'furesart-kinetic-roadster', 'furesart-filmic-hero', 'furesart-editorial-split', 'furesart-feeling-explorer', 'furesart-cinema-story' ) as $slug ) {
 	T::ok( isset( $patterns[ $slug ] ), 'Native pattern exists: ' . $slug );
@@ -89,6 +90,26 @@ T::contains( '<dialog', $tfv_basket_html, 'Accessible native dialog markup rende
 T::contains( 'keine echte Bestellung', $tfv_basket_html, 'Visitor sees non-commerce disclaimer' );
 $tfv_basket_element = Design_Elements::discover( array( 'id' => 'tfv.hatice-ninenin-mantilari.family-menu-selection.v1' ) );
 T::same( 'tfv/demo-basket', $tfv_basket_element['element']['block'], 'AI maps family menu selection to demo basket' );
+
+T::ok( isset( $patterns['furesart-golge-room-stories'] ), 'GÖLGE three-room native editorial pattern exists' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-golge-room-stories']['content'] ), 'Room stories contain only native Gutenberg blocks' );
+$tfv_room_tree = parse_blocks( $patterns['furesart-golge-room-stories']['content'] );
+T::same( 'core/group', $tfv_room_tree[0]['blockName'], 'Three room items are nested in a moveable Gutenberg group' );
+T::same( 3, count( $tfv_room_tree[0]['innerBlocks'] ), 'All three source room stories are independently re-orderable blocks' );
+T::same( 'tfv/room-story', $tfv_room_tree[0]['innerBlocks'][0]['blockName'], 'Native room block is child of group' );
+T::same( 'tfv/room-story', $tfv_room_tree[0]['innerBlocks'][1]['blockName'], 'Second room is a native room block' );
+T::same( true, $tfv_room_tree[0]['innerBlocks'][1]['attrs']['reverse'], 'Sahara preserves original right-side photo rhythm' );
+T::same( 'Horizon', $tfv_room_tree[0]['innerBlocks'][2]['attrs']['name'], 'Third source room is Horizon' );
+$tfv_room_html = do_blocks( $patterns['furesart-golge-room-stories']['content'] );
+T::same( 3, substr_count( $tfv_room_html, 'data-tfv-room-story ' ), 'Frontend renders three semantic editable room stories' );
+T::contains( 'tfv-room-story__media', $tfv_room_html, 'Room story preserves photo plane' );
+T::contains( '<dl>', $tfv_room_html, 'Room story renders definition-list facts' );
+T::contains( '€340', $tfv_room_html, 'Original Horizon sample price preserved' );
+T::contains( 'href="#golge-price-preview"', $tfv_room_html, 'Room selection links to native demo estimator' );
+$tfv_room_map = Design_Elements::discover( array( 'id' => 'tfv.golge.room-story-stack.v1' ) );
+T::same( 'tfv/room-story', $tfv_room_map['element']['block'], 'AI source catalog points G04 to reusable native Room Story' );
+$tfv_price_tree = parse_blocks( $patterns['furesart-golge-estimator']['content'] );
+T::same( 'golge-price-preview', $tfv_price_tree[0]['attrs']['anchor'], 'Paired demo estimator has matching accessible hash target' );
 
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );
