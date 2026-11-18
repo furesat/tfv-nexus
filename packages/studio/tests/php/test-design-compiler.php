@@ -127,7 +127,13 @@ $native_workshop = Design_Compiler::compile( array(
 T::ok( is_array( $native_workshop ) && $native_workshop['ready_for_draft'], 'Nexus Design Compiler can use actual registered FuresArt native Gutenberg elements' );
 if ( is_array( $native_workshop ) ) {
     T::same( 'unverified', $native_workshop['report']['visual_fidelity'], 'Native component conversion still requires real source-to-editor visual QA' );
-    $workshop_blocks = parse_blocks( $native_workshop['markup'] );
+    // WordPress parse_blocks() may preserve inter-block whitespace as a NULL-name freeform node.
+    $workshop_blocks = array_values( array_filter(
+        parse_blocks( $native_workshop['markup'] ),
+        static function ( $candidate ) {
+            return ! empty( $candidate['blockName'] );
+        }
+    ) );
     T::same( 'tfv/editorial-poster-stage', $workshop_blocks[0]['blockName'], 'ACHT typographic poster is a serialized native block' );
     T::same( 'tfv/seasonal-explorer', $workshop_blocks[1]['blockName'], 'ACHT seasons are preserved as independent native block' );
     T::same( 'tfv/room-story', $workshop_blocks[2]['blockName'], 'GÖLGE room story is an individually editable native block' );
