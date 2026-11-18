@@ -151,6 +151,45 @@ T::contains( 'ROOMS ONLY', $tfv_acht_poster_html, 'Illustrative stamp text prese
 $tfv_poster_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.alpine-altitude-stage.v1' ) );
 T::same( 'tfv/editorial-poster-stage', $tfv_poster_map['element']['block'], 'AI maps ACHT poster architecture to native reusable block' );
 
+T::ok( isset( $patterns['furesart-acht-room-categories'] ), 'ACHT native three-card room pattern exists' );
+T::ok( has_block( 'tfv/cards', $patterns['furesart-acht-room-categories']['content'] ), 'ACHT room grid reuses native TFV Cards' );
+T::ok( ! has_block( 'core/html', $patterns['furesart-acht-room-categories']['content'] ), 'ACHT room cards avoid raw HTML' );
+$tfv_acht_grid_tree = parse_blocks( $patterns['furesart-acht-room-categories']['content'] );
+T::same( 'core/group', $tfv_acht_grid_tree[0]['blockName'], 'ACHT room grid in editable Gutenberg Group' );
+T::same( 'zimmer', $tfv_acht_grid_tree[0]['attrs']['anchor'], 'ACHT poster #zimmer target is real group anchor' );
+$tfv_acht_cards = $tfv_acht_grid_tree[0]['innerBlocks'][2];
+T::same( 'tfv/cards', $tfv_acht_cards['blockName'], 'ACHT room grid uses existing cards parent' );
+T::same( 3, count( $tfv_acht_cards['innerBlocks'] ), 'Three individual TFV card children match room categories' );
+T::same( 'Gipfelstube', $tfv_acht_cards['innerBlocks'][2]['attrs']['title'], 'Third room name preserved' );
+T::same( '329 €', $tfv_acht_cards['innerBlocks'][2]['attrs']['price'], 'Sample third room price correct' );
+T::same( '', $tfv_acht_cards['innerBlocks'][0]['attrs']['imageUrl'], 'No unlicensed image URL copied into cards' );
+T::same( '#acht-stay-preview', $tfv_acht_cards['innerBlocks'][0]['attrs']['buttonUrl'], 'Room card navigates to example estimator, not instant booking' );
+T::contains( 'Lärchenkammer', do_blocks( $patterns['furesart-acht-room-categories']['content'] ), 'First native card renders to visitor' );
+$tfv_acht_card_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.room-category-grid.v1' ) );
+T::same( 'tfv/cards', $tfv_acht_card_map['element']['block'], 'AI discovers existing card block for source layout' );
+
+$tfv_acht_draft_blocks = parse_blocks( $patterns['furesart-acht-room-categories']['content'] );
+$tfv_acht_draft_blocks[0]['innerBlocks'][2]['innerBlocks'][0]['attrs']['title'] = 'Lärchenkammer Individual';
+$tfv_acht_draft_id = wp_insert_post(
+	wp_slash(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'TFV ACHT native Room Cards Gutenberg round-trip',
+			'post_content' => serialize_blocks( $tfv_acht_draft_blocks ),
+		)
+	),
+	true
+);
+T::ok( ! is_wp_error( $tfv_acht_draft_id ) && $tfv_acht_draft_id > 0, 'Native room card edits save to WordPress draft' );
+if ( ! is_wp_error( $tfv_acht_draft_id ) && $tfv_acht_draft_id > 0 ) {
+	$tfv_acht_saved_blocks = parse_blocks( get_post_field( 'post_content', $tfv_acht_draft_id ) );
+	T::same( 'Lärchenkammer Individual', $tfv_acht_saved_blocks[0]['innerBlocks'][2]['innerBlocks'][0]['attrs']['title'], 'Card title survives WP native draft save/reload' );
+	T::contains( 'Lärchenkammer Individual', do_blocks( get_post_field( 'post_content', $tfv_acht_draft_id ) ), 'Updated card headline appears on frontend' );
+	wp_delete_post( $tfv_acht_draft_id, true );
+}
+
+
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );
 T::ok( is_wp_error( Design_Elements::discover( array( 'id' => 'missing' ) ) ), 'Unknown semantic ID rejected' );
