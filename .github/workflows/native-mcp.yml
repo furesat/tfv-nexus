@@ -11,6 +11,8 @@ on:
       - 'packages/studio/tests/native/**'
       - 'packages/studio/tests/php/**'
       - 'packages/studio/tests/e2e/**'
+      - 'packages/studio/tfv-dynamic-studio.php'
+      - 'packages/studio/readme.txt'
       - '.github/workflows/native-mcp.yml'
       - '.github/workflows/deploy-studio-release.yml'
       - '.github/scripts/**'
