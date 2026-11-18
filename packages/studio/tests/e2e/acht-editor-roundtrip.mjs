@@ -101,8 +101,10 @@ try {
         'Edited menu heading must survive actual WP draft save/reopen' );
     assert.ok( reopened.some( ( b ) => b.name === 'tfv/card' && b.attributes.estimatorRoomName === 'Lärchenkammer' ),
         'Room-to-estimator mapping must survive Gutenberg serialization' );
-    assert.ok( reopened.some( ( b ) => b.name === 'tfv/editorial-split' ),
-        'Native editable dining split must remain a Gutenberg block' );
+    const diningSplit = reopened.find( ( b ) => b.name === 'tfv/editorial-split' );
+    assert.ok( diningSplit, 'Native editable dining split must remain a Gutenberg block' );
+    assert.equal( diningSplit.attributes.ratio, '49-51', 'Original 49/51 source ratio must remain editable' );
+    assert.equal( diningSplit.attributes.collapseAt, '860', 'Original 860px stacking breakpoint must remain editable' );
     assert.equal( reopened.filter( ( b ) => b.isValid === false ).length, 0, 'No invalid Gutenberg blocks' );
     // Capture real isolated WordPress frontend renderings for subsequent source-side visual QA.
     // These screenshots are review evidence, NOT a claim of pixel parity.
@@ -151,8 +153,10 @@ try {
         // Keep screenshot evidence even when an assertion fails.
         await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
         assert.equal( layout.panelCount, 2, label + ' must render two editable editorial group panels: ' + JSON.stringify( layout ) );
-        assert.equal( layout.stacked, label === 'mobile',
-            label + ' editorial panels should be ' + ( label === 'mobile' ? 'stacked' : 'side-by-side' ) + ': ' + JSON.stringify( layout ) );
+        // The ACHT source collapses at 860px, so 820px tablet must stack too.
+        const shouldStack = width <= Number( diningSplit.attributes.collapseAt );
+        assert.equal( layout.stacked, shouldStack,
+            label + ' editorial panels should be ' + ( shouldStack ? 'stacked' : 'side-by-side' ) + ' at ' + diningSplit.attributes.collapseAt + 'px: ' + JSON.stringify( layout ) );
         assert.deepEqual( layout.clipped, [], label + ' room card content must not clip: ' + JSON.stringify( layout.clipped ) );
     }
     console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
