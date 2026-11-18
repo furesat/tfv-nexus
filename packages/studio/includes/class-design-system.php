@@ -58,6 +58,11 @@ final class Design_System {
 				'stack'  => '"Cormorant Garamond", "Iowan Old Style", Georgia, serif',
 				'weight' => '300 700',
 			),
+			'barlow-condensed'   => array(
+				'name'   => 'Barlow Condensed',
+				'stack'  => '"Barlow Condensed", "Arial Narrow", Impact, sans-serif',
+				'weight' => '400 800',
+			),
 			'playfair-display'   => array(
 				'name'   => 'Playfair Display',
 				'stack'  => '"Playfair Display", "Iowan Old Style", Georgia, serif',
@@ -537,17 +542,24 @@ final class Design_System {
 		$def   = $fonts[ $font ];
 		$faces = array();
 		foreach ( array( 'latin', 'latin-ext' ) as $subset ) {
-			$faces[] = array(
-				'fontFamily'   => $def['name'],
-				'fontStyle'    => 'normal',
-				'fontWeight'   => $def['weight'],
-				'fontDisplay'  => 'swap',
-				'src'          => array( TFV_STUDIO_URL . 'assets/fonts/' . $font . '-' . $subset . '-wght-normal.woff2' ),
-				'unicodeRange' => 'latin' === $subset
-					? 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
-					: 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
-			);
+			// Barlow Condensed is distributed as licensed static weights; do
+			// not claim a variable font weight range for those source files.
+			$weights = 'barlow-condensed' === $font ? array( 400, 500, 600, 700, 800 ) : array( 0 );
+			foreach ( $weights as $weight ) {
+				$filename = $font . '-' . $subset . '-' . ( $weight ? $weight . '-' : 'wght-' ) . 'normal.woff2';
+				$faces[]  = array(
+					'fontFamily'   => $def['name'],
+					'fontStyle'    => 'normal',
+					'fontWeight'   => $weight ? (string) $weight : $def['weight'],
+					'fontDisplay'  => 'swap',
+					'src'          => array( TFV_STUDIO_URL . 'assets/fonts/' . $filename ),
+					'unicodeRange' => 'latin' === $subset
+						? 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+						: 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF',
+				);
+			}
 		}
+
 		return array(
 			'slug'       => $slug,
 			/* translators: 1: role (Heading/Body), 2: font name. */
@@ -670,6 +682,11 @@ final class Design_System {
 				self::font_family( 'tfv-body', __( 'Body', 'tfv-dynamic-studio' ), $tokens['body_font'] ),
 			)
 		);
+		// Expose verified, self-hosted families as native per-block Gutenberg
+		// presets, independent of the site's global heading/body font choices.
+		foreach ( self::fonts() as $font_slug => $font_definition ) {
+			$families[] = self::font_family( 'tfv-font-' . $font_slug, $font_definition['name'], $font_slug );
+		}
 
 		$update = array(
 			'version'  => isset( $data['version'] ) ? $data['version'] : 3,
