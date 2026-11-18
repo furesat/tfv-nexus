@@ -75,10 +75,11 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
-		$family = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$family     = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$font_class = '';
 		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
 			$attrs['fontFamily'] = $family;
-			$class_name          = trim( $class_name . ' has-' . $family . '-font-family' );
+			$font_class          = 'has-' . $family . '-font-family';
 		}
 		unset( $typography['fontFamily'] );
 		$align_class = '';
@@ -93,7 +94,7 @@ final class Markup {
 		if ( $css ) {
 			$attrs['style'] = array( 'typography' => $typography );
 		}
-		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s"%4$s>%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name, $align_class ) ), $text, $css ? ' style="' . esc_attr( $css ) . '"' : '' ) );
+		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s"%4$s>%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name, $font_class, $align_class ) ), $text, $css ? ' style="' . esc_attr( $css ) . '"' : '' ) );
 	}
 
 	/**
