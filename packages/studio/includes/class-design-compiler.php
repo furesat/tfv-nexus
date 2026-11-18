@@ -346,8 +346,16 @@ final class Design_Compiler {
 				if ( ! $url || '' === trim( $alt ) ) {
 					self::blocker( $report, 'image_missing_details', $path, 'Image URL and descriptive alt text are required.' );
 				}
+				$caption       = isset( $node['caption'] ) ? self::inline( $node['caption'] ) : '';
+				$caption_style = isset( $node['caption_style'] ) ? $node['caption_style'] : '';
+				if ( '' !== $caption_style && ! in_array( $caption_style, array( 'overlay', 'below' ), true ) ) {
+					self::blocker( $report, 'invalid_image_caption_style', $path, 'Only a native caption or the registered overlay block style is supported.' );
+				}
+				if ( 'overlay' === $caption_style && '' === trim( wp_strip_all_tags( $caption ) ) ) {
+					self::blocker( $report, 'missing_overlay_caption', $path, 'Overlay caption style requires visible editable caption text.' );
+				}
 				self::converted( $report, 'core/image' );
-				return $url ? Markup::image( $url, $alt, $id, '' ) : '';
+				return $url ? Markup::image( $url, $alt, $id, 'overlay' === $caption_style ? 'is-style-tfv-overlay-caption' : '', $caption, $caption_style ) : '';
 
 			case 'buttons':
 				$buttons = isset( $node['items'] ) && is_array( $node['items'] ) ? $node['items'] : array();
@@ -456,7 +464,23 @@ final class Design_Compiler {
 					self::blocker( $report, 'invalid_component', $path, $clean->get_error_message() );
 					return '';
 				}
-				if ( ! empty( $node['children'] ) ) {
+				if ( 'tfv/editorial-split' === $name && isset( $node['children'] ) ) {
+					$panels = $node['children'];
+					if ( ! is_array( $panels ) || ! self::is_list( $panels ) || 2 !== count( $panels ) ) {
+						self::blocker( $report, 'invalid_editorial_split_panels', $path, 'Native editorial split requires exactly two editable core/group regions.' );
+						return '';
+					}
+					foreach ( $panels as $index => $panel ) {
+						if ( ! is_array( $panel ) || 'group' !== ( isset( $panel['type'] ) ? $panel['type'] : '' ) ) {
+							self::blocker( $report, 'invalid_editorial_split_panel', $path . '/children/' . $index, 'Each editorial panel must be an individually editable core/group.' );
+							return '';
+						}
+					}
+					$inner = self::compile_children( $panels, $report, $path . '/children', $depth + 1 );
+					self::converted( $report, 'tfv/editorial-split' );
+					return Markup::block( $name, $clean, $inner );
+				}
+				if ( isset( $node['children'] ) ) {
 					self::blocker( $report, 'component_children_unmapped', $path, 'Nested TFV component mapping requires its registered InnerBlocks schema.' );
 					return '';
 				}
