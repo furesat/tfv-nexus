@@ -284,6 +284,29 @@ final class Abilities {
 				'required'    => array( 'post_id' ),
 				'callback'    => 'convert_to_core',
 			),
+			'preview-design'                => array(
+				'label'       => 'Preview design-to-Gutenberg conversion (read only)',
+				'description' => 'TFV Nexus native MCP: read-only, quality-gated analysis of a versioned external design IR. Returns editable Gutenberg markup and explicit fidelity blockers; never creates a post. Review before using compile-design.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'document' => self::obj( 'tfv.design-ir.v1, from the separate browser capture adapter.' ),
+				),
+				'required'    => array( 'document' ),
+				'callback'    => 'preview_design',
+			),
+			'compile-design'                => array(
+				'label'       => 'Compile source IR into editable Gutenberg (draft only)',
+				'description' => 'TFV Nexus native MCP: compile reviewed tfv.design-ir.v1 to core/TFV blocks. draft creates a NEW page draft only after zero known fidelity blockers. dry_run makes no WordPress changes. No publishing, existing-page overwrite or foreign JS execution.',
+				'capability'  => 'edit_pages',
+				'input'       => array(
+					'document' => self::obj( 'Versioned normalized source design IR.' ),
+					'mode'     => self::str( 'dry_run (default) or draft only.' ),
+					'title'    => self::str( 'Required title for new draft.' ),
+				),
+				'required'    => array( 'document' ),
+				'callback'    => 'compile_design',
+			),
 			'design-page'                   => array(
 				'label'       => 'Design a page from a brief',
 				'description' => 'AI Designer: describe the page in words (German, English or Turkish) and get an editable block page. Picks the industry, design preset and library sections from the brief (e.g. "Boutique hotel at the Adriatic coast, rooms, gallery, prices and booking request"), sets the TFV landing template and returns the outline with text slots to fill via update-block. Options: title, headline, tagline, industry (boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa, agency), preset, sections (pattern slugs, overrides the planner), apply_design (also switch the site preset), brand {primary, accent, heading_font, body_font}, status, dry_run (plan only).',
@@ -1089,6 +1112,62 @@ final class Abilities {
 	private static function convert_to_core( $input ) {
 		$mode = isset( $input['mode'] ) && in_array( $input['mode'], array( 'copy', 'replace', 'dry_run' ), true ) ? $input['mode'] : 'copy';
 		return Core_Converter::convert_page( (int) $input['post_id'], $mode );
+	}
+
+	/**
+	 * Nexus-native read-only conversion preview.
+	 *
+	 * @param array $input Source IR.
+	 * @return array|\WP_Error Analysis, native markup and fidelity blockers.
+	 */
+	private static function preview_design( $input ) {
+		return Design_Compiler::compile( $input['document'] );
+	}
+
+	/**
+	 * Compile source IR and optionally create a NEW WordPress draft.
+	 *
+	 * @param array $input Design document and draft mode.
+	 * @return array|\WP_Error
+	 */
+	private static function compile_design( $input ) {
+		$mode = isset( $input['mode'] ) ? $input['mode'] : 'dry_run';
+		if ( ! in_array( $mode, array( 'dry_run', 'draft' ), true ) ) {
+			return new \WP_Error( 'tfv_design_bad_mode', 'mode must be dry_run or draft.', array( 'status' => 400 ) );
+		}
+		$result = Design_Compiler::compile( $input['document'] );
+		if ( is_wp_error( $result ) || 'dry_run' === $mode ) {
+			return $result;
+		}
+		if ( ! $result['ready_for_draft'] ) {
+			return new \WP_Error(
+				'tfv_design_fidelity_blocked',
+				'This design has unmapped CSS, behavior, assets or components. Review the blockers before importing.',
+				array( 'status' => 409, 'report' => $result['report'] )
+			);
+		}
+		$title = isset( $input['title'] ) ? sanitize_text_field( $input['title'] ) : '';
+		if ( '' === trim( $title ) ) {
+			return new \WP_Error( 'tfv_design_title', 'A title is required for a new draft.', array( 'status' => 400 ) );
+		}
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return new \WP_Error( 'tfv_design_forbidden', 'No permission to create a page.', array( 'status' => 403 ) );
+		}
+		$post_id = wp_insert_post( wp_slash( array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => $title,
+			'post_content' => $result['markup'],
+		) ), true );
+		if ( is_wp_error( $post_id ) ) {
+			return $post_id;
+		}
+		unset( $result['markup'] );
+		$result['post_id']  = $post_id;
+		$result['status']   = 'draft';
+		$result['edit_url'] = get_edit_post_link( $post_id, 'raw' );
+		$result['summary']  = 'Design compiled into new draft ' . $post_id . '. Visual and editability QA still required.';
+		return $result;
 	}
 
 	/**
