@@ -128,7 +128,12 @@ try {
         // overflow:hidden card. Assert the actual CTA, title and price rectangles.
         const layout = await page.evaluate( () => {
             const split = document.querySelector( '.tfv-editorial-split' );
-            const gridColumns = split ? getComputedStyle( split ).gridTemplateColumns.trim().split( /\\s+/ ).length : 0;
+            const panels = split ? [ ...split.children ].filter( ( el ) => el.classList.contains( 'wp-block-group' ) ) : [];
+            const rects = panels.map( ( el ) => {
+                const r = el.getBoundingClientRect();
+                return { top: Math.round( r.top ), bottom: Math.round( r.bottom ), left: Math.round( r.left ) };
+            } );
+            const stacked = rects.length === 2 && rects[ 1 ].top >= rects[ 0 ].bottom - 2;
             const clipped = [];
             document.querySelectorAll( '.tfv-card' ).forEach( ( card, cardIndex ) => {
                 const outer = card.getBoundingClientRect();
@@ -141,12 +146,14 @@ try {
                     }
                 } );
             } );
-            return { gridColumns, clipped };
+            return { panelCount: rects.length, rects, stacked, clipped };
         } );
-        assert.equal( layout.gridColumns, label === 'mobile' ? 1 : 2,
-            label + ' editorial split must use the intended number of grid columns' );
-        assert.deepEqual( layout.clipped, [], label + ' room card content must not clip' );
+        // Keep screenshot evidence even when an assertion fails.
         await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
+        assert.equal( layout.panelCount, 2, label + ' must render two editable editorial group panels: ' + JSON.stringify( layout ) );
+        assert.equal( layout.stacked, label === 'mobile',
+            label + ' editorial panels should be ' + ( label === 'mobile' ? 'stacked' : 'side-by-side' ) + ': ' + JSON.stringify( layout ) );
+        assert.deepEqual( layout.clipped, [], label + ' room card content must not clip: ' + JSON.stringify( layout.clipped ) );
     }
     console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
 } finally {
