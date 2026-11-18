@@ -124,6 +124,28 @@ try {
         } ) );
         assert.ok( dimensions.doc <= dimensions.viewport + 2,
             'No horizontal overflow at ' + label + ': ' + JSON.stringify( dimensions ) );
+        // A document-level overflow check alone misses children clipped by an
+        // overflow:hidden card. Assert the actual CTA, title and price rectangles.
+        const layout = await page.evaluate( () => {
+            const split = document.querySelector( '.tfv-editorial-split' );
+            const gridColumns = split ? getComputedStyle( split ).gridTemplateColumns.trim().split( /\\s+/ ).length : 0;
+            const clipped = [];
+            document.querySelectorAll( '.tfv-card' ).forEach( ( card, cardIndex ) => {
+                const outer = card.getBoundingClientRect();
+                [ '.tfv-card__title', '.tfv-card__price-value', '.tfv-card__link' ].forEach( ( selector ) => {
+                    const item = card.querySelector( selector );
+                    if ( !item ) return;
+                    const rect = item.getBoundingClientRect();
+                    if ( rect.left < outer.left - 2 || rect.right > outer.right + 2 ) {
+                        clipped.push( cardIndex + ':' + selector + ':' + Math.round( rect.right - outer.right ) );
+                    }
+                } );
+            } );
+            return { gridColumns, clipped };
+        } );
+        assert.equal( layout.gridColumns, label === 'mobile' ? 1 : 2,
+            label + ' editorial split must use the intended number of grid columns' );
+        assert.deepEqual( layout.clipped, [], label + ' room card content must not clip' );
         await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
     }
     console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
