@@ -50,20 +50,23 @@ final class Design_Compiler {
 			return new \WP_Error(
 				'tfv_design_invalid_ir',
 				'Invalid design IR: ' . implode( '; ', $errors ),
-				array( 'status' => 400, 'errors' => $errors )
+				array(
+					'status' => 400,
+					'errors' => $errors,
+				)
 			);
 		}
 		$report = array(
-			'converted'            => array(),
-			'source_mappings'      => array(),
+			'converted'             => array(),
+			'source_mappings'       => array(),
 			'native_style_mappings' => array(),
-			'blockers'             => array(),
-			'warnings'             => array(),
-			'node_count'           => 0,
-			'visual_fidelity'      => 'unverified',
-			'editor_validation'    => 'unverified',
-			'editability_audit'    => 'unverified',
-			'requires_manual_qa'   => true,
+			'blockers'              => array(),
+			'warnings'              => array(),
+			'node_count'            => 0,
+			'visual_fidelity'       => 'unverified',
+			'editor_validation'     => 'unverified',
+			'editability_audit'     => 'unverified',
+			'requires_manual_qa'    => true,
 		);
 		$deps = isset( $document['dependencies'] ) && is_array( $document['dependencies'] ) ? $document['dependencies'] : array();
 		foreach ( array( 'css', 'javascript', 'animations', 'fonts', 'external_assets', 'responsive_rules', 'interactions' ) as $dependency ) {
@@ -85,12 +88,25 @@ final class Design_Compiler {
 		);
 	}
 
-	/** Determine whether an array has consecutive numeric keys. */
+	/**
+	 * Determine whether an array has consecutive numeric keys.
+	 *
+	 * @param mixed $value Data.
+	 * @return bool Whether it is an ordered list.
+	 */
 	private static function is_list( $value ) {
 		return array_keys( $value ) === range( 0, count( $value ) - 1 ) || array() === $value;
 	}
 
-	/** Add a structured loss-of-fidelity blocker. */
+	/**
+	 * Add a structured loss-of-fidelity blocker.
+	 *
+	 * @param array  $report  Mutable compilation report.
+	 * @param string $code    Blocker code.
+	 * @param string $path    IR node location.
+	 * @param string $message Human-readable problem.
+	 * @return void
+	 */
 	private static function blocker( &$report, $code, $path, $message ) {
 		$report['blockers'][] = array(
 			'code'    => $code,
@@ -99,17 +115,31 @@ final class Design_Compiler {
 		);
 	}
 
-	/** Register a generated native block. */
+	/**
+	 * Record a generated native block.
+	 *
+	 * @param array  $report Mutable compilation report.
+	 * @param string $name   Registered block name.
+	 * @return void
+	 */
 	private static function converted( &$report, $name ) {
 		$report['converted'][ $name ] = isset( $report['converted'][ $name ] ) ? $report['converted'][ $name ] + 1 : 1;
 	}
 
-	/** Sanitize the supported inline markup; no external HTML layouts. */
+	/**
+	 * Sanitize supported inline markup; no external HTML layouts.
+	 *
+	 * @param mixed $html Candidate inline markup.
+	 * @return string Sanitized markup.
+	 */
 	private static function inline( $html ) {
 		return wp_kses(
 			is_string( $html ) ? $html : '',
 			array(
-				'a'      => array( 'href' => true, 'title' => true ),
+				'a'      => array(
+					'href'  => true,
+					'title' => true,
+				),
 				'strong' => array(),
 				'em'     => array(),
 				'br'     => array(),
@@ -126,10 +156,13 @@ final class Design_Compiler {
 	 * @param string $declarations Raw inline styles of a heading/paragraph.
 	 * @param array  $report Compiler report.
 	 * @param string $path IR path.
-	 * @return string Native alignment or empty.
+	 * @return array Native typography and alignment map.
 	 */
 	private static function text_styles( $declarations, &$report, $path ) {
-		$styles = array( 'align' => '', 'typography' => array() );
+		$styles = array(
+			'align'      => '',
+			'typography' => array(),
+		);
 		$seen = array();
 		foreach ( explode( ';', (string) $declarations ) as $declaration ) {
 			$declaration = trim( $declaration );
@@ -140,35 +173,35 @@ final class Design_Compiler {
 				self::blocker( $report, 'unmapped_css_declaration', $path, 'Expected a supported CSS property/value declaration.' );
 				continue;
 			}
-			$name = strtolower( $match[1] );
+			$name  = strtolower( $match[1] );
 			$value = trim( $match[2] );
 			if ( isset( $seen[ $name ] ) ) {
 				self::blocker( $report, 'duplicate_css_declaration', $path, 'Duplicate CSS property: ' . sanitize_text_field( $name ) );
 				continue;
 			}
 			$seen[ $name ] = true;
-			$mapped = '';
+			$mapped        = '';
 			switch ( $name ) {
 				case 'text-align':
 					if ( in_array( strtolower( $value ), array( 'left', 'center', 'right' ), true ) ) {
 						$styles['align'] = strtolower( $value );
-						$mapped = 'textAlign';
+						$mapped          = 'textAlign';
 					}
 					break;
 				case 'font-size':
 					if ( preg_match( '/^([0-9]{1,3})(?:\.([0-9]{1,3}))?(px|rem|em)$/i', $value, $size ) ) {
 						$number = (float) $size[1] + ( isset( $size[2] ) ? (float) ( '0.' . $size[2] ) : 0 );
-						$unit = strtolower( $size[3] );
+						$unit   = strtolower( $size[3] );
 						if ( ( 'px' === $unit && $number >= 8 && $number <= 180 ) || ( 'px' !== $unit && $number >= 0.5 && $number <= 12 ) ) {
 							$styles['typography']['fontSize'] = strtolower( $value );
-							$mapped = 'style.typography.fontSize';
+							$mapped                           = 'style.typography.fontSize';
 						}
 					}
 					break;
 				case 'line-height':
 					if ( preg_match( '/^[0-9](?:\.[0-9]{1,2})?$/', $value ) && (float) $value >= 0.8 && (float) $value <= 3 ) {
 						$styles['typography']['lineHeight'] = $value;
-						$mapped = 'style.typography.lineHeight';
+						$mapped                             = 'style.typography.lineHeight';
 					}
 					break;
 			}
@@ -177,16 +210,24 @@ final class Design_Compiler {
 				continue;
 			}
 			$report['native_style_mappings'][] = array(
-				'path' => $path,
-				'css_property' => $name,
+				'path'            => $path,
+				'css_property'    => $name,
 				'block_attribute' => $mapped,
-				'value' => $value,
+				'value'           => $value,
 			);
 		}
 		return $styles;
 	}
 
-	/** Compile a list of normalized nodes into block strings. */
+	/**
+	 * Compile an ordered list of normalized nodes to block markup.
+	 *
+	 * @param array  $nodes  IR nodes.
+	 * @param array  $report Mutable compilation report.
+	 * @param string $path   IR path.
+	 * @param int    $depth  Current nesting depth.
+	 * @return string Serialized blocks.
+	 */
 	private static function compile_children( $nodes, &$report, $path, $depth ) {
 		if ( ! is_array( $nodes ) || ! self::is_list( $nodes ) ) {
 			self::blocker( $report, 'invalid_children', $path, 'Expected an ordered list of nodes.' );
@@ -211,7 +252,15 @@ final class Design_Compiler {
 		return implode( "\n\n", $out );
 	}
 
-	/** Compile a supported semantic node; unknown features must not disappear silently. */
+	/**
+	 * Compile a semantic node; unsupported features must not disappear silently.
+	 *
+	 * @param array  $node   Source node.
+	 * @param array  $report Mutable report.
+	 * @param string $path   Node path.
+	 * @param int    $depth  Nesting depth.
+	 * @return string Serialized block or empty string.
+	 */
 	private static function compile_node( $node, &$report, $path, $depth ) {
 		if ( ! is_array( $node ) || ! isset( $node['type'] ) || ! is_string( $node['type'] ) ) {
 			self::blocker( $report, 'invalid_node', $path, 'Node type missing or invalid.' );
@@ -220,7 +269,10 @@ final class Design_Compiler {
 		if ( ! empty( $node['source_class'] ) ) {
 			self::blocker( $report, 'unmapped_css', $path, 'Source CSS classes have not been proven equivalent to editable native block styles.' );
 		}
-		$native_text = array( 'align' => '', 'typography' => array() );
+		$native_text = array(
+			'align'      => '',
+			'typography' => array(),
+		);
 		if ( ! empty( $node['source_style'] ) ) {
 			if ( in_array( $node['type'], array( 'heading', 'paragraph' ), true ) ) {
 				$native_text = self::text_styles( $node['source_style'], $report, $path );
@@ -238,10 +290,10 @@ final class Design_Compiler {
 					self::blocker( $report, 'unmapped_responsive', $path, 'Responsive text alignment is invalid or unsupported.' );
 				} else {
 					$report['native_style_mappings'][] = array(
-						'path' => $path,
-						'css_property' => '@media(max-width:600px) text-align',
+						'path'            => $path,
+						'css_property'    => '@media(max-width:600px) text-align',
 						'block_attribute' => 'tfvResponsive.mobile.textAlign',
-						'value' => $responsive['mobile']['textAlign'],
+						'value'           => $responsive['mobile']['textAlign'],
 					);
 				}
 			}
@@ -253,7 +305,7 @@ final class Design_Compiler {
 		switch ( $type ) {
 			case 'group':
 			case 'section':
-				$tag = 'section' === $type ? 'section' : 'div';
+				$tag   = 'section' === $type ? 'section' : 'div';
 				$inner = self::compile_children( isset( $node['children'] ) ? $node['children'] : array(), $report, $path . '/children', $depth + 1 );
 				self::converted( $report, 'core/group' );
 				return Markup::group( $inner, array( 'tag' => $tag ) );
@@ -264,7 +316,7 @@ final class Design_Compiler {
 					self::blocker( $report, 'invalid_heading_level', $path, 'Heading level must be 1-6.' );
 					$level = 2;
 				}
-				$raw = isset( $node['html'] ) ? $node['html'] : ( isset( $node['text'] ) ? $node['text'] : '' );
+				$raw  = isset( $node['html'] ) ? $node['html'] : ( isset( $node['text'] ) ? $node['text'] : '' );
 				$text = self::inline( $raw );
 				if ( ! is_string( $raw ) || '' === trim( wp_strip_all_tags( $text ) ) ) {
 					self::blocker( $report, 'empty_heading', $path, 'Heading needs valid visible text.' );
@@ -273,7 +325,7 @@ final class Design_Compiler {
 				return Markup::heading( $text, $level, '', $native_text['align'], $native_text['typography'], $responsive );
 
 			case 'paragraph':
-				$raw = isset( $node['html'] ) ? $node['html'] : ( isset( $node['text'] ) ? $node['text'] : '' );
+				$raw  = isset( $node['html'] ) ? $node['html'] : ( isset( $node['text'] ) ? $node['text'] : '' );
 				$text = self::inline( $raw );
 				if ( ! is_string( $raw ) || '' === trim( wp_strip_all_tags( $text ) ) ) {
 					self::blocker( $report, 'empty_paragraph', $path, 'Paragraph needs visible text.' );
@@ -282,7 +334,7 @@ final class Design_Compiler {
 				return Markup::paragraph( $text, '', $native_text['align'], $native_text['typography'], $responsive );
 
 			case 'image':
-				$id = isset( $node['media_id'] ) ? (int) $node['media_id'] : 0;
+				$id  = isset( $node['media_id'] ) ? (int) $node['media_id'] : 0;
 				$url = isset( $node['url'] ) ? esc_url_raw( (string) $node['url'] ) : '';
 				$alt = isset( $node['alt'] ) ? sanitize_text_field( $node['alt'] ) : '';
 				if ( $id && 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id ) ) {
@@ -309,13 +361,17 @@ final class Design_Compiler {
 						self::blocker( $report, 'invalid_button', $path . '/items/' . $index, 'Button must be an object.' );
 						continue;
 					}
-					$url = isset( $button['url'] ) ? esc_url_raw( (string) $button['url'] ) : '';
+					$url  = isset( $button['url'] ) ? esc_url_raw( (string) $button['url'] ) : '';
 					$text = isset( $button['text'] ) ? self::inline( $button['text'] ) : '';
 					if ( '' === $url || '' === trim( $text ) ) {
 						self::blocker( $report, 'button_missing_details', $path . '/items/' . $index, 'Button needs safe URL and text.' );
 						continue;
 					}
-					$prepared[] = array( 'text' => $text, 'url' => $url, 'outline' => ! empty( $button['outline'] ) );
+					$prepared[] = array(
+						'text'    => $text,
+						'url'     => $url,
+						'outline' => ! empty( $button['outline'] ),
+					);
 				}
 				if ( ! $prepared ) {
 					return '';
@@ -365,7 +421,7 @@ final class Design_Compiler {
 				return Markup::columns( $output, array( 'align' => '' ) );
 
 			case 'design-element':
-				$id = isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : '';
+				$id      = isset( $node['id'] ) && is_string( $node['id'] ) ? $node['id'] : '';
 				$matched = Design_Elements::discover( array( 'id' => $id ) );
 				if ( is_wp_error( $matched ) || empty( $matched['element'] ) || 'implemented' !== ( isset( $matched['element']['status'] ) ? $matched['element']['status'] : '' ) || empty( $matched['element']['block'] ) ) {
 					self::blocker( $report, 'unmapped_design_element', $path, 'Stable design element ID has no implemented block mapping.' );
