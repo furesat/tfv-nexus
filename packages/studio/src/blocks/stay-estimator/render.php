@@ -9,27 +9,27 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tfv_a          = wp_parse_args(
+$tfv_a      = wp_parse_args(
 	$attributes,
 	array(
-		'heading'           => 'Unverbindliche Kostenvorschau',
-		'intro'             => '',
-		'roomOptions'       => array(),
-		'extraOptions'      => array(),
-		'currency'          => 'EUR',
-		'locale'            => 'de-AT',
-		'maxNights'         => 30,
-		'arrivalLabel'      => 'Anreise',
-		'departureLabel'    => 'Abreise',
-		'guestsLabel'       => 'Gäste',
-		'roomLabel'         => 'Zimmer wählen',
-		'extrasLabel'       => 'Zusatzleistungen pro Person/Nacht',
-		'totalLabel'        => 'Beispielgesamtpreis',
-		'nightsLabel'       => 'Nächte',
-		'calculateLabel'    => 'Preisvorschau berechnen',
-		'invalidLabel'      => 'Bitte gültige Reisedaten wählen.',
-		'capacityLabel'     => 'Für diese Gästezahl ist keine Zimmerkategorie geeignet.',
-		'disclaimer'        => 'Nur eine Demo. Keine Reservierung, keine Verfügbarkeitsprüfung und keine Datenübertragung.',
+		'heading'        => 'Unverbindliche Kostenvorschau',
+		'intro'          => '',
+		'roomOptions'    => array(),
+		'extraOptions'   => array(),
+		'currency'       => 'EUR',
+		'locale'         => 'de-AT',
+		'maxNights'      => 30,
+		'arrivalLabel'   => 'Anreise',
+		'departureLabel' => 'Abreise',
+		'guestsLabel'    => 'Gäste',
+		'roomLabel'      => 'Zimmer wählen',
+		'extrasLabel'    => 'Zusatzleistungen pro Person/Nacht',
+		'totalLabel'     => 'Beispielgesamtpreis',
+		'nightsLabel'    => 'Nächte',
+		'calculateLabel' => 'Preisvorschau berechnen',
+		'invalidLabel'   => 'Bitte gültige Reisedaten wählen.',
+		'capacityLabel'  => 'Für diese Gästezahl ist keine Zimmerkategorie geeignet.',
+		'disclaimer'     => 'Nur eine Demo. Keine Reservierung, keine Verfügbarkeitsprüfung und keine Datenübertragung.',
 	)
 );
 $tfv_rooms  = array();
@@ -39,10 +39,10 @@ foreach ( array_slice( (array) $tfv_a['roomOptions'], 0, 15 ) as $tfv_room ) {
 		continue;
 	}
 	$tfv_rooms[] = array(
-		'name'      => sanitize_text_field( isset( $tfv_room['name'] ) ? (string) $tfv_room['name'] : '' ),
-		'note'      => sanitize_text_field( isset( $tfv_room['note'] ) ? (string) $tfv_room['note'] : '' ),
-		'price'     => max( 0, min( 100000, (float) ( isset( $tfv_room['price'] ) ? $tfv_room['price'] : 0 ) ) ),
-		'maxGuests' => max( 1, min( 12, (int) ( isset( $tfv_room['maxGuests'] ) ? $tfv_room['maxGuests'] : 1 ) ) ),
+		'name'           => sanitize_text_field( isset( $tfv_room['name'] ) ? (string) $tfv_room['name'] : '' ),
+		'note'           => sanitize_text_field( isset( $tfv_room['note'] ) ? (string) $tfv_room['note'] : '' ),
+		'price'          => max( 0, min( 100000, (float) ( isset( $tfv_room['price'] ) ? $tfv_room['price'] : 0 ) ) ),
+		'maxGuests'      => max( 1, min( 12, (int) ( isset( $tfv_room['maxGuests'] ) ? $tfv_room['maxGuests'] : 1 ) ) ),
 	);
 }
 foreach ( array_slice( (array) $tfv_a['extraOptions'], 0, 10 ) as $tfv_extra ) {
@@ -50,8 +50,8 @@ foreach ( array_slice( (array) $tfv_a['extraOptions'], 0, 10 ) as $tfv_extra ) {
 		continue;
 	}
 	$tfv_extras[] = array(
-		'name'  => sanitize_text_field( isset( $tfv_extra['name'] ) ? (string) $tfv_extra['name'] : '' ),
-		'price' => max( 0, min( 10000, (float) ( isset( $tfv_extra['price'] ) ? $tfv_extra['price'] : 0 ) ) ),
+		'name'           => sanitize_text_field( isset( $tfv_extra['name'] ) ? (string) $tfv_extra['name'] : '' ),
+		'price'          => max( 0, min( 10000, (float) ( isset( $tfv_extra['price'] ) ? $tfv_extra['price'] : 0 ) ) ),
 	);
 }
 $tfv_currency = strtoupper( (string) $tfv_a['currency'] );
@@ -66,18 +66,18 @@ $tfv_labels = array();
 foreach ( array( 'arrivalLabel', 'departureLabel', 'guestsLabel', 'roomLabel', 'extrasLabel', 'totalLabel', 'nightsLabel', 'calculateLabel', 'invalidLabel', 'capacityLabel' ) as $tfv_label_key ) {
 	$tfv_labels[ $tfv_label_key ] = sanitize_text_field( (string) $tfv_a[ $tfv_label_key ] );
 }
-$tfv_config = array_merge(
+$tfv_config     = array_merge(
 	array(
-		'rooms'     => $tfv_rooms,
-		'extras'    => $tfv_extras,
-		'currency'  => $tfv_currency,
-		'locale'    => $tfv_locale,
-		'maxNights' => max( 1, min( 60, (int) $tfv_a['maxNights'] ) ),
+		'rooms'          => $tfv_rooms,
+		'extras'         => $tfv_extras,
+		'currency'       => $tfv_currency,
+		'locale'         => $tfv_locale,
+		'maxNights'      => max( 1, min( 60, (int) $tfv_a['maxNights'] ) ),
 	),
 	$tfv_labels
 );
-$tfv_uid = wp_unique_id( 'tfv-estimator-' );
-$tfv_wrapper = get_block_wrapper_attributes( array( 'class' => 'tfv-stay-estimator' ) );
+$tfv_uid        = wp_unique_id( 'tfv-estimator-' );
+$tfv_wrapper    = get_block_wrapper_attributes( array( 'class' => 'tfv-stay-estimator' ) );
 $tfv_max_guests = 1;
 foreach ( $tfv_rooms as $tfv_room ) {
 	$tfv_max_guests = max( $tfv_max_guests, $tfv_room['maxGuests'] );
