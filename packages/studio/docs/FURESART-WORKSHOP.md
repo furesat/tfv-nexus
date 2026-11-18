@@ -4,7 +4,7 @@
 >
 > **Slogan:** “Gutenberg’in JavaScript’ten ne eksiği var?” The objective is native, fully editable Gutenberg design freedom with the visual power of a bespoke JavaScript website.
 
-**Project status:** active, PRs #87, #88, #89 and #90 merged; sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** GÖLGE (`tasarimlar/golge`), G01/G02/G04/G07 source-implemented; independent editor and photographic visual parity checks remain open. **Next unit of work:** CI/WordPress editor QA for G04, then G08 language routing and the next source-site capability. **Live site:** not touched by this work. **Updated:** 2026-11-18.
+**Project status:** active, PRs #87, #88, #89, #90 and #91 merged; sequential component implementation with a completed cross-site source reconnaissance. Source reconnaissance does not replace per-site deep QA. **Active source:** ACHT 2800 (`tasarimlar/acht2800`), winter/summer experience switch and existing local estimator pattern source-implemented; browser, editor and photographic visual parity checks open. **Next unit of work:** validate ACHT in Gutenberg, then altitude editorial opening and continue site queue. GÖLGE remains awaiting independent parity; G08 language routing stays with core wp_navigation when site routes are configured. **Live site:** not touched by this work. **Updated:** 2026-11-18.
 
 ## 1. Exact mission (non-negotiable)
 
@@ -32,7 +32,7 @@
 | Agent discovery | `tfv-studio/get-design-elements` (check actual installed abilities before using it) |
 
 - Source inventory was inspected against FuresArt `main` commit `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8` on 2026-11-18. Original catalog `source_ref` still pins the earlier baseline; individual newly audited records must include their **own** `source_ref` when audited at a later commit.
-- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PRs #84, #87, #88, #89 and #90 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
+- GitHub state must be rechecked **at the start of every session**. On 2026-11-18: Nexus PRs #84, #87, #88, #89, #90 and #91 merged; follow-up #85 for MCP router priority was still open and its full PHP 8.3 browser suite was failing on a UI timeout after MCP initialise's 30/30 checks passed. **Do not mistake that CI issue for a resolved release gate.**
 - Existing implemented candidates: `tfv/kinetic-marquee`, `tfv/editorial-split`, `tfv/feeling-explorer`/`tfv/feeling-item`, `tfv/cinema-scene`, plus patterns. Their presence in Git is **not** proof that every customer's live Studio has them or that original-vs-native screenshots match.
 
 ## 3. Agent restart protocol, exactly this order
@@ -57,11 +57,11 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 
 | Source site | State of reusable element work | Next note |
 |---|---|---|
-| GÖLGE `golge` | **ACTIVE, G01/G02/G07 IMPLEMENTED; G03/G05/G06 PATTERNS; QA OPEN** | G07 demo cost preview ready in source; G04 repeating room storytelling remains partial |
+| GÖLGE `golge` | G01/G02/G04/G07 IMPLEMENTED; G03/G05/G06 PATTERNS; QA OPEN | G08 core wp_navigation site-language routing pending actual target sites |
 | CCT Erinnerung `cct-erinnerung` | MAPPED / native blocks implemented, visual QA open | Feeling Explorer vs original side-by-side |
 | CCT Art of Driving `cct-art-of-driving` | PARTIALLY MAPPED | Kinetic rhythm / experience switcher / tour data |
 | BLAU STEIN `blau-stein` | PARTIALLY MAPPED | Editorial specimen, product filtering |
-| ACHT 2800 `acht2800` | SOURCE RECONNAISSANCE | Audit after GÖLGE |
+| ACHT 2800 `acht2800` | **ACTIVE, NATIVE SEASON EXPLORER + DEMO RATE PATTERNS, QA OPEN** | Next altitude/editorial hero source audit |
 | Deniz Yıldızı `deniz-yildizi` | SOURCE RECONNAISSANCE | Audit |
 | EISWERK 2800 `eiswerk2800` | SOURCE RECONNAISSANCE | Audit |
 | FIRN 2800 `firn2800` | SOURCE RECONNAISSANCE | Audit |
@@ -78,7 +78,7 @@ Exactly 20 folders exist at the inspected FuresArt source ref. Inventory does **
 | Riedenhaus `riedenhaus` | SOURCE RECONNAISSANCE | Audit |
 | St. Hippolyt `st-hippolyt` | SOURCE RECONNAISSANCE | Audit |
 
-Source discovery of other sites is now recorded in the machine-readable catalog, but **native implementation continues one capability at a time**, beginning with GÖLGE. Every remaining site still requires real editor, CSS, interaction and screenshot QA before claiming conversion. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
+Source discovery of other sites is now recorded in the machine-readable catalog. GÖLGE G01/G02/G04/G07 are source-implemented, while its G08 routing requires verified live site language URLs and should use native WordPress navigation, not copied inline translation JS. **Native implementation now advances site-by-site through ACHT.** Every remaining site still requires real editor, CSS, interaction and screenshot QA before claiming conversion. Existing mappings can be refined when discovered cross-site patterns warrant reuse; never create duplicates just because the design brand differs.
 
 ## 4A. Cross-site source reconnaissance (not implementation)
 
@@ -114,7 +114,7 @@ Reusable native `tfv/collection-explorer` implements a genuine progressive searc
 
 The reusable native `tfv/demo-basket` is now source-implemented. Four intentionally different native block patterns cover Hatice Nine's family menu, Kırıntı bakery, Kıvrık simit and POF poğaça. The visitor can add choices, see local-only quantities and a sample total, and dismiss the accessible native dialog. Nothing is submitted, stored, ordered or paid for; no real inventory is claimed. Client edits items, text, price, image/alt and labels in Gutenberg. **PHP, browser interactions, no-JS behavior and visual source-to-native comparisons still need CI/staging QA.** It is **not** an ecommerce or real ordering platform.
 
-## 5. Active site: GÖLGE / Desert House
+## 5. Prior site: GÖLGE / Desert House (QA backlog)
 
 **Design brief:** a fictional 12-room desert-edge hotel. The chosen visual metaphor is **Eşik / Threshold**: arriving through architecture, light, shade and silence; no giant marketing headline. The source explicitly describes a *demo* estimator, not a real booking or payment engine. Photos are atmospheric illustrative references rather than verified pictures of an operating hotel.
 
@@ -131,7 +131,14 @@ The reusable native `tfv/demo-basket` is now source-implemented. Four intentiona
 | G07 | Demo estimator: `#entryForm`, `#bookingForm`, `syncFields()`, `nightsBetween()`, `ensureCapacity()`, `update()` | **New `tfv/stay-estimator` native Gutenberg block**, separate from email inquiry; no backend | Editable room/extras pricing, dates, guests, currency, capacity, disclaimer, local calculations, accessible error message | SOURCE IMPLEMENTED, REAL-BROWSER QA OPEN |
 | G08 | Language/menu: `[data-de][data-tr]`, `setLang()`, `#mobileNav` | Reuse WP language-site routing and native menu; avoid duplicating inline translation JS | Native language labels/routes, focus states and breakpoint controls | INVENTORIED |
 
-**Next exact action (Step 018):** compile and run isolated WP editor save/reopen for G04 Room Story. Verify three editable, reorderable rooms, semantic `dl`, responsive alt/reverse, choose-room link→`golge-price-preview` estimator radio/guest adjustment, accessible keyboard/no-JS fallback, and original source screenshot comparison with licensed media. Then audit G08 language/menu routing or the next brand source. G01/G02/G07 and G03–G06 remain to be visually verified.
+**Next exact action (Step 020):** complete CI and disposable WordPress editor/visual QA for ACHT's new `tfv/seasonal-explorer` and reusable `tfv/stay-estimator` pattern. Verify seasonal buttons switch **activity stories only**, no-JS shows both seasons, prices never vary with the season, 3+3+2 example rooms, guest capacity and breakfast/dinner examples. Then audit ACHT's axial Alpine Almanac hero (`tfv/hero` + core typography vs new block). Return to GÖLGE's pending G08 only with verified multisite routes; preserve outstanding G01–G07 editor and screenshot checks.
+
+## 5A. Current site: ACHT 2800 / Alpine Almanac
+
+**Truth:** Fictional eight-room alpine villa at a conceptual 2,800 m; 3 Lärchenkammer + 3 Schneefenster + 2 Gipfelstube. The original `setSeason()` changes three winter versus summer **activity titles and descriptions only**. It does **not** modify room prices. The independent demonstration estimator has example nightly rates €189/€249/€329, breakfast €22 and dinner €45 per guest/night and a maximum of 21 nights. Neither function is a real booking or availability service.
+
+**Design:** typography-first alpine print editorial layout (Playfair/Barlow Condensed/DM Sans), limestone/oxblood/charcoal palette, topographic/winter photo treatment. Source `tasarimlar/acht2800/index.html` has inline CSS/JS; detailed art direction in `design-notes.md`. New reusable `tfv/seasonal-explorer` is a real configurable seasonal story component with a no-JS both-seasons reading fallback and optional Media Library landscape photo. `furesart-acht-stay-preview` reuses existing `tfv/stay-estimator`, deliberately **without** fabricated seasonal price logic. No photos copied from Unsplash.
+
 
 ## 6. One-step change record (append entries, never overwrite evidence)
 
@@ -159,6 +166,8 @@ The reusable native `tfv/demo-basket` is now source-implemented. Four intentiona
 | 016 · 2026-11-18 | Corrected 20 PHPCS alignment warnings on the local-only Demo Basket renderer before #90 merge | `src/blocks/demo-basket/render.php` | Prior PR #90 package failed on formatting only; resubmitted for CI. No browser fidelity claim | Recheck package/Multisite and merge #90 when acceptable |
 | 016a · 2026-11-18 | Reconciled default array keys to exactly one-space column alignment on the longest `removeLabel` key, matching WPCS expected widths | `src/blocks/demo-basket/render.php` | CI running on revised commit | Validate then merge #90 |
 | 017 · 2026-11-18 | Re-inspected GÖLGE `.room-list`, `.room-reverse`, `.room-copy dl`, `[data-select-room]`, exact 5/4/3 room facts and prices from pinned source. Existing `tfv/editorial-split` could not express a semantic facts list + optional native demo selection with faithful alternation. Implemented reusable `tfv/room-story` with independent Gutenberg attributes, RichText narrative, Media Library photo/alt, 10 editable facts, specimen price caption, alternate layout and linked local `tfv/stay-estimator` choice. Created three reorderable GÖLGE native instances in core/group and linked estimator anchor. **Photographs intentionally omitted pending licensing** | GÖLGE source `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8`; `src/blocks/room-story/*`, `patterns/furesart-library.php`, `design-elements/furesart-map.json`, PHP assertions; PR forthcoming | Source implementation and source-to-structure audit only; CI WP tests, browser interaction, editor/save, screenshots **NOT RUN** | Step 018: CI and editor/runtime QA; G08 language/menu next |
+| 018 · 2026-11-18 | PR #91 merged native GÖLGE Room Story to main (`90ab1477c31cb38cc6652f1515eba0bc7924caf9`). Package/PHPCS, ledger and WP Multisite PHP 7.4/8.4/8.5 passed; PHP 8.3 separate UI check still unresolved at merge. G08 language/menu decision: reuse WordPress `wp_navigation` + real language-site routes when configured, no new inline translation JS or unverified destination links | PR #91, source GÖLGE pinned | CI passed as specified; manual browser screenshot parity, actual GÖLGE WP editor and live-language routing **NOT RUN** | Next site ACHT, first reusable winter/summer interaction |
+| 019 · 2026-11-18 | Inspected ACHT.2800 actual inline `setSeason()` and three activity cards; discovered season does **not** change stay rates. Built reusable `tfv/seasonal-explorer` (editable seasonal activities/labels, optional photo and caption, aria-pressed season buttons, both-seasons no-JS fallback); reused `tfv/stay-estimator` with exact 8 fictional rooms (3/3/2), example rates 189/249/329, extras 22/45 per guest/night, 21-night maximum; added two insertable native Gutenberg patterns and catalog contract | FuresArt ACHT pinned `3e8799a6c9e0bb0d04abc16a283d929d57acc1f8`, `src/blocks/seasonal-explorer/*`, patterns, catalog and PHP test | Source inspection and implementation; browser/UI and cross-device parity **NOT RUN**, PR CI pending | Step 020: validate, then ACHT axial hero and continue next site |
 
 **Log format on every later step:** `Step ID / date / pinned source ref / exact selectors or functions / decision / created or reused native controls / changed paths / test command + actual result + link / remaining gaps / next smallest action / PR`. If code changes but the log does not, the work is **not complete**.
 
