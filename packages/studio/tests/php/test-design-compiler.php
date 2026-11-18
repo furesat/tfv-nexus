@@ -1,0 +1,171 @@
+<?php
+/**
+ * Design Compiler v1 integration: fail-closed, native block output and drafts.
+ *
+ * Run with WP_ROOT=/path/to/disposable/wp php tests/php/run.php design-compiler
+ */
+
+// phpcs:disable -- Integration assertions; executed in a disposable WordPress test instance.
+use TFV\Studio\Abilities as Studio;
+use TFV\Studio\Design_Compiler;
+
+$source = array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array(
+            'type'     => 'section',
+            'children' => array(
+                array( 'type' => 'heading', 'level' => 1, 'text' => 'Reisen mit Charakter' ),
+                array( 'type' => 'paragraph', 'html' => 'Ein <strong>besonderes</strong> Erlebnis.' ),
+                array( 'type' => 'buttons', 'items' => array( array( 'text' => 'Touren', 'url' => 'https://example.com/tours' ) ) ),
+                array( 'type' => 'columns', 'children' => array(
+                    array( 'type' => 'column', 'width' => '40%', 'children' => array( array( 'type' => 'paragraph', 'text' => 'Left column' ) ) ),
+                    array( 'type' => 'column', 'width' => '60%', 'children' => array( array( 'type' => 'heading', 'text' => 'Right column' ) ) ),
+                ) ),
+                array( 'type' => 'list', 'items' => array( 'Istrien', '<em>Kvarner</em>' ) ),
+            ),
+        ),
+    ),
+);
+$preview = Design_Compiler::compile( $source );
+T::ok( ! is_wp_error( $preview ) && $preview['ready_for_draft'], 'Semantic design IR compiles without missing-feature blockers' );
+T::same( 'unverified', $preview['report']['visual_fidelity'], 'Compiler does not pretend to have visually verified source parity' );
+T::same( 0, count( $preview['report']['blockers'] ), 'No silent fidelity loss in the semantic fixture' );
+$blocks = parse_blocks( $preview['markup'] );
+T::same( 'core/group', $blocks[0]['blockName'], 'Section uses a native Gutenberg group' );
+T::same( 'core/heading', $blocks[0]['innerBlocks'][0]['blockName'], 'Heading is directly editable' );
+T::same( 'core/columns', $blocks[0]['innerBlocks'][3]['blockName'], 'Grid uses native Gutenberg columns' );
+T::contains( '<strong>besonderes</strong>', $preview['markup'], 'Supported inline formatting survives conversion' );
+
+$invalid = Design_Compiler::compile( array( 'schema' => 'nope', 'nodes' => array() ) );
+T::error( $invalid, 'Unknown IR schema rejected' );
+T::error( Design_Compiler::compile( array( 'schema' => Design_Compiler::SCHEMA, 'nodes' => 'bad' ) ), 'Invalid root nodes rejected' );
+
+$script = $source;
+$script['dependencies'] = array( 'javascript' => array( '/app.js' ), 'css' => array( '/style.css' ) );
+$blocked = Design_Compiler::compile( $script );
+T::ok( ! $blocked['ready_for_draft'] && 2 === count( $blocked['report']['blockers'] ), 'Unmapped JS/CSS block draft import' );
+
+$class = $source;
+$class['nodes'][0]['source_class'] = 'hero dramatic';
+$blocked_class = Design_Compiler::compile( $class );
+T::ok( ! $blocked_class['ready_for_draft'] && 'unmapped_css' === $blocked_class['report']['blockers'][0]['code'], 'Unmapped CSS class cannot silently degrade quality' );
+
+$unknown = $source;
+$unknown['nodes'][] = array( 'type' => 'canvas', 'behavior' => 'animation' );
+$blocked_unknown = Design_Compiler::compile( $unknown );
+T::ok( ! $blocked_unknown['ready_for_draft'] && count( $blocked_unknown['report']['blockers'] ) >= 2, 'Unknown interactive components remain blockers' );
+
+$no_media = $source;
+$no_media['nodes'][] = array( 'type' => 'image', 'url' => 'https://example.com/photo.jpg', 'alt' => 'Tour car' );
+$blocked_image = Design_Compiler::compile( $no_media );
+T::ok( ! $blocked_image['ready_for_draft'], 'Unlinked remote image cannot pass editable-image quality gate' );
+
+$bad_width = $source;
+$bad_width['nodes'][0]['children'][3]['children'][0]['width'] = 'calc(100% - 1px)';
+$bad_width_result = Design_Compiler::compile( $bad_width );
+T::ok( ! $bad_width_result['ready_for_draft'], 'Arbitrary column CSS is blocked rather than saved' );
+
+$malicious = array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes'  => array( array( 'type' => 'paragraph', 'html' => '<strong>Safe</strong><script>alert(1)</script><a href="javascript:alert(1)">click</a>' ) ),
+);
+$safe = Design_Compiler::compile( $malicious );
+T::lacks( '<script', $safe['markup'], 'Script element is stripped from inline text' );
+T::lacks( 'javascript:', $safe['markup'], 'Javascript URL is stripped from inline text' );
+
+$ability = Studio::run( 'compile-design', array( 'document' => $source ) );
+T::ok( is_array( $ability ) && $ability['ready_for_draft'] && ! isset( $ability['post_id'] ), 'Ability dry-run does not write anything' );
+
+$draft = Studio::run( 'compile-design', array( 'document' => $source, 'mode' => 'draft', 'title' => 'TFV Compiler Test Draft' ) );
+T::ok( is_array( $draft ) && ! empty( $draft['post_id'] ), 'Ability creates a draft when document is structurally convertible' );
+if ( is_array( $draft ) && ! empty( $draft['post_id'] ) ) {
+    $post = get_post( $draft['post_id'] );
+    T::same( 'draft', $post->post_status, 'Import is never published' );
+    T::same( 'core/group', parse_blocks( $post->post_content )[0]['blockName'], 'Saved draft contains Gutenberg blocks' );
+    wp_delete_post( $draft['post_id'], true );
+}
+$denied = Studio::run( 'compile-design', array( 'document' => $class, 'mode' => 'draft', 'title' => 'Not created' ) );
+T::error( $denied, 'Blocked design cannot be imported' );
+$mapped = Design_Compiler::compile( array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes' => array( array(
+        'type' => 'design-element',
+        'id' => 'tfv.kinetic-marquee.v1',
+        'attributes' => array( 'text' => 'Edit me' ),
+    ) ),
+) );
+T::ok( is_array( $mapped ) && $mapped['ready_for_draft'] && count( $mapped['report']['source_mappings'] ) === 1, 'Versioned FuresArt design element maps to a registered editable TFV component' );
+$unknown_id = Design_Compiler::compile( array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes' => array( array( 'type' => 'design-element', 'id' => 'tfv.nonexistent.v1' ) ),
+) );
+T::ok( ! $unknown_id['ready_for_draft'], 'Unknown design element ID cannot be silently imported' );
+$empty = Design_Compiler::compile( array( 'schema' => Design_Compiler::SCHEMA, 'nodes' => array() ) );
+T::ok( ! $empty['ready_for_draft'], 'Empty design is never importable' );
+
+$unexpected = $source;
+$unexpected['nodes'][0]['children'][0]['shadowCss'] = 'glow';
+T::error( Design_Compiler::compile( $unexpected ), 'Unknown node style fields are rejected instead of silently dropped' );
+$unsupported_dependency = $source;
+$unsupported_dependency['dependencies'] = array( 'unknown_script_host' => array( 'https://example.com/runtime.js' ) );
+T::error( Design_Compiler::compile( $unsupported_dependency ), 'Unknown source dependency types are rejected' );
+$unknown_root = $source;
+$unknown_root['undeclared_stylesheet'] = 'styles.css';
+T::error( Design_Compiler::compile( $unknown_root ), 'Unknown document-level stylesheets cannot be silently ignored' );
+
+
+$aligned = $source;
+$aligned['nodes'][0]['children'][0]['source_style'] = 'text-align: center;';
+$aligned['nodes'][0]['children'][1]['source_style'] = 'text-align:right';
+$aligned_result = Design_Compiler::compile( $aligned );
+T::ok( $aligned_result['ready_for_draft'], 'Pure text alignment CSS compiles to native Gutenberg settings' );
+T::same( 2, count( $aligned_result['report']['native_style_mappings'] ), 'Two CSS properties mapped into editable block controls' );
+T::contains( '"textAlign":"center"', $aligned_result['markup'], 'Heading alignment appears in serialized WordPress attributes' );
+T::contains( 'wp-block-heading has-text-align-center', $aligned_result['markup'], 'Heading aligned class matches the WordPress save format' );
+T::contains( '"textAlign":"right"', $aligned_result['markup'], 'Paragraph alignment appears in serialized WordPress attributes' );
+T::contains( '<p class="has-text-align-right">', $aligned_result['markup'], 'Paragraph aligned class matches the WordPress save format' );
+
+
+$typography = $source;
+$typography['nodes'][0]['children'][0]['source_style'] = 'font-size:48px;line-height:1.15;text-align:center;';
+$typography['nodes'][0]['children'][1]['source_style'] = 'font-size:1.125rem';
+$typography_result = Design_Compiler::compile( $typography );
+T::ok( $typography_result['ready_for_draft'], 'Supported CSS maps to editable native typography' );
+T::same( 4, count( $typography_result['report']['native_style_mappings'] ), 'Typography and alignment mappings recorded with source path' );
+T::contains( '"fontSize":"48px"', $typography_result['markup'], 'Heading has editable font size' );
+T::contains( '"lineHeight":"1.15"', $typography_result['markup'], 'Heading has editable line height' );
+T::contains( 'style="font-size:48px;line-height:1.15"', $typography_result['markup'], 'Heading serialized CSS matches WordPress style engine' );
+T::contains( 'style="font-size:1.125rem"', $typography_result['markup'], 'Paragraph font size is editor-controlled' );
+$overlarge_font = $typography;
+$overlarge_font['nodes'][0]['children'][0]['source_style'] = 'font-size:9999px';
+T::ok( ! Design_Compiler::compile( $overlarge_font )['ready_for_draft'], 'Unsafe huge font size blocked' );
+
+
+$responsive_ir = $source;
+$responsive_ir['nodes'][0]['children'][0]['responsive'] = array( 'mobile' => array( 'textAlign' => 'center' ) );
+$responsive_result = Design_Compiler::compile( $responsive_ir );
+T::ok( $responsive_result['ready_for_draft'], 'Exact 600px mobile alignment maps to the existing Studio responsive controls' );
+T::contains( '"tfvResponsive":{"mobile":{"textAlign":"center"}}', $responsive_result['markup'], 'Native responsive controls are serialized in the block attributes' );
+$parsed_responsive = parse_blocks( $responsive_result['markup'] );
+T::same( 'center', \TFV\Studio\Responsive::normalize( $parsed_responsive[0]['innerBlocks'][0]['attrs']['tfvResponsive'] )['mobile']['textAlign'], 'Responsive settings survive Gutenberg serialization' );
+$bad_responsive = $responsive_ir;
+$bad_responsive['nodes'][0]['children'][0]['responsive']['mobile']['fontSize'] = '999px';
+T::error( Design_Compiler::compile( $bad_responsive ), 'Unsupported mobile CSS mapping fails schema validation' );
+
+$unknown_css = $aligned;
+$unknown_css['nodes'][0]['children'][0]['source_style'] = 'text-align:center; font-weight:900;';
+$unknown_css_result = Design_Compiler::compile( $unknown_css );
+T::ok( ! $unknown_css_result['ready_for_draft'], 'Mixed supported and unsupported CSS remains blocked' );
+T::same( 'unmapped_css_declaration', $unknown_css_result['report']['blockers'][0]['code'], 'Unsupported CSS returns an explainable blocker' );
+$injection_css = $aligned;
+$injection_css['nodes'][0]['children'][0]['source_style'] = 'text-align:center!important; background-image:url(javascript:alert(1))';
+$injection_css_result = Design_Compiler::compile( $injection_css );
+T::ok( ! $injection_css_result['ready_for_draft'], 'Arbitrary CSS injection is refused' );
+T::lacks( 'javascript:alert(1)', $injection_css_result['markup'], 'Source CSS is never copied into compiled block markup' );
+$duplicate_css = $aligned;
+$duplicate_css['nodes'][0]['children'][0]['source_style'] = 'text-align:left;text-align:center;';
+T::ok( ! Design_Compiler::compile( $duplicate_css )['ready_for_draft'], 'Ambiguous duplicate declarations cannot be imported' );
+
+$bad_mode = Studio::run( 'compile-design', array( 'document' => $source, 'mode' => 'publish' ) );
+T::error( $bad_mode, 'Publish mode is forbidden' );
