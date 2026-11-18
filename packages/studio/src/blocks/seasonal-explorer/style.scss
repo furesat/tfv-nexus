@@ -1,0 +1,36 @@
+.tfv-seasonal-explorer {
+	box-sizing: border-box;
+	background: var(--tfv-season-paper, #f2eee4);
+	color: var(--tfv-season-ink, #272927);
+	padding: clamp(36px, 5vw, 80px) clamp(20px, 4.8vw, 80px);
+
+	&__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.35fr); align-items: end; gap: 30px; }
+	&__intro small { grid-column: 1 / -1; letter-spacing: 0.13em; font-size: 11px; }
+	&__intro h2 { margin: 0; font-family: var(--tfv-font-heading, Georgia, serif); font-size: clamp(38px, 6vw, 90px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; }
+	&__intro p { max-width: 270px; line-height: 1.8; font-size: 14px; }
+	&__switch { display: flex; gap: 10px; margin: 35px 0 40px; }
+	&__switch button, &__switch span {
+		background: transparent; border: 1px solid currentColor; padding: 11px 20px;
+		font: inherit; letter-spacing: 0.1em; text-transform: uppercase; font-size: 12px;
+	}
+	&__switch button { cursor: pointer; }
+	&__switch button[aria-pressed="true"] { background: var(--tfv-season-ink, #272927); color: var(--tfv-season-paper, #f2eee4); }
+	&__switch button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+	&__section { margin-block: 24px 50px; }
+	&__section[hidden] { display: none; }
+	&__section > h3 { font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; }
+	&__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
+	&__grid article { padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); min-width: 0; }
+	&__grid article small { font-size: 11px; opacity: .75; }
+	&__grid h4 { font-size: clamp(19px, 2.1vw, 28px); line-height: 1.25; font-weight: 500; margin: 26px 0 16px; }
+	&__grid p { max-width: 360px; font-size: 14px; line-height: 1.8; opacity: .8; }
+	&__photo { position: relative; margin: 55px 0 0; width: 100%; min-height: 260px; background: color-mix(in srgb, currentColor 15%, transparent); }
+	&__photo img { width: 100%; height: clamp(280px, 40vw, 560px); object-fit: cover; display: block; }
+	&__photo figcaption { position: absolute; bottom: 28px; left: clamp(20px, 4vw, 60px); right: 20px; color: #fff; text-shadow: 0 2px 15px #0009; font-size: clamp(15px, 2.5vw, 30px); }
+	&__note { font-size: 11px; line-height: 1.7; opacity: .7; margin-top: 22px; }
+	@media (max-width: 781px) {
+		&__intro { grid-template-columns: minmax(0, 1fr); }
+		&__intro small { grid-column: auto; }
+		&__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+	}
+}
