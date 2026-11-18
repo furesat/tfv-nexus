@@ -277,6 +277,59 @@ return array(
 			'disclaimer' => 'ACHT. 2800 ist eine fiktive Designstudie. Unternehmungen im Hochgebirge hängen von Wetter, Lawinenlage und gesicherten Wegen ab. Bilder sind illustrative Beispiele.',
 		) ),
 	),
+	'furesart-acht-wildkueche-menu' => array(
+		'title'       => __( 'FuresArt · ACHT Wildküche editorial menu', 'tfv-dynamic-studio' ),
+		'categories'  => array( 'tfv-editorial', 'tfv-about' ),
+		'description' => __( 'Editable split-stage Alpine kitchen story with five native menu rows and a replaceable Media Library photo slot. Example prices only.', 'tfv-dynamic-studio' ),
+		'content'     => M::block( 'tfv/editorial-split', array( 'align' => 'full', 'ratio' => '50-50', 'minHeight' => 780, 'anchor' => 'kueche' ),
+			M::group(
+				M::paragraph( 'FOTOPLATZHALTER / Eigenes oder lizenziertes Küchenfoto als Bild-Block einsetzen.', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::paragraph( 'SYMBOLBILD · SAISONALE KÜCHE' )
+			) . "\n\n" .
+			M::group(
+				M::paragraph( 'DIE WILDE TAFEL / UNSERE BERGKÜCHE', 'is-style-tfv-eyebrow' ) . "\n\n" .
+				M::heading( 'Wald. Feuer. Teller.', 2, 'is-style-tfv-display' ) . "\n\n" .
+				M::paragraph( 'Am Abend rücken alle näher zusammen. Wild aus verantwortungsvoller Herkunft, Kärntner Klassiker, alpine Kräuter und Pilze aus kontrollierter, sicherer Quelle.' ) . "\n\n" .
+				M::columns(
+					array(
+						array( 'width' => '80%', 'content' => M::heading( 'Hirschragout aus dem Kupfertopf', 3 ) . "\n\n" . M::paragraph( 'Preiselbeeren · Serviettenknödel' ) ),
+						array( 'width' => '20%', 'content' => M::paragraph( '€ 29', '', 'right' ) ),
+					),
+					array( 'align' => '', 'valign' => 'center' )
+				) . "\n\n" .
+				M::columns(
+					array(
+						array( 'width' => '80%', 'content' => M::heading( 'Rosa Gamsrücken', 3 ) . "\n\n" . M::paragraph( 'Wurzelgemüse · Wacholderjus' ) ),
+						array( 'width' => '20%', 'content' => M::paragraph( '€ 39', '', 'right' ) ),
+					),
+					array( 'align' => '', 'valign' => 'center' )
+				) . "\n\n" .
+				M::columns(
+					array(
+						array( 'width' => '80%', 'content' => M::heading( 'Kärntner Kasnudeln', 3 ) . "\n\n" . M::paragraph( 'Braune Butter · Minze · Schnittlauch' ) ),
+						array( 'width' => '20%', 'content' => M::paragraph( '€ 22', '', 'right' ) ),
+					),
+					array( 'align' => '', 'valign' => 'center' )
+				) . "\n\n" .
+				M::columns(
+					array(
+						array( 'width' => '80%', 'content' => M::heading( 'Waldschwammerl-Risotto', 3 ) . "\n\n" . M::paragraph( 'Pilze aus geprüfter Herkunft · Bergkäse' ) ),
+						array( 'width' => '20%', 'content' => M::paragraph( '€ 25', '', 'right' ) ),
+					),
+					array( 'align' => '', 'valign' => 'center' )
+				) . "\n\n" .
+				M::columns(
+					array(
+						array( 'width' => '80%', 'content' => M::heading( 'Kärntner Reindling', 3 ) . "\n\n" . M::paragraph( 'Zimt · Rosinen · warme Vanillesauce' ) ),
+						array( 'width' => '20%', 'content' => M::paragraph( '€ 12', '', 'right' ) ),
+					),
+					array( 'align' => '', 'valign' => 'center' )
+				) . "\n\n" .
+				M::paragraph( 'Speisen, Verfügbarkeit und Preise sind beispielhaft. Kein reales Restaurant.' )
+			)
+		),
+	),
+
 	'furesart-acht-stay-preview' => array(
 		'title'       => __( 'FuresArt · ACHT 2800 sample mountain stay', 'tfv-dynamic-studio' ),
 		'categories'  => array( 'tfv-rooms', 'tfv-pricing' ),

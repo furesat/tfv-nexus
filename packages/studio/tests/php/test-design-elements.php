@@ -190,6 +190,45 @@ if ( ! is_wp_error( $tfv_acht_draft_id ) && $tfv_acht_draft_id > 0 ) {
 }
 
 
+// ACHT dining source translates into reusable editor-native split and five independently editable core rows.
+T::ok( isset( $patterns['furesart-acht-wildkueche-menu'] ), 'ACHT Wildküche native menu composition registered' );
+$tfv_acht_menu_content = $patterns['furesart-acht-wildkueche-menu']['content'];
+T::ok( has_block( 'tfv/editorial-split', $tfv_acht_menu_content ), 'Dining reuses TFV native editable Editorial Split' );
+T::ok( ! has_block( 'core/html', $tfv_acht_menu_content ), 'Dining has no embedded HTML block' );
+T::same( 5, substr_count( $tfv_acht_menu_content, '<!-- wp:columns' ), 'All five example dish rows are native Gutenberg Columns' );
+$tfv_acht_menu_tree = parse_blocks( $tfv_acht_menu_content );
+T::same( 'tfv/editorial-split', $tfv_acht_menu_tree[0]['blockName'], 'Dining composition retains native split parent' );
+T::same( 'kueche', $tfv_acht_menu_tree[0]['attrs']['anchor'], 'ACHT dining navigation retains real #kueche anchor' );
+T::same( 2, count( array_filter( $tfv_acht_menu_tree[0]['innerBlocks'], function ( $node ) { return null !== $node['blockName']; } ) ), 'Photo slot and menu copy are separate editor regions' );
+T::ok( false === strpos( $tfv_acht_menu_content, 'images.unsplash.com/' ), 'No external source photograph is hotlinked' );
+$tfv_acht_menu_html = do_blocks( $tfv_acht_menu_content );
+T::contains( 'Hirschragout aus dem Kupfertopf', $tfv_acht_menu_html, 'First source dish title survives native render' );
+T::contains( '€ 12', $tfv_acht_menu_html, 'Fifth illustrative example price survives native render' );
+T::contains( 'Kein reales Restaurant.', $tfv_acht_menu_html, 'Fictional source disclosure is visible' );
+$tfv_acht_menu_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.wildkueche-menu.v1' ) );
+T::same( 'tfv/editorial-split', $tfv_acht_menu_map['element']['block'], 'MCP discovery maps ACHT kitchen to reused split block' );
+$tfv_acht_menu_edit = str_replace( 'Hirschragout aus dem Kupfertopf', 'Hirschragout nach Hausart', $tfv_acht_menu_content );
+$tfv_acht_menu_draft = wp_insert_post(
+	wp_slash(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'TFV ACHT native Wildküche Gutenberg round-trip',
+			'post_content' => $tfv_acht_menu_edit,
+		)
+	),
+	true
+);
+T::ok( ! is_wp_error( $tfv_acht_menu_draft ) && $tfv_acht_menu_draft > 0, 'Edited native dining menu can be saved as a WP draft' );
+if ( ! is_wp_error( $tfv_acht_menu_draft ) && $tfv_acht_menu_draft > 0 ) {
+	$tfv_acht_menu_saved = get_post_field( 'post_content', $tfv_acht_menu_draft );
+	T::contains( 'Hirschragout nach Hausart', do_blocks( $tfv_acht_menu_saved ), 'User-edited dish survives WP draft persistence and rendering' );
+	T::same( 'tfv/editorial-split', parse_blocks( $tfv_acht_menu_saved )[0]['blockName'], 'Native dining wrapper re-parses on save/reload' );
+	wp_delete_post( $tfv_acht_menu_draft, true );
+}
+
+
+
 $report = Design_Elements::discover( array( 'id' => 'tfv.kinetic-marquee.v1' ) );
 T::same( 'tfv/kinetic-marquee', $report['element']['block'], 'AI can resolve source element to block' );
 T::ok( is_wp_error( Design_Elements::discover( array( 'id' => 'missing' ) ) ), 'Unknown semantic ID rejected' );
