@@ -189,15 +189,16 @@ final class Design_Compiler {
 					}
 					break;
 				case 'font-family':
-					// Only exact locally bundled font families are accepted.
-					// Fallback lists stay in the theme.json font stack.
-					if ( preg_match( '/^["\\\']?(Playfair Display|DM Sans|Barlow Condensed)["\\\']?(?:\\s*,.*)?$/i', $value, $font_match ) ) {
-						$family = strtolower( $font_match[1] );
-						$slug   = str_replace( ' ', '-', $family );
-						if ( isset( Design_System::fonts()[ $slug ] ) ) {
-							$styles['typography']['fontFamily'] = 'tfv-font-' . $slug;
-							$mapped                            = 'fontFamily';
-						}
+					// Accept only a bundled first-choice family and its fallback stack.
+					$first = trim( explode( ',', $value )[0], " \\t\\n\\r\\0\\x0B\\\"'" );
+					$family_slug = array(
+						'Playfair Display' => 'playfair-display',
+						'DM Sans'          => 'dm-sans',
+						'Barlow Condensed' => 'barlow-condensed',
+					);
+					if ( isset( $family_slug[ $first ] ) ) {
+						$styles['typography']['fontFamily'] = 'tfv-font-' . $family_slug[ $first ];
+						$mapped                            = 'fontFamily';
 					}
 					break;
 				case 'font-weight':
