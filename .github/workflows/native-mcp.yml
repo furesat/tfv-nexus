@@ -162,6 +162,7 @@ jobs:
           MCP_FIXTURE=/tmp/native-http-fixture.json node packages/studio/tests/mcp/platform.mjs
           php packages/studio/tests/e2e/tree-markup.php > /tmp/native-tree-markup.json
           node packages/studio/tests/e2e/tree-editor.mjs
+          node packages/studio/tests/e2e/acht-editor-roundtrip.mjs
           node packages/studio/tests/native/control-center.mjs
       - uses: actions/upload-artifact@v4
         if: always()
