@@ -46,6 +46,11 @@
       "type": "boolean",
       "default": false
     },
+    "collapseAt": {
+      "type": "string",
+      "default": "781",
+      "enum": ["781", "860"]
+    },
     "mobileOrder": {
       "type": "string",
       "default": "normal",
