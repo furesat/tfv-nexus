@@ -52,11 +52,19 @@ echo '<section ' . $tfv_wrapper . ' data-tfv-seasonal-explorer data-tfv-default-
 echo '<header class="tfv-seasonal-explorer__intro">';
 echo '<small>' . esc_html( $tfv_a['eyebrow'] ) . '</small><h2>' . esc_html( $tfv_a['heading'] ) . '</h2><p>' . esc_html( $tfv_a['intro'] ) . '</p></header>';
 echo '<div class="tfv-seasonal-explorer__switch" role="group" aria-label="' . esc_attr__( 'Select a season', 'tfv-dynamic-studio' ) . '">';
-foreach ( array( 'winter' => 'winterLabel', 'summer' => 'summerLabel' ) as $tfv_key => $tfv_label ) {
+$tfv_season_labels = array(
+	'winter' => 'winterLabel',
+	'summer' => 'summerLabel',
+);
+foreach ( $tfv_season_labels as $tfv_key => $tfv_label ) {
 	echo '<button type="button" data-tfv-season-btn="' . esc_attr( $tfv_key ) . '" aria-pressed="' . ( $tfv_key === $tfv_season ? 'true' : 'false' ) . '" aria-controls="' . esc_attr( $tfv_uid . $tfv_key ) . '">' . esc_html( $tfv_a[ $tfv_label ] ) . '</button>';
 }
 echo '</div>';
-foreach ( array( 'winter' => 'winterItems', 'summer' => 'summerItems' ) as $tfv_key => $tfv_items_key ) {
+$tfv_season_items = array(
+	'winter' => 'winterItems',
+	'summer' => 'summerItems',
+);
+foreach ( $tfv_season_items as $tfv_key => $tfv_items_key ) {
 	$tfv_label_key = 'winter' === $tfv_key ? 'winterLabel' : 'summerLabel';
 	echo '<div class="tfv-seasonal-explorer__section" id="' . esc_attr( $tfv_uid . $tfv_key ) . '" data-tfv-season-panel="' . esc_attr( $tfv_key ) . '">';
 	echo '<h3>' . esc_html( $tfv_a[ $tfv_label_key ] ) . '</h3><div class="tfv-seasonal-explorer__grid">';
