@@ -95,6 +95,22 @@ function init( root ) {
     extras.forEach( ( input ) => input.addEventListener( 'change', update ) );
     const calculate = root.querySelector( '[data-tfv-calculate]' );
     if ( calculate ) calculate.addEventListener( 'click', update );
+    // Optional native card→estimator selection. Keep the ordinary anchor as a no-JS fallback.
+    document.addEventListener( 'click', ( event ) => {
+        if ( event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ) return;
+        if ( typeof event.button === 'number' && event.button !== 0 ) return;
+        const link = event.target?.closest?.( 'a[href^="#"]' );
+        if ( !link || !root.id || link.getAttribute( 'href' ) !== '#' + root.id ) return;
+        const card = link.closest( '[data-tfv-estimator-room]' );
+        const wanted = card?.dataset?.tfvEstimatorRoom?.trim();
+        if ( !wanted ) return;
+        const matches = rooms.filter( ( radio ) => radio.dataset.tfvRoomName === wanted );
+        // Duplicate names or a disabled option must never silently select the wrong category.
+        if ( matches.length !== 1 || matches[ 0 ].disabled ) return;
+        matches[ 0 ].checked = true;
+        matches[ 0 ].dispatchEvent( new Event( 'change', { bubbles: true } ) );
+        matches[ 0 ].focus( { preventScroll: true } );
+    } );
     update();
 }
 function boot() {

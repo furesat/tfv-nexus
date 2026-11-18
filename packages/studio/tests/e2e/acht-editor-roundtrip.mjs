@@ -1,0 +1,114 @@
+/**
+ * Real disposable WordPress Gutenberg save/reopen QA for FuresArt ACHT.
+ * Uses actual editor stores and REST persistence, not parse-only simulation.
+ * The CI WordPress installation is throwaway. No production site is touched.
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const base = process.env.WP_BASE_URL || 'http://localhost:8881';
+const patterns = JSON.parse( readFileSync( process.env.TREE_JSON, 'utf8' ) );
+const roomPattern = patterns[ 'FuresArt pattern: furesart-acht-room-categories' ];
+const menuPattern = patterns[ 'FuresArt pattern: furesart-acht-wildkueche-menu' ];
+assert.ok( roomPattern?.startsWith( '<!-- wp:' ), 'Room pattern fixture required' );
+assert.ok( menuPattern?.startsWith( '<!-- wp:' ), 'Menu pattern fixture required' );
+
+const browser = await chromium.launch( { executablePath: process.env.PW_CHROMIUM || undefined } );
+try {
+    const page = await ( await browser.newContext() ).newPage();
+    await page.goto( base + '/wp-login.php' );
+    await page.fill( '#user_login', process.env.WP_USER || 'admin' );
+    await page.fill( '#user_pass', process.env.WP_PASS || '' );
+    await Promise.all( [
+        page.waitForNavigation( { waitUntil: 'domcontentloaded', timeout: 90000 } ),
+        page.click( '#wp-submit' ),
+    ] );
+    await page.goto( base + '/wp-admin/post-new.php?post_type=page' );
+    await page.waitForFunction(
+        () => window.wp?.data?.dispatch?.( 'core/editor' )?.savePost && window.wp?.blocks?.parse,
+        null, { timeout: 60000 },
+    );
+    const expected = { room: 'Lärchenkammer Individual QA', food: 'Hirschragout nach Hausart QA' };
+    const saved = await page.evaluate( async ( { roomPattern, menuPattern, expected } ) => {
+        const blocks = window.wp.blocks.parse( roomPattern + '\n\n' + menuPattern );
+        const editor = window.wp.data.dispatch( 'core/block-editor' );
+        const post = window.wp.data.dispatch( 'core/editor' );
+        editor.resetBlocks( blocks );
+        function findBlock( children, predicate ) {
+            for ( const child of children ) {
+                if ( predicate( child ) ) return child;
+                const nested = findBlock( child.innerBlocks || [], predicate );
+                if ( nested ) return nested;
+            }
+            return null;
+        }
+        const room = findBlock( window.wp.data.select( 'core/block-editor' ).getBlocks(),
+            ( b ) => b.name === 'tfv/card' && b.attributes.title === 'Lärchenkammer' );
+        const food = findBlock( window.wp.data.select( 'core/block-editor' ).getBlocks(),
+            ( b ) => b.name === 'core/heading' && b.attributes.content === 'Hirschragout aus dem Kupfertopf' );
+        if ( !room || !food ) throw new Error( 'Cannot locate real Gutenberg room/card and dining heading' );
+        editor.updateBlockAttributes( room.clientId, { title: expected.room } );
+        editor.updateBlockAttributes( food.clientId, { content: expected.food } );
+        post.editPost( { title: 'TFV ACHT Gutenberg browser persistence QA', status: 'draft' } );
+        await post.savePost();
+        const selector = window.wp.data.select( 'core/editor' );
+        const id = selector.getCurrentPostId();
+        if ( ! Number.isInteger( id ) || id < 1 ) throw new Error( 'Draft save did not return post ID' );
+        return { id, status: selector.getEditedPostAttribute( 'status' ) };
+    }, { roomPattern, menuPattern, expected } );
+    assert.equal( saved.status, 'draft', 'Only a disposable draft is created' );
+
+    await page.goto( base + '/wp-admin/post.php?post=' + saved.id + '&action=edit' );
+    await page.waitForFunction(
+        () => window.wp?.data?.select?.( 'core/editor' )?.getCurrentPostId?.() > 0
+            && window.wp?.data?.select?.( 'core/block-editor' )?.getBlocks?.()?.length > 0,
+        null, { timeout: 60000 },
+    );
+    const reopened = await page.evaluate( () => {
+        const blocks = window.wp.data.select( 'core/block-editor' ).getBlocks();
+        const result = [];
+        function walk( list ) {
+            list.forEach( ( b ) => {
+                result.push( { name: b.name, attributes: b.attributes, isValid: b.isValid } );
+                walk( b.innerBlocks || [] );
+            } );
+        }
+        walk( blocks );
+        return result;
+    } );
+    assert.ok( reopened.some( ( b ) => b.name === 'tfv/card' && b.attributes.title === expected.room ),
+        'Edited room card title must survive actual WP draft save/reopen' );
+    assert.ok( reopened.some( ( b ) => b.name === 'core/heading' && b.attributes.content === expected.food ),
+        'Edited menu heading must survive actual WP draft save/reopen' );
+    assert.ok( reopened.some( ( b ) => b.name === 'tfv/card' && b.attributes.estimatorRoomName === 'Lärchenkammer' ),
+        'Room-to-estimator mapping must survive Gutenberg serialization' );
+    assert.ok( reopened.some( ( b ) => b.name === 'tfv/editorial-split' ),
+        'Native editable dining split must remain a Gutenberg block' );
+    assert.equal( reopened.filter( ( b ) => b.isValid === false ).length, 0, 'No invalid Gutenberg blocks' );
+    // Capture real isolated WordPress frontend renderings for subsequent source-side visual QA.
+    // These screenshots are review evidence, NOT a claim of pixel parity.
+    for ( const [ label, width, height ] of [
+        [ 'desktop', 1440, 900 ],
+        [ 'tablet', 820, 1000 ],
+        [ 'mobile', 390, 844 ],
+    ] ) {
+        await page.setViewportSize( { width, height } );
+        await page.goto( base + '/?page_id=' + saved.id + '&preview=true' );
+        await page.waitForLoadState( 'domcontentloaded' );
+        assert.ok( await page.getByText( expected.room, { exact: false } ).count() > 0,
+            'Frontend ' + label + ' must show edited Gutenberg room title' );
+        assert.ok( await page.getByText( expected.food, { exact: false } ).count() > 0,
+            'Frontend ' + label + ' must show edited kitchen dish' );
+        const dimensions = await page.evaluate( () => ( {
+            doc: document.documentElement.scrollWidth,
+            viewport: document.documentElement.clientWidth,
+        } ) );
+        assert.ok( dimensions.doc <= dimensions.viewport + 2,
+            'No horizontal overflow at ' + label + ': ' + JSON.stringify( dimensions ) );
+        await page.screenshot( { path: '/tmp/native-acht-' + label + '.png', fullPage: true } );
+    }
+    console.log( 'ACHT Gutenberg roundtrip passed: page draft ' + saved.id + ', ' + reopened.length + ' blocks' );
+} finally {
+    await browser.close();
+}

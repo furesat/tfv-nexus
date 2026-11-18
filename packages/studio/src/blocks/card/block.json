@@ -84,6 +84,12 @@
 			"type": "boolean",
 			"default": false,
 			"role": "content"
+		},
+		"estimatorRoomName": {
+			"type": "string",
+			"default": "",
+			"description": "Optional exact room name in a linked tfv/stay-estimator on this page.",
+			"role": "content"
 		}
 	},
 	"usesContext": [

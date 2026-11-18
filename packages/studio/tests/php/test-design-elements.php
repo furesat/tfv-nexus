@@ -168,6 +168,15 @@ T::contains( 'Lärchenkammer', do_blocks( $patterns['furesart-acht-room-categori
 $tfv_acht_card_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.room-category-grid.v1' ) );
 T::same( 'tfv/cards', $tfv_acht_card_map['element']['block'], 'AI discovers existing card block for source layout' );
 
+T::same( 'Lärchenkammer', $tfv_acht_cards['innerBlocks'][0]['attrs']['estimatorRoomName'], 'First room maps to estimator by exact configurable name' );
+T::same( 'Schneefenster', $tfv_acht_cards['innerBlocks'][1]['attrs']['estimatorRoomName'], 'Second room keeps distinct radio matching' );
+T::same( 'Gipfelstube', $tfv_acht_cards['innerBlocks'][2]['attrs']['estimatorRoomName'], 'Third room is explicitly configurable' );
+T::contains( 'data-tfv-estimator-room="Lärchenkammer"', do_blocks( $patterns['furesart-acht-room-categories']['content'] ), 'Native card wrapper advertises same-page preselection' );
+T::contains( 'data-tfv-room-name="Schneefenster"', do_blocks( $patterns['furesart-acht-stay-preview']['content'] ), 'Estimator radio exposes escaped matching name' );
+$tfv_card_selection_map = Design_Elements::discover( array( 'id' => 'tfv.acht2800.room-card-estimator-selection.v1' ) );
+T::same( 'tfv/card', $tfv_card_selection_map['element']['block'], 'Native card-to-estimator capability is discoverable' );
+
+
 $tfv_acht_draft_blocks = parse_blocks( $patterns['furesart-acht-room-categories']['content'] );
 $tfv_acht_draft_blocks[0]['innerBlocks'][2]['innerBlocks'][0]['attrs']['title'] = 'Lärchenkammer Individual';
 $tfv_acht_draft_id = wp_insert_post(

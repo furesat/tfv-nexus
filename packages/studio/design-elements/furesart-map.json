@@ -1787,13 +1787,14 @@
         "description and features",
         "sample price",
         "button label and URL",
-        "responsive 3/2/1 card layout"
+        "responsive 3/2/1 card layout",
+        "optionally preselect matching price-estimator radio by exact editable room name"
       ],
       "candidate_block": "reuse existing tfv/cards + three tfv/card children; no new block",
       "block": "tfv/cards",
       "pattern": "tfv/furesart-acht-room-categories",
-      "status": "partially-implemented-native-cards; source automatic room selection NOT implemented; no browser/editor screenshot QA",
-      "translation": "Reuse TFV native 3/2/1 responsive card grid with individual names, 3+3+2 fictional rooms, source prices €189/249/329 and no source-hotlinked photos. Group id #zimmer resolves source poster CTA; each card navigates to calculator id #acht-stay-preview. Unlike original `.room-pick`, these links do NOT select the corresponding calculator radio; record as functionality gap, not fidelity passed."
+      "status": "implemented-native-cards-with-optional-estimator-preselection; editor-browser-and-visual-QA-pending",
+      "translation": "Three TFV cards remain editable in a 3/2/1 responsive grid, with native links to #acht-stay-preview and optional exact-name preselection of the associated estimator category. The name must match a unique option. JS enhancement leaves the anchor navigation intact when disabled or unavailable; no reservation or payment. No source-hotlinked imagery."
     },
     {
       "id": "tfv.acht2800.wildkueche-menu.v1",
@@ -1832,6 +1833,39 @@
       "pattern": "tfv/furesart-acht-wildkueche-menu",
       "status": "implemented-native-pattern; licensed-photo-and-browser-visual-QA-pending",
       "translation": "Use the existing editable 50/50 Editorial Split instead of cloning the 49/51 source CSS. Five original menu rows become native Gutenberg Columns with individual heading/ingredient/price controls; image is deliberately not hotlinked and must be inserted via WordPress Media Library. No imported scripts, real restaurant, or published page."
+    },
+    {
+      "id": "tfv.acht2800.room-card-estimator-selection.v1",
+      "title": "Native Card-to-Estimator Room Preselection",
+      "type": "mapping",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html"
+      ],
+      "source_selectors": [
+        ".room-pick",
+        "[data-room]",
+        "#buchen",
+        "#room"
+      ],
+      "source_js": [
+        ".room-pick click sets native source #room by data-room key, lowers guests when above room capacity and recalculates; native opt-in preselection differs by failing closed"
+      ],
+      "design_role": "Accessible progressive link from a reusable room card to an editable local-only stay estimate",
+      "editable": [
+        "tfv/card button URL",
+        "tfv/card optional estimatorRoomName",
+        "tfv/stay-estimator target anchor",
+        "tfv/stay-estimator roomOptions names and prices",
+        "add/reorder rooms and cards",
+        "no-JS native anchor fallback"
+      ],
+      "candidate_block": "extend existing tfv/card and tfv/stay-estimator with optional exact-name room selection, no new standalone block",
+      "block": "tfv/card",
+      "pattern": "tfv/furesart-acht-room-categories",
+      "status": "source-implemented; browser-visual-and-customer-editability-QA-pending",
+      "translation": "Optional same-page #anchor card link carries editor-configured exact room name. Existing estimator script finds only a unique eligible radio within the target instance and dispatches the native change event, preserving all price calculations. Duplicates, missing names, disabled rooms, other pages and modifier clicks do not change room selection. Plain anchor still navigates without JavaScript. Unlike the source, the WordPress implementation does not silently lower the guest count when capacity conflicts."
     }
   ],
   "source_reconnaissance": {

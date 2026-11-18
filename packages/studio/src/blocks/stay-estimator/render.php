@@ -97,7 +97,7 @@ for ( $tfv_guest = 1; $tfv_guest <= $tfv_max_guests; $tfv_guest++ ) {
 echo '</select></label></div>';
 echo '<fieldset><legend>' . esc_html( $tfv_labels['roomLabel'] ) . '</legend>';
 foreach ( $tfv_rooms as $tfv_i => $tfv_room ) {
-	echo '<label class="tfv-stay-estimator__choice"><input type="radio" name="' . esc_attr( $tfv_uid . 'room' ) . '" data-tfv-room value="' . esc_attr( $tfv_i ) . '"' . checked( 0, $tfv_i, false ) . ' /><span>';
+	echo '<label class="tfv-stay-estimator__choice"><input type="radio" name="' . esc_attr( $tfv_uid . 'room' ) . '" data-tfv-room data-tfv-room-name="' . esc_attr( $tfv_room['name'] ) . '" value="' . esc_attr( $tfv_i ) . '"' . checked( 0, $tfv_i, false ) . ' /><span>';
 	echo esc_html( $tfv_room['name'] ) . ' · ' . esc_html( $tfv_room['price'] . ' ' . $tfv_currency );
 	echo '<small>' . esc_html( $tfv_room['note'] ) . '</small></span></label>';
 }

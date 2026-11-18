@@ -31,6 +31,17 @@ $tfv_title = isset( $attributes['title'] ) ? (string) $attributes['title'] : '';
 $tfv_text  = isset( $attributes['text'] ) ? (string) $attributes['text'] : '';
 $tfv_image = ! empty( $attributes['imageId'] ) || ! empty( $attributes['imageUrl'] );
 
+// Opt-in, same-page estimator linkage: existing card links remain navigable without JS.
+$tfv_wrapper_args = array( 'class' => 'tfv-card' );
+if (
+	! empty( $attributes['estimatorRoomName'] ) &&
+	! empty( $attributes['buttonUrl'] ) &&
+	empty( $attributes['newTab'] ) &&
+	preg_match( '/^#[A-Za-z][A-Za-z0-9_-]*$/', (string) $attributes['buttonUrl'] )
+) {
+	$tfv_wrapper_args['data-tfv-estimator-room'] = sanitize_text_field( (string) $attributes['estimatorRoomName'] );
+}
+
 // A completely empty card (fresh from the inserter) renders nothing on the frontend.
 if ( '' === trim( wp_strip_all_tags( $tfv_title . $tfv_text ) ) && ! $tfv_image ) {
 	return;
@@ -53,5 +64,5 @@ echo Render::card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca
 		'new_tab'      => ! empty( $attributes['newTab'] ),
 	),
 	$tfv_ctx,
-	get_block_wrapper_attributes( array( 'class' => 'tfv-card' ) )
+	get_block_wrapper_attributes( $tfv_wrapper_args )
 );
