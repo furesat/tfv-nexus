@@ -42,6 +42,21 @@ foreach ( $registered_studio as $ability_name ) {
     }
 }
 ok( ! $missing_studio, 'Every registered Studio Ability is native-MCP discoverable', $missing_studio );
+// Prove the key Studio feature providers actually return data via MCP.
+$elements_response = calltool( 'wp_ability_tfv_studio_get_design_elements', array(
+    'site_id' => 1,
+    'source_site' => 'golge',
+) );
+$elements_data = payload( $elements_response );
+ok( empty( $elements_response['error'] ) && ! empty( $elements_data['elements'] ), 'FuresArt native design-element registry is readable over MCP' );
+
+$studio_capabilities = calltool( 'wp_ability_tfv_studio_get_design_capabilities', array(
+    'site_id' => 1,
+    'block' => 'tfv/hero',
+) );
+$capabilities_data = payload( $studio_capabilities );
+ok( empty( $studio_capabilities['error'] ) && ! empty( $capabilities_data['blocks']['tfv/hero'] ), 'Nexus MCP returns registered Studio block attributes' );
+
 ok( in_array( 'wp_ability_tfv_studio_preview_design', $native_names, true ), 'Read-only compiler preview is a native MCP tool' );
 ok( in_array( 'wp_ability_tfv_studio_compile_design', $native_names, true ), 'Draft-only compiler is a native MCP tool' );
 
