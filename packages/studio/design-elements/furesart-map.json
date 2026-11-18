@@ -1794,6 +1794,44 @@
       "pattern": "tfv/furesart-acht-room-categories",
       "status": "partially-implemented-native-cards; source automatic room selection NOT implemented; no browser/editor screenshot QA",
       "translation": "Reuse TFV native 3/2/1 responsive card grid with individual names, 3+3+2 fictional rooms, source prices €189/249/329 and no source-hotlinked photos. Group id #zimmer resolves source poster CTA; each card navigates to calculator id #acht-stay-preview. Unlike original `.room-pick`, these links do NOT select the corresponding calculator radio; record as functionality gap, not fidelity passed."
+    },
+    {
+      "id": "tfv.acht2800.wildkueche-menu.v1",
+      "title": "Wildküche Editorial Menu and Photo Chapter",
+      "type": "pattern",
+      "source_site": "acht2800",
+      "source_ref": "3e8799a6c9e0bb0d04abc16a283d929d57acc1f8",
+      "source_files": [
+        "tasarimlar/acht2800/index.html",
+        "tasarimlar/acht2800/design-notes.md"
+      ],
+      "source_selectors": [
+        ".dining",
+        ".dining-image",
+        ".dining-copy",
+        ".dining-intro",
+        ".menu-list",
+        ".dining-disclaimer"
+      ],
+      "source_js": [],
+      "design_role": "49/51 editorial kitchen photo and five priced native menu entries, stacked responsively",
+      "editable": [
+        "image replacement with core/image and Media Library alt text",
+        "editorial split ratio and mobile order",
+        "eyebrow and heading",
+        "description",
+        "dish titles",
+        "ingredients",
+        "five sample prices",
+        "dish add/remove/reorder as core Columns",
+        "disclaimer",
+        "section anchor"
+      ],
+      "candidate_block": "reuse tfv/editorial-split plus native core/group, core/heading, core/paragraph and core/columns; no new block",
+      "block": "tfv/editorial-split",
+      "pattern": "tfv/furesart-acht-wildkueche-menu",
+      "status": "implemented-native-pattern; licensed-photo-and-browser-visual-QA-pending",
+      "translation": "Use the existing editable 50/50 Editorial Split instead of cloning the 49/51 source CSS. Five original menu rows become native Gutenberg Columns with individual heading/ingredient/price controls; image is deliberately not hotlinked and must be inserted via WordPress Media Library. No imported scripts, real restaurant, or published page."
     }
   ],
   "source_reconnaissance": {
