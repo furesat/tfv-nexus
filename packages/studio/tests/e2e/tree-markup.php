@@ -99,4 +99,29 @@ foreach (
 		: 'ERROR: missing FuresArt Gutenberg pattern ' . $tfv_furesart_slug;
 }
 
+
+// Validate compiler output as actual Gutenberg markup in the existing
+// Nexus editor save/parse/roundtrip suite. No production content is changed.
+$tfv_compiler_fixture = array(
+	'schema' => \TFV\Studio\Design_Compiler::SCHEMA,
+	'nodes'  => array(
+		array(
+			'type'         => 'heading',
+			'level'        => 1,
+			'text'         => 'Nexus Design Compiler',
+			'source_style' => 'font-size:48px;line-height:1.15;text-align:center;',
+			'responsive'   => array( 'mobile' => array( 'textAlign' => 'center' ) ),
+		),
+		array(
+			'type'         => 'paragraph',
+			'text'         => 'Im Gutenberg Editor direkt editierbar.',
+			'source_style' => 'font-size:1.125rem;text-align:right;',
+		),
+	),
+);
+$tfv_compiler_output = \TFV\Studio\Design_Compiler::compile( $tfv_compiler_fixture );
+$out['Nexus Design Compiler native output'] = ! is_wp_error( $tfv_compiler_output ) && ! empty( $tfv_compiler_output['ready_for_draft'] )
+	? $tfv_compiler_output['markup']
+	: 'ERROR: Design Compiler fixture rejected or its output is not editor-ready';
+
 echo wp_json_encode( $out );
