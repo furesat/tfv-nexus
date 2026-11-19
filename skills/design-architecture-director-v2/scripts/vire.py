@@ -21,7 +21,8 @@ OBSERVATION_FIELDS = (
 DECISION_FIELDS = ("verdict", "observed_evidence", "first_idea_match",
                    "protected_character", "change_scope", "reason")
 DECISIONS = ("KEEP", "REFINE", "REIMAGINE")
-MAX_REIMAGINATIONS = 2
+# No arbitrary creative-possibility or reimagination count ceiling.
+# Each REIMAGINE is still grounded in visible evidence, explicit failure and a human/agent decision.
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -54,7 +55,9 @@ def init(project):
     directory.mkdir(parents=True, exist_ok=True)
     save(directory / "first-intuition.json", {
         "schema": "vire-first-intuition/1",
-        "note": "Describe what you imagine. Do not explain or justify decisions yet.",
+        "note": "Describe one imagined world freely. Optional possibility trails have no fixed count; neither fields nor trails are a quota.",
+        "vision": "",
+        "possibilities": [],
         **{k: "" for k in INTUITION_FIELDS}
     })
     save(state_path(project), {
@@ -72,10 +75,19 @@ def get(project):
 
 def intuition(project):
     value=load(root(project)/"first-intuition.json")
-    missing=[k for k in INTUITION_FIELDS
-             if not isinstance(value.get(k), str) or len(value[k].strip()) < 12]
-    if missing:
-        raise ValueError("FIRST_INTUITION_INCOMPLETE: " + ",".join(missing))
+    # Backward compatible: pre-2.3.4 five-field intuitions remain valid, but
+    # new artists can begin with a single vivid free-form image of a possibility.
+    free_vision = value.get("vision", "")
+    if free_vision is not None and not isinstance(free_vision, str):
+        raise ValueError("FIRST_INTUITION_INVALID_VISION")
+    detailed = [value.get(k, "") for k in INTUITION_FIELDS]
+    if any(not isinstance(v, str) for v in detailed):
+        raise ValueError("FIRST_INTUITION_INVALID_DETAILS")
+    if not (isinstance(free_vision, str) and len(free_vision.strip()) >= 12) and not any(len(v.strip()) >= 12 for v in detailed):
+        raise ValueError("FIRST_INTUITION_INCOMPLETE: describe at least one vivid visual idea; no fixed number of fields or alternatives.")
+    trails = value.get("possibilities", [])
+    if not isinstance(trails, list) or any(not isinstance(v, str) or not v.strip() for v in trails):
+        raise ValueError("POSSIBILITIES_INVALID: optional possibility traces must be nonempty strings.")
     return value
 
 def prepare(project, plan):
@@ -96,9 +108,16 @@ def prepare(project, plan):
         "Chosen direction: " + str(chosen_dir.get("thesis","")),
         "Experience and scene order: " + json.dumps(chosen_dir.get("reading_path",[]),ensure_ascii=False),
     ]
+    if data.get("vision", "").strip():
+        text.append("CHOSEN INTUITIVE WORLD: " + data["vision"].strip())
     for key in INTUITION_FIELDS:
-        text.append(key.upper() + ": " + data[key])
+        if data.get(key, "").strip():
+            text.append(key.upper() + ": " + data[key].strip())
+    # Other possibilities are intentionally NOT listed in the rendering prompt.
+    # The artboard depicts the selected idea, not a confusing collage of options.
     text += [
+        "This is one selected possibility from an open creative search, not the first of a mandatory fixed batch.",
+        "Do not mash competing alternatives into this single artboard; keep one strong coherent vision.",
         "Design all meaningful relationships, not a lone hero. Show truthful task and proof.",
         "Preserve behavior_contract, accessible intent and actual product claims from the plan.",
         "No filler arrows, emoji, stock icon-pack symbols, simulations or generic template sections.",
@@ -200,8 +219,8 @@ def decide(project):
         raise ValueError("DECISION_INCOMPLETE: "+",".join(missing))
     if verdict=="REIMAGINE" and len(value.get("why_refine_insufficient","").strip())<30:
         raise ValueError("REIMAGINE requires explicit fundamental failure and why REFINE cannot work.")
-    if verdict=="REIMAGINE" and len(s.get("history",[]))>=MAX_REIMAGINATIONS:
-        raise ValueError("REIMAGINE_LIMIT: escalate for deliberate review, avoid mechanical novelty loop.")
+    # Creative exploration has no arbitrary numeric ceiling. The evidence-based
+    # verdict and distinct real reference materialization are the stopping gates.
     s.update(decision_sha256=digest(value), verdict=verdict,
              phase="REIMAGINE_REQUIRED" if verdict=="REIMAGINE" else "ACCEPTED",
              decided_at=now())
@@ -238,11 +257,13 @@ def reimagine(project, visual_manifest_path):
     }
     history=s.get("history",[])
     history.append(current)
-    if len(history)>MAX_REIMAGINATIONS:
-        raise ValueError("Maximum concept revisions reached.")
+    # No count cap: the calling agent must stop when additional novelty no longer
+    # improves the design; this CLI never loops or invents alternatives automatically.
     save(root(project)/"first-intuition.json",{
         "schema":"vire-first-intuition/1",
-        "note":"Create a new intuition, informed by observed fundamental failure, not novelty for its own sake.",
+        "note":"Create another unconstrained intuition only because the visual review found a fundamental failure, not novelty for its own sake.",
+        "vision":"",
+        "possibilities":[],
         **{k:"" for k in INTUITION_FIELDS}
     })
     for name in ("blind-review.json","decision.json"):
@@ -268,6 +289,7 @@ def learn(project, manifest):
         "schema":"vire-learning/1",
         "policy":"LEARN_ERRORS_NOT_STYLE_TEMPLATES",
         "initial_intuition":(s.get("history") or [{}])[0].get("first_intuition",load(root(project)/"first-intuition.json")),
+        "open_possibility_traces": load(root(project)/"first-intuition.json").get("possibilities", []),
         "first_reference":(s.get("history") or [{}])[0].get("reference",manifest.get("reference")),
         "selected_reference":manifest.get("reference"),
         "verdict":s.get("verdict"),"observations":blind,
