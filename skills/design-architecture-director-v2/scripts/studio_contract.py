@@ -50,7 +50,7 @@ def required_checks(d):
  return list(dict.fromkeys(keys))
 def template(brief,kind='new-site',target='static',languages=None,paths=None,root='.',url=''):
  plan=route(brief,kind=kind,target=target)
- d={'schema_version':'2.1','skill_version':'2.3.0','run':{'id':'','author':''},'project':{'name':'','purpose':'','url':url,'source':source_state(root,paths or [])},'task':{'kind':kind,'target':target,'brief':brief,'languages':languages or ['de','tr'],'features':{'images':True,'conversion':True}},'route':plan,'research':{'read_ids':[],'considered_27':[]},'evidence':[],'emotional_promise':{'starting_state':'','desired_state':'','truth_anchor':'','action':''},'directions':[],'selection':{'id':'','rejected':[]},'scenes':[],'image_direction':{'shots':[]},'typography':{'candidate_families':[],'systems':[]},'team':[{'role':r,'status':'NOT_RUN','recommendation':'','reason':'','tradeoff':'','evidence_ids':[],'implementation_refs':[]} for r in plan['team']],'issues':[],'checks':{},'delivery':{'stage':'PROTOTYPE','requested_status':'REVIEW_ONLY','owner_approval':False}}
+ d={'schema_version':'2.1','skill_version':'2.3.1','run':{'id':'','author':''},'project':{'name':'','purpose':'','url':url,'source':source_state(root,paths or [])},'task':{'kind':kind,'target':target,'brief':brief,'languages':languages or ['de','tr'],'features':{'images':True,'conversion':True}},'route':plan,'research':{'read_ids':[],'considered_27':[]},'evidence':[],'emotional_promise':{'starting_state':'','desired_state':'','truth_anchor':'','action':''},'directions':[],'selection':{'id':'','rejected':[]},'scenes':[],'image_direction':{'shots':[]},'typography':{'candidate_families':[],'systems':[]},'team':[{'role':r,'status':'NOT_RUN','recommendation':'','reason':'','tradeoff':'','evidence_ids':[],'implementation_refs':[]} for r in plan['team']],'issues':[],'checks':{},'delivery':{'stage':'PROTOTYPE','requested_status':'REVIEW_ONLY','owner_approval':False}}
  d['color_direction']={'candidates':[],'tokens':{k:'' for k in ['background','surface','text','muted_text','primary','on_primary','accent','focus','border','error']}}
  d['originality']={'compared_projects':[],'composition_differences':[],'limitations':[]}
  d['checks']={k:{'status':'NOT_RUN','evidence_ids':[],'reason':'Not executed.'} for k in required_checks(d)}
@@ -102,7 +102,7 @@ def validate(d,workspace=None):
  except (KeyError,TypeError,ValueError,AttributeError,OSError) as ex:return ['malformed manifest or artifact: '+str(ex)]
 def _validate(d,workspace):
  errors=[]
- if not isinstance(d,dict) or d.get('schema_version')!='2.1':return ['manifest schema_version must be "2.1" (got '+json.dumps(d.get('schema_version') if isinstance(d,dict) else None)+'). Skill 2.3.0 still uses manifest schema 2.1; the 2.2 design plan is a separate file (schema "design-plan/2.2"). Pre-2.1 manifests (2.0) cannot certify a release.']
+ if not isinstance(d,dict) or d.get('schema_version')!='2.1':return ['manifest schema_version must be "2.1" (got '+json.dumps(d.get('schema_version') if isinstance(d,dict) else None)+'). Skill 2.3.1 still uses manifest schema 2.1; the 2.2 design plan is a separate file (schema "design-plan/2.2"). Pre-2.1 manifests (2.0) cannot certify a release.']
  for key in ['run','project','task','route','research','emotional_promise','selection','image_direction','typography','checks','delivery']:
   if not isinstance(d.get(key),dict):errors.append('missing/invalid object '+key)
  for key in ['evidence','team','directions','scenes','issues']:
