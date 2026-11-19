@@ -31,7 +31,7 @@ class VisualFirstContractTests(unittest.TestCase):
         return p.returncode,json.loads(p.stdout or p.stderr)
 
     def init(self):
-        rc,j=self.run_cli("init","--plan",self.plan,"--project",self.project)
+        rc,j=self.run_cli("init","--plan",self.plan,"--project",self.project,"--vire","off")
         self.assertEqual(rc,0,j)
 
     def complete_direction(self):
