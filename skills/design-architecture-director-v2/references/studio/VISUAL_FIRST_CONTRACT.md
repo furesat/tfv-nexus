@@ -1,16 +1,24 @@
-# Visual-First Architecture 2.3.0
+# Visual-First Architecture 2.3.1
 
-The existing creative design process stays intact. After the three directions, critique, selection and actual `design_plan.py validate`, insert a **mandatory visual reference step before building a substantial site**.
+Read [ART_DIRECTION_CONSTITUTION](ART_DIRECTION_CONSTITUTION.md) FIRST. The original 2.2.4 Design Director system remains fully required: routed research, full purpose brief, 14 specialist perspectives, 3 substantively different directions, behavior_contract, wireframe_text, semantic clone checks, evidence decisions, anti-generic and house-style critique, and honest claims.
 
-**Order:** BRIEF → RESEARCH → THREE DISTINCT DIRECTIONS → BEHAVIOR-CONTRACT VALIDATION → SELECTION → VISUAL MOCKUP → REAL IMAGE GATE → CODE → REAL BROWSER SCREENSHOT → DIFF/OVERLAY → HUMAN CRITIQUE → REPAIR → EXISTING STUDIO QA.
+## Non-negotiable sequence
 
-1. Run `python3 scripts/visual_first.py init --plan PROJECT/design-plan.json --project PROJECT`. Read `PROJECT/visual-first/generate-desktop.txt`.
-2. Use an **available image-generation tool** to create one photorealistic and well-composed 1440x900 website artboard for the chosen direction. The generated reference must actually be saved, not merely described. Don't generate three expensive artboards by default. For mobile, design responsively from semantic intent, and generate an optional mobile artboard if useful.
-3. `python3 scripts/visual_first.py attach --project PROJECT --reference PATH_TO_IMAGE --source image_gen`. Source should be truthful. A local file and SHA are required. `python3 scripts/visual_first.py gate --project PROJECT --phase build` must return PASS.
-4. Implement the design using semantic HTML, real CSS layout, real assets and working flows. The **plan** is authoritative for content/behaviors/claims; the **image** is the guide to composition, hierarchy, type scale, photography crop and visual rhythm. Never use the entire artboard as a full-page raster with invisible hotspots.
-5. Capture a real browser screenshot in the same viewport. `python3 scripts/visual_first.py compare --project PROJECT --actual SCREENSHOT.png` requires Pillow and produces `diff-desktop.png`, `overlay-desktop.png` and `comparison-desktop.json`. A numerical difference is not proof of UX, authenticity or accessibility.
-6. Inspect all major discrepancies and fix code. Run `review --decision approve|revise --notes 'concrete findings...'` for a truthful review assertion, then `gate --phase release --require-human` along with normal accessibility, semantics and deployment safety checks.
+THINK -> FULL PLAN -> AESTHETIC DECISION REGISTER -> REAL ARTBOARD IMAGE -> REAL WEB CODE -> REAL BROWSER SCREENSHOT -> COMPARE -> REPAIR -> SECOND SCREENSHOT -> RECOMPARE -> REVIEW -> STANDARD QA.
 
-**Availability rule:** An installed Skill cannot itself guarantee a model has image generation, a graphical browser, or access to screenshot files. If a tool is unavailable, record the blocked step as NOT_RUN. Do not claim images, browser evidence or QA were produced when none exist. A plan edit invalidates the reference. No prices, reviews, availability, awards, history or delivery promises may be invented for a prettier mockup.
+1. Validate the existing design-plan.json. Run: python3 scripts/visual_first.py init --plan PROJECT/design-plan.json --project PROJECT.
+2. Fill the newly generated PROJECT/visual-first/art-direction.json in depth. For each of ten design areas, record the aesthetic choice, emotional hypothesis, specific beauty rationale, brand fit, rejected convention, self-critique, implementation and evidence or honest artistic judgement. Record real use, adaptation or rejection of the ten relevant research sources. This is a declared procedure, not proof the files were read.
+3. Run: python3 scripts/visual_first.py prepare --project PROJECT. If BLOCKED, fix every outstanding decision. Check: python3 scripts/visual_first.py gate --project PROJECT --phase render.
+4. Read PROJECT/visual-first/generate-desktop.txt and use a REAL image generator to render a 1440x900 website UI artboard. No text-only mockup substitute, placeholder or simulated image. Save the artifact.
+5. Run: python3 scripts/visual_first.py attach --project PROJECT --reference PROJECT/visual-reference.png --source image_gen. Run: python3 scripts/visual_first.py gate --project PROJECT --phase build. Missing image, unprepared ledger or plan changes block.
+6. Implement real responsive and accessible semantic HTML/CSS/JS/React from the selected plan AND image. Never serve the artboard as a raster wallpaper with invisible hotspots. Only the design, not the fabricated content, is taken from the image. Icons: NO emoji or icon packs. Where useful, create original project-specific SVGs.
+7. Capture the live local site in the same 1440x900 viewport using a browser tool. Run: python3 scripts/visual_first.py compare --project PROJECT --actual PROJECT/website-01.png --capture-details 'Chromium at 1440x900 on http://localhost...'. A claim of capture is still DECLARED, not cryptographically verifiable.
+8. Inspect overlay-desktop-round-01.png and diff-desktop-round-01.png; critique font, scene, material, colour, whitespace, real text, light, emotional quality and task. Fix actual code, not the initial reference.
+9. Capture PROJECT/website-02.png and compare again with details. Same screenshot bytes cannot count as a repair iteration. Repeat further rounds as needed.
+10. Run: python3 scripts/visual_first.py review --project PROJECT --decision approve --notes 'Specific critique and remaining limitations' --changes 'Specific code corrections made'. Then gate --phase release, plus existing validators, browser, mobile, accessibility and ethical review. The CLI only verifies authored review, not independent human approval. --require-human intentionally blocks where independent human verification cannot be established by an offline CLI.
 
-**Scope boundary:** This extends Design Architecture Director Studio only. TFV Nexus hosting, WordPress studio and other site-builder systems are not modified.
+Reference image is an aesthetic target, plan is the source of truthful claims and user behavior. Pixel distance is a DIAGNOSTIC, NOT proof of beauty or actual emotional outcomes. Mark missing image/browser/source/license checks NOT_RUN. Never claim a fake browser screenshot or image generation. No invented price, user review, award, history, availability or delivery claims.
+
+Economical default: one high-quality desktop UI artboard after conceptually testing three directions. Mobile artboard generation is optional, real mobile QA is not.
+
+Scope: This extends Design Director Studio only, NOT TFV Nexus WordPress runtime.
