@@ -266,6 +266,8 @@ def validate(plan, evidence_ids=None):
             (E if f['severity'] == 'FAIL' else W).append(f'anti-generic {rep["direction"]}: {f["kind"]} {f["detail"]}')
     for f in ag['pairwise']:
         E.append('anti-generic: ' + f['detail'])
+    for f in ag.get('pairwise_reviews', []):
+        W.append('anti-generic review: ' + f['kind'] + ' ' + f['detail'])
 
     # Critique and selection.
     crit = plan.get('critique', {})
