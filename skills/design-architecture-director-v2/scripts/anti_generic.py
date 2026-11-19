@@ -19,15 +19,15 @@ from pathlib import Path
 
 FORMULA = ['hero-centered', 'logo-strip', 'feature-cards', 'alternating-rows', 'stats-band', 'testimonials', 'pricing-tiers', 'faq', 'cta-band']
 SYNONYMS = {
-    'hero-centered': ['hero', 'centered-hero', 'hero-centered', 'hero-centred', 'hero-headline', 'hero-with-two-ctas', 'hero-image-overlay'],
+    'hero-centered': ['hero', 'centered-hero', 'hero-centered', 'hero-centred', 'hero-headline', 'hero-with-two-ctas', 'hero-image-overlay', 'photo-hero', 'hero-photo', 'hero-video', 'video-hero', 'hero-slider', 'image-hero', 'photo-hero-with-dates'],
     'logo-strip': ['logo-strip', 'logos', 'trusted-by', 'as-seen-in', 'partner-logos', 'client-logos'],
-    'feature-cards': ['features', 'feature-grid', 'feature-cards', 'three-cards', 'benefits', 'benefit-cards', 'services-grid', 'icon-cards', 'usp-cards'],
+    'feature-cards': ['features', 'feature-grid', 'feature-cards', 'three-cards', 'benefits', 'benefit-cards', 'services-grid', 'icon-cards', 'usp-cards', 'line-up-grid', 'lineup-grid', 'lineup', 'line-up', 'speaker-grid', 'artist-grid', 'team-grid', 'product-grid', 'featured-products', 'category-cards', 'collection-grid', 'program-grid', 'programme-grid', 'card-grid'],
     'alternating-rows': ['alternating-rows', 'zigzag', 'image-text-alternating', 'alternating-image-text', 'split-rows'],
     'stats-band': ['stats', 'stats-band', 'numbers', 'counters', 'kpi-band'],
-    'testimonials': ['testimonials', 'testimonial-carousel', 'reviews', 'review-carousel', 'quotes-carousel'],
+    'testimonials': ['testimonials', 'testimonial-carousel', 'reviews', 'review-carousel', 'quotes-carousel', 'press-quotes', 'social-proof'],
     'pricing-tiers': ['pricing', 'pricing-tiers', 'plans', 'three-tiers', 'packages-grid'],
     'faq': ['faq', 'faq-accordion', 'questions'],
-    'cta-band': ['cta', 'cta-band', 'cta-banner', 'final-cta', 'newsletter-band'],
+    'cta-band': ['cta', 'cta-band', 'cta-banner', 'final-cta', 'newsletter-band', 'newsletter', 'newsletter-signup', 'signup-band', 'subscribe'],
 }
 CANON = {syn: key for key, syns in SYNONYMS.items() for syn in syns}
 

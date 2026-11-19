@@ -117,17 +117,17 @@ TAG_KEYWORDS = {
     'luxury': ['luxury', 'luxus', 'luks', 'premium', 'five-star', '5-star', 'boutique hotel', 'exclusive'],
     'restaurant': ['restaurant', 'restoran', 'bistro', 'dining', 'cafe', 'brasserie', 'lokanta', 'trattoria'],
     'tours': ['tour operator', 'tour ', 'tours', 'excursion', 'travel agency', 'reise', 'tur '],
-    'older-adults': ['older', 'senior', '60+', '65+', '70+', 'retiree', 'altere', 'aeltere', 'yasli', 'emekli'],
+    'older-adults': ['older customer', 'older adult', 'older people', 'older traveller', 'older traveler', 'senior', '60+', '65+', '70+', 'retiree', 'altere', 'aeltere', 'yasli', 'emekli'],
     'professional-services': ['law firm', 'lawyer', 'attorney', 'accountant', 'tax advis', 'consultant', 'consultancy', 'kanzlei', 'steuerber', 'advisory', 'architect office', 'notary', 'avukat', 'musavir'],
     'retail-ecommerce': ['shop', 'store', 'e-commerce', 'ecommerce', 'online sales', 'retail', 'magaza'],
-    'experimental-cultural': ['experimental', 'gallery', 'museum', 'festival', 'exhibition', 'artist', 'cultural', 'kunst', 'sanat', 'avant-garde'],
-    'booking': ['booking', 'reservation', 'reserve', 'rezerv', 'buchung', 'book a table', 'direct booking'],
+    'experimental-cultural': ['experimental project', 'experimental cultural', 'creative project', 'experimental piece', 'experimental website', 'art project', 'gallery', 'museum', 'festival', 'exhibition', 'cultural project', 'cultural institution', 'sound-art', 'sound art', 'avant-garde', 'kunstprojekt', 'sanat projesi'],
+    'booking': ['booking', 'reservation', 'reserve', 'rezerv', 'buchung', 'book a table', 'direct booking', 'registration', 'sign up for sessions'],
     'lead-generation': ['lead', 'inquiry', 'enquiry', 'consultation request', 'anfrage', 'qualified'],
-    'product-sales': ['product sales', 'sell products', 'buy', 'checkout', 'purchase', 'sales'],
-    'pricing': ['price', 'pricing', 'rate', 'fiyat', 'preis', 'tariff'],
+    'product-sales': ['product sales', 'sell products', 'sells', 'checkout', 'purchase', 'online sales'],
+    'pricing': ['price', 'pricing', 'rate table', 'rates', 'fee', 'fiyat', 'preis', 'tariff'],
     'multilingual': ['multilingual', 'bilingual', 'languages', 'de/tr', 'de,tr', 'english and german'],
     'brand-existing': ['redesign', 'existing brand', 'rebrand', 'current site'],
-    'expressive-priority': ['artistic expression', 'expressive', 'prioritizing artistic', 'prioritising artistic'],
+    'expressive-priority': ['prioritizing artistic', 'prioritising artistic', 'itself an artistic', 'expression over', 'artistic piece'],
     'people-photography': ['guide', 'host', 'team', 'our people', 'advisers', 'advisors'],
 }
 
@@ -137,13 +137,20 @@ def norm(value):
     return ''.join(c for c in s if not unicodedata.combining(c))
 
 
+LANGUAGES = ['english', 'german', 'deutsch', 'turkish', 'turkce', 'italian', 'italiano', 'dutch', 'nederlands', 'french', 'francais', 'spanish', 'espanol', 'greek', 'arabic', 'russian', 'polish']
+
+
 def infer_tags(text):
-    """Keyword hints only. The plan must confirm or correct tags from the actual brief."""
+    """Keyword and pattern hints only. The plan must confirm or correct tags from the actual brief."""
     s = ' ' + norm(text) + ' '
-    tags = [tag for tag, words in TAG_KEYWORDS.items() if any(w in s for w in words)]
-    if 'product' in s and 'retail-ecommerce' not in tags and ('art' in s or 'shop' in s):
-        tags.append('retail-ecommerce')
-    return sorted(set(tags))
+    tags = {tag for tag, words in TAG_KEYWORDS.items() if any(w in s for w in words)}
+    if re.search(r'(aged|ages|age)\s*(6\d|7\d|8\d)|\b(6\d|7\d)\s*(to|-|bis|ile)\s*(7\d|8\d|9\d)\b|\b(6\d|7\d)\s*(years|jahre|yas)', s):
+        tags.add('older-adults')
+    if sum(bool(re.search(r'\b' + lang + r'\b', s)) for lang in LANGUAGES) >= 2:
+        tags.add('multilingual')
+    if 'product-sales' in tags and ('shop' in s or 'online' in s or 'store' in s):
+        tags.add('retail-ecommerce')
+    return sorted(tags)
 
 
 def select_specialists(kind, tags=(), flags=None, mode='standard', required=()):

@@ -18,16 +18,17 @@ Create with `scripts/design_plan.py init`, check with `scripts/design_plan.py va
 | `specialists.active[]` | `id` (see SPECIALIST_ORCHESTRATION), `position`, `evidence_refs[]` |
 | `specialists.challenges[]` | `from`, `to` (specialist, `direction` or `team`), `concern`, `resolution` (ACCEPTED, PARTLY_ACCEPTED, REJECTED, OPEN), `outcome` |
 | `evidence.universal_rules_acknowledged` | `{status: APPLIED, note}` for all `*` rules |
-| `evidence.rule_ledger[]` | `rule_id`, `status` (APPLIED, ADAPTED, NOT_APPLICABLE, OVERRIDDEN), `note`, `override_reason` when contraindicated or overridden |
-| `directions[]` | `id`, `name`, `thesis`, `reading_path[]` (at least 4 scene tokens), `hero{medium,geometry}`, `axes{8 keys}`, `nav_labels[]`, `copy_samples[]`, `strengths[]`, `risks[]`, optional `structured_signature` (7 keys, see VISUAL_DNA_PROTOCOL) |
+| `evidence.rule_ledger[]` | `rule_id`, `status` (APPLIED, ADAPTED, NOT_APPLICABLE, OVERRIDDEN), `note`, and `override_reason` when a contraindicated rule is APPLIED or any rule is OVERRIDDEN. A rule contraindicated in this context, universal ones included, always needs its own entry; ADAPTED is usually right and needs a note of at least 20 characters. A rule pulled in by a broad tag but irrelevant here (R-06 outside luxury) is NOT_APPLICABLE with a note |
+| `directions[]` | `id`, `name`, `thesis`, `reading_path[]` (at least 4 scene tokens), `hero{medium,geometry}`, `axes{8 keys}`, `nav_labels[]`, `copy_samples[]`, `strengths[]`, `risks[]`, optional `structured_signature` with keys hero_geometry, product_layout, section_flow, spatial_family, font_display, font_body, palette_logic. These are compared by exact value against PORTFOLIO_MEMORY.json, so use that file's vocabulary or the comparison is meaningless |
 | `critique{direction_id: {...}}` | composition, visual_rhythm, information_order, imagery, typography, color, interaction, emotional_narrative |
 | `selection` | `chosen`, `reasons[]`, `rejected[{id,reason}]`, optional `borrowed[]` |
-| `decisions[]` | `id`, `area`, `decision`, `basis[{type,ref}]`: OBJECTIVE→objective id, USER_NEED→need id, BRAND_TRAIT→trait id, EVIDENCE→EV-/legacy/proof id, ARTISTIC_JUDGMENT→`rationale` |
+| `decisions[]` | `id`, `area`, `decision`, `basis[{type,ref}]`: OBJECTIVE→objective id, USER_NEED→need id, BRAND_TRAIT→trait id, EVIDENCE→EV-, R-, legacy or proof id, ARTISTIC_JUDGMENT→`rationale`. Check that the cited record's `do_not_apply_when` does not exclude this case |
 | `claims[]` | `id`, `text`, `type`, `source`, `evidence_ref`, `visible_label` |
 | `persuasion[]` | `tactic`, `purpose`, `honest_basis` |
-| `artifacts[]`, `experiments[]` | Real screenshots, DOM captures, test logs; experiments with metric, variants, sample_size, duration_days, method, result |
-| `evaluation[]` | One per criterion: `criterion`, `judgment`, `basis_type`, `evidence_refs[]`, `notes` (EVALUATION_RUBRIC) |
-| `repairs[]` | `id`, `criterion`, `severity`, `weakness`, `proposal`, `status`, `verification{basis_type,result}` |
+| `artifacts[]`, `experiments[]` | Real screenshots, DOM captures, test logs. Experiments carry `status` (PROPOSED, RUNNING, COMPLETED), metric, variants, sample_size, duration_days, method and, only when COMPLETED, result |
+| `evaluation[]` | One per criterion: `criterion`, `judgment`, `basis_type`, `evidence_refs[]` (decision IDs, artifact IDs or tool names), `notes`. AUTOMATED_CHECK also names its `tool` (EVALUATION_RUBRIC) |
+| `repairs[]` | `id`, `criterion`, `severity`, `weakness`, `proposal`, `status`, `verification{basis_type,tool,evidence_refs,result}`. A repair VERIFIED by AUTOMATED_CHECK names a tool that actually covers the weakness |
+| optional `task.fact_labels`, `not_run[]`, `scenes[]`, `typography`, `color` | Fact provenance, open checks and build-handoff drafts (not validated at PLAN stage) |
 | `anti_generic.justifications` | `{direction_id: brand-specific reason}` when a formula element is deliberate |
 
 Decision `area` values: composition, information-architecture, typography, color, imagery, conversion, interaction, accessibility, copy, motion, performance. Substantial work traces the first seven.

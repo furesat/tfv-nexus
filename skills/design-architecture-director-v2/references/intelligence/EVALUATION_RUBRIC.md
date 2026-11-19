@@ -7,7 +7,7 @@ No numeric scores. A number such as "92/100 emotional impact" invents precision,
 |---|---|---|
 | NOT_RUN | Not assessed | `judgment: NOT_ASSESSED` |
 | HEURISTIC_JUDGMENT | Expert-style review of plan, source or screenshots by the model or a person | Concrete notes |
-| AUTOMATED_CHECK | Script result (contrast, site_qa, anti-generic, ethics scan, validators) | Notes naming the tool |
+| AUTOMATED_CHECK | Script result (contrast, site_qa, anti-generic, ethics scan, validators) | A `tool` field or a script name in the notes. The tool must actually cover what is judged: an ethics plan scan does not check copy samples |
 | BROWSER_OBSERVED | Real rendered pages in a real browser | Artifact IDs (screenshots, DOM captures); not possible at PLAN stage |
 | USER_TESTED | Real participants did tasks or tests | Artifact IDs (test logs) |
 | MEASURED_CONVERSION | Controlled experiment result | Experiment with metric, variants, sample size, duration, method, result |

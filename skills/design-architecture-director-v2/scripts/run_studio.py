@@ -42,7 +42,7 @@ def route(task,photos=False,mode='standard',kind=None,required_roles=None,target
  for role in required_roles or []:
   if role not in ALL_ROLES:raise ValueError('unknown explicit role '+role)
   if role not in roles:roles.insert(-1,role)
- first=['references/studio/EXECUTION_CONTRACT.md','references/studio/EVIDENCE_PROTOCOL.md','references/studio/QUALITY_REPAIR_LOOP.md']
+ first=['references/intelligence/DESIGN_PIPELINE.md','references/studio/EXECUTION_CONTRACT.md','references/studio/EVIDENCE_PROTOCOL.md']
  optional={role:MODULES[role] for role in roles}
  if hospitality:optional['hospitality']=['references/HOSPITALITY_EXPERIENCE_EVIDENCE.md']
  if photo:optional['photo']=['references/PHOTO_TO_SITE_ROUTE.md','references/studio/IMAGE_ART_DIRECTOR.md']
@@ -50,7 +50,7 @@ def route(task,photos=False,mode='standard',kind=None,required_roles=None,target
  if mode=='experimental':optional['experimental']=['references/cloud/FRONTEND_ART_DIRECTION.md','references/cloud/BOLD_SELECTION_GATE.md','references/cloud/VISUAL_PHILOSOPHY.md']
  ctx=sorted(set(tags if tags is not None else infer_tags(task)))
  specialists=select_specialists(kind,ctx,{'photos':photo},mode,required_specialists or [])
- optional['intelligence']=['references/intelligence/DESIGN_PIPELINE.md','references/intelligence/PURPOSE_BRIEF.md','references/intelligence/SPECIALIST_ORCHESTRATION.md']
+ optional['intelligence']=['references/intelligence/PURPOSE_BRIEF.md','references/intelligence/DESIGN_PLAN_SCHEMA.md','references/intelligence/SPECIALIST_ORCHESTRATION.md','references/studio/QUALITY_REPAIR_LOOP.md']
  optional['specialist_references']=sorted({r for sid in specialists for r in SPECIALISTS[sid]['references']})
  paths=list(dict.fromkeys(first+[p for group in optional.values() for p in group]))
  rules=applicable_rules(ctx)

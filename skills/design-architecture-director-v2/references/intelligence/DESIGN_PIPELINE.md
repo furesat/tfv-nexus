@@ -23,5 +23,11 @@ One accountable Creative Director runs this pipeline, using specialist perspecti
 - **Narrow** (repair, typography, colour, interaction): stages 1, 2, 5, 8-11 with the specialists the router activates. Preserve the existing identity; do not invent three directions for a button fix (set `task.substantial: false`).
 - **Experimental/cultural**: expression may lead (Visual Artist leads critique), but WCAG 2.2 AA, a plain escape route and honest claims are not negotiable (R-29, R-30).
 
+## PLAN stage versus build handoff
+At PLAN stage the validator requires purpose, rule ledger, specialists and challenges, directions, critique, selection, traced decisions, claims, evaluation and repairs. The 2.1 build handoffs (five or more scenes, grayscale storyboards, twelve font candidates across four constructions, three colour architectures, `considered_27`) can be drafted in the optional plan keys `scenes`, `typography` and `color`. They become required in `design-manifest.json` when the build is handed off. Track fact provenance in `task.fact_labels` and open items in `not_run`.
+
+## Modes and expressive tags
+`mode: experimental` (route `--mode experimental`) adds the opt-in Cloud art-direction references and lets the Visual Artist lead the critique. It usually pairs with the `experimental-cultural` or `expressive-priority` tag. Those tags make the first-viewport and focal-point defaults (R-02, R-08, R-10) contraindicated, so each needs its own ADAPTED entry with a reason. Hard rules still apply. Use `expressive-priority` only when the brief ranks artistic expression above the business objective. An artistic product that must sell (for example ceramics retail) stays in standard mode.
+
 ## What the pipeline does not do
 It does not prove beauty, emotion or conversion. A valid plan means the reasoning is complete, traceable and honestly labelled. Rendered quality needs real screens. Emotional response needs visitors. Uplift needs a controlled experiment (R-18).

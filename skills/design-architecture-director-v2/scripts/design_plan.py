@@ -39,6 +39,7 @@ OBSERVED_BASIS = {'BROWSER_OBSERVED', 'USER_TESTED', 'MEASURED_CONVERSION'}
 REPAIR_STATUS = {'PROPOSED', 'APPLIED', 'REVIEWED', 'VERIFIED', 'REJECTED'}
 SEVERITY = {'P0', 'P1', 'P2', 'P3'}
 RESOLUTIONS = {'ACCEPTED', 'PARTLY_ACCEPTED', 'REJECTED', 'OPEN'}
+RULE_IDS = {r['id'] for r in load_rules()['rules']}
 SCORE_KEY = re.compile(r'(score|percent|rating|points|grade)$', re.I)
 
 
@@ -210,8 +211,8 @@ def validate(plan, evidence_ids=None):
     rules = applicable_rules(tags)
     for rule in rules:
         entry = ledger.get(rule['id'])
-        if not entry and bulk_ok and '*' in rule['contexts']:
-            continue  # universal rule acknowledged in bulk; individual entries only for adaptations
+        if not entry and bulk_ok and '*' in rule['contexts'] and not rule['contraindicated_here']:
+            continue  # universal rule acknowledged in bulk; contraindicated ones need their own entry
         if not entry:
             E.append(f'rule ledger missing {rule["id"]}')
             continue
@@ -222,6 +223,8 @@ def validate(plan, evidence_ids=None):
             E.append(f'{rule["id"]}: note explaining application')
         if rule['hard'] and st == 'OVERRIDDEN':
             E.append(f'{rule["id"]}: hard rule cannot be overridden')
+        if rule['contraindicated_here'] and st == 'ADAPTED' and not text(entry.get('note'), 20):
+            E.append(f'{rule["id"]}: contraindicated for {rule["contraindicated_here"]}; ADAPTED needs a note of at least 20 characters saying how')
         if rule['contraindicated_here'] and st == 'APPLIED' and not text(entry.get('override_reason'), 10):
             E.append(f'{rule["id"]}: contraindicated for {rule["contraindicated_here"]}; APPLIED needs override_reason')
         if st == 'OVERRIDDEN' and not text(entry.get('override_reason'), 10):
@@ -350,14 +353,22 @@ def validate(plan, evidence_ids=None):
                 E.append(f'evaluation {c}: nothing can be {e["basis_type"]} at PLAN stage')
         if e['basis_type'] == 'MEASURED_CONVERSION':
             exps = {x.get('id'): x for x in plan.get('experiments', [])}
-            ok = any(all(x.get(k) for k in ('metric', 'variants', 'sample_size', 'duration_days', 'method', 'result')) for x in exps.values())
+            ok = any(x.get('status', 'COMPLETED') == 'COMPLETED' and all(x.get(k) for k in ('metric', 'variants', 'sample_size', 'duration_days', 'method', 'result')) for x in exps.values())
             if not ok:
                 E.append(f'evaluation {c}: measured conversion needs a complete experiment record (R-18)')
+        if e['basis_type'] == 'AUTOMATED_CHECK' and not (text(e.get('tool'), 3) or re.search(r'[\w/]+\.(py|js)\b', str(e.get('notes', '')))):
+            E.append(f'evaluation {c}: AUTOMATED_CHECK must name the tool (tool field or script name in notes)')
         if not text(e.get('notes'), 10) and e['basis_type'] != 'NOT_RUN':
             E.append(f'evaluation {c}: notes with concrete observations')
     scores = _numeric_scores(plan.get('evaluation', [])) + _numeric_scores(plan.get('critique', {}))
     if scores:
         E.append('numeric scores are not allowed in evaluation/critique (no invented precision): ' + ', '.join(scores[:5]))
+
+    for x in plan.get('experiments', []):
+        if x.get('status', 'COMPLETED') not in ('PROPOSED', 'PLANNED', 'RUNNING', 'COMPLETED'):
+            E.append(f'experiment {x.get("id", "?")}: status must be PROPOSED (or PLANNED), RUNNING or COMPLETED')
+        if x.get('status') in ('PROPOSED', 'PLANNED') and x.get('result') not in (None, '', 'NOT_RUN', 'PENDING'):
+            E.append(f'experiment {x.get("id", "?")}: a PROPOSED experiment cannot have a result')
 
     # Repair loop.
     for r in plan.get('repairs', []):
@@ -369,6 +380,10 @@ def validate(plan, evidence_ids=None):
         if r.get('criterion') not in CRITERIA:
             E.append(f'repair {rid}: criterion must be an evaluation criterion')
         v = r.get('verification', {})
+        if r.get('status') == 'VERIFIED' and v.get('basis_type') == 'AUTOMATED_CHECK' and not text(v.get('tool'), 3):
+            E.append(f'repair {rid}: VERIFIED by AUTOMATED_CHECK must name verification.tool, and the tool must actually cover the weakness')
+        if r.get('status') == 'VERIFIED' and v.get('basis_type') in OBSERVED_BASIS and not all(x in artifacts for x in v.get('evidence_refs', []) or ['?']):
+            E.append(f'repair {rid}: VERIFIED by {v.get("basis_type")} needs artifact evidence_refs')
         if r.get('status') == 'VERIFIED' and v.get('basis_type') not in ('AUTOMATED_CHECK', 'BROWSER_OBSERVED', 'USER_TESTED', 'MEASURED_CONVERSION'):
             E.append(f'repair {rid}: VERIFIED needs an automated, browser, user or measured verification (heuristic re-review is REVIEWED)')
         if r.get('status') in ('REVIEWED', 'VERIFIED') and not text(v.get('result'), 10):
@@ -389,7 +404,7 @@ def validate(plan, evidence_ids=None):
 def _ref_ok(ref, evidence_ids, proof_ids):
     if not isinstance(ref, str):
         return False
-    return ref == 'ARTISTIC_JUDGMENT' or ref in evidence_ids or ref in proof_ids or ref.startswith(('BRAND_EVIDENCE:', 'USER_BRIEF:', 'PROJECT:'))
+    return ref == 'ARTISTIC_JUDGMENT' or ref in RULE_IDS or ref in evidence_ids or ref in proof_ids or ref.startswith(('BRAND_EVIDENCE:', 'USER_BRIEF:', 'PROJECT:'))
 
 
 def init(brief, kind, tags=None, mode='standard'):

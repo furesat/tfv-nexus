@@ -340,5 +340,60 @@ class EvalsAndPackaging(unittest.TestCase):
         self.assertEqual(0, r.returncode, r.stdout + r.stderr)
 
 
+class FixesFromModelRuns(unittest.TestCase):
+    """Regressions for defects reported by the 2026-11-19 Claude evaluation runs."""
+    def setUp(self):
+        self.p = json.loads(FIXTURE.read_text(encoding='utf-8'))
+
+    def test_bulk_ack_does_not_cover_contraindicated_universal_rule(self):
+        x = copy.deepcopy(self.p); x['purpose']['context_tags'].append('experimental-cultural')
+        x['evidence']['rule_ledger'] += [{'rule_id': 'R-08', 'status': 'ADAPTED', 'note': 'Expression leads; plain info desk stays one tap away.'},
+                                         {'rule_id': 'R-02', 'status': 'ADAPTED', 'note': 'Booking via sticky desk link instead of hero bar.'}]
+        x['evidence']['rule_ledger'] = [e for e in x['evidence']['rule_ledger'] if not (e['rule_id'] in ('R-08', 'R-02') and e['status'] == 'APPLIED')]
+        e = errors_of(x)
+        self.assertIn('rule ledger missing R-10', e)
+        self.assertNotIn('R-08', e)
+
+    def test_contraindicated_adapted_needs_real_note(self):
+        x = copy.deepcopy(self.p); x['purpose']['context_tags'].append('experimental-cultural')
+        for e in x['evidence']['rule_ledger']:
+            if e['rule_id'] == 'R-08':
+                e['status'], e['note'] = 'ADAPTED', 'adapted ok'
+        self.assertIn('ADAPTED needs a note', errors_of(x))
+
+    def test_rule_ids_accepted_as_evidence_refs(self):
+        x = copy.deepcopy(self.p); x['decisions'][1]['basis'] = [{'type': 'EVIDENCE', 'ref': 'R-10'}]
+        self.assertEqual([], validate(x)[0])
+
+    def test_automated_check_names_tool(self):
+        x = copy.deepcopy(self.p); x['evaluation'][2] = {'criterion': 'distinctiveness', 'judgment': 'ADEQUATE', 'basis_type': 'AUTOMATED_CHECK', 'evidence_refs': [], 'notes': 'Formula similarity zero for all routes'}
+        self.assertIn('must name the tool', errors_of(x))
+        x['evaluation'][2]['tool'] = 'scripts/anti_generic.py'
+        self.assertNotIn('must name the tool', errors_of(x))
+
+    def test_verified_by_automated_check_needs_tool(self):
+        x = copy.deepcopy(self.p); x['repairs'][0]['status'] = 'VERIFIED'; x['repairs'][0]['verification'] = {'basis_type': 'AUTOMATED_CHECK', 'result': 'Budget computed and passes'}
+        self.assertIn('verification.tool', errors_of(x))
+
+    def test_proposed_experiment(self):
+        x = copy.deepcopy(self.p); x['experiments'] = [{'id': 'X1', 'status': 'PROPOSED', 'metric': 'direct share'}]
+        self.assertEqual([], validate(x)[0])
+        x['experiments'][0]['result'] = 'B wins'
+        self.assertIn('PROPOSED experiment cannot have a result', errors_of(x))
+
+    def test_tag_inference_fixes(self):
+        self.assertNotIn('experimental-cultural', infer_tags('Premium small-group cultural tours in Italy for customers aged 60 to 80'))
+        self.assertIn('older-adults', infer_tags('cultural tours for customers aged 60 to 80'))
+        self.assertNotIn('experimental-cultural', infer_tags('studio sells hand-thrown, glaze-experimental ceramics online'))
+        self.assertIn('multilingual', infer_tags('Website in German and English'))
+        self.assertIn('booking', infer_tags('free registration for listening sessions'))
+
+    def test_event_formula_vocabulary(self):
+        self.assertGreaterEqual(anti_generic.formula_similarity(['photo-hero', 'line-up-grid', 'testimonials', 'faq', 'newsletter-signup']), 0.6)
+
+    def test_read_first_starts_with_pipeline(self):
+        self.assertEqual('references/intelligence/DESIGN_PIPELINE.md', route('hotel website')['read_first'][0])
+
+
 if __name__ == '__main__':
     unittest.main()

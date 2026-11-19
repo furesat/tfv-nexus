@@ -5,11 +5,13 @@ Apply this contract on every invocation, for every business and platform. A beau
 ## 1. Establish the job before visual choices
 Record task kind (`new-site`, `redesign`, `repair`, `audit`, `typography`, `color`, `interaction`), platform, actual languages, business facts, user job, desired feeling, truthful proof, critical action and capabilities available. Label facts as user-given, observed, inferred, concept-only or unknown. Never turn a fictional scene into property proof.
 
-Run `scripts/run_studio.py route --task 'brief' --kind new-site --target static`. Read only its three `read_first` files initially; open role references as decisions require them. Full new sites and broad audits activate all eleven roles. Narrow repairs preserve identity and activate only relevant roles; explicit requested roles are additive. Gasthaus, Weingut and Weinstube are hospitality context, not just the word hotel.
+Run `scripts/run_studio.py route --task 'brief' --kind new-site --target static`. Read only its three `read_first` files initially; open role references as decisions require them. Full new sites and broad audits activate all eleven manifest handoff roles (the route's `team` list), which own implementation evidence. The fourteen specialist perspectives of the 2.2 design plan (the route's `specialists` list) map onto them (references/intelligence/SPECIALIST_ORCHESTRATION.md): plan with the fourteen, record build handoffs with the eleven. Narrow repairs preserve identity and activate only relevant roles; explicit requested roles are additive. Gasthaus, Weingut and Weinstube are hospitality context, not just the word hotel.
 
 Create a per-project manifest using `scripts/studio.py init`; use unique real run ID and author, actual source files, actual languages and target URL. Start with existing source or a clearly named concept artifact. Never overwrite another project's manifest. The global Skill is not the project manifest.
 
 ## 2. Establish feeling, proof and three structures for new sites
+At PLAN stage (design-plan.json) the purpose brief, directions, critique, selection and traced decisions are required. Scenes, grayscale storyboards, the twelve-font and three-colour handoffs and `considered_27` may be drafted in the plan's optional `scenes`, `typography` and `color` keys, and become required in the manifest at build handoff.
+
 Before colors/fonts, specify the emotional transformation as a hypothesis and at least five scenes: visitor question, desired feeling, tangible proof, leading medium, useful action and headline mode. Compare three genuinely different full-page reading paths and grayscale storyboards. Include one single-family option and one non-text-led hero. Record two concrete reasons for rejecting alternatives. Do not invent three alternatives after implementation and call them earlier work.
 
 Use Image Art Direction, typography diversity, palette intelligence and narrative references progressively. Preserve all 77 source notes, 104-font seed, 9,216 palette candidates and Cloud methods, but query rather than read every catalog. Consult at most six relevant source notes per question; expand only to answer a specific unresolved decision. `considered_27` is an applicability ledger for new-site/redesign, not a requirement to read all 27 articles. It is not required for a small repair or audit.
@@ -20,7 +22,7 @@ Each active specialist records recommendation, reason, tradeoff, actual evidence
 Map meaningful decisions to actual HTML/CSS/JS anchors or native block paths: typography composition, image crop, CTA position, scene sequence, contrast tokens, focus behavior. Preserve reusable tokens and components without reusing the same composition for every brand.
 
 Full-site handoffs must include:
-- Typography: twelve candidate families across four construction classes, three different role systems, chosen weights, licensing/DE/TR specimens or honest NOT_RUN.
+- Typography: twelve candidate families across four construction classes, three different role systems, chosen weights, licensing and glyph specimens in the project's actual locales (for example DE/TR, DE/IT or NL/EN), or honest NOT_RUN.
 - Color: three different color architectures, chosen evidence anchor and semantic tokens; actual foreground/background tests, not a color-emotion guarantee.
 - Images: per-scene role, subject/light/framing, desktop/mobile focal point, rights state and actual loading check.
 - Originality: compare reading path, geometry, scale, headline roles, media rhythm and card use against current portfolio evidence; use Design Memory protocol.
