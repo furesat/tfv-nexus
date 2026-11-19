@@ -45,7 +45,7 @@ def audit_sources(root):
         relative = path.relative_to(root).as_posix() if root.is_dir() else path.name
         digest.update(relative.encode("utf8") + b"\0" + sha(path).encode("ascii") + b"\n")
         if path.suffix.lower() in WEB_TEXT_EXT:
-            for problem in icon_policy_findings(path.read_text(encoding="utf8")):
+            for problem in icon_policy_findings(path.read_text(encoding="utf8"), html_source=path.suffix.lower() in (".html", ".htm")):
                 violations.append(relative + ": " + problem)
     return digest.hexdigest(), violations, len(picked)
 
