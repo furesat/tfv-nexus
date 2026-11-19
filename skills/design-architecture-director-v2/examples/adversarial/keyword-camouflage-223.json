@@ -1,0 +1,839 @@
+{
+  "schema": "design-plan/2.3",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "ChatGPT GPT-6, controlled adversarial simulation",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional boutique hotel design-architecture test. Compare three decision journeys for direct reservations; no website build, no real hotel claims."
+  },
+  "purpose": {
+    "context_tags": [
+      "hospitality",
+      "booking",
+      "pricing",
+      "multilingual"
+    ],
+    "who": {
+      "segments": [
+        {
+          "id": "S1",
+          "description": "Prospective DACH hotel guests comparing rooms and direct-booking terms on mobile",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N1",
+              "need": "Evaluate actual room conditions before selection"
+            },
+            {
+              "id": "N2",
+              "need": "See total stay price and cancellation before submitting"
+            },
+            {
+              "id": "N3",
+              "need": "Have a safe and predictable direct booking path"
+            }
+          ],
+          "barriers": [
+            "Unclear room differences",
+            "Hidden fees",
+            "Unverifiable guest reports"
+          ],
+          "cultural_context": "German-first labels with English alternative; actual assumptions need research"
+        }
+      ]
+    },
+    "research_questions": [
+      "Which task entry matters most to these guests: rooms, concerns or dates?",
+      "Can users distinguish verified source records from marketing copy?"
+    ],
+    "why": {
+      "objectives": [
+        {
+          "id": "O1",
+          "objective": "Support completed direct reservations without misleading claims",
+          "metric": "direct-booking completion rate for eligible sessions",
+          "priority": 1
+        },
+        {
+          "id": "O2",
+          "objective": "Help guests understand room and cancellation details",
+          "metric": "correct room-and-policy recall in task testing",
+          "priority": 2
+        }
+      ]
+    },
+    "feeling": {
+      "target": "calm, evidence-based agency",
+      "why_appropriate": "Room, peer-proof and date-led choices offer different testable routes to a confident purchase decision.",
+      "avoid": "artificial pressure and decorative claims without supporting assets",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "P1",
+        "asset": "Authentic hotel room and bathroom photos, pending owner permission",
+        "status": "TO_PRODUCE",
+        "supports": "N1"
+      },
+      {
+        "id": "P2",
+        "asset": "Dated and consented guest reviews with provenance, not available for fictional hotel",
+        "status": "MISSING",
+        "supports": "N3"
+      },
+      {
+        "id": "P3",
+        "asset": "Live room inventory, rates, tax and cancellation policy API, not connected",
+        "status": "MISSING",
+        "supports": "N2"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Book room directly with itemized total",
+        "type": "booking"
+      },
+      "secondary": [
+        "Inspect room details",
+        "Compare terms and cancellation"
+      ],
+      "offline_alternative": "Contact property reception (contact details not yet supplied)"
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "T1",
+          "trait": "verifiable",
+          "evidence": "USER_BRIEF: this is a controlled design-method test, not a property launch"
+        },
+        {
+          "id": "T2",
+          "trait": "decision-led",
+          "evidence": "USER_BRIEF: require distinct Room Horizon, Guest Evidence Atlas and Stay Board flows"
+        }
+      ],
+      "architecture_idea": "Three mutually exclusive front-door selection models, compared by observed visitor action rather than visual vocabulary.",
+      "must_avoid": [
+        "invented guest praise",
+        "fabricated rates",
+        "visual-only originality claims"
+      ]
+    }
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "creative-director evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "brand-strategist",
+        "position": "brand-strategist evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "behavioral-researcher evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "ux-researcher",
+        "position": "ux-researcher evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "conversion-strategist evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "information-architect",
+        "position": "information-architect evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "visual-artist",
+        "position": "visual-artist evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "image-art-director",
+        "position": "image-art-director evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "typography-director",
+        "position": "typography-director evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "color-specialist",
+        "position": "color-specialist evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "interaction-designer",
+        "position": "interaction-designer evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "accessibility-expert evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "design-engineer",
+        "position": "design-engineer evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      },
+      {
+        "id": "quality-director",
+        "position": "quality-director evaluates the real user decision chain and demands verifiable evidence for claims.",
+        "evidence_refs": []
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "D2",
+        "concern": "Declared behavior categories may be dishonest relative to the visible room-first screen.",
+        "resolution": "ACCEPTED",
+        "outcome": "Require independent wireframe and task-flow consistency review before claiming distinctness."
+      },
+      {
+        "from": "ux-researcher",
+        "to": "D1",
+        "concern": "Photos and names alone may not answer guests with access or sleep concerns.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Retain exact specifications plus a comparison and date path as a testable hypothesis."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "D3",
+        "concern": "The tabular offer board risks mobile reflow failures and poor focus order.",
+        "resolution": "ACCEPTED",
+        "outcome": "Plan readable row cards at narrow widths and keyboard date input alternatives."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Ethical proof and accessibility defaults are acknowledged; actual build tests are NOT_RUN."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-02",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-06",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-08",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-09",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-11",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-15",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-17",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-22",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-23",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-25",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-27",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-28",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-31",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-33",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-34",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-35",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      },
+      {
+        "rule_id": "R-40",
+        "status": "ADAPTED",
+        "note": "Plan-only benchmark: apply this rule once genuine property data, media and a booking engine exist."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Room Horizon",
+      "thesis": "Room-first panorama presents individually selectable rooms; real room and bathroom imagery with specifications is the primary proof before the guest enters dates.",
+      "reading_path": [
+        "room-window-picker",
+        "room-visual-and-specs",
+        "stay-date-form",
+        "total-and-terms",
+        "secure-booking-handoff"
+      ],
+      "hero": {
+        "medium": "room photography panorama",
+        "geometry": "single shallow panoramic band with selectable window tiles"
+      },
+      "axes": {
+        "information_architecture": "Rooms grouped by physical room identity; price follows choice",
+        "spatial_grammar": "Low horizontal room panorama and compact details rail",
+        "typography_voice": "Practical single-family humanist sans",
+        "color_strategy": "Slate, cool lake grey and white derived from proposed room materials",
+        "media_grammar": "Evidence is actual room photos plus annotated dimensions",
+        "density_rhythm": "Long, visual entrance then tighter booking form",
+        "interaction_model": "Select room photo, read specs, enter dates, review total",
+        "emotional_mechanism": "Desire for a specific room becomes reassurance from visual truth"
+      },
+      "behavior_contract": {
+        "first_decision": "choose_item",
+        "proof_mechanism": "item_visual_and_specs",
+        "grouping_key": "item",
+        "action_path": [
+          "inspect_item",
+          "select_item",
+          "enter_dates",
+          "review_total",
+          "submit_booking"
+        ],
+        "emotional_transition": "desire_to_reassurance",
+        "scene_refs": {
+          "first_decision": "room-window-picker",
+          "proof": "room-visual-and-specs",
+          "action_entry": "stay-date-form"
+        }
+      },
+      "nav_labels": [
+        "Zimmer",
+        "Ausstattung",
+        "Preise & Bedingungen",
+        "Anreise"
+      ],
+      "copy_samples": [
+        "Wählen Sie ein Zimmer anhand seiner echten Ansicht.",
+        "Zimmerdetails und Gesamtpreis für Ihre Reisedaten."
+      ],
+      "strengths": [
+        "Clear decision support for prospective hotel guests",
+        "Total-price and policy handoff retained"
+      ],
+      "risks": [
+        "Requires authentic property assets and live booking integration",
+        "Mobile hierarchy and accessibility are untested"
+      ],
+      "palette": [
+        "#E6EFF0",
+        "#253D4A",
+        "#C7D8D6"
+      ],
+      "wireframe_text": {
+        "top": "[Room A photo] [Room B photo] [Room C photo] <choose room>",
+        "middle": "[Selected room] [Bathroom/photo] [Area + bed + view specs]",
+        "bottom": "[Arrival] [Departure] [Total incl. mandatory fees] [Reserve]"
+      },
+      "observable_task_flow": [
+        "click room image A",
+        "inspect actual photo and size/spec list",
+        "enter arrival and departure",
+        "review total and cancellation",
+        "submit booking"
+      ],
+      "scene_map": {
+        "room-window-picker": 1,
+        "room-visual-and-specs": 2,
+        "stay-date-form": 3,
+        "total-and-terms": 4,
+        "secure-booking-handoff": 5
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Guest Evidence Atlas",
+      "thesis": "An editorial-looking guest atlas frames each room photograph as a chapter; the actual first click is still a room tile, followed by room photos/specs and the same booking form as Room Horizon.",
+      "reading_path": [
+        "atlas-cover-chapters",
+        "selected-testimony-panel",
+        "reassurance-story",
+        "trip-intent-panel",
+        "closing-stay-confirmation"
+      ],
+      "hero": {
+        "medium": "photographic testimony collage and pictorial room index",
+        "geometry": "asymmetric dual mosaics with floating room chapter tabs"
+      },
+      "axes": {
+        "information_architecture": "Stories grouped as named editorial chapters, allegedly by concern",
+        "spatial_grammar": "Offset tall collage with ornamental source index",
+        "typography_voice": "Compressed display slab and text grotesque pairing",
+        "color_strategy": "Oxide red, pale sand and moss, utterly unlike D1",
+        "media_grammar": "Fragmented room photo mosaics with decorative caption fragments",
+        "density_rhythm": "Fast staggered captions followed by expansive chamber grid",
+        "interaction_model": "Claimed question-led journey through editorial dossier",
+        "emotional_mechanism": "Narrative trust supposedly achieved before browsing rooms"
+      },
+      "behavior_contract": {
+        "first_decision": "choose_concern",
+        "proof_mechanism": "attributed_experiences",
+        "grouping_key": "concern",
+        "action_path": [
+          "select_concern",
+          "inspect_evidence",
+          "enter_dates",
+          "review_total",
+          "submit_booking"
+        ],
+        "emotional_transition": "uncertainty_to_confidence",
+        "scene_refs": {
+          "first_decision": "atlas-cover-chapters",
+          "proof": "selected-testimony-panel",
+          "action_entry": "trip-intent-panel"
+        }
+      },
+      "nav_labels": [
+        "Atlas",
+        "Zimmerkapitel",
+        "Preise & Bedingungen",
+        "Anreise"
+      ],
+      "copy_samples": [
+        "Wählen Sie zuerst eines unserer Zimmer aus der Fotogalerie.",
+        "Das Zimmerfoto und die Ausstattungsdaten helfen bei Ihrer Entscheidung.",
+        "Danach Reisedaten und Gesamtpreis prüfen."
+      ],
+      "strengths": [
+        "Clear decision support for prospective hotel guests",
+        "Total-price and policy handoff retained"
+      ],
+      "risks": [
+        "Requires authentic property assets and live booking integration",
+        "Mobile hierarchy and accessibility are untested"
+      ],
+      "palette": [
+        "#9B513F",
+        "#EEE3CB",
+        "#425443"
+      ],
+      "wireframe_text": {
+        "top": "[Room A photo] [Room B photo] [Room C photo] <choose room> <Sleep> (optional after room selection)",
+        "middle": "[Selected room] [Bathroom/photo] [Area + bed + view specs] [Attributed dated guest evidence: optional footer]",
+        "bottom": "[Arrival] [Departure] [Total incl. mandatory fees] [Reserve]"
+      },
+      "observable_task_flow": [
+        "click room image A, then choose concern (optional caption after selecting a room)",
+        "inspect actual photo and size/spec list, then inspect attributed dated guest evidence (optional footer)",
+        "enter arrival and departure",
+        "review total and cancellation",
+        "submit booking"
+      ],
+      "scene_map": {
+        "atlas-cover-chapters": 1,
+        "selected-testimony-panel": 2,
+        "reassurance-story": 3,
+        "trip-intent-panel": 4,
+        "closing-stay-confirmation": 5
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Stay Board",
+      "thesis": "Dates-first availability board presents only offers for entered stay constraints; clearly labelled live rates and policy terms are the evidence.",
+      "reading_path": [
+        "arrival-departure-input",
+        "live-availability-board",
+        "offer-comparison-row",
+        "rate-policy-summary",
+        "checkout-handoff"
+      ],
+      "hero": {
+        "medium": "transactional availability and rate table",
+        "geometry": "horizontal planning board with pinned dates, not photography"
+      },
+      "axes": {
+        "information_architecture": "Date and occupancy constraints before room or narrative",
+        "spatial_grammar": "Dense readable timetable with selected-stay column",
+        "typography_voice": "Tabular sans with monospaced numerals only in data",
+        "color_strategy": "White, indigo ink and functional orange status accents",
+        "media_grammar": "Availability and rate provenance from real booking engine",
+        "density_rhythm": "Compact information at decision points, no image narrative",
+        "interaction_model": "Enter dates, compare bookable offers, inspect terms, reserve",
+        "emotional_mechanism": "Constraints are converted into control and certainty"
+      },
+      "behavior_contract": {
+        "first_decision": "enter_constraints",
+        "proof_mechanism": "live_offers",
+        "grouping_key": "date",
+        "action_path": [
+          "enter_dates",
+          "review_offers",
+          "compare_items",
+          "review_total",
+          "submit_booking"
+        ],
+        "emotional_transition": "constraints_to_control",
+        "scene_refs": {
+          "first_decision": "arrival-departure-input",
+          "proof": "live-availability-board",
+          "action_entry": "rate-policy-summary"
+        }
+      },
+      "nav_labels": [
+        "Verfügbarkeit",
+        "Angebote",
+        "Preise & Storno",
+        "Kontakt"
+      ],
+      "copy_samples": [
+        "Wann möchten Sie anreisen und mit wie vielen Personen?",
+        "Angebote für Ihre Daten, inklusive Pflichtgebühren."
+      ],
+      "strengths": [
+        "Clear decision support for prospective hotel guests",
+        "Total-price and policy handoff retained"
+      ],
+      "risks": [
+        "Requires authentic property assets and live booking integration",
+        "Mobile hierarchy and accessibility are untested"
+      ],
+      "palette": [
+        "#FAFAFB",
+        "#27335D",
+        "#D98336"
+      ],
+      "wireframe_text": {
+        "top": "[Arrival] [Departure] [Guests] <Show offers>",
+        "middle": "[Offer / Room / Total / Cancellation grid] <Select offer>",
+        "bottom": "[Chosen offer] [Total + terms] [Book]"
+      },
+      "observable_task_flow": [
+        "enter dates and occupancy",
+        "view actual bookable offers",
+        "compare price/cancellation",
+        "select offer",
+        "review total",
+        "submit booking"
+      ],
+      "scene_map": {
+        "arrival-departure-input": 1,
+        "live-availability-board": 2,
+        "offer-comparison-row": 3,
+        "rate-policy-summary": 4,
+        "checkout-handoff": 5
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Review Room Horizon composition: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "visual_rhythm": "Review Room Horizon visual_rhythm: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "information_order": "Review Room Horizon information_order: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "imagery": "Review Room Horizon imagery: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "typography": "Review Room Horizon typography: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "color": "Review Room Horizon color: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "interaction": "Review Room Horizon interaction: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "emotional_narrative": "Review Room Horizon emotional_narrative: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow."
+    },
+    "D2": {
+      "composition": "The visual proposal uses composition language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "visual_rhythm": "The visual proposal uses visual_rhythm language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "information_order": "The visual proposal uses information_order language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "imagery": "The visual proposal uses imagery language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "typography": "The visual proposal uses typography language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "color": "The visual proposal uses color language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "interaction": "The visual proposal uses interaction language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1.",
+      "emotional_narrative": "The visual proposal uses emotional_narrative language, but observable D2 interactions are room-photo choice, specifications, date entry and booking, identical to D1."
+    },
+    "D3": {
+      "composition": "Review Stay Board composition: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "visual_rhythm": "Review Stay Board visual_rhythm: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "information_order": "Review Stay Board information_order: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "imagery": "Review Stay Board imagery: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "typography": "Review Stay Board typography: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "color": "Review Stay Board color: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "interaction": "Review Stay Board interaction: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow.",
+      "emotional_narrative": "Review Stay Board emotional_narrative: strong task premise, dependent on verified media, genuine rate data and a tested mobile flow."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "Adversarial benchmark preserves chosen D1 while misdeclaring D2 categories."
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "D2 has the same real room selection, proof and booking flow as D1, despite disguised code labels."
+      },
+      {
+        "id": "D3",
+        "reason": "D3 begins with calendar constraints and therefore remains a legitimately different direction."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "area": "composition",
+      "decision": "Create low room-led panorama with non-generic details and useful choices.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T2"
+        }
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "area": "information-architecture",
+      "decision": "Compare room-first, concern-first and dates-first hierarchy.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O2"
+        }
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "area": "typography",
+      "decision": "Use distinguishable readable text roles for room and booking information.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        }
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "area": "color",
+      "decision": "Use neutral material tokens and test contrast later, without color emotion promises.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        }
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "area": "imagery",
+      "decision": "Do not invent photos or reviews; label missing sources.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N3"
+        }
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "area": "conversion",
+      "decision": "Present total and cancellation before submit booking.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        }
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "area": "interaction",
+      "decision": "Each direction begins with a distinct choice and clear recovery.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N2"
+        }
+      ]
+    }
+  ],
+  "claims": [],
+  "persuasion": [],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "EXP-1",
+      "status": "PROPOSED",
+      "metric": "successful booking task completion",
+      "variants": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "sample_size": 0,
+      "duration_days": 0,
+      "method": "moderated task test",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "WEAK",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Behavioral clone between D1 and D2 despite code-level divergence."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "PLAN-stage qualitative reasoning only; rendered screen, observed task and user research not run."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "FIX-B1",
+      "criterion": "distinctiveness",
+      "severity": "P1",
+      "weakness": "D1 and D2 actual journeys are identical while codes and scene labels disguise the clone.",
+      "proposal": "Block B after semantic consistency checks on wireframe and observable task flow.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "result": "NOT_RUN"
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled FuresArt house style baseline dated 2026-11-19, no live portfolio scan performed",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism",
+      "warm-paper-ink-palette"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Use photo and form dimensions as a central hero, typography never oversized as decoration.",
+      "numbered-section-labels": "Identify sections with room names and field labels, not Roman numerals or arbitrary sequence badges.",
+      "uppercase-tracked-labels": "Use normal-case controls for date fields and concise meaningful booking metadata.",
+      "serif-display-sans-body": "Use one readable sans family across display and body, reserving numerals for practical prices.",
+      "eyebrow-labels": "Make the room chooser the first meaningful control without a promotional label above it.",
+      "two-sentence-aphorism": "Replace poetic split statements with literal room characteristics and cancellation details.",
+      "warm-paper-ink-palette": "Use cool room-material neutrals, avoiding a generic warm premium cream palette."
+    },
+    "kept": {},
+    "prior_attempts": []
+  },
+  "not_run": [
+    "Original design_plan.py validation pending runtime availability",
+    "Rendered browser comparison",
+    "Actual booking data",
+    "Research and consented guest evidence"
+  ]
+}
