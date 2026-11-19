@@ -44,9 +44,7 @@ jobs:
           python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v${VERSION}-chatgpt.zip
           python3 scripts/package_studio.py --target claude --output ../../dist/design-architecture-director-studio-v${VERSION}-claude.zip
           (cd ../../dist && sha256sum *.zip | tee SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: design-architecture-director-studio-skill-packages
-          path: |
-            dist/*.zip
-            dist/SHA256SUMS
+      # ZIPs are validated above; downloadable distributions are published as
+      # GitHub Release assets by publish-design-director-plugin.yml on main.
+      # Do not upload Actions artifacts here: this repository's artifact quota
+      # otherwise marks otherwise-passing regression jobs as failed.
