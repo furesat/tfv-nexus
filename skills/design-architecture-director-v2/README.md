@@ -1,4 +1,4 @@
-# Design Architecture Director Studio 2.2.0
+# Design Architecture Director Studio 2.2.3
 
 A research-driven design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
 
@@ -20,8 +20,8 @@ Build both packages from the canonical source (deterministic, offline):
 ```sh
 cd skills/design-architecture-director-v2
 python3 scripts/check_package.py
-python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v2.2.0-chatgpt.zip
-python3 scripts/package_studio.py --target claude  --output ../../dist/design-architecture-director-studio-v2.2.0-claude.zip
+python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v2.2.3-chatgpt.zip
+python3 scripts/package_studio.py --target claude  --output ../../dist/design-architecture-director-studio-v2.2.3-claude.zip
 ```
 Both ZIPs contain one folder, `design-architecture-director-v2/`, with `SKILL.md` at its root (Agent Skills layout). The ChatGPT build adds `agents/openai.yaml` (display name and default prompt) and `chatgpt-project/`. The Claude build omits these OpenAI-only files. CI also publishes both ZIPs as workflow artifacts.
 
