@@ -108,6 +108,28 @@ jobs:
             assert json.loads(final.read('plugin.json'))['name'] == 'furesart-design-director-studio-221'
             assert len(final.namelist()) == len(entries) + 3
             print('VALID_ALTERNATIVE_PACKAGE', len(final.namelist()), 'files', alternative.stat().st_size, 'bytes')
+
+          # Fresh unique identity for the ChatGPT create-plugin flow (the 221 name
+          # is retained on accounts that installed the previous release).
+          manifest['name'] = 'furesart-design-director-studio-222'
+          manifest['extensions']['com.openai']['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.2'
+          codex['name'] = manifest['name']
+          codex['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.2'
+          new_identity = base / 'furesart-design-director-studio-222-v2.2.2.zip'
+          with zipfile.ZipFile(output) as original, zipfile.ZipFile(new_identity, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as rebuilt:
+            for member in original.namelist():
+              if member not in ('plugin.json', '.codex-plugin/plugin.json'):
+                rebuilt.writestr(member, original.read(member))
+            rebuilt.writestr('plugin.json', json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+            rebuilt.writestr('.codex-plugin/plugin.json', json.dumps(codex, indent=2, ensure_ascii=False) + '\n')
+          with zipfile.ZipFile(new_identity) as final:
+            assert final.testzip() is None
+            assert json.loads(final.read('plugin.json'))['name'] == 'furesart-design-director-studio-222'
+            assert json.loads(final.read('.codex-plugin/plugin.json'))['name'] == 'furesart-design-director-studio-222'
+            assert "SCHEMA = 'design-plan/2.3'" in final.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
+            assert 'FAIL_SEMANTIC_CLONE' in final.read('skills/design-architecture-director-v2/scripts/anti_generic.py').decode()
+            assert len(final.namelist()) == len(entries) + 3
+            print('VALID_UNIQUE_PLUGIN_PACKAGE', len(final.namelist()), 'files', new_identity.stat().st_size, 'bytes')
           PY
           cd dist
           sha256sum *.zip | tee SHA256SUMS
@@ -117,7 +139,7 @@ jobs:
         run: |
           TAG=design-director-studio-v2.2.2
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
+            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip dist/furesart-design-director-studio-222-v2.2.2.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
           else
-            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.2 (PR 107)'               --notes 'ChatGPT plugin 2.2.2 packages canonical Skill 2.2.0 at the PR 107 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
+            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip dist/furesart-design-director-studio-222-v2.2.2.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.2 (PR 107)'               --notes 'ChatGPT plugin 2.2.2 packages canonical Skill 2.2.0 at the PR 107 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
           fi
