@@ -323,16 +323,25 @@ def validate(plan, evidence_ids=None):
                     owner = set()
                 if owner:
                     W.append('owner-directed house traits (recorded, not counted as repetition): ' + ', '.join(sorted(owner)))
+                seen_breaks = {}
                 for t in house:
                     if t in owner:
                         continue
                     if not (text(breaks.get(t), 15) or text(kept.get(t), 15)):
                         E.append(f'design_memory: say how the chosen direction breaks house trait {t}, or why it is kept for this brand')
+                    if text(breaks.get(t), 15):
+                        rationale = re.sub(r'\\W+', ' ', breaks[t].casefold()).strip()
+                        if rationale in seen_breaks:
+                            E.append(f'design_memory.breaks: duplicate explanation for {seen_breaks[rationale]} and {t}; each trait needs a specific change')
+                        else:
+                            seen_breaks[rationale] = t
                 free = [t for t in house if t not in owner]
                 if free and len([t for t in free if text(kept.get(t), 15)]) > len(free) // 2:
                     E.append('design_memory: the chosen direction keeps most of the house style; break at least half of the house traits')
                 if not text(dm.get('basis'), 10):
                     E.append('design_memory.basis: scan command, folder/baseline and date')
+            if not dm.get('prior_attempts') and st != 'NOT_RUN':
+                W.append('design_memory.prior_attempts: no earlier same-brief designs compared; check the portfolio and document any predecessors before claiming originality')
             for pa in dm.get('prior_attempts', []):
                 if not (text(pa.get('design')) and text(pa.get('how_this_differs'), 30)):
                     E.append('design_memory.prior_attempts: each earlier attempt at this brief needs design and how_this_differs (concept, structure, type, colour)')
@@ -403,6 +412,10 @@ def validate(plan, evidence_ids=None):
             E.append(f'evaluation {c}: AUTOMATED_CHECK must name the tool (tool field or script name in notes)')
         if not text(e.get('notes'), 10) and e['basis_type'] != 'NOT_RUN':
             E.append(f'evaluation {c}: notes with concrete observations')
+    if kind in ('new-site', 'redesign') and big and stage == 'PLAN':
+        for criterion in ('business-alignment', 'distinctiveness', 'hierarchy-usability', 'evidence-honesty'):
+            if ev.get(criterion, {}).get('basis_type') == 'NOT_RUN':
+                E.append(f'evaluation {criterion}: PLAN stage needs critique, at least a labelled heuristic judgment; NOT_RUN is reserved for untestable outcomes')
     scores = _numeric_scores(plan.get('evaluation', [])) + _numeric_scores(plan.get('critique', {}))
     if scores:
         E.append('numeric scores are not allowed in evaluation/critique (no invented precision): ' + ', '.join(scores[:5]))
