@@ -57,14 +57,34 @@ class VireRegression(unittest.TestCase):
         self.assertNotIn("Fictional 32-room",p)
         self.assertIn("only the image",p.lower())
         self.assertEqual(self.call(VIRE,"observe","--project",self.proj)[0],2)
-    def test_keep_and_refine_do_not_force_reimagination(self):
-        for v in ("KEEP","REFINE"):
-            with self.subTest(verdict=v):
-                self.init();self.render();self.observe(v)
-                self.assertEqual(json.loads((self.v/"state.json").read_text())["verdict"],v)
-                self.assertEqual(self.call(VIS,"gate","--project",self.proj,"--phase","build")[0],2)
-                # A completed art-direction ledger remains required before coding.
-                return
+    def test_keep_no_forced_reimagination(self):
+        self.init();self.render();self.observe("KEEP")
+        self.assertEqual(json.loads((self.v/"state.json").read_text())["verdict"],"KEEP")
+        self.assertEqual(self.call(VIS,"gate","--project",self.proj,"--phase","build")[0],2)
+        # Detailed art-direction sign-off is still required before code.
+
+    def test_refine_protects_original_image(self):
+        self.init();original=self.render();self.observe("REFINE")
+        state=json.loads((self.v/"state.json").read_text())
+        self.assertEqual(state["verdict"],"REFINE")
+        manifest=json.loads((self.proj/"visual-first/visual-first.json").read_text())
+        self.assertEqual(manifest["reference"],str(original.resolve()))
+        self.assertEqual(self.call(VIS,"gate","--project",self.proj,"--phase","build")[0],2)
+
+    def test_controlled_a_b_same_plan_different_workflow(self):
+        a=self.p/"baseline";b=self.p/"vire";a.mkdir();b.mkdir()
+        rc,baseline=self.call(VIS,"init","--plan",self.plan,"--project",a,"--vire","off")
+        self.assertEqual(rc,0,baseline)
+        rc,vire_result=self.call(VIS,"init","--plan",self.plan,"--project",b,"--vire","on")
+        self.assertEqual(rc,0,vire_result)
+        one=json.loads((a/"visual-first/visual-first.json").read_text())
+        two=json.loads((b/"visual-first/visual-first.json").read_text())
+        self.assertEqual(one["plan_sha256"],two["plan_sha256"])
+        self.assertEqual(one["direction"],two["direction"])
+        self.assertFalse(one["vire_enabled"]);self.assertTrue(two["vire_enabled"])
+        self.assertEqual(one["stage"],"AWAITING_ART_DIRECTION")
+        self.assertEqual(two["stage"],"FIRST_INTUITION")
+        # These are process differences, NOT genuine visual A/B observations.
     def test_reimagine_is_evidence_gated(self):
         self.init();self.render();self.observe("REIMAGINE")
         self.assertEqual(self.call(VIS,"gate","--project",self.proj,"--phase","build")[0],2)
