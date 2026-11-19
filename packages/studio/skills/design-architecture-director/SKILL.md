@@ -10,10 +10,10 @@ version: 2.2.0
 Always on. If the task makes no design decision, submit `{"skill":"tfv-design-architecture-director@2.2.0","status":"NOT_APPLICABLE","reason":"..."}`. The server refuses it when the task selected this skill. Otherwise, before any block, font or colour:
 1. Purpose: WHO, WHY (metric), FEELING (HYPOTHESIS), PROOF (asset status), ACTION, EXPRESSION (evidenced traits and an architecture idea).
 2. `get-skill part=rules`: set `context_tags` and decide every context or contraindicated rule in `rule_ledger`. Hard rules cannot be overridden.
-3. `get-skill part=house-style`: in `design_memory`, break each portfolio house trait or give the brand reason to keep it (at most half). Owner-specified style goes in `owner_directed` (`USER_GIVEN:`).
+3. `get-skill part=house-style`: in `design_memory`, break each portfolio house trait or give the brand reason to keep it (at most half). Owner-specified style goes in `owner_directed` (`USER_GIVEN:`). Repeated copy-pasted rationale across traits is rejected. An empty `prior_attempts` list warns; compare any available earlier versions of the same brief rather than inventing history.
 4. Three directions with critique, at least three challenges including the quality-director, and decisions traced to objective, need, trait or evidence.
 5. No INVENTED claims, urgency only from LIVE_DATA, no dark patterns.
-6. Eight criteria labelled AUTOMATED_CHECK (with tool), HEURISTIC_JUDGMENT or NOT_RUN; no scores; every WEAK criterion gets a repair.
+6. Eight criteria labelled AUTOMATED_CHECK (with tool), HEURISTIC_JUDGMENT or NOT_RUN; no scores; every WEAK criterion gets a repair. At PLAN stage, business alignment, distinctiveness, hierarchy and evidence honesty require a documented review; browser/user/visual outcomes remain NOT_RUN unless actually tested.
 
 ## Design intelligence references
 Protocols: `get-skill part=protocols`. Evidence register: `part=evidence`. Canonical source: `skills/design-architecture-director-v2`; a synced copy is in `references/intelligence/`. The portfolio house style repeats giant display type, numbered and eyebrow labels, tracked caps, serif with sans, aphorism headlines and cream paper with a warm accent. After the build, Visual QA and editability verify the rendered pages; the portable `house_style.py check` can run on exported HTML, otherwise mark it NOT_RUN.
