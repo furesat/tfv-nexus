@@ -11,7 +11,7 @@ Always on. If the task makes no design decision, submit `{"skill":"tfv-design-ar
 1. Purpose: WHO, WHY (metric), FEELING (HYPOTHESIS), PROOF (asset status), ACTION, EXPRESSION (evidenced traits and an architecture idea).
 2. `get-skill part=rules`: set `context_tags` and decide every context or contraindicated rule in `rule_ledger`. Hard rules cannot be overridden.
 3. `get-skill part=house-style`: in `design_memory`, break each portfolio house trait or give the brand reason to keep it (at most half). Owner-specified style goes in `owner_directed` (`USER_GIVEN:`). Repeated copy-pasted rationale across traits is rejected. An empty `prior_attempts` list warns; compare any available earlier versions of the same brief rather than inventing history.
-4. Three directions with critique, at least three challenges including the quality-director, and decisions traced to objective, need, trait or evidence.
+4. Three directions with critique, at least three challenges including the quality-director, and decisions traced to objective, need, trait or evidence. When two directions share a photo-led opening, explicitly compare the first visitor decision, evidence mechanism, booking entry, IA and emotion; textual differences alone are not evidence of original behavior. Record the overlap as REVIEW until wireframes are inspected.
 5. No INVENTED claims, urgency only from LIVE_DATA, no dark patterns.
 6. Eight criteria labelled AUTOMATED_CHECK (with tool), HEURISTIC_JUDGMENT or NOT_RUN; no scores; every WEAK criterion gets a repair. At PLAN stage, business alignment, distinctiveness, hierarchy and evidence honesty require a documented review; browser/user/visual outcomes remain NOT_RUN unless actually tested.
 
