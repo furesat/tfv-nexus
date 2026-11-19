@@ -61,7 +61,7 @@ def main():
     assert body_lines < 500, 'SKILL.md body should stay under 500 lines'
 
     # Version consistency across canonical files.
-    assert f'# Design Architecture Director Studio · {version}' in text
+    assert f'# STAR · {version}' in text
     assert (R / 'VERSION.md').read_text().splitlines()[0].strip() == version, 'VERSION.md mismatch'
     assert version in (R / 'README.md').read_text().splitlines()[0], 'README title must carry the version'
     assert f'## {version}' in (R / 'CHANGELOG.md').read_text(), 'CHANGELOG needs an entry for this version'
