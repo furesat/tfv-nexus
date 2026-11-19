@@ -869,18 +869,30 @@ final class Skill_Runs {
 				$owner      = array_values( array_intersect( (array) $memory['owner_directed']['traits'], $traits ) );
 				$warnings[] = 'Owner-directed house traits (recorded, not counted as repetition): ' . implode( ', ', $owner ) . '.';
 			}
-			$free = array_values( array_diff( $traits, $owner ) );
-			$kept = 0;
+			$free        = array_values( array_diff( $traits, $owner ) );
+			$kept        = 0;
+			$breaks_seen = array();
 			foreach ( $free as $trait ) {
 				$broken = ! empty( $memory['breaks'][ $trait ] );
 				$keep   = ! empty( $memory['kept'][ $trait ] );
 				if ( ! $broken && ! $keep ) {
 					$errors[] = '$.design_memory: say how the chosen direction breaks house trait ' . $trait . ', or why this brand keeps it.';
 				}
+				if ( $broken ) {
+					$explanation = trim( preg_replace( '/\\s+/u', ' ', strtolower( (string) $memory['breaks'][ $trait ] ) ) );
+					if ( isset( $breaks_seen[ $explanation ] ) ) {
+						$errors[] = '$.design_memory.breaks: duplicate explanation for ' . $breaks_seen[ $explanation ] . ' and ' . $trait . '; each trait needs a specific change.';
+					} else {
+						$breaks_seen[ $explanation ] = $trait;
+					}
+				}
 				$kept += ( $keep && ! $broken ) ? 1 : 0;
 			}
 			if ( $free && $kept > intdiv( count( $free ), 2 ) ) {
 				$errors[] = '$.design_memory: the chosen direction keeps most of the portfolio house style (' . $kept . ' of ' . count( $free ) . ' traits); break at least half.';
+			}
+			if ( empty( $memory['prior_attempts'] ) ) {
+				$warnings[] = 'design_memory.prior_attempts: no earlier same-brief designs compared; check the portfolio and document any predecessors before claiming originality.';
 			}
 			$facts['house_traits_kept'] = $kept . '/' . count( $free );
 		}
@@ -962,6 +974,14 @@ final class Skill_Runs {
 			}
 			if ( 'WEAK' === $item['judgment'] && ! in_array( $item['criterion'], $repaired, true ) ) {
 				$errors[] = '$.evaluation[' . $i . ']: WEAK ' . $item['criterion'] . ' needs a repair entry.';
+			}
+		}
+		// A proposal can critique its structure and claims without pretending to have browser data.
+		foreach ( array( 'business-alignment', 'distinctiveness', 'hierarchy-usability', 'evidence-honesty' ) as $criterion ) {
+			foreach ( isset( $data['evaluation'] ) ? $data['evaluation'] : array() as $item ) {
+				if ( $criterion === $item['criterion'] && 'NOT_RUN' === $item['basis_type'] ) {
+					$errors[] = '$.evaluation: ' . $criterion . ' PLAN stage needs critique, at least a labelled heuristic judgment; NOT_RUN is reserved for untestable outcomes.';
+				}
 			}
 		}
 		foreach ( isset( $data['repairs'] ) ? $data['repairs'] : array() as $i => $repair ) {

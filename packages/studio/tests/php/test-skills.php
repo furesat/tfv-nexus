@@ -200,6 +200,8 @@ $di_cases = array(
 	'hard rule and cannot be overridden'     => function ( &$x ) { foreach ( $x['rule_ledger']['entries'] as &$e ) { if ( 'R-01' === $e['rule_id'] ) { $e['status'] = 'OVERRIDDEN'; $e['override_reason'] = 'owner prefers prices later'; } } },
 	'keeps most of the portfolio house style' => function ( &$x ) { foreach ( array_slice( array_keys( $x['design_memory']['breaks'] ), 0, 4 ) as $t ) { $x['design_memory']['kept'][ $t ] = 'Brand wants exactly this look.'; unset( $x['design_memory']['breaks'][ $t ] ); } },
 	'breaks house trait'                     => function ( &$x ) { unset( $x['design_memory']['breaks']['eyebrow-labels'] ); },
+	'duplicate explanation'                  => function ( &$x ) { $x['design_memory']['breaks']['eyebrow-labels'] = $x['design_memory']['breaks']['numbered-section-labels']; },
+	'PLAN stage needs critique'             => function ( &$x ) { foreach ( $x['evaluation'] as &$e ) { $e['judgment'] = 'NOT_ASSESSED'; $e['basis_type'] = 'NOT_RUN'; $e['evidence_refs'] = array(); $e['notes'] = ''; } unset( $e ); },
 	'unknown objective reference'            => function ( &$x ) { $x['decisions'][5]['basis'] = array( array( 'type' => 'OBJECTIVE', 'ref' => 'O9' ) ); },
 	'cannot rest on artistic judgement'      => function ( &$x ) { $x['decisions'][5]['basis'] = array( array( 'type' => 'ARTISTIC_JUDGMENT', 'rationale' => 'It simply looks better this way to me.' ) ); },
 	'needs named reviewers'                  => function ( &$x ) { $x['provenance']['independent_review'] = true; },
