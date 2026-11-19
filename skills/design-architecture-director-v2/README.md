@@ -1,4 +1,4 @@
-# Design Architecture Director Studio 2.3.3
+# Design Architecture Director Studio 2.3.4
 
 A research-driven design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
 
@@ -62,3 +62,7 @@ Visual Intuition & Reflection Engine inserts a distinct evaluation stage between
 ## 2.3.3: do not narrate the design on the page
 
 Internal QA labels and generated-art claims are not visitor content. The user-facing site should communicate through its actual typography, imagery, space and genuine task. The existing icon lint now detects a small set of harmful creator-note leaks in visible HTML, including localized label attributes; genuine evocative copy remains allowed. Avoid decorative slash-separated labels unless artistically intentional. The exact three-word motif is not universally prohibited. See SKILL.md and VIRE_PROTOCOL.md.
+
+## 2.3.4: Open Possibility
+
+Explore an open possibility field before curating the established three-or-more formal comparison directions. No upper bound on creative routes, no mandatory 5-field intuitive form and no forced two-attempt cap on genuinely evidence-driven reimagination. One vivid free-form `vision` is sufficient to start the visual materialization gate. Optional `possibilities` can hold any number of *actually considered* alternatives, but only the chosen idea appears in the image-generation prompt. The VIRE image-first, blind review, KEEP/REFINE/REIMAGINE and Visual-First screenshot QA stay intact, along with all research, anti-generic, behavioral, ethics and icon validators. [Philosophy](references/studio/OPEN_POSSIBILITY.md).
