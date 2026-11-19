@@ -78,7 +78,7 @@ def intuition(project):
     # Backward compatible: pre-2.3.4 five-field intuitions remain valid, but
     # new artists can begin with a single vivid free-form image of a possibility.
     free_vision = value.get("vision", "")
-    if free_vision is not None and not isinstance(free_vision, str):
+    if not isinstance(free_vision, str):
         raise ValueError("FIRST_INTUITION_INVALID_VISION")
     detailed = [value.get(k, "") for k in INTUITION_FIELDS]
     if any(not isinstance(v, str) for v in detailed):
