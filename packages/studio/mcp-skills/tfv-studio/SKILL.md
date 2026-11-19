@@ -14,7 +14,7 @@ This site is built by AI agents and then handed to a customer who edits it in th
 ## Order of work
 
 1. `wp_ability_tfv_studio_get_status` – versions, active modules, which abilities are open. If a tool you need is missing, tell the user which profile to choose under TFV Studio → MCP & Guard; do not work around it.
-2. `wp_ability_tfv_studio_select_skills` with the task in the user's words – it returns the skills to follow and their order. Follow them and hand in each result with `wp_ability_tfv_studio_submit_skill_handoff`.
+2. `wp_ability_tfv_studio_select_skills` with the task in the user's words – it returns the skills to follow and their order. Follow them and hand in each result with `wp_ability_tfv_studio_submit_skill_handoff`. `design-architecture-director` (Design Intelligence 2.2) is always on: before any visual choice it needs purpose, evidence rules, the portfolio house-style check and three distinct directions; for a task without design decisions hand it in as `NOT_APPLICABLE` with a reason.
 3. `wp_ability_tfv_studio_get_site_context` – blocks, patterns, collections, active design and content rules of this site.
 4. Build and edit:
    - Pages and sections: the `wp_ability_tfv_studio_*` tools (create-page, insert-section, update-block, design tokens, presets, theme parts).

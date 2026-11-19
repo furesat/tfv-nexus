@@ -87,12 +87,17 @@ final class Skills {
 	 * @return array { always_on: string[], disabled: string[] }
 	 */
 	public static function settings() {
-		$stored = get_site_option( self::OPTION, array() );
-		$stored = is_array( $stored ) ? $stored : array();
-		$ids    = array_keys( self::registry()['skills'] );
+		$stored   = get_site_option( self::OPTION, array() );
+		$stored   = is_array( $stored ) ? $stored : array();
+		$ids      = array_keys( self::registry()['skills'] );
+		$disabled = array_values( array_intersect( isset( $stored['disabled'] ) ? (array) $stored['disabled'] : array(), $ids ) );
+		$always   = array_intersect( isset( $stored['always_on'] ) ? (array) $stored['always_on'] : self::registry()['always_on'], $ids );
+		// Skills the platform keeps on even when older saved settings predate them; the owner's switch-off still wins.
+		$minimum = isset( self::registry()['always_on_unless_disabled'] ) ? (array) self::registry()['always_on_unless_disabled'] : array();
+		$always  = array_unique( array_merge( $always, array_diff( array_intersect( $minimum, $ids ), $disabled ) ) );
 		return array(
-			'always_on' => array_values( array_intersect( isset( $stored['always_on'] ) ? (array) $stored['always_on'] : self::registry()['always_on'], $ids ) ),
-			'disabled'  => array_values( array_intersect( isset( $stored['disabled'] ) ? (array) $stored['disabled'] : array(), $ids ) ),
+			'always_on' => array_values( $always ),
+			'disabled'  => $disabled,
 		);
 	}
 
@@ -308,6 +313,10 @@ final class Skills {
 	 */
 	public static function required( $id ) {
 		$schema = self::schema( $id );
+		// A schema with a NOT_APPLICABLE branch (if/then/else) reports the full handoff's fields.
+		if ( isset( $schema['else']['required'] ) ) {
+			return array_values( (array) $schema['else']['required'] );
+		}
 		return isset( $schema['required'] ) ? array_values( (array) $schema['required'] ) : array();
 	}
 
@@ -362,10 +371,30 @@ final class Skills {
 			}
 			$out['sources'] = Json_Schema::load( $folder . 'references/source-atlas.json' );
 		}
+		$intelligence = array(
+			'rules'       => 'RULES.json',
+			'evidence'    => 'SOURCE_REGISTER.json',
+			'house-style' => 'HOUSE_STYLE_BASELINE.json',
+		);
+		if ( isset( $intelligence[ $part ] ) ) {
+			if ( 'design-architecture-director' !== $skill ) {
+				return new \WP_Error( 'tfv_skills_intelligence', 'Design intelligence parts are available only for design-architecture-director.', array( 'status' => 400 ) );
+			}
+			$out[ str_replace( '-', '_', $part ) ] = Json_Schema::load( $folder . 'references/intelligence/' . $intelligence[ $part ] );
+		}
+		if ( 'protocols' === $part ) {
+			if ( 'design-architecture-director' !== $skill ) {
+				return new \WP_Error( 'tfv_skills_intelligence', 'Design intelligence parts are available only for design-architecture-director.', array( 'status' => 400 ) );
+			}
+			$out['protocols'] = array();
+			foreach ( array( 'DESIGN_PIPELINE', 'PURPOSE_BRIEF', 'SPECIALIST_ORCHESTRATION', 'ANTI_GENERIC', 'ETHICAL_PERSUASION', 'EVALUATION_RUBRIC' ) as $doc ) {
+				$out['protocols'][ $doc ] = $read( $folder . 'references/intelligence/' . $doc . '.md' );
+			}
+		}
 		if ( 'quality' === $part ) {
 			$out['quality_standard'] = $read( self::dir() . 'QUALITY_STANDARD.md' );
 		}
-		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality', 'sources' ), true ) ) {
+		if ( ! in_array( $part, array( 'instructions', 'all', 'schema', 'example', 'evals', 'quality', 'sources', 'rules', 'evidence', 'house-style', 'protocols' ), true ) ) {
 			$sections = self::sections( self::text( $skill ) );
 			foreach ( $sections as $title => $body ) {
 				if ( false !== stripos( $title, $part ) ) {
@@ -377,7 +406,7 @@ final class Skills {
 				}
 			}
 			if ( ! isset( $out['section'] ) ) {
-				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, sources, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
+				return new \WP_Error( 'tfv_skills_part', 'part: instructions, schema, example, evals, quality, sources, rules, evidence, house-style, protocols, all, or a section title (' . implode( '; ', $out['sections'] ) . ').', array( 'status' => 400 ) );
 			}
 		}
 		return $out;

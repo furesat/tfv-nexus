@@ -180,7 +180,7 @@ final class Abilities {
 				'readonly'    => true,
 				'input'       => array(
 					'skill' => self::str( 'Skill id, e.g. block-theme-architect.' ),
-					'part'  => self::str( 'instructions, schema, example, evals, quality, sources, all or a section title.' ),
+					'part'  => self::str( 'instructions, schema, example, evals, quality, sources, rules, evidence, house-style, protocols, all or a section title.' ),
 				),
 				'required'    => array( 'skill' ),
 				'callback'    => 'get_skill',

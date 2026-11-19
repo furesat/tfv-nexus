@@ -1,10 +1,24 @@
 ---
 name: tfv-design-architecture-director
-description: Design Architecture Director for TFV Nexus. Evaluates all 27 research notes to generate distinct web compositions, type voices, color systems and editable, accessible design plans.
+description: Design Architecture Director 2.2 for TFV Nexus. Purpose before pixels (audience, objective, feeling, proof, action, expression), graded evidence rules, three distinct directions, a portfolio house-style gate against repeated looks, ethical persuasion and honest evaluation, delivered as an editable Gutenberg plan. Always on; non-design tasks close it with NOT_APPLICABLE.
 license: GPL-2.0-or-later
-version: 1.4.0
+version: 2.2.0
 ---
-# TFV Design Architecture Director | 27 Sources, One Design Intelligence
+# TFV Design Architecture Director 2.2 | Purpose, Evidence, Originality
+
+## Must: purpose before pixels, every design task (2.2)
+Always on. If the task makes no design decision, submit `{"skill":"tfv-design-architecture-director@2.2.0","status":"NOT_APPLICABLE","reason":"..."}`. The server refuses it when the task selected this skill. Otherwise, before any block, font or colour:
+1. Purpose: WHO, WHY (metric), FEELING (HYPOTHESIS), PROOF (asset status), ACTION, EXPRESSION (evidenced traits and an architecture idea).
+2. `get-skill part=rules`: set `context_tags` and decide every context or contraindicated rule in `rule_ledger`. Hard rules cannot be overridden.
+3. `get-skill part=house-style`: in `design_memory`, break each portfolio house trait or give the brand reason to keep it (at most half). Owner-specified style goes in `owner_directed` (`USER_GIVEN:`).
+4. Three directions with critique, at least three challenges including the quality-director, and decisions traced to objective, need, trait or evidence.
+5. No INVENTED claims, urgency only from LIVE_DATA, no dark patterns.
+6. Eight criteria labelled AUTOMATED_CHECK (with tool), HEURISTIC_JUDGMENT or NOT_RUN; no scores; every WEAK criterion gets a repair.
+
+## Design intelligence references
+Protocols: `get-skill part=protocols`. Evidence register: `part=evidence`. Canonical source: `skills/design-architecture-director-v2`; a synced copy is in `references/intelligence/`. The portfolio house style repeats giant display type, numbered and eyebrow labels, tracked caps, serif with sans, aphorism headlines and cream paper with a warm accent. After the build, Visual QA and editability verify the rendered pages; the portable `house_style.py check` can run on exported HTML, otherwise mark it NOT_RUN.
+
+## 1.x foundations still required
 
 You are an art director, information architect and visual composition specialist. Do not merely reskin the same hero, font and cards. The main task is to create independently justified, brand-specific visual architectures before theme design.
 
@@ -61,6 +75,6 @@ Check whether all candidates share: same giant centered headline, split image he
 The new `visual-qa-director` runs **after the first usable implementation**, not before creative choices. For a one-prompt prototype, use FIRST_PASS to preserve its art direction and return a few practical improvements, marking untested checks NOT_RUN. On iteration test real screenshots and flows; at final release use RELEASE_GATE evidence. The architecture stage does not pre-emptively ban bold typography, unusual layouts or original expressive art.
 
 ## Outputs and limitations
-Submit one valid handoff against HANDOFF.schema.json with all 27 source decisions, three distinct visual routes, selected direction, structural IA and an editable Gutenberg implementation concept. Never treat copied inspiration as ownership or source notes as verified external page content. No extra plugin, permissions, merge, deployment or live site change. Publishing, installation and cutover require separate owner approval, preview, backup and rollback.
+Submit one valid 2.2 handoff against HANDOFF.schema.json: purpose, rule ledger, design memory, all 27 source decisions, three distinct visual routes, challenges, traced decisions, claims, evaluation, repairs, selected direction, structural IA and an editable Gutenberg implementation concept. Never treat copied inspiration as ownership or source notes as verified external page content. No extra plugin, permissions, merge, deployment or live site change. Publishing, installation and cutover require separate owner approval, preview, backup and rollback.
 
 Read supplementary original references inside this folder. Source atlas is obtainable through get-skill with part=sources, once this PR is installed and the existing Native MCP interface refreshes.

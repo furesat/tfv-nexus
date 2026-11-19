@@ -1,0 +1,681 @@
+{
+  "name": "Operational design rules derived from the evidence register",
+  "version": "2.2.0",
+  "tag_vocabulary": [
+    "*",
+    "hospitality",
+    "luxury",
+    "restaurant",
+    "tours",
+    "older-adults",
+    "professional-services",
+    "retail-ecommerce",
+    "experimental-cultural",
+    "booking",
+    "lead-generation",
+    "product-sales",
+    "pricing",
+    "multilingual",
+    "mobile-first",
+    "brand-existing",
+    "brand-new",
+    "expressive-priority",
+    "low-traffic",
+    "people-photography",
+    "long-form"
+  ],
+  "usage": "A plan applies a rule when any context tag matches its contexts ('*' always matches). Every applicable rule needs a ledger entry: APPLIED, ADAPTED, NOT_APPLICABLE or OVERRIDDEN, each with a reason. A rule whose contraindication tag is in the plan context may only be APPLIED with an explicit override_reason. Rules are defaults with evidence, not laws; hard ethical and accessibility rules (hard=true) cannot be OVERRIDDEN.",
+  "rules": [
+    {
+      "id": "R-01",
+      "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+      "contexts": [
+        "booking",
+        "product-sales",
+        "pricing"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-01",
+        "EV-ETH-04",
+        "EV-ETH-06",
+        "EV-BEH-09"
+      ],
+      "hard": true,
+      "check": "plan_validator+ethics_scan"
+    },
+    {
+      "id": "R-02",
+      "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+      "contexts": [
+        "booking",
+        "lead-generation",
+        "product-sales"
+      ],
+      "contraindications": [
+        "experimental-cultural",
+        "expressive-priority"
+      ],
+      "evidence": [
+        "EV-MKT-15",
+        "EV-BEH-05",
+        "EV-BEH-13"
+      ],
+      "hard": false,
+      "check": "browser"
+    },
+    {
+      "id": "R-03",
+      "rule": "Be novel in the expression layer (composition, imagery, typography) and typical in the task layer (navigation, forms, booking, contact).",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-05",
+        "EV-BEH-07"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-04",
+      "rule": "Never invent social proof, ratings, testimonials, awards or statistics; cite source and verification method for each.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-04",
+        "EV-MKT-05",
+        "EV-ETH-01",
+        "EV-ETH-06"
+      ],
+      "hard": true,
+      "check": "plan_validator+ethics_scan"
+    },
+    {
+      "id": "R-05",
+      "rule": "Show scarcity or urgency only when driven by live, true data with a named source; no countdown resets or fabricated activity.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ETH-01",
+        "EV-ETH-04",
+        "EV-BEH-08",
+        "EV-ETH-03",
+        "EV-ETH-05",
+        "EV-ETH-07"
+      ],
+      "hard": true,
+      "check": "plan_validator+ethics_scan"
+    },
+    {
+      "id": "R-06",
+      "rule": "Avoid charm endings (.99/.90) for luxury or premium positioning; prefer calm, rounded presentation as a testable hypothesis.",
+      "contexts": [
+        "luxury",
+        "pricing"
+      ],
+      "contraindications": [
+        "retail-ecommerce"
+      ],
+      "evidence": [
+        "EV-MKT-07",
+        "EV-MKT-08",
+        "EV-BRD-05"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-07",
+      "rule": "For older audiences: reading text of about 18px or larger, contrast toward 7:1, targets of at least 44 CSS px, forgiving input formats, explicit labels and a phone alternative.",
+      "contexts": [
+        "older-adults"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-UX-01",
+        "EV-UX-04",
+        "EV-UX-05",
+        "EV-UX-06",
+        "EV-BEH-13"
+      ],
+      "hard": false,
+      "check": "site_qa+browser"
+    },
+    {
+      "id": "R-08",
+      "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+      "contexts": [
+        "booking",
+        "lead-generation",
+        "product-sales",
+        "older-adults"
+      ],
+      "contraindications": [
+        "experimental-cultural",
+        "expressive-priority"
+      ],
+      "evidence": [
+        "EV-BEH-01",
+        "EV-BEH-04",
+        "EV-BEH-05",
+        "EV-BEH-15"
+      ],
+      "hard": false,
+      "check": "manual+browser"
+    },
+    {
+      "id": "R-09",
+      "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+      "contexts": [
+        "product-sales",
+        "retail-ecommerce",
+        "booking",
+        "restaurant"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-10",
+        "EV-BEH-11"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-10",
+      "rule": "Use navigation and link labels with strong information scent; avoid vague labels such as Explore, Discover or Journey as the only route.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [
+        "experimental-cultural"
+      ],
+      "evidence": [
+        "EV-BEH-12",
+        "EV-UX-03",
+        "EV-UX-08"
+      ],
+      "hard": false,
+      "check": "anti_generic"
+    },
+    {
+      "id": "R-11",
+      "rule": "Let actual place, product, work and people carry the promise; generic stock cannot be primary proof.",
+      "contexts": [
+        "hospitality",
+        "restaurant",
+        "retail-ecommerce",
+        "professional-services",
+        "tours"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-06",
+        "EV-MKT-13",
+        "EV-ART-08",
+        "EV-ART-09"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-12",
+      "rule": "Justify crops by subject, gaze, message and mobile focal point, not by the rule of thirds.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-01"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-13",
+      "rule": "Choose colour from brand evidence, context and contrast; never claim colour produces a specific emotion; verify local meanings for each market.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-05",
+        "EV-ART-06",
+        "EV-ART-07",
+        "EV-UX-01"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-14",
+      "rule": "Typeface connotations must be congruent with brand traits; deliberate incongruity needs a stated concept.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-04",
+        "EV-ART-03",
+        "EV-BEH-06"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-15",
+      "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+      "contexts": [
+        "long-form",
+        "multilingual"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-03",
+        "EV-UX-07",
+        "EV-UX-12"
+      ],
+      "hard": false,
+      "check": "site_qa"
+    },
+    {
+      "id": "R-16",
+      "rule": "Plan trust proof for competence (verifiable credentials and work), integrity (fees, process, limits) and benevolence (useful guidance).",
+      "contexts": [
+        "professional-services",
+        "lead-generation",
+        "tours"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-11",
+        "EV-MKT-10"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-17",
+      "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+      "contexts": [
+        "lead-generation",
+        "booking",
+        "product-sales"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-01",
+        "EV-UX-03",
+        "EV-ETH-02"
+      ],
+      "hard": false,
+      "check": "manual+browser"
+    },
+    {
+      "id": "R-18",
+      "rule": "Do not claim conversion or emotional uplift without a powered controlled experiment or user research; propose hypotheses with metric, sample and duration.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-02",
+        "EV-MKT-03"
+      ],
+      "hard": true,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-19",
+      "rule": "Respect prefers-reduced-motion and keep motion from competing with the critical action.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-10",
+        "EV-BEH-15",
+        "EV-UX-01"
+      ],
+      "hard": true,
+      "check": "site_qa"
+    },
+    {
+      "id": "R-20",
+      "rule": "Budget media and fonts for LCP <= 2.5 s, INP <= 200 ms and CLS <= 0.1 at p75; measure or mark NOT_RUN.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-UX-11"
+      ],
+      "hard": false,
+      "check": "browser"
+    },
+    {
+      "id": "R-21",
+      "rule": "Preserve an existing brand's distinctive assets; create novelty through geometry, proof and reading path, not by discarding recognisable assets.",
+      "contexts": [
+        "brand-existing"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-02"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-22",
+      "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+      "contexts": [
+        "multilingual",
+        "older-adults"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-06",
+        "EV-BRD-07",
+        "EV-ART-06"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-23",
+      "rule": "Build authenticity only from true continuity, credibility, integrity and symbolism: real history, makers and practice.",
+      "contexts": [
+        "hospitality",
+        "restaurant",
+        "retail-ecommerce",
+        "luxury"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-03",
+        "EV-BRD-04"
+      ],
+      "hard": true,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-24",
+      "rule": "Luxury: restraint, no discount framing or competitor comparison tables, while availability and price stay easy to reach.",
+      "contexts": [
+        "luxury"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-05",
+        "EV-MKT-07"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-25",
+      "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+      "contexts": [
+        "booking",
+        "product-sales",
+        "lead-generation"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-14",
+        "EV-UX-03"
+      ],
+      "hard": false,
+      "check": "browser"
+    },
+    {
+      "id": "R-26",
+      "rule": "Beauty never compensates for usability defects; test the task path, not only the look.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-UX-09",
+        "EV-UX-10"
+      ],
+      "hard": false,
+      "check": "browser"
+    },
+    {
+      "id": "R-27",
+      "rule": "Group price, conditions and the dependent action by proximity or common region.",
+      "contexts": [
+        "pricing",
+        "booking",
+        "product-sales"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-03"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-28",
+      "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+      "contexts": [
+        "booking",
+        "product-sales"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-02"
+      ],
+      "hard": false,
+      "check": "browser"
+    },
+    {
+      "id": "R-29",
+      "rule": "Target WCAG 2.2 AA for every direction; for EU consumer booking or commerce flag likely European Accessibility Act scope for the owner.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-UX-01",
+        "EV-UX-02",
+        "EV-UX-13"
+      ],
+      "hard": true,
+      "check": "site_qa+browser"
+    },
+    {
+      "id": "R-30",
+      "rule": "Experimental work may let expression lead but must offer a plain escape route: skip, conventional navigation and text alternatives.",
+      "contexts": [
+        "experimental-cultural",
+        "expressive-priority"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-07",
+        "EV-BEH-12",
+        "EV-UX-01",
+        "EV-ART-11"
+      ],
+      "hard": true,
+      "check": "plan_validator+browser"
+    },
+    {
+      "id": "R-31",
+      "rule": "Express atmosphere through honest servicescape cues (light, material, spacing, sound described truthfully, real people).",
+      "contexts": [
+        "restaurant",
+        "hospitality"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-13",
+        "EV-MKT-14"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-32",
+      "rule": "Implement semantic sections, real headings and correct lang attributes; critical actions must work without fragile scripts.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ENG-02",
+        "EV-ENG-03",
+        "EV-UX-13"
+      ],
+      "hard": false,
+      "check": "site_qa"
+    },
+    {
+      "id": "R-33",
+      "rule": "Prefer real, consented photos of hosts, guides or advisers over anonymous stock when trust depends on people.",
+      "contexts": [
+        "people-photography",
+        "tours",
+        "professional-services",
+        "hospitality"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-06",
+        "EV-ART-09"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-34",
+      "rule": "Every pricing tier or option must be a genuinely useful offer; no fake decoys.",
+      "contexts": [
+        "pricing",
+        "professional-services",
+        "product-sales"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-09",
+        "EV-ETH-02"
+      ],
+      "hard": true,
+      "check": "manual"
+    },
+    {
+      "id": "R-35",
+      "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+      "contexts": [
+        "older-adults",
+        "experimental-cultural",
+        "multilingual"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-06",
+        "EV-ART-11",
+        "EV-BEH-05"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-36",
+      "rule": "With low traffic, replace A/B claims with moderated usability tests, five-second tests or interviews.",
+      "contexts": [
+        "low-traffic"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-02",
+        "EV-UX-03"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-37",
+      "rule": "Define the target feeling as a hypothesis across visceral, behavioural and reflective layers; never report it as an observed visitor emotion.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BEH-16",
+        "EV-BEH-17"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-38",
+      "rule": "Derive brand traits from actual brand evidence (owner statements, history, product, reviews) and use personality vocabulary as a working language, not measurement.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-BRD-01",
+        "EV-BRD-03"
+      ],
+      "hard": false,
+      "check": "plan_validator"
+    },
+    {
+      "id": "R-39",
+      "rule": "Reuse semantic tokens and accessible components (DTCG-compatible shape); never reuse whole-page composition across brands.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ENG-01",
+        "EV-ENG-04"
+      ],
+      "hard": false,
+      "check": "anti_generic"
+    },
+    {
+      "id": "R-40",
+      "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+      "contexts": [
+        "booking",
+        "lead-generation",
+        "product-sales",
+        "tours",
+        "professional-services"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-MKT-12",
+        "EV-MKT-11"
+      ],
+      "hard": false,
+      "check": "manual"
+    },
+    {
+      "id": "R-41",
+      "rule": "Name historical or art references consciously and transform them; unexamined pastiche or trend-copying is a direction weakness.",
+      "contexts": [
+        "*"
+      ],
+      "contraindications": [],
+      "evidence": [
+        "EV-ART-02",
+        "EV-BEH-07"
+      ],
+      "hard": false,
+      "check": "anti_generic"
+    }
+  ]
+}

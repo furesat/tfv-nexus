@@ -63,7 +63,7 @@ $tr = Skills::select( 'Kafe için yeni web sitesi kur, menü renkleri ve yazı t
 T::same( 'full-capability-operator', $tr['order'][0], 'Turkish task runs' );
 T::ok( in_array( 'creative-art-director', $tr['order'], true ) && in_array( 'block-theme-architect', $tr['order'], true ), 'Turkish site task selects art direction and theme system' );
 $small = Skills::select( 'Make the footer colours darker' );
-T::same( array( 'full-capability-operator', 'block-theme-architect', 'customer-editability-auditor' ), $small['order'], 'A small style task only uses what it needs' );
+T::same( array( 'full-capability-operator', 'design-architecture-director', 'block-theme-architect', 'customer-editability-auditor' ), $small['order'], 'A small style task only uses what it needs, plus the always-on design intelligence' );
 $named = Skills::select( 'Footer rengini düzelt, sanat yönetmeni skillini kullan' );
 T::ok( in_array( 'creative-art-director', $named['order'], true ), 'A skill named in the task by alias is used' );
 $asked = Skills::select( 'Make the footer colours darker', array( 'art director' ) );
@@ -80,7 +80,7 @@ foreach ( $reg['skills'] as $s ) {
 	$allowed = array_merge( $allowed, $s['abilities'] );
 }
 T::same( array(), array_diff( $abilities, $allowed ), 'Task text cannot add abilities beyond the registry' );
-T::same( array( 'full-capability-operator', 'customer-editability-auditor' ), $inject['order'], 'Instructions in the task only get the always-on skills' );
+T::same( array( 'full-capability-operator', 'design-architecture-director', 'customer-editability-auditor' ), $inject['order'], 'Instructions in the task only get the always-on skills' );
 
 // Apple-grade Design Intelligence v2: the proposal can run with no manufactured evidence.
 $apple = Skills::select( 'Make an Apple-grade website for a bakery' );
@@ -125,7 +125,7 @@ T::ok( in_array( 'design-architecture-director', $arch['order'], true ), 'Archit
 $source_part = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'sources' ) );
 T::same( 27, count( $source_part['sources']['records'] ), 'All 27 source cards available through get-skill' );
 T::same( 25, $source_part['sources']['distinct_urls'], 'Source atlas reports 25 distinct external URLs' );
-T::same( 'tfv-design-architecture-director@1.4.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
+T::same( 'tfv-design-architecture-director@2.2.0', Skills::schema( 'design-architecture-director' )['properties']['skill']['const'], 'Architecture handoff schema exposes its version' );
 $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) );
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
@@ -150,6 +150,82 @@ $arch_good = json_decode( wp_json_encode( $arch_example ), true );
 $arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
 $arch_result = Skill_Runs::submit( $arch_run, 'design-architecture-director', $arch_good );
 T::ok( $arch_result['accepted'], 'Valid complete research handoff accepted' );
+
+// Design Intelligence 2.2: always on, purpose first, evidence rules, house style, honest labels.
+$di_dir = Skills::dir() . 'design-architecture-director/references/intelligence/';
+foreach ( array( 'RULES.json', 'SOURCE_REGISTER.json', 'HOUSE_STYLE_BASELINE.json', 'PURPOSE_BRIEF.md', 'ANTI_GENERIC.md', 'ETHICAL_PERSUASION.md', 'EVALUATION_RUBRIC.md', 'DESIGN_PIPELINE.md', 'SPECIALIST_ORCHESTRATION.md', 'README.md' ) as $di_file ) {
+	T::ok( is_readable( $di_dir . $di_file ), 'Design intelligence ships ' . $di_file );
+}
+T::ok( in_array( 'design-architecture-director', Skills::settings()['always_on'], true ), 'Design intelligence is always on by default' );
+Skills::save_settings( array( 'always_on' => array( 'full-capability-operator' ), 'disabled' => array() ) );
+T::ok( in_array( 'design-architecture-director', Skills::settings()['always_on'], true ), 'Older saved settings still get the design intelligence' );
+Skills::save_settings( array( 'always_on' => array(), 'disabled' => array( 'design-architecture-director' ) ) );
+T::ok( ! in_array( 'design-architecture-director', Skills::settings()['always_on'], true ), 'The owner can still switch the design intelligence off' );
+delete_site_option( Skills::OPTION );
+T::contains( 'skill', implode( ' ', Skills::required( 'design-architecture-director' ) ), 'Required fields are reported' );
+T::ok( in_array( 'design_memory', Skills::required( 'design-architecture-director' ), true ), 'Required fields come from the full handoff branch' );
+foreach ( array( 'rules' => 'rules', 'evidence' => 'evidence', 'house-style' => 'house_style' ) as $di_part => $di_key ) {
+	$di_got = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => $di_part ) );
+	T::ok( ! is_wp_error( $di_got ) && ! empty( $di_got[ $di_key ] ), 'get-skill part=' . $di_part . ' returns data' );
+}
+$di_protocols = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'protocols' ) );
+T::contains( 'WHO', $di_protocols['protocols']['PURPOSE_BRIEF'], 'get-skill part=protocols returns the purpose brief' );
+T::error( Studio::run( 'get-skill', array( 'skill' => 'block-theme-architect', 'part' => 'rules' ) ), 'Design intelligence parts belong to the architecture skill only' );
+$di_house = Studio::run( 'get-skill', array( 'skill' => 'design-architecture-director', 'part' => 'house-style' ) )['house_style'];
+T::ok( count( $di_house['house_traits'] ) >= 5, 'House-style baseline lists the repeated portfolio traits' );
+
+$di_example = json_decode( file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ), true );
+$di_submit  = static function ( $handoff, $task = 'Build a new bakery website' ) {
+	$run = Skills::select( $task )['run_id'];
+	return Skill_Runs::submit( $run, 'design-architecture-director', $handoff );
+};
+$di_ok = $di_submit( $di_example );
+T::ok( $di_ok['accepted'], 'Complete 2.2 design handoff accepted' . ( empty( $di_ok['errors'] ) ? '' : ': ' . implode( ' | ', $di_ok['errors'] ) ) );
+$di_na = array( 'skill' => 'tfv-design-architecture-director@2.2.0', 'status' => 'NOT_APPLICABLE', 'reason' => 'Plugin update only; no design decision in this task.' );
+$di_res = $di_submit( $di_na, 'Update the plugin and check the backup' );
+T::ok( $di_res['accepted'], 'NOT_APPLICABLE accepted when only always-on selected the skill' );
+$di_res = $di_submit( $di_na, 'Build a new bakery website' );
+T::ok( ! $di_res['accepted'] && false !== strpos( implode( ' ', $di_res['errors'] ), 'NOT_APPLICABLE' ), 'NOT_APPLICABLE refused for a design task' );
+$di_mut = static function ( $fn ) use ( $di_example ) {
+	$x = $di_example;
+	$fn( $x );
+	return $x;
+};
+$di_cases = array(
+	'invented claims are never allowed'      => function ( &$x ) { $x['claims'][] = array( 'id' => 'C9', 'text' => '4.9 stars', 'type' => 'rating', 'source' => 'INVENTED', 'evidence_ref' => 'x' ); },
+	'scarcity, urgency and availability'     => function ( &$x ) { $x['claims'][] = array( 'id' => 'C9', 'text' => 'Only 2 left', 'type' => 'scarcity', 'source' => 'USER_GIVEN', 'evidence_ref' => 'P2' ); },
+	'is a dark pattern'                      => function ( &$x ) { $x['persuasion'][] = array( 'tactic' => 'fake-countdown', 'purpose' => 'urgency', 'honest_basis' => 'none at all' ); },
+	'missing R-09'                           => function ( &$x ) { $x['rule_ledger']['entries'] = array_values( array_filter( $x['rule_ledger']['entries'], function ( $e ) { return 'R-09' !== $e['rule_id']; } ) ); },
+	'missing R-10'                           => function ( &$x ) { $x['purpose']['context_tags'][] = 'experimental-cultural'; },
+	'hard rule and cannot be overridden'     => function ( &$x ) { foreach ( $x['rule_ledger']['entries'] as &$e ) { if ( 'R-01' === $e['rule_id'] ) { $e['status'] = 'OVERRIDDEN'; $e['override_reason'] = 'owner prefers prices later'; } } },
+	'keeps most of the portfolio house style' => function ( &$x ) { foreach ( array_slice( array_keys( $x['design_memory']['breaks'] ), 0, 4 ) as $t ) { $x['design_memory']['kept'][ $t ] = 'Brand wants exactly this look.'; unset( $x['design_memory']['breaks'][ $t ] ); } },
+	'breaks house trait'                     => function ( &$x ) { unset( $x['design_memory']['breaks']['eyebrow-labels'] ); },
+	'unknown objective reference'            => function ( &$x ) { $x['decisions'][5]['basis'] = array( array( 'type' => 'OBJECTIVE', 'ref' => 'O9' ) ); },
+	'cannot rest on artistic judgement'      => function ( &$x ) { $x['decisions'][5]['basis'] = array( array( 'type' => 'ARTISTIC_JUDGMENT', 'rationale' => 'It simply looks better this way to me.' ) ); },
+	'needs named reviewers'                  => function ( &$x ) { $x['provenance']['independent_review'] = true; },
+	'needs a repair entry'                   => function ( &$x ) { $x['repairs'] = array(); },
+	'must name the tool'                     => function ( &$x ) { $x['evaluation'][2]['basis_type'] = 'AUTOMATED_CHECK'; },
+	'research_questions'                     => function ( &$x ) { $x['purpose']['research_questions'] = array(); },
+	'quality-director'                       => function ( &$x ) { $x['challenges'][2]['from'] = 'brand-strategist'; },
+);
+foreach ( $di_cases as $di_expect => $di_fn ) {
+	$di_res = $di_submit( $di_mut( $di_fn ) );
+	T::ok( ! $di_res['accepted'] && false !== stripos( implode( ' ', isset( $di_res['errors'] ) ? $di_res['errors'] : array() ), $di_expect ), '2.2 gate rejects: ' . $di_expect );
+}
+$di_schema_cases = array(
+	'numeric score'      => function ( &$x ) { $x['evaluation'][0]['score'] = 97; },
+	'browser claim'      => function ( &$x ) { $x['evaluation'][0]['basis_type'] = 'BROWSER_OBSERVED'; },
+	'feeling verified'   => function ( &$x ) { $x['purpose']['feeling']['status'] = 'VERIFIED'; },
+	'owner w/o source'   => function ( &$x ) { $x['design_memory']['owner_directed'] = array( 'traits' => array( 'eyebrow-labels' ), 'source' => 'model preference' ); },
+	'one brand trait'    => function ( &$x ) { $x['purpose']['expression']['brand_traits'] = array_slice( $x['purpose']['expression']['brand_traits'], 0, 1 ); },
+);
+foreach ( $di_schema_cases as $di_label => $di_fn ) {
+	T::ok( (bool) Json_Schema::validate( json_decode( wp_json_encode( $di_mut( $di_fn ) ) ), Skills::schema( 'design-architecture-director' ) ), '2.2 schema rejects: ' . $di_label );
+}
+$di_owner = $di_mut( function ( &$x ) { $x['design_memory']['owner_directed'] = array( 'traits' => array( 'eyebrow-labels' ), 'source' => 'USER_GIVEN: owner supplied the label system from the brand book' ); unset( $x['design_memory']['breaks']['eyebrow-labels'] ); } );
+$di_res = $di_submit( $di_owner );
+T::ok( $di_res['accepted'] && false !== strpos( implode( ' ', $di_res['warnings'] ), 'Owner-directed' ), 'Owner-directed house traits are recorded, not counted as repetition' );
+T::contains( 'Must: purpose before pixels', Skills::brief( 'design-architecture-director' ), 'Selection brief carries the 2.2 gate' );
 
 // Original small SVG icon hard gate for architecture and Apple-grade skills.
 T::ok( is_readable( Skills::dir() . 'design-architecture-director/references/ORIGINAL_MICRO_ICONS.md' ), 'Architecture skill bundles original SVG icon policy' );
