@@ -1,3 +1,11 @@
+## 2.3.3 | Creative freedom, public copy hygiene
+
+- No new visual formula, mandatory labels, or forced page structure. Artistic silence is valid.
+- Keep internal rationales, QA disclosures, novelty claims, and render provenance in private plan/README/audit rather than visual site metadata.
+- Conservatively detect creator/QA phrases leaked into actual HTML and localized page text, without banning genuine poetic triptychs or useful labels.
+- Keep all VIRE 2.3.2 KEEP/REFINE/REIMAGINE decisions, blind review, optional-off behavior, source integrity, icon originality and prior validators.
+- Specific FuresArt example: AFTER THE DOOR and AFTERIMAGE should drop self-explanatory wave captions, not abandon their visual worlds.
+
 ## 2.3.2 | VIRE: Visual Intuition & Reflection Engine
 
 - Preserve full 2.3.2 execution and all 2.2.4 behavior/anti-clone checks.
