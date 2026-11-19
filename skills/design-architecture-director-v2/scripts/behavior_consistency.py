@@ -53,7 +53,7 @@ GROUP = {"choose_item": "item", "choose_concern": "concern",
 # chronological priority. Do not allow a later keyword to impersonate the
 # user's first required decision or the primary proof.
 CHRONOLOGICAL_CONNECTOR = re.compile(
-    r"\\b(?:and\\s+)?then\\b|\\bafterwards?\\b|\\bsubsequently\\b|\\b(?:danach|anschließend|sonra)\\b|→|->|;",
+    r"\b(?:and\s+)?then\b|\bafterwards?\b|\bsubsequently\b|\b(?:danach|anschließend|sonra)\b|→|->|;",
     re.IGNORECASE,
 )
 
@@ -73,7 +73,7 @@ def _optional_at(value, match_obj):
     """
     tail = value[match_obj.end(): match_obj.end() + 42].casefold()
     # Require immediate optional marker, not an unrelated later region.
-    return bool(re.match(r"\\s*(?:[\\]\\)>:.,-]*\\s*)?(?:\\(|\\[)?(?:optional|secondary|footer|facultative|opsiyonel)\\b", tail))
+    return bool(re.match(r"\s*(?:[\]\)>:.,-]*\s*)?(?:\(|\[)?(?:optional|secondary|footer|facultative|opsiyonel)\b", tail))
 
 
 def match(value, patterns):
@@ -94,9 +94,9 @@ def match(value, patterns):
 
 
 THESIS_FIRST = [
-    ("choose_item", r"\\broom[- ]first\\b|(?:first click|first action|first choice|first decision).*?(?:room tile|room photo|room image|select room|choose room)"),
-    ("choose_concern", r"\\bconcern[- ]first\\b|(?:first click|first action|first decision).*?(?:choose concern|select concern|question)"),
-    ("enter_constraints", r"\\bdates?[- ]first\\b|(?:first click|first action|first decision).*?(?:enter dates|arrival|departure)"),
+    ("choose_item", r"\broom[- ]first\b|(?:first click|first action|first choice|first decision).*?(?:room tile|room photo|room image|select room|choose room)"),
+    ("choose_concern", r"\bconcern[- ]first\b|(?:first click|first action|first decision).*?(?:choose concern|select concern|question)"),
+    ("enter_constraints", r"\bdates?[- ]first\b|(?:first click|first action|first decision).*?(?:enter dates|arrival|departure)"),
 ]
 
 
@@ -105,7 +105,7 @@ def _thesis_first(direction):
     if not isinstance(thesis, str):
         return None
     # Do not mistake an explicit negative example for an affirmative thesis.
-    cleaned = re.sub(r"\\b(?:not|rather than|instead of|unlike|nicht|değil)\\s+(?:a\\s+)?(?:room|concern|date)[- ]first\\b", "", thesis.casefold())
+    cleaned = re.sub(r"\b(?:not|rather than|instead of|unlike|nicht|değil)\s+(?:a\s+)?(?:room|concern|date)[- ]first\b", "", thesis.casefold())
     return match(cleaned, THESIS_FIRST)
 
 
