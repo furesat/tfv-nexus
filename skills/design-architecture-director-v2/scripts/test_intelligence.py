@@ -228,6 +228,12 @@ class PlanValidator(unittest.TestCase):
         x['experiments'] = [{'id': 'X1', 'metric': 'direct share', 'variants': ['A', 'B'], 'sample_size': 4200, 'duration_days': 28, 'method': 'fixed-horizon', 'result': 'B +3.1pp, CI 0.4-5.8'}]
         self.assertNotIn('complete experiment record', errors_of(x))
 
+    def test_plan_without_any_critique_rejected(self):
+        x = copy.deepcopy(self.p)
+        for item in x['evaluation']:
+            item.update(judgment='NOT_ASSESSED', basis_type='NOT_RUN', evidence_refs=[], notes='')
+        self.assertIn('PLAN stage needs critique', errors_of(x))
+
     def test_not_run_pairs_with_not_assessed(self):
         x = copy.deepcopy(self.p); x['evaluation'][3]['judgment'] = 'STRONG'
         self.assertIn('NOT_RUN pairs only with NOT_ASSESSED', errors_of(x))
@@ -457,6 +463,16 @@ class DesignMemoryGate(unittest.TestCase):
         for k in list(dm['breaks'])[:3]:
             del dm['breaks'][k]
         self.assertIn('keeps most of the house style', errors_of(x))
+
+    def test_duplicate_house_breaks_rejected(self):
+        x = copy.deepcopy(self.p)
+        x['design_memory']['breaks']['eyebrow-labels'] = x['design_memory']['breaks']['numbered-section-labels']
+        self.assertIn('duplicate explanation', errors_of(x))
+
+    def test_empty_prior_attempts_explicitly_warns(self):
+        errs, warns = validate(copy.deepcopy(self.p))
+        self.assertEqual([], errs)
+        self.assertTrue(any('no earlier same-brief designs compared' in warning for warning in warns))
 
     def test_prior_attempts_must_differ(self):
         x = copy.deepcopy(self.p); x['design_memory']['prior_attempts'] = [{'design': 'xxii', 'how_this_differs': 'new colours'}]
