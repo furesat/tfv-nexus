@@ -358,6 +358,17 @@ class SemanticCloneTrap(unittest.TestCase):
         self.assertEqual('submit_booking', self.base['directions'][0]['behavior_contract']['action_path'][-1])
         self.assertEqual('submit_booking', self.base['directions'][2]['behavior_contract']['action_path'][-1])
 
+    def test_intermediate_contact_is_a_meaningful_path_difference(self):
+        b = copy.deepcopy(self.base)
+        x, y = b['directions'][0]['behavior_contract'], b['directions'][1]['behavior_contract']
+        y['first_decision'] = x['first_decision']
+        y['proof_mechanism'] = x['proof_mechanism']
+        y['action_path'] = ['inspect_item', 'enter_dates', 'review_total', 'submit_booking']
+        x['action_path'] = ['inspect_item', 'start_contact', 'enter_dates', 'review_total', 'submit_booking']
+        errors, _ = validate(b)
+        self.assertEqual([], errors)
+        self.assertFalse(any(rep['kind'] == 'FAIL_SEMANTIC_CLONE' for rep in anti_generic.review_plan(b)['pairwise']))
+
     def test_invalid_and_untraceable_contract_rejected(self):
         a = copy.deepcopy(self.base)
         a['directions'][0]['behavior_contract']['first_decision'] = 'story_is_very_different'
