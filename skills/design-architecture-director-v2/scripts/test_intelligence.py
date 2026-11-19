@@ -518,5 +518,13 @@ class SmallFixesRound2(unittest.TestCase):
             self.assertEqual([], validate(json.loads(f.read_text(encoding='utf-8')))[0], f.name)
 
 
+class VersionMessages(unittest.TestCase):
+    def test_manifest_version_message_is_not_misleading(self):
+        from studio_contract import validate as vm
+        msg = vm({'schema_version': '2.2'}, None)[0]
+        self.assertIn('"2.2"', msg)
+        self.assertIn('Skill 2.2.0 still uses manifest schema 2.1', msg)
+
+
 if __name__ == '__main__':
     unittest.main()
