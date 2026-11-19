@@ -14,6 +14,40 @@ import sys
 from pathlib import Path
 
 from art_direction import prompt as art_prompt, seed as seed_art, validate as validate_art
+from no_stock_icons import check_text as icon_policy_findings
+
+WEB_TEXT_EXT = frozenset((".html", ".htm", ".css", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"))
+WEB_ASSET_EXT = frozenset((".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2"))
+SOURCE_EXCLUDE = frozenset((".git", ".next", "node_modules", "dist", "build", "coverage", "visual-first", "__pycache__"))
+
+def audit_sources(root):
+    """Return stable site source fingerprint and obvious emoji/stock icon findings."""
+    root = Path(root).resolve()
+    if not root.exists():
+        raise ValueError("Website source root not found: " + str(root))
+    paths = [root] if root.is_file() else root.rglob("*")
+    picked = []
+    for item in paths:
+        if not item.is_file() or item.suffix.lower() not in WEB_TEXT_EXT | WEB_ASSET_EXT:
+            continue
+        if any(part in SOURCE_EXCLUDE for part in item.parts):
+            continue
+        if item.name.lower().startswith(("screenshot-", "website-screenshot", "actual-", "diff-", "overlay-", "visual-reference", "first.png", "second.png")):
+            continue
+        picked.append(item)
+    picked.sort()
+    if not picked:
+        raise ValueError("No website source files found under " + str(root))
+    digest = hashlib.sha256()
+    violations = []
+    for path in picked:
+        relative = path.relative_to(root).as_posix() if root.is_dir() else path.name
+        digest.update(relative.encode("utf8") + b"\0" + sha(path).encode("ascii") + b"\n")
+        if path.suffix.lower() in WEB_TEXT_EXT:
+            for problem in icon_policy_findings(path.read_text(encoding="utf8")):
+                violations.append(relative + ": " + problem)
+    return digest.hexdigest(), violations, len(picked)
+
 
 
 def stamp():
@@ -128,6 +162,14 @@ def run(args):
     if args.action == "gate":
         errors = art_errors(m) if args.phase == "render" else reference_errors(m)
         if args.phase == "release":
+            if not args.site_root:
+                errors.append("MISSING_SOURCE_ICON_AUDIT")
+            else:
+                try:
+                    _, icon_issues, count = audit_sources(args.site_root)
+                    errors.extend("FORBIDDEN_UI_ICON: " + issue for issue in icon_issues)
+                except ValueError as err:
+                    errors.append("SOURCE_AUDIT_FAILED: " + str(err))
             audits = m.get("audits") or []
             if len(audits) < 2:
                 errors.append("MISSING_VISUAL_REPAIR_ITERATION")
@@ -177,6 +219,11 @@ def run(args):
         if not actual.is_file():
             raise ValueError("No actual screenshot file supplied.")
         actual_sha = sha(actual)
+        site_hash, icon_issues, source_file_count = audit_sources(args.site_root)
+        if icon_issues:
+            return emit({"status": "BLOCKED", "errors": icon_issues}, 2)
+        if m.get("audits") and site_hash == m["audits"][-1]["site_source_sha256"]:
+            raise ValueError("Website source has not changed since the last screenshot; repair the site code/assets first.")
         if m.get("audits") and actual_sha == m["audits"][-1]["actual_sha256"]:
             raise ValueError("Repeated screenshot is not evidence of a repair iteration.")
         from PIL import Image, ImageChops, ImageStat
@@ -206,6 +253,8 @@ def run(args):
         audit = {
             "status": "REVIEW_REQUIRED", "round": number,
             "actual_sha256": actual_sha, "actual_path": str(actual),
+            "site_source_sha256": site_hash, "site_root": str(Path(args.site_root).resolve()),
+            "source_file_count": source_file_count,
             "capture_details": args.capture_details.strip(),
             "capture_basis": "DECLARED_BROWSER_CAPTURE",
             "dimensions_match": same_size,
@@ -265,6 +314,7 @@ def main():
         sub.add_parser(name).add_argument("--project", required=True)
     gate = sub.choices["gate"]
     gate.add_argument("--phase", choices=("render", "build", "release"), required=True)
+    gate.add_argument("--site-root", help="Required on release: scan real site source for emoji and off-the-shelf icon packs.")
     gate.add_argument("--require-human", action="store_true",
                       help="Deliberately blocks because a CLI cannot prove a human reviewed it.")
     attach = sub.choices["attach"]
@@ -273,6 +323,7 @@ def main():
     compare = sub.choices["compare"]
     compare.add_argument("--actual", required=True)
     compare.add_argument("--capture-details", required=True)
+    compare.add_argument("--site-root", required=True, help="Real website source directory, excluding visual-first reference output.")
     review = sub.choices["review"]
     review.add_argument("--decision", choices=("approve", "revise"), required=True)
     review.add_argument("--notes", required=True)
