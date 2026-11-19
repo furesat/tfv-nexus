@@ -1241,6 +1241,31 @@
     "justifications": {},
     "portfolio_comparison_note": "PORTFOLIO_MEMORY uses a small vocabulary (only \"split\" as hero_geometry). D1 uses its terms where they fit (editorial-list); other values are new words that score 0 by exact match without proving difference. Visual comparison with real screenshots is NOT_RUN."
   },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "bundled HOUSE_STYLE_BASELINE_2026_11_19.json; rescan the live portfolio with scripts/house_style.py scan when available",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "house_trait_descriptions": {
+      "giant-fluid-display": "Very large clamp() display type (max 6rem or more)",
+      "numbered-section-labels": "Numbered or Roman-numeral section labels (01 /, II., [06])",
+      "uppercase-tracked-labels": "Uppercase, letter-spaced micro labels",
+      "warm-paper-ink-palette": "Cream/paper background, dark ink and a warm accent",
+      "serif-display-sans-body": "Elegant serif display paired with a clean sans body",
+      "eyebrow-labels": "Small eyebrow/kicker labels above headings",
+      "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")"
+    },
+    "breaks": {},
+    "kept": {},
+    "prior_attempts": []
+  },
   "bold_selection": {
     "predictable_industry_template": "Festival site: full-bleed crowd photo with date overlay, line-up grid of artist cards, ticket CTA band, sponsor logo strip.",
     "boldness_levels": {

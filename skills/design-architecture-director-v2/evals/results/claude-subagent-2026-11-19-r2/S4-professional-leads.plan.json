@@ -178,7 +178,7 @@
     },
     "feeling": {
       "target": "Oriented and taken seriously: \"my two-country situation is understood here, and I know exactly what happens next\"",
-      "why_appropriate": "Visitors arrive with a complicated, often anxious situation spanning two tax systems; orientation and calm, named accountability reduce perceived risk of a first contact better than impressiveness. Visceral: ordered, quiet paper-and-ink calm. Behavioural: the request form asks only what decides fit. Reflective: \"a firm that speaks both systems and my language\" (R-37).",
+      "why_appropriate": "Visitors arrive with a complicated, often anxious situation spanning two tax systems; orientation and calm, named accountability reduce perceived risk of a first contact better than impressiveness. Visceral: ordered, quiet ledger-sheet calm. Behavioural: the request form asks only what decides fit. Reflective: \"a firm that speaks both systems and my language\" (R-37).",
       "avoid": "Intimidation by jargon, bureaucratic coldness, salesy urgency, being patronised, and community folklore (tulips, crescent, Bosphorus skyline, flag colours) standing in for competence",
       "status": "HYPOTHESIS"
     },
@@ -375,7 +375,7 @@
       },
       {
         "id": "color-specialist",
-        "position": "Paper and blue-black ink with one petrol accent for actions; no red/white or black/red/gold flag pairings. Contrast of planned tokens computed; colour is not claimed to cause trust.",
+        "position": "Cool ledger white and blue-black ink with one petrol accent for actions; no red/white or black/red/gold flag pairings. Contrast of planned tokens computed; colour is not claimed to cause trust.",
         "evidence_refs": [
           "R-13",
           "EV-ART-05",
@@ -555,7 +555,7 @@
       {
         "rule_id": "R-35",
         "status": "APPLIED",
-        "note": "Low colourfulness, paper/ink palette; complexity lives in content structure, not decoration."
+        "note": "Low colourfulness, cool white and ink palette; complexity lives in content structure, not decoration."
       },
       {
         "rule_id": "R-36",
@@ -627,7 +627,7 @@
         "information_architecture": "case-constellation index",
         "spatial_grammar": "bilateral columns with semantic gutter",
         "typography_voice": "oldstyle reading serif with humanist sans",
-        "color_strategy": "paper and blue-black ink with single petrol action colour",
+        "color_strategy": "cool ledger white and blue-black ink with single petrol action colour",
         "media_grammar": "typography and diagram first, portraits as proof",
         "density_rhythm": "measured, document-like, even",
         "interaction_model": "form as marked sheet with native radios",
@@ -642,8 +642,8 @@
         "Erstberatung anfragen"
       ],
       "copy_samples": [
-        "DE: \"Ihr Unternehmen ist in München, Ihre Immobilie in Izmir. Welches Land besteuert was?\"",
-        "TR: \"Şirketiniz Münih'te, gayrimenkulünüz İzmir'de. Hangi ülke neyi vergilendirir?\"",
+        "DE: \"Unternehmen in München, Immobilie in İzmir: welches Land besteuert was?\"",
+        "TR: \"Şirketiniz Münih'te, gayrimenkulünüz İzmir'de: hangi ülke neyi vergilendirir?\"",
         "EN: \"Not the right fit? Here is where simple employee tax returns are handled well.\""
       ],
       "strengths": [
@@ -664,7 +664,7 @@
         "spatial_family": "editorial",
         "font_display": "literata",
         "font_body": "source sans 3",
-        "palette_logic": "paper-ink-single-accent"
+        "palette_logic": "cool-ledger-single-accent"
       }
     },
     {
@@ -786,7 +786,7 @@
       "information_order": "Case map, fit check and case ledger before fees, partners and form follows the evaluation phase (R-40); fee basis arrives before the form.",
       "imagery": "Diagram and type carry the hero; portraits appear as proof mid-page. Not dependent on missing photos, but colder if P2 never arrives.",
       "typography": "Literata/Source Sans 3 pairing reads as statute-and-letter, congruent with T1/T2; Turkish glyphs and compound hyphenation untested.",
-      "color": "Paper/ink/petrol is restrained and passes planned contrast after the muted-text repair; avoids flag connotations.",
+      "color": "Cool white/ink/petrol is restrained and passes planned contrast after the muted-text repair; avoids flag connotations.",
       "interaction": "Native radio side-marking is robust and accessible; the \"sheet\" metaphor must not turn into a custom widget.",
       "emotional_narrative": "From \"is my situation understood?\" to \"it is mapped and I know the next step\"; strongest orientation arc of the three."
     },
@@ -917,7 +917,7 @@
     {
       "id": "D4",
       "area": "color",
-      "decision": "Tokens: paper #F7F5F0, ink #1B2733, muted text #56626E, action petrol #0E5A61, selected-side fill #E3ECEC, field border #6B7682, error #A3262A, decorative gutter rule #B9C0C7 (never text). No flag colour pairings.",
+      "decision": "Tokens: cool ledger white #F3F5F6, ink #1B2733, muted text #56626E, action petrol #0E5A61, selected-side fill #E3ECEC, field border #6B7682, error #A3262A, decorative gutter rule #B9C0C7 (never text). No flag colour pairings.",
       "basis": [
         {
           "type": "EVIDENCE",
@@ -933,7 +933,7 @@
         },
         {
           "type": "ARTISTIC_JUDGMENT",
-          "rationale": "Paper and ink echo the ledger concept; one action colour keeps the request unmistakable."
+          "rationale": "Cool ledger white and blue-black ink echo an accounting sheet rather than warm editorial paper; one action colour keeps the request unmistakable."
         }
       ]
     },
@@ -1094,7 +1094,7 @@
   "claims": [
     {
       "id": "C1",
-      "text": "Alle fünf Partner sind Steuerberater / Tüm ortaklarımız yeminli vergi danışmanıdır (exact Turkish term to be checked) / All five partners are certified tax advisers",
+      "text": "Alle fünf Partner sind Steuerberater / Beş ortağımızın tümü Almanya'da ruhsatlı vergi danışmanıdır (Steuerberater; deliberately not the Turkish title yeminli mali müşavir, which is a different qualification) / All five partners are certified tax advisers",
       "type": "credential",
       "source": "USER_GIVEN",
       "evidence_ref": "USER_BRIEF: partners are certified tax advisers; register reference per partner TO_PRODUCE (P1) and linked on Partners page",
@@ -1215,7 +1215,7 @@
         "anti_generic.py",
         "design_plan.py"
       ],
-      "notes": "Architecture idea is specific to the cross-border specialism. anti_generic.py --plan reports no formula or clone failures; portfolio signature comparison under the near-clone threshold, but new vocabulary terms score 0 by design and rendered comparison is NOT_RUN."
+      "notes": "Architecture idea is specific to the cross-border specialism. anti_generic.py --plan reports no formula or clone failures; portfolio signature comparison under the near-clone threshold, but new vocabulary terms score 0 by design and rendered comparison is NOT_RUN. House-style baseline: six of seven portfolio traits broken, serif display with sans body kept with reason."
     },
     {
       "criterion": "visual-quality",
@@ -1293,7 +1293,7 @@
       "id": "RP2",
       "criterion": "accessibility-mobile-performance",
       "severity": "P1",
-      "weakness": "Initial muted text token #8A96A3 on paper #F7F5F0 has 2.76:1 contrast, failing WCAG 1.4.3 for captions and helper text.",
+      "weakness": "Initial muted text token #8A96A3 on paper #F3F5F6 has 2.75:1 contrast, failing WCAG 1.4.3 for captions and helper text.",
       "proposal": "Darken muted text to #56626E; keep #B9C0C7 only for the decorative gutter rule; use #6B7682 for field borders (non-text 3:1).",
       "status": "VERIFIED",
       "verification": {
@@ -1302,7 +1302,7 @@
         "evidence_refs": [
           "D4"
         ],
-        "result": "#56626E on #F7F5F0 = 5.72:1 PASS; field border 4.25:1 PASS non-text; all planned text pairs >= 4.5:1. Token-level only; rendered contrast NOT_RUN."
+        "result": "#56626E on #F3F5F6 = 5.70:1 PASS; field border 4.23:1 PASS non-text; all planned text pairs >= 4.5:1. Token-level only; rendered contrast NOT_RUN."
       }
     },
     {
@@ -1440,7 +1440,7 @@
   "color": {
     "status": "DRAFT",
     "architectures": [
-      "A: paper/ink/single petrol action",
+      "A: cool ledger white/ink/single petrol action",
       "B: warm neutrals sampled from future office photography",
       "C: monochrome with status colours"
     ],
@@ -1456,5 +1456,30 @@
     "Rendered comparison against the owner's real portfolio (PORTFOLIO_MEMORY is a dated baseline)",
     "Manifest creation, seal-source, site_qa.py, ethics_scan.py --html, anti_generic.py --html (no build by instruction)",
     "Legal review of professional advertising rules and EAA scope (owner)"
-  ]
+  ],
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (26 designs, source-observed traits, scanned 2026-11-19); no live portfolio folder accessible in this session, so house_style.py scan was not run; plan-level comparison only, no build to check.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Display size capped near 2.75rem; the focal point is the gutter question and the bilateral structure, not oversized type.",
+      "numbered-section-labels": "Sections are named by case constellation; only the real consultation process uses an ordered list because its steps are sequential.",
+      "uppercase-tracked-labels": "All labels in sentence case; uppercase also breaks Turkish dotted and dotless i casing (i/İ, ı/I) unless lang-aware, so it is avoided on principle.",
+      "warm-paper-ink-palette": "Surface is cool ledger white #F3F5F6 with blue-black ink and a cool petrol action colour; no cream paper and no warm accent.",
+      "eyebrow-labels": "No kickers above headings; the gutter question takes that role structurally between the two jurisdiction columns.",
+      "two-sentence-aphorism": "Headlines are single visitor questions or plain statements (for example \"Unternehmen in München, Immobilie in İzmir: welches Land besteuert was?\"), never \"X. Y.\" aphorisms."
+    },
+    "kept": {
+      "serif-display-sans-body": "Kept deliberately: Literata is a reading text face used at moderate size for case titles that should read like statute headings (T2), and a humanist sans keeps dense German/Turkish form labels legible; the pairing is a function choice, recorded as a review trigger for the build."
+    },
+    "prior_attempts": []
+  }
 }
