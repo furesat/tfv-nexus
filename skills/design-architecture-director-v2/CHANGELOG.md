@@ -15,6 +15,9 @@ Minor release. New capabilities, backward compatible: 2.1 manifests (schema 2.1)
 - **Packaging for both hosts**: `scripts/package_studio.py --target chatgpt|claude` from one source. `check_package.py` validates Agent Skills frontmatter (name rules, 1,024-character description, allowed keys), version consistency, links, the evidence index and retained knowledge.
 - 59 new regression tests (`scripts/test_intelligence.py`); CI builds and uploads both ZIPs and grades committed eval results.
 
+- **House-style gate** (`scripts/house_style.py`), added after owner feedback that new designs "all came out very similar". It extracts observable traits from real HTML/CSS, finds what the portfolio repeats and checks new builds against it. On the 26-design FuresArt portfolio (2026-11-19) it found seven house traits, and 24 of 26 designs fail the check against the rest. Plans for new sites and redesigns must now record `design_memory`: how each house trait is broken or why it is kept (at most half), and how this attempt differs from earlier attempts at the same brief. Ships a dated baseline (`references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json`) and a trait-breaking menu in ANTI_GENERIC.
+- Fixes from six Claude evaluation runs: contraindicated universal rules need their own ledger entry; AUTOMATED_CHECK evaluations and VERIFIED repairs must name their tool; rule IDs accepted as evidence; experiment status; tag inference; event vocabulary in the formula detector; documentation of 14 plan specialists vs 11 manifest roles and of PLAN-stage vs build handoff.
+
 ### Changed
 - `SKILL.md` rewritten around the pipeline. Version moved to `metadata.version`; the description now states what and when, for host routing. All 2.1 gates and on-demand references are retained.
 - `run_studio.py route` additionally returns `context_tags`, `specialists`, `lead_specialists` and applicable `rules`, and accepts `--tags` and `--require-specialist`.

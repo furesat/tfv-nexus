@@ -1,0 +1,1375 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "experimental",
+  "provenance": {
+    "produced_by": "Claude (claude-opus-5-5) as subagent following design-architecture-director-v2 2.2.0",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "A fictional sound-art festival in an abandoned Rotterdam harbour silo wants a website that is itself an artistic, experimental piece prioritizing artistic expression. Secondary goals: visitors should find dates, venue access and free registration for limited-capacity listening sessions. Dutch and English.",
+    "target": "static",
+    "languages": [
+      "nl",
+      "en"
+    ],
+    "fact_labels": {
+      "festival is fictional and a sound-art festival": "USER_GIVEN",
+      "venue is an abandoned harbour silo in Rotterdam": "USER_GIVEN",
+      "website should itself be an artistic, experimental piece; expression has priority": "USER_GIVEN",
+      "secondary goals: dates, venue access, free registration for limited-capacity listening sessions": "USER_GIVEN",
+      "languages Dutch and English": "USER_GIVEN",
+      "festival name, dates, artists, session list, capacities": "UNKNOWN",
+      "silo address, public transport, step-free access, toilets, sound levels": "UNKNOWN",
+      "photographs, recordings or impulse responses of the silo": "UNKNOWN",
+      "audience segments and their needs": "INFERRED",
+      "low traffic (niche festival)": "INFERRED",
+      "name collision risk with real Rotterdam silo venues (for example the Maassilo)": "INFERRED"
+    }
+  },
+  "purpose": {
+    "context_tags": [
+      "booking",
+      "experimental-cultural",
+      "expressive-priority",
+      "multilingual",
+      "brand-new",
+      "low-traffic"
+    ],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF",
+    "who": {
+      "segments": [
+        {
+          "id": "SEG-1",
+          "description": "Sound-art and experimental-music listeners (Rotterdam, Randstad and international visitors) who come for the work itself",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-1",
+              "need": "Understand what each listening session is (artist, piece, duration, conditions) before committing to a limited place"
+            },
+            {
+              "id": "N-2",
+              "need": "Encounter the festival as a work: the site should give a first taste of the sonic and spatial idea"
+            },
+            {
+              "id": "N-3",
+              "need": "Register for a free session quickly and get a clear confirmation they can show at the door"
+            }
+          ],
+          "barriers": [
+            "Fear the site is all mood and no information",
+            "Sessions fill up; unclear whether a waitlist exists",
+            "Unexpected autoplay sound in public places or at work"
+          ],
+          "cultural_context": "Mixed NL/EN; international visitors read English; Dutch art audiences expect directness and low-key tone, not hype"
+        },
+        {
+          "id": "SEG-2",
+          "description": "Curious Rotterdam locals and general culture visitors who know the harbour area but not sound art",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-4",
+              "need": "Find dates, opening times and the exact route to the silo (public transport, bike, parking) without decoding the art layer"
+            },
+            {
+              "id": "N-5",
+              "need": "Know practical conditions: is it free, how long, is it suitable for children, how loud, what to wear in a cold concrete space"
+            }
+          ],
+          "barriers": [
+            "Experimental interface may feel exclusive or broken",
+            "Long Dutch compound labels in narrow layouts",
+            "Harbour locations are hard to find by address alone"
+          ],
+          "cultural_context": "Primarily Dutch-speaking; expects plain Dutch labels such as Data, Bereikbaarheid, Aanmelden"
+        },
+        {
+          "id": "SEG-3",
+          "description": "Visitors with access needs: deaf and hard-of-hearing visitors, wheelchair users, people with sensory sensitivity or vestibular disorders",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-6",
+              "need": "Text and visual equivalents for every sound fragment, and no autoplay or motion they cannot stop"
+            },
+            {
+              "id": "N-7",
+              "need": "Honest venue access facts (step-free route, lift, seating, sound pressure, low-light) before registering"
+            }
+          ],
+          "barriers": [
+            "A sound-led site can exclude deaf visitors entirely",
+            "Industrial ruins are often not step-free and sites hide it",
+            "Scroll-driven motion can trigger vestibular symptoms"
+          ],
+          "cultural_context": "Both languages; access information must be equally complete in NL and EN"
+        }
+      ]
+    },
+    "why": {
+      "objectives": [
+        {
+          "id": "O-1",
+          "objective": "The website works as an artistic piece in its own right that extends the festival concept (primary, per brief)",
+          "metric": "Qualitative: share of moderated-test participants who can describe the silo/sound idea afterwards; quantitative proxy: opt-in sound activations and time spent in the shaft (privacy-friendly analytics)",
+          "priority": 1
+        },
+        {
+          "id": "O-2",
+          "objective": "Fill limited-capacity listening sessions with people who actually come",
+          "metric": "Registrations per session vs capacity, and no-show rate from door check-in",
+          "priority": 2
+        },
+        {
+          "id": "O-3",
+          "objective": "Visitors find dates and venue access without help",
+          "metric": "Task success and time in moderated tests (find next session date; find route to silo entrance); reduction of route/date questions by email",
+          "priority": 2
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Attentive anticipation: the slowing-down before a listening session, as if stepping into a resonant concrete shaft, followed by practical calm when arranging the visit",
+      "why_appropriate": "The festival offers deep listening in a limited space; the site should prepare that attentiveness (visceral: scale and reverberation; behavioural: calm, literal practical layer; reflective: the abandoned harbour reused as an instrument). Loud spectacle would contradict listening.",
+      "avoid": "Spectacle and hype (club-flyer energy), industrial-ruin grunge cliché, and confusion or exclusion when someone just needs the date and route",
+      "status": "HYPOTHESIS",
+      "layers": {
+        "visceral": "Vertical scale, reverb-like typographic decay, near-silence",
+        "behavioural": "Hatch with literal labels; two-field registration; clear states",
+        "reflective": "Harbour storage turned into a listening instrument; transcripts as liner notes to keep"
+      }
+    },
+    "proof": [
+      {
+        "id": "P-1",
+        "asset": "Field recordings and an impulse response (reverberation) recorded inside the silo",
+        "status": "TO_PRODUCE",
+        "supports": "Opt-in sound fragments and the reverb-tail timing used by the typography"
+      },
+      {
+        "id": "P-2",
+        "asset": "Photographs of the silo interior and exterior (cells, hatches, concrete, harbour approach) with photographer rights",
+        "status": "TO_PRODUCE",
+        "supports": "Route scene, material palette, recognisable venue"
+      },
+      {
+        "id": "P-3",
+        "asset": "Festival dates, session schedule, artists, piece descriptions and capacity per session",
+        "status": "MISSING",
+        "supports": "Dates, session cells, registration"
+      },
+      {
+        "id": "P-4",
+        "asset": "Verified venue address, entrance location, public transport/bike/parking route and access facts",
+        "status": "MISSING",
+        "supports": "Getting-there scene, N-4, N-7"
+      },
+      {
+        "id": "P-5",
+        "asset": "Registration backend with real capacity counts, confirmation email and waitlist",
+        "status": "MISSING",
+        "supports": "Primary action; any availability display must come from it"
+      },
+      {
+        "id": "P-6",
+        "asset": "Placeholder festival name and demo copy, clearly labelled as concept text",
+        "status": "PLACEHOLDER",
+        "supports": "Concept review only; never shipped as fact"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Register (free) for a specific listening session: name, email, number of places (max 2), optional access needs",
+        "type": "reservation"
+      },
+      "secondary": [
+        "Check dates and times",
+        "Plan the route to the silo entrance",
+        "Join the waitlist when a session is full",
+        "Cancel a registration to free the place",
+        "Listen to an opt-in fragment and read its transcript"
+      ],
+      "offline_alternative": "Email address for registration help and access questions, plus walk-in information if the organiser confirms door places"
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "T-1",
+          "trait": "Sound as material: listening, resonance, decay",
+          "evidence": "USER_BRIEF: sound-art festival with listening sessions"
+        },
+        {
+          "id": "T-2",
+          "trait": "Vertical concrete volume: tall cylindrical cells, hatches, reverberation",
+          "evidence": "USER_BRIEF: abandoned harbour silo as venue (physical typology of grain/storage silos)"
+        },
+        {
+          "id": "T-3",
+          "trait": "Reuse of harbour infrastructure: industrial storage turned into an instrument",
+          "evidence": "USER_BRIEF: abandoned Rotterdam harbour silo"
+        },
+        {
+          "id": "T-4",
+          "trait": "Intimacy and attention: few listeners at a time",
+          "evidence": "USER_BRIEF: limited-capacity listening sessions"
+        }
+      ],
+      "architecture_idea": "The page is a vertical section through the silo: visitors descend a narrow shaft of cells, each cell one listening session, while headlines decay like the silo's own reverb tail; a fixed hatch at the top opens the plain practical floor (dates, route, register) from anywhere.",
+      "must_avoid": [
+        "Autoplay sound",
+        "Stock harbour or concrete photography",
+        "Naming or implying a real Rotterdam venue (for example the Maassilo)",
+        "Industrial-grunge textures as decoration",
+        "Line-up grid of artist cards",
+        "Fake \"only N places left\" counters",
+        "Purple/neon club-flyer gradients"
+      ]
+    },
+    "research_questions": [
+      "Who actually attended comparable Rotterdam sound-art events (local vs international, NL vs EN preference)? Ask the organiser for past registration data.",
+      "Do first-time visitors understand within a short visit where dates, route and registration are when the art layer is active? Moderated test with five to eight people, NL and EN.",
+      "Which access facts of the silo are true (step-free entry, lift, toilets, temperature, sound levels)? Site visit with the organiser.",
+      "Do deaf and hard-of-hearing participants find the transcripts and visual score meaningful rather than a token gesture? Co-design session."
+    ],
+    "context_tags_notes": "booking: free registration for limited-capacity sessions is a reservation flow (no price, but capacity, confirmation and states). experimental-cultural + expressive-priority: the brief ranks artistic expression above the practical goals. multilingual: NL/EN. brand-new: a fictional festival with no existing identity (INFERRED). low-traffic: a niche festival cannot power A/B tests (INFERRED).",
+    "proof_gap_note": "The strongest proof (recordings, photos, schedule, access facts) does not exist yet. Content request: P-1 to P-5. Nothing in the concept may substitute stock harbour photos or invented artists."
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose a direction whose central gesture comes from the silo's vertical volume and its reverberation, not from a festival template; keep the practical layer literal and always one action away.",
+        "evidence_refs": [
+          "USER_BRIEF:expression-priority",
+          "R-03",
+          "R-30",
+          "EV-BEH-07"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Traits must come from the brief only (sound, vertical concrete volume, harbour reuse, intimacy). Do not invent a founding story or name a real venue; use a labelled placeholder name.",
+        "evidence_refs": [
+          "R-38",
+          "EV-BRD-01",
+          "P-6"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "Novelty is welcome for this audience (EV-BEH-07 mixed, cultural audiences may reward it) but the escape route stays prototypical (EV-BEH-05 limit). Do not use loss framing or capacity pressure.",
+        "evidence_refs": [
+          "EV-BEH-07",
+          "EV-BEH-05",
+          "EV-BEH-08",
+          "R-05"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "All segments are inferred; run a small moderated NL/EN test and a co-design session with deaf/hard-of-hearing participants before build sign-off. Design labels for Dutch compounds.",
+        "evidence_refs": [
+          "R-22",
+          "R-36",
+          "EV-UX-12",
+          "EV-MKT-02"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Registration must be reachable from every session cell and the hatch; two required fields, no account; honest waitlist when full; confirmation that doubles as door ticket.",
+        "evidence_refs": [
+          "R-17",
+          "R-25",
+          "R-28",
+          "EV-UX-03"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Two layers: an art layer with poetic cell names and a task layer with literal labels (Data / Dates, Bereikbaarheid / Getting there, Aanmelden / Register, Toegankelijkheid / Access). Task labels never replaced by poetic ones.",
+        "evidence_refs": [
+          "R-10",
+          "EV-BEH-12",
+          "R-30"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "Lead with vertical descent and typographic reverb; let near-silence and scale carry the first impression. Refuse the conventional hero CTA banner; the hatch is the honest compromise.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT",
+          "R-41",
+          "EV-ART-02",
+          "EV-ART-11"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "No imagery until P-2 exists; when shot, frame cells from below (looking up the shaft) and the approach from the quay at human height for the route. Mobile focal point: hatch rim and light opening.",
+        "evidence_refs": [
+          "R-12",
+          "EV-ART-01",
+          "P-2"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "Condensed industrial display set in a tall narrow column for the reverb gesture; humanist sans for reading; mono for times and capacity data. Productive incongruity is not needed; congruent with industrial signage.",
+        "evidence_refs": [
+          "R-14",
+          "EV-ART-04",
+          "EV-ART-03",
+          "R-15"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Near-monochrome concrete tones sampled from P-2 once shot, with one harbour-signal accent reserved for the hatch and live states. No colour-emotion claims; contrast tested per token pair.",
+        "evidence_refs": [
+          "R-13",
+          "EV-ART-05",
+          "EV-UX-01"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Sound strictly opt-in with visible stop and volume; scroll descent is a CSS sticky/scroll layout that also works as plain sections; all registration states designed (loading, error, full, waitlist, success, cancel).",
+        "evidence_refs": [
+          "R-19",
+          "R-25",
+          "EV-ART-10",
+          "EV-BEH-14"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "WCAG 2.2 AA floor: no autoplay audio (1.4.2), text alternatives/transcripts for every fragment (1.2.1), reduced-motion static layout, echo duplicates aria-hidden, keyboard-reachable hatch, focus visible on dark concrete.",
+        "evidence_refs": [
+          "R-29",
+          "EV-UX-01",
+          "EV-UX-13",
+          "EV-ART-10"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Static HTML with semantic sections and lang attributes per page (/nl/, /en/); registration form posts without JavaScript; audio and scroll effects as progressive enhancement; audio lazy-loaded only on opt-in.",
+        "evidence_refs": [
+          "R-32",
+          "EV-ENG-02",
+          "EV-ENG-03",
+          "R-20",
+          "EV-UX-11"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Strongest failure: with no real recordings, photos or schedule, the concept collapses into a generic dark concrete mood page that hides information. Track proof gaps as blockers for build sign-off.",
+        "evidence_refs": [
+          "R-04",
+          "R-26",
+          "EV-UX-09",
+          "P-1",
+          "P-3"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "creative-director",
+        "concern": "Strongest plausible failure: without P-1/P-2/P-3 the shaft becomes a dark, textured mood page with invented-looking content; visitors leave without dates or route, and the art layer reads as generic industrial grunge.",
+        "resolution": "OPEN",
+        "outcome": "Proof gaps P-1 to P-5 recorded as build blockers; concept uses labelled placeholder copy only; no textures without real silo photographs. Stays open until assets exist."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "visual-artist",
+        "concern": "Reverb typography duplicates lines (screen readers would read them repeatedly) and scroll-driven descent with sound may cause vestibular symptoms and exclude deaf visitors.",
+        "resolution": "ACCEPTED",
+        "outcome": "Echo lines are decorative pseudo-elements/aria-hidden; reduced-motion shows one static line; sound is opt-in with stop; every fragment has a transcript and a visual score strip."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "Registration sits at the bottom of the shaft; limited sessions may fill before people scroll that far, and the first viewport has no visible action.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Each session cell gets its own literal \"Aanmelden / Register\" link and the hatch is in the first viewport; the visual artist's refusal of a hero CTA banner is kept (dissent recorded)."
+      },
+      {
+        "from": "visual-artist",
+        "to": "accessibility-expert",
+        "concern": "Request to add a conventional centred CTA button in the hero would break the silence of the opening and turn the piece into a festival template.",
+        "resolution": "REJECTED",
+        "outcome": "Rejected for the hero; the accessibility requirement is met by the hatch (skip link + plain nav) which is keyboard-first and in the first viewport."
+      },
+      {
+        "from": "brand-strategist",
+        "to": "team",
+        "concern": "Rotterdam has real silo venues (for example the Maassilo); naming or depicting one would imply a real affiliation for a fictional festival.",
+        "resolution": "ACCEPTED",
+        "outcome": "No real venue name, logo or photo; placeholder name labelled as concept; address remains a visible placeholder (P-4)."
+      },
+      {
+        "from": "ux-researcher",
+        "to": "typography-director",
+        "concern": "A tall narrow display column will break Dutch compounds such as \"luistersessies\" and \"bereikbaarheid\" badly on mobile.",
+        "resolution": "ACCEPTED",
+        "outcome": "Display column has a minimum measure tested with the longest NL label; hyphens:auto with lang=\"nl\"; task labels never set in the display face."
+      },
+      {
+        "from": "design-engineer",
+        "to": "interaction-designer",
+        "concern": "Scroll-linked Web Audio and per-frame typography are fragile on low-end phones and would block registration if scripts fail.",
+        "resolution": "ACCEPTED",
+        "outcome": "Form and content work without JS; audio loads only after opt-in; scroll effect via CSS sticky/scroll-timeline with a static fallback."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "A capacity indicator could become fake scarcity if not tied to the live registration system.",
+        "resolution": "ACCEPTED",
+        "outcome": "Availability shown only from P-5 live data with timestamp (data-claim-source); otherwise the text says \"Vol? Dan kom je op de wachtlijst / Full? You join the waitlist\"."
+      }
+    ],
+    "lead": [
+      "visual-artist",
+      "creative-director"
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules R-03, R-04, R-05, R-12, R-13, R-14, R-18, R-20, R-26, R-32, R-37, R-38, R-39, R-41 honoured; R-10 contraindicated and decided individually; R-19 and R-29 restated individually."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+        "status": "APPLIED",
+        "note": "Sessions are free; state \"Gratis, geen kosten / Free, no fees\" beside each register link; if the organiser adds a deposit or no-show rule it is shown before the form.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-02",
+        "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+        "status": "ADAPTED",
+        "note": "Contraindicated for experimental work: the first viewport carries no CTA banner, but the fixed hatch with the literal label \"Praktisch: data, route, aanmelden\" is visible and keyboard-first on mobile and desktop.",
+        "contraindicated_here": [
+          "experimental-cultural",
+          "expressive-priority"
+        ]
+      },
+      {
+        "rule_id": "R-08",
+        "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+        "status": "ADAPTED",
+        "note": "Contraindicated here: the first viewport is deliberately sparse-but-strange (one reverb title column); the single competing element allowed is the hatch, which stays high-contrast and fixed.",
+        "contraindicated_here": [
+          "experimental-cultural",
+          "expressive-priority"
+        ]
+      },
+      {
+        "rule_id": "R-09",
+        "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+        "status": "ADAPTED",
+        "note": "Few sessions, so no filters; guided entry by day and time in the practical floor with a simple list; no artificial reduction of sessions.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-15",
+        "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+        "status": "APPLIED",
+        "note": "Reading text 45-75 characters; labels and display column tested against the longer Dutch strings.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-17",
+        "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+        "status": "APPLIED",
+        "note": "Required: name, email, number of places; optional: access needs with a one-line reason; no account.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-22",
+        "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+        "status": "APPLIED",
+        "note": "No national stereotypes; audience questions are research_questions; NL and EN content are equal, not a summary translation.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-25",
+        "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+        "status": "APPLIED",
+        "note": "Designed states: sending, validation error, session full with waitlist, success with door confirmation, cancellation, offline email fallback.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-27",
+        "rule": "Group price, conditions and the dependent action by proximity or common region.",
+        "status": "APPLIED",
+        "note": "Date, time, duration, conditions (free, max places, sound level, access) and the register link are grouped in one cell region.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-28",
+        "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+        "status": "APPLIED",
+        "note": "The chosen session (date, time, title) stays visible above the form and in the confirmation.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-30",
+        "rule": "Experimental work may let expression lead but must offer a plain escape route: skip, conventional navigation and text alternatives.",
+        "status": "APPLIED",
+        "note": "Hard rule: skip link to the practical floor, conventional nav, text transcripts and a static reduced-motion layout.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-35",
+        "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+        "status": "ADAPTED",
+        "note": "Higher visual strangeness is acceptable for the sound-art audience, but colourfulness stays low and the practical floor is calm for general and multilingual visitors.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-36",
+        "rule": "With low traffic, replace A/B claims with moderated usability tests, five-second tests or interviews.",
+        "status": "APPLIED",
+        "note": "Low traffic: no A/B claims; moderated usability tests and five-second tests in NL and EN replace experiments.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-40",
+        "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+        "status": "APPLIED",
+        "note": "Evaluation needs served by practical questions (how loud, how long, children, cold, access) on the practical floor; not repeated CTAs.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-19",
+        "status": "APPLIED",
+        "note": "Hard rule: reduced-motion removes scroll descent and echo decay; motion never sits on the register path."
+      },
+      {
+        "rule_id": "R-29",
+        "status": "APPLIED",
+        "note": "Hard rule: WCAG 2.2 AA in all directions including audio control, transcripts and focus visibility; EU consumer flow likely in EAA scope, flagged for the owner (not legal advice)."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Schacht / Shaft: descent with reverb",
+      "thesis": "The site is a vertical section of the silo. Scrolling is descending a shaft of concrete cells, each cell one listening session; headlines decay into echoes timed from the silo impulse response, and a fixed hatch opens the plain practical floor.",
+      "reading_path": [
+        "hatch-bar",
+        "reverb-title-column",
+        "intake-cell",
+        "session-cell-shaft",
+        "route-to-silo-section",
+        "register-form",
+        "liner-notes-transcripts"
+      ],
+      "hero": {
+        "medium": "typography (condensed column with decaying echo lines)",
+        "geometry": "tall narrow vertical column, off-centre, full viewport height"
+      },
+      "axes": {
+        "information_architecture": "two layers: vertical art shaft plus fixed practical hatch",
+        "spatial_grammar": "single narrow vertical column descending through stacked cells",
+        "typography_voice": "condensed industrial display with echo decay, humanist reading, mono data",
+        "color_strategy": "near-monochrome concrete with one harbour-signal accent reserved for actions",
+        "media_grammar": "type-led; opt-in sound fragments with transcripts; real silo photos only later",
+        "density_rhythm": "long silent drops between dense practical cells",
+        "interaction_model": "scroll descent with opt-in listening; hatch toggle",
+        "emotional_mechanism": "anticipation through slowing down and vertical immersion"
+      },
+      "nav_labels": [
+        "Praktisch / Practical",
+        "Data / Dates",
+        "Bereikbaarheid / Getting there",
+        "Aanmelden / Register",
+        "Toegankelijkheid / Access",
+        "NL | EN"
+      ],
+      "copy_samples": [
+        "NL: Daal af. Elke cel is een luistersessie van veertig minuten voor twaalf mensen. (placeholder)",
+        "EN: Each cell is one listening session. Free. Register for a time below.",
+        "NL: Vol? Dan kom je op de wachtlijst en mailen we je als er een plek vrijkomt."
+      ],
+      "strengths": [
+        "Central gesture comes directly from the silo typology (T-2) and sound decay (T-1)",
+        "Works on mobile as a natural vertical scroll",
+        "Practical layer stays conventional and fixed"
+      ],
+      "risks": [
+        "Becomes a dark mood page without real proof",
+        "Echo typography could be read repeatedly by screen readers",
+        "Long Dutch words in narrow column"
+      ],
+      "structured_signature": {
+        "hero_geometry": "vertical-column",
+        "product_layout": "editorial-list",
+        "section_flow": "vertical-descent",
+        "spatial_family": "shaft",
+        "font_display": "barlow condensed",
+        "font_body": "commissioner",
+        "palette_logic": "monochrome-signal"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Partituur / Score: the festival as a graphic score",
+      "thesis": "The site is a horizontal graphic score of the festival days drawn from the silo spectrogram; sessions are marks on the score that open into details, and visitors scrub time to listen and read.",
+      "reading_path": [
+        "spectrogram-score-field",
+        "time-scrubber",
+        "session-marks",
+        "impulse-response-player",
+        "practical-legend",
+        "register-drawer"
+      ],
+      "hero": {
+        "medium": "generative spectrogram visual from the silo impulse response",
+        "geometry": "full-width horizontal band scrolling sideways"
+      },
+      "axes": {
+        "information_architecture": "time-based score: days as horizontal timeline, sessions as marks",
+        "spatial_grammar": "horizontal landscape band with a legend panel",
+        "typography_voice": "small technical mono annotations like score instructions",
+        "color_strategy": "data heat-map ramp derived from the spectrogram amplitude",
+        "media_grammar": "generated data visual and audio player lead; text annotates",
+        "density_rhythm": "uniformly dense field, information everywhere at small size",
+        "interaction_model": "horizontal scrubbing and drawer details",
+        "emotional_mechanism": "curiosity through decoding a notation"
+      },
+      "nav_labels": [
+        "Legenda / Legend",
+        "Data / Dates",
+        "Route",
+        "Aanmelden / Register",
+        "NL | EN"
+      ],
+      "copy_samples": [
+        "EN: Read the score left to right. Each mark is a session; select it to register.",
+        "NL: Dag 1, 19:00, cel 3. Gratis. 40 minuten."
+      ],
+      "strengths": [
+        "Genuinely non-text-led hero",
+        "Maps dates onto the art itself"
+      ],
+      "risks": [
+        "Horizontal scrubbing is hard on mobile and keyboard",
+        "Depends entirely on P-1 impulse response which does not exist",
+        "Heat-map ramp is easy to misread as colour meaning"
+      ],
+      "structured_signature": {
+        "hero_geometry": "horizontal-band",
+        "product_layout": "timeline-marks",
+        "section_flow": "score-timeline",
+        "spatial_family": "notation",
+        "font_display": "ibm plex mono",
+        "font_body": "ibm plex mono",
+        "palette_logic": "data-ramp"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Stilte / Silence: liner notes in an empty room",
+      "thesis": "Radical restraint: one near-empty white page with a single invitation to listen; all content exists as written transcripts of sounds and liner notes, in one typeface family, so reading becomes the listening.",
+      "reading_path": [
+        "silence-field",
+        "single-invitation-line",
+        "sound-transcripts",
+        "plain-dates-list",
+        "route-text",
+        "register-plain"
+      ],
+      "hero": {
+        "medium": "empty space with one line of text",
+        "geometry": "near-empty full viewport, single line low-left"
+      },
+      "axes": {
+        "information_architecture": "one long linear document like liner notes",
+        "spatial_grammar": "generous white field, left-aligned single text column",
+        "typography_voice": "single-family oldstyle book serif in several sizes",
+        "color_strategy": "paper white and black ink only",
+        "media_grammar": "text only; sound described rather than played",
+        "density_rhythm": "sparse, even, slow",
+        "interaction_model": "plain reading and links; no effects",
+        "emotional_mechanism": "contemplation through absence"
+      },
+      "nav_labels": [
+        "Data / Dates",
+        "Route",
+        "Aanmelden / Register",
+        "NL | EN"
+      ],
+      "copy_samples": [
+        "NL: Hier is het stil. Dat blijft het tot je gaat luisteren.",
+        "EN: Transcript, cell 2: a low hum, then rain on the roof hatch, twelve seconds of decay."
+      ],
+      "strengths": [
+        "Most accessible and robust",
+        "Single-family option; transcripts are inclusive by design"
+      ],
+      "risks": [
+        "Can read as unfinished or broken",
+        "Gives no sense of the silo as a place (T-2, T-3 weak)",
+        "White minimalism is a common gallery-site default"
+      ],
+      "structured_signature": {
+        "hero_geometry": "empty-field",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "eb garamond",
+        "font_body": "eb garamond",
+        "palette_logic": "monochrome-paper"
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Strong single gesture: narrow off-centre column against a mostly empty field echoes the silo cell; risk of monotony over a long scroll, needs cell-to-cell scale changes.",
+      "visual_rhythm": "Alternation of long silent drops and compact practical cells gives a breathing rhythm similar to session/pause; must not become endless empty scroll.",
+      "information_order": "Art first, but the hatch makes dates/route/register reachable in one step; each cell carries its own register link.",
+      "imagery": "Type-led until real silo photos exist; later, looking-up shaft photographs reinforce the vertical idea. No stock allowed.",
+      "typography": "Condensed display suits industrial signage and the narrow column; echo decay is the signature; Dutch compounds need a minimum measure.",
+      "color": "Concrete monochrome with one signal accent makes the accent functional (hatch, live state), not decorative.",
+      "interaction": "Scroll descent is native on mobile; opt-in sound with transcripts; static fallback straightforward.",
+      "emotional_narrative": "Descent mirrors entering the silo and slowing down; ends in the practical floor and liner notes to keep."
+    },
+    "D2": {
+      "composition": "Striking horizontal band, but landscape geometry fights the vertical silo and phones.",
+      "visual_rhythm": "Uniform density, little pause; the score is always busy, which contradicts listening.",
+      "information_order": "Dates are embedded in the art; finding the next session requires decoding the notation first.",
+      "imagery": "Generated spectrogram is original but depends on P-1, which is not recorded yet.",
+      "typography": "Mono annotations are apt for a score but small sizes hurt readability for SEG-2.",
+      "color": "Heat-map ramp risks implying meaning and fails contrast at the low end.",
+      "interaction": "Horizontal scrubbing is hard with keyboard, screen reader and touch; drawer pattern adds focus management complexity.",
+      "emotional_narrative": "Curiosity and decoding; intellectually rich but cooler, less about the place."
+    },
+    "D3": {
+      "composition": "Courageous emptiness; but the composition is close to many gallery and studio sites.",
+      "visual_rhythm": "Even and slow; few changes in scale, so it may feel flat across a long document.",
+      "information_order": "Clearest order of all three; dates and route are easy to reach.",
+      "imagery": "No imagery at all; the silo never becomes visible or audible.",
+      "typography": "Single oldstyle family reads beautifully but connotes literary publishing rather than concrete industry.",
+      "color": "Paper and ink only; accessible, but loses any harbour/industrial reference.",
+      "interaction": "Plain links; very robust; nothing to learn.",
+      "emotional_narrative": "Contemplation through absence; can tip into \"unfinished\" for first-time visitors."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "Its signature gesture (vertical descent with reverb decay) is derived from the silo typology and sound decay (T-1, T-2) and cannot be transplanted onto an unrelated festival",
+      "Vertical scroll is native on phones, so the art gesture and mobile usability align (O-1, O-3)",
+      "The hatch keeps the task layer typical and always reachable (R-03, R-30) while expression leads (O-1)"
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "Horizontal scrubbing conflicts with mobile and keyboard use and with the vertical silo; the whole hero depends on an impulse response (P-1) that does not exist yet, so the concept cannot be reviewed honestly."
+      },
+      {
+        "id": "D3",
+        "reason": "Removes the silo as a place (T-2, T-3 unexpressed) and risks reading as an unfinished gallery template; its book-serif voice connotes publishing rather than harbour concrete."
+      }
+    ],
+    "borrowed": [
+      {
+        "from": "D3",
+        "element": "Transcripts as liner notes, and its plain reading order for the practical floor"
+      },
+      {
+        "from": "D2",
+        "element": "A small score strip next to each sound fragment as a visual equivalent for deaf visitors"
+      }
+    ],
+    "rejected_safe_candidate": "The predictable festival template (crowd photo hero, line-up grid, ticket band, sponsor strip) was named and refused before generating directions; it would be transferable to any festival and use stock imagery.",
+    "tradeoff": "Artistic risk: a long, sparse descent could hide information; mitigation: fixed hatch, per-cell register links, skip link and static reduced-motion layout."
+  },
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "area": "composition",
+      "decision": "One narrow off-centre vertical column through the whole page; sessions as stacked cells with large silent drops between them; scale shifts per cell to avoid monotony.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-2"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O-1"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "A tall narrow void is the silo cell itself; descending it makes the page a section drawing of the venue."
+        }
+      ]
+    },
+    {
+      "id": "DEC-2",
+      "area": "information-architecture",
+      "decision": "Two layers: art shaft and a fixed hatch opening the practical floor (Data / Dates, Bereikbaarheid / Getting there, Aanmelden / Register, Toegankelijkheid / Access); skip link first in DOM; separate /nl/ and /en/ pages.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-30"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-4"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O-3"
+        }
+      ]
+    },
+    {
+      "id": "DEC-3",
+      "area": "typography",
+      "decision": "Display: Barlow Condensed (condensed-poster, industrial signage) for the reverb column, echo lines as aria-hidden decorative copies with decreasing opacity; reading: Commissioner (humanist); data: IBM Plex Mono for times and places. Task labels never in display face. Licences and NL glyphs (ij, ë, é) NOT_TESTED.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-3"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-14"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-12"
+        }
+      ]
+    },
+    {
+      "id": "DEC-4",
+      "area": "color",
+      "decision": "Tokens: shaft-dark #101112, silo-paper #E4E2DD, concrete-ink #1B1C1D, concrete-mid #8A8884 (on dark only), concrete-mid-on-paper #62605C, signal #F2B705 (hatch, focus, live states only), signal-deep #7A4E00 (signal on paper). Final concrete values to be resampled from P-2 photos.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-3"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-13"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        }
+      ]
+    },
+    {
+      "id": "DEC-5",
+      "area": "imagery",
+      "decision": "No imagery until real silo photographs (P-2) with rights exist; then upward shaft views for cells and a human-height quay approach for the route; mobile focal point on the hatch opening. No stock, no textures as decoration.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-04"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-12"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "P-2"
+        }
+      ]
+    },
+    {
+      "id": "DEC-6",
+      "area": "conversion",
+      "decision": "Free registration per session: name, email, places (1-2), optional access needs; no account; \"Gratis, geen kosten / Free, no fees\" next to every register link; waitlist when full; availability only from live data; confirmation as door ticket plus cancel link.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-17"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-05"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-3"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O-2"
+        }
+      ]
+    },
+    {
+      "id": "DEC-7",
+      "area": "interaction",
+      "decision": "Sound strictly opt-in with play/stop and volume, never autoplay; scroll descent via CSS sticky with a static fallback; reduced-motion removes echo decay; form submits without JS; states: sending, error, full/waitlist, success, cancelled.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-19"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-10"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ENG-03"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-6"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-25"
+        }
+      ]
+    },
+    {
+      "id": "DEC-8",
+      "area": "accessibility",
+      "decision": "Every sound fragment has a transcript and a small visual score strip; access page states verified facts only (step-free, lift, seating, sound level) or \"nog niet bevestigd / not yet confirmed\"; focus ring in signal colour on dark.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-29"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-7"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-6"
+        }
+      ]
+    },
+    {
+      "id": "DEC-9",
+      "area": "performance",
+      "decision": "Budget: no audio in the initial load; fragments lazy-loaded on opt-in as compressed files; two font families subset to Latin-ext; LCP <= 2.5 s on mid-range mobile to be measured (NOT_RUN).",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-20"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-11"
+        }
+      ]
+    },
+    {
+      "id": "DEC-10",
+      "area": "copy",
+      "decision": "Literal, low-key NL/EN copy; equal content per language; placeholder name and placeholder dates visibly labelled; no hype words.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-22"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "P-6"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-5"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-1",
+      "text": "Gratis / Free registration",
+      "type": "price",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:free registration",
+      "visible_label": false
+    },
+    {
+      "id": "C-2",
+      "text": "Places available / session full (per session)",
+      "type": "availability",
+      "source": "LIVE_DATA",
+      "evidence_ref": "P-5",
+      "visible_label": true,
+      "note": "Only rendered when the registration backend provides a timestamped count; otherwise omitted."
+    },
+    {
+      "id": "C-3",
+      "text": "Festival name, dates, session titles and durations in the concept",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "P-6",
+      "visible_label": true
+    },
+    {
+      "id": "C-4",
+      "text": "Venue in an abandoned Rotterdam harbour silo",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:venue",
+      "visible_label": false
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "real-deadline",
+      "purpose": "Help people register before a session date passes",
+      "honest_basis": "Actual session dates from P-3; no countdown timers"
+    },
+    {
+      "tactic": "live-availability",
+      "purpose": "Let visitors know if a session is full and offer the waitlist",
+      "honest_basis": "Counts from the live registration system P-5 with timestamp"
+    },
+    {
+      "tactic": "reassurance-contact",
+      "purpose": "Help visitors with access questions or registration problems",
+      "honest_basis": "Organiser email address (to be supplied)"
+    },
+    {
+      "tactic": "risk-reduction",
+      "purpose": "Lower the commitment of a limited place",
+      "honest_basis": "Free registration and a working cancel link that frees the place"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "EXP-1",
+      "status": "PROPOSED",
+      "metric": "Task success: find next session date and route to entrance; describe the concept afterwards",
+      "variants": [
+        "D1 prototype NL",
+        "D1 prototype EN"
+      ],
+      "sample_size": "5-8 participants per language (qualitative)",
+      "duration_days": 7,
+      "method": "Moderated usability test plus five-second test (R-36); no A/B test because traffic is low",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-1",
+        "DEC-2",
+        "DEC-6"
+      ],
+      "notes": "Primary objective O-1 is served by the shaft; O-2/O-3 by hatch and per-cell register links. Not STRONG because schedule and capacity (P-3, P-5) are missing, so the register path cannot be judged with real content."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-1",
+        "DEC-3",
+        "DEC-7"
+      ],
+      "notes": "Descent, reverb decay and the calm practical floor carry the same slowing-down hypothesis into the task path; the feeling remains a hypothesis (R-37) and untested with visitors."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-1",
+        "anti_generic.py"
+      ],
+      "notes": "anti_generic.py --plan found no formula sequence or clone; the gesture is derived from silo facts. Rated ADEQUATE, not STRONG, because no rendered comparison exists and portfolio vocabulary is too small for a meaningful signature match."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "No design rendered at PLAN stage."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-2",
+        "DEC-6",
+        "DEC-10"
+      ],
+      "notes": "Literal bilingual task labels, two-field form, grouped conditions; risk remains that first-time visitors do not notice the hatch: to test (research question 2)."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "WEAK",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-7",
+        "DEC-8",
+        "DEC-9"
+      ],
+      "notes": "Plan covers audio control, transcripts, reduced motion and focus; but venue access facts are unknown (P-4), the audio/font budget is unmeasured and one proposed grey token failed contrast on paper before repair (REP-1)."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-7"
+      ],
+      "notes": "Static HTML, CSS sticky descent and no-JS form are buildable; registration backend (P-5) is not specified and must be chosen with the organiser."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "AUTOMATED_CHECK",
+      "tool": "scripts/ethics_scan.py --plan",
+      "evidence_refs": [
+        "ethics_scan.py"
+      ],
+      "notes": "ethics_scan.py --plan passed claims and persuasion structure; proof gaps are explicit; placeholders labelled. The scan covers plan structure only, not future page copy."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "REP-1",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P1",
+      "weakness": "Proposed token concrete-mid #8A8884 on silo-paper #E4E2DD measured 2.73:1, failing text (4.5:1) and non-text (3:1) contrast.",
+      "proposal": "Restrict #8A8884 to shaft-dark backgrounds (5.34:1) and add concrete-mid-on-paper #62605C (4.85:1) for secondary text on paper.",
+      "status": "VERIFIED",
+      "verification": {
+        "basis_type": "AUTOMATED_CHECK",
+        "tool": "scripts/palette_engine.py contrast() via scratchpad helper",
+        "evidence_refs": [],
+        "result": "Recomputed: #62605C on #E4E2DD 4.85:1, #8A8884 on #101112 5.34:1, #F2B705 on #101112 10.4:1, #1B1C1D on #E4E2DD 13.18:1. Token pairs only, not rendered pages."
+      }
+    },
+    {
+      "id": "REP-2",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P1",
+      "weakness": "Venue access facts (step-free route, lift, seating, sound level, temperature) are unknown; an industrial ruin may not be accessible and the site could hide it.",
+      "proposal": "Add a Toegankelijkheid / Access page in the hatch that states verified facts or \"not yet confirmed\"; request a site visit (research question 3); offline email alternative.",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Applied in plan (DEC-8, nav labels D1); facts still missing, so the gap is visible rather than solved."
+      }
+    },
+    {
+      "id": "REP-3",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P2",
+      "weakness": "Audio and font payload unbudgeted; sound-led sites tend to preload audio.",
+      "proposal": "No audio in initial load, lazy-load on opt-in, two subset font families, measure LCP/INP/CLS at build.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Re-reviewed: DEC-9 records the budget; measurement NOT_RUN until a build exists."
+      }
+    },
+    {
+      "id": "REP-4",
+      "criterion": "hierarchy-usability",
+      "severity": "P2",
+      "weakness": "First critique of D1 had registration only at the bottom of the shaft; visitors might never reach it.",
+      "proposal": "Per-cell literal register links plus hatch entry in first viewport.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Re-reviewed plan: every session cell and the hatch carry Aanmelden / Register; to confirm in moderated test."
+      }
+    },
+    {
+      "id": "REP-5",
+      "criterion": "evidence-honesty",
+      "severity": "P1",
+      "weakness": "Risk of implying a real Rotterdam silo venue or affiliation for a fictional festival.",
+      "proposal": "No real venue names, logos or photos; placeholder name and address labelled as concept (C-3, P-6).",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Applied in must_avoid, claims and DEC-10; to be rechecked in build copy with anti_generic.py --html and a manual review."
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {},
+    "portfolio_comparison_note": "PORTFOLIO_MEMORY uses a small vocabulary (only \"split\" as hero_geometry). D1 uses its terms where they fit (editorial-list); other values are new words that score 0 by exact match without proving difference. Visual comparison with real screenshots is NOT_RUN."
+  },
+  "bold_selection": {
+    "predictable_industry_template": "Festival site: full-bleed crowd photo with date overlay, line-up grid of artist cards, ticket CTA band, sponsor logo strip.",
+    "boldness_levels": {
+      "D1": 5,
+      "D2": 5,
+      "D3": 4
+    },
+    "daring_count": 3,
+    "note": "All three are daring; no conventional baseline was used as a candidate. The refused template is named above."
+  },
+  "scenes": [
+    {
+      "id": "SC-1",
+      "visitor_question": "What is this?",
+      "feeling": "arrested curiosity, slowing down",
+      "proof": "placeholder name; later P-1 reverb timing",
+      "leading_medium": "typography (reverb column)",
+      "action": "Open hatch or descend",
+      "headline_mode": "single word decaying"
+    },
+    {
+      "id": "SC-2",
+      "visitor_question": "What happens in the silo?",
+      "feeling": "anticipation",
+      "proof": "P-1 opt-in fragment with transcript",
+      "leading_medium": "sound (opt-in) with transcript",
+      "action": "Listen or continue",
+      "headline_mode": "short statement"
+    },
+    {
+      "id": "SC-3",
+      "visitor_question": "Which sessions are there and when?",
+      "feeling": "orientation",
+      "proof": "P-3 schedule",
+      "leading_medium": "stacked session cells with mono data",
+      "action": "Register for this session",
+      "headline_mode": "session title + time"
+    },
+    {
+      "id": "SC-4",
+      "visitor_question": "How do I get to the silo and can I get in?",
+      "feeling": "practical calm",
+      "proof": "P-4 route and access facts; P-2 quay photo",
+      "leading_medium": "photograph + numbered route steps",
+      "action": "Open route in map app",
+      "headline_mode": "literal label"
+    },
+    {
+      "id": "SC-5",
+      "visitor_question": "Can I still get a place?",
+      "feeling": "confidence",
+      "proof": "P-5 live availability",
+      "leading_medium": "form",
+      "action": "Register or join waitlist",
+      "headline_mode": "literal label"
+    },
+    {
+      "id": "SC-6",
+      "visitor_question": "What did I just hear / what do I keep?",
+      "feeling": "reflective",
+      "proof": "transcripts as liner notes",
+      "leading_medium": "long-form text",
+      "action": "Save confirmation, read notes",
+      "headline_mode": "quiet heading"
+    }
+  ],
+  "typography": {
+    "status": "DRAFT; twelve-candidate handoff NOT_RUN",
+    "candidates_considered": {
+      "condensed-poster": [
+        "Barlow Condensed",
+        "Archivo Narrow",
+        "Fjalla One"
+      ],
+      "industrial-technical": [
+        "IBM Plex Sans Condensed",
+        "Rajdhani"
+      ],
+      "humanist-reading": [
+        "Commissioner",
+        "Fira Sans",
+        "Alegreya Sans"
+      ],
+      "monospace-information": [
+        "IBM Plex Mono",
+        "JetBrains Mono"
+      ],
+      "oldstyle-book": [
+        "EB Garamond",
+        "Literata"
+      ]
+    },
+    "chosen_roles": {
+      "display": "Barlow Condensed",
+      "reading": "Commissioner",
+      "data": "IBM Plex Mono"
+    },
+    "glyph_specimen": "NOT_RUN: font_catalog.py specimen emits DE/TR strings; NL specimen (IJsselmeer, ijs, geëerd, café, ’t) still to render",
+    "license_status": "NOT_TESTED"
+  },
+  "color": {
+    "architectures": {
+      "D1": "near-monochrome concrete + one functional signal accent",
+      "D2": "data heat-map ramp",
+      "D3": "paper and ink only"
+    },
+    "chosen": "D1",
+    "tokens": {
+      "shaft-dark": "#101112",
+      "silo-paper": "#E4E2DD",
+      "concrete-ink": "#1B1C1D",
+      "concrete-mid": "#8A8884",
+      "concrete-mid-on-paper": "#62605C",
+      "signal": "#F2B705",
+      "signal-deep": "#7A4E00"
+    },
+    "contrast_checked_pairs": "token pairs via palette_engine.contrast (see REP-1)",
+    "palette_engine_select": "NOT_RUN"
+  },
+  "not_run": [
+    "Browser rendering and screenshots (BROWSER_PROTOCOL) - no build at PLAN stage",
+    "design-manifest.json, studio.py init/seal-source, validate_studio_manifest.py - build not requested",
+    "anti_generic.py --html and ethics_scan.py --html - no HTML",
+    "site_qa.py, validate_ui_icons.py, validate_typographic_composition.py - no HTML",
+    "Moderated usability tests EXP-1 and co-design with deaf/hard-of-hearing participants",
+    "Core Web Vitals measurement",
+    "Font licence, NL glyph specimen and twelve-candidate typography handoff",
+    "palette_engine.py select and three-colour architecture handoff with real photo sampling",
+    "Portfolio comparison with real screenshots (Design Memory)",
+    "Venue facts, schedule, recordings, photos and registration backend (proof P-1 to P-5)"
+  ]
+}

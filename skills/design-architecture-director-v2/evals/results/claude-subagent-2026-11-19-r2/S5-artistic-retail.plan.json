@@ -1,0 +1,1568 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "Claude (claude-opus-5-5) as evaluation subagent following design-architecture-director-v2 2.2.0",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "A fictional studio in Istanbul sells hand-thrown, glaze-experimental ceramics (about 120 one-off and small-batch pieces) online to collectors and design-conscious buyers in Europe. Goal: more online product sales and repeat collectors. Each piece has photos, dimensions and the maker's notes. English and Turkish.",
+    "platform": "static (route --target static); commerce back end not chosen",
+    "languages": [
+      "en",
+      "tr"
+    ],
+    "fact_labels": [
+      {
+        "fact": "Studio is in Istanbul; pieces are hand-thrown and glaze-experimental",
+        "label": "USER_GIVEN"
+      },
+      {
+        "fact": "About 120 pieces, one-off and small-batch",
+        "label": "USER_GIVEN"
+      },
+      {
+        "fact": "Each piece has photos, dimensions and maker's notes",
+        "label": "USER_GIVEN"
+      },
+      {
+        "fact": "Buyers are collectors and design-conscious buyers in Europe",
+        "label": "USER_GIVEN"
+      },
+      {
+        "fact": "Languages English and Turkish",
+        "label": "USER_GIVEN"
+      },
+      {
+        "fact": "Photo quality, lighting consistency and colour fidelity of existing photos",
+        "label": "UNKNOWN"
+      },
+      {
+        "fact": "Prices, currencies, shipping, import VAT/duty handling to the EU, returns and breakage policy",
+        "label": "UNKNOWN"
+      },
+      {
+        "fact": "Food-safety status of each glaze",
+        "label": "UNKNOWN"
+      },
+      {
+        "fact": "Existing traffic volume (assumed low for a 120-piece studio)",
+        "label": "INFERRED"
+      },
+      {
+        "fact": "Studio name, maker identity, history, press, reviews",
+        "label": "UNKNOWN"
+      },
+      {
+        "fact": "Client is fictional; this is a concept plan, not a real business record",
+        "label": "USER_GIVEN"
+      }
+    ]
+  },
+  "route_flags": {
+    "photos": true,
+    "hospitality": false,
+    "interaction": false
+  },
+  "purpose": {
+    "context_tags": [
+      "retail-ecommerce",
+      "product-sales",
+      "multilingual",
+      "pricing",
+      "low-traffic"
+    ],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF: router gave retail-ecommerce, product-sales, multilingual. Added pricing (every piece is individually priced and EU delivery adds shipping and import charges) and low-traffic (INFERRED: a 120-piece studio is unlikely to have traffic for powered A/B tests). Not added: experimental-cultural / expressive-priority (artistic product that must sell stays standard, per DESIGN_PIPELINE), luxury (no evidence of luxury positioning), people-photography (no maker photos given).",
+    "who": {
+      "segments": [
+        {
+          "id": "S1",
+          "description": "Ceramics collectors in Europe who already buy studio pottery and follow makers; they buy specific pieces for a glaze, form or maker, often returning when new work is fired.",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "N1",
+              "need": "See the true glaze surface and colour of the exact piece, at several angles and in close detail, because each piece is unique"
+            },
+            {
+              "id": "N2",
+              "need": "Know exact dimensions, weight and scale before buying an object they cannot handle"
+            },
+            {
+              "id": "N3",
+              "need": "Read the maker's notes: clay, glaze test, firing and what makes this piece unusual"
+            },
+            {
+              "id": "N4",
+              "need": "Be told honestly when new pieces come out of the kiln, without being nagged"
+            },
+            {
+              "id": "N5",
+              "need": "Find pieces by glaze family, form and size across about 120 items without paging through everything"
+            }
+          ],
+          "barriers": [
+            "Fear of breakage in international shipping from Istanbul",
+            "Uncertainty about import VAT, duties and customs delays into the EU",
+            "Screen colour may not match the real glaze",
+            "No prior relationship with the studio; unknown seller reliability"
+          ],
+          "cultural_context": "Multiple European countries; reads English as working language (INFERRED), expects EUR prices and EU-style consumer terms (returns, total price). Collector vocabulary: clay body, cone, reduction, crawl, crackle."
+        },
+        {
+          "id": "S2",
+          "description": "Design-conscious buyers in Europe furnishing a home or buying a gift; they care about form, colour and how a piece sits in a room more than about firing chemistry.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N6",
+              "need": "Judge how the piece will look in a room: scale against familiar objects and in daylight"
+            },
+            {
+              "id": "N7",
+              "need": "Know the use: decorative only, or food-safe, dishwasher-safe, holds water"
+            },
+            {
+              "id": "N8",
+              "need": "See the full price including delivery and import charges before checkout"
+            },
+            {
+              "id": "N9",
+              "need": "A short, plain checkout without forced account creation, with gift options if real"
+            }
+          ],
+          "barriers": [
+            "Unfamiliar technical vocabulary in maker notes",
+            "Unique items cannot be compared to a known brand standard",
+            "Return of a fragile item from abroad seems difficult"
+          ],
+          "cultural_context": "European, varied languages; English as a second language for many, so plain wording and short labels matter. Do not assume national taste from stereotypes (R-22)."
+        },
+        {
+          "id": "S3",
+          "description": "Turkish-speaking buyers and visitors (Istanbul and diaspora in Europe) reading the Turkish version, including local press and stockists.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N10",
+              "need": "Full parity of Turkish content, including maker notes and terms, not a partial translation"
+            },
+            {
+              "id": "N11",
+              "need": "Local pickup or studio visit as an alternative to shipping if the studio offers it"
+            }
+          ],
+          "barriers": [
+            "Turkish strings run longer; truncated labels and broken dotted/dotless i casing (İ/ı) signal carelessness",
+            "Prices in EUR only may confuse domestic buyers"
+          ],
+          "cultural_context": "Turkish locale with correct casing rules (tr text-transform for İ/ı), TRY expectations for domestic buyers; studio is local to them."
+        }
+      ]
+    },
+    "research_questions": [
+      "What share of current or expected buyers are repeat collectors versus first-time design buyers, and in which countries?",
+      "Does the studio ship DDP (import charges prepaid) or DAP to the EU, and what are typical charges and delivery times?",
+      "What is the breakage and return policy, and how are pieces packed?",
+      "Which glazes are food-safe, and can the maker state it per piece?",
+      "Are the existing photos colour-consistent (same light, grey card), and are there detail and scale shots for every piece?",
+      "Which words do collectors actually use to search for these pieces (glaze names, forms) in EN and TR? Test with five to eight collector interviews or a card sort."
+    ],
+    "why": {
+      "objectives": [
+        {
+          "id": "O1",
+          "objective": "Increase online product sales of the 120-piece catalogue",
+          "metric": "Completed online orders per month and product-page-to-basket rate, against an 8-week baseline measured before launch",
+          "priority": 1
+        },
+        {
+          "id": "O2",
+          "objective": "Turn first buyers into repeat collectors",
+          "metric": "Share of customers placing a second order within 12 months; kiln-opening notice sign-ups and their purchase rate",
+          "priority": 2
+        },
+        {
+          "id": "O3",
+          "objective": "Reduce pre-purchase doubt about shipping, import charges and breakage",
+          "metric": "Checkout abandonment at the delivery step and number of pre-sale emails asking about shipping or customs",
+          "priority": 3
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Discerning curiosity that settles into confidence: the visitor looks closely at a glaze, understands why this piece is singular, then feels sure about scale, use, total price and safe delivery.",
+      "why_appropriate": "The products are unique glaze results, so the visceral layer should reward close looking (curiosity); the behavioural layer must remove the cross-border and fragility doubts that block a purchase (confidence); the reflective layer is the collector's sense of owning a documented, singular piece from a named maker.",
+      "avoid": "Gallery intimidation (no prices, cold silence), luxury aloofness, fake rarity pressure ('only 1 left!' banners), craft-fair folksiness or Ottoman/Iznik tile pastiche the studio has not claimed.",
+      "layers": {
+        "visceral": "Macro glaze surfaces from the actual pieces, quiet clay-coloured ground",
+        "behavioural": "Fast filtering by glaze family, form and size; dimensions, use and total price next to the basket action",
+        "reflective": "Maker's note and firing record stored with the order; sold-pieces archive showing the body of work"
+      },
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "P1",
+        "asset": "Product photos for each of about 120 pieces (supplied)",
+        "status": "AVAILABLE",
+        "supports": "N1, N6; primary proof of the product (R-11)",
+        "note": "Existence USER_GIVEN; quality, angle coverage and colour consistency not inspected: NOT_RUN"
+      },
+      {
+        "id": "P2",
+        "asset": "Dimensions per piece (supplied)",
+        "status": "AVAILABLE",
+        "supports": "N2, N6"
+      },
+      {
+        "id": "P3",
+        "asset": "Maker's notes per piece (supplied)",
+        "status": "AVAILABLE",
+        "supports": "N3; authenticity through real practice (R-23)",
+        "note": "Length, language (EN/TR) and tone not inspected"
+      },
+      {
+        "id": "P4",
+        "asset": "Macro glaze detail shots and a raking-light shot per piece, shot with a grey card under consistent daylight-balanced light",
+        "status": "TO_PRODUCE",
+        "supports": "N1; glaze tile index of direction A"
+      },
+      {
+        "id": "P5",
+        "asset": "Scale shot (piece in hand or beside a standard object) per form type",
+        "status": "TO_PRODUCE",
+        "supports": "N2, N6"
+      },
+      {
+        "id": "P6",
+        "asset": "Per-piece use and food-safety statement from the maker",
+        "status": "MISSING",
+        "supports": "N7"
+      },
+      {
+        "id": "P7",
+        "asset": "Shipping, import VAT/duty, packing and breakage/return policy for EU and Turkey",
+        "status": "MISSING",
+        "supports": "N8, O3; R-01"
+      },
+      {
+        "id": "P8",
+        "asset": "Prices per piece and currency policy (EUR/TRY)",
+        "status": "MISSING",
+        "supports": "N8; R-01, R-27"
+      },
+      {
+        "id": "P9",
+        "asset": "Photo of the packed parcel / packing method",
+        "status": "TO_PRODUCE",
+        "supports": "breakage barrier"
+      },
+      {
+        "id": "P10",
+        "asset": "Collector reviews or press with provenance",
+        "status": "MISSING",
+        "supports": "Trust for new visitors; do not invent (R-04)"
+      },
+      {
+        "id": "P11",
+        "asset": "Maker and studio photos (wheel, kiln, Istanbul workshop) with consent",
+        "status": "TO_PRODUCE",
+        "supports": "R-23 authenticity; studio page"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Add this specific piece to the basket and complete checkout with the total including delivery and import charges shown",
+        "type": "purchase"
+      },
+      "secondary": [
+        {
+          "action": "Sign up for the kiln-opening notice (optionally filtered by glaze family)",
+          "type": "subscribe"
+        },
+        {
+          "action": "Ask the maker a question about a specific piece (email form carrying the piece ID)",
+          "type": "contact"
+        },
+        {
+          "action": "Save a piece to a collector shelf without an account (local) or with an optional account",
+          "type": "engage"
+        }
+      ],
+      "offline_alternative": "Email the studio about a piece (piece ID prefilled); studio visit or local pickup in Istanbul only if the studio confirms it (UNKNOWN)."
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "T1",
+          "trait": "Glaze experimentation: every piece is a documented glaze result, not a repeatable SKU",
+          "evidence": "USER_BRIEF: 'glaze-experimental', 'one-off and small-batch pieces'"
+        },
+        {
+          "id": "T2",
+          "trait": "Maker-authored: hand-thrown pieces each accompanied by the maker's own notes",
+          "evidence": "USER_BRIEF: 'hand-thrown', 'each piece has ... the maker's notes'"
+        },
+        {
+          "id": "T3",
+          "trait": "An Istanbul studio speaking to Europe in two languages",
+          "evidence": "USER_BRIEF: 'studio in Istanbul', 'buyers in Europe', 'English and Turkish'"
+        }
+      ],
+      "architecture_idea": "The site is the studio's glaze test-tile wall: the catalogue index is a wall of square surface crops taken from each real piece, grouped by glaze family the way potters pin test tiles; each tile opens into the whole piece with its firing record, measured outline and the maker's note, so browsing is literally reading the glaze research.",
+      "must_avoid": [
+        "Iznik/Ottoman tile ornament or tulip motifs used as decoration (not claimed by the studio)",
+        "Invented heritage, founder myth or 'centuries-old tradition' copy",
+        "Fake scarcity banners; unique items are shown as 'available' or 'sold' from live stock only",
+        "Generic marble-and-eucalyptus stock lifestyle imagery",
+        "Uppercase monospace label systems and italic-serif interruptions already overused in the portfolio memory"
+      ]
+    }
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose the test-tile ledger (A) because it makes the brand's one true differentiator, glaze experimentation, the browsing structure itself; borrow the slow single-piece view from B for product pages and the maker's voice from C for notes.",
+        "evidence_refs": [
+          "USER_BRIEF:glaze-experimental",
+          "R-03",
+          "EV-BEH-07"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Traits come only from the brief: glaze research, maker authorship, Istanbul-to-Europe bilingualism. No heritage claims until the studio supplies them; the maker's notes are the authenticity asset (continuity and credibility from real practice).",
+        "evidence_refs": [
+          "R-23",
+          "EV-BRD-03",
+          "R-38",
+          "P3"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "120 unique items is a structured-choice problem, not a choice-overload problem: provide glaze-family entry points, filters and comparison of saved pieces rather than cutting the catalogue. Choice overload evidence is MIXED and should not be used to hide pieces.",
+        "evidence_refs": [
+          "EV-BEH-10",
+          "EV-BEH-11",
+          "R-09",
+          "EV-BEH-02"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "Collectors are USER_GIVEN but their search vocabulary, countries and shipping fears are inferred; run five to eight collector interviews and a glaze-family card sort in EN and TR before freezing labels. With low traffic, use moderated usability tests instead of A/B claims.",
+        "evidence_refs": [
+          "R-36",
+          "EV-MKT-02",
+          "R-22"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "The decisive doubts are total price with import charges, breakage and colour fidelity. Put price, delivery estimate to the visitor's country, use/food-safety and the basket action in one region on every piece page; kiln-opening notice is the honest repeat-collector lever.",
+        "evidence_refs": [
+          "R-01",
+          "R-27",
+          "R-40",
+          "EV-MKT-01",
+          "EV-MKT-12"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Primary labels: Pieces / Glazes / Sold archive / Studio / Shipping & care; TR: Parçalar / Sırlar / Satılanlar arşivi / Atölye / Kargo ve bakım. Glaze family is the primary facet, form and size secondary. Labels must work at Turkish length.",
+        "evidence_refs": [
+          "R-10",
+          "EV-BEH-12",
+          "R-15",
+          "EV-UX-12"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "The tile wall is a strong, specific image only if tiles are true macro crops at consistent scale; a wall of mixed crops becomes noise. Rhythm: dense tile wall, then one slow full-height piece view, then quiet ledger text.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT",
+          "EV-ART-11",
+          "R-41"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "Supplied photos (P1) are primary proof but not inspected; produce macro, raking-light and scale shots with a grey card (P4, P5). Tile crop must be from the actual piece, never a stock texture. Mobile focal point is the glaze surface for tiles and the full silhouette for piece pages.",
+        "evidence_refs": [
+          "R-11",
+          "R-12",
+          "EV-ART-09",
+          "EV-ART-01",
+          "P1",
+          "P4"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "Humanist sans (Commissioner) for interface, filters and data; an oldstyle book serif (Literata) for the maker's notes, so the maker's voice reads as a different, slower register. Turkish glyphs (ğ ş ı İ ç ö ü) must be checked in both: NOT_RUN.",
+        "evidence_refs": [
+          "R-14",
+          "EV-ART-04",
+          "R-15",
+          "EV-ART-03"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Near-neutral unglazed-porcelain grey ground and neutral near-black ink (no warm cream, no accent); the only saturated colour on the page comes from the glaze photographs, so UI colour never competes with or misrepresents a glaze. No colour-emotion claims.",
+        "evidence_refs": [
+          "R-13",
+          "EV-ART-05",
+          "EV-UX-01"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Tile-to-piece transition as a progressive enhancement (plain link without JS); filter changes announce result counts; sold state, empty filter result, basket conflict (piece sold while in basket) and payment failure designed as real states.",
+        "evidence_refs": [
+          "R-25",
+          "R-28",
+          "EV-BEH-14",
+          "R-19"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "WCAG 2.2 AA: glaze families named in text, not colour-only; alt text describes form and glaze surface; filters keyboard-operable with visible focus; reflow at 320 px; reduced motion disables zoom transitions. EU consumer e-commerce: flag likely European Accessibility Act scope to the owner.",
+        "evidence_refs": [
+          "R-29",
+          "EV-UX-01",
+          "EV-UX-02",
+          "EV-UX-13"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Static HTML catalogue generated from one structured data file per piece (EN/TR fields), responsive images with AVIF/WebP and width budgets so a 120-tile wall stays within LCP 2.5 s; checkout handed to an established commerce/payment provider rather than custom code.",
+        "evidence_refs": [
+          "R-20",
+          "EV-UX-11",
+          "R-32",
+          "EV-ENG-03",
+          "R-39"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Strongest plausible failure: the tile wall shows beautiful surfaces but visitors cannot tell what object, size or price they are looking at, and the missing shipping/import policy (P7) makes the total price unknowable, so curiosity never becomes a purchase.",
+        "evidence_refs": [
+          "R-26",
+          "EV-UX-09",
+          "R-01",
+          "P7"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "creative-director",
+        "concern": "A wall of glaze macro crops hides the object: form, size and price are invisible at index level, so S2 design buyers (form-first) cannot shop and the beauty compensates for a usability defect.",
+        "resolution": "ACCEPTED",
+        "outcome": "Each tile carries a small silhouette outline, title, dimension and price in text below the crop; a Surface/Whole toggle switches the wall to full-object photos, and Whole is the default on mobile (repair RP2)."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "The slow full-height piece view borrowed from B pushes price and the basket action below the first viewport on mobile.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "The piece page opens with the photo at a capped height and a sticky compact bar (price incl. delivery estimate, Add to basket) on mobile; the slow full-height sequence follows below. The visual artist keeps one unbroken image moment after the purchase panel."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "Proposed 'only one exists' labelling on every piece risks reading as scarcity pressure, even though it is literally true for one-offs.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "State edition plainly as a fact ('One-off' or 'Batch of 4, 2 available') from live stock data in the specification list, never as a banner, badge animation or countdown."
+      },
+      {
+        "from": "image-art-director",
+        "to": "team",
+        "concern": "Supplied photos have not been inspected; if lighting and colour are inconsistent, the tile wall will show the photographer's white balance, not the glaze, and misrepresent unique products.",
+        "resolution": "ACCEPTED",
+        "outcome": "Photo protocol P4 (grey card, fixed light, one macro and one raking-light shot per piece) is a launch prerequisite; tiles for pieces without compliant macro shots fall back to the whole-object photo. A short note says screen colour varies and offers extra photos on request."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "interaction-designer",
+        "concern": "A custom zooming tile-to-piece transition and a Surface/Whole toggle can trap focus and confuse screen-reader users about where they are.",
+        "resolution": "ACCEPTED",
+        "outcome": "Tiles are ordinary links to piece pages; the transition is a View Transition enhancement disabled under prefers-reduced-motion; the toggle is a native button group with aria-pressed and announced result count."
+      },
+      {
+        "from": "brand-strategist",
+        "to": "typography-director",
+        "concern": "Setting the maker's notes in a bookish serif could read as an invented old-world heritage voice the studio never claimed.",
+        "resolution": "REJECTED",
+        "outcome": "Kept: Literata is a contemporary text face, not a historical revival; the contrast marks the maker's first-person register, not age. Revisit if the maker's notes turn out to be terse technical logs."
+      },
+      {
+        "from": "ux-researcher",
+        "to": "information-architect",
+        "concern": "Glaze-family names (e.g. shino, tenmoku, crawl) are collector jargon; design buyers (S2) may not know them.",
+        "resolution": "OPEN",
+        "outcome": "Glaze families get a plain descriptive subtitle (e.g. 'Tenmoku: dark iron glaze breaking to rust'); final naming waits for the card sort with collectors and design buyers (research question)."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules R-03, R-04, R-10, R-12, R-13, R-14, R-18, R-19, R-20, R-26, R-32, R-37, R-38, R-39, R-41 honoured in specialists and decisions; R-05 and R-29 also have individual entries below."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "status": "APPLIED",
+        "note": "Price, delivery cost to the visitor's country and import VAT/duty handling shown on the piece page and in the basket before checkout; blocked until P7/P8 policy data exists (repair RP3)."
+      },
+      {
+        "rule_id": "R-02",
+        "status": "APPLIED",
+        "note": "Home: a visible 'Shop all pieces' route and the tile wall start in the first viewport; piece page: price and Add to basket visible in the first viewport via a compact bar on mobile."
+      },
+      {
+        "rule_id": "R-05",
+        "status": "APPLIED",
+        "note": "Edition and availability ('One-off', 'Batch of 4, 2 available', 'Sold') come only from live stock data; no countdowns, no 'N people viewing'."
+      },
+      {
+        "rule_id": "R-06",
+        "status": "ADAPTED",
+        "note": "Contraindicated for retail-ecommerce, so no rounding-effect claim is made; the maker's own whole-euro prices are shown plainly without .99 endings simply because these are art pieces, and price precision is not treated as a lever."
+      },
+      {
+        "rule_id": "R-08",
+        "status": "ADAPTED",
+        "note": "The first viewport is a dense tile wall, which is visually rich by design (EV-BEH-01 do_not_apply_when: artistic browsing where richness is the purpose); one dominant focal point is the brand line plus the single 'Shop all pieces' route, and the task layer stays plain."
+      },
+      {
+        "rule_id": "R-09",
+        "status": "APPLIED",
+        "note": "Guided entry by glaze family, filters for form, size range, use (decorative/food-safe) and availability; saved-pieces shelf allows comparison; no catalogue cutting."
+      },
+      {
+        "rule_id": "R-11",
+        "status": "APPLIED",
+        "note": "Only photos of the actual pieces and studio carry the promise; no stock textures for tiles."
+      },
+      {
+        "rule_id": "R-15",
+        "status": "APPLIED",
+        "note": "Maker notes set at about 60-70 characters per line; labels and buttons sized for Turkish, which runs longer than English."
+      },
+      {
+        "rule_id": "R-17",
+        "status": "APPLIED",
+        "note": "Guest checkout; ask only delivery and payment fields; account optional after purchase for the collector shelf; question form asks only email and message."
+      },
+      {
+        "rule_id": "R-22",
+        "status": "APPLIED",
+        "note": "No national stereotypes; locale decisions (currency, casing, wording) come from collector interviews and market facts, listed as research questions."
+      },
+      {
+        "rule_id": "R-23",
+        "status": "APPLIED",
+        "note": "Authenticity only from real practice: maker's notes, firing records, studio photos (TO_PRODUCE); no heritage or tradition claims without studio evidence."
+      },
+      {
+        "rule_id": "R-25",
+        "status": "APPLIED",
+        "note": "Designed states: empty filter result (suggest nearest glaze family), piece sold while in basket, payment failure with basket kept, order confirmation carrying the maker's note and care guide."
+      },
+      {
+        "rule_id": "R-27",
+        "status": "APPLIED",
+        "note": "Price, edition, delivery estimate, use/food-safety and Add to basket grouped in one common region on the piece page."
+      },
+      {
+        "rule_id": "R-28",
+        "status": "APPLIED",
+        "note": "Basket shows thumbnail, glaze, dimensions and totals across checkout steps; filters persist when returning to the wall."
+      },
+      {
+        "rule_id": "R-34",
+        "status": "APPLIED",
+        "note": "No tiered offers or decoys; each piece is its own offer. Optional insured shipping is only offered if it is a real, useful choice, never preselected."
+      },
+      {
+        "rule_id": "R-35",
+        "status": "ADAPTED",
+        "note": "Multilingual general European audience: the UI layer is calm and low-colour; complexity and colour live only in the product photographs, which collectors seek out."
+      },
+      {
+        "rule_id": "R-36",
+        "status": "APPLIED",
+        "note": "Low traffic expected: moderated usability tests (5-8 participants per locale) and five-second tests replace A/B claims; experiments recorded as PROPOSED."
+      },
+      {
+        "rule_id": "R-40",
+        "status": "APPLIED",
+        "note": "Evaluation support: shipping & care page, per-piece specification, sold archive as body-of-work proof, real questions answered on the piece page."
+      },
+      {
+        "rule_id": "R-29",
+        "status": "APPLIED",
+        "note": "WCAG 2.2 AA for all directions; EU consumer e-commerce: likely European Accessibility Act scope flagged for the owner (not legal advice)."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "Test-Tile Ledger",
+      "thesis": "The catalogue is the studio's glaze research made visible: a wall of real surface crops grouped by glaze family, each opening into the whole piece, its firing record and the maker's note.",
+      "reading_path": [
+        "glaze-tile-wall-entry",
+        "glaze-family-index",
+        "piece-slow-view-with-purchase-panel",
+        "maker-note-ledger",
+        "scale-use-and-care-facts",
+        "delivery-total-and-packing-proof",
+        "sold-pieces-archive",
+        "kiln-opening-notice"
+      ],
+      "hero": {
+        "medium": "photographic macro mosaic of real glaze surfaces",
+        "geometry": "full-width square-module wall with a narrow text column inset at top left"
+      },
+      "axes": {
+        "information_architecture": "facet-first catalogue organised by glaze family, then form and size",
+        "spatial_grammar": "strict square modular wall, like pinned test tiles",
+        "typography_voice": "humanist sans interface plus oldstyle book serif for the maker's notes",
+        "color_strategy": "near-neutral porcelain-grey ground; all saturated colour comes from glaze photographs",
+        "media_grammar": "macro surface crop first, whole object second, scale shot third",
+        "density_rhythm": "dense index, then a slow single-piece view, then quiet text",
+        "interaction_model": "filter and facet with tile-to-piece transition (progressive enhancement)",
+        "emotional_mechanism": "curiosity through close looking resolving into informed confidence"
+      },
+      "nav_labels": [
+        "Pieces",
+        "Glazes",
+        "Sold archive",
+        "Studio",
+        "Shipping & care"
+      ],
+      "nav_labels_tr": [
+        "Parçalar",
+        "Sırlar",
+        "Satılanlar arşivi",
+        "Atölye",
+        "Kargo ve bakım"
+      ],
+      "copy_samples": [
+        "[N] pieces from the Istanbul studio, grouped by glaze. Each tile is a close-up of the piece itself.",
+        "Tenmoku, fired in reduction: the iron breaks to rust where the glaze runs thin over the rim.",
+        "Price includes delivery to Germany. Import VAT: shown before payment.",
+        "Parça başına bir not: kil, sır ve fırınlama, ustanın kendi sözleriyle."
+      ],
+      "strengths": [
+        "Makes the brand's true differentiator the structure itself",
+        "Scales to 120+ items with structured choice",
+        "Macro crops reward collectors' close looking",
+        "Repeatable for each new firing"
+      ],
+      "risks": [
+        "Surface crops can hide form, size and price",
+        "Depends on consistent macro photography that does not exist yet (P4)",
+        "A tile grid could slide into a generic product grid if crops are inconsistent",
+        "Jargon glaze names may exclude design buyers"
+      ],
+      "structured_signature": {
+        "hero_geometry": "tile-mosaic",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "modular-grid",
+        "font_display": "commissioner",
+        "font_body": "literata",
+        "palette_logic": "photo-led-neutral"
+      }
+    },
+    {
+      "id": "B",
+      "name": "One Piece at a Time",
+      "thesis": "A slow vertical gallery where each firing batch is presented one object per screen, so every piece gets the attention a collector would give it on a plinth.",
+      "reading_path": [
+        "single-object-full-height-opening",
+        "current-firing-batch-sequence",
+        "object-turnaround-views",
+        "price-and-delivery-panel",
+        "maker-at-the-wheel-portrait",
+        "previous-firings-archive"
+      ],
+      "hero": {
+        "medium": "single full-object photograph on seamless ground",
+        "geometry": "centred vertical plinth, one object per viewport height"
+      },
+      "axes": {
+        "information_architecture": "chronological by firing batch",
+        "spatial_grammar": "centred single-column plinth sequence",
+        "typography_voice": "high-contrast didone display with neutral grotesque captions",
+        "color_strategy": "near-white gallery ground with black ink",
+        "media_grammar": "whole-object silhouettes and turnaround sequences",
+        "density_rhythm": "sparse, one item per screen, long pauses",
+        "interaction_model": "linear scroll-through with keyboard previous/next",
+        "emotional_mechanism": "contemplation and reverence for the single object"
+      },
+      "nav_labels": [
+        "Current firing",
+        "Previous firings",
+        "Studio",
+        "Shipping & care"
+      ],
+      "copy_samples": [
+        "Firing 14, November. Nine pieces out of the kiln.",
+        "Jar, 31 cm. Ash glaze over stoneware. One-off.",
+        "Ateşleme 14: fırından çıkan dokuz parça."
+      ],
+      "strengths": [
+        "Gives each unique piece dignity and attention",
+        "Natural rhythm for repeat collectors following new firings",
+        "Very clear whole-object form"
+      ],
+      "risks": [
+        "Browsing 120 pieces one per screen is slow and hides choice (R-09)",
+        "Gallery whiteness can feel intimidating and aloof",
+        "Firing-batch framing may read as drop-culture scarcity",
+        "Didone display is a portfolio-common luxury cue not evidenced by the brand"
+      ],
+      "structured_signature": {
+        "hero_geometry": "single-object-centred",
+        "product_layout": "sequence",
+        "section_flow": "firing-chronology",
+        "spatial_family": "gallery",
+        "font_display": "bodoni moda",
+        "font_body": "karla",
+        "palette_logic": "gallery-white"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Studio Notebook",
+      "thesis": "The maker's own words lead: the home opens on a typeset passage from the notes, and pieces appear inline inside short essays about each series, as in a potter's working notebook.",
+      "reading_path": [
+        "maker-note-typeset-opening",
+        "series-essays-with-inline-pieces",
+        "wheel-to-kiln-process-sequence",
+        "piece-entry-within-essay",
+        "studio-in-istanbul-visit",
+        "letters-from-the-kiln-signup"
+      ],
+      "hero": {
+        "medium": "typeset text excerpt from the maker's notes with one inline thumbnail",
+        "geometry": "asymmetric two-thirds text measure with marginal images"
+      },
+      "axes": {
+        "information_architecture": "narrative series and essays, catalogue secondary",
+        "spatial_grammar": "asymmetric manuscript page with marginalia",
+        "typography_voice": "single variable serif family across all roles",
+        "color_strategy": "tonal earth of raw clay bodies with one oxide-red accent",
+        "media_grammar": "process photography and inline object thumbnails",
+        "density_rhythm": "long-form reading with occasional image pauses",
+        "interaction_model": "reading with inline add-to-basket and footnote-style details",
+        "emotional_mechanism": "intimacy and connection with the maker's thinking"
+      },
+      "nav_labels": [
+        "Notebook",
+        "All pieces",
+        "Studio",
+        "Shipping & care"
+      ],
+      "copy_samples": [
+        "I fired this batch three times. The crawl only appeared on the third.",
+        "From the series 'Thin Ash': six bowls, two still available.",
+        "Not defteri: her serinin hikâyesi ve parçaları."
+      ],
+      "strengths": [
+        "Strongest maker authenticity",
+        "Single-family typography keeps the system simple",
+        "Distinct from category formulas"
+      ],
+      "risks": [
+        "Depends on the quality and length of maker notes, which are not inspected",
+        "Shopping 120 pieces through essays is slow for design buyers",
+        "Process photos do not exist yet (P11)",
+        "Text-led home may underperform for visual browsers"
+      ],
+      "structured_signature": {
+        "hero_geometry": "text-led-asymmetric",
+        "product_layout": "inline-in-essay",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "newsreader",
+        "font_body": "newsreader",
+        "palette_logic": "earth-tonal"
+      }
+    }
+  ],
+  "critique": {
+    "A": {
+      "composition": "Strong, specific figure: a measured square wall against an inset text column. Risk of monotony across 120 equal squares; break the wall with glaze-family headers and one wide slot per family for a whole-object photo.",
+      "visual_rhythm": "Dense wall, slow piece page and quiet ledger text create a clear fast-slow-quiet cycle; must avoid repeating the wall on every page.",
+      "information_order": "Excellent for collectors (glaze first), weaker for design buyers (form first) until the Surface/Whole toggle and form filter are added.",
+      "imagery": "Entirely dependent on consistent macro photography (P4) that is TO_PRODUCE; with inconsistent supplied photos the concept degrades.",
+      "typography": "Humanist sans and book serif split interface and maker voice cleanly; Turkish glyph support untested.",
+      "color": "Neutral ground lets glazes be the only colour, which is honest to the product; contrast tokens pass AA by calculation; ground moved from warm bisque to neutral grey after the house-style check (RP6).",
+      "interaction": "Facets and tile links are conventional and robust; transitions are optional enhancement.",
+      "emotional_narrative": "Curiosity at the wall, understanding at the note, confidence at the purchase panel: the arc follows the purchase path rather than stopping at the hero."
+    },
+    "B": {
+      "composition": "Elegant and calm, but one centred plinth per screen repeats the same composition 120 times; little compositional development.",
+      "visual_rhythm": "Uniform slow rhythm; no fast mode for scanning, so the rhythm becomes monotone after a dozen pieces.",
+      "information_order": "Chronology suits returning collectors but hides older pieces and offers no glaze or size entry.",
+      "imagery": "Needs only whole-object photos, which exist (P1), so it is the most launchable with current assets.",
+      "typography": "Didone display signals fashion-luxury, a positioning not evidenced by the brief and common in the portfolio.",
+      "color": "Gallery white is neutral for glazes but cold; risks the intimidation the feeling hypothesis says to avoid.",
+      "interaction": "Linear previous/next is simple and accessible but slow for 120 items; needs an index escape route.",
+      "emotional_narrative": "Contemplation is strong but confidence (price, delivery, use) arrives late and feels like an interruption."
+    },
+    "C": {
+      "composition": "Asymmetric manuscript page is distinctive and warm; pieces as marginal thumbnails are visually subordinate to text.",
+      "visual_rhythm": "Long reading with sparse image pauses; good for a story page, slow for a shop.",
+      "information_order": "Narrative first, catalogue second inverts the purchase task for most visitors.",
+      "imagery": "Relies on process photography that does not exist (P11); thumbnails undersell glaze surfaces.",
+      "typography": "Single serif family is coherent and fulfils the single-family option; long Turkish passages need checking.",
+      "color": "Earth tones with an oxide accent may tint perception of glaze colours in photographs.",
+      "interaction": "Inline add-to-basket within essays is unusual and may be missed; needs a parallel plain catalogue.",
+      "emotional_narrative": "Deepest maker intimacy and reflective meaning, weakest behavioural ease for buying."
+    }
+  },
+  "selection": {
+    "chosen": "A",
+    "reasons": [
+      "It turns the brand's evidenced differentiator (T1, glaze experimentation) into the browsing structure rather than a decoration.",
+      "It solves the 120-piece choice problem with glaze-family entry and filters (R-09, EV-BEH-11), serving O1.",
+      "Glaze-family kiln-opening notices give repeat collectors an honest reason to return (O2).",
+      "It is novel in expression (tile wall) while the task layer (filters, piece page, basket, checkout) stays conventional (R-03)."
+    ],
+    "rejected": [
+      {
+        "id": "B",
+        "reason": "One piece per screen makes 120 items slow to browse and offers no glaze or size entry, and its didone gallery-white register signals an aloof luxury the brief does not evidence and the feeling hypothesis avoids."
+      },
+      {
+        "id": "C",
+        "reason": "It depends on maker-note quality and process photos that are not inspected or do not exist, and puts narrative before the purchase task, so design buyers would have to read essays to find and buy a piece."
+      }
+    ],
+    "borrowed": [
+      {
+        "from": "B",
+        "element": "Slow full-height single-piece view and the sold/previous-firings archive, used on piece pages and the Sold archive"
+      },
+      {
+        "from": "C",
+        "element": "Maker's first-person note as a distinct typographic register, and a short Studio page in the maker's voice"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "area": "composition",
+      "decision": "Home and Pieces index use a square-module tile wall of real glaze macro crops, broken by glaze-family headers and one wide whole-object slot per family; text column inset top left with one 'Shop all pieces' route.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "ref": "test-tile-wall",
+          "rationale": "Potters pin glaze test tiles in grids; using that structure makes the index itself a record of the studio's glaze research rather than a generic product grid."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "area": "information-architecture",
+      "decision": "Primary facet glaze family (with plain-language subtitle), secondary facets form, size range, use (decorative/food-safe) and availability; nav: Pieces, Glazes, Sold archive, Studio, Shipping & care, with Turkish equivalents of equal clarity.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N5"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-09"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "area": "typography",
+      "decision": "Commissioner (humanist sans) for interface, filters, specifications and prices; Literata (oldstyle book serif) for maker notes at 18-20 px and 60-70 characters per line; Turkish glyph and casing (İ/ı) test before adoption.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-14"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-15"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N10"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "area": "color",
+      "decision": "Tokens: ground #E4E4E1 (near-neutral unglazed-porcelain grey, chosen so a warm cream does not tint perception of glaze colours), ink #242424 (12.18:1 on ground), muted text #575754 (5.69:1), surface-alt #CFCFCB (ink 9.94:1), photo-ground #F4F4F2 (ink 14.1:1); no saturated UI colour and no accent, so glaze photographs carry all chroma; primary button ink on ground with ground-coloured label.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-13"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "area": "imagery",
+      "decision": "Per piece: whole object on neutral ground, macro surface crop and raking-light shot with grey card under fixed daylight-balanced light, plus a scale shot per form type; tile crops come only from the piece itself; mobile focal point is the glaze surface on tiles and the silhouette on piece pages.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-11"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-12"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "P4"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N2"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "area": "conversion",
+      "decision": "Piece page purchase panel groups price, edition (from live stock), delivery estimate and cost for the visitor's country, import VAT/duty handling, use/food-safety and Add to basket in one region; mobile compact sticky bar; guest checkout; ask-the-maker link carries the piece ID.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O3"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N8"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-27"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-17"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "area": "conversion",
+      "decision": "Repeat collectors: kiln-opening notice by email, optionally filtered by glaze family, double opt-in, unchecked by default; collector shelf (saved pieces) without forced account; order confirmation includes the maker's note and care guide as a keepsake.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O2"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N4"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-17"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-14"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "area": "interaction",
+      "decision": "Tiles are plain links; a View Transition zoom from tile to piece is an enhancement disabled under prefers-reduced-motion; Surface/Whole toggle is a native button group with aria-pressed, default Whole on mobile; filter updates announce the result count; sold-in-basket, empty result and payment failure are designed states.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-19"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-25"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-32"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N6"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "area": "accessibility",
+      "decision": "Glaze families always named in text, never colour-only; alt text describes form, size and glaze surface; focus visible on tiles; reflow at 320 px collapses the wall to two columns; EAA scope flagged to the owner.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-29"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-02"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "area": "copy",
+      "decision": "Maker notes published in both languages with equal completeness; specification labels plain (Height, Diameter, Weight, Use); no heritage or 'unique experience' phrasing; edition stated as fact, not urgency.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N10"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-23"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-05"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T3"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "area": "performance",
+      "decision": "Tile wall loads responsive AVIF/WebP crops at about 240 px rendered width with lazy loading below the first two rows and fixed aspect ratios; LCP target 2.5 s at p75, measured or NOT_RUN.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-20"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-11"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Hand-thrown in our Istanbul studio",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:hand-thrown, studio in Istanbul",
+      "visible_label": false
+    },
+    {
+      "id": "C2",
+      "text": "One-off / Batch of N, M available / Sold",
+      "type": "availability",
+      "source": "LIVE_DATA",
+      "evidence_ref": "Commerce stock record per piece (system not yet chosen)",
+      "visible_label": false
+    },
+    {
+      "id": "C3",
+      "text": "Price including delivery to [country]; import VAT and duty: [policy]",
+      "type": "price",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "P7, P8 MISSING",
+      "visible_label": true
+    },
+    {
+      "id": "C4",
+      "text": "Food-safe / Decorative only",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "P6 MISSING: maker statement per piece required",
+      "visible_label": true
+    },
+    {
+      "id": "C5",
+      "text": "Packed to travel; breakage replaced or refunded",
+      "type": "guarantee",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "P7 MISSING: only publish if the studio confirms the policy",
+      "visible_label": true
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "clear-total-price",
+      "purpose": "Remove cross-border cost doubt (O3)",
+      "honest_basis": "Delivery and import charges calculated from the studio's real shipping policy (P7) before checkout"
+    },
+    {
+      "tactic": "live-availability",
+      "purpose": "Tell collectors truthfully whether a unique piece can still be bought",
+      "honest_basis": "Stock status from the commerce system per piece; shown as a specification line, not a banner"
+    },
+    {
+      "tactic": "guided-choice",
+      "purpose": "Make 120 pieces navigable",
+      "honest_basis": "Glaze-family, form, size and use facets from real piece data"
+    },
+    {
+      "tactic": "reassurance-contact",
+      "purpose": "Let buyers ask about colour, size or packing before buying",
+      "honest_basis": "Studio email answered by the maker (response time to be confirmed by the studio)"
+    },
+    {
+      "tactic": "risk-reduction",
+      "purpose": "Reduce breakage fear",
+      "honest_basis": "Only if the studio confirms a real breakage and return policy (P7); otherwise omitted"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "X1",
+      "status": "PROPOSED",
+      "metric": "Task success and time to find and add a specific piece by glaze or by size; questions raised about shipping",
+      "variants": [
+        "Surface default",
+        "Whole default"
+      ],
+      "sample_size": "6 moderated participants per locale (EN, TR), mixed collectors and design buyers",
+      "duration_days": 14,
+      "method": "Moderated remote usability test on a clickable prototype (R-36: low traffic, no A/B)",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "X2",
+      "status": "PROPOSED",
+      "metric": "Second-order rate within 12 months among kiln-notice subscribers vs non-subscribers (observational, not causal)",
+      "variants": [
+        "subscribers",
+        "non-subscribers"
+      ],
+      "sample_size": "All customers in first 12 months",
+      "duration_days": 365,
+      "method": "Cohort tracking; no uplift claim without a controlled design (R-18)",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D6",
+        "D7",
+        "D2"
+      ],
+      "notes": "Purchase panel and glaze-family entry serve O1; first pass was WEAK on O2 (repeat collectors relied on a generic newsletter) and was repaired with glaze-filtered kiln notices and the collector shelf (RP1). Total price remains blocked by missing shipping/import policy (RP3)."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1",
+        "D3",
+        "D6"
+      ],
+      "notes": "Curiosity (tile wall) carries into the piece page and maker note, and confidence is carried by the grouped purchase panel. Feeling remains a hypothesis; no visitor data."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1",
+        "anti_generic.py"
+      ],
+      "notes": "Architecture idea derives from glaze-test practice; anti_generic.py --plan found no formula-sequence or cliche failures. Portfolio memory comparison partly meaningful only: product_layout 'cards' and section_flow 'hero-catalog-story' match the bundled vocabulary and two entries; other keys use new terms that score zero by construction. House-style baseline: chosen direction breaks all seven house traits on plan (design_memory, RP5, RP6); house_style.py check on real HTML and rendered comparison NOT_RUN."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "No rendered screens or photos inspected at PLAN stage."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D2",
+        "D8",
+        "D6"
+      ],
+      "notes": "First pass was WEAK: surface-only tiles hid form, size and price (Quality Director challenge). Repaired with text captions, silhouette and Surface/Whole toggle (RP2). Glaze-family labels still OPEN pending card sort."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D4",
+        "D9",
+        "D11"
+      ],
+      "notes": "Contrast ratios of the colour tokens calculated (12.18:1, 5.69:1, 9.94:1, 14.1:1) with a scratch formula script, not a Skill tool; keyboard, reflow, reduced motion and LCP budgets defined but untested in a browser."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D8",
+        "D11"
+      ],
+      "notes": "Static generated catalogue with plain links and a hosted checkout is buildable and editable; the View Transition is optional. Commerce provider choice and stock sync remain open."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "AUTOMATED_CHECK",
+      "tool": "scripts/ethics_scan.py --plan and scripts/design_plan.py validate",
+      "evidence_refs": [
+        "ethics_scan.py",
+        "design_plan.py"
+      ],
+      "notes": "Plan claims register passes ethics_scan.py --plan; placeholders for price, food-safety and breakage are visibly labelled; no reviews or heritage invented. Covers the claims register only, not future page copy."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "RP1",
+      "criterion": "business-alignment",
+      "severity": "P2",
+      "weakness": "Repeat-collector objective O2 was served only by a generic newsletter band, which neither reflects collectors' glaze interests nor gives a reason to return.",
+      "proposal": "Kiln-opening notice filtered by glaze family (double opt-in, unticked), collector shelf without forced account, and order confirmation that includes the maker's note and care guide.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "D7"
+        ],
+        "result": "Re-reviewed: O2 now has a specific mechanism traced to N4; effect on repeat purchase remains unmeasured (X2 PROPOSED)."
+      }
+    },
+    {
+      "id": "RP2",
+      "criterion": "hierarchy-usability",
+      "severity": "P1",
+      "weakness": "Surface-only tiles hid what the object is, its size and price, blocking form-first design buyers (S2) from shopping.",
+      "proposal": "Caption every tile with title, dimensions, price and a small silhouette outline; add Surface/Whole toggle, Whole by default on mobile; form and size facets.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "D2",
+          "D8"
+        ],
+        "result": "Re-reviewed in plan: index now exposes form, size and price in text; needs usability test X1 before VERIFIED."
+      }
+    },
+    {
+      "id": "RP3",
+      "criterion": "evidence-honesty",
+      "severity": "P1",
+      "weakness": "Total price cannot be shown: shipping, import VAT/duty handling and currency policy are missing (P7, P8), which would break R-01 at launch.",
+      "proposal": "Request policy from the studio; until then the delivery line is a visibly labelled placeholder and checkout cannot go live.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "tool": "",
+        "evidence_refs": [],
+        "result": ""
+      }
+    },
+    {
+      "id": "RP4",
+      "criterion": "visual-quality",
+      "severity": "P2",
+      "weakness": "Supplied photos are uninspected; inconsistent white balance would misrepresent glazes and break the tile wall concept.",
+      "proposal": "Photo protocol P4 with grey card and fixed light; fallback to whole-object photo for non-compliant pieces; plain note that screen colour varies with an offer of extra photos.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "tool": "",
+        "evidence_refs": [],
+        "result": ""
+      }
+    },
+    {
+      "id": "RP6",
+      "criterion": "distinctiveness",
+      "severity": "P2",
+      "weakness": "First colour draft (warm bisque ground #EDE8E1 with warm near-black ink) matched the portfolio house trait warm-paper-ink-palette found in 21 of 26 baseline designs, and a warm ground would tint perception of glaze colours.",
+      "proposal": "Move to near-neutral porcelain-grey ground #E4E4E1, neutral ink #242424, no accent; recompute contrast.",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "D4"
+        ],
+        "result": "Applied; contrast recomputed by scratch script (12.18:1, 5.69:1); house_style.py check on HTML NOT_RUN (no build)."
+      }
+    },
+    {
+      "id": "RP5",
+      "criterion": "distinctiveness",
+      "severity": "P3",
+      "weakness": "Initial typography draft used uppercase monospace spec labels, a label system that appears in every bundled portfolio memory entry.",
+      "proposal": "Set specification labels in Commissioner sentence case with tabular figures instead of uppercase mono.",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "D3"
+        ],
+        "result": "Applied in plan; rendered comparison NOT_RUN."
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (furesart tasarimlar scan, 26 designs, dated 2026-11-19); live portfolio not accessible from this evaluation, so scripts/house_style.py scan was not run; house_style.py check needs built HTML and is NOT_RUN at PLAN stage.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "breaks": {
+      "giant-fluid-display": "The hero is the photographic tile wall, not type; display headings capped at about 2.5-3rem, piece titles set at reading scale.",
+      "numbered-section-labels": "No 01/II section numbering; sections are named by glaze family (Tenmoku, Ash, Crawl...) with a plain-language subtitle.",
+      "uppercase-tracked-labels": "Specification and filter labels in Commissioner sentence case with tabular figures (RP5); no letter-spaced capitals, which also avoids Turkish İ/I casing errors.",
+      "warm-paper-ink-palette": "Ground changed from warm bisque to near-neutral porcelain grey #E4E4E1 with neutral ink and no warm accent (RP6), justified by glaze colour fidelity.",
+      "serif-display-sans-body": "Inverted: humanist sans (Commissioner) carries interface and headings; the serif (Literata) is reserved for the maker's long-form notes.",
+      "eyebrow-labels": "No kicker labels above headings; edition and glaze facts sit in the specification list beside the purchase action.",
+      "two-sentence-aphorism": "Headlines are factual: piece title, glaze family, or a plain count line; maker notes are first-person prose, not slogans."
+    },
+    "kept": {},
+    "prior_attempts": []
+  },
+  "scenes": [
+    {
+      "id": "SC1",
+      "visitor_question": "What is this studio and is it for me?",
+      "feeling": "curiosity",
+      "proof": "P1/P4 glaze crops",
+      "leading_medium": "macro tile wall",
+      "action": "Shop all pieces / pick a glaze family",
+      "headline_mode": "short factual line"
+    },
+    {
+      "id": "SC2",
+      "visitor_question": "Which pieces match what I like?",
+      "feeling": "orientation",
+      "proof": "facets from real data",
+      "leading_medium": "faceted wall",
+      "action": "Filter, open a piece",
+      "headline_mode": "family name + plain subtitle"
+    },
+    {
+      "id": "SC3",
+      "visitor_question": "What exactly is this piece, how big, how much?",
+      "feeling": "close attention",
+      "proof": "P1, P2, P5",
+      "leading_medium": "single-piece photo sequence",
+      "action": "Add to basket / save",
+      "headline_mode": "piece title"
+    },
+    {
+      "id": "SC4",
+      "visitor_question": "Why is it like this?",
+      "feeling": "connection to the maker",
+      "proof": "P3 maker's note",
+      "leading_medium": "typeset note",
+      "action": "Ask the maker",
+      "headline_mode": "none, note text leads"
+    },
+    {
+      "id": "SC5",
+      "visitor_question": "Will it arrive safely and what will it cost in total?",
+      "feeling": "confidence",
+      "proof": "P7, P9 (MISSING/TO_PRODUCE)",
+      "leading_medium": "plain specification and packing photo",
+      "action": "Checkout",
+      "headline_mode": "plain label"
+    },
+    {
+      "id": "SC6",
+      "visitor_question": "When can I buy more?",
+      "feeling": "anticipation without pressure",
+      "proof": "sold archive, real firing dates",
+      "leading_medium": "sold archive grid + notice form",
+      "action": "Kiln-opening notice",
+      "headline_mode": "plain label"
+    }
+  ],
+  "typography": {
+    "status": "DRAFT_NOT_RUN: glyph specimens, licences and Turkish casing untested",
+    "candidates": [
+      {
+        "family": "Commissioner",
+        "construction": "humanist-reading"
+      },
+      {
+        "family": "Source Sans 3",
+        "construction": "humanist-reading"
+      },
+      {
+        "family": "Karla",
+        "construction": "humanist-reading"
+      },
+      {
+        "family": "Alegreya Sans",
+        "construction": "humanist-reading"
+      },
+      {
+        "family": "Literata",
+        "construction": "oldstyle-book"
+      },
+      {
+        "family": "Newsreader",
+        "construction": "oldstyle-book"
+      },
+      {
+        "family": "Spectral",
+        "construction": "oldstyle-book"
+      },
+      {
+        "family": "Bodoni Moda",
+        "construction": "didone-high-contrast"
+      },
+      {
+        "family": "Prata",
+        "construction": "didone-high-contrast"
+      },
+      {
+        "family": "Young Serif",
+        "construction": "organic-editorial"
+      },
+      {
+        "family": "Instrument Serif",
+        "construction": "organic-editorial"
+      },
+      {
+        "family": "Bricolage Grotesque",
+        "construction": "expressive-grotesk"
+      }
+    ],
+    "role_systems": {
+      "A": "Commissioner UI + Literata notes",
+      "B": "Bodoni Moda display + Karla captions",
+      "C": "Newsreader single family"
+    }
+  },
+  "color": {
+    "status": "DRAFT: contrast computed by scratch script; local colour meanings not researched",
+    "architectures": {
+      "A": "photo-led near-neutral porcelain-grey ground",
+      "B": "gallery white",
+      "C": "earth tonal with oxide accent"
+    },
+    "tokens_A": {
+      "ground": "#E4E4E1",
+      "ink": "#242424",
+      "muted": "#575754",
+      "surface_alt": "#CFCFCB",
+      "photo_ground": "#F4F4F2"
+    }
+  },
+  "not_run": [
+    "Inspection of supplied product photos, dimensions and maker notes",
+    "Browser rendering, responsive and reflow checks (BROWSER_PROTOCOL)",
+    "Turkish glyph specimens and font licences",
+    "Contrast of real photo overlays and focus indicators",
+    "Usability tests X1 and cohort tracking X2",
+    "Performance (LCP/INP/CLS) measurement",
+    "anti_generic.py --html, ethics_scan.py --html, site_qa.py (no build)",
+    "Design manifest (studio.py init) and validate_studio_manifest.py (no build at PLAN stage)",
+    "Rendered comparison against the owner's real portfolio (bundled memory is a dated baseline)"
+  ]
+}

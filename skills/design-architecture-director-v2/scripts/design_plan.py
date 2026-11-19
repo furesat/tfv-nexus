@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evidence import all_evidence_ids, applicable_rules, load_rules, RULE_STATUSES  # noqa: E402
 from specialists import SPECIALISTS, SUBSTANTIAL_KINDS, infer_tags, select_specialists  # noqa: E402
 import anti_generic  # noqa: E402
+import house_style  # noqa: E402
 import ethics_scan  # noqa: E402
 
 SCHEMA = 'design-plan/2.2'
@@ -294,6 +295,38 @@ def validate(plan, evidence_ids=None):
         elif chosen:
             W.append('chosen direction has no structured_signature; portfolio memory comparison NOT_RUN')
 
+    # Design memory: break the portfolio's house style, not only the generic web formula.
+    dm = plan.get('design_memory')
+    if kind in ('new-site', 'redesign') and big:
+        if not isinstance(dm, dict):
+            E.append('design_memory required: run scripts/house_style.py scan on the portfolio (or use the bundled baseline) and record how the chosen direction breaks each house trait')
+        else:
+            st = dm.get('status')
+            if st not in ('SCANNED', 'BASELINE_ONLY', 'NOT_RUN'):
+                E.append('design_memory.status must be SCANNED, BASELINE_ONLY or NOT_RUN')
+            elif st == 'NOT_RUN':
+                if not text(dm.get('basis'), 15):
+                    E.append('design_memory NOT_RUN needs a basis explaining why no portfolio or baseline could be used')
+                W.append('design_memory NOT_RUN: repetition of the house style is unchecked')
+            else:
+                house = dm.get('house_traits', [])
+                if not house:
+                    E.append('design_memory: house_traits from the scan are required')
+                unknown = [t for t in house if t not in house_style.TRAITS]
+                if unknown:
+                    E.append('design_memory: unknown house traits ' + ', '.join(unknown))
+                breaks, kept = dm.get('breaks', {}), dm.get('kept', {})
+                for t in house:
+                    if not (text(breaks.get(t), 15) or text(kept.get(t), 15)):
+                        E.append(f'design_memory: say how the chosen direction breaks house trait {t}, or why it is kept for this brand')
+                if house and len([t for t in house if text(kept.get(t), 15)]) > len(house) // 2:
+                    E.append('design_memory: the chosen direction keeps most of the house style; break at least half of the house traits')
+                if not text(dm.get('basis'), 10):
+                    E.append('design_memory.basis: scan command, folder/baseline and date')
+            for pa in dm.get('prior_attempts', []):
+                if not (text(pa.get('design')) and text(pa.get('how_this_differs'), 30)):
+                    E.append('design_memory.prior_attempts: each earlier attempt at this brief needs design and how_this_differs (concept, structure, type, colour)')
+
     # Decisions: traceable to objective, need, trait, evidence or artistic judgement.
     decisions = plan.get('decisions', [])
     areas = {d.get('area') for d in decisions}
@@ -401,6 +434,17 @@ def validate(plan, evidence_ids=None):
     return E, W
 
 
+def _baseline_memory():
+    base = Path(__file__).resolve().parents[1] / 'references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json'
+    try:
+        data = json.loads(base.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError):
+        return {'status': 'NOT_RUN', 'basis': '', 'house_traits': [], 'breaks': {}, 'kept': {}, 'prior_attempts': []}
+    return {'status': 'BASELINE_ONLY', 'basis': 'bundled HOUSE_STYLE_BASELINE_2026_11_19.json; rescan the live portfolio with scripts/house_style.py scan when available',
+            'house_traits': data['house_traits'], 'house_trait_descriptions': data['house_trait_descriptions'],
+            'breaks': {}, 'kept': {}, 'prior_attempts': []}
+
+
 def _ref_ok(ref, evidence_ids, proof_ids):
     if not isinstance(ref, str):
         return False
@@ -425,6 +469,7 @@ def init(brief, kind, tags=None, mode='standard'):
         'decisions': [], 'claims': [], 'persuasion': [], 'artifacts': [], 'experiments': [],
         'evaluation': [{'criterion': c, 'judgment': 'NOT_ASSESSED', 'basis_type': 'NOT_RUN', 'evidence_refs': [], 'notes': ''} for c in CRITERIA],
         'repairs': [], 'anti_generic': {'justifications': {}},
+        'design_memory': _baseline_memory(),
     }
 
 

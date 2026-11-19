@@ -29,6 +29,7 @@ Create with `scripts/design_plan.py init`, check with `scripts/design_plan.py va
 | `evaluation[]` | One per criterion: `criterion`, `judgment`, `basis_type`, `evidence_refs[]` (decision IDs, artifact IDs or tool names), `notes`. AUTOMATED_CHECK also names its `tool` (EVALUATION_RUBRIC) |
 | `repairs[]` | `id`, `criterion`, `severity`, `weakness`, `proposal`, `status`, `verification{basis_type,tool,evidence_refs,result}`. A repair VERIFIED by AUTOMATED_CHECK names a tool that actually covers the weakness |
 | optional `task.fact_labels`, `not_run[]`, `scenes[]`, `typography`, `color` | Fact provenance, open checks and build-handoff drafts (not validated at PLAN stage) |
+| `design_memory` | Required for substantial new sites and redesigns: `status` (SCANNED, BASELINE_ONLY, NOT_RUN), `basis`, `house_traits[]`, `breaks{trait: how}`, `kept{trait: brand reason}` (at most half), `prior_attempts[{design, how_this_differs}]` |
 | `anti_generic.justifications` | `{direction_id: brand-specific reason}` when a formula element is deliberate |
 
 Decision `area` values: composition, information-architecture, typography, color, imagery, conversion, interaction, accessibility, copy, motion, performance. Substantial work traces the first seven.

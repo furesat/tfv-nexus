@@ -95,7 +95,7 @@ def main():
     for path in ['references/intelligence/DESIGN_PIPELINE.md', 'references/intelligence/PURPOSE_BRIEF.md', 'references/intelligence/SPECIALIST_ORCHESTRATION.md',
                  'references/intelligence/EVALUATION_RUBRIC.md', 'references/intelligence/ANTI_GENERIC.md', 'references/intelligence/ETHICAL_PERSUASION.md',
                  'references/evidence-library/SOURCE_REGISTER.json', 'references/evidence-library/RULES.json', 'references/evidence-library/INDEX.md',
-                 'scripts/design_plan.py', 'scripts/evidence.py', 'scripts/specialists.py', 'scripts/anti_generic.py', 'scripts/ethics_scan.py',
+                 'scripts/design_plan.py', 'scripts/house_style.py', 'references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json', 'scripts/evidence.py', 'scripts/specialists.py', 'scripts/anti_generic.py', 'scripts/ethics_scan.py',
                  'evals/grade.py', 'evals/README.md', 'CHANGELOG.md']:
         assert (R / path).is_file(), f'Missing 2.2 resource {path}'
     sys.path.insert(0, str(R / 'scripts'))

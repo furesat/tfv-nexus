@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'evals'))
 
 import anti_generic  # noqa: E402
+import house_style  # noqa: E402
 import ethics_scan  # noqa: E402
 from design_plan import validate, init, CRITERIA  # noqa: E402
 from evidence import validate_library, applicable_rules, load_register, render_index  # noqa: E402
@@ -393,6 +394,84 @@ class FixesFromModelRuns(unittest.TestCase):
 
     def test_read_first_starts_with_pipeline(self):
         self.assertEqual('references/intelligence/DESIGN_PIPELINE.md', route('hotel website')['read_first'][0])
+
+
+HOUSE_HTML = """<!doctype html><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=DM+Sans&display=swap" rel="stylesheet">
+<style>:root{--paper:#eee5d7;--ink:#29231e;--rust:#a54629} h1{font-size:clamp(3rem,10vw,9rem)} .k{text-transform:uppercase;letter-spacing:.2em}</style>
+<section class="hero"><p class="eyebrow">01 / La collezione</p><h1>Il tempo<br><em>si scioglie.</em></h1></section>
+<section class="story"><p class="eyebrow">02 / Storia</p><h2>Antica anima.<br><em>Nuove ali.</em></h2></section>
+<section class="closing"><h2>La vita è breve.<br><em>Il gelato no.</em></h2></section>"""
+OTHER_HTML = """<!doctype html><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<style>:root{--bg:#0047ff;--fg:#ffffff;--hi:#ffe600} h1{font-size:2.4rem}</style>
+<section class="tool"><h1>Prices for every room, today</h1></section><section class="list"><h2>Rooms by view</h2></section>"""
+
+
+class HouseStyle(unittest.TestCase):
+    def make_portfolio(self, tmp, n_house=4):
+        for i in range(n_house):
+            d = Path(tmp) / f'house{i}'; d.mkdir(); (d / 'index.html').write_text(HOUSE_HTML, encoding='utf-8')
+        d = Path(tmp) / 'outlier'; d.mkdir(); (d / 'index.html').write_text(OTHER_HTML, encoding='utf-8')
+
+    def test_traits_detected(self):
+        t = set(house_style.traits(HOUSE_HTML))
+        self.assertTrue({'split-italic-headline', 'two-sentence-aphorism', 'eyebrow-labels', 'numbered-section-labels', 'serif-display-sans-body',
+                         'warm-paper-ink-palette', 'giant-fluid-display', 'uppercase-tracked-labels', 'emotional-sign-off'} <= t, t)
+        self.assertEqual([], house_style.traits(OTHER_HTML))
+
+    def test_scan_finds_house_style_and_check_flags_repeat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make_portfolio(tmp)
+            mem = house_style.scan(tmp)
+            self.assertIn('split-italic-headline', mem['house_traits'])
+            new = Path(tmp) / 'candidate'; new.mkdir(); (new / 'index.html').write_text(HOUSE_HTML, encoding='utf-8')
+            self.assertEqual('FAIL', house_style.check(tmp, str(new / 'index.html'))['status'])
+            (new / 'index.html').write_text(OTHER_HTML, encoding='utf-8')
+            self.assertEqual('PASS', house_style.check(tmp, str(new / 'index.html'))['status'])
+
+    def test_bundled_baseline_usable(self):
+        base = ROOT / 'references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json'
+        data = json.loads(base.read_text(encoding='utf-8'))
+        self.assertGreaterEqual(data['designs'], 20)
+        self.assertTrue(set(data['house_traits']) <= set(house_style.TRAITS))
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'x' / 'index.html'; f.parent.mkdir(); f.write_text(HOUSE_HTML, encoding='utf-8')
+            self.assertEqual('FAIL', house_style.check(str(base), str(f))['status'])
+
+
+class DesignMemoryGate(unittest.TestCase):
+    def setUp(self):
+        self.p = json.loads(FIXTURE.read_text(encoding='utf-8'))
+
+    def test_required_for_new_sites(self):
+        x = copy.deepcopy(self.p); del x['design_memory']
+        self.assertIn('design_memory required', errors_of(x))
+
+    def test_every_house_trait_addressed(self):
+        x = copy.deepcopy(self.p); del x['design_memory']['breaks']['eyebrow-labels']
+        self.assertIn('house trait eyebrow-labels', errors_of(x))
+
+    def test_cannot_keep_most_of_house_style(self):
+        x = copy.deepcopy(self.p)
+        dm = x['design_memory']
+        dm['kept'].update({k: 'Kept because the brand likes it this way.' for k in list(dm['breaks'])[:3]})
+        for k in list(dm['breaks'])[:3]:
+            del dm['breaks'][k]
+        self.assertIn('keeps most of the house style', errors_of(x))
+
+    def test_prior_attempts_must_differ(self):
+        x = copy.deepcopy(self.p); x['design_memory']['prior_attempts'] = [{'design': 'xxii', 'how_this_differs': 'new colours'}]
+        self.assertIn('prior_attempts', errors_of(x))
+
+    def test_not_run_needs_reason_and_warns(self):
+        x = copy.deepcopy(self.p); x['design_memory'] = {'status': 'NOT_RUN', 'basis': 'No portfolio access and no baseline in this host.'}
+        errs, warns = validate(x)
+        self.assertEqual([], errs)
+        self.assertTrue(any('unchecked' in w for w in warns))
+
+    def test_init_prefills_baseline(self):
+        plan = init('Hotel website', 'new-site', ['hospitality'])
+        self.assertEqual('BASELINE_ONLY', plan['design_memory']['status'])
+        self.assertTrue(plan['design_memory']['house_traits'])
 
 
 if __name__ == '__main__':
