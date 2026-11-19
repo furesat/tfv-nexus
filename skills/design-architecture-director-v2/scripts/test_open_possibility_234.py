@@ -95,6 +95,11 @@ class OpenPossibilityTest(unittest.TestCase):
         state["verdict"]="REIMAGINE"
         state["history"]=[{"synthetic_attempt":i} for i in range(13)]
         self.state.write_text(json.dumps(state))
+        # Supply the minimal synthetic prior review/decision snapshots that the
+        # REIMAGINE state transition archives. These are NOT real visual results.
+        folder=self.project/"visual-first/vire"
+        (folder/"blind-review.json").write_text(json.dumps({"synthetic": True, "purpose": "state test only"}))
+        (folder/"decision.json").write_text(json.dumps({"verdict": "REIMAGINE", "synthetic": True}))
         manifest=self.project/"visual-first/visual-first.json"
         rc,j=self.cli(VIRE,"reimagine","--project",self.project)
         self.assertEqual(rc,0,j)
