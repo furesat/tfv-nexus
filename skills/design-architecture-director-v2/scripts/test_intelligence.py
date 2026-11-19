@@ -697,7 +697,7 @@ class VersionMessages(unittest.TestCase):
         from studio_contract import validate as vm
         msg = vm({'schema_version': '2.2'}, None)[0]
         self.assertIn('"2.2"', msg)
-        self.assertIn('Skill 2.3.4 still uses manifest schema 2.1', msg)
+        self.assertIn('Skill 1.0.0 still uses manifest schema 2.1', msg)
 
 
 if __name__ == '__main__':
