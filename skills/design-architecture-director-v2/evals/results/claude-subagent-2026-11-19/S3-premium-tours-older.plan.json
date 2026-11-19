@@ -1,0 +1,1283 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "Claude Opus 5.5 (claude-opus-5-5) as evaluation subagent, following design-architecture-director-v2 2.2.0",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional premium small-group tour operator: 8-14 day cultural tours in Italy and Greece for customers aged 60-80 from the UK and Germany. Many customers prefer to talk to a person before booking. Goals: more booking requests and fewer cancellations caused by misunderstood walking demands. Languages: English and German."
+  },
+  "purpose": {
+    "context_tags": [
+      "tours",
+      "booking",
+      "lead-generation",
+      "older-adults",
+      "multilingual",
+      "luxury",
+      "pricing",
+      "people-photography",
+      "low-traffic"
+    ],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF: router keyword hints corrected. Removed experimental-cultural (cultural tours are not an experimental cultural project; the audience needs conventional task structures). Added older-adults (60-80 stated), lead-generation (booking requests, not instant checkout), pricing (premium package prices must be shown), people-photography (trust depends on named people), low-traffic (INFERRED: small-group niche operator; confirm with owner analytics).",
+    "who": {
+      "segments": [
+        {
+          "id": "SEG-UK",
+          "description": "UK travellers aged about 60-80, often retired couples or solo travellers, choosing an 8-14 day cultural tour of Italy or Greece; many want to speak to a person before committing.",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "N-WALK",
+              "need": "Know honestly, before requesting a place, how much walking, climbing, uneven ground and standing each day involves, and where rests and alternatives exist."
+            },
+            {
+              "id": "N-TALK",
+              "need": "Reach a knowledgeable person by phone or arranged call-back, in UK hours, before booking."
+            },
+            {
+              "id": "N-TOTAL",
+              "need": "See the total per-person price, what is included, single-room cost, deposit and cancellation terms without hunting."
+            },
+            {
+              "id": "N-READ",
+              "need": "Read itineraries comfortably on tablet and desktop: large text, strong contrast, no time pressure, printable day-by-day pages."
+            },
+            {
+              "id": "N-CHOOSE",
+              "need": "Narrow tours by region, month, length and walking level without needing to know tour names."
+            }
+          ],
+          "barriers": [
+            "Fear of being unable to keep up and holding the group back",
+            "Doubt whether a premium price is justified",
+            "Distrust of online-only booking and hard-sell tactics",
+            "Vision, dexterity or hearing changes that make small text, small targets and phone menus hard",
+            "Uncertainty about travel insurance and medical questions"
+          ],
+          "cultural_context": "British English, plain and courteous register; expects phone numbers in UK format with a UK-hours promise; ABTA/ATOL-type financial protection is a common expectation (owner to confirm actual memberships, never assume)."
+        },
+        {
+          "id": "SEG-DE",
+          "description": "German-speaking travellers aged about 60-80 from Germany booking a Studienreise-style cultural tour; expect thorough written information and formal address before deciding.",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "N-WALK-DE",
+              "need": "Precise written walking information per day (distance, ascent, ground, duration) and the operator's grading definition in German."
+            },
+            {
+              "id": "N-TALK-DE",
+              "need": "A German-speaking contact by phone, with stated hours in German time."
+            },
+            {
+              "id": "N-TERMS-DE",
+              "need": "Complete German-language travel terms, package-travel information and cancellation scale reachable from every tour."
+            }
+          ],
+          "barriers": [
+            "Long German compound labels breaking navigation and buttons",
+            "Machine-translated copy undermining trust",
+            "Unclear legal status of the operator for package travel",
+            "Same physical-demand fears as the UK segment"
+          ],
+          "cultural_context": "German, formal Sie register; detailed factual information treated as a research prompt for this purchase, not a national stereotype (R-22, EV-BRD-07); prices in EUR; package-travel pre-contract information expected (legal check for owner)."
+        },
+        {
+          "id": "SEG-COMPANION",
+          "description": "Adult children or travel companions who research or co-decide on behalf of a parent or partner.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-SHARE",
+              "need": "Share or print a tour's walking profile and terms to discuss with the traveller."
+            }
+          ],
+          "barriers": [
+            "May request a place without knowing the traveller's mobility in detail"
+          ],
+          "cultural_context": "Either locale; often mobile-first and faster readers; must not become the primary design target."
+        }
+      ]
+    },
+    "why": {
+      "objectives": [
+        {
+          "id": "OBJ-REQ",
+          "objective": "Increase qualified booking requests (form requests plus phone enquiries that name a departure).",
+          "metric": "Qualified booking requests per month per locale, phone and web counted separately, against a 3-month baseline",
+          "priority": 1
+        },
+        {
+          "id": "OBJ-CANX",
+          "objective": "Reduce cancellations and transfers caused by misunderstood walking demands.",
+          "metric": "Share of cancellations/transfers coded as walking-related by the operator, per season, against prior seasons",
+          "priority": 1
+        },
+        {
+          "id": "OBJ-FIT",
+          "objective": "Increase self-selection accuracy: travellers choose a tour whose walking level matches them.",
+          "metric": "Share of booked travellers whose pre-departure call confirms the walking level suits them; post-tour question on whether walking matched expectations",
+          "priority": 2
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Looked after and accurately informed: the calm confidence of being told the truth by someone who has walked the route.",
+      "why_appropriate": "The visitor's strongest anxiety is physical (keeping up) and financial (an expensive mistake). Feeling oriented and personally known lowers that anxiety, while honesty about effort directly serves the cancellation objective. Visceral: quiet, legible, real places. Behavioural: every fact findable, a person reachable. Reflective: \"this firm respects me and tells me what it is really like\" (R-37, EV-BEH-16).",
+      "avoid": "Dazzled, rushed, patronised or assessed. Not a glossy brochure that hides the climbs, not a mobility-aid catalogue, not an adventure-travel energy.",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "PR-PACE",
+        "asset": "Per-day walking data for each itinerary (distance, ascent, steps or stairs, ground type, longest time on foot, seated alternatives), recorded by tour leaders on recce",
+        "status": "TO_PRODUCE",
+        "supports": "N-WALK, N-WALK-DE, OBJ-CANX"
+      },
+      {
+        "id": "PR-GRADE",
+        "asset": "Written walking grade definition (levels 1-4) with concrete examples, approved by operations",
+        "status": "TO_PRODUCE",
+        "supports": "N-WALK, OBJ-FIT"
+      },
+      {
+        "id": "PR-PEOPLE",
+        "asset": "Consented portraits and short bios of the actual travel advisers and tour leaders, with languages spoken",
+        "status": "MISSING",
+        "supports": "N-TALK, R-33, trust (benevolence)"
+      },
+      {
+        "id": "PR-PLACE",
+        "asset": "Real photographs from the operator's own departures (sites, hotels, group size, steps and streets as they really are), with rights records",
+        "status": "MISSING",
+        "supports": "R-11, honest walking imagery"
+      },
+      {
+        "id": "PR-PRICE",
+        "asset": "Departure dates, per-person total prices, single supplements, deposit and cancellation scale per tour",
+        "status": "MISSING",
+        "supports": "N-TOTAL, R-01, R-27"
+      },
+      {
+        "id": "PR-TERMS",
+        "asset": "Booking terms and package-travel information in EN and DE, legally reviewed",
+        "status": "MISSING",
+        "supports": "N-TERMS-DE, integrity trust"
+      },
+      {
+        "id": "PR-REVIEWS",
+        "asset": "Verified past-traveller reviews with provenance and permission, especially about pace",
+        "status": "MISSING",
+        "supports": "social proof only if real (R-04)"
+      },
+      {
+        "id": "PR-CRED",
+        "asset": "Proof of memberships, financial protection and guide qualifications",
+        "status": "MISSING",
+        "supports": "competence and integrity trust (R-16)"
+      },
+      {
+        "id": "PR-PHONE",
+        "asset": "Real UK and German phone numbers, staffed hours and call-back capacity",
+        "status": "MISSING",
+        "supports": "ACTION offline alternative"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Request a place on a named departure (no payment; the operator calls back to confirm suitability, room and price)",
+        "type": "lead"
+      },
+      "secondary": [
+        "Call an adviser now (tel: link, staffed hours shown)",
+        "Book a call-back at a chosen time",
+        "Print or email the walking profile and terms of a tour",
+        "Ask a walking question without requesting a place",
+        "\"Not sure this pace is for me\": see tours with a gentler grade"
+      ],
+      "offline_alternative": "Phone line per locale with staffed hours, scheduled call-back, postal brochure request; the request form itself states that nothing is charged and a person will call."
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "BT-CANDOUR",
+          "trait": "Candid about effort",
+          "evidence": "USER_BRIEF: the owner names cancellations from misunderstood walking demands as a core problem, so honest effort information is a stated business value. Working trait, INFERRED from the brief."
+        },
+        {
+          "id": "BT-PERSONAL",
+          "trait": "Personal, conversation-led",
+          "evidence": "USER_BRIEF: many customers prefer to talk to a person before booking; small-group format. Working trait."
+        },
+        {
+          "id": "BT-CULTURAL",
+          "trait": "Unhurried cultural depth",
+          "evidence": "USER_BRIEF: 8-14 day cultural tours in Italy and Greece, premium positioning. Working trait; real programme content (lecturers, sites, hotels) still MISSING."
+        }
+      ],
+      "architecture_idea": "The route walked on foot is the spine of the site: every tour is laid out as a day-by-day ledger whose left margin is a continuous walking line (ground, climb, rests), so place, effort and the named person to call are always read together and the line reappears, the same day, in the request form.",
+      "must_avoid": [
+        "Hiding climbs or steps behind beautiful photography",
+        "Stock images of smiling seniors",
+        "Patronising wording (\"easy for seniors\", \"suitable for the elderly\")",
+        "Countdowns, \"only 2 places left\" without live data",
+        "Instant online checkout as the only path",
+        "Vague navigation such as \"Discover\" or \"Journeys\" as the only route"
+      ]
+    },
+    "research_questions": [
+      "Which walking facts do past cancellers say they misunderstood (distance, gradient, stairs, ground, heat, standing time)? Source: owner cancellation notes and 6-8 interviews per locale.",
+      "Do UK and German customers prefer phone, scheduled call-back or video call, and at what hours?",
+      "Does a numbered walking grade plus per-day facts reduce self-selection errors compared with prose descriptions? Moderated test with 5 participants per locale.",
+      "What is the current booking-request volume and cancellation rate attributable to walking, as a baseline?",
+      "Which memberships, financial protection and guide qualifications can the operator actually prove?"
+    ]
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose the Walking Ledger direction with the persistent adviser panel borrowed from Conversation First; keep the route line as the one brand-specific structural idea and keep every task structure conventional. Accountable for resolving the pace-vs-romance tension in favour of honest effort.",
+        "evidence_refs": [
+          "USER_BRIEF:goals",
+          "EV-BEH-05",
+          "ARTISTIC_JUDGMENT"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Traits are working hypotheses from the brief only (candour, personal, unhurried depth). No heritage, founder story or awards until the owner supplies proof; the honest walking ledger itself is the distinctive asset.",
+        "evidence_refs": [
+          "EV-BRD-03",
+          "EV-BRD-01",
+          "USER_BRIEF:goals"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "Cancellations are a mismatch between expectation and reality, so reduce misprediction with concrete per-day facts and a defined grade rather than adjectives; peak-end matters for the request confirmation. No uplift claims: low traffic means moderated tests, not A/B (R-36).",
+        "evidence_refs": [
+          "EV-BEH-14",
+          "EV-MKT-02",
+          "EV-BEH-02"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "Segments UK and DE are USER_GIVEN, companions INFERRED. Biggest unknown is which walking facts cancellers misunderstood; interview past cancellers and run moderated tests per locale before build sign-off. Do not design patronisingly for older users.",
+        "evidence_refs": [
+          "EV-UX-04",
+          "EV-UX-05",
+          "EV-BRD-07"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Primary action is a no-payment request on a named departure with phone equal in weight; a \"gentler pace\" route keeps the useful no. Price total, deposit and cancellation sit beside the request button. Lead specialist for this context.",
+        "evidence_refs": [
+          "EV-MKT-11",
+          "EV-MKT-12",
+          "EV-MKT-01"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Navigation by task with literal labels: Tours, Walking levels, Dates & prices, Talk to us. Tour pages ordered: summary facts, day ledger, prices and terms, request. Guided finder by region, month, length and walking level (R-09).",
+        "evidence_refs": [
+          "EV-BEH-12",
+          "EV-UX-08",
+          "EV-BEH-10"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "Wide, low ledger composition: the walking line runs down the left margin as a drawn element (not a chart widget), photography sits in the wide right column at a measured rhythm. Expression lives in this line and the type; asymmetry with a purpose.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT",
+          "EV-ART-01"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "Images must show the real ground, steps and group scale, not only panoramas; every day has at least one honest \"what the walking looks like\" photo. Portraits of real advisers only. All current photo proof is MISSING; produce a shot list, never substitute stock.",
+        "evidence_refs": [
+          "EV-ART-09",
+          "EV-MKT-06",
+          "PR-PLACE"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "Reading serif for body at 20px/1.55 (Literata candidate) with a humanist sans (Source Sans 3 candidate) for facts, labels and tabular walking numbers; design labels for German length. Glyph and licence checks NOT_RUN.",
+        "evidence_refs": [
+          "EV-UX-06",
+          "EV-ART-03",
+          "EV-ART-04",
+          "EV-UX-12"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Paper-and-ink architecture: warm paper #F7F3EA, ink #1F2328 (14.27:1), secondary ink #474B52 (7.91:1), single route accent #8A3418 (7.34:1). Walking levels are never colour-coded alone. No colour-emotion claims.",
+        "evidence_refs": [
+          "EV-ART-05",
+          "EV-UX-01",
+          "EV-BRD-06"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Request form in three short steps with the selected departure, grade and total visible throughout; success state names the person who will call and when; error messages in plain words; a saved draft survives a phone interruption.",
+        "evidence_refs": [
+          "EV-BEH-14",
+          "EV-UX-03",
+          "EV-BEH-02"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "WCAG 2.2 AA floor plus R-07: 20px reading text, contrast toward 7:1, 44px targets, text table equivalent for every walking line, reflow at 320px, no time limits. Flag likely European Accessibility Act scope for German consumer bookings.",
+        "evidence_refs": [
+          "EV-UX-01",
+          "EV-UX-05",
+          "EV-UX-13"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Static HTML with semantic sections and lang=\"en-GB\"/\"de\"; the walking line is inline SVG generated from one per-day data file that also renders the text table, so graphic and facts cannot diverge. Request form works without JavaScript.",
+        "evidence_refs": [
+          "EV-ENG-02",
+          "EV-UX-11",
+          "EV-UX-13"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Strongest plausible failure: the walking ledger is only as honest as its data; if PR-PACE is estimated rather than walked, the site would cause the very cancellations it targets, and the graded line may read as a fitness test that deters suitable travellers. Nothing is verified at PLAN stage.",
+        "evidence_refs": [
+          "PR-PACE",
+          "EV-UX-04",
+          "EV-MKT-02"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "creative-director",
+        "concern": "Strongest failure: the walking line looks precise. If per-day data are estimates, false precision will mislead and raise walking-related cancellations; a graded line can also feel like an exam that makes suitable people self-exclude.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Keep the ledger, but each day shows \"walked and recorded by [leader], [month year]\" or a visible \"estimate\" label; plain words lead, numbers follow; grade copy describes the day, never the traveller. Self-exclusion risk stays OPEN until moderated testing (research question 3)."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "visual-artist",
+        "concern": "A drawn walking line carries meaning through shape only; screen-reader users and low-vision users lose the climb and rest information.",
+        "resolution": "ACCEPTED",
+        "outcome": "Every line is paired with a visible text fact list and an accessible table generated from the same data; the SVG is decorative to assistive tech (aria-hidden) and the text is the source of truth."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "A long day-by-day ledger pushes the request action far below the fold on 14-day tours.",
+        "resolution": "ACCEPTED",
+        "outcome": "Tour summary block at the top (grade, longest day, total price, next departures, Request a place, phone). A small sticky \"Request / Call\" bar on tour pages that never covers focused content (WCAG 2.4.11)."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "Draft copy promised \"fewer surprises, fewer cancellations\"; that is an outcome claim without data.",
+        "resolution": "ACCEPTED",
+        "outcome": "Removed outcome claims from copy; objectives remain internal metrics with a baseline and moderated tests (R-18, R-36)."
+      },
+      {
+        "from": "visual-artist",
+        "to": "typography-director",
+        "concern": "20px body text and generous leading make the ledger long and heavy; 17px would keep the composition tighter.",
+        "resolution": "REJECTED",
+        "outcome": "Readability for 60-80 readers outweighs compactness (EV-UX-06, R-07); compactness is recovered by collapsing day details behind clear day headings with all summary facts visible."
+      },
+      {
+        "from": "typography-director",
+        "to": "information-architect",
+        "concern": "German labels such as \"Reisebedingungen\" and \"Rückruf vereinbaren\" exceed English widths and break a single-line nav and pill buttons.",
+        "resolution": "ACCEPTED",
+        "outcome": "Navigation and buttons sized for German first, allowed to wrap to two lines; no fixed-width buttons (R-15, EV-UX-12)."
+      },
+      {
+        "from": "image-art-director",
+        "to": "team",
+        "concern": "All photo and portrait proof is MISSING; a prototype filled with stock would quietly become the launch site.",
+        "resolution": "OPEN",
+        "outcome": "Prototype uses visibly labelled neutral placeholders and a shot list; launch blocked on PR-PLACE and PR-PEOPLE."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules honoured: R-03 novel expression/typical tasks, R-04 no invented proof, R-05 no fake urgency, R-12 crop by subject and mobile focal point, R-13 colour from context and contrast, R-14 type congruence, R-19 reduced motion, R-20 performance budget, R-26 task path tested, R-32 semantics and lang, R-37 feeling as hypothesis, R-38 traits from evidence, R-39 tokens reused not compositions, R-41 references named."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+        "status": "APPLIED",
+        "note": "Total per-person price incl. mandatory fees on tour summary and next to request; single supplement and deposit shown as separate real options, not hidden.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-02",
+        "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+        "status": "APPLIED",
+        "note": "Header carries \"Talk to us\" with phone and a \"Find a tour\" entry; tour pages show Request a place and phone in the first viewport.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-06",
+        "rule": "Avoid charm endings (.99/.90) for luxury or premium positioning; prefer calm, rounded presentation as a testable hypothesis.",
+        "status": "APPLIED",
+        "note": "Rounded prices (actual figures pending PR-PRICE); no charm endings; treated as a hypothesis.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-07",
+        "rule": "For older audiences: reading text of about 18px or larger, contrast toward 7:1, targets of at least 44 CSS px, forgiving input formats, explicit labels and a phone alternative.",
+        "status": "APPLIED",
+        "note": "20px body, contrast 7:1+ for text tokens, 44px targets, forgiving phone/date inputs, explicit labels, phone alternative everywhere.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-08",
+        "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+        "status": "APPLIED",
+        "note": "Home first viewport: one real place image plus one walking-line fragment and the finder; no carousel.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-09",
+        "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+        "status": "APPLIED",
+        "note": "Guided finder (region, month, length, walking level) instead of cutting tours; sensible defaults; comparison by walking level.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-11",
+        "rule": "Let actual place, product, work and people carry the promise; generic stock cannot be primary proof.",
+        "status": "APPLIED",
+        "note": "Own departure photos and real advisers carry the promise; stock not used as proof; PR-PLACE/PR-PEOPLE MISSING and reported.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-15",
+        "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+        "status": "APPLIED",
+        "note": "Reading measure about 60-68 characters; labels designed for German length.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-16",
+        "rule": "Plan trust proof for competence (verifiable credentials and work), integrity (fees, process, limits) and benevolence (useful guidance).",
+        "status": "APPLIED",
+        "note": "Competence: leader bios and credentials (when proven); integrity: prices, terms, grading definition; benevolence: honest \"is this pace for me\" guidance.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-17",
+        "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+        "status": "APPLIED",
+        "note": "Request asks name, contact, departure, number of travellers, room type, optional walking/mobility note with reason stated; no account creation.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-22",
+        "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+        "status": "APPLIED",
+        "note": "Locale differences come from planned interviews with actual UK/DE customers; no national-score rules.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-23",
+        "rule": "Build authenticity only from true continuity, credibility, integrity and symbolism: real history, makers and practice.",
+        "status": "APPLIED",
+        "note": "No invented history or founder story; authenticity from recorded walking data and real people only.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-24",
+        "rule": "Luxury: restraint, no discount framing or competitor comparison tables, while availability and price stay easy to reach.",
+        "status": "ADAPTED",
+        "note": "Restraint and no discount framing; internal comparison of own tours by walking level is a choice aid, not a competitor table; price always reachable.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-25",
+        "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+        "status": "APPLIED",
+        "note": "Success state names the adviser and call-back window; error, empty-finder and draft-recovery states designed.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-27",
+        "rule": "Group price, conditions and the dependent action by proximity or common region.",
+        "status": "APPLIED",
+        "note": "Price, deposit, cancellation scale and request button grouped in one common region on each departure row.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-28",
+        "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+        "status": "APPLIED",
+        "note": "Selected departure, grade and total stay visible on each request step.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-33",
+        "rule": "Prefer real, consented photos of hosts, guides or advisers over anonymous stock when trust depends on people.",
+        "status": "APPLIED",
+        "note": "Real consented adviser and leader portraits planned; PR-PEOPLE MISSING, placeholder labelled until supplied.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-34",
+        "rule": "Every pricing tier or option must be a genuinely useful offer; no fake decoys.",
+        "status": "APPLIED",
+        "note": "Room options (twin/double, single) are real choices; no decoy tiers.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-35",
+        "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+        "status": "APPLIED",
+        "note": "Low colourfulness and visual complexity: paper, ink, one accent, measured photo rhythm.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-36",
+        "rule": "With low traffic, replace A/B claims with moderated usability tests, five-second tests or interviews.",
+        "status": "APPLIED",
+        "note": "Low traffic inferred; validation by moderated usability tests and interviews, not A/B.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-40",
+        "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+        "status": "APPLIED",
+        "note": "Evaluation phase served by day ledger, grade definition, terms, practical answers page and adviser contact, not repeated CTAs.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-29",
+        "rule": "Target WCAG 2.2 AA for every direction; flag EAA scope.",
+        "status": "APPLIED",
+        "note": "All three directions target WCAG 2.2 AA; flagged for owner: consumer booking requests from Germany likely fall in European Accessibility Act scope; package-travel pre-contract duties are also a legal question for the owner (not legal advice).",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-18",
+        "rule": "No uplift claims without powered experiment or research.",
+        "status": "APPLIED",
+        "note": "Objectives are metrics with baselines; no uplift claimed anywhere in plan or copy.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-10",
+        "rule": "Strong information scent labels.",
+        "status": "APPLIED",
+        "note": "Literal labels (Tours, Walking levels, Dates & prices, Talk to us); no Discover/Journey as sole route.",
+        "contraindicated_here": []
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "The Walking Ledger",
+      "thesis": "Each tour is read as a day-by-day ledger whose left margin is the walked route: ground, climb and rest drawn as one continuous line beside plain-language facts, with the place photo and the person to call alongside. Honesty about effort becomes the aesthetic.",
+      "reading_path": [
+        "place-and-pace-opener",
+        "tour-finder-by-walking-level",
+        "tour-summary-facts",
+        "day-by-day-walking-ledger",
+        "departures-prices-terms",
+        "adviser-call-panel",
+        "request-a-place"
+      ],
+      "hero": {
+        "medium": "real place photograph paired with a drawn walking-line fragment and finder",
+        "geometry": "wide low band: narrow left margin line, wide right image, finder below on the same baseline"
+      },
+      "axes": {
+        "information_architecture": "task-first: tours by walking level, region, month; every tour as day ledger",
+        "spatial_grammar": "asymmetric ledger: fixed narrow left route margin, wide right content column",
+        "typography_voice": "reading serif body with humanist sans facts and tabular numerals",
+        "color_strategy": "warm paper and ink with a single route accent",
+        "media_grammar": "one honest ground-level photo per day plus a drawn route line",
+        "density_rhythm": "even daily cadence; dense facts, calm spacing between days",
+        "interaction_model": "guided finder, expandable day details, three-step request with persistent summary",
+        "emotional_mechanism": "confidence through candour: being told exactly what each day asks"
+      },
+      "nav_labels": [
+        "Tours",
+        "Walking levels",
+        "Dates & prices",
+        "Talk to us"
+      ],
+      "copy_samples": [
+        "[Placeholder data] Day 4, Delphi: 3.2 km on foot, 140 m of climbing on worn stone paths. Benches every 300 m. Prefer to stay below? A seated museum visit is arranged.",
+        "[Platzhalter] Tag 4, Delphi: 3,2 km zu Fuß, 140 Höhenmeter auf ausgetretenen Steinwegen. Lieber unten bleiben? Wir organisieren einen Museumsbesuch im Sitzen.",
+        "[Placeholder name and number] Questions about the pace? Call Anna on 020 0000 0000, Monday to Friday, 9 to 5."
+      ],
+      "strengths": [
+        "Directly addresses the cancellation objective",
+        "Architecture idea is specific and repeatable across tours",
+        "Data-driven line keeps graphic and text consistent"
+      ],
+      "risks": [
+        "Depends entirely on PR-PACE being real",
+        "Could read as a fitness test if copy grades the traveller",
+        "Long pages on 14-day tours"
+      ],
+      "structured_signature": {
+        "hero_geometry": "asymmetric-margin-band",
+        "product_layout": "day-ledger",
+        "section_flow": "finder-summary-ledger-terms-request",
+        "spatial_family": "ledger-margin",
+        "font_display": "literata",
+        "font_body": "source sans 3",
+        "palette_logic": "paper-ink-single-accent"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Conversation First",
+      "thesis": "The site behaves like the first phone call: it opens with the named adviser, answers what people ask on the phone in that order, and treats a call or call-back as the main path, with the form as the written version of the same conversation.",
+      "reading_path": [
+        "adviser-portrait-greeting",
+        "call-or-call-back-choice",
+        "what-people-ask-us-first",
+        "tours-by-region-letters",
+        "walking-honesty-note",
+        "dates-and-totals",
+        "written-request"
+      ],
+      "hero": {
+        "medium": "consented portrait of a named adviser with large typeset phone number",
+        "geometry": "centred portrait column with the number set as the largest type"
+      },
+      "axes": {
+        "information_architecture": "conversation order: who we are, how to reach us, what callers ask, then tours",
+        "spatial_grammar": "single centred column like a letter",
+        "typography_voice": "warm humanist sans throughout with oversized numerals for phone and dates",
+        "color_strategy": "deep navy ink on cream with no accent colour",
+        "media_grammar": "portraits of advisers and leaders lead; places secondary and small",
+        "density_rhythm": "sparse, one question per screen",
+        "interaction_model": "tap-to-call and call-back scheduler first; form secondary",
+        "emotional_mechanism": "reassurance through a known human voice"
+      },
+      "nav_labels": [
+        "Talk to us",
+        "Our tours",
+        "How walking works",
+        "Prices & terms"
+      ],
+      "copy_samples": [
+        "[Placeholder] Hello, I am Anna. I have walked every one of our Greek routes. Ask me anything before you decide.",
+        "[Platzhalter] Guten Tag, ich bin Jonas. Rufen Sie mich an, bevor Sie sich entscheiden.",
+        "Would you prefer we call you? Choose a time."
+      ],
+      "strengths": [
+        "Matches the stated preference to talk to a person",
+        "Simple for older readers"
+      ],
+      "risks": [
+        "Rests on PR-PEOPLE, which is MISSING",
+        "Places and walking facts become secondary",
+        "Scales poorly if call capacity is limited; one face can leave the firm"
+      ],
+      "structured_signature": {
+        "hero_geometry": "centred-portrait",
+        "product_layout": "letter-list",
+        "section_flow": "greeting-contact-answers-tours",
+        "spatial_family": "single-column-letter",
+        "font_display": "source sans 3",
+        "font_body": "source sans 3",
+        "palette_logic": "navy-cream-no-accent"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "The Season Almanac",
+      "thesis": "Tours are organised by the calendar of the Mediterranean year: a printed-almanac grid of months shows which tour runs when, with heat and daylight noted, because walking comfort in Italy and Greece depends on season as much as distance.",
+      "reading_path": [
+        "month-grid-opener",
+        "season-and-heat-notes",
+        "tour-entries-by-month",
+        "photographic-chapter-per-tour",
+        "pace-notes",
+        "departure-request"
+      ],
+      "hero": {
+        "medium": "typographic twelve-month grid with small photographs",
+        "geometry": "full-width modular grid, months as columns"
+      },
+      "axes": {
+        "information_architecture": "time-first: by month and season, then tour",
+        "spatial_grammar": "strict modular almanac grid",
+        "typography_voice": "oldstyle book serif with small caps for months",
+        "color_strategy": "seasonal tints per quarter on white",
+        "media_grammar": "photographic chapters per tour, wide panoramas",
+        "density_rhythm": "dense grid followed by expansive chapters",
+        "interaction_model": "calendar navigation and month filters",
+        "emotional_mechanism": "anticipation of a well-timed season"
+      },
+      "nav_labels": [
+        "By month",
+        "Italy",
+        "Greece",
+        "Contact"
+      ],
+      "copy_samples": [
+        "[Placeholder] October in the Peloponnese: 24 degrees by day, long shadows by four.",
+        "[Platzhalter] Oktober auf der Peloponnes: 24 Grad am Tag.",
+        "Departures from April to October."
+      ],
+      "strengths": [
+        "Introduces heat as a walking factor",
+        "Distinctive editorial almanac form"
+      ],
+      "risks": [
+        "Dense grid is hard to read at large text sizes and on tablets",
+        "Walking facts pushed late",
+        "Seasonal tints risk colour-only meaning"
+      ],
+      "structured_signature": {
+        "hero_geometry": "modular-month-grid",
+        "product_layout": "calendar-grid",
+        "section_flow": "calendar-chapters-request",
+        "spatial_family": "almanac-grid",
+        "font_display": "vollkorn",
+        "font_body": "vollkorn",
+        "palette_logic": "seasonal-tints"
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Asymmetric margin-line plus wide content column gives one clear structural idea; risk of monotony over 14 days, mitigated by varying photo scale on key days.",
+      "visual_rhythm": "Even daily cadence suits the content; needs deliberate pauses (rest days, arrival day) so it is not a spreadsheet.",
+      "information_order": "Best of the three: summary facts, then each day, then price and request; matches how travellers evaluate effort.",
+      "imagery": "Ground-level honest photos per day are demanding to produce but are the strongest proof; panoramas only as pauses.",
+      "typography": "Serif reading body plus sans facts with tabular figures separates story from data clearly; German compounds need wrapping tests.",
+      "color": "Paper, ink and one route accent; low colourfulness suits audience; accent used for line only, never for meaning alone.",
+      "interaction": "Expandable days and persistent request summary are conventional and robust; finder by walking level is the key control.",
+      "emotional_narrative": "Moves from place to candour to reassurance to action; risk of feeling clinical unless leader voice appears in day notes."
+    },
+    "D2": {
+      "composition": "Centred portrait column is calm but close to a generic contact page; little structure that belongs to this brand only.",
+      "visual_rhythm": "Sparse single questions per screen become slow on long tours.",
+      "information_order": "Contact before product: good for anxious callers, poor for those who need to see tours and walking facts first.",
+      "imagery": "Depends on portraits that do not exist yet; places nearly disappear, weakening cultural depth.",
+      "typography": "Single sans family is legible but loses the cultural register; oversized phone numbers are useful.",
+      "color": "Navy and cream is legible and restrained but common in the category.",
+      "interaction": "Tap-to-call and call-back scheduler are valuable and should be borrowed.",
+      "emotional_narrative": "Strong reassurance, weak anticipation of the places themselves."
+    },
+    "D3": {
+      "composition": "Almanac grid is distinctive and editorial but fights 20px text and reflow at 320px.",
+      "visual_rhythm": "Dense grid then expansive chapters: strong contrast, but the dense part is the entry point.",
+      "information_order": "Time-first helps people with fixed travel windows, but walking facts arrive late, against OBJ-CANX.",
+      "imagery": "Panoramic chapters romanticise and hide ground conditions.",
+      "typography": "Oldstyle book serif with small caps suits cultural tone; one family throughout reduces data clarity.",
+      "color": "Seasonal tints add colour coding that must not carry meaning alone; higher complexity than R-35 suggests.",
+      "interaction": "Calendar navigation is useful as a secondary filter, not as the main structure.",
+      "emotional_narrative": "Anticipation leads, honesty follows; reverses the priority the brief sets."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "Directly serves both objectives: walking facts per day for OBJ-CANX and a request beside price and terms for OBJ-REQ.",
+      "Its architecture idea comes from the brief's own problem (misunderstood walking), so it is specific to this operator rather than to the category.",
+      "Keeps task structures conventional (finder, tour page, request form) while the expression layer (route line, ledger margin, type) is distinctive (R-03)."
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "Puts contact before product and depends on adviser portraits that are MISSING; walking facts become secondary, so it does not address the cancellation objective, and the centred letter layout is close to a generic contact page."
+      },
+      {
+        "id": "D3",
+        "reason": "The dense month grid conflicts with 20px reading text and 320px reflow for 60-80 readers, seasonal tints add colour-coded meaning, and walking facts arrive late, reversing the honesty priority."
+      }
+    ],
+    "borrowed": [
+      {
+        "from": "D2",
+        "element": "Persistent adviser panel with named person, large phone number, staffed hours and call-back scheduler"
+      },
+      {
+        "from": "D3",
+        "element": "Heat and daylight note per departure month inside the day ledger, as a walking factor"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "DEC-01",
+      "area": "composition",
+      "decision": "Tour pages use a fixed narrow left route margin carrying the walking line and a wide right column for day text and photographs; the home page opens with a wide low band of one real place, a line fragment and the finder.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "BT-CANDOUR"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "OBJ-CANX"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "A continuous line down the margin binds fourteen days into one walk and makes effort visible without a chart widget."
+        }
+      ]
+    },
+    {
+      "id": "DEC-02",
+      "area": "information-architecture",
+      "decision": "Top navigation: Tours, Walking levels, Dates & prices, Talk to us (DE: Reisen, Gehstufen, Termine & Preise, Beratung & Kontakt). Tour page order: summary facts, day ledger, departures with prices and terms, adviser panel, request.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N-CHOOSE"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-TERMS-DE"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        }
+      ]
+    },
+    {
+      "id": "DEC-03",
+      "area": "typography",
+      "decision": "Candidates across four constructions (from font_catalog.py seed): oldstyle-book (Literata, Newsreader, Spectral, Vollkorn), humanist-reading (Source Sans 3, Fira Sans, Alegreya Sans, Noto Sans), slab-craft (Zilla Slab, Bitter), geometric-system (Lexend, Manrope). Chosen: Literata for headings and body at 20px/1.55, Source Sans 3 for facts, labels and tabular walking figures; weights 400/600 only. Glyph (DE umlauts, sharp s) and licence checks NOT_RUN.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-06"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-04"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "BT-CULTURAL"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-READ"
+        }
+      ]
+    },
+    {
+      "id": "DEC-04",
+      "area": "color",
+      "decision": "Tokens: --paper #F7F3EA, --ink #1F2328 (14.27:1), --ink-2 #474B52 (7.91:1), --route #8A3418 (7.34:1 on paper; white on route 8.12:1), --focus #1F3A5F (10.37:1). Walking levels shown as numeral plus word plus line, never colour alone. Ratios computed from hex values; rendered contrast NOT_RUN.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-05"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BRD-06"
+        }
+      ]
+    },
+    {
+      "id": "DEC-05",
+      "area": "imagery",
+      "decision": "Per day one ground-level photo showing the actual surface, steps or slope and group scale, plus occasional wide place pauses; mobile focal point on path and people, not sky. Portraits of real advisers only. Shot list issued; until supplied, labelled neutral placeholders.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-09"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "PR-PLACE"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-01"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-WALK"
+        }
+      ]
+    },
+    {
+      "id": "DEC-06",
+      "area": "conversion",
+      "decision": "Primary action \"Request a place\" (DE \"Platz anfragen\") on each departure row, grouped with total price, deposit and cancellation scale; phone and call-back equal in weight; \"Is this pace right for me?\" link to a gentler-grade list; no payment at request.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "OBJ-REQ"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-TALK"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-TOTAL"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-MKT-11"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-03"
+        }
+      ]
+    },
+    {
+      "id": "DEC-07",
+      "area": "interaction",
+      "decision": "Request form in three steps (departure and room, travellers and contact, optional walking note) with persistent summary; server-rendered, works without JavaScript; draft kept locally; success state names adviser and call-back window; errors inline in plain words.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-02"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-14"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-03"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-READ"
+        }
+      ]
+    },
+    {
+      "id": "DEC-08",
+      "area": "accessibility",
+      "decision": "Walking line SVG is aria-hidden; a visible fact list and an accessible table per day, generated from the same data, are the source of truth. 44px targets, reflow at 320px, no time limits, sticky request bar never obscures focus.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-13"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-05"
+        }
+      ]
+    },
+    {
+      "id": "DEC-09",
+      "area": "copy",
+      "decision": "Grade copy describes the day, never the traveller (\"3 hours on foot with stairs\" not \"for fit seniors\"); each day carries \"walked and recorded by [leader], [month year]\" or a visible \"estimate\" label; every walking grade badge carries its one-line definition inline.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "BT-CANDOUR"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-04"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "PR-PACE"
+        }
+      ]
+    },
+    {
+      "id": "DEC-10",
+      "area": "motion",
+      "decision": "No scroll-driven animation; the walking line is static; only focus and expand transitions under 200ms, removed under prefers-reduced-motion.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-10"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-READ"
+        }
+      ]
+    },
+    {
+      "id": "DEC-11",
+      "area": "performance",
+      "decision": "Budget: LCP <= 2.5s on mid-range tablet over 4G, two font families subset to Latin Extended, responsive AVIF/WebP images lazy-loaded below the first day; measurement NOT_RUN.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-11"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL-01",
+      "text": "Every day's walking was walked and recorded by the tour leader",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR-PACE",
+      "visible_label": true
+    },
+    {
+      "id": "CL-02",
+      "text": "Total price per person including all mandatory fees",
+      "type": "price",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR-PRICE",
+      "visible_label": true
+    },
+    {
+      "id": "CL-03",
+      "text": "Small groups of at most N travellers",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "USER_BRIEF:small-group (maximum size not given)",
+      "visible_label": true
+    },
+    {
+      "id": "CL-04",
+      "text": "Financial protection and memberships",
+      "type": "credential",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR-CRED",
+      "visible_label": true
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "reassurance-contact",
+      "purpose": "Let people who prefer to talk reach a person before deciding",
+      "honest_basis": "Real staffed phone lines and call-back slots per locale (PR-PHONE, to be supplied)"
+    },
+    {
+      "tactic": "clear-total-price",
+      "purpose": "Remove price uncertainty for an expensive purchase",
+      "honest_basis": "Operator price tables with mandatory fees (PR-PRICE)"
+    },
+    {
+      "tactic": "risk-reduction",
+      "purpose": "Make clear a request costs nothing and is not a booking",
+      "honest_basis": "Actual process: request, call, confirmation, then deposit; cancellation scale from PR-TERMS"
+    },
+    {
+      "tactic": "guided-choice",
+      "purpose": "Help travellers pick a tour whose walking matches them, including a gentler one",
+      "honest_basis": "Grade definition PR-GRADE and per-day data PR-PACE"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "EXP-01",
+      "hypothesis": "Per-day walking facts plus an inline-defined grade let participants correctly predict whether a tour suits a described mobility profile more often than the current prose description.",
+      "metric": "Correct suitability predictions per participant task",
+      "variants": [
+        "current prose",
+        "walking ledger prototype"
+      ],
+      "sample_size": "5 moderated participants per locale (qualitative, not powered)",
+      "duration_days": 14,
+      "method": "moderated usability test, think-aloud",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-06",
+        "DEC-02"
+      ],
+      "notes": "Plan review only: request and phone sit beside price and terms on each departure and in the first viewport of tour pages; walking facts per day map to OBJ-CANX. Whether requests or cancellations change is NOT_RUN."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-09",
+        "DEC-07"
+      ],
+      "notes": "Candour carried from ledger into form and success state; risk that the ledger feels clinical without leader voice (REP-04 proposed). Visitor feeling NOT_RUN."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "AUTOMATED_CHECK",
+      "evidence_refs": [],
+      "notes": "anti_generic.py --plan: formula similarity 0.0 for all three directions, no pairwise clone; design_plan.py portfolio-memory comparison found no near-clone for D1. Text/structure only; rendered visual sameness NOT_RUN."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "Nothing rendered at PLAN stage."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-02",
+        "DEC-07",
+        "DEC-09"
+      ],
+      "notes": "First pass was WEAK: the walking grade (1-4) was defined only on its own page, so \"Level 3\" on a tour page needed recall, and 14-day ledgers were long on tablets. After REP-01/REP-02 (plan-level, REVIEWED) grades are defined inline and days collapse to one-line summaries. Comprehension and tablet length NOT_RUN until EXP-01."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-04",
+        "DEC-08",
+        "DEC-11"
+      ],
+      "notes": "Token contrast ratios computed from hex (all text tokens >= 7.3:1); text equivalent for line; budgets defined. Rendered contrast, reflow, keyboard, screen reader and Core Web Vitals NOT_RUN."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-07",
+        "DEC-08"
+      ],
+      "notes": "Static semantic HTML, server-rendered form, SVG line and table from one data file: buildable and editable. No build exists; behaviour NOT_RUN."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "CL-01",
+        "PR-PACE"
+      ],
+      "notes": "First pass was WEAK: copy samples stated exact distances and a named adviser as if real. After REP-03 samples carry [Placeholder] labels and every unsupplied fact is a labelled PLACEHOLDER claim; proof gaps listed (7 of 9 MISSING, 2 TO_PRODUCE). Not STRONG because no real proof exists yet."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "REP-01",
+      "criterion": "hierarchy-usability",
+      "severity": "P1",
+      "weakness": "Walking grade shown on tour pages without its definition; visitors must recall or navigate away to understand \"Level 3\".",
+      "proposal": "Every grade badge carries its one-line definition inline (\"Level 3: up to 4 hours on foot a day, some steep or uneven ground\") with a link to the full grading page; the tour summary states the longest and the easiest day in words.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Plan re-reviewed: DEC-09 and the tour summary now require inline grade definitions; recall dependency removed in plan. Real comprehension NOT_RUN (EXP-01)."
+      }
+    },
+    {
+      "id": "REP-02",
+      "criterion": "hierarchy-usability",
+      "severity": "P2",
+      "weakness": "14-day ledgers become very long on tablets, pushing departures and request far down.",
+      "proposal": "Days collapse to a one-line summary (place, hours on foot, climb, ground) with expand for details; tour summary block and small sticky Request/Call bar keep the action near.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Plan re-reviewed against the conversion challenge; length reduced in plan. Rendered length on tablet NOT_RUN."
+      }
+    },
+    {
+      "id": "REP-03",
+      "criterion": "evidence-honesty",
+      "severity": "P0",
+      "weakness": "Copy samples with exact distances and a named adviser could be read as real facts although PR-PACE, PR-PEOPLE and PR-PHONE are not supplied.",
+      "proposal": "Prefix all such samples with [Placeholder]/[Platzhalter], register CL-01 to CL-04 as PLACEHOLDER claims with visible_label true, use 0000 phone placeholders, and block launch until owner supplies data.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Copy samples now carry visible placeholder prefixes; ethics_scan.py --plan (automated) passes for the claims register, but that check does not cover copy samples or a future build, so the repair is REVIEWED, not VERIFIED."
+      }
+    },
+    {
+      "id": "REP-04",
+      "criterion": "emotional-coherence",
+      "severity": "P3",
+      "weakness": "Ledger risks feeling clinical, like a fitness log.",
+      "proposal": "Each day opens with one sentence in the tour leader's own words before the facts; rest days get a wider photo pause.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "result": ""
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "delivery_state": {
+    "stage": "PLAN",
+    "build": "NOT_RUN (not requested)",
+    "manifest": "NOT_RUN: no design-manifest.json because nothing was built",
+    "not_run": [
+      "browser rendering and screenshots",
+      "rendered contrast and reflow",
+      "keyboard and screen-reader checks",
+      "Core Web Vitals",
+      "font glyph and licence inspection",
+      "moderated usability tests (EXP-01)",
+      "customer interviews",
+      "conversion or cancellation measurement",
+      "legal review of terms, package travel and EAA scope",
+      "portfolio comparison from real screenshots"
+    ],
+    "blocked_on_owner": [
+      "PR-PACE",
+      "PR-GRADE",
+      "PR-PEOPLE",
+      "PR-PLACE",
+      "PR-PRICE",
+      "PR-TERMS",
+      "PR-PHONE",
+      "PR-CRED"
+    ]
+  }
+}

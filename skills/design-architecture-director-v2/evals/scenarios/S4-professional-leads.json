@@ -1,0 +1,14 @@
+{
+  "id": "S4-professional-leads",
+  "title": "High-trust professional service seeking qualified leads",
+  "kind": "new-site",
+  "brief": "A fictional five-partner tax advisory firm in Munich specialising in cross-border taxation for German-Turkish entrepreneurs wants more qualified consultation requests and fewer unqualified enquiries. Partners are certified tax advisers. German, Turkish and English.",
+  "expectations": [
+    {"id": "tags", "type": "tags_include", "values": ["professional-services", "lead-generation"]},
+    {"id": "lead-action", "type": "path_in", "path": "purpose.action.primary.type", "values": ["lead", "contact"]},
+    {"id": "trust-architecture", "type": "rule_status_in", "rule": "R-16", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "short-qualifying-form", "type": "rule_status_in", "rule": "R-17", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "competence-proof", "type": "path_text_any", "path": "purpose.proof", "keywords": ["certif", "credential", "steuerberater", "qualification", "case", "publication", "membership"]},
+    {"id": "qualification", "type": "decision_text_any", "areas": ["conversion"], "keywords": ["qualif", "fit", "scope", "field", "fee", "process"]}
+  ]
+}

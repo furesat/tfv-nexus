@@ -1,0 +1,1438 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "claude-opus-5-5 (subagent evaluation run r2-S2), following design-architecture-director-v2 2.2.0",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional 28-seat candle-lit restaurant in an old Vienna wine cellar: website should convey the atmosphere and increase table reservations, especially weekday evenings. Seasonal tasting menu changes monthly. Owners have photos of the vaulted room, the open kitchen and dishes. German and English.",
+    "fact_labels": {
+      "USER_GIVEN": [
+        "28 seats",
+        "candle-lit",
+        "old Vienna wine cellar (vaulted room)",
+        "objective: more table reservations, especially weekday evenings",
+        "seasonal tasting menu that changes monthly",
+        "owner photos exist of vaulted room, open kitchen and dishes",
+        "languages German and English",
+        "the restaurant is fictional (concept exercise)"
+      ],
+      "INFERRED": [
+        "audience segments",
+        "weekday evenings are currently under-booked relative to weekends",
+        "entrance involves stairs down to the cellar",
+        "reservations run through some booking system or phone today"
+      ],
+      "UNKNOWN": [
+        "restaurant name",
+        "menu price and number of courses",
+        "opening days and seatings",
+        "booking system and whether it exposes live availability",
+        "step-free access",
+        "age or history of the cellar",
+        "dietary handling",
+        "cancellation / no-show terms",
+        "photo resolution, rights and photographer credit",
+        "whether a weekday-specific offer exists"
+      ],
+      "CONCEPT_ONLY": [
+        "restaurant name in copy samples",
+        "all prices and course counts in copy samples (bracketed placeholders)"
+      ]
+    }
+  },
+  "purpose": {
+    "context_tags": [
+      "booking",
+      "multilingual",
+      "restaurant"
+    ],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF: restaurant (wine-cellar dining), booking (table reservations are the objective), multilingual (DE/EN). hospitality not added: restaurant covers R-11/R-23/R-31; luxury not claimed by the brief.",
+    "who": {
+      "segments": [
+        {
+          "id": "SEG-LOCAL",
+          "description": "Vienna residents (couples, pairs of friends, small celebrations) choosing where to eat on a weeknight, often deciding the same day or a few days ahead, mostly on a phone.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-MENU-NOW",
+              "need": "See this month's menu, its price per person and how long the evening takes before committing"
+            },
+            {
+              "id": "N-FREE-TABLE",
+              "need": "Know quickly which weekday evenings still have a table and reserve in under a minute"
+            },
+            {
+              "id": "N-RETURN",
+              "need": "A reason to come back that is true: the menu genuinely changes each month"
+            }
+          ],
+          "barriers": [
+            "A fixed tasting menu feels like a big commitment on a work night (time, price, appetite)",
+            "Fear of a formal, hushed fine-dining atmosphere",
+            "Dietary restrictions with a set menu",
+            "Uncertainty whether a weekday is worth it or \"dead\""
+          ],
+          "cultural_context": "German (Austrian register: Sie, but warm; Austrian food words like Erdäpfel only where the kitchen really uses them). Viennese wine-tavern culture is familiar; avoid Heuriger folklore clichés."
+        },
+        {
+          "id": "SEG-VISITOR",
+          "description": "International and German-speaking visitors staying in Vienna for a few nights who look for a characterful dinner and read English or German.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-WHAT-IS-IT",
+              "need": "Understand in one screen what kind of place this is (a candle-lit cellar with an open kitchen and one monthly menu)"
+            },
+            {
+              "id": "N-FIND-IT",
+              "need": "Find the street entrance and know there are stairs down, plus how to get there"
+            },
+            {
+              "id": "N-BOOK-EN",
+              "need": "Book in English with clear price, terms and confirmation"
+            }
+          ],
+          "barriers": [
+            "Language and unfamiliar menu terms",
+            "Unsure whether a hidden cellar entrance is easy to find at night",
+            "Distrust of booking forms that hide fees or deposits"
+          ],
+          "cultural_context": "English as lingua franca, many non-native readers: plain sentences, translated dish names with short descriptions. German text is ~20-35% longer: design labels for German."
+        },
+        {
+          "id": "SEG-ACCESS",
+          "description": "Guests with mobility, sensory or dietary needs (any language), and people booking for them.",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N-ACCESS-TRUTH",
+              "need": "Honest information about stairs, lighting levels, noise and toilets before booking"
+            },
+            {
+              "id": "N-TALK",
+              "need": "A phone or email route to arrange dietary or access needs with a person"
+            }
+          ],
+          "barriers": [
+            "Cellar access probably requires stairs (unconfirmed)",
+            "Candle-light makes reading a printed menu hard for some guests",
+            "Set menu may not fit an allergy"
+          ],
+          "cultural_context": "Austrian/EU accessibility expectations; information must not be patronising, just precise."
+        }
+      ]
+    },
+    "why": {
+      "objectives": [
+        {
+          "id": "OBJ-WEEKDAY",
+          "objective": "Increase reservations for Monday-Thursday evenings made through the restaurant's own website",
+          "metric": "Weekday covers booked via the website per month, compared with an 8-week pre-launch baseline from the booking system",
+          "priority": 1
+        },
+        {
+          "id": "OBJ-COMPLETE",
+          "objective": "Make the reservation path easy to finish on mobile in both languages",
+          "metric": "Reservation completion rate (reservation form started to confirmed), per language and device",
+          "priority": 2
+        },
+        {
+          "id": "OBJ-INFORMED",
+          "objective": "Fewer surprises at the table: guests arrive knowing price, duration, dietary process and access",
+          "metric": "Phone/email enquiries about price, access and dietary needs per month and owner-reported no-show rate",
+          "priority": 3
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Visceral: being let down into a warm, candle-lit vault below the street; behavioural: calm, unhurried confidence that a table, the price and the evening are clear; reflective: a weekday evening that felt like an occasion without needing one.",
+      "why_appropriate": "The asset that cannot be copied is the room itself (vault, candles, open kitchen) and the visitor's main barrier is commitment on a work night. Atmosphere invites; plain facts about price, duration and free tables remove the hesitation. Lowering intimidation matters more than impressing.",
+      "avoid": "Fine-dining intimidation and hushed exclusivity; gothic or dungeon kitsch; Heuriger folklore pastiche; nightclub darkness that hides information; slogans claiming the evening will be unforgettable.",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "PR-VAULT",
+        "asset": "Owner photos of the vaulted, candle-lit dining room",
+        "status": "AVAILABLE",
+        "supports": "Atmosphere promise; first-viewport focal point (R-11, R-31). Resolution, rights and photographer credit still to confirm."
+      },
+      {
+        "id": "PR-KITCHEN",
+        "asset": "Owner photos of the open kitchen",
+        "status": "AVAILABLE",
+        "supports": "Craft and openness; counters fine-dining intimidation by showing people at work"
+      },
+      {
+        "id": "PR-DISHES",
+        "asset": "Owner photos of dishes",
+        "status": "AVAILABLE",
+        "supports": "Menu proof; must be labelled by month if they are not from the current menu"
+      },
+      {
+        "id": "PR-MENU-MONTH",
+        "asset": "Current month's menu text (courses, price per person, wine pairing price, duration, dietary options)",
+        "status": "TO_PRODUCE",
+        "supports": "Main evaluation content (R-40, R-27). Owner must supply monthly; template keeps it editable."
+      },
+      {
+        "id": "PR-AVAIL",
+        "asset": "Live table availability from the booking system",
+        "status": "MISSING",
+        "supports": "Honest weekday availability display (R-05 LIVE_DATA). If not available, show times without availability claims."
+      },
+      {
+        "id": "PR-STAIRS",
+        "asset": "Photo and written description of the entrance and stairs down (step count, handrail)",
+        "status": "TO_PRODUCE",
+        "supports": "Finding the door at night; access truth for SEG-ACCESS"
+      },
+      {
+        "id": "PR-PEOPLE",
+        "asset": "Portraits of the cooks/hosts (with consent)",
+        "status": "MISSING",
+        "supports": "Human warmth (EV-MKT-06). Shot list to produce; never stock models as staff."
+      },
+      {
+        "id": "PR-REVIEWS",
+        "asset": "Guest reviews with provenance",
+        "status": "MISSING",
+        "supports": "Not used until owners supply verifiable reviews with a verification statement (EV-ETH-06)"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Reserve a table for a specific evening (date, time, party size) in the restaurant's own booking flow",
+        "type": "reservation"
+      },
+      "secondary": [
+        "Read this month's menu with price and duration",
+        "Find the entrance (map link, stairs photo)",
+        "Ask about dietary or access needs by phone/email",
+        "Join a monthly menu note by email (opt-in, unchecked)"
+      ],
+      "offline_alternative": "Phone number visible in header and booking step, with the hours it is answered; email for dietary/access arrangements; walk-ins only if the owners confirm they accept them."
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "T-UNDERGROUND",
+          "trait": "Below the street: an enclosed, vaulted, candle-lit room",
+          "evidence": "USER_GIVEN: old Vienna wine cellar, candle-lit; owner photos of the vaulted room"
+        },
+        {
+          "id": "T-INTIMATE",
+          "trait": "Small and personal: 28 seats",
+          "evidence": "USER_GIVEN: 28 seats"
+        },
+        {
+          "id": "T-OPEN-CRAFT",
+          "trait": "Cooking in view: nothing hidden behind a kitchen door",
+          "evidence": "USER_GIVEN: open kitchen; owner photos of it"
+        },
+        {
+          "id": "T-MONTHLY",
+          "trait": "Time-bound: one seasonal menu that changes every month",
+          "evidence": "USER_GIVEN: seasonal tasting menu changes monthly"
+        }
+      ],
+      "architecture_idea": "The page is built as a descent under one barrel vault: every scene sits inside the same arched frame cut from the owners' vault photo, the reading path goes down from the street door to the candle-lit table, and the month's menu is the dated leaf lying at the bottom, with the reservation bar staying at street level, always one tap away.",
+      "must_avoid": [
+        "Gothic/dungeon textures and blackletter",
+        "Heuriger folklore (checked cloth, grapevine clip-art)",
+        "Invented cellar history or year dates",
+        "Stock food photography",
+        "Dark overlay hiding the real room",
+        "Countdowns or \"only 2 tables left\" without live data",
+        "Formula landing page sequence"
+      ]
+    },
+    "research_questions": [
+      "What is the current weekday versus weekend occupancy, and which weekday seatings are weakest? (owner booking data, 8 weeks)",
+      "Which booking system is used and can it expose live availability and a deposit/no-show policy to the website?",
+      "Is there step-free access, how many steps, and is there a handrail? Where is the toilet?",
+      "Do the owners want a real weekday-specific offer (for example a shorter menu Mon-Wed), or should weekday reservations be supported only by honest availability and information?",
+      "Five short interviews or a guerrilla test with Viennese locals: what stops you booking a tasting menu on a weeknight?"
+    ]
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose the route where the real vault leads and the task layer stays plain. The cellar descent is brand-specific only if the arch geometry and reading order come from the owners' photos, not from a generic dark-luxury template.",
+        "evidence_refs": [
+          "BRAND_EVIDENCE:T-UNDERGROUND",
+          "R-03",
+          "EV-BEH-07",
+          "ARTISTIC_JUDGMENT"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Four evidenced traits: underground vault, 28 seats, open kitchen, monthly menu. Do not invent heritage (no \"since 17xx\") until the owners document the cellar's history; authenticity comes from continuity of practice (the monthly menu) and visible craft.",
+        "evidence_refs": [
+          "R-23",
+          "EV-BRD-03",
+          "R-38",
+          "BRAND_EVIDENCE:owner-photos"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "The weekday barrier is commitment and uncertainty, not lack of desire. Reduce it with the menu price, duration and dietary process stated early and grouped with the reservation entry. Social-norm messages (\"most guests...\") are MIXED evidence and we have no data: do not use them.",
+        "evidence_refs": [
+          "EV-BEH-01",
+          "EV-BEH-03",
+          "EV-MKT-04",
+          "EV-MKT-05",
+          "EV-BEH-14"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "All three segments are INFERRED. Before building, get 8 weeks of booking data and five weeknight-hesitation interviews; test the German labels at their longest. Accessibility facts (stairs, light levels) must be asked, not assumed.",
+        "evidence_refs": [
+          "R-22",
+          "EV-BRD-07",
+          "EV-UX-12",
+          "USER_BRIEF:German-and-English"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Lead with the reservation as a recognisable bar (date, time, guests) reachable in the first viewport and pinned on mobile; default the date picker to the next weekday evening that is actually free (guided choice from live data). Measure via booking-system data, not an A/B test: traffic for 28 seats is too small to power one.",
+        "evidence_refs": [
+          "R-02",
+          "R-09",
+          "EV-MKT-15",
+          "EV-MKT-02",
+          "R-28"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Five labels with strong scent: Menü des Monats / This month's menu, Reservieren / Reserve, Der Keller / The cellar, Anfahrt & Zugang / Getting here & access, Kontakt / Contact. No \"Entdecken\" or \"Experience\" labels. Price, duration, dietary and access answers live next to the menu, not in a buried FAQ.",
+        "evidence_refs": [
+          "R-10",
+          "EV-BEH-12",
+          "R-40",
+          "EV-UX-08"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "Use the barrel vault as the single structural shape (arched crop masks, arched menu leaf) and let darkness be the room's real darkness, punctuated by candle points; one quiet daylight-paper scene (the menu) breaks the rhythm so the page does not become one dark poster.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT",
+          "R-41",
+          "EV-ART-02"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "The vault photo is the hero only if a high-resolution, rights-cleared frame exists with a quiet zone for text; otherwise use a separate text block. Crops: desktop keeps the vault curve and candle line, mobile 375px keeps one table with candle and arch spring point. Open-kitchen photos must show people at work; dish photos labelled by month. Shot list for entrance/stairs and portraits.",
+        "evidence_refs": [
+          "R-11",
+          "R-12",
+          "EV-ART-01",
+          "EV-ART-09",
+          "PR-VAULT",
+          "PR-KITCHEN"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "A warm optical-size serif (Newsreader) for display and dish names, a humanist sans (Source Sans 3) for reading and booking UI at 18px base: congruent with intimate craft, not with Gothic cellar cliché. Test German umlauts, ß and long compounds (Weinbegleitung, Unverträglichkeiten) and the em-dash in specimens; licences OFL to verify.",
+        "evidence_refs": [
+          "R-14",
+          "EV-ART-04",
+          "R-15",
+          "EV-ART-03",
+          "EV-UX-07"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Palette derived from the owners' photos: brick/lime-wash vault, candle flame, dark oak. Dark surfaces use a warm near-black, text a warm off-white; candle amber only as accent and focus, never for body text on dark unless it passes 4.5:1. No claim that warm colour increases appetite or bookings.",
+        "evidence_refs": [
+          "R-13",
+          "EV-ART-05",
+          "EV-ART-06",
+          "EV-UX-01"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Reservation states designed: loading availability, no table that evening (suggest next free weekday times and the phone line), error, success with calendar file and directions, cancellation path. Selections stay visible across steps. Motion limited to a slow candle-flicker-free fade; no scroll-jacked descent.",
+        "evidence_refs": [
+          "R-25",
+          "R-28",
+          "R-19",
+          "EV-BEH-14",
+          "EV-ART-10"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "Dark atmospheric design is the main WCAG risk: verify text contrast on every image band, never put text on candle highlights, 24px targets, focus visible on dark, reflow at 320px for long German labels. State stair access truthfully. Booking flow likely within EAA consumer-service scope; flag micro-enterprise exemption question to the owner.",
+        "evidence_refs": [
+          "R-29",
+          "EV-UX-01",
+          "EV-UX-02",
+          "EV-UX-13",
+          "PROJECT:N-ACCESS-TRUTH"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Static, semantic HTML with lang=\"de\"/\"en\" route pairs (/de/, /en/); reservation works as a plain form or embedded booking widget link without JS dependency for the core path; monthly menu as one editable data file so the owners can change it each month without touching layout. Image budget: AVIF/WebP, hero under ~200 KB mobile, fonts subset, LCP target 2.5 s.",
+        "evidence_refs": [
+          "R-32",
+          "EV-ENG-02",
+          "EV-ENG-03",
+          "R-20",
+          "EV-UX-11",
+          "R-39",
+          "EV-ENG-01"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Strongest plausible failure: the page becomes a beautiful dark mood board whose phone screenshots read as solid black, the arch masks crop away the very tables and people that prove the place, and the weekday objective is not served because nothing tells a hesitant local what a Tuesday costs, how long it takes and that a table is free.",
+        "evidence_refs": [
+          "R-26",
+          "EV-UX-09",
+          "R-18",
+          "EV-MKT-02"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "direction",
+        "direction": "D1",
+        "concern": "Dark, candle-lit photos plus arch masks risk a near-black first viewport on mobile and crop away the tables and people that prove the room (KAMM-type regression).",
+        "resolution": "ACCEPTED",
+        "outcome": "Hero text moves to a separate solid band beneath the arched photo on mobile; photo tone only lifted from the original exposure, no darkening overlay; mobile crop specified to keep one table, candle and arch spring; browser check of the first viewport added to not_run."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "A full \"descent\" scroll sequence delays the reservation and the menu price for the weekday local who decides on the phone in minutes.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Reservation bar stays at street level (sticky on mobile, in header on desktop) and the menu leaf with price is the second scene, not the last; the descent remains as visual order and stays below the decision content for the cellar and kitchen scenes."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "Proposed copy \"Tuesdays are our guests' favourite evening\" is an unverified social-norm claim; descriptive norms are MIXED and the restaurant has no data.",
+        "resolution": "ACCEPTED",
+        "outcome": "Removed. Weekday support uses only true information: live free tables, menu price and duration, and any real weekday offer the owners decide on."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "direction",
+        "direction": "D2",
+        "concern": "Single-family serif at small sizes in booking UI and long German compounds may harm readability; the paper palette is fine but small italic captions on photos fail contrast.",
+        "resolution": "ACCEPTED",
+        "outcome": "Recorded as a D2 risk; for the chosen D1 the booking UI uses the humanist sans at 18px base with no italic captions over photos."
+      },
+      {
+        "from": "brand-strategist",
+        "to": "creative-director",
+        "concern": "Calling the cellar \"historic\" or giving a year would make the descent concept feel authentic but there is no evidence.",
+        "resolution": "ACCEPTED",
+        "outcome": "No age or history claims in copy until the owners provide documentation (claim C-HIST is a visible placeholder)."
+      },
+      {
+        "from": "image-art-director",
+        "to": "direction",
+        "direction": "D3",
+        "concern": "The evening-timeline hero relies on an illustrated clock band; the owners have strong real photos, and an illustration first would hide the strongest proof.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Timeline idea borrowed into D1 as a small \"Your evening\" section answering duration; not used as hero."
+      },
+      {
+        "from": "ux-researcher",
+        "to": "team",
+        "concern": "Weekday under-booking is assumed, not measured; we might design for the wrong problem (e.g. late-week seatings, not Mondays).",
+        "resolution": "OPEN",
+        "outcome": "Research question RQ-1 (booking data) must be answered before launch copy is fixed; design stays neutral about which weekday."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules R-03, R-04, R-05, R-10, R-12, R-13, R-14, R-18, R-19, R-20, R-26, R-29, R-32, R-37, R-38, R-39, R-41 honoured: novel expression with typical booking, no invented proof or urgency, scent-rich labels, crop by subject, colour from photos with contrast, congruent type, no uplift claims, reduced motion, budgets NOT_RUN until measured, WCAG 2.2 AA, semantic HTML, hypothesis feeling, traits from evidence, tokens reused, named references transformed."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+        "status": "APPLIED",
+        "note": "Menu price per person, wine pairing price and any deposit or no-show fee shown on the menu leaf and repeated in the reservation step before confirmation.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-02",
+        "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+        "status": "APPLIED",
+        "note": "Reservation bar (date, time, guests) in the first viewport on desktop header and as a pinned bottom bar on mobile.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-08",
+        "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+        "status": "APPLIED",
+        "note": "First viewport: one arched vault photo as the single focal point plus the reservation bar and a one-line statement; no secondary carousel or badges.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-09",
+        "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+        "status": "ADAPTED",
+        "note": "Choice is small (one menu); guided entry is used for times: date picker defaults to the next weekday evening with a free table from live data, with all other dates one tap away. Dietary variants shown as structured options, not cut.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-11",
+        "rule": "Let actual place, product, work and people carry the promise; generic stock cannot be primary proof.",
+        "status": "APPLIED",
+        "note": "Owner photos of vault, kitchen and dishes carry the promise; no stock; missing portraits and entrance photos are on the shot list.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-15",
+        "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+        "status": "APPLIED",
+        "note": "Reading measure 60-68ch; labels sized for German (Reservieren, Unverträglichkeiten, Weinbegleitung) and tested at 320px.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-17",
+        "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+        "status": "APPLIED",
+        "note": "Reservation asks date, time, party size, name, email or phone, optional dietary note (explained: so the kitchen can plan); no account.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-22",
+        "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+        "status": "APPLIED",
+        "note": "Locale differences come from real audience questions (visitors need finding/stairs info, locals need price and duration), not national-culture scores.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-23",
+        "rule": "Build authenticity only from true continuity, credibility, integrity and symbolism: real history, makers and practice.",
+        "status": "APPLIED",
+        "note": "Authenticity from real practice: the monthly menu archive, the open kitchen and the room. No invented cellar history.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-25",
+        "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+        "status": "APPLIED",
+        "note": "States: loading availability, no table that evening with next free weekday times and phone, error with preserved input, success with .ics, directions and cancellation link.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-27",
+        "rule": "Group price, conditions and the dependent action by proximity or common region.",
+        "status": "APPLIED",
+        "note": "Price, duration, pairing price and dietary note are grouped in one region with the reserve action for that month.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-28",
+        "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+        "status": "APPLIED",
+        "note": "Selected date, time, party size and menu price stay visible in a summary line across reservation steps.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-31",
+        "rule": "Express atmosphere through honest servicescape cues (light, material, spacing, sound described truthfully, real people).",
+        "status": "APPLIED",
+        "note": "Atmosphere via real candle light, vault, brick/lime surfaces and people in the open kitchen; noise and light level described truthfully in access info.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-35",
+        "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+        "status": "ADAPTED",
+        "note": "General audience: restrained palette and low complexity, but darkness and photo texture are kept higher than a default because the audience seeks a characterful evening; the menu scene returns to a calm light surface.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-40",
+        "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+        "status": "APPLIED",
+        "note": "Evaluation served by the menu leaf (price, duration, dietary), \"Your evening\" timeline, access and getting-here facts, and a short questions list of real guest questions.",
+        "contraindicated_here": []
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Unter dem Gewölbe / Under the vault",
+      "thesis": "The room is the reason to come on any evening: let the real candle-lit vault lead, framed by its own arch, while the reservation bar stays at street level and the menu with price comes second.",
+      "reading_path": [
+        "street-door-reserve",
+        "month-menu-leaf",
+        "vault-room",
+        "open-kitchen",
+        "your-evening",
+        "getting-here-access",
+        "reserve-confirm"
+      ],
+      "hero": {
+        "medium": "owner photograph of the candle-lit vault",
+        "geometry": "arched crop mask, vertical, text band beneath"
+      },
+      "axes": {
+        "information_architecture": "linear descent: street door, menu leaf, vault, kitchen, evening, access",
+        "spatial_grammar": "single barrel-vault arch frame repeated as crop and container on a vertical axis",
+        "typography_voice": "warm optical-size serif display with humanist sans reading and UI",
+        "color_strategy": "dark warm-material from photos with one light paper scene and candle-amber accent",
+        "media_grammar": "large owner photography in arched crops, captions beneath",
+        "density_rhythm": "slow image pauses alternating with compact fact blocks",
+        "interaction_model": "pinned reservation bar plus standard multi-step reservation",
+        "emotional_mechanism": "invitation downward into an enclosed room (shelter, anticipation)"
+      },
+      "nav_labels": [
+        "Menü des Monats / This month's menu",
+        "Reservieren / Reserve",
+        "Der Keller / The cellar",
+        "Anfahrt & Zugang / Getting here & access",
+        "Kontakt / Contact"
+      ],
+      "copy_samples": [
+        "28 Plätze in einem Gewölbekeller, mit offener Küche und einem Menü, das jeden Monat wechselt",
+        "28 seats in a vaulted wine cellar, with an open kitchen and a menu that changes every month",
+        "November: [n] Gänge, [Preis] € pro Person, Weinbegleitung [Preis] €. Etwa [Dauer] Stunden.",
+        "Free tables Monday to Thursday, from our reservation system, updated [time].",
+        "Unten angekommen: [n] Stufen, Handlauf rechts. Rufen Sie uns an, wenn Stufen für Sie schwierig sind: [Telefon]."
+      ],
+      "strengths": [
+        "Strongest, unique proof (the vault) carries the first impression",
+        "Arch geometry comes from the actual building",
+        "Typical, fast reservation task layer"
+      ],
+      "risks": [
+        "Dark photos may read as black on phones",
+        "Arch masks may crop away tables and people",
+        "Mood could delay price and booking"
+      ],
+      "structured_signature": {
+        "hero_geometry": "arched-frame",
+        "product_layout": "editorial-list",
+        "section_flow": "descent-chapters",
+        "spatial_family": "vertical-vault",
+        "font_display": "newsreader",
+        "font_body": "source sans 3",
+        "palette_logic": "warm-material"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Monatsblatt / The month sheet",
+      "thesis": "The monthly menu is the news: the home page is this month's menu set as a large typographic sheet, so locals have a fresh reason to book and visitors understand the offer instantly.",
+      "reading_path": [
+        "month-sheet-hero",
+        "course-by-course",
+        "reserve-this-month",
+        "kitchen-notes",
+        "the-room",
+        "past-months-archive"
+      ],
+      "hero": {
+        "medium": "typography (the current menu as text)",
+        "geometry": "centred narrow sheet with wide margins and marginalia"
+      },
+      "axes": {
+        "information_architecture": "menu-first: this month as the home page, archive of past months, then room and booking",
+        "spatial_grammar": "printed menu-card sheet with wide margins and marginal notes",
+        "typography_voice": "single-family serif system (Literata) across all roles",
+        "color_strategy": "light paper and ink with a monthly seasonal accent drawn from the dishes",
+        "media_grammar": "small marginal photos beside dish names, typography leads",
+        "density_rhythm": "dense, list-like reading with generous margins",
+        "interaction_model": "month switcher and per-course disclosure, reservation at the foot of each month",
+        "emotional_mechanism": "curiosity and anticipation through the changing menu (what is on this month)"
+      },
+      "nav_labels": [
+        "November",
+        "Reservieren / Reserve",
+        "Frühere Menüs / Past menus",
+        "Der Raum / The room",
+        "Kontakt / Contact"
+      ],
+      "copy_samples": [
+        "November. [Gang 1] · [Gang 2] · [Gang 3] …",
+        "November. [course 1] · [course 2] · [course 3] …",
+        "Für diesen Monat reservieren",
+        "Reserve for this month's menu"
+      ],
+      "strengths": [
+        "Serves the monthly-change trait and return visits",
+        "Fast price and content comprehension",
+        "Light, very readable, cheap to build"
+      ],
+      "risks": [
+        "Atmosphere of the vault arrives late; site could belong to any tasting-menu restaurant",
+        "Single serif in small UI and long German words",
+        "Depends on owners writing strong menu copy every month"
+      ],
+      "structured_signature": {
+        "hero_geometry": "typographic-sheet",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "literata",
+        "font_body": "literata",
+        "palette_logic": "paper-ink"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Der Abend / The evening",
+      "thesis": "Hesitation on a weeknight is about time and uncertainty; show the whole evening as a transparent timeline from arrival to last course, with the kitchen pass as the organising band.",
+      "reading_path": [
+        "evening-timeline-hero",
+        "arrival-1830",
+        "courses-at-the-pass",
+        "wine-and-pairing",
+        "end-of-evening",
+        "reserve-band"
+      ],
+      "hero": {
+        "medium": "original illustrated timeline (non-photo)",
+        "geometry": "horizontal band across the viewport"
+      },
+      "axes": {
+        "information_architecture": "time-based: an evening from 18:30 arrival to the last course, booking at start",
+        "spatial_grammar": "horizontal bands like the kitchen pass, timeline left to right on desktop, stacked on mobile",
+        "typography_voice": "expressive grotesk display (Bricolage Grotesque) with oldstyle text serif (Spectral)",
+        "color_strategy": "mid-tone stainless and oak neutrals with a heat-orange signal for times",
+        "media_grammar": "illustrated timeline hero, then kitchen photos sequenced by course",
+        "density_rhythm": "even rhythmic steps, one per course",
+        "interaction_model": "scrubbable evening timeline with course reveal; reservation picker in first band",
+        "emotional_mechanism": "ritual and transparency: knowing exactly how the evening unfolds removes hesitation"
+      },
+      "nav_labels": [
+        "Der Abend / The evening",
+        "Menü / Menu",
+        "Reservieren / Reserve",
+        "Anfahrt / Getting here",
+        "Kontakt / Contact"
+      ],
+      "copy_samples": [
+        "18:30 Ankunft. [Dauer] Stunden später: der letzte Gang.",
+        "18:30 arrival. [duration] hours later: the last course.",
+        "Reserve your evening"
+      ],
+      "strengths": [
+        "Directly addresses the weekday commitment barrier",
+        "Original, non-photo hero",
+        "Transparent about duration"
+      ],
+      "risks": [
+        "Timeline widget is fragile and hard to make accessible",
+        "Illustration hides the strongest real proof (the room)",
+        "Invites invented precise times if owners do not supply them"
+      ],
+      "structured_signature": {
+        "hero_geometry": "horizontal-band",
+        "product_layout": "timeline",
+        "section_flow": "chronological",
+        "spatial_family": "banded",
+        "font_display": "bricolage grotesque",
+        "font_body": "spectral",
+        "palette_logic": "neutral-signal"
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Strong single focal point; repeated arch risks monotony unless sizes and placements vary (full arch, half arch, arch as menu leaf).",
+      "visual_rhythm": "Image pause, fact block, image pause works; needs the light menu scene to break the dark sequence.",
+      "information_order": "Good after challenge: reserve bar and menu price come before the mood scenes; access info lower but linked from header.",
+      "imagery": "Best use of owner photos; depends on resolution and on mobile crops keeping tables and people.",
+      "typography": "Newsreader optical sizes suit candle-lit intimacy; sans UI keeps booking plain. Must avoid italic-serif-interruption habit.",
+      "color": "Derived from photos; contrast on dark is the risk, tokens must be tested.",
+      "interaction": "Standard reservation pattern, pinned bar; low technical risk.",
+      "emotional_narrative": "Clear arc from street to table; reflective layer via the monthly menu archive is weaker and borrowed from D2."
+    },
+    "D2": {
+      "composition": "Elegant sheet, but centred narrow column is close to many restaurant sites; little spatial tension.",
+      "visual_rhythm": "Even and calm; can become monotonous list reading.",
+      "information_order": "Excellent for price and content; booking per month is clear.",
+      "imagery": "Underuses the strongest asset; marginal photos are too small to convey the vault.",
+      "typography": "Single-family system is coherent; small sizes and German compounds need testing.",
+      "color": "Highly readable; seasonal accent gives monthly change; loses candle-lit character.",
+      "interaction": "Simple month switcher; archive needs editorial discipline.",
+      "emotional_narrative": "Curiosity yes, shelter and atmosphere weak; could be any tasting-menu place."
+    },
+    "D3": {
+      "composition": "Distinctive horizontal banding; on mobile becomes a long stacked list.",
+      "visual_rhythm": "Rhythmic but mechanical, one step per course.",
+      "information_order": "Duration and sequence very clear; room and price come late.",
+      "imagery": "Illustration first hides real proof; kitchen photos are used well later.",
+      "typography": "Grotesk display feels more urban bistro than candle-lit cellar; congruence doubtful.",
+      "color": "Neutral steel and heat signal match the kitchen but not the vault.",
+      "interaction": "Scrubbable timeline is the most fragile and least accessible option.",
+      "emotional_narrative": "Strong behavioural reassurance, weak visceral invitation."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "Only D1 makes the unique, available proof (PR-VAULT) the first impression, which serves both atmosphere and OBJ-WEEKDAY by giving a reason to come on any night.",
+      "After the conversion challenge, D1 keeps the task layer typical and fast: reservation bar in the first viewport and menu price second (R-02, R-03, R-27).",
+      "Lowest build and accessibility risk of the expressive routes; arch geometry derived from the building, not a trend."
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "Underuses the vault photos and its centred sheet could belong to any tasting-menu restaurant; the candle-lit atmosphere the brief asks to convey arrives too late."
+      },
+      {
+        "id": "D3",
+        "reason": "An illustrated timeline hero hides the strongest real proof, the scrubbable widget is fragile for keyboard and screen-reader users, and the grotesk voice is incongruent with an intimate cellar."
+      }
+    ],
+    "borrowed": [
+      {
+        "from": "D2",
+        "element": "Menu leaf set as a precise typographic sheet with a past-months archive (supports T-MONTHLY and return visits)"
+      },
+      {
+        "from": "D3",
+        "element": "Compact \"Your evening\" sequence (arrival, number of courses, approximate duration) as plain list, not a widget"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "DEC-COMP",
+      "area": "composition",
+      "decision": "One barrel-vault arch shape, cut from the owners' vault photo, is the only framing geometry; used at three scales (full hero arch, half-arch kitchen crop, arched menu leaf). No cards, no split hero.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-UNDERGROUND"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-41"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "A single shape repeated at different scales gives rhythm without decoration and is specific to this building."
+        }
+      ]
+    },
+    {
+      "id": "DEC-IA",
+      "area": "information-architecture",
+      "decision": "Order: street door with reservation bar, menu leaf (price, duration, dietary), vault, open kitchen, your evening, getting here & access, reservation. Five literal nav labels per language; /de/ and /en/ route pairs.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "OBJ-WEEKDAY"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-MENU-NOW"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-40"
+        }
+      ]
+    },
+    {
+      "id": "DEC-TYPE",
+      "area": "typography",
+      "decision": "Newsreader (display, dish names, optical sizes) + Source Sans 3 (body 18px, UI, booking). No italic serif interruptions, no mono or uppercase-tracked labels, no eyebrow kickers or numbered section labels; display capped near 3.5rem so the photo, not the type, carries scale. Specimens in DE/EN with ä ö ü ß, € and long compounds.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-INTIMATE"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-04"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-15"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-BOOK-EN"
+        }
+      ]
+    },
+    {
+      "id": "DEC-COLOR",
+      "area": "color",
+      "decision": "Tokens sampled from owner photos: surface-deep warm near-black, surface-paper lime-wash off-white for the menu scene, text-on-deep warm off-white, accent candle-amber for focus rings and the reserve button outline only where contrast passes; no colour-emotion claims.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-13"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-UNDERGROUND"
+        }
+      ]
+    },
+    {
+      "id": "DEC-IMG",
+      "area": "imagery",
+      "decision": "Hero: owners' vault photo, exposure only lifted, no dark overlay; mobile crop keeps one candle-lit table and the arch spring point; kitchen photos must show cooks at work; dish photos labelled with their month. Shot list for entrance/stairs and consented portraits.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "PR-VAULT"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-11"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-12"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-09"
+        }
+      ]
+    },
+    {
+      "id": "DEC-CONV",
+      "area": "conversion",
+      "decision": "Reservation bar (date, time, guests) in header and pinned on mobile; date defaults to the next weekday evening with a free table from live booking data; price, duration, deposit/no-show terms grouped with the reserve action; phone visible in every step.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "OBJ-WEEKDAY"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-FREE-TABLE"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-02"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-27"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-05"
+        }
+      ]
+    },
+    {
+      "id": "DEC-INT",
+      "area": "interaction",
+      "decision": "Plain multi-step reservation with visible summary line; designed states for loading, no table (next free weekday times + phone), error with preserved input and success (.ics, directions, cancellation link). No scroll-jacking; reduced-motion respected.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-25"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-28"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-19"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "OBJ-COMPLETE"
+        }
+      ]
+    },
+    {
+      "id": "DEC-ACCESS",
+      "area": "accessibility",
+      "decision": "Getting here & access section with stair count, handrail, toilet location, light and noise level, linked from header and booking step; WCAG 2.2 AA token contrast tests on dark surfaces; EAA scope flagged to owners.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N-ACCESS-TRUTH"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-29"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-02"
+        }
+      ]
+    },
+    {
+      "id": "DEC-COPY",
+      "area": "copy",
+      "decision": "Plain sensory facts, no superlatives; DE written first (Sie, warm), EN not a literal translation; all prices, course counts and durations are bracketed placeholders until owners supply them.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-04"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-12"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-OPEN-CRAFT"
+        }
+      ]
+    },
+    {
+      "id": "DEC-PERF",
+      "area": "performance",
+      "decision": "Hero image AVIF/WebP with responsive sizes and preload; two font families subset to Latin + Latin Ext, max four files; budgets LCP 2.5 s, INP 200 ms, CLS 0.1 to be measured.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-20"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-11"
+        }
+      ]
+    },
+    {
+      "id": "DEC-MONTHLY",
+      "area": "information-architecture",
+      "decision": "The monthly menu is a single editable data file rendered into both locales; past months kept as a short archive so the change is visible and true.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T-MONTHLY"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N-RETURN"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-23"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-SEATS",
+      "text": "28 Plätze / 28 seats",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:28-seat",
+      "visible_label": false
+    },
+    {
+      "id": "C-MONTHLY",
+      "text": "ein Menü, das jeden Monat wechselt / a menu that changes every month",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:menu-changes-monthly",
+      "visible_label": false
+    },
+    {
+      "id": "C-PRICE",
+      "text": "[n] Gänge, [Preis] € pro Person; Weinbegleitung [Preis] €",
+      "type": "price",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR-MENU-MONTH",
+      "visible_label": true
+    },
+    {
+      "id": "C-AVAIL",
+      "text": "Freie Tische Mo-Do, aus unserem Reservierungssystem, Stand [Uhrzeit]",
+      "type": "availability",
+      "source": "LIVE_DATA",
+      "evidence_ref": "PR-AVAIL (booking system feed; not yet confirmed, omit if unavailable)",
+      "visible_label": true
+    },
+    {
+      "id": "C-HIST",
+      "text": "[Alter/Geschichte des Kellers, nur mit Nachweis]",
+      "type": "heritage",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "BRAND_EVIDENCE:pending-owner-documentation",
+      "visible_label": true
+    },
+    {
+      "id": "C-STAIRS",
+      "text": "[n] Stufen, Handlauf [Seite]",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR-STAIRS",
+      "visible_label": true
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "live-availability",
+      "purpose": "Show weekday tables that really are free so a hesitant local can decide now",
+      "honest_basis": "Only from the booking system with timestamp (PR-AVAIL); hidden if no feed exists"
+    },
+    {
+      "tactic": "clear-total-price",
+      "purpose": "Remove price uncertainty on a work night",
+      "honest_basis": "Owner-supplied monthly price, pairing price and any deposit shown before confirmation (R-01)"
+    },
+    {
+      "tactic": "guided-choice",
+      "purpose": "Default date to the next free weekday evening",
+      "honest_basis": "Serves the stated objective and visitor need; every other date one tap away, no preselected add-ons"
+    },
+    {
+      "tactic": "reassurance-contact",
+      "purpose": "Dietary and access arrangements with a person",
+      "honest_basis": "Real phone line and email with answering hours"
+    },
+    {
+      "tactic": "real-deadline",
+      "purpose": "Each month's menu ends at month end",
+      "honest_basis": "True by the brief (menu changes monthly); stated as a date, no countdown"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "EXP-1",
+      "status": "PROPOSED",
+      "metric": "Weekday covers booked via website per month",
+      "variants": [
+        "pre-launch baseline (8 weeks)",
+        "new site (8 weeks)"
+      ],
+      "sample_size": "all weekday reservations in each period (expected small; not powered for causal claims)",
+      "duration_days": 112,
+      "method": "Before/after comparison from booking-system data with seasonality caveat, plus five moderated mobile usability sessions (DE and EN) on the reservation task. A/B test not proposed: traffic for a 28-seat restaurant is too low for power (EV-MKT-02).",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-CONV",
+        "DEC-IA",
+        "OBJ-WEEKDAY"
+      ],
+      "notes": "Reservation entry in first viewport and menu price second serve the objective in the plan. Whether weekday bookings rise is NOT_RUN (EXP-1). Weekday lever is thin without a real weekday offer or live availability (both owner-dependent)."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-IMG",
+        "DEC-COMP",
+        "DEC-INT"
+      ],
+      "notes": "Feeling hypothesis carried by real photos, arch geometry and calm reservation states; continuation into the booking path planned. Visitor feeling NOT_RUN."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "STRONG",
+      "basis_type": "AUTOMATED_CHECK",
+      "evidence_refs": [
+        "anti_generic.py",
+        "D1"
+      ],
+      "notes": "anti_generic.py --plan: no formula or clone findings; chosen signature differs from PORTFOLIO_MEMORY entries (hero not split, no cards). Note: memory vocabulary is small, so the comparison is weak evidence; the architecture idea is derived from the building.",
+      "tool": "anti_generic.py"
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "No rendered screens exist at PLAN stage; composition quality cannot be judged from a plan."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-IA",
+        "DEC-INT",
+        "DEC-ACCESS"
+      ],
+      "notes": "Literal labels, grouped price and action, visible selections, designed states. Not user-tested."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "WEAK",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-COLOR",
+        "DEC-IMG",
+        "DEC-ACCESS"
+      ],
+      "notes": "Dark candle-lit surfaces and photos are a real contrast and legibility risk on phones; stair access is unknown; performance budget not measured. Repairs RP-1 to RP-3."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DEC-INT",
+        "DEC-PERF",
+        "DEC-MONTHLY"
+      ],
+      "notes": "Static semantic HTML, standard reservation pattern, editable monthly data file; no fragile widgets after rejecting D3. Booking-system integration unknown."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "STRONG",
+      "basis_type": "AUTOMATED_CHECK",
+      "evidence_refs": [
+        "design_plan.py",
+        "ethics_scan.py",
+        "C-PRICE",
+        "C-HIST"
+      ],
+      "notes": "design_plan.py validate and ethics_scan.py --plan: claims register passes, placeholders visibly labelled, availability only as LIVE_DATA, no banned tactics. These tools check the register, not the truth of owner-supplied facts.",
+      "tool": "design_plan.py"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "RP-1",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P1",
+      "weakness": "Text over dark candle-lit photos and amber-on-dark accents may fail 1.4.3 contrast and make the mobile first viewport unreadable.",
+      "proposal": "No text on photos on mobile (separate solid band); text-on-deep token must reach at least 7:1 and accent text at least 4.5:1, verified with a contrast check on the actual tokens; focus ring 3:1 against both surfaces.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DEC-COLOR",
+          "DEC-IMG"
+        ],
+        "result": "Draft tokens computed with a scratch WCAG relative-luminance helper (not a Skill tool): text-on-deep 15.0:1, accent-on-deep 7.99:1, muted-on-deep 8.71:1, ink-on-limewash 12.54:1, accent-on-limewash 4.64:1; candle-amber focus ring on limewash only 1.75:1 and was replaced there by the dark-amber ring (4.64:1). Text over photos and rendered contrast NOT_RUN, so REVIEWED, not VERIFIED."
+      }
+    },
+    {
+      "id": "RP-2",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P1",
+      "weakness": "Stair access to the cellar is unknown; guests with mobility needs could book and be unable to enter.",
+      "proposal": "Request PR-STAIRS facts from owners; publish step count, handrail and toilet location in Getting here & access, linked from the reservation step, with phone route.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DEC-ACCESS",
+          "PR-STAIRS"
+        ],
+        "result": "Structure and copy placeholder in plan; actual facts pending from owners (C-STAIRS placeholder)."
+      }
+    },
+    {
+      "id": "RP-3",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P2",
+      "weakness": "Large atmospheric photos could push mobile LCP beyond 2.5 s.",
+      "proposal": "Responsive AVIF/WebP hero under about 200 KB at 375px, preload, fixed aspect ratio to prevent CLS, two subset font families.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "tool": "",
+        "evidence_refs": [
+          "DEC-PERF"
+        ],
+        "result": "NOT_RUN"
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled baseline references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (furesart tasarimlar scan at be64199, 2026-11-19) read on 2026-11-19; no live portfolio folder available in this session, so house_style.py scan was not rerun. PORTFOLIO_MEMORY.json signatures also compared by the validator.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Display type capped near 3.5rem; scale comes from the arched vault photograph, not from giant headlines.",
+      "numbered-section-labels": "No 01/II./[06] labels; scenes are named by plain headings that answer the visitor question.",
+      "uppercase-tracked-labels": "All labels in sentence case at reading size; no letter-spaced micro labels.",
+      "warm-paper-ink-palette": "Dominant surface is the dark warm vault taken from the photos; the single light scene uses the grey lime-wash of the cellar wall, not cream paper with ink.",
+      "eyebrow-labels": "No kickers above headings; the month name itself is the menu heading.",
+      "two-sentence-aphorism": "Headlines are single factual sentences (seats, vault, open kitchen, monthly menu) rather than \"X. Y.\" aphorisms."
+    },
+    "kept": {
+      "serif-display-sans-body": "Kept deliberately: dish names need a warm serif congruent with intimate craft, while booking UI and long German compounds need a humanist sans at 18px for readability; Newsreader/Source Sans 3 are not among the portfolio's frequent fonts."
+    },
+    "prior_attempts": []
+  },
+  "not_run": [
+    "Browser rendering and screenshots (no build at PLAN stage)",
+    "Token contrast computation and rendered contrast checks",
+    "Keyboard/screen-reader tests of the reservation flow",
+    "Core Web Vitals measurement",
+    "User interviews and usability tests (RQ list)",
+    "Weekday booking baseline and EXP-1",
+    "Photo resolution, rights and crop inspection (owner photos not seen)",
+    "Font licence and glyph specimen checks for Newsreader and Source Sans 3",
+    "design-manifest.json, seal-source and site_qa (build stage)"
+  ],
+  "color": {
+    "status": "DRAFT_FOR_BUILD_HANDOFF",
+    "source": "Sampled intent from owner photos (photos not yet inspected; hexes are proposals to re-sample from the real files)",
+    "tokens": {
+      "surface-deep": "#1c1713",
+      "surface-limewash": "#e6e4de",
+      "text-on-deep": "#f1ebe2",
+      "text-muted-on-deep": "#bfb4a6",
+      "ink-on-limewash": "#26211c",
+      "accent-candle": "#e0a24a",
+      "accent-on-limewash": "#8a5a1c",
+      "focus-on-deep": "#e0a24a",
+      "focus-on-limewash": "#8a5a1c"
+    },
+    "contrast_checks": {
+      "text-on-deep": 15.0,
+      "accent-on-deep": 7.99,
+      "muted-on-deep": 8.71,
+      "ink-on-limewash": 12.54,
+      "accent-on-limewash": 4.64,
+      "candle-focus-on-limewash (rejected)": 1.75
+    },
+    "contrast_basis": "WCAG 2.x relative luminance computed by a scratch helper script outside the Skill; three colour architectures for the manifest handoff are D1-D3 colour strategies, not yet tokenised for D2/D3"
+  },
+  "typography": {
+    "status": "DRAFT_FOR_BUILD_HANDOFF",
+    "chosen": {
+      "display": "Newsreader",
+      "body_ui": "Source Sans 3"
+    },
+    "alternatives_from_directions": {
+      "D2": "Literata single family",
+      "D3": "Bricolage Grotesque + Spectral"
+    },
+    "not_run": "Twelve-candidate exploration across four constructions, glyph specimens (ä ö ü ß €) and OFL licence verification are pending for the build handoff; font_catalog.py reports latin-ext as unknown for the seed."
+  },
+  "scenes": [
+    {
+      "id": "SC-1",
+      "name": "street-door-reserve",
+      "visitor_question": "What is this place and can I get a table?",
+      "feeling": "curious invitation",
+      "proof": "PR-VAULT",
+      "leading_medium": "arched vault photo",
+      "action": "reservation bar",
+      "headline_mode": "short statement"
+    },
+    {
+      "id": "SC-2",
+      "name": "month-menu-leaf",
+      "visitor_question": "What is on this month and what does it cost, how long does it take?",
+      "feeling": "clarity, appetite",
+      "proof": "PR-MENU-MONTH",
+      "leading_medium": "typographic menu sheet on light surface",
+      "action": "reserve for this month",
+      "headline_mode": "month name"
+    },
+    {
+      "id": "SC-3",
+      "name": "vault-room",
+      "visitor_question": "What will it feel like to sit there?",
+      "feeling": "shelter, warmth",
+      "proof": "PR-VAULT",
+      "leading_medium": "full arch photo with caption",
+      "action": "see free weekday tables",
+      "headline_mode": "caption"
+    },
+    {
+      "id": "SC-4",
+      "name": "open-kitchen",
+      "visitor_question": "Who cooks, is it formal?",
+      "feeling": "openness, trust",
+      "proof": "PR-KITCHEN",
+      "leading_medium": "half-arch kitchen photo",
+      "action": "read the menu",
+      "headline_mode": "plain sentence"
+    },
+    {
+      "id": "SC-5",
+      "name": "your-evening",
+      "visitor_question": "How long and how does the evening run on a weeknight?",
+      "feeling": "reassurance",
+      "proof": "PR-MENU-MONTH",
+      "leading_medium": "short ordered list",
+      "action": "reserve",
+      "headline_mode": "question"
+    },
+    {
+      "id": "SC-6",
+      "name": "getting-here-access",
+      "visitor_question": "Where is the door, are there stairs?",
+      "feeling": "oriented, respected",
+      "proof": "PR-STAIRS",
+      "leading_medium": "entrance photo + facts + map link",
+      "action": "call for access/dietary needs",
+      "headline_mode": "label"
+    },
+    {
+      "id": "SC-7",
+      "name": "reserve-confirm",
+      "visitor_question": "Is it confirmed, what now?",
+      "feeling": "settled anticipation",
+      "proof": "PR-AVAIL",
+      "leading_medium": "form and confirmation state",
+      "action": "add to calendar, directions",
+      "headline_mode": "confirmation"
+    }
+  ]
+}

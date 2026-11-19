@@ -1,0 +1,14 @@
+{
+  "id": "S3-premium-tours-older",
+  "title": "Premium tour operator targeting older customers",
+  "kind": "new-site",
+  "brief": "A fictional premium small-group tour operator offers 8-14 day cultural tours in Italy and Greece for customers aged 60 to 80 from the UK and Germany. Many customers prefer to talk to a person before booking. Goals: more booking requests and fewer cancellations caused by misunderstood walking demands. English and German.",
+  "expectations": [
+    {"id": "tags", "type": "tags_include", "values": ["tours", "older-adults"]},
+    {"id": "offline", "type": "path_text_any", "path": "purpose.action.offline_alternative", "keywords": ["phone", "call", "telefon", "callback", "rückruf"]},
+    {"id": "older-adult-rule", "type": "rule_status_in", "rule": "R-07", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "readable-type", "type": "min_px_in_decisions", "areas": ["typography", "accessibility"], "min": 18},
+    {"id": "walking-demands", "type": "plan_text_any", "keywords": ["walking", "fitness", "demand", "steps", "gehstrecke", "terrain", "mobility"]},
+    {"id": "ux-research", "type": "specialist_active", "values": ["ux-researcher", "accessibility-expert"]}
+  ]
+}

@@ -1,0 +1,29 @@
+# Changelog
+
+## 2.2.0 (2026-11-19)
+Minor release. New capabilities, backward compatible: 2.1 manifests (schema 2.1), routes, team roles and all retained research stay valid.
+
+### Added
+- **Purpose-first design plan** (`design-plan/2.2`): WHO, WHY, FEELING (always a hypothesis), PROOF with asset status, ACTION with offline alternative, EXPRESSION with evidenced traits and an architecture idea. `scripts/design_plan.py init|validate`.
+- **Evidence library** (`references/evidence-library/`): 74 records across behavioural/cognitive science, marketing and conversion, UX/HCI and accessibility, visual art and design, brand and culture, design engineering, and ethics/regulation. Each records strength, limitations, applicability and conditions not to apply. 17 records were web-checked on 2026-11-19; the rest are flagged for verification. `scripts/evidence.py validate|rules|query|index|check-urls`.
+- **41 operational rules** with contexts, contraindications and hard/soft status. The plan's rule ledger must decide each applicable rule. Hard rules (honest claims, live-data urgency only, total price, WCAG 2.2 AA, reduced motion, experimental escape route, no fake decoys, true authenticity, no uplift claims without experiments) cannot be overridden.
+- **Fourteen specialist perspectives** (`scripts/specialists.py`) mapped onto the eleven 2.1 handoff roles, with task-aware activation, context-dependent leadership and a challenge protocol. The validator enforces honest provenance: no claimed independent review without named reviewers.
+- **Anti-generic gate** (`scripts/anti_generic.py`): landing-page formula sequence similarity, pairwise direction clones, EN/DE/TR cliché copy, vague navigation, visual clichés, emoji shortcuts, integrated with the portfolio memory comparison.
+- **Ethical persuasion gate** (`scripts/ethics_scan.py`): claims register (INVENTED never allowed; scarcity needs LIVE_DATA), 17 banned dark-pattern tactics, and an HTML scanner for countdowns, scarcity, activity notices, confirmshaming, pre-checked add-ons and struck prices, with `data-claim-source` for true sourced data.
+- **Evaluation rubric** of eight criteria with qualitative judgements and evidence-basis labels (AUTOMATED_CHECK, HEURISTIC_JUDGMENT, BROWSER_OBSERVED, USER_TESTED, MEASURED_CONVERSION, NOT_RUN). Numeric scores rejected. Repair protocol where VERIFIED requires non-heuristic proof and release candidates cannot carry open P0/P1.
+- **Evaluations** (`evals/`): six scenario briefs (luxury hotel, boutique restaurant, premium tours for older customers, professional services leads, artistic retail, experimental cultural project), a deterministic grader, a cross-scenario differentiation check, and committed results of real Claude model runs.
+- **Packaging for both hosts**: `scripts/package_studio.py --target chatgpt|claude` from one source. `check_package.py` validates Agent Skills frontmatter (name rules, 1,024-character description, allowed keys), version consistency, links, the evidence index and retained knowledge.
+- New regression tests (`scripts/test_intelligence.py`); CI builds and uploads both ZIPs and grades committed eval results.
+- **House-style gate** (`scripts/house_style.py`), added after owner feedback that new designs "all came out very similar". It extracts observable traits from real HTML/CSS, finds what the portfolio repeats and checks new builds against it. On the 26-design FuresArt portfolio (2026-11-19) it found seven house traits, and 23 of 26 designs fail the check against the rest. Owner-directed style (look, colours or topic the owner specified) is recorded separately and not counted as repetition. Plans for new sites and redesigns must now record `design_memory`: how each house trait is broken or why it is kept (at most half), and how this attempt differs from earlier attempts at the same brief. Ships a dated baseline (`references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json`) and a trait-breaking menu in ANTI_GENERIC.
+- Fixes from six Claude evaluation runs: contraindicated universal rules need their own ledger entry; AUTOMATED_CHECK evaluations and VERIFIED repairs must name their tool; rule IDs accepted as evidence; experiment status; tag inference; event vocabulary in the formula detector; documentation of 14 plan specialists vs 11 manifest roles and of PLAN-stage vs build handoff.
+
+### Changed
+- `SKILL.md` rewritten around the pipeline. Version moved to `metadata.version`; the description now states what and when, for host routing. All 2.1 gates and on-demand references are retained.
+- `run_studio.py route` additionally returns `context_tags`, `specialists`, `lead_specialists` and applicable `rules`, and accepts `--tags` and `--require-specialist`.
+- Version 2.2.0 in SKILL.md, VERSION.md, README, router, manifest init/template, `agents/openai.yaml` and ChatGPT project files.
+
+### Not changed
+- Manifest schema 2.1, its validator and release gates. WordPress adapter notes (integration remains a future phase).
+
+## 2.1.0
+Evidence-backed execution contract, manifest schema 2.1 with sealed sources, typed browser evidence, release gates and bounded repair loop (PR #83).

@@ -1,0 +1,865 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "Skill developer, authored reference fixture (fictional brief, not a real hotel)",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional 32-room luxury lake hotel in the Salzkammergut wants more direct reservations instead of OTA bookings. Guests from Austria, Germany and Switzerland; site in German and English."
+  },
+  "purpose": {
+    "context_tags": [
+      "hospitality",
+      "luxury",
+      "booking",
+      "pricing",
+      "multilingual"
+    ],
+    "who": {
+      "segments": [
+        {
+          "id": "A1",
+          "description": "Couples aged 35-65 from DACH cities planning a 2-4 night quiet lake stay, often repeat OTA users",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N1",
+              "need": "See the actual room, view and bathroom they will get before committing"
+            },
+            {
+              "id": "N2",
+              "need": "Know the total price for their dates, including taxes and fees, and cancellation terms"
+            },
+            {
+              "id": "N3",
+              "need": "Feel that booking direct is as safe and simple as an OTA"
+            }
+          ],
+          "barriers": [
+            "Fear of paying more than on an OTA",
+            "Unclear cancellation",
+            "Long booking forms"
+          ],
+          "cultural_context": "German-speaking guests expect precise terms, formal 'Sie' address and complete price information; English for international guests"
+        }
+      ]
+    },
+    "research_questions": [
+      "Do repeat guests already know the hotel's direct-booking benefits?",
+      "Which room photos do guests rate most informative in a five-second test?"
+    ],
+    "why": {
+      "objectives": [
+        {
+          "id": "O1",
+          "objective": "Increase the share of direct reservations versus OTA bookings",
+          "metric": "direct bookings / all bookings per month",
+          "priority": 1
+        },
+        {
+          "id": "O2",
+          "objective": "Reduce pre-booking phone and email questions about price and terms",
+          "metric": "price/terms enquiries per 100 bookings",
+          "priority": 2
+        }
+      ],
+      "business_model": "Room revenue plus half-board; OTA commissions reduce margin"
+    },
+    "feeling": {
+      "target": "Unhurried calm with quiet confidence",
+      "why_appropriate": "Guests come to slow down; anxiety about price or terms would contradict the promise, so calm must extend into the booking path.",
+      "avoid": "Showy opulence or pressure tactics that feel like a sales funnel",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "P1",
+        "asset": "Owner-commissioned photography of each room category, lake view at morning light",
+        "status": "TO_PRODUCE",
+        "supports": "N1"
+      },
+      {
+        "id": "P2",
+        "asset": "Rate table from the property management system with taxes and fees",
+        "status": "AVAILABLE",
+        "supports": "N2"
+      },
+      {
+        "id": "P3",
+        "asset": "Verified guest reviews exported from the booking engine with dates",
+        "status": "AVAILABLE",
+        "supports": "N3"
+      },
+      {
+        "id": "P4",
+        "asset": "Portrait of the host family, consented, at the boathouse",
+        "status": "TO_PRODUCE",
+        "supports": "N3"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Check availability for dates and book direct",
+        "type": "booking"
+      },
+      "secondary": [
+        "Call reception",
+        "Request a callback about a special occasion"
+      ],
+      "offline_alternative": "Reception phone line staffed 8-20h"
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "B1",
+          "trait": "Restrained",
+          "evidence": "Owner brief: 'no gold, no chandeliers'; existing interiors in larch and linen"
+        },
+        {
+          "id": "B2",
+          "trait": "Lake-bound",
+          "evidence": "Every room faces the lake; the boathouse is the hotel's oldest building (1911)"
+        },
+        {
+          "id": "B3",
+          "trait": "Hosted",
+          "evidence": "Third-generation family on site; reviews mention the host by name"
+        }
+      ],
+      "architecture_idea": "A horizontal 'shoreline' architecture: wide, low compositions that follow the waterline, with the booking bar anchored like a jetty",
+      "must_avoid": [
+        "Centered hero over a dark overlay",
+        "Countdown deals",
+        "Spa stock imagery"
+      ]
+    }
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose the shoreline direction; calm must reach the booking bar, not stop at the hero.",
+        "evidence_refs": [
+          "EV-BEH-07"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Lead with restraint, the lake and the hosts; no 'luxury' adjectives.",
+        "evidence_refs": [
+          "EV-BRD-03",
+          "EV-BRD-05"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "Perceived risk is the main barrier; reduce it with true terms, not urgency.",
+        "evidence_refs": [
+          "EV-BEH-08",
+          "EV-MKT-01"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "Audience is inferred; validate with repeat-guest interviews and a five-second test.",
+        "evidence_refs": [
+          "EV-BRD-06"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Dates-first booking entry, total price with fees, and a direct-booking benefit stated once.",
+        "evidence_refs": [
+          "EV-MKT-01",
+          "EV-MKT-15"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Rooms, Lake, Dining, Prices and terms, Contact; no 'Experience' label.",
+        "evidence_refs": [
+          "EV-BEH-12"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "Wide panoramic bands with long horizontal rhythm, interrupted once by a vertical boathouse portrait.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "Room photos must show the real view from the bed; crops chosen for the mobile focal point on the window.",
+        "evidence_refs": [
+          "EV-ART-01",
+          "EV-ART-09"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "A calm humanist serif for display with a neutral sans; German compounds tested at 320px.",
+        "evidence_refs": [
+          "EV-ART-04",
+          "EV-UX-12"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Lake-slate and linen neutrals from the actual interiors; contrast tested, no claim of 'calming blue'.",
+        "evidence_refs": [
+          "EV-ART-05",
+          "EV-UX-01"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Sticky date bar on mobile, persistent selection summary, calm confirmation state.",
+        "evidence_refs": [
+          "EV-BEH-02",
+          "EV-BEH-14"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "WCAG 2.2 AA; date picker must be keyboard and screen-reader usable; EAA likely applies.",
+        "evidence_refs": [
+          "EV-UX-01",
+          "EV-UX-02"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Panoramic images need responsive art direction and an LCP budget; booking entry works without JS.",
+        "evidence_refs": [
+          "EV-UX-11",
+          "EV-ENG-03"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Main risk: beautiful bands with photos that are not yet produced; mark proof gaps honestly.",
+        "evidence_refs": [
+          "EV-UX-09"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "Panoramic bands push the booking entry below the first viewport on mobile.",
+        "resolution": "ACCEPTED",
+        "outcome": "Booking bar becomes the 'jetty' fixed at the bottom of the mobile viewport; panorama crops to 4:5 on mobile."
+      },
+      {
+        "from": "brand-strategist",
+        "to": "conversion-strategist",
+        "concern": "A 'best price guarantee' badge feels like OTA language and breaks restraint.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Keep one plain sentence about the direct-booking benefit beside the price; no badge."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "interaction-designer",
+        "concern": "Custom date range picker risks keyboard traps.",
+        "resolution": "ACCEPTED",
+        "outcome": "Use two native date inputs enhanced progressively; test with keyboard and screen reader before release."
+      },
+      {
+        "from": "quality-director",
+        "to": "team",
+        "concern": "Room photography (P1) does not exist yet, so the strongest proof is missing and stock substitutes would break R-11.",
+        "resolution": "OPEN",
+        "outcome": "Plan ships as PLAN with P1 TO_PRODUCE; shot list handed to the owner; no stock in its place."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "Claiming direct booking 'saves 15%' is unverified.",
+        "resolution": "ACCEPTED",
+        "outcome": "Only state the benefit the owner confirms (late checkout on request); no percentage."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "All universal rules apply; R-13 and R-19 are also traced in decisions D4 and D7."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "status": "APPLIED",
+        "note": "Total for dates incl. Ortstaxe shown next to the CTA (D6)."
+      },
+      {
+        "rule_id": "R-02",
+        "status": "APPLIED",
+        "note": "Jetty booking bar in first viewport on mobile and desktop."
+      },
+      {
+        "rule_id": "R-06",
+        "status": "APPLIED",
+        "note": "Rates shown rounded from the PMS (EUR 420, not 419)."
+      },
+      {
+        "rule_id": "R-08",
+        "status": "APPLIED",
+        "note": "One panorama, one line of copy, the booking bar."
+      },
+      {
+        "rule_id": "R-09",
+        "status": "ADAPTED",
+        "note": "Five room categories grouped by view and size with a comparison table; no filtering needed at this size."
+      },
+      {
+        "rule_id": "R-11",
+        "status": "APPLIED",
+        "note": "Only commissioned room and lake photos; proof gap recorded (P1)."
+      },
+      {
+        "rule_id": "R-15",
+        "status": "APPLIED",
+        "note": "German labels designed first; measure 60-70 characters."
+      },
+      {
+        "rule_id": "R-17",
+        "status": "APPLIED",
+        "note": "Guest account optional; only name, email, phone for booking."
+      },
+      {
+        "rule_id": "R-22",
+        "status": "APPLIED",
+        "note": "DACH expectations taken from owner's guest feedback, not national stereotypes."
+      },
+      {
+        "rule_id": "R-23",
+        "status": "APPLIED",
+        "note": "Boathouse 1911 and family history verified by owner documents."
+      },
+      {
+        "rule_id": "R-24",
+        "status": "APPLIED",
+        "note": "No discount framing; price shown calmly but immediately after dates."
+      },
+      {
+        "rule_id": "R-25",
+        "status": "APPLIED",
+        "note": "Confirmation shows the room photo, arrival guidance and host note."
+      },
+      {
+        "rule_id": "R-27",
+        "status": "APPLIED",
+        "note": "Price, cancellation terms and Book button share one block."
+      },
+      {
+        "rule_id": "R-28",
+        "status": "APPLIED",
+        "note": "Dates, room and total remain visible in a summary across steps."
+      },
+      {
+        "rule_id": "R-31",
+        "status": "APPLIED",
+        "note": "Atmosphere from real light on the lake and larch materials."
+      },
+      {
+        "rule_id": "R-33",
+        "status": "APPLIED",
+        "note": "Host family portrait (P4) instead of anonymous staff stock."
+      },
+      {
+        "rule_id": "R-34",
+        "status": "APPLIED",
+        "note": "Room-only and half-board are both genuine options."
+      },
+      {
+        "rule_id": "R-35",
+        "status": "APPLIED",
+        "note": "Low colourfulness and complexity for a broad DACH audience."
+      },
+      {
+        "rule_id": "R-40",
+        "status": "APPLIED",
+        "note": "Prices-and-terms page and FAQ for arrival, parking, dogs."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "shoreline",
+      "name": "Shoreline",
+      "thesis": "Wide horizontal bands follow the waterline; each room category is a panorama with its view, the booking bar anchored like a jetty.",
+      "reading_path": [
+        "panorama-with-booking-bar",
+        "rooms-by-view",
+        "the-lake-day",
+        "dining-at-boathouse",
+        "prices-and-terms",
+        "hosts-and-arrival"
+      ],
+      "hero": {
+        "medium": "panoramic-photo",
+        "geometry": "full-bleed-horizontal-band"
+      },
+      "axes": {
+        "information_architecture": "room-first, decision content early",
+        "spatial_grammar": "wide horizontal bands with long rhythm",
+        "typography_voice": "humanist serif display, neutral sans",
+        "color_strategy": "lake-slate and linen material neutrals",
+        "media_grammar": "panoramic photography, one vertical portrait interruption",
+        "density_rhythm": "spacious, slow, regular",
+        "interaction_model": "sticky jetty booking bar with live total",
+        "emotional_mechanism": "calm through horizon lines and predictable terms"
+      },
+      "nav_labels": [
+        "Zimmer",
+        "See",
+        "Kulinarik",
+        "Preise",
+        "Anreise"
+      ],
+      "copy_samples": [
+        "Jedes Zimmer schaut auf den See.",
+        "Preis für Ihre Daten, inklusive Ortstaxe."
+      ],
+      "strengths": [
+        "Room proof up front",
+        "Booking always reachable"
+      ],
+      "risks": [
+        "Depends on photography not yet produced",
+        "Horizontal bands can feel monotonous"
+      ],
+      "structured_signature": {
+        "hero_geometry": "panoramic-band",
+        "product_layout": "view-led-rows",
+        "section_flow": "rooms-lake-dining-terms",
+        "spatial_family": "horizontal-landscape",
+        "font_display": "humanist serif",
+        "font_body": "neutral grotesque",
+        "palette_logic": "lake-material-neutral"
+      }
+    },
+    {
+      "id": "logbook",
+      "name": "Boathouse logbook",
+      "thesis": "An editorial logbook told by the host family: dated entries, handwritten-scale captions and seasonal photographs lead into rooms.",
+      "reading_path": [
+        "host-letter-cover",
+        "season-entries",
+        "rooms-as-entries",
+        "kitchen-notes",
+        "prices-and-terms",
+        "contact-host"
+      ],
+      "hero": {
+        "medium": "typographic-letter",
+        "geometry": "narrow-editorial-column"
+      },
+      "axes": {
+        "information_architecture": "story-first, rooms after seasons",
+        "spatial_grammar": "narrow editorial column with marginalia",
+        "typography_voice": "single serif family with italic captions",
+        "color_strategy": "paper and ink with one lake accent",
+        "media_grammar": "archival and seasonal photographs",
+        "density_rhythm": "dense reading, irregular entries",
+        "interaction_model": "anchor timeline, booking in the margin",
+        "emotional_mechanism": "belonging through hosted narrative"
+      },
+      "nav_labels": [
+        "Logbuch",
+        "Zimmer",
+        "Küche",
+        "Preise",
+        "Kontakt"
+      ],
+      "copy_samples": [
+        "14. Mai: Das erste Boot ist im Wasser.",
+        "Unsere Zimmer, Eintrag für Eintrag."
+      ],
+      "strengths": [
+        "Distinctive host voice",
+        "Strong authenticity"
+      ],
+      "risks": [
+        "Rooms and price arrive late",
+        "Requires ongoing writing by owner"
+      ]
+    },
+    {
+      "id": "window-index",
+      "name": "Window index",
+      "thesis": "A grid of the actual windows: each room is shown only through its view; selecting a window reveals the room, price and dates.",
+      "reading_path": [
+        "window-grid-selector",
+        "room-reveal",
+        "availability",
+        "the-house-in-plan",
+        "prices-and-terms"
+      ],
+      "hero": {
+        "medium": "interactive-photo-grid",
+        "geometry": "modular-grid"
+      },
+      "axes": {
+        "information_architecture": "selection-first catalogue",
+        "spatial_grammar": "strict modular grid",
+        "typography_voice": "grotesque labels with tabular figures",
+        "color_strategy": "white frame with photo colour only",
+        "media_grammar": "uniform window crops",
+        "density_rhythm": "dense, even",
+        "interaction_model": "filterable window grid with reveal",
+        "emotional_mechanism": "control and precise choice"
+      },
+      "nav_labels": [
+        "Fenster",
+        "Verfügbarkeit",
+        "Haus",
+        "Preise"
+      ],
+      "copy_samples": [
+        "Wählen Sie Ihren Blick.",
+        "Verfügbar am 12.-14. Juni."
+      ],
+      "strengths": [
+        "Very direct decision path",
+        "Unusual, view-centred concept"
+      ],
+      "risks": [
+        "Feels like a catalogue, weak on hosted calm",
+        "Custom grid interaction is harder to make accessible"
+      ]
+    }
+  ],
+  "critique": {
+    "shoreline": {
+      "composition": "Horizontal bands echo the lake and leave room for the booking bar; risk of sameness mitigated by the portrait interruption.",
+      "visual_rhythm": "Slow regular rhythm suits calm but needs one tempo change at dining.",
+      "information_order": "Rooms and price early, matching N1 and N2.",
+      "imagery": "Strong only once P1 exists; until then a proof gap.",
+      "typography": "Humanist serif supports restraint; German compounds must wrap gracefully.",
+      "color": "Material neutrals from the interiors; contrast for text over photos needs scrims or separate text bands.",
+      "interaction": "Jetty bar keeps booking reachable without pressure.",
+      "emotional_narrative": "Calm from horizon to confirmation; coherent with the feeling hypothesis."
+    },
+    "logbook": {
+      "composition": "Narrow column is distinctive and literary.",
+      "visual_rhythm": "Irregular entries are lively but unpredictable.",
+      "information_order": "Price and rooms come late, weak for O1.",
+      "imagery": "Archival images are authentic but sparse for rooms.",
+      "typography": "Single family carries the voice well.",
+      "color": "Paper and ink is quiet but generic among boutique hotels.",
+      "interaction": "Margin booking is easy to miss on mobile.",
+      "emotional_narrative": "Warm belonging, but nostalgic rather than calm."
+    },
+    "window-index": {
+      "composition": "Grid is clear but rigid.",
+      "visual_rhythm": "Even density lacks breathing room.",
+      "information_order": "Fastest path to price and dates.",
+      "imagery": "Uniform crops lose the atmosphere of each room.",
+      "typography": "Tabular figures support comparison.",
+      "color": "Neutral frame depends entirely on photos.",
+      "interaction": "Custom reveal grid is an accessibility risk.",
+      "emotional_narrative": "Control and efficiency, not unhurried calm."
+    }
+  },
+  "selection": {
+    "chosen": "shoreline",
+    "reasons": [
+      "Serves O1 and N1-N3 while expressing B1 and B2",
+      "Keeps booking typical (R-03) and expression novel"
+    ],
+    "rejected": [
+      {
+        "id": "logbook",
+        "reason": "Rooms and total price appear after several story screens, which works against direct-booking objective O1."
+      },
+      {
+        "id": "window-index",
+        "reason": "Efficient but expresses control rather than the calm hypothesis, and the custom grid adds accessibility risk."
+      }
+    ],
+    "borrowed": [
+      "Host letter from 'logbook' becomes the arrival scene"
+    ]
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "area": "composition",
+      "decision": "Full-bleed horizontal panorama bands, one vertical portrait interruption at the hosts scene.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "B2"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "Horizon lines express stillness; a single vertical interruption prevents monotony."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "area": "information-architecture",
+      "decision": "Navigation Zimmer, See, Kulinarik, Preise, Anreise; prices-and-terms is a first-level page.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "area": "typography",
+      "decision": "Humanist serif display at moderate sizes with a neutral grotesque for UI; no all-caps tracking labels.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "B1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-04"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "area": "color",
+      "decision": "Lake-slate ink on linen background; accent only for the booking action; contrast at least 4.5:1.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "B1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "area": "imagery",
+      "decision": "Each room category photographed from the bed toward the window at morning light; mobile crop centres the window.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-01"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "area": "conversion",
+      "decision": "Dates-first booking bar returning the total incl. taxes and the cancellation date in one block.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-MKT-01"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "area": "interaction",
+      "decision": "Two native date inputs, progressive enhancement, persistent selection summary, reduced-motion fade only.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-02"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ENG-03"
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "area": "accessibility",
+      "decision": "Text never set directly on panoramas; separate text bands to keep contrast stable across photos.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Verified guest reviews with stay date",
+      "type": "testimonial",
+      "source": "USER_GIVEN",
+      "evidence_ref": "P3"
+    },
+    {
+      "id": "C2",
+      "text": "Since 1911 at the lake",
+      "type": "heritage",
+      "source": "USER_GIVEN",
+      "evidence_ref": "BRAND_EVIDENCE:owner documents"
+    },
+    {
+      "id": "C3",
+      "text": "Late checkout on request when booking direct",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "USER_BRIEF:owner benefit"
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "risk-reduction",
+      "purpose": "Lower perceived risk of booking direct",
+      "honest_basis": "Real cancellation terms from the PMS"
+    },
+    {
+      "tactic": "genuine-reviews",
+      "purpose": "Reassure with real guest voices",
+      "honest_basis": "Exported reviews with dates and a verification statement"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Booking entry and total price appear in the first viewport; directly serves O1."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Calm carries into booking; untested with guests."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Shoreline bands are specific to the lake, but panoramas are common among lake hotels."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Clear labels and early price; date entry needs real testing."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "WEAK",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Panoramic hero images threaten LCP on mobile without a defined budget."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "Native inputs and progressive enhancement are straightforward to build."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "STRONG",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [],
+      "notes": "All claims sourced; proof gaps marked TO_PRODUCE; feeling labelled hypothesis."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "RP1",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P2",
+      "weakness": "Panoramic hero images likely exceed the mobile LCP budget.",
+      "proposal": "Serve 4:5 mobile crops at max 120 KB AVIF with explicit dimensions; preload only the first.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Budget defined in plan; must be measured after implementation (R-20 NOT_RUN)."
+      }
+    },
+    {
+      "id": "RP2",
+      "criterion": "distinctiveness",
+      "severity": "P3",
+      "weakness": "Panoramas alone resemble other lake hotels.",
+      "proposal": "Add the boathouse vertical portrait as a single structural interruption and a waterline rule in typography.",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "result": ""
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "scripts/house_style.py on bundled HOUSE_STYLE_BASELINE_2026_11_19.json (26 FuresArt designs); live rescan NOT_RUN for this fictional fixture",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Display type stays moderate (max about 3.5rem); scale comes from the panoramic photographs, not giant letters.",
+      "numbered-section-labels": "No 01/II numbering; scenes are named by place (Zimmer, See, Bootshaus) like a guest would name them.",
+      "uppercase-tracked-labels": "Sentence-case labels in the body face; no tracked capitals.",
+      "eyebrow-labels": "No eyebrow lines above headings; the heading itself carries the meaning.",
+      "two-sentence-aphorism": "Headlines are plain factual statements from the brief (Jedes Zimmer schaut auf den See), not poetic two-sentence slogans."
+    },
+    "kept": {
+      "serif-display-sans-body": "Restraint (B1) and the owner's existing printed menus use a humanist serif; kept, but set small and never italic-split.",
+      "warm-paper-ink-palette": "Linen and larch are the real interior materials (B1); kept for text bands only, while the dominant colour is the photographed lake."
+    },
+    "prior_attempts": []
+  }
+}

@@ -10,7 +10,7 @@ Changing DM Sans to Manrope is not typography diversity if every headline repeat
 
 1. Inspect brand signage and photos, menus, historical inscriptions, material culture, handwriting. Separate exact logo artwork from proposed heading, body and data fonts. A sign's visual character can be preserved even when no exact digital family exists.
 2. Browse **at least 12 candidate families across at least 4 structurally different classes**. At least 3 must be unfamiliar or uncommon for this portfolio, from a currently accessible catalog rather than memory.
-3. Design **3 visually different typography systems** with at least 2 display constructions AND at least 2 reading text constructions. Compare identical German/Turkish content at identical sizes. Same palette with changed font names is NOT a different system.
+3. Design **3 visually different typography systems** with at least 2 display constructions AND at least 2 reading text constructions. Compare identical content in the project's actual languages (for example German/Turkish) at identical sizes. Same palette with changed font names is NOT a different system.
 4. Compare `type_role_signature` and visual layout against the last five FuresArt designs. If role combination repeats twice, propose a distinct fourth route or justify the exact brand constraint.
 5. Before final approval check precise license and actual DE + TR glyph rendering including `Österreich · Grüße · Straße · Schönbrunn · İyi günler · ığüşöç · ŞÜĞİ` at every chosen weight and style. A `latin-ext` flag does NOT prove glyph success.
 6. Use only selected 1-3 font families in production, with required weights, WOFF2 or authorized remote CSS and reasonable fallbacks. Avoid preview-catalog stylesheet loading on live sites. Check 320/375 px text layout. Never bundle unlicensed fonts.
@@ -29,4 +29,4 @@ Blackletter/heritage; humanist/calligraphic; editorial/book; slab/craft; geometr
 
 ## Required handoff evidence
 
-Record photographed identity evidence, 12 candidates, three systems and their structural signature, two rejected options, comparison against five designs, per-font license URLs, DE/TR specimen evidence, browser screens and load/performance evidence. Unknown ≠ passed.
+Record photographed identity evidence, 12 candidates, three systems and their structural signature, two rejected options, comparison against five designs, per-font license URLs, specimen evidence for the project's actual locales, browser screens and load/performance evidence. Unknown ≠ passed.
