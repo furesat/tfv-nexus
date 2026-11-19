@@ -1,3 +1,11 @@
+## 2.3.4 | Open Possibility without creative option quotas
+
+- Add an open-ended associative design philosophy before the mandatory legacy direction comparison. Three directions remain a validator MINIMUM, never a creative maximum.
+- VIRE first-intuition accepts one free-form `vision`, backward-compatible optional typed fields, and optional any-length `possibilities` trails; no fake concept counts or mandatory idea forms.
+- Only the selected intuition enters an artboard prompt. Avoid rendering competing potential worlds as a collage.
+- Remove arbitrary two-attempt REIMAGINE cap; each deliberate retry still requires concrete visual failure and fresh real image. No automatic creative loop or invented originality/beauty scoring.
+- Keep research, all specialist and behavior validators, accessibility, original icons, COPY FREEDOM 2.3.3, visual reference / screenshot repair and truthfulness unchanged.
+
 ## 2.3.3 | Creative freedom, public copy hygiene
 
 - No new visual formula, mandatory labels, or forced page structure. Artistic silence is valid.
