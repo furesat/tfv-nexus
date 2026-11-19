@@ -38,3 +38,7 @@ After selected plan and behavior/anti-generic validation, apply the full decisio
 
 ## 2.3.2 VIRE
 After the already validated three-direction design plan, see [VIRE_PROTOCOL](../studio/VIRE_PROTOCOL.md). Capture free intuition, generate a real artboard, conduct blind visual review before revealing intention, and choose KEEP/REFINE/REIMAGINE before full art-direction ledger and code. All behavioral checks still apply. Do not force novelty.
+
+## 2.3.3 Artist's copy freedom
+
+The design process is not visitor copy. Keep rationale, sources, caveats, NOT_RUN status and abstract emotional mechanism labels in the design plan / QA report, not as automatic decorative captions on the page. A poetic triptych, section number or explanatory label is allowed when genuinely authored for the brand and visitor, but never required. At review, ask whether removing each metadata-like label improves the artwork without removing useful information. This must not create a new mandatory aesthetic template.
