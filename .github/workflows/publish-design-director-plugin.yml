@@ -47,14 +47,14 @@ jobs:
               'com.openai': {
                 'interface': {
                   'category': 'Creativity',
-                  'displayName': 'Design Director Studio 2.2',
+                  'displayName': 'FuresArt Design Director Studio 2.2.3',
                   'developerName': 'FuresArt',
                   'shortDescription': 'Evidence-led design and anti-clone reviews',
-                  'longDescription': 'Complete Design Architecture Director Studio 2.2 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.3 includes fixes merged through PR 108. No MCP service or automatic deployment is bundled.',
+                  'longDescription': 'Complete FuresArt Design Director Studio 2.2.3 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.3 includes fixes merged through PR 108. No MCP service or automatic deployment is bundled.',
                   'defaultPrompt': [
-                    'Use Design Director Studio 2.2 for three different directions and an original website.',
-                    'Audit this design with Studio 2.2 and explain the repeated house traits.',
-                    'Run Design Director 2.2 PLAN validation without building a site.'
+                    'Use Design Director Studio 2.2.3 for three different directions and an original website.',
+                    'Audit this design with Studio 2.2.3 and explain the repeated house traits.',
+                    'Run Design Director 2.2.3 PLAN validation without building a site.'
                   ]
                 }
               }
