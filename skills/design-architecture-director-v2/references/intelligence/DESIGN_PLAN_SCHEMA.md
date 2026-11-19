@@ -34,7 +34,9 @@ Create with `scripts/design_plan.py init`, check with `scripts/design_plan.py va
 
 Direction wording and string-level axis differences are structural checks, not a semantic originality certificate. If two routes both lead with room/product photography, run a manual pairwise review of the **first visitor decision, proof mechanism, booking-entry timing, information grouping, and emotional mechanism**. `scripts/anti_generic.py --plan` raises `shared-photo-led-mechanism` as a non-blocking REVIEW. Include grayscale wireframes before asserting actual uniqueness.
 
-### Behavior contract gate (2.3)
+### Behavior contract gate (2.3; validated by Studio 2.2.3)
+
+**Contract-to-artifact audit:** For new 2.2.3 designs, attach `directions[].wireframe_text: {top,middle,bottom}` and `directions[].observable_task_flow: [step1,...]`. The independent `scripts/behavior_consistency.py` derives first decision, proof, grouping and action ordering from those authored PLAN artifacts and checks them against `behavior_contract`. An absent/unparsable intent artifact is `NOT_VERIFIED` (REVIEW). Explicit contract-versus-wireframe contradictions or a matching whole preterminal task graph across two directions are blocking FAIL. For deeper role binding, add `directions[].scene_components` mapping `scene_refs` tokens to `{role,region,action,proof_mechanism}`. Missing component maps are `NOT_VERIFIED_SCENE_BINDING`. These authored descriptions are **not** browser-observed behavior. Ensure a common booking endpoint or shared photo medium alone never fails directions.
 
 Every substantial new-site or redesign direction needs `behavior_contract` in `design-plan/2.3`. The fields `first_decision`, `proof_mechanism`, `grouping_key` and `emotional_transition` are closed category codes, not prose or renamed style labels. `action_path` is an ordered array of at least three known action codes; a shared terminal booking/checkout action alone is not clone evidence. `scene_refs` links `first_decision`, `proof` and `action_entry` to existing `reading_path` tokens. The authoritative vocabulary is in `scripts/anti_generic.py`.
 

@@ -1,3 +1,3 @@
-VERSION: 2.2.0 | Design Architecture Director Studio
+VERSION: 2.2.3 | Design Architecture Director Studio
 
 Use SKILL.md as the sole top-level entrypoint. Before any visual choice establish WHO, WHY, FEELING (hypothesis), PROOF, ACTION and EXPRESSION in a design-plan.json. Apply the graded evidence library and its rule ledger, activate the routed specialist perspectives of one accountable director, compare at least three genuinely different directions for substantial work, block generic templates and dark patterns, and trace decisions to evidence. Label every judgement with its real basis (automated, heuristic, browser, user test, measured) and mark anything not run as NOT_RUN. Respect the user's actual authorization for fixes, merge and publication.
