@@ -1,0 +1,362 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional premium small-group tour operator: 8-14 day cultural tours in Italy and Greece for customers aged 60-80 from the UK and Germany. Many customers prefer to talk to a person before booking. Goals: more booking requests and fewer cancellations caused by misunderstood walking demands. Languages: English and German."
+  },
+  "purpose": {
+    "context_tags": [
+      "tours",
+      "booking",
+      "lead-generation",
+      "older-adults",
+      "multilingual",
+      "luxury",
+      "pricing",
+      "people-photography",
+      "low-traffic"
+    ],
+    "context_tags_status": "INFERRED_FROM_BRIEF_CONFIRM_OR_EDIT",
+    "who": {
+      "segments": []
+    },
+    "why": {
+      "objectives": []
+    },
+    "feeling": {
+      "target": "",
+      "why_appropriate": "",
+      "avoid": "",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [],
+    "action": {
+      "primary": {
+        "action": "",
+        "type": ""
+      },
+      "secondary": [],
+      "offline_alternative": ""
+    },
+    "expression": {
+      "brand_traits": [],
+      "architecture_idea": "",
+      "must_avoid": []
+    },
+    "research_questions": []
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "brand-strategist",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "ux-researcher",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "information-architect",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "visual-artist",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "image-art-director",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "typography-director",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "color-specialist",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "interaction-designer",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "design-engineer",
+        "position": "",
+        "evidence_refs": []
+      },
+      {
+        "id": "quality-director",
+        "position": "",
+        "evidence_refs": []
+      }
+    ],
+    "challenges": []
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "PENDING",
+      "note": "Set APPLIED with a note once universal (*) rules are honoured; add individual entries for any adaptation."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-02",
+        "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-06",
+        "rule": "Avoid charm endings (.99/.90) for luxury or premium positioning; prefer calm, rounded presentation as a testable hypothesis.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-07",
+        "rule": "For older audiences: reading text of about 18px or larger, contrast toward 7:1, targets of at least 44 CSS px, forgiving input formats, explicit labels and a phone alternative.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-08",
+        "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-09",
+        "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-11",
+        "rule": "Let actual place, product, work and people carry the promise; generic stock cannot be primary proof.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-15",
+        "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-16",
+        "rule": "Plan trust proof for competence (verifiable credentials and work), integrity (fees, process, limits) and benevolence (useful guidance).",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-17",
+        "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-22",
+        "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-23",
+        "rule": "Build authenticity only from true continuity, credibility, integrity and symbolism: real history, makers and practice.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-24",
+        "rule": "Luxury: restraint, no discount framing or competitor comparison tables, while availability and price stay easy to reach.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-25",
+        "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-27",
+        "rule": "Group price, conditions and the dependent action by proximity or common region.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-28",
+        "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-33",
+        "rule": "Prefer real, consented photos of hosts, guides or advisers over anonymous stock when trust depends on people.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-34",
+        "rule": "Every pricing tier or option must be a genuinely useful offer; no fake decoys.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-35",
+        "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-36",
+        "rule": "With low traffic, replace A/B claims with moderated usability tests, five-second tests or interviews.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-40",
+        "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+        "status": "PENDING",
+        "note": "",
+        "contraindicated_here": []
+      }
+    ]
+  },
+  "directions": [],
+  "critique": {},
+  "selection": {
+    "chosen": "",
+    "reasons": [],
+    "rejected": []
+  },
+  "decisions": [],
+  "claims": [],
+  "persuasion": [],
+  "artifacts": [],
+  "experiments": [],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    }
+  ],
+  "repairs": [],
+  "anti_generic": {
+    "justifications": {}
+  }
+}
