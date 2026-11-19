@@ -168,5 +168,14 @@ class VisualFirstContractTests(unittest.TestCase):
         self.assertEqual(rc,2,j)
         self.assertTrue(any("FORBIDDEN_UI_ICON" in issue for issue in j["errors"]))
 
+    def test_public_process_labels_block_release(self):
+        self.prepared_reference()
+        (self.site/"index.html").write_text(
+            '<main><p data-en="AN ORIGINAL VISUAL METAPHOR. NO AUDIO ANALYSIS.">AN ORIGINAL VISUAL METAPHOR. NO AUDIO ANALYSIS.</p></main>',
+            encoding="utf8")
+        rc,j=self.run_cli("gate","--project",self.project,"--phase","release","--site-root",self.site)
+        self.assertEqual(rc,2,j)
+        self.assertTrue(any("FORBIDDEN_UI_ICON" in issue and "creator/QA" in issue for issue in j["errors"]))
+
 if __name__=="__main__":
     unittest.main()
