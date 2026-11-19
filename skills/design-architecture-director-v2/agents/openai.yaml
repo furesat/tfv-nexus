@@ -1,4 +1,4 @@
 interface:
-  display_name: "Design Architecture Director Studio 2.3.4"
+  display_name: "STAR 1.0"
   short_description: "Purpose-first, evidence-graded design direction, critique and honest validation"
-  default_prompt: "Use $design-architecture-director-v2 to establish audience, objective, feeling, proof, action and expression, compare three distinct directions, then design and validate this with honest evidence labels."
+  default_prompt: "Use $star to establish audience, objective, feeling, proof, action and expression, compare three distinct directions, then design and validate this with honest evidence labels."
