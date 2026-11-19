@@ -49,17 +49,73 @@ GROUP = {"choose_item": "item", "choose_concern": "concern",
          "enter_constraints": "date", "compare_offers": "offer"}
 
 
+# Connector boundaries mark secondary/later actions. Regex priority is NOT
+# chronological priority. Do not allow a later keyword to impersonate the
+# user's first required decision or the primary proof.
+CHRONOLOGICAL_CONNECTOR = re.compile(
+    r"\b(?:and\s+)?then\b|\bafterwards?\b|\bsubsequently\b|\b(?:danach|anschließend|sonra)\b|→|->|;",
+    re.IGNORECASE,
+)
+
+
+def _first_clause(value):
+    if not isinstance(value, str):
+        return value
+    return CHRONOLOGICAL_CONNECTOR.split(value, maxsplit=1)[0]
+
+
+def _optional_at(value, match_obj):
+    """Conservative, local optional/secondary suffix after a matching cue.
+
+    Optional controls are useful in the design, but cannot establish the
+    first mandatory action or primary proof. An ambiguous cue should remain
+    unverified, never quietly become originality evidence.
+    """
+    tail = value[match_obj.end(): match_obj.end() + 42].casefold()
+    # Require immediate optional marker, not an unrelated later region.
+    return bool(re.match(r"\s*(?:[\]\)>:.,-]*\s*)?(?:\(|\[)?(?:optional|secondary|footer|facultative|opsiyonel)\b", tail))
+
+
 def match(value, patterns):
+    """Match the earliest *primary* occurrence, not the first regex in a list.
+
+    The pattern order is only a tiebreaker at the same textual offset. Skip
+    explicitly optional follow-up cues. Unknown/ambiguous phrases are REVIEW.
+    """
     if not isinstance(value, str):
         return None
-    return next((code for code, pat in patterns if re.search(pat, value.casefold())), None)
+    lowered = value.casefold()
+    hits = []
+    for order, (code, pat) in enumerate(patterns):
+        for found in re.finditer(pat, lowered):
+            if not _optional_at(lowered, found):
+                hits.append((found.start(), order, code))
+    return min(hits)[2] if hits else None
+
+
+THESIS_FIRST = [
+    ("choose_item", r"\broom[- ]first\b|(?:first click|first action|first choice|first decision).*?(?:room tile|room photo|room image|select room|choose room)"),
+    ("choose_concern", r"\bconcern[- ]first\b|(?:first click|first action|first decision).*?(?:choose concern|select concern|question)"),
+    ("enter_constraints", r"\bdates?[- ]first\b|(?:first click|first action|first decision).*?(?:enter dates|arrival|departure)"),
+]
+
+
+def _thesis_first(direction):
+    thesis = direction.get("thesis")
+    if not isinstance(thesis, str):
+        return None
+    # Do not mistake an explicit negative example for an affirmative thesis.
+    cleaned = re.sub(r"\b(?:not|rather than|instead of|unlike|nicht|değil)\s+(?:a\s+)?(?:room|concern|date)[- ]first\b", "", thesis.casefold())
+    return match(cleaned, THESIS_FIRST)
 
 
 def extract(direction):
     wire, flow = direction.get("wireframe_text"), direction.get("observable_task_flow")
     if not isinstance(wire, dict) or not isinstance(flow, list) or not flow:
         return None
-    steps = [match(s, ACTIONS) for s in flow]
+    # One logical first action per authored step. Later clauses or optional
+    # notes must not overwrite the mandatory action at the start.
+    steps = [match(_first_clause(s), ACTIONS) for s in flow]
     first_flow = FIRST_FROM_ACTION.get(steps[0])
     first_top = match(wire.get("top"), TOP)
     proof_wire = match(wire.get("middle"), PROOF)
@@ -70,6 +126,7 @@ def extract(direction):
         "proof_wire": proof_wire, "proof_flow": proof_flow,
         "proof_mechanism": proof_wire if proof_wire and proof_wire == proof_flow else None,
         "grouping_key": GROUP.get(first_top),
+        "thesis_first": _thesis_first(direction),
     }
 
 
@@ -100,6 +157,15 @@ def direction_audit(direction):
     if inferred["grouping_key"] and contract.get("grouping_key") != inferred["grouping_key"]:
         findings.append(issue(direction, "FAIL", "FAIL_GROUPING_TRACE",
                               "Declared grouping contradicts the first visible selector."))
+    thesis_first = inferred.get("thesis_first")
+    if thesis_first and contract.get("first_decision") != thesis_first:
+        findings.append(issue(direction, "FAIL", "FAIL_THESIS_DECISION_CONTRADICTION",
+                              "Explicit thesis first decision contradicts the declared behavior contract."))
+    elif thesis_first and inferred.get("first_decision") and thesis_first != inferred["first_decision"]:
+        findings.append(issue(direction, "FAIL", "FAIL_THESIS_ARTIFACT_CONTRADICTION",
+                              "Explicit thesis first decision contradicts authored task and wireframe."))
+
+
     steps = inferred["steps"]
     if any(step is None for step in steps):
         findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_ACTIONS",

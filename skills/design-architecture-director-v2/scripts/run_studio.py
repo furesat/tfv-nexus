@@ -3,7 +3,7 @@
 import argparse,json,unicodedata
 from pathlib import Path
 BASE=Path(__file__).resolve().parents[1]
-VERSION='2.2.3'
+VERSION='2.2.4'
 import sys
 sys.path.insert(0,str(BASE/'scripts'))
 from specialists import infer_tags,select_specialists,lead_specialists,SPECIALISTS
