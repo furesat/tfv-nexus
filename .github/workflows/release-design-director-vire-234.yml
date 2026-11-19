@@ -1,0 +1,112 @@
+name: Release Design Director VIRE 2.3.4
+on:
+  push:
+    branches:
+      - feature/vire-234-open-possibility
+    paths:
+      - .github/workflows/release-design-director-vire-234.yml
+      - skills/design-architecture-director-v2/**
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image-test dependency
+        run: python -m pip install pillow
+      - name: Full Skill regression suite
+        working-directory: skills/design-architecture-director-v2
+        run: |
+          python3 scripts/check_package.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Package full canonical Studio with Visual-First gate
+        run: |
+          mkdir -p dist
+          cd skills/design-architecture-director-v2
+          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-director-skill-chatgpt-v2.3.4.zip
+          cd ../..
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, zipfile
+          source=Path('dist/design-director-skill-chatgpt-v2.3.4.zip')
+          out=Path('dist/furesart-design-director-vire-v2.3.4.zip')
+          manifest={
+            '$schema':'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+            'name':'furesart-design-director-vire-234',
+            'version':'2.3.4',
+            'description':'Original FuresArt FuresArt Studio full evidence, 14 specialist reviews, aesthetic-first art decisions, original icon rule and image-to-code QA.',
+            'author':{'name':'FuresArt'},'license':'CC-BY-4.0',
+            'keywords':['web-design','art-direction','visual-first','plan-to-image','reference-to-code','visual-audit'],
+            'extensions':{'com.openai':{'interface':{
+                'category':'Creativity',
+                'displayName':'FuresArt Design Director VIRE 2.3.4',
+                'developerName':'FuresArt',
+                'shortDescription':'Imagine freely, review visually, KEEP/REFINE/REIMAGINE, code, compare.',
+                'longDescription':'Complete FuresArt Design Director skill with existing anti-clone checks plus 2.3.4 VIRE: first intuition, real visual materialization, blind visual review, protected KEEP/REFINE/REIMAGINE decisions, code and visual QA. Generates render prompts; requires real reference imagery and browser screenshots for offline validation. No hosted image generator, browser or WordPress backend is bundled.',
+                'defaultPrompt':[
+                    'Use Design Director VIRE 2.3 to plan three directions, generate an artboard for the winner, build the site, and compare its screenshot.',
+                    'Use Visual-First 2.3 to audit the existing site against its reference image.']
+            }}}
+          }
+          codex={k:v for k,v in manifest.items() if k not in ('$schema','extensions')}
+          codex['interface']=manifest['extensions']['com.openai']['interface']
+          codex['skills']='./skills'
+          with zipfile.ZipFile(source) as src,zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as dest:
+              entries=[p for p in src.namelist() if p and not p.endswith('/')]
+              assert len(entries)>250,len(entries)
+              for path in entries:
+                  assert path.startswith('design-architecture-director-v2/'),path
+                  dest.writestr('skills/'+path,src.read(path))
+              dest.writestr('plugin.json',json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+              dest.writestr('.codex-plugin/plugin.json',json.dumps(codex,ensure_ascii=False,indent=2)+'\n')
+              dest.writestr('README.md','# FuresArt Design Director Visual First 2.3.4\n\nFull 2.3.1 engine plus VIRE 2.3.4 first intuition, blind review and protected visual decision before code. Read skills/design-architecture-director-v2/references/studio/VISUAL_FIRST_CONTRACT.md. This is a Skill plugin, not a hosted image generator or browser.\n')
+          with zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+              assert 'skills/design-architecture-director-v2/scripts/visual_first.py' in z.namelist()
+              assert 'skills/design-architecture-director-v2/scripts/art_direction.py' in z.namelist()
+              assert 'skills/design-architecture-director-v2/scripts/no_stock_icons.py' in z.namelist()
+              assert 'skills/design-architecture-director-v2/references/studio/ART_DIRECTION_CONSTITUTION.md' in z.namelist()
+              assert 'MISSING_SOURCE_ICON_AUDIT' in z.read('skills/design-architecture-director-v2/scripts/visual_first.py').decode()
+              assert 'skills/design-architecture-director-v2/scripts/vire.py' in z.namelist()
+              assert 'skills/design-architecture-director-v2/scripts/test_vire_232.py' in z.namelist()
+              assert 'skills/design-architecture-director-v2/references/studio/VIRE_PROTOCOL.md' in z.namelist()
+              assert 'skills/design-architecture-director-v2/references/studio/OPEN_POSSIBILITY.md' in z.namelist()
+              assert 'skills/design-architecture-director-v2/scripts/test_open_possibility_234.py' in z.namelist()
+              assert 'CHOSEN INTUITIVE WORLD' in z.read('skills/design-architecture-director-v2/scripts/vire.py').decode()
+              assert 'Creative exploration has no arbitrary numeric ceiling' in z.read('skills/design-architecture-director-v2/scripts/vire.py').decode()
+              assert 'REIMAGINE' in z.read('skills/design-architecture-director-v2/scripts/vire.py').decode()
+              assert 'def status_errors' in z.read('skills/design-architecture-director-v2/scripts/vire.py').decode()
+              assert 'DESIGN_PLAN_SCHEMA' in z.read('skills/design-architecture-director-v2/SKILL.md').decode()
+              assert 'FAIL_SEMANTIC_TASK_GRAPH_CLONE' in z.read('skills/design-architecture-director-v2/scripts/behavior_consistency.py').decode()
+              assert 'CHRONOLOGICAL_CONNECTOR' in z.read('skills/design-architecture-director-v2/scripts/behavior_consistency.py').decode()
+              assert 'version: "2.3.4"' in z.read('skills/design-architecture-director-v2/SKILL.md').decode()
+              print('VALID_PLUGIN_PACKAGE',len(z.namelist()),out.stat().st_size)
+          PY
+          cd dist
+          sha256sum *.zip > SHA256SUMS
+      - name: Publish separate GitHub Release ZIP (safe rerun)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=design-director-vire-v2.3.4
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              dist/furesart-design-director-vire-v2.3.4.zip \
+              dist/design-director-skill-chatgpt-v2.3.4.zip \
+              dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA"
+          else
+            gh release create "$TAG" \
+              dist/furesart-design-director-vire-v2.3.4.zip \
+              dist/design-director-skill-chatgpt-v2.3.4.zip \
+              dist/SHA256SUMS \
+              --target "$GITHUB_SHA" \
+              --title "FuresArt Design Director VIRE 2.3.4" \
+              --notes "VIRE 2.3.4: default-on intuition-first stage, blind review, KEEP/REFINE/REIMAGINE, 2.3.1 opt-out preserved."
+          fi
