@@ -202,7 +202,9 @@ def _core_action_path(contract):
     path = contract.get('action_path', [])
     if not isinstance(path, list):
         return ()
-    return tuple(step for step in path if step not in TERMINAL_ACTIONS)
+    # Ignore only a shared final destination, never an earlier contact/booking step.
+    # A contact action in the middle can materially change the journey.
+    return tuple(path[:-1] if path and path[-1] in TERMINAL_ACTIONS else path)
 
 
 def behavior_pair_review(a, b):
