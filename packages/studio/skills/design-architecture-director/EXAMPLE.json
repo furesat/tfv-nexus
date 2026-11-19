@@ -1,5 +1,5 @@
 {
-  "skill": "tfv-design-architecture-director@1.4.0",
+  "skill": "tfv-design-architecture-director@2.2.0",
   "status": "PROPOSAL_ONLY",
   "objective": "Plan three original mobile-friendly design architectures for a fictional local bakery brand.",
   "site_id": null,
@@ -423,5 +423,418 @@
     "uncertainties": [
       "No real client moodboard or preferred/avoided website examples were supplied."
     ]
-  }
+  },
+  "provenance": {
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": []
+  },
+  "purpose": {
+    "context_tags": [
+      "product-sales",
+      "pricing",
+      "brand-new",
+      "mobile-first",
+      "low-traffic"
+    ],
+    "who": {
+      "segments": [
+        {
+          "id": "A1",
+          "description": "Neighbourhood customers deciding on breakfast or a pre-order on their phone",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N1",
+              "need": "See what is baked today and what it costs"
+            },
+            {
+              "id": "N2",
+              "need": "Reserve or pre-order before it sells out, without an account"
+            }
+          ],
+          "barriers": [
+            "Uncertain daily availability",
+            "Small text and slow pages on mobile"
+          ],
+          "cultural_context": "Local language first; prices with tax as customers expect in-store"
+        }
+      ]
+    },
+    "research_questions": [
+      "Do regulars pre-order or only check opening hours?",
+      "Which products sell out first each morning?"
+    ],
+    "why": {
+      "objectives": [
+        {
+          "id": "O1",
+          "objective": "More pre-orders for morning pickup",
+          "metric": "pre-orders per week",
+          "priority": 1
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Appetite and easy confidence",
+      "why_appropriate": "Morning decisions are quick; warmth must not slow the path to today's products and prices.",
+      "avoid": "Nostalgic artisan cliché that hides availability",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "P1",
+        "asset": "Daily product photos taken in the bakery",
+        "status": "TO_PRODUCE",
+        "supports": "N1"
+      },
+      {
+        "id": "P2",
+        "asset": "Price list from the till system",
+        "status": "AVAILABLE",
+        "supports": "N1"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Pre-order for pickup",
+        "type": "purchase"
+      },
+      "secondary": [
+        "Call the bakery"
+      ],
+      "offline_alternative": "Phone number in the header"
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "B1",
+          "trait": "Busy, generous counter",
+          "evidence": "Owner describes the morning queue and full trays"
+        },
+        {
+          "id": "B2",
+          "trait": "Plain-spoken",
+          "evidence": "Hand-written price boards in the shop"
+        }
+      ],
+      "architecture_idea": "The site works like the counter: today's trays first, prices in plain view, pre-order as the till.",
+      "must_avoid": [
+        "Centred hero over a dark photo",
+        "Countdown deals"
+      ]
+    }
+  },
+  "rule_ledger": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules honoured; R-13 and R-19 traced in decisions."
+    },
+    "entries": [
+      {
+        "rule_id": "R-01",
+        "status": "APPLIED",
+        "note": "Price incl. tax on every product tile and in the pre-order total."
+      },
+      {
+        "rule_id": "R-02",
+        "status": "APPLIED",
+        "note": "Pre-order entry visible in the first mobile viewport."
+      },
+      {
+        "rule_id": "R-06",
+        "status": "NOT_APPLICABLE",
+        "note": "Not a luxury brand; precise counter prices are expected."
+      },
+      {
+        "rule_id": "R-08",
+        "status": "APPLIED",
+        "note": "First viewport shows only today's trays and the pre-order button."
+      },
+      {
+        "rule_id": "R-09",
+        "status": "APPLIED",
+        "note": "Products grouped by morning, lunch and cakes with a filter."
+      },
+      {
+        "rule_id": "R-17",
+        "status": "APPLIED",
+        "note": "Name, phone and pickup time only; no account."
+      },
+      {
+        "rule_id": "R-25",
+        "status": "APPLIED",
+        "note": "Confirmation shows pickup time and a call option."
+      },
+      {
+        "rule_id": "R-27",
+        "status": "APPLIED",
+        "note": "Price, availability and add button share one tile."
+      },
+      {
+        "rule_id": "R-28",
+        "status": "APPLIED",
+        "note": "Order summary stays visible while browsing."
+      },
+      {
+        "rule_id": "R-34",
+        "status": "APPLIED",
+        "note": "Only real box sizes are offered."
+      },
+      {
+        "rule_id": "R-36",
+        "status": "APPLIED",
+        "note": "Five-person moderated test instead of A/B testing."
+      },
+      {
+        "rule_id": "R-40",
+        "status": "APPLIED",
+        "note": "Allergens and pickup FAQ near the order button."
+      }
+    ]
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled HOUSE_STYLE_BASELINE.json (26 FuresArt designs); live scan NOT_RUN for this fictional example",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism",
+      "warm-paper-ink-palette"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Product photos carry scale; headings stay at reading size.",
+      "numbered-section-labels": "No 01/II labels; sections are named Morning, Lunch, Cakes.",
+      "uppercase-tracked-labels": "Sentence-case labels in the body face.",
+      "eyebrow-labels": "No eyebrow lines; prices and names do the work.",
+      "two-sentence-aphorism": "Plain headlines such as \"Baked today\".",
+      "warm-paper-ink-palette": "White counter background; colour comes from the bread photos and one green action colour.",
+      "serif-display-sans-body": "One geometric sans family (Outfit) for display and UI, Noto Sans for long text."
+    },
+    "kept": {},
+    "prior_attempts": []
+  },
+  "challenges": [
+    {
+      "from": "conversion-strategist",
+      "to": "editorial-food",
+      "concern": "Story chapters push today's products and prices below several screens.",
+      "resolution": "ACCEPTED",
+      "outcome": "Editorial route rejected; provenance becomes one short product-page note."
+    },
+    {
+      "from": "accessibility-expert",
+      "to": "interaction-designer",
+      "concern": "A sticky order bar may hide focus on small phones.",
+      "resolution": "ACCEPTED",
+      "outcome": "Bar collapses to a button and scroll-padding protects focus (WCAG 2.4.11)."
+    },
+    {
+      "from": "quality-director",
+      "to": "team",
+      "concern": "Daily photos do not exist yet; stock bread would break the proof promise.",
+      "resolution": "OPEN",
+      "outcome": "Shot list handed to the owner; tiles show product names only until real photos exist."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "area": "composition",
+      "decision": "Catalogue-first grid of today's trays with large photo tiles.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "B1"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "area": "information-architecture",
+      "decision": "Navigation: Today, Pre-order, Allergens, Visit.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "area": "typography",
+      "decision": "Outfit for display and UI, Noto Sans for body at 18px.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "B2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-06"
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "area": "color",
+      "decision": "White surfaces, photo colour, one green action token at 4.5:1 or more.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-13"
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "area": "imagery",
+      "decision": "Top-down tray photos in shop light; mobile crop centred on the product.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-01"
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "area": "conversion",
+      "decision": "Add-to-order on every tile with a visible running total incl. tax.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-MKT-01"
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "area": "interaction",
+      "decision": "Native form fallback; filter chips are real buttons; reduced motion.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ENG-03"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Sold out today",
+      "type": "availability",
+      "source": "LIVE_DATA",
+      "evidence_ref": "P2"
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "live-availability",
+      "purpose": "Show what is still available today",
+      "honest_basis": "Till stock feed, labelled with the time"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "WEAK",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Photo-heavy grid has no image budget yet."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "D1"
+      ],
+      "notes": "Plan-level review of the chosen direction."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "RP1",
+      "criterion": "accessibility-mobile-performance",
+      "severity": "P2",
+      "weakness": "Photo grid has no LCP budget.",
+      "proposal": "Serve 400px AVIF tiles, lazy-load below the first row, preload only the first.",
+      "status": "PROPOSED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "result": ""
+      }
+    }
+  ]
 }

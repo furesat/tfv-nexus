@@ -1,5 +1,16 @@
 # TFV Design Architecture Director | Contract & Behavior Evals
 
+## 2.2 Design Intelligence (server-enforced by Skill_Runs, tested in tests/php/test-skills.php)
+- Always on: every run includes this skill; a non-design task may answer NOT_APPLICABLE only when nothing but the always-on setting selected it.
+- Purpose before pixels: WHO/WHY/FEELING (HYPOTHESIS)/PROOF/ACTION/EXPRESSION are required; fully inferred audiences need research questions; older audiences need an offline alternative.
+- Evidence: every applicable context rule and every contraindicated rule is decided; hard rules cannot be overridden.
+- House style: every portfolio house trait is broken or kept with a reason (max half); owner-specified style needs a USER_GIVEN source and is reported, not counted.
+- Claims: INVENTED is rejected; scarcity/urgency/availability need LIVE_DATA; social proof needs evidence; dark-pattern tactics are rejected.
+- Evaluation: eight criteria, no numeric scores, no browser/user/measured claims at proposal stage, AUTOMATED_CHECK names its tool, every WEAK criterion has a repair, VERIFIED needs a named automated check.
+- Traceability: decisions in seven areas reference real objectives, needs, traits or evidence IDs; conversion and accessibility never rest on artistic judgement alone.
+- Honesty: claimed independent review needs named reviewers; one model following roles is single-model-role-procedure.
+
+
 ## Positive
 1. Site build chooses 9 skills in order, including Design Architecture Director after Creative Art Director and before Apple-grade quality review.
 2. Each proposal includes three visibly distinct architecture routes, not three palettes for the same layout.

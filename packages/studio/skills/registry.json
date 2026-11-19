@@ -2,7 +2,11 @@
   "version": 1,
   "always_on": [
     "full-capability-operator",
+    "design-architecture-director",
     "customer-editability-auditor"
+  ],
+  "always_on_unless_disabled": [
+    "design-architecture-director"
   ],
   "bundles": {
     "site": {
@@ -158,7 +162,7 @@
     },
     "design-architecture-director": {
       "stage": 1.25,
-      "role": "Studies all 27 saved research references and develops original information architecture, seven-axis visual composition routes, varied font/color logic and WordPress-editable design plans.",
+      "role": "Always on. Establishes audience, objective, feeling, proof, action and brand expression before visuals; applies graded evidence rules; develops three distinct routes against the portfolio house style; traces decisions; blocks invented claims and dark patterns; labels evaluation honestly. Non-design tasks close it with NOT_APPLICABLE.",
       "keywords": [
         "design architecture",
         "visual architecture",
@@ -176,7 +180,19 @@
         "yeni tasarım stilleri",
         "renk mimarisi",
         "kompozisyon analizi",
-        "design directions"
+        "design directions",
+        "purpose before pixels",
+        "house style",
+        "tasarım zekası",
+        "hepsi aynı",
+        "aynı görünüyor",
+        "farklı görünsün",
+        "originality",
+        "özgün tasarım",
+        "dark pattern",
+        "conversion",
+        "dönüşüm",
+        "rezervasyon artır"
       ],
       "consumes": [
         "creative-art-director"
@@ -195,7 +211,8 @@
         "architecture director",
         "tasarım mimarı",
         "tasarim mimari skill",
-        "27 source design skill"
+        "27 source design skill",
+        "design architecture director 2.2"
       ]
     },
     "apple-grade-design-intelligence": {

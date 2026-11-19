@@ -54,6 +54,7 @@ final class Skill_Runs {
 			'created'  => time(),
 			'task'     => self::cut( $task, 500 ),
 			'skills'   => wp_list_pluck( $selected, 'id' ),
+			'why'      => wp_list_pluck( $selected, 'why', 'id' ),
 			'handoffs' => array(),
 		);
 		$runs[ $id ] = $run;
@@ -328,6 +329,16 @@ final class Skill_Runs {
 			}
 		);
 
+		// Always-on use: a non-design task may close this skill with NOT_APPLICABLE,
+		// but only when nothing in the task selected it except the always-on setting.
+		if ( 'design-architecture-director' === $skill && isset( $data['status'] ) && 'NOT_APPLICABLE' === $data['status'] ) {
+			$why = isset( $run['why'][ $skill ] ) ? array_values( array_unique( (array) $run['why'][ $skill ] ) ) : array();
+			if ( array( 'always on' ) !== $why ) {
+				$errors[] = '$.status: NOT_APPLICABLE is only for a non-design task that selected this skill as always-on. This run selected it because: ' . ( $why ? implode( '; ', $why ) : 'unknown (run started before 2.2)' ) . '. Submit the full design handoff.';
+			}
+			return $errors;
+		}
+
 		// Source-complete architecture research never grants authority. Every stored
 		// reference must be considered exactly once before selecting a visual route.
 		if ( 'design-architecture-director' === $skill ) {
@@ -492,6 +503,7 @@ final class Skill_Runs {
 					}
 				}
 			}
+			self::design_intelligence( $data, $errors, $warnings, $facts );
 		}
 
 		// Visual QA is progressive: a strong one-prompt first pass must not
@@ -761,6 +773,202 @@ final class Skill_Runs {
 			}
 		}
 		return $skill;
+	}
+
+	/**
+	 * Design Intelligence 2.2 checks for the design-architecture-director handoff:
+	 * evidence rule ledger, portfolio house style, traced decisions, ethical claims,
+	 * honest evaluation labels, specialist challenges and the repair loop. The
+	 * rules and house-style baseline are synced from the canonical portable skill
+	 * (skills/design-architecture-director-v2). Structure and honesty only: none of
+	 * this proves beauty, visitor emotion or conversion.
+	 *
+	 * @param array $data     Handoff.
+	 * @param array $errors   Errors (by reference).
+	 * @param array $warnings Warnings (by reference).
+	 * @param array $facts    Facts (by reference).
+	 */
+	private static function design_intelligence( $data, &$errors, &$warnings, &$facts ) {
+		$folder = Skills::dir() . 'design-architecture-director/references/intelligence/';
+		$rules  = Json_Schema::load( $folder . 'RULES.json' );
+		$house  = Json_Schema::load( $folder . 'HOUSE_STYLE_BASELINE.json' );
+		$reg    = Json_Schema::load( $folder . 'SOURCE_REGISTER.json' );
+		$tags   = isset( $data['purpose']['context_tags'] ) ? (array) $data['purpose']['context_tags'] : array();
+
+		// Provenance: one model following roles is never an independent panel.
+		$prov = isset( $data['provenance'] ) ? $data['provenance'] : array();
+		if ( ( ! empty( $prov['independent_review'] ) || ( isset( $prov['mode'] ) && 'single-model-role-procedure' !== $prov['mode'] ) ) && empty( $prov['reviewers'] ) ) {
+			$errors[] = '$.provenance: independent or multi-party work needs named reviewers; one model following the specialist roles is single-model-role-procedure.';
+		}
+
+		// Purpose ids for traceability.
+		$ids          = array(
+			'OBJECTIVE'   => wp_list_pluck( isset( $data['purpose']['why']['objectives'] ) ? $data['purpose']['why']['objectives'] : array(), 'id' ),
+			'BRAND_TRAIT' => wp_list_pluck( isset( $data['purpose']['expression']['brand_traits'] ) ? $data['purpose']['expression']['brand_traits'] : array(), 'id' ),
+			'USER_NEED'   => array(),
+		);
+		$all_inferred = true;
+		foreach ( isset( $data['purpose']['who']['segments'] ) ? $data['purpose']['who']['segments'] : array() as $segment ) {
+			$ids['USER_NEED'] = array_merge( $ids['USER_NEED'], wp_list_pluck( $segment['needs'], 'id' ) );
+			if ( 'INFERRED' !== $segment['basis'] ) {
+				$all_inferred = false;
+			}
+		}
+		if ( $all_inferred && empty( $data['purpose']['research_questions'] ) ) {
+			$errors[] = '$.purpose.research_questions: every audience segment is INFERRED; list the questions that would test the assumptions.';
+		}
+		if ( in_array( 'older-adults', $tags, true ) && empty( $data['purpose']['action']['offline_alternative'] ) ) {
+			$errors[] = '$.purpose.action.offline_alternative: older-adult audiences need a phone, visit or callback alternative.';
+		}
+		$proof_ids = wp_list_pluck( isset( $data['purpose']['proof'] ) ? $data['purpose']['proof'] : array(), 'id' );
+
+		// Evidence rule ledger: every applicable context rule gets a decision.
+		$ledger = array();
+		foreach ( isset( $data['rule_ledger']['entries'] ) ? $data['rule_ledger']['entries'] : array() as $entry ) {
+			$ledger[ $entry['rule_id'] ] = $entry;
+		}
+		$rule_ids = array();
+		foreach ( isset( $rules['rules'] ) ? $rules['rules'] : array() as $rule ) {
+			$rule_ids[] = $rule['id'];
+			$universal  = in_array( '*', $rule['contexts'], true );
+			if ( ! $universal && ! array_intersect( $rule['contexts'], $tags ) ) {
+				continue;
+			}
+			$contra = array_values( array_intersect( $rule['contraindications'], $tags ) );
+			$entry  = isset( $ledger[ $rule['id'] ] ) ? $ledger[ $rule['id'] ] : null;
+			if ( ! $entry && ( ! $universal || $contra ) ) {
+				$errors[] = '$.rule_ledger.entries: missing ' . $rule['id'] . ( $contra ? ' (contraindicated for ' . implode( ', ', $contra ) . '; decide it explicitly)' : '' ) . ': ' . $rule['rule'];
+				continue;
+			}
+			if ( ! $entry ) {
+				continue;
+			}
+			if ( $rule['hard'] && 'OVERRIDDEN' === $entry['status'] ) {
+				$errors[] = '$.rule_ledger: ' . $rule['id'] . ' is a hard rule and cannot be overridden.';
+			}
+			if ( ( 'OVERRIDDEN' === $entry['status'] || ( $contra && 'APPLIED' === $entry['status'] ) ) && empty( $entry['override_reason'] ) ) {
+				$errors[] = '$.rule_ledger: ' . $rule['id'] . ' needs override_reason.';
+			}
+			if ( $contra && 'ADAPTED' === $entry['status'] && strlen( $entry['note'] ) < 20 ) {
+				$errors[] = '$.rule_ledger: ' . $rule['id'] . ' is contraindicated here; ADAPTED needs a note saying how (20+ characters).';
+			}
+		}
+
+		// Portfolio house style: break it, or say why the brand keeps it.
+		$memory = isset( $data['design_memory'] ) ? $data['design_memory'] : array();
+		if ( 'NOT_RUN' === $memory['status'] ) {
+			$warnings[] = 'design_memory NOT_RUN: repetition of the portfolio house style is unchecked.';
+		} else {
+			$baseline = isset( $house['house_traits'] ) ? (array) $house['house_traits'] : array();
+			$traits   = $memory['house_traits'] ? (array) $memory['house_traits'] : $baseline;
+			if ( 'BASELINE_ONLY' === $memory['status'] && array_diff( $baseline, $traits ) ) {
+				$errors[] = '$.design_memory.house_traits: BASELINE_ONLY must list every baseline house trait: ' . implode( ', ', $baseline ) . '.';
+			}
+			$owner = array();
+			if ( ! empty( $memory['owner_directed']['traits'] ) ) {
+				$owner      = array_values( array_intersect( (array) $memory['owner_directed']['traits'], $traits ) );
+				$warnings[] = 'Owner-directed house traits (recorded, not counted as repetition): ' . implode( ', ', $owner ) . '.';
+			}
+			$free = array_values( array_diff( $traits, $owner ) );
+			$kept = 0;
+			foreach ( $free as $trait ) {
+				$broken = ! empty( $memory['breaks'][ $trait ] );
+				$keep   = ! empty( $memory['kept'][ $trait ] );
+				if ( ! $broken && ! $keep ) {
+					$errors[] = '$.design_memory: say how the chosen direction breaks house trait ' . $trait . ', or why this brand keeps it.';
+				}
+				$kept += ( $keep && ! $broken ) ? 1 : 0;
+			}
+			if ( $free && $kept > intdiv( count( $free ), 2 ) ) {
+				$errors[] = '$.design_memory: the chosen direction keeps most of the portfolio house style (' . $kept . ' of ' . count( $free ) . ' traits); break at least half.';
+			}
+			$facts['house_traits_kept'] = $kept . '/' . count( $free );
+		}
+
+		// Specialist challenges.
+		$challenges = isset( $data['challenges'] ) ? $data['challenges'] : array();
+		$from       = array_unique( wp_list_pluck( $challenges, 'from' ) );
+		if ( count( $from ) < 3 || ! in_array( 'quality-director', $from, true ) ) {
+			$errors[] = '$.challenges: at least three specialists must challenge, including the quality-director\'s strongest plausible failure.';
+		}
+
+		// Decisions trace to an objective, need, trait, evidence or written artistic judgement.
+		$evidence_ids = array_merge( wp_list_pluck( isset( $reg['records'] ) ? $reg['records'] : array(), 'id' ), $rule_ids, $proof_ids );
+		$areas        = array();
+		foreach ( isset( $data['decisions'] ) ? $data['decisions'] : array() as $i => $decision ) {
+			$areas[]  = $decision['area'];
+			$only_art = true;
+			foreach ( $decision['basis'] as $basis ) {
+				$type = $basis['type'];
+				$ref  = isset( $basis['ref'] ) ? $basis['ref'] : '';
+				if ( 'ARTISTIC_JUDGMENT' === $type ) {
+					if ( empty( $basis['rationale'] ) ) {
+						$errors[] = '$.decisions[' . $i . ']: artistic judgement needs a written rationale.';
+					}
+					continue;
+				}
+				$only_art = false;
+				$known    = 'EVIDENCE' === $type ? ( in_array( $ref, $evidence_ids, true ) || 0 === strpos( $ref, 'AGDI-SRC-' ) ) : in_array( $ref, $ids[ $type ], true );
+				if ( ! $known ) {
+					$errors[] = '$.decisions[' . $i . ']: unknown ' . strtolower( $type ) . ' reference "' . $ref . '".';
+				}
+			}
+			if ( $only_art && in_array( $decision['area'], array( 'conversion', 'accessibility' ), true ) ) {
+				$errors[] = '$.decisions[' . $i . ']: ' . $decision['area'] . ' decisions cannot rest on artistic judgement alone.';
+			}
+		}
+		$missing_areas = array_diff( array( 'composition', 'information-architecture', 'typography', 'color', 'imagery', 'conversion', 'interaction' ), $areas );
+		if ( $missing_areas ) {
+			$errors[] = '$.decisions: trace a decision for ' . implode( ', ', $missing_areas ) . '.';
+		}
+
+		// Ethical persuasion: no invented proof, urgency only from live data, no dark patterns.
+		$banned = array( 'fake-countdown', 'fake-scarcity', 'fake-social-proof', 'fake-reviews', 'confirmshaming', 'sneak-into-basket', 'preselected-addons', 'hidden-costs', 'drip-pricing', 'forced-registration', 'hard-cancellation', 'forced-continuity', 'disguised-ads', 'trick-questions', 'nagging', 'bait-and-switch', 'fake-discount' );
+		foreach ( isset( $data['claims'] ) ? $data['claims'] : array() as $i => $claim ) {
+			if ( 'INVENTED' === $claim['source'] ) {
+				$errors[] = '$.claims[' . $i . ']: invented claims are never allowed.';
+			}
+			if ( in_array( $claim['type'], array( 'scarcity', 'urgency', 'availability' ), true ) && ! in_array( $claim['source'], array( 'LIVE_DATA', 'PLACEHOLDER' ), true ) ) {
+				$errors[] = '$.claims[' . $i . ']: scarcity, urgency and availability must come from LIVE_DATA.';
+			}
+			if ( 'PLACEHOLDER' === $claim['source'] && empty( $claim['visible_label'] ) ) {
+				$errors[] = '$.claims[' . $i . ']: a placeholder must be visibly labelled as a placeholder.';
+			}
+			if ( in_array( $claim['type'], array( 'social_proof', 'testimonial', 'rating', 'award', 'statistic', 'discount', 'credential', 'heritage' ), true ) && 'PLACEHOLDER' !== $claim['source'] && empty( $claim['evidence_ref'] ) ) {
+				$errors[] = '$.claims[' . $i . ']: ' . $claim['type'] . ' needs evidence_ref (source, verification method or prior price).';
+			}
+		}
+		foreach ( isset( $data['persuasion'] ) ? $data['persuasion'] : array() as $i => $tactic ) {
+			if ( in_array( strtolower( $tactic['tactic'] ), $banned, true ) ) {
+				$errors[] = '$.persuasion[' . $i . ']: ' . $tactic['tactic'] . ' is a dark pattern.';
+			}
+		}
+
+		// Honest evaluation and the repair loop.
+		$criteria = wp_list_pluck( isset( $data['evaluation'] ) ? $data['evaluation'] : array(), 'criterion' );
+		if ( count( $criteria ) !== count( array_unique( $criteria ) ) ) {
+			$errors[] = '$.evaluation: each of the eight criteria exactly once.';
+		}
+		$repaired = wp_list_pluck( isset( $data['repairs'] ) ? $data['repairs'] : array(), 'criterion' );
+		foreach ( isset( $data['evaluation'] ) ? $data['evaluation'] : array() as $i => $item ) {
+			if ( ( 'NOT_RUN' === $item['basis_type'] ) !== ( 'NOT_ASSESSED' === $item['judgment'] ) ) {
+				$errors[] = '$.evaluation[' . $i . ']: NOT_RUN pairs only with NOT_ASSESSED.';
+			}
+			if ( 'AUTOMATED_CHECK' === $item['basis_type'] && empty( $item['tool'] ) ) {
+				$errors[] = '$.evaluation[' . $i . ']: AUTOMATED_CHECK must name the tool that ran.';
+			}
+			if ( 'NOT_RUN' !== $item['basis_type'] && strlen( (string) $item['notes'] ) < 10 ) {
+				$errors[] = '$.evaluation[' . $i . ']: notes with concrete observations.';
+			}
+			if ( 'WEAK' === $item['judgment'] && ! in_array( $item['criterion'], $repaired, true ) ) {
+				$errors[] = '$.evaluation[' . $i . ']: WEAK ' . $item['criterion'] . ' needs a repair entry.';
+			}
+		}
+		foreach ( isset( $data['repairs'] ) ? $data['repairs'] : array() as $i => $repair ) {
+			if ( 'VERIFIED' === $repair['status'] && ( empty( $repair['verification']['basis_type'] ) || 'AUTOMATED_CHECK' !== $repair['verification']['basis_type'] || empty( $repair['verification']['tool'] ) ) ) {
+				$errors[] = '$.repairs[' . $i . ']: VERIFIED at proposal stage needs an AUTOMATED_CHECK naming its tool; a heuristic re-review is REVIEWED.';
+			}
+		}
 	}
 
 	/**
