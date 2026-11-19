@@ -103,18 +103,52 @@ def review_direction(direction, justification=''):
     return {'direction': direction.get('id'), 'formula_similarity': sim, 'findings': findings}
 
 
+
+def leading_medium_family(direction):
+    """Coarse review hint from hero *medium*, not a semantic similarity score.
+
+    Same medium is not proof of a clone: photography can support genuinely
+    different tasks. It does mean a text-only 8/8 difference needs human review.
+    """
+    hero = direction.get('hero') or {}
+    medium = str(hero.get('medium', '')).casefold()
+    families = (
+        ('photography', r'foto|photo|photograph|image|bild|görsel|visual|gallery|album|panoram'),
+        ('transaction-data', r'price|preis|fiyat|rate|tutar|booking|buchung|reserv|availab|inventory|matrix|matris'),
+        ('typographic-editorial', r'typograph|typografi|type-led|text-led|letter|mektup|editorial'),
+        ('illustration', r'illustrat|draw|çizim|vector|svg'),
+        ('moving-image', r'video|film|motion|animation'),
+        ('audio', r'audio|sound|sonic|ses'),
+    )
+    for family, pattern in families:
+        if re.search(pattern, medium):
+            return family
+    return None
+
+
+
 def review_plan(plan):
     just = (plan.get('anti_generic') or {}).get('justifications', {})
     dirs = plan.get('directions', [])
     reports = [review_direction(d, just.get(d.get('id'), '')) for d in dirs]
     pairs = []
+    pairwise_reviews = []
     for i in range(len(dirs)):
         for j in range(i + 1, len(dirs)):
+            a, b = dirs[i], dirs[j]
+            if leading_medium_family(a) == leading_medium_family(b) == 'photography':
+                pairwise_reviews.append({
+                    'severity': 'REVIEW',
+                    'kind': 'shared-photo-led-mechanism',
+                    'detail': f"{a.get('id')}/{b.get('id')}: both use photography as the lead medium. "
+                              'Different axis wording alone does not establish different visitor decisions; '
+                              'compare the first decision, evidence, booking entry and emotional mechanism in wireframes.'
+                })
             jac = path_jaccard(dirs[i].get('reading_path', []), dirs[j].get('reading_path', []))
             if jac > 0.6:
                 pairs.append({'severity': 'FAIL', 'kind': 'direction-clone', 'detail': f"{dirs[i].get('id')}/{dirs[j].get('id')} share {jac} of their reading-path sections"})
-    return {'directions': reports, 'pairwise': pairs,
-            'note': 'Text/structure triggers only. Visual similarity still needs real screenshots and judgement.'}
+    return {'directions': reports, 'pairwise': pairs, 'pairwise_reviews': pairwise_reviews,
+            'note': 'Text/structure triggers only; shared photo-led media requires semantic human review. Visual similarity still needs screenshots and judgement.'}
 
 
 class _Text(HTMLParser):
