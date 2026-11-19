@@ -1,0 +1,23 @@
+name: Temporary ChatGPT Skill ZIP Build
+on:
+  push:
+    branches:
+      - build/skill-chatgpt-2-2-test
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Skill and build installable ZIP
+        run: |
+          cd skills/design-architecture-director-v2
+          python3 scripts/check_package.py
+          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v2.2.0-chatgpt.zip
+          unzip -t ../../dist/design-architecture-director-studio-v2.2.0-chatgpt.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-architecture-director-studio-v2.2.0-chatgpt
+          path: dist/design-architecture-director-studio-v2.2.0-chatgpt.zip
