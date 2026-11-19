@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.3 (2026-11-19)
+- Hard block when a direction's coded first decision/proof/grouping/critical action path conflicts with its authored grayscale wireframe and task flow.
+- Independently compare authored preterminal task graphs across directions; clone despite different `behavior_contract` codes is a FAIL.
+- Enforce role, region and action/proof consistency when `scene_components` are supplied. Missing sources or unparsed text are explicitly NOT_VERIFIED.
+- Preserve false-positive guards for common booking destination or shared photography; minor inherited action-order omissions are REVIEW, not clone verdicts.
+- Regression suite incorporates the unchanged A/B inputs archived in `furesat/furesart`, 2026-11-19 Contract-Wireframe Consistency.
+- Align portable Skill metadata, README, manifests and ChatGPT package version; plugin ID `furesart-design-director-studio-223` is assigned by the release workflow.
+- Scope: PLAN text checks, not observed browser, authenticated reviews, real conversions, or WordPress/PHP runtime parity.
+
+
 ## 2.2.0 (2026-11-19)
 Minor release. New capabilities, backward compatible: 2.1 manifests (schema 2.1), routes, team roles and all retained research stay valid.
 
