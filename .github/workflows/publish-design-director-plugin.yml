@@ -87,6 +87,24 @@ jobs:
             assert 'skills/design-architecture-director-v2/scripts/test_intelligence.py' in z.namelist()
             assert 'PLAN stage needs critique' in z.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
             print('VALID_PLUGIN_PACKAGE', len(z.namelist()), 'files', output.stat().st_size, 'bytes')
+
+          # Different plugin identity avoids a retained deleted-name collision.
+          manifest['name'] = 'furesart-design-director-studio-221'
+          manifest['extensions']['com.openai']['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.1'
+          codex['name'] = manifest['name']
+          codex['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.1'
+          alternative = base / 'furesart-design-director-studio-v2.2.1.zip'
+          with zipfile.ZipFile(output) as original, zipfile.ZipFile(alternative, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as rebuilt:
+            for member in original.namelist():
+              if member not in ('plugin.json', '.codex-plugin/plugin.json'):
+                rebuilt.writestr(member, original.read(member))
+            rebuilt.writestr('plugin.json', json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+            rebuilt.writestr('.codex-plugin/plugin.json', json.dumps(codex, indent=2, ensure_ascii=False) + '\n')
+          with zipfile.ZipFile(alternative) as final:
+            assert final.testzip() is None
+            assert json.loads(final.read('plugin.json'))['name'] == 'furesart-design-director-studio-221'
+            assert len(final.namelist()) == len(entries) + 3
+            print('VALID_ALTERNATIVE_PACKAGE', len(final.namelist()), 'files', alternative.stat().st_size, 'bytes')
           PY
           cd dist
           sha256sum *.zip | tee SHA256SUMS
@@ -96,7 +114,7 @@ jobs:
         run: |
           TAG=design-director-studio-v2.2.1
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.1.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
+            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.1.zip dist/furesart-design-director-studio-v2.2.1.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
           else
-            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.1.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.1 (PR 106)'               --notes 'ChatGPT plugin 2.2.1 packages canonical Skill 2.2.0 at the PR 106 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
+            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.1.zip dist/furesart-design-director-studio-v2.2.1.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.1 (PR 106)'               --notes 'ChatGPT plugin 2.2.1 packages canonical Skill 2.2.0 at the PR 106 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
           fi
