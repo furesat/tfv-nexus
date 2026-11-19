@@ -207,6 +207,8 @@ $di_cases = array(
 	'must name the tool'                     => function ( &$x ) { $x['evaluation'][2]['basis_type'] = 'AUTOMATED_CHECK'; },
 	'research_questions'                     => function ( &$x ) { $x['purpose']['research_questions'] = array(); },
 	'quality-director'                       => function ( &$x ) { $x['challenges'][2]['from'] = 'brand-strategist'; },
+	'same sentence is repeated'              => function ( &$x ) { foreach ( $x['design_memory']['breaks'] as $k => $v ) { $x['design_memory']['breaks'][ $k ] = 'Avoid this repeated house-style trait with a compact atlas.'; } },
+	'heuristically from the plan'            => function ( &$x ) { foreach ( $x['evaluation'] as &$e ) { $e['judgment'] = 'NOT_ASSESSED'; $e['basis_type'] = 'NOT_RUN'; $e['notes'] = ''; } $x['repairs'] = array(); },
 );
 foreach ( $di_cases as $di_expect => $di_fn ) {
 	$di_res = $di_submit( $di_mut( $di_fn ) );

@@ -10,7 +10,7 @@ version: 2.2.0
 Always on. If the task makes no design decision, submit `{"skill":"tfv-design-architecture-director@2.2.0","status":"NOT_APPLICABLE","reason":"..."}`. The server refuses it when the task selected this skill. Otherwise, before any block, font or colour:
 1. Purpose: WHO, WHY (metric), FEELING (HYPOTHESIS), PROOF (asset status), ACTION, EXPRESSION (evidenced traits and an architecture idea).
 2. `get-skill part=rules`: set `context_tags` and decide every context or contraindicated rule in `rule_ledger`. Hard rules cannot be overridden.
-3. `get-skill part=house-style`: in `design_memory`, break each portfolio house trait or give the brand reason to keep it (at most half). Owner-specified style goes in `owner_directed` (`USER_GIVEN:`).
+3. `get-skill part=house-style`: in `design_memory`, write a concrete, different decision per house trait (or the brand reason to keep it, at most half), and list earlier attempts at this brief in `prior_attempts`. Owner-specified style goes in `owner_directed` (`USER_GIVEN:`).
 4. Three directions with critique, at least three challenges including the quality-director, and decisions traced to objective, need, trait or evidence.
 5. No INVENTED claims, urgency only from LIVE_DATA, no dark patterns.
 6. Eight criteria labelled AUTOMATED_CHECK (with tool), HEURISTIC_JUDGMENT or NOT_RUN; no scores; every WEAK criterion gets a repair.

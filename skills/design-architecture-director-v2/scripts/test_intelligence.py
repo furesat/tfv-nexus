@@ -526,5 +526,28 @@ class VersionMessages(unittest.TestCase):
         self.assertIn('Skill 2.2.0 still uses manifest schema 2.1', msg)
 
 
+class LumeFindings(unittest.TestCase):
+    """Regression for the owner's ChatGPT test (LUME): boilerplate breaks and skipped plan critique passed."""
+    def setUp(self):
+        self.p = json.loads(FIXTURE.read_text(encoding='utf-8'))
+
+    def test_boilerplate_breaks_rejected(self):
+        x = copy.deepcopy(self.p)
+        same = 'Avoid this repeated house-style trait by using a compact ingredient atlas and ordinary titles.'
+        x['design_memory']['breaks'] = {k: same for k in x['design_memory']['house_traits']}
+        x['design_memory']['kept'] = {}
+        self.assertIn('same sentence is repeated', errors_of(x))
+
+    def test_all_not_run_at_plan_rejected(self):
+        x = copy.deepcopy(self.p)
+        for e in x['evaluation']:
+            e.update({'judgment': 'NOT_ASSESSED', 'basis_type': 'NOT_RUN', 'notes': ''})
+        x['repairs'] = []
+        self.assertIn('judge business-alignment', errors_of(x))
+
+    def test_empty_prior_attempts_warns(self):
+        self.assertTrue(any('prior_attempts' in w for w in validate(self.p)[1]))
+
+
 if __name__ == '__main__':
     unittest.main()

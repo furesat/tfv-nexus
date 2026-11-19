@@ -883,6 +883,16 @@ final class Skill_Runs {
 				$errors[] = '$.design_memory: the chosen direction keeps most of the portfolio house style (' . $kept . ' of ' . count( $free ) . ' traits); break at least half.';
 			}
 			$facts['house_traits_kept'] = $kept . '/' . count( $free );
+			$texts                      = array();
+			foreach ( array_merge( (array) $memory['breaks'], (array) $memory['kept'] ) as $text ) {
+				$texts[] = strtolower( trim( (string) $text ) );
+			}
+			if ( count( $texts ) >= 3 && count( array_unique( $texts ) ) <= intdiv( count( $texts ), 2 ) ) {
+				$errors[] = '$.design_memory: the same sentence is repeated for several traits; write a concrete decision per trait.';
+			}
+			if ( empty( $memory['prior_attempts'] ) ) {
+				$warnings[] = 'design_memory.prior_attempts is empty: if this brief or brand was designed before, list each attempt and how this one differs.';
+			}
 		}
 
 		// Specialist challenges.
@@ -950,6 +960,15 @@ final class Skill_Runs {
 			$errors[] = '$.evaluation: each of the eight criteria exactly once.';
 		}
 		$repaired = wp_list_pluck( isset( $data['repairs'] ) ? $data['repairs'] : array(), 'criterion' );
+		$skipped  = array();
+		foreach ( isset( $data['evaluation'] ) ? $data['evaluation'] : array() as $item ) {
+			if ( in_array( $item['criterion'], array( 'business-alignment', 'distinctiveness', 'hierarchy-usability', 'evidence-honesty' ), true ) && 'NOT_RUN' === $item['basis_type'] ) {
+				$skipped[] = $item['criterion'];
+			}
+		}
+		if ( $skipped ) {
+			$errors[] = '$.evaluation: judge ' . implode( ', ', $skipped ) . ' heuristically from the plan (HEURISTIC_JUDGMENT); only rendered or tested criteria may stay NOT_RUN.';
+		}
 		foreach ( isset( $data['evaluation'] ) ? $data['evaluation'] : array() as $i => $item ) {
 			if ( ( 'NOT_RUN' === $item['basis_type'] ) !== ( 'NOT_ASSESSED' === $item['judgment'] ) ) {
 				$errors[] = '$.evaluation[' . $i . ']: NOT_RUN pairs only with NOT_ASSESSED.';

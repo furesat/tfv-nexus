@@ -333,6 +333,11 @@ def validate(plan, evidence_ids=None):
                     E.append('design_memory: the chosen direction keeps most of the house style; break at least half of the house traits')
                 if not text(dm.get('basis'), 10):
                     E.append('design_memory.basis: scan command, folder/baseline and date')
+                texts = [str(v).strip().casefold() for v in list(breaks.values()) + list(kept.values()) if isinstance(v, str) and v.strip()]
+                if len(texts) >= 3 and len(set(texts)) <= len(texts) // 2:
+                    E.append('design_memory: the same sentence is repeated for several traits; write a concrete decision per trait (what replaces the italic split headline, the cream palette, the eyebrow labels ...)')
+                if not dm.get('prior_attempts'):
+                    W.append('design_memory.prior_attempts is empty: if this brief (or brand) was designed before, list each attempt and how this one differs')
             for pa in dm.get('prior_attempts', []):
                 if not (text(pa.get('design')) and text(pa.get('how_this_differs'), 30)):
                     E.append('design_memory.prior_attempts: each earlier attempt at this brief needs design and how_this_differs (concept, structure, type, colour)')
@@ -403,6 +408,11 @@ def validate(plan, evidence_ids=None):
             E.append(f'evaluation {c}: AUTOMATED_CHECK must name the tool (tool field or script name in notes)')
         if not text(e.get('notes'), 10) and e['basis_type'] != 'NOT_RUN':
             E.append(f'evaluation {c}: notes with concrete observations')
+    if big and stage == 'PLAN':
+        plan_level = ('business-alignment', 'distinctiveness', 'hierarchy-usability', 'evidence-honesty')
+        skipped = [c for c in plan_level if ev.get(c, {}).get('basis_type') == 'NOT_RUN']
+        if skipped:
+            E.append('evaluation: at PLAN stage judge ' + ', '.join(skipped) + ' heuristically from the plan (HEURISTIC_JUDGMENT); only rendered or tested criteria may stay NOT_RUN')
     scores = _numeric_scores(plan.get('evaluation', [])) + _numeric_scores(plan.get('critique', {}))
     if scores:
         E.append('numeric scores are not allowed in evaluation/critique (no invented precision): ' + ', '.join(scores[:5]))
