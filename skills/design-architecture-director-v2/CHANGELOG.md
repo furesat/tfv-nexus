@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.4 (2026-11-19)
+- **Security/quality:** close Keyword Camouflage blocking-gate false negative found in archived Studio 2.2.3 A/B/C test. Earliest mandatory task event beats later optional concern/evidence keywords in action-flow parsing.
+- Infer first actionable wireframe control and primary proof by textual position, not hard-coded regex category ordering. Skip explicitly optional/secondary cue markers and inspect first chronological clauses.
+- Cross-check stated room-first/concern-first/dates-first thesis against the declared first decision and intended task/wireframe artifacts. Conflicting claims are blocking errors; unknown cues remain NOT_VERIFIED review.
+- Preserve 2.2.3 A/B regression and guard false positives (shared booking endpoint, concern-first routes with photographs, optional notes, multilingual action connectors). Add the original immutable C plan fixture plus ten regressions.
+- Bump canonical portable Skill and all package manifests to **2.2.4**; release ChatGPT plugin under new ID `furesart-design-director-studio-224` (never recycle -221/-222/-223).
+- Validation limitation unchanged: author-authored PLAN text is not actual user behavior, rendered browser, verified proof provenance, or WordPress/PHP validator parity.
+
 ## 2.2.3 (2026-11-19)
 - Hard block when a direction's coded first decision/proof/grouping/critical action path conflicts with its authored grayscale wireframe and task flow.
 - Independently compare authored preterminal task graphs across directions; clone despite different `behavior_contract` codes is a FAIL.
