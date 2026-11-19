@@ -24,8 +24,8 @@ jobs:
       - name: Build official skill ZIPs
         working-directory: skills/design-architecture-director-v2
         run: |
-          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-director-skill-chatgpt-v2.2.3.zip
-          python3 scripts/package_studio.py --target claude --output ../../dist/design-director-skill-claude-v2.2.3.zip
+          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-director-skill-chatgpt-v2.2.4.zip
+          python3 scripts/package_studio.py --target claude --output ../../dist/design-director-skill-claude-v2.2.4.zip
       - name: Build complete ChatGPT Plugin ZIP from canonical skill
         run: |
           python3 - <<'PY'
@@ -33,13 +33,13 @@ jobs:
           import zipfile
           from pathlib import Path
           base = Path('dist')
-          source = base / 'design-director-skill-chatgpt-v2.2.3.zip'
-          output = base / 'furesart-design-director-studio-223-v2.2.3.zip'
+          source = base / 'design-director-skill-chatgpt-v2.2.4.zip'
+          output = base / 'furesart-design-director-studio-224-v2.2.4.zip'
           manifest = {
             '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
-            'name': 'furesart-design-director-studio-223',
-            'version': '2.2.3',
-            'description': 'FuresArt 2.2.3 contract-wireframe consistency and task graph clone veto.',
+            'name': 'furesart-design-director-studio-224',
+            'version': '2.2.4',
+            'description': 'FuresArt 2.2.4 first-action precedence and keyword-camouflage clone veto.',
             'author': {'name': 'FuresArt'},
             'license': 'CC-BY-4.0',
             'keywords': ['web-design', 'art-direction', 'typography', 'accessibility', 'wordpress'],
@@ -47,14 +47,14 @@ jobs:
               'com.openai': {
                 'interface': {
                   'category': 'Creativity',
-                  'displayName': 'FuresArt Design Director Studio 2.2.3',
+                  'displayName': 'FuresArt Design Director Studio 2.2.4',
                   'developerName': 'FuresArt',
                   'shortDescription': 'Evidence-led design and anti-clone reviews',
-                  'longDescription': 'Complete FuresArt Design Director Studio 2.2.3 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.3 includes fixes merged through PR 108. No MCP service or automatic deployment is bundled.',
+                  'longDescription': 'Complete FuresArt Design Director Studio 2.2.4 library with original references, scripts, tests, chronological action parsing and adversarial keyword-camouflage detection. Plugin packaging version 2.2.4 includes fixes merged through PR 110. No MCP service or automatic deployment is bundled.',
                   'defaultPrompt': [
-                    'Use Design Director Studio 2.2.3 for three different directions and an original website.',
-                    'Audit this design with Studio 2.2.3 and explain the repeated house traits.',
-                    'Run Design Director 2.2.3 PLAN validation without building a site.'
+                    'Use Design Director Studio 2.2.4 for three different directions and an original website.',
+                    'Audit this design with Studio 2.2.4 and explain the repeated house traits.',
+                    'Run Design Director 2.2.4 PLAN validation without building a site.'
                   ]
                 }
               }
@@ -64,8 +64,8 @@ jobs:
           codex['interface'] = manifest['extensions']['com.openai']['interface']
           codex['skills'] = './skills'
           readme = (
-            '# Design Director Studio 2.2.3 ChatGPT Plugin\n\n'
-            'Contains the canonical v2.2.3 Skill with Contract-Wireframe consistency checks. '
+            '# Design Director Studio 2.2.4 ChatGPT Plugin\n\n'
+            'Contains the canonical v2.2.4 Skill with keyword-camouflage and contract-wireframe consistency checks. '
             'Install the ZIP as a ChatGPT Plugin. '
             'It includes skills, references, scripts, examples and tests, '
             'but has no embedded MCP server or direct WordPress deployment.\n'
@@ -89,27 +89,31 @@ jobs:
             assert "SCHEMA = 'design-plan/2.3'" in z.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
             assert 'FAIL_SEMANTIC_CLONE' in z.read('skills/design-architecture-director-v2/scripts/anti_generic.py').decode()
             assert 'class SemanticCloneTrap' in z.read('skills/design-architecture-director-v2/scripts/test_intelligence.py').decode()
-            assert 'version: "2.2.3"' in z.read('skills/design-architecture-director-v2/SKILL.md').decode()
-            assert json.loads(z.read('plugin.json'))['name'] == 'furesart-design-director-studio-223'
-            assert json.loads(z.read('.codex-plugin/plugin.json'))['name'] == 'furesart-design-director-studio-223'
+            assert 'version: "2.2.4"' in z.read('skills/design-architecture-director-v2/SKILL.md').decode()
+            assert json.loads(z.read('plugin.json'))['name'] == 'furesart-design-director-studio-224'
+            assert json.loads(z.read('.codex-plugin/plugin.json'))['name'] == 'furesart-design-director-studio-224'
             assert 'behavior_consistency.review_plan(plan)' in z.read('skills/design-architecture-director-v2/scripts/anti_generic.py').decode()
             assert 'FAIL_SEMANTIC_TASK_GRAPH_CLONE' in z.read('skills/design-architecture-director-v2/scripts/behavior_consistency.py').decode()
+            assert 'CHRONOLOGICAL_CONNECTOR' in z.read('skills/design-architecture-director-v2/scripts/behavior_consistency.py').decode()
+            assert 'FAIL_THESIS_DECISION_CONTRADICTION' in z.read('skills/design-architecture-director-v2/scripts/behavior_consistency.py').decode()
+            assert any('examples/adversarial/keyword-camouflage-C.json' in x for x in z.namelist())
+            assert any('scripts/test_keyword_camouflage_224.py' in x for x in z.namelist())
             assert any('examples/adversarial/contract-wireframe-B.json' in x for x in z.namelist())
             print('VALID_PLUGIN_PACKAGE', len(z.namelist()), 'files', output.stat().st_size, 'bytes')
 
           PY
           cd dist
           sha256sum *.zip | tee SHA256SUMS
-      - name: Publish new 2.2.3 GitHub Release ZIPs
+      - name: Publish new 2.2.4 GitHub Release ZIPs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=design-director-studio-v2.2.3
+          TAG=design-director-studio-v2.2.4
           gh release create "$TAG" \
-            dist/furesart-design-director-studio-223-v2.2.3.zip \
-            dist/design-director-skill-chatgpt-v2.2.3.zip \
-            dist/design-director-skill-claude-v2.2.3.zip \
+            dist/furesart-design-director-studio-224-v2.2.4.zip \
+            dist/design-director-skill-chatgpt-v2.2.4.zip \
+            dist/design-director-skill-claude-v2.2.4.zip \
             dist/SHA256SUMS \
             --target "$GITHUB_SHA" \
-            --title "FuresArt Design Director Studio 2.2.3" \
-            --notes "Unique plugin identity -223; canonical Skill metadata 2.2.3; independent contract-wireframe and task-graph checks, archived A/B fixtures, no live WordPress or browser QA."
+            --title "FuresArt Design Director Studio 2.2.4" \
+            --notes "Unique plugin identity -223; canonical Skill metadata 2.2.4; positional first-action and thesis checks, archived A/B/C fixtures, no live WordPress or browser QA."
