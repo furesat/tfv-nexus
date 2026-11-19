@@ -103,7 +103,6 @@ def review_direction(direction, justification=''):
     return {'direction': direction.get('id'), 'formula_similarity': sim, 'findings': findings}
 
 
-
 def leading_medium_family(direction):
     """Coarse review hint from hero *medium*, not a semantic similarity score.
 
@@ -124,7 +123,6 @@ def leading_medium_family(direction):
         if re.search(pattern, medium):
             return family
     return None
-
 
 
 def review_plan(plan):
