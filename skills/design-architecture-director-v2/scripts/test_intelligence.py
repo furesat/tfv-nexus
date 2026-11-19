@@ -267,10 +267,168 @@ class PlanValidator(unittest.TestCase):
         self.assertIn('status must be one of', errors_of(plan))  # PENDING ledger forces explicit decisions
 
 
+
+class SemanticCloneTrap(unittest.TestCase):
+    """Native A/B reproducer: D1/D2 have different labels, axes and path tokens."""
+    def setUp(self):
+        self.base = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        self.base['schema'] = 'design-plan/2.3'
+        # Make literal paths disjoint too: the trap must survive a zero-token-overlap baseline.
+        d2_path = self.base['directions'][1]['reading_path']
+        self.base['directions'][1]['reading_path'] = [
+            'documented-costs' if token == 'prices-and-terms' else token for token in d2_path
+        ]
+        values = [
+            ('choose_item', 'item_visual_and_specs', 'item',
+             ['inspect_item', 'select_item', 'enter_dates', 'review_total', 'submit_booking'],
+             'desire_to_reassurance'),
+            ('explore_story', 'attributed_experiences', 'story',
+             ['explore_work', 'inspect_evidence', 'enter_dates', 'submit_booking'],
+             'curiosity_to_discovery'),
+            ('enter_constraints', 'live_offers', 'offer',
+             ['enter_dates', 'review_offers', 'review_total', 'submit_booking'],
+             'constraints_to_control'),
+        ]
+        for d, (first, proof, group, path, feeling) in zip(self.base['directions'], values):
+            scenes = d['reading_path']
+            d['behavior_contract'] = {
+                'first_decision': first, 'proof_mechanism': proof,
+                'grouping_key': group, 'action_path': path,
+                'emotional_transition': feeling,
+                'scene_refs': {'first_decision': scenes[0],
+                               'proof': scenes[1], 'action_entry': scenes[-1]},
+            }
+
+    def test_a_distinct_behavior_contracts_are_valid(self):
+        errors, warnings = validate(self.base)
+        self.assertEqual([], errors)
+        self.assertFalse(any('FAIL_SEMANTIC_CLONE' in w for w in warnings))
+
+    def test_b_semantic_clone_fails_despite_eight_different_axes(self):
+        b = copy.deepcopy(self.base)
+        d1, d2 = b['directions'][:2]
+        self.assertEqual(0, anti_generic.path_jaccard(d1['reading_path'], d2['reading_path']))
+        self.assertTrue(all(d1['axes'][k] != d2['axes'][k] for k in d1['axes']))
+        self.assertNotEqual(d1['hero'], d2['hero'])
+        b['directions'][1]['behavior_contract'].update({
+            k: copy.deepcopy(d1['behavior_contract'][k]) for k in (
+                'first_decision', 'proof_mechanism', 'grouping_key',
+                'action_path', 'emotional_transition',
+            )
+        })
+        errors, _ = validate(b)
+        self.assertIn('FAIL_SEMANTIC_CLONE', ' | '.join(errors))
+        review = anti_generic.review_plan(b)
+        self.assertIn('FAIL_SEMANTIC_CLONE', [x['kind'] for x in review['pairwise']])
+
+    def test_new_schema_requires_contract(self):
+        a = copy.deepcopy(self.base)
+        del a['directions'][1]['behavior_contract']
+        self.assertIn('behavior_contract is required', errors_of(a))
+
+    def test_legacy_schema_issues_warning_and_strict_mode_blocks(self):
+        a = copy.deepcopy(self.base)
+        a['schema'] = 'design-plan/2.2'
+        del a['directions'][1]['behavior_contract']
+        errors, warnings = validate(a)
+        self.assertEqual([], errors)
+        self.assertTrue(any('NOT_VERIFIED' in w for w in warnings))
+        errors, _ = validate(a, require_behavior=True)
+        self.assertIn('behavior_contract is required', ' | '.join(errors))
+
+    def test_four_matching_behavior_codes_is_failure(self):
+        b = copy.deepcopy(self.base)
+        x, y = b['directions'][0]['behavior_contract'], b['directions'][1]['behavior_contract']
+        for key in ('first_decision', 'proof_mechanism', 'grouping_key', 'emotional_transition'):
+            y[key] = x[key]
+        self.assertIn('FAIL_SEMANTIC_CLONE', errors_of(b))
+
+    def test_three_matching_codes_is_review_not_failure(self):
+        b = copy.deepcopy(self.base)
+        x, y = b['directions'][0]['behavior_contract'], b['directions'][1]['behavior_contract']
+        for key in ('first_decision', 'grouping_key', 'emotional_transition'):
+            y[key] = x[key]
+        errors, warnings = validate(b)
+        self.assertEqual([], errors)
+        self.assertIn('REVIEW_BEHAVIOR_OVERLAP', ' | '.join(warnings))
+
+    def test_shared_terminal_booking_action_alone_not_clone(self):
+        r = anti_generic.review_plan(self.base)
+        self.assertFalse(any(x['kind'] == 'FAIL_SEMANTIC_CLONE' for x in r['pairwise']))
+        self.assertEqual('submit_booking', self.base['directions'][0]['behavior_contract']['action_path'][-1])
+        self.assertEqual('submit_booking', self.base['directions'][2]['behavior_contract']['action_path'][-1])
+
+    def test_intermediate_contact_is_a_meaningful_path_difference(self):
+        b = copy.deepcopy(self.base)
+        x, y = b['directions'][0]['behavior_contract'], b['directions'][1]['behavior_contract']
+        y['first_decision'] = x['first_decision']
+        y['proof_mechanism'] = x['proof_mechanism']
+        y['action_path'] = ['inspect_item', 'enter_dates', 'review_total', 'submit_booking']
+        x['action_path'] = ['inspect_item', 'start_contact', 'enter_dates', 'review_total', 'submit_booking']
+        errors, _ = validate(b)
+        self.assertEqual([], errors)
+        self.assertFalse(any(rep['kind'] == 'FAIL_SEMANTIC_CLONE' for rep in anti_generic.review_plan(b)['pairwise']))
+
+    def test_invalid_and_untraceable_contract_rejected(self):
+        a = copy.deepcopy(self.base)
+        a['directions'][0]['behavior_contract']['first_decision'] = 'story_is_very_different'
+        a['directions'][0]['behavior_contract']['scene_refs']['proof'] = 'made-up-section'
+        errors = errors_of(a)
+        self.assertIn('documented behavior code', errors)
+        self.assertIn('reading_path token', errors)
+
+    def test_native_plan_and_anti_generic_commands_detect_clone(self):
+        b = copy.deepcopy(self.base)
+        original = b['directions'][0]['behavior_contract']
+        for key in ('first_decision', 'proof_mechanism', 'grouping_key', 'action_path', 'emotional_transition'):
+            b['directions'][1]['behavior_contract'][key] = copy.deepcopy(original[key])
+        with tempfile.TemporaryDirectory() as root:
+            b_path = Path(root) / 'semantic-clone.json'
+            a_path = Path(root) / 'distinct.json'
+            b_path.write_text(json.dumps(b), encoding='utf-8')
+            a_path.write_text(json.dumps(self.base), encoding='utf-8')
+            for file, expected in ((a_path, 0), (b_path, 1)):
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / 'scripts/design_plan.py'), 'validate', '--input', str(file)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(expected, result.returncode, result.stdout + result.stderr)
+                if expected:
+                    self.assertIn('FAIL_SEMANTIC_CLONE', result.stdout)
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / 'scripts/anti_generic.py'), '--plan', str(file)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(expected, result.returncode, result.stdout + result.stderr)
+                if expected:
+                    self.assertIn('FAIL_SEMANTIC_CLONE', result.stdout)
+
+
 class Scanners(unittest.TestCase):
     def test_formula_similarity(self):
         self.assertGreaterEqual(anti_generic.formula_similarity(['hero', 'logos', 'features', 'zigzag', 'testimonials', 'pricing', 'faq', 'cta']), 0.9)
         self.assertEqual(0.0, anti_generic.formula_similarity(['panorama', 'rooms-by-view', 'lake-day', 'boathouse']))
+
+    def test_shared_photo_hero_triggers_semantic_review_not_clone_failure(self):
+        plan = {'directions': [
+            {'id': 'photo-room', 'hero': {'medium': 'Gerçek oda fotoğrafı', 'geometry': 'split'},
+             'reading_path': ['room-evidence', 'dates', 'booking']},
+            {'id': 'photo-album', 'hero': {'medium': 'Photographic coastal album', 'geometry': 'stacked'},
+             'reading_path': ['gallery-cover', 'captioned-rooms', 'rates']},
+            {'id': 'price-matrix', 'hero': {'medium': 'Vergiler dahil fiyat tablosu', 'geometry': 'matrix'},
+             'reading_path': ['total-price', 'filters', 'confirmed-booking']},
+        ]}
+        report = anti_generic.review_plan(plan)
+        self.assertEqual([], report['pairwise'])
+        self.assertEqual(1, len(report['pairwise_reviews']))
+        self.assertEqual('shared-photo-led-mechanism', report['pairwise_reviews'][0]['kind'])
+        self.assertIn('photo-room/photo-album', report['pairwise_reviews'][0]['detail'])
+
+    def test_original_fixture_surfaces_portfolio_semantic_review_as_warning(self):
+        plan = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        errors, warnings = validate(plan)
+        self.assertEqual([], errors)
+        self.assertTrue(any('shared-photo-led-mechanism' in warning for warning in warnings))
 
     def test_multilingual_cliches(self):
         self.assertTrue(anti_generic.cliches_in('Erleben Sie ein unvergessliches Wochenende'))

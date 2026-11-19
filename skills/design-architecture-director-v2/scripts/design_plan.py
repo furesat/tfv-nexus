@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Design plan (schema design-plan/2.2): purpose before pixels, traceable decisions, honest evaluation.
+"""Design plan (new schema design-plan/2.3, legacy 2.2 supported): purpose before pixels, traceable decisions, honest evaluation.
 
   python3 scripts/design_plan.py init --brief "..." --kind new-site --output PROJECT/design-plan.json
   python3 scripts/design_plan.py validate --input PROJECT/design-plan.json
@@ -21,7 +21,8 @@ import anti_generic  # noqa: E402
 import house_style  # noqa: E402
 import ethics_scan  # noqa: E402
 
-SCHEMA = 'design-plan/2.2'
+SCHEMA = 'design-plan/2.3'
+LEGACY_SCHEMA = 'design-plan/2.2'
 KINDS = {'new-site', 'redesign', 'repair', 'audit', 'typography', 'color', 'interaction'}
 STAGES = {'PLAN', 'PROTOTYPE', 'IMPLEMENTED', 'RELEASE_CANDIDATE'}
 MODES = {'single-model-role-procedure', 'multi-agent', 'human-team', 'mixed'}
@@ -66,14 +67,17 @@ def _numeric_scores(obj, path=''):
     return hits
 
 
-def validate(plan, evidence_ids=None):
+def validate(plan, evidence_ids=None, require_behavior=False):
     """Return (errors, warnings). Errors block a valid plan; warnings are review triggers."""
     E, W = [], []
     if not isinstance(plan, dict):
         return ['plan must be a JSON object'], []
     evidence_ids = evidence_ids if evidence_ids is not None else all_evidence_ids()
-    if plan.get('schema') != SCHEMA:
-        E.append(f'schema must be {SCHEMA}')
+    schema = plan.get('schema')
+    if schema not in (SCHEMA, LEGACY_SCHEMA):
+        E.append(f'schema must be {SCHEMA} (legacy {LEGACY_SCHEMA} still accepted)')
+    elif schema == LEGACY_SCHEMA and substantial(plan):
+        W.append(f'{LEGACY_SCHEMA} is a legacy lexical plan; behavior_contract is NOT_VERIFIED unless explicitly supplied. Use {SCHEMA} or --strict-behavior for new work.')
     stage = plan.get('stage')
     if stage not in STAGES:
         E.append('stage must be one of ' + ', '.join(sorted(STAGES)))
@@ -251,6 +255,17 @@ def validate(plan, evidence_ids=None):
             E.append(f'direction {did}: hero medium and geometry')
         if not d.get('risks'):
             E.append(f'direction {did}: risks')
+    required_behavior = require_behavior or (schema == SCHEMA and kind in ('new-site', 'redesign') and big)
+    if big and kind in ('new-site', 'redesign'):
+        for d in dirs:
+            contract = d.get('behavior_contract')
+            if contract is None:
+                if required_behavior:
+                    E.append(f"direction {d.get('id')}: behavior_contract is required by {schema or 'strict mode'}")
+                else:
+                    W.append(f"direction {d.get('id')}: behavior_contract missing; behavioral distinctness NOT_VERIFIED")
+            else:
+                E.extend(anti_generic.behavior_contract_errors(d))
     for i in range(len(dirs)):
         for j in range(i + 1, len(dirs)):
             a, b = dirs[i], dirs[j]
@@ -265,7 +280,9 @@ def validate(plan, evidence_ids=None):
         for f in rep['findings']:
             (E if f['severity'] == 'FAIL' else W).append(f'anti-generic {rep["direction"]}: {f["kind"]} {f["detail"]}')
     for f in ag['pairwise']:
-        E.append('anti-generic: ' + f['detail'])
+        E.append('anti-generic: ' + f.get('kind', 'direction-clone') + ' ' + f['detail'])
+    for f in ag.get('pairwise_reviews', []):
+        W.append('anti-generic review: ' + f['kind'] + ' ' + f['detail'])
 
     # Critique and selection.
     crit = plan.get('critique', {})
@@ -507,6 +524,7 @@ def main(argv=None):
     i.add_argument('--output', required=True)
     v = sp.add_parser('validate')
     v.add_argument('--input', required=True)
+    v.add_argument('--strict-behavior', action='store_true', help='require behavior_contract even for legacy design-plan/2.2 inputs')
     a = p.parse_args(argv)
     if a.cmd == 'init':
         out = Path(a.output)
@@ -523,7 +541,7 @@ def main(argv=None):
     except (OSError, json.JSONDecodeError) as ex:
         print(json.dumps({'status': 'ERROR', 'error': str(ex)}))
         return 2
-    errors, warnings = validate(plan)
+    errors, warnings = validate(plan, require_behavior=a.strict_behavior)
     print(json.dumps({'status': 'FAIL' if errors else 'VALID_PLAN', 'errors': errors, 'warnings': warnings,
                       'limits': 'Structure, traceability and honesty labels only. Not proof of beauty, research reading, emotion or conversion.'}, indent=2, ensure_ascii=False))
     return 1 if errors else 0

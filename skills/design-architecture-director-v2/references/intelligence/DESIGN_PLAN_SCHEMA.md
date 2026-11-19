@@ -1,4 +1,4 @@
-# design-plan.json field reference (schema design-plan/2.2)
+# design-plan.json field reference (new schema design-plan/2.3; legacy 2.2 readable)
 
 Create with `scripts/design_plan.py init`, check with `scripts/design_plan.py validate`. Complete example: [examples/design-plan-luxury-hotel.json](../../examples/design-plan-luxury-hotel.json). Do not copy its content; it is a fictional fixture.
 
@@ -31,5 +31,32 @@ Create with `scripts/design_plan.py init`, check with `scripts/design_plan.py va
 | optional `task.fact_labels`, `not_run[]`, `scenes[]`, `typography`, `color` | Fact provenance, open checks and build-handoff drafts (not validated at PLAN stage) |
 | `design_memory` | Required for substantial new sites and redesigns. At PLAN stage it is a declared intent checked against the scan; after the build `house_style.py check` verifies it on real HTML. Fields: `status` (SCANNED, BASELINE_ONLY, NOT_RUN), `basis`, `house_traits[]`, `breaks{trait: how}`, `kept{trait: brand reason}` (at most half), `prior_attempts[{design, how_this_differs}]`, optional `owner_directed{traits, source: "USER_GIVEN: ..."}` for style the owner explicitly specified (reported, not counted) |
 | `anti_generic.justifications` | `{direction_id: brand-specific reason}` when a formula element is deliberate |
+
+Direction wording and string-level axis differences are structural checks, not a semantic originality certificate. If two routes both lead with room/product photography, run a manual pairwise review of the **first visitor decision, proof mechanism, booking-entry timing, information grouping, and emotional mechanism**. `scripts/anti_generic.py --plan` raises `shared-photo-led-mechanism` as a non-blocking REVIEW. Include grayscale wireframes before asserting actual uniqueness.
+
+### Behavior contract gate (2.3)
+
+Every substantial new-site or redesign direction needs `behavior_contract` in `design-plan/2.3`. The fields `first_decision`, `proof_mechanism`, `grouping_key` and `emotional_transition` are closed category codes, not prose or renamed style labels. `action_path` is an ordered array of at least three known action codes; a shared terminal booking/checkout action alone is not clone evidence. `scene_refs` links `first_decision`, `proof` and `action_entry` to existing `reading_path` tokens. The authoritative vocabulary is in `scripts/anti_generic.py`.
+
+Example: a question-first hotel plan, with scene tokens adjusted to real direction scenes:
+
+```json
+{
+  "behavior_contract": {
+    "first_decision": "choose_concern",
+    "proof_mechanism": "attributed_experiences",
+    "grouping_key": "concern",
+    "action_path": ["select_concern", "inspect_evidence", "select_item", "review_total", "submit_booking"],
+    "emotional_transition": "uncertainty_to_confidence",
+    "scene_refs": {
+      "first_decision": "choose-question",
+      "proof": "inspect-source-record",
+      "action_entry": "room-rate-handoff"
+    }
+  }
+}
+```
+
+Matching the first decision + proof + pre-terminal action path, or four or more of five behavior dimensions, is `FAIL_SEMANTIC_CLONE`. Three matches is `REVIEW_BEHAVIOR_OVERLAP`. Category codes and scene references do not prove the freeform explanation or actual screen agrees: use grayscale wireframes and task review. Test old `design-plan/2.2` with `python3 scripts/design_plan.py validate --input FILE --strict-behavior`; normal legacy validation reports `NOT_VERIFIED` for missing contracts.
 
 Decision `area` values: composition, information-architecture, typography, color, imagery, conversion, interaction, accessibility, copy, motion, performance. Substantial work traces the first seven.
