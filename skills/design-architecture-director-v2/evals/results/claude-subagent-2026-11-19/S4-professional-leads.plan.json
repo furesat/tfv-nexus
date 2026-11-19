@@ -1,0 +1,406 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "Claude (claude-opus-5-5) as a subagent, following design-architecture-director-v2 SKILL.md",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19",
+    "note": "All fourteen specialist perspectives were written in sequence by one model. No separate agents, people or users contributed. Fictional client: no real brand assets, site or analytics were available."
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "target": "static (plan only; no build or deployment in this run)",
+    "languages": ["de", "tr", "en"],
+    "brief": "Fictional five-partner tax advisory firm in Munich specialising in cross-border taxation for German-Turkish entrepreneurs; wants more qualified consultation requests and fewer unqualified enquiries. Partners are certified tax advisers. German, Turkish and English.",
+    "fact_labels": {
+      "USER_GIVEN": ["five partners", "Munich", "cross-border taxation specialism", "German-Turkish entrepreneurs as audience", "partners are certified tax advisers (Steuerberater)", "site languages DE/TR/EN", "objective: more qualified consultation requests, fewer unqualified enquiries"],
+      "INFERRED": ["typical client situations (DE company + TR property/participation, relocation, inheritance across both states)", "unqualified enquiries are mostly simple employee/pension returns and out-of-scope requests", "low traffic volume typical of a boutique professional firm", "no existing brand system"],
+      "UNKNOWN": ["firm name and brand assets", "which partners advise in Turkish", "fee policy for first consultation", "current enquiry volume and share of unqualified enquiries", "specialist designations such as Fachberater für Internationales Steuerrecht", "existing website or CMS"]
+    }
+  },
+  "purpose": {
+    "context_tags": ["professional-services", "lead-generation", "multilingual", "people-photography", "pricing", "brand-new", "low-traffic"],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF",
+    "context_tags_notes": {
+      "professional-services": "USER_GIVEN: certified tax advisers.",
+      "lead-generation": "USER_GIVEN: objective is consultation requests.",
+      "multilingual": "USER_GIVEN: German, Turkish and English. Added manually; the router's keyword inference did not emit it.",
+      "people-photography": "Confirmed: trust in a five-partner firm depends on the advisers as people (R-33). Router inferred it; init did not.",
+      "pricing": "Confirmed with adaptation: there is no price list, but stating the fee basis (StBVV / agreed fee) and first-consultation terms is integrity proof and a qualifying signal. Router emitted it; init did not.",
+      "brand-new": "INFERRED: no existing brand assets supplied for the fictional firm.",
+      "low-traffic": "INFERRED: a five-partner Munich boutique is unlikely to have traffic for powered A/B tests; drives R-36."
+    },
+    "who": {
+      "segments": [
+        {
+          "id": "S1",
+          "description": "German-Turkish entrepreneurs resident in Germany (often second or third generation) who run a GmbH or sole proprietorship in Bavaria and also hold property, inheritance expectations, a company stake or family obligations in Türkiye.",
+          "basis": "USER_GIVEN",
+          "basis_note": "Audience given in the brief; the specific life situations are INFERRED and listed in research_questions.",
+          "needs": [
+            {"id": "N1", "need": "Recognise within seconds whether their exact two-country situation is something this firm handles."},
+            {"id": "N2", "need": "See that the advisers are genuinely certified and understand both tax systems, not just speak the language."},
+            {"id": "N3", "need": "Know what a first consultation costs, how long it takes and what to bring before committing."},
+            {"id": "N4", "need": "Choose the language of contact (German, Turkish or English) and be answered in it."}
+          ],
+          "barriers": ["Fear of a surprise invoice after a first conversation", "Previous experience of advisers who handled only the German side", "Worry that a Turkish-language offer signals lower professional standing", "Time pressure from running a business; little patience for long forms", "Discomfort sharing financial details before trust exists"],
+          "cultural_context": "Bicultural and often bilingual; may prefer German for formal tax matters and Turkish for family-related questions such as inheritance. Expect formal Sie / siz register. Avoid assumptions from national culture scores (EV-BRD-07 WEAK); treat preferences as research questions."
+        },
+        {
+          "id": "S2",
+          "description": "Entrepreneurs based in Türkiye expanding into or relocating to Germany (setting up a German subsidiary, moving residence, posting staff) who search in Turkish or English.",
+          "basis": "INFERRED",
+          "needs": [
+            {"id": "N5", "need": "Understand in Turkish or English which German tax obligations follow from their plan and in what order."},
+            {"id": "N6", "need": "Know whether the firm can coordinate with their adviser in Türkiye and what falls outside its remit (e.g. Turkish filings, immigration law)."}
+          ],
+          "barriers": ["Unfamiliar German professional terminology (Steuerberater vs. lawyer vs. accountant)", "Uncertainty about video-call versus in-person consultations from abroad", "Fear of being sold more than they need"],
+          "cultural_context": "Turkish-first readers; English as business lingua franca. Long German compound terms need a Turkish/English gloss. Time zone (TRT, UTC+3) matters for call windows."
+        },
+        {
+          "id": "S3",
+          "description": "Referrers and intermediaries: lawyers, notaries, banks and Turkish mali müşavir colleagues who send clients and need to check scope and contact route quickly.",
+          "basis": "INFERRED",
+          "needs": [
+            {"id": "N7", "need": "Verify credentials and scope in one place and hand over a client with a clear contact route."}
+          ],
+          "barriers": ["No time to read marketing copy", "Reputational risk of referring to an unqualified provider"],
+          "cultural_context": "Professional register in German, Turkish or English; expect verifiable register entries rather than adjectives."
+        },
+        {
+          "id": "S4",
+          "description": "Out-of-scope enquirers: employees with a simple annual return, people with only a Turkish pension question, or requests the firm does not handle. They are not a target, but they currently generate the unqualified enquiries.",
+          "basis": "INFERRED",
+          "needs": [
+            {"id": "N8", "need": "Learn quickly and respectfully that this firm is not the right fit, and where they can get help instead."}
+          ],
+          "barriers": ["Feeling dismissed or looked down on", "No obvious alternative, so they enquire anyway"],
+          "cultural_context": "Same languages as S1/S2; the redirect must be as dignified in Turkish as in German, never a confirmshaming exit."
+        }
+      ]
+    },
+    "research_questions": [
+      "RQ1: Which three to five cross-border situations account for most of the partners' current qualified mandates? (partner interview, mandate log)",
+      "RQ2: What do the last 50 unqualified enquiries have in common (situation, language, channel)? (enquiry inbox audit)",
+      "RQ3: Do S1 clients prefer German or Turkish for the first written contact, and does it differ by topic? (5-8 client interviews)",
+      "RQ4: Can visitors from S1 and S2 correctly self-assess scope with the situation finder? (moderated usability test, 5 participants per language, R-36)",
+      "RQ5: Which partners advise in Turkish, and which hold additional designations? (owner confirmation)"
+    ],
+    "why": {
+      "objectives": [
+        {"id": "O1", "objective": "Increase the number of qualified consultation requests (in scope, with country pair and entity type stated).", "metric": "Qualified requests per month, classified by the partners against a written scope definition; baseline taken over the 3 months before launch.", "priority": 1},
+        {"id": "O2", "objective": "Reduce unqualified enquiries and the partner time spent screening them.", "metric": "Out-of-scope enquiries per month and partner screening minutes per week (self-logged), against the same baseline.", "priority": 1},
+        {"id": "O3", "objective": "Make first consultations productive by receiving the right preparatory information.", "metric": "Share of booked first consultations where the client brought the listed documents (partner checklist after each call).", "priority": 2}
+      ]
+    },
+    "feeling": {
+      "target": "Oriented and taken seriously in both of my worlds: calm, exact competence that holds the German and Turkish side of my situation in one view.",
+      "why_appropriate": "Cross-border tax situations are anxious and complex; the S1 visitor fears an adviser who only understands one side and fears surprise costs. Orientation and visible exactness lower that anxiety more than reassurance adjectives would. Visceral layer: an ordered, unhurried first view; behavioural layer: the situation finder sorts them in under a minute; reflective layer: 'these people treat my bicultural life as normal and professional' (R-37).",
+      "avoid": "Bureaucratic coldness (Amt feeling); ethnic-marketing kitsch (tulips, crescent, Bosporus skyline, flag colours); salesy 'save tax' hype; any sense of being filtered out or judged.",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {"id": "P1", "asset": "Each partner's appointment as Steuerberater with the Steuerberaterkammer München, linked to the public register entry", "status": "TO_PRODUCE", "supports": "N2, S3 verification, competence (R-16)"},
+      {"id": "P2", "asset": "Consented, professionally shot portraits of all five partners in the real Munich office, plus one working-session photo", "status": "TO_PRODUCE", "supports": "N2, R-33; shot list in decisions D-IMG-1"},
+      {"id": "P3", "asset": "Statement of which languages each partner advises in", "status": "MISSING", "supports": "N4; must not be assumed from names"},
+      {"id": "P4", "asset": "Written fee basis: first-consultation fee and duration, and how later work is billed (StBVV or agreed fee)", "status": "MISSING", "supports": "N3, integrity (R-16, R-01); owner must supply exact figures"},
+      {"id": "P5", "asset": "Written scope definition: situations handled, situations not handled, and named alternatives for out-of-scope enquiries", "status": "TO_PRODUCE", "supports": "O1, O2, N1, N8"},
+      {"id": "P6", "asset": "Three to five anonymised, client-consented case patterns describing a cross-border situation and how it was structured (no amounts, no outcomes promised)", "status": "TO_PRODUCE", "supports": "N1, N2, competence by work rather than claims"},
+      {"id": "P7", "asset": "Plain-language guidance notes in DE/TR/EN (e.g. what the Germany-Türkiye double taxation agreement changes for property income), written and signed by a partner", "status": "TO_PRODUCE", "supports": "benevolence (R-16), S2 needs N5"},
+      {"id": "P8", "asset": "Office address, phone with language-specific call windows, professional liability insurance and Kammer details for the Impressum", "status": "TO_PRODUCE", "supports": "offline alternative, legal disclosure, N7"},
+      {"id": "P9", "asset": "Client testimonials or ratings", "status": "MISSING", "supports": "Not used. None supplied; professional-conduct rules on testimonials to be checked by the owner. Design does not depend on them."}
+    ],
+    "action": {
+      "primary": {"action": "Request a first consultation through a short scope check followed by a qualifying request form (country pair, entity type, topic, preferred language, preferred contact window).", "type": "lead"},
+      "secondary": [
+        "Read 'what to prepare' for the first consultation (printable)",
+        "Call the office in the stated language window",
+        "Out-of-scope route: a respectful explanation with named alternatives (e.g. Lohnsteuerhilfeverein for simple employee returns, the Turkish social security institution for pension-only questions)",
+        "Referrer route: direct e-mail and credentials summary for lawyers, banks and Turkish colleagues"
+      ],
+      "offline_alternative": "Phone line with stated German/Turkish/English call windows, callback request, and in-person appointments at the Munich office; postal address in the Impressum."
+    },
+    "expression": {
+      "brand_traits": [
+        {"id": "T1", "trait": "Bilateral precision: holds two tax systems in one exact view", "evidence": "USER_BRIEF: cross-border taxation for German-Turkish entrepreneurs is the firm's specialism."},
+        {"id": "T2", "trait": "Accountable, certified professionals with names and faces", "evidence": "USER_BRIEF: five partners, all certified tax advisers; partnership structure means named personal responsibility."},
+        {"id": "T3", "trait": "Trilingual by practice, not by translation", "evidence": "USER_BRIEF: German, Turkish and English; partner-level language coverage still to be confirmed (P3)."}
+      ],
+      "brand_traits_note": "Traits derived only from the brief (R-38). Personality vocabulary is a working language, not a measured brand personality (EV-BRD-01).",
+      "architecture_idea": "A bilateral ledger: every page is set on two facing columns, Germany and Türkiye, joined by a central spine, and each client situation is placed on the spine where the two systems meet; the scope check asks which side holds what, so qualifying the enquiry is the act of reading the page.",
+      "must_avoid": ["Flag colours or national symbols as decoration", "Bosporus/Munich skyline stock imagery", "Superlatives and outcome promises ('save tax', 'best adviser') which also conflict with factual professional advertising norms", "Three feature cards + testimonial carousel formula", "A long generic contact form", "Monospace numbered labels as decoration"]
+    }
+  },
+  "specialists": {
+    "lead": ["conversion-strategist", "creative-director"],
+    "active": [
+      {"id": "creative-director", "position": "Commit to one structural idea, the bilateral ledger, and let it carry composition, navigation and the intake. Reject decorative bicultural motifs; the two-system structure is the identity. Keep dissent from the Visual Artist and Quality Director visible.", "evidence_refs": ["USER_BRIEF:cross-border specialism", "EV-BEH-05", "ARTISTIC_JUDGMENT"]},
+      {"id": "brand-strategist", "position": "With no brand assets, the only defensible traits are those in the brief: bilateral expertise, certified accountability and trilingual practice. Do not invent heritage, founding stories or awards. The distinctive asset to build is the ledger spine plus the partners' real faces.", "evidence_refs": ["EV-BRD-01", "EV-BRD-03", "USER_BRIEF:five certified partners"]},
+      {"id": "behavioral-researcher", "position": "Trust for professional services rests on competence, integrity and benevolence (strong evidence). Reduce first-view load to one focal promise. Do not cite generic conversion percentages; low traffic means hypotheses are tested qualitatively. Choice-overload findings are mixed, so the situation finder structures choice rather than cutting it.", "evidence_refs": ["EV-MKT-11", "EV-BEH-01", "EV-MKT-02", "EV-BEH-10"]},
+      {"id": "ux-researcher", "position": "S2-S4 are inferred and S1 detail is inferred. Before build, audit the last 50 enquiries and interview 5-8 clients (RQ1-RQ3); after a prototype, run moderated scope-check tests in DE and TR (RQ4). Cultural preferences are questions, not rules.", "evidence_refs": ["EV-UX-03", "EV-BRD-07", "EV-BRD-06"]},
+      {"id": "conversion-strategist", "position": "The useful decision is self-qualification. Put an entry to the scope check in the first viewport, ask only qualifying fields with a reason for each, state first-consultation terms next to the request action, and give out-of-scope visitors a dignified alternative. Success is fewer but better enquiries, so measure qualification, not raw form submissions.", "evidence_refs": ["EV-MKT-15", "EV-UX-03", "EV-ETH-02", "EV-MKT-12", "EV-BEH-03"]},
+      {"id": "information-architect", "position": "Organise by situation, not by service catalogue: 'Company in Germany, property in Türkiye', 'Moving to Germany', 'Inheritance across both countries'. Navigation labels: Situations, Partners, First consultation, Fees, Contact; same order and meaning in all three languages, with language switch that keeps the current page.", "evidence_refs": ["EV-BEH-12", "EV-UX-08", "EV-UX-12"]},
+      {"id": "visual-artist", "position": "The ledger can become a dry spreadsheet. Give it architectural scale: a large, slow typographic opening where the two column heads face each other across a generous spine, and let asymmetry appear when a situation leans to one side. Push for at least one image moment that is not a headshot grid.", "evidence_refs": ["ARTISTIC_JUDGMENT", "EV-BEH-07", "EV-ART-02"]},
+      {"id": "image-art-director", "position": "No stock. Commission one partner session in the real office: individual portraits at eye level, natural window light, the same lens and distance for all five so no partner looks ranked; one working-session image of two partners over documents for the consultation section. Focal point centred on faces for mobile crops. Rights and consent recorded per image.", "evidence_refs": ["EV-MKT-06", "EV-ART-09", "EV-ART-01", "P2"]},
+      {"id": "typography-director", "position": "Twelve candidates across five construction classes (humanist-reading, oldstyle-book, slab-craft, industrial-technical, monospace-information). Recommended system: Literata for display and long reading (calm, exact, book-like authority congruent with T1/T2) with Source Sans 3 for UI, tables and form labels. Turkish (i/I dotless and dotted, g-breve, s-cedilla) and German (sharp s, capital sharp s) glyph coverage and licences are NOT_RUN until specimens are rendered.", "evidence_refs": ["EV-ART-04", "EV-ART-03", "EV-UX-07", "EV-UX-12"]},
+      {"id": "color-specialist", "position": "Colour from function, not national symbolism: warm paper ground, deep ink for text, one action blue, a rust annotation ink for the spine and situation markers. Never red-white for Türkiye or black-red-gold for Germany. Columns are distinguished by position and labels, not by colour alone. Contrast pairs computed with palette_engine.contrast (see decisions).", "evidence_refs": ["EV-ART-05", "EV-ART-07", "EV-UX-01"]},
+      {"id": "interaction-designer", "position": "Scope check as a progressive-disclosure form of three questions that works without JavaScript (plain radio groups and a submit), then the request form prefilled with the answers. Design empty, error, out-of-scope, success and 'save and finish later' states; success screen repeats what happens next and the fee terms.", "evidence_refs": ["EV-BEH-14", "EV-UX-03", "EV-ENG-02"]},
+      {"id": "accessibility-expert", "position": "WCAG 2.2 AA floor: the two-column ledger must reflow to a single column at 320 CSS px with the DE/TR order announced by headings, not visual position. Form fields with visible labels, error text tied to fields, 24px minimum targets (44px preferred), lang attributes on every language span, reduced motion respected.", "evidence_refs": ["EV-UX-01", "EV-UX-13", "EV-ENG-02"]},
+      {"id": "design-engineer", "position": "Static, semantic HTML per locale (/de/, /tr/, /en/) with hreflang, DTCG-shaped tokens, CSS grid for the ledger with a named spine track, and a form that posts without client-side scripts. Two font families, subset to latin-ext, under a defined budget; portraits as responsive AVIF/JPEG. Core Web Vitals measured or NOT_RUN.", "evidence_refs": ["EV-ENG-01", "EV-ENG-02", "EV-UX-11"]},
+      {"id": "quality-director", "position": "Strongest plausible failure: the plan rests on proof that does not exist yet (fees, language coverage, register links, portraits) and on inferred scope; launched with placeholders, the site would look exact but be unverifiable, and an over-strict scope check could cut qualified leads. Every proof gap is listed and the plan stays at PLAN stage.", "evidence_refs": ["EV-MKT-10", "EV-MKT-02", "P3", "P4"]}
+    ],
+    "challenges": [
+      {"from": "quality-director", "to": "conversion-strategist", "concern": "A scope check that rejects too eagerly will reduce unqualified enquiries by also losing qualified but unusual cases, and the metric O2 would look like success while O1 falls.", "resolution": "ACCEPTED", "outcome": "Scope check never blocks: every path ends in either the request form or a respectful alternative with a 'my case is different, ask anyway' link. O1 and O2 are reviewed together; a fall in O1 counts as failure even if O2 improves."},
+      {"from": "quality-director", "to": "team", "concern": "Fees, partner languages, register links and portraits are all MISSING or TO_PRODUCE; the design promise of exactness is unsupported until they exist.", "resolution": "OPEN", "outcome": "Content request to the owner (P1-P8). Plan stays at PLAN stage; build must not ship placeholders as facts."},
+      {"from": "visual-artist", "to": "information-architect", "concern": "A strict two-column ledger on every page risks monotony and a spreadsheet feel that contradicts the human, trust-led partner story.", "resolution": "PARTLY_ACCEPTED", "outcome": "Ledger stays the structural system, but the Partners section breaks the grid with full-bleed portraits across the spine, and the opening uses display scale. Situation pages keep the ledger for clarity."},
+      {"from": "accessibility-expert", "to": "visual-artist", "concern": "Meaning carried by left/right position (Germany left, Türkiye right) is lost on mobile reflow and to screen-reader users.", "resolution": "ACCEPTED", "outcome": "Every column has a real heading naming the country; mobile order is DE then TR with a sticky mini-label; no information relies on position or colour alone."},
+      {"from": "behavioral-researcher", "to": "conversion-strategist", "concern": "Proposal to show 'typical response within 24 hours' is a promise with no data behind it.", "resolution": "ACCEPTED", "outcome": "Replaced with the owner-confirmed response commitment once supplied (P8); until then no response-time claim is shown."},
+      {"from": "brand-strategist", "to": "color-specialist", "concern": "A rust annotation colour could read as a covert reference to the Turkish flag red.", "resolution": "PARTLY_ACCEPTED", "outcome": "Rust shifted toward brown (#7A3B1D) and used for both sides equally as the spine ink, never as a Türkiye-side fill. Local meaning to be checked in RQ3 interviews."},
+      {"from": "ux-researcher", "to": "creative-director", "concern": "The ledger metaphor assumes visitors think in 'which country holds what'; S2 visitors may think in goals (set up a company) rather than assets.", "resolution": "PARTLY_ACCEPTED", "outcome": "Situation finder phrases options as goals and situations, the ledger shows where each lands; RQ4 tests whether S2 users can self-assess."}
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules R-03, R-04, R-05, R-10, R-12, R-13, R-14, R-18, R-19, R-20, R-26, R-29, R-32, R-37, R-38, R-39 and R-41 are honoured: no invented proof or urgency, conventional task layer, descriptive labels, colour and type chosen from traits and contrast, WCAG 2.2 AA, reduced motion, budgets measured or NOT_RUN, feeling kept as hypothesis. Individual entries below record adaptations."
+    },
+    "rule_ledger": [
+      {"rule_id": "R-01", "status": "ADAPTED", "note": "No cart, but the first-consultation fee and billing basis are stated next to the request action and repeated on the success screen; no 'fees may apply'. Exact figures MISSING (P4)."},
+      {"rule_id": "R-02", "status": "APPLIED", "note": "Entry to the scope check ('Check whether we handle your situation') sits in the first viewport on mobile and desktop; phone link in the header. Browser check NOT_RUN."},
+      {"rule_id": "R-06", "status": "ADAPTED", "note": "No retail prices; fee figures shown as plain round amounts with VAT stated, never charm endings."},
+      {"rule_id": "R-08", "status": "APPLIED", "note": "First view holds one focal element: the facing column heads with the situation question on the spine."},
+      {"rule_id": "R-11", "status": "APPLIED", "note": "Partners, case patterns and signed guidance notes carry the promise; no stock imagery anywhere."},
+      {"rule_id": "R-15", "status": "APPLIED", "note": "Body measure 60-70 characters; labels sized for the longest locale (German compounds and Turkish suffixes), tested with real DE/TR strings in the build."},
+      {"rule_id": "R-16", "status": "APPLIED", "note": "Competence: register-linked credentials and case patterns (P1, P6). Integrity: fee basis, scope limits, what we do not do (P4, P5). Benevolence: signed guidance notes and the out-of-scope alternatives (P7)."},
+      {"rule_id": "R-17", "status": "APPLIED", "note": "Request form asks country pair, entity type, topic, preferred language and contact window, each with a one-line reason; name and e-mail or phone; no account, no document upload at first contact."},
+      {"rule_id": "R-22", "status": "APPLIED", "note": "No decisions derived from national culture scores; language and register preferences are research questions RQ3/RQ4."},
+      {"rule_id": "R-25", "status": "APPLIED", "note": "Out-of-scope, validation error, success and 'continue later' states designed as moments; success restates next step, timing commitment (once confirmed) and fees."},
+      {"rule_id": "R-27", "status": "APPLIED", "note": "Fee terms, consultation duration and the request button share one region on the First consultation section and the form."},
+      {"rule_id": "R-33", "status": "APPLIED", "note": "Consented portraits of the five real partners (P2); until produced, no faces are shown rather than stock."},
+      {"rule_id": "R-34", "status": "APPLIED", "note": "No packages or tiers are invented; a single first-consultation offer with its real terms."},
+      {"rule_id": "R-35", "status": "APPLIED", "note": "Low colourfulness and calm complexity for a general professional audience; expression comes from scale and structure."},
+      {"rule_id": "R-36", "status": "APPLIED", "note": "Low traffic assumed: no A/B claims; moderated usability tests and enquiry-log comparison instead (RQ4, experiments EXP-1)."},
+      {"rule_id": "R-40", "status": "APPLIED", "note": "Evaluation phase served by situation pages, case patterns, fees, scope limits, partner profiles and a short factual question list per situation."},
+      {"rule_id": "R-29", "status": "APPLIED", "note": "WCAG 2.2 AA for all directions. Not consumer e-commerce, so European Accessibility Act scope is unlikely; flagged for the owner to confirm, not legal advice."},
+      {"rule_id": "R-04", "status": "APPLIED", "note": "No testimonials, ratings or client counts are used (P9 MISSING). German professional advertising norms for tax advisers to be confirmed by the owner before any testimonial is added."}
+    ],
+    "research_reads": {
+      "opened": ["SKILL.md", "references/intelligence/DESIGN_PIPELINE.md", "references/studio/EXECUTION_CONTRACT.md", "references/studio/EVIDENCE_PROTOCOL.md", "references/intelligence/PURPOSE_BRIEF.md", "references/intelligence/DESIGN_PLAN_SCHEMA.md", "references/intelligence/SPECIALIST_ORCHESTRATION.md", "references/intelligence/ANTI_GENERIC.md", "references/intelligence/ETHICAL_PERSUASION.md", "references/intelligence/EVALUATION_RUBRIC.md", "references/studio/QUALITY_REPAIR_LOOP.md", "references/evidence-library/RULES.json", "references/evidence-library/SOURCE_REGISTER.json (selected records: claim strength and do_not_apply_when)"],
+      "not_opened": "Typography, palette, image art direction and emotion protocols were not read in full; font and palette decisions used scripts/font_catalog.py and scripts/palette_engine.py outputs instead."
+    }
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Bilateral Ledger",
+      "thesis": "The page is a two-column ledger of Germany and Türkiye joined by a central spine; situations sit on the spine and the scope check asks which side holds what, so qualifying is reading.",
+      "reading_path": ["ledger-opening-with-situation-question", "situation-finder", "situation-detail-on-spine", "scope-limits-and-alternatives", "partner-register", "first-consultation-terms", "request-form", "office-and-phone"],
+      "hero": {"medium": "typographic diagram (two facing column heads and a spine; no photo)", "geometry": "symmetric bilateral split with a central spine"},
+      "axes": {
+        "information_architecture": "situation-led (country pair x goal)",
+        "spatial_grammar": "bilateral two-column ledger with central spine",
+        "typography_voice": "book serif display and text with humanist sans UI (Literata + Source Sans 3)",
+        "color_strategy": "warm paper, deep ink, single action blue, brown-rust spine ink",
+        "media_grammar": "diagram first, partner portraits later as grid-breaking full-bleed",
+        "density_rhythm": "measured, alternating dense ledger rows with open spine pauses",
+        "interaction_model": "progressive scope check that prefills the request form",
+        "emotional_mechanism": "orientation through seeing both systems in one view"
+      },
+      "nav_labels": ["Situationen", "Partner", "Erstberatung", "Honorar", "Kontakt"],
+      "copy_samples": [
+        "Ihr Unternehmen in Deutschland, Ihre Immobilie in der Türkei: Wir beraten zu beiden Seiten.",
+        "Şirketiniz Almanya'da, mülkünüz Türkiye'de mi? İki tarafı birlikte değerlendiriyoruz.",
+        "Check in three questions whether we handle your situation. If not, we tell you who does."
+      ],
+      "strengths": ["Directly embodies the specialism (T1)", "Scope check is native to the structure, serving O1 and O2", "Non-photo hero works before portraits exist"],
+      "risks": ["Can feel like a spreadsheet", "Position-based meaning breaks on mobile unless headings carry it", "Ledger metaphor may not match goal-oriented S2 visitors"],
+      "structured_signature": {
+        "hero_geometry": "bilateral-spine",
+        "product_layout": "ledger-rows",
+        "section_flow": "situation-scope-people-terms-request",
+        "spatial_family": "ledger",
+        "font_display": "literata",
+        "font_body": "source sans 3",
+        "palette_logic": "paper-ink-functional"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Partner Table",
+      "thesis": "Trust is personal: the site opens at the partners' real table in Munich and each partner introduces the situations they handle, so visitors choose a person first and a topic second.",
+      "reading_path": ["five-partner-table-photograph", "partner-profiles-by-language", "how-a-first-meeting-runs", "case-patterns", "fee-basis", "request-with-chosen-partner", "office-visit"],
+      "hero": {"medium": "documentary photograph of the five partners at the office table", "geometry": "wide panoramic full-bleed with names set beneath"},
+      "axes": {
+        "information_architecture": "person-led (partner then topic)",
+        "spatial_grammar": "wide panoramic bands with portrait columns",
+        "typography_voice": "high-contrast reading serif with soft humanist sans (Newsreader + Commissioner)",
+        "color_strategy": "photo-derived warm neutrals sampled from the real office",
+        "media_grammar": "photography-led throughout",
+        "density_rhythm": "airy, one person per band",
+        "interaction_model": "choose a partner, then a contact form addressed to them",
+        "emotional_mechanism": "familiarity and personal recognition"
+      },
+      "nav_labels": ["Unsere Partner", "Ablauf", "Fallbeispiele", "Honorar", "Termin"],
+      "copy_samples": [
+        "Five certified tax advisers. Choose who you would like to speak to.",
+        "İlk görüşme nasıl geçer: süresi ve ücreti önceden belli. [süre ve ücret: P4 bekleniyor]"
+      ],
+      "strengths": ["Strongest people trust signal (R-33)", "Natural route for referrers who know a partner", "Warm against the Amt feeling"],
+      "risks": ["Depends entirely on portraits that do not yet exist (P2)", "Choosing a person first does not qualify the case, so O2 is weakly served", "May imply ranking among partners"],
+      "structured_signature": {
+        "hero_geometry": "panoramic-full-bleed",
+        "product_layout": "person-bands",
+        "section_flow": "people-process-cases-fees-request",
+        "spatial_family": "documentary",
+        "font_display": "newsreader",
+        "font_body": "commissioner",
+        "palette_logic": "photo-derived-warm"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Intake Conversation",
+      "thesis": "The homepage is the first five minutes of a consultation: a calm, single-column sequence of questions, each answer revealing the relevant facts, fees and next step, ending in a prepared request.",
+      "reading_path": ["single-question-opening", "answer-reveals-relevant-facts", "fit-or-redirect", "what-to-prepare-list", "prefilled-request", "partner-who-will-call"],
+      "hero": {"medium": "one large typed question with answer options (text-led, no image)", "geometry": "narrow single column, left-aligned"},
+      "axes": {
+        "information_architecture": "question-led decision tree",
+        "spatial_grammar": "single narrow column",
+        "typography_voice": "single family system (Noto Sans in all roles)",
+        "color_strategy": "near-monochrome with one green signal colour for the current step",
+        "media_grammar": "text only until the closing partner portrait",
+        "density_rhythm": "sparse, one decision per screen",
+        "interaction_model": "stepwise conversational form",
+        "emotional_mechanism": "relief of being sorted quickly"
+      },
+      "nav_labels": ["Fall prüfen", "Honorar", "Partner", "Kontakt"],
+      "copy_samples": [
+        "Wo ist Ihr Unternehmen ansässig, und wo liegt das Vermögen, um das es geht?",
+        "Where is your company registered, and where is the asset in question?"
+      ],
+      "strengths": ["Most direct service to O1/O2/O3", "Single family simplifies DE/TR glyph coverage", "Very light, fast build"],
+      "risks": ["Feels like a gate or a government form; may read as filtering people out", "Hides competence proof behind steps (weak evaluation phase, R-40)", "Referrers (S3) must click through questions to find credentials"],
+      "structured_signature": {
+        "hero_geometry": "single-question",
+        "product_layout": "stepwise-form",
+        "section_flow": "question-fit-prepare-request",
+        "spatial_family": "narrow-column",
+        "font_display": "noto sans",
+        "font_body": "noto sans",
+        "palette_logic": "monochrome-signal"
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Strong structural idea; symmetric split risks static stiffness unless asymmetry is introduced when a situation leans to one side.",
+      "visual_rhythm": "Alternating ledger rows and spine pauses give a measured beat; needs a grid-breaking moment (partners) to avoid monotony.",
+      "information_order": "Situation first, then scope limits, people, terms and request: matches the evaluation journey and the qualification goal.",
+      "imagery": "Works without photos at launch; portraits arrive later as full-bleed breaks. Risk: if portraits never arrive, the site lacks faces.",
+      "typography": "Literata gives calm book authority for long Turkish and German texts; Source Sans 3 keeps form labels compact. Glyph check NOT_RUN.",
+      "color": "Functional paper/ink palette avoids national symbolism; contrast pairs pass AA by calculation. Could feel austere.",
+      "interaction": "Scope check prefilled into the form is buildable without JS and directly reduces unqualified requests.",
+      "emotional_narrative": "From 'is this about my two-country life?' to 'they see both sides' to 'I know the cost and the next step': orientation carried through the task path."
+    },
+    "D2": {
+      "composition": "Panoramic photo opening is warm and human but generic in structure; quality depends entirely on an unshot photograph.",
+      "visual_rhythm": "One partner per band becomes repetitive across five partners on mobile.",
+      "information_order": "Person before situation delays the key question 'do you handle my case?', which weakens qualification.",
+      "imagery": "Strongest proof value if shot well; currently MISSING, so the direction cannot be evaluated honestly.",
+      "typography": "Newsreader brings editorial warmth; Commissioner softens UI. Pairing is pleasant but not specific to the bilateral trait.",
+      "color": "Photo-derived palette is honest once photos exist; undefined until then.",
+      "interaction": "Choosing a partner first may create uneven workload and an implied ranking; still a simple form.",
+      "emotional_narrative": "Familiarity and warmth, but the anxiety about scope and cost is resolved late."
+    },
+    "D3": {
+      "composition": "Clean and focused, but the single column has little architectural presence for a five-partner firm.",
+      "visual_rhythm": "One decision per screen is calm but slow for returning visitors and referrers.",
+      "information_order": "Qualification first is excellent for O2; competence and integrity proof come too late for the evaluation phase.",
+      "imagery": "Almost none; trust in people (R-33) is deferred to the final step.",
+      "typography": "Single-family Noto Sans is robust for Turkish and German glyphs but neutral to the point of anonymity.",
+      "color": "Near-monochrome with a green signal is accessible; the green could read as approval/rejection judgement.",
+      "interaction": "Stepwise form needs careful back/edit states; risk of fragile scripting if built as a wizard.",
+      "emotional_narrative": "Relief for qualified visitors, but out-of-scope visitors may feel filtered out by a gate."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "It is the only direction whose structure comes from the firm's specialism (T1): two tax systems held in one view.",
+      "Qualification is built into reading the page, serving O1 and O2 without turning the homepage into a gate.",
+      "It works honestly at launch with a typographic diagram while portraits (P2) are still being produced.",
+      "Competence, integrity and benevolence proof all have a place in the reading path (R-16, R-40)."
+    ],
+    "rejected": [
+      {"id": "D2", "reason": "It depends entirely on portraits that do not exist yet, and choosing a person before a situation does not qualify enquiries, so it weakly serves O2 and delays the scope question."},
+      {"id": "D3", "reason": "Qualification-first hides competence and fee proof behind steps, weakens the evaluation phase for S1 and referrers, and risks the gatekeeping feeling we must avoid."}
+    ],
+    "borrowed": [
+      {"from": "D3", "element": "Three-question scope check with a 'my case is different, ask anyway' exit and the printable 'what to prepare' list"},
+      {"from": "D2", "element": "Equal-format partner portraits from the real office, used as the grid-breaking Partners section, plus 'how a first meeting runs'"}
+    ]
+  },
+  "decisions": [
+    {"id": "D-COMP-1", "area": "composition", "decision": "CSS-grid ledger with columns [Deutschland] [spine] [Türkiye]; the opening shows the two column heads at display scale with the situation question set on the spine; situations lean visually toward the side holding most of the issue.", "basis": [{"type": "BRAND_TRAIT", "ref": "T1"}, {"type": "OBJECTIVE", "ref": "O1"}, {"type": "ARTISTIC_JUDGMENT", "rationale": "Asymmetric leaning inside a symmetric frame keeps the ledger architectural rather than tabular."}]},
+    {"id": "D-COMP-2", "area": "composition", "decision": "Partners section breaks the ledger: five equal portraits run full-bleed across the spine in one row on desktop and a two-column grid on mobile, same crop height for all.", "basis": [{"type": "BRAND_TRAIT", "ref": "T2"}, {"type": "USER_NEED", "ref": "N2"}, {"type": "EVIDENCE", "ref": "EV-MKT-06"}]},
+    {"id": "D-IA-1", "area": "information-architecture", "decision": "Primary navigation: Situations / Partners / First consultation / Fees / Contact (DE: Situationen / Partner / Erstberatung / Honorar / Kontakt; TR: Durumlar / Ortaklar / İlk görüşme / Ücret / İletişim). Locale paths /de/ /tr/ /en/ with a language switch that keeps the current page.", "basis": [{"type": "EVIDENCE", "ref": "EV-BEH-12"}, {"type": "USER_NEED", "ref": "N4"}, {"type": "BRAND_TRAIT", "ref": "T3"}]},
+    {"id": "D-IA-2", "area": "information-architecture", "decision": "Each situation page states: who it is for, what we handle on the German side, what we coordinate on the Turkish side, what we do not handle, typical documents, and the request entry.", "basis": [{"type": "USER_NEED", "ref": "N1"}, {"type": "USER_NEED", "ref": "N6"}, {"type": "EVIDENCE", "ref": "EV-MKT-11"}, {"type": "OBJECTIVE", "ref": "O2"}]},
+    {"id": "D-TYPE-1", "area": "typography", "decision": "Literata (display and long text, optical sizes) with Source Sans 3 (navigation, forms, tables). Body 18px, measure 60-70ch, labels sized for German compounds. Candidates considered: Literata, Newsreader, Spectral (oldstyle-book); Source Sans 3, Fira Sans, Noto Sans, Commissioner (humanist-reading); Zilla Slab, Bitter (slab-craft); IBM Plex Sans Condensed (industrial-technical); IBM Plex Mono, DM Mono (monospace-information). Role systems compared: Literata+Source Sans 3 (D1), Newsreader+Commissioner (D2), Noto Sans single family (D3). Turkish and German glyph specimens and licence checks NOT_RUN.", "basis": [{"type": "BRAND_TRAIT", "ref": "T1"}, {"type": "EVIDENCE", "ref": "EV-ART-04"}, {"type": "EVIDENCE", "ref": "EV-UX-07"}, {"type": "EVIDENCE", "ref": "EV-UX-12"}]},
+    {"id": "D-COLOR-1", "area": "color", "decision": "Tokens: bg #F6F4EF, surface #E9E5DC, text #1B2430, muted #4F5966, action #1F4E79 with on-action #FFFFFF, spine/annotation #7A3B1D, border #7D838B, focus #A34E00, error #9A2819. Computed contrast: text/bg 14.24, muted/bg 6.47, action text/bg 7.88, on-action 8.66, annotation/bg 7.73, border/bg 3.48 (non-text), focus/bg 5.24, error/bg 7.10. No national flag colours. Alternatives considered: photo-derived warm neutrals (D2), monochrome with green signal (D3).", "basis": [{"type": "EVIDENCE", "ref": "EV-UX-01"}, {"type": "EVIDENCE", "ref": "EV-ART-05"}, {"type": "BRAND_TRAIT", "ref": "T1"}, {"type": "ARTISTIC_JUDGMENT", "rationale": "Paper and ink evoke the written ledger and the professional document without borrowing national symbolism."}]},
+    {"id": "D-IMG-1", "area": "imagery", "decision": "Shot list: five individual portraits in the real Munich office, eye level, window light, same 85mm-equivalent framing and background depth; one working-session image of two partners with documents (hands and faces, no client data visible). Mobile focal point on eyes; written consent and usage rights per image. No stock, no skylines, no flags. Until produced, show names and credentials without faces.", "basis": [{"type": "EVIDENCE", "ref": "P2"}, {"type": "EVIDENCE", "ref": "EV-ART-09"}, {"type": "EVIDENCE", "ref": "EV-ART-01"}, {"type": "USER_NEED", "ref": "N2"}]},
+    {"id": "D-CONV-1", "area": "conversion", "decision": "First-viewport entry 'Check whether we handle your situation' opens a three-question scope check (where is the business, where is the asset or income, what is the goal). In-scope results prefill a short request form; out-of-scope results show a named alternative and a 'my case is different, ask anyway' link. Fee terms sit beside the submit button.", "basis": [{"type": "OBJECTIVE", "ref": "O1"}, {"type": "OBJECTIVE", "ref": "O2"}, {"type": "EVIDENCE", "ref": "EV-MKT-15"}, {"type": "EVIDENCE", "ref": "EV-BEH-03"}, {"type": "USER_NEED", "ref": "N8"}]},
+    {"id": "D-CONV-2", "area": "conversion", "decision": "Request form fields: country pair (prefilled), entity type, topic, preferred language, preferred contact window, name, e-mail or phone, optional short description; each field has a one-line reason. No account, no upload, no newsletter pre-tick.", "basis": [{"type": "EVIDENCE", "ref": "EV-UX-03"}, {"type": "EVIDENCE", "ref": "EV-ETH-02"}, {"type": "OBJECTIVE", "ref": "O3"}, {"type": "USER_NEED", "ref": "N3"}]},
+    {"id": "D-INT-1", "area": "interaction", "decision": "Scope check and form are plain HTML forms with server-side handling; JS only enhances (inline reveal). States: field error with text, out-of-scope alternative, success with next step and fee recap, network error with phone fallback, 'continue later' via e-mail link only if built; back navigation keeps answers.", "basis": [{"type": "EVIDENCE", "ref": "EV-BEH-14"}, {"type": "EVIDENCE", "ref": "EV-ENG-02"}, {"type": "USER_NEED", "ref": "N1"}]},
+    {"id": "D-A11Y-1", "area": "accessibility", "decision": "Ledger reflows to one column at 320 CSS px, DE before TR, each column with an h2/h3 naming the country; lang attributes on mixed-language spans; visible focus with #A34E00 ring; targets at least 44px; prefers-reduced-motion disables all transitions.", "basis": [{"type": "EVIDENCE", "ref": "EV-UX-01"}, {"type": "EVIDENCE", "ref": "EV-ENG-02"}, {"type": "USER_NEED", "ref": "N4"}]},
+    {"id": "D-COPY-1", "area": "copy", "decision": "Factual, verifiable statements only: qualifications with register links, scope and limits, fee basis. No superlatives, no outcome promises, no 'save tax' framing; Turkish written natively by a Turkish-speaking partner, not machine-translated.", "basis": [{"type": "BRAND_TRAIT", "ref": "T3"}, {"type": "EVIDENCE", "ref": "EV-MKT-10"}, {"type": "USER_NEED", "ref": "N2"}]},
+    {"id": "D-PERF-1", "area": "performance", "decision": "Budget: two font families, latin-ext subsets, at most four font files; portraits under 120 KB each in AVIF with JPEG fallback; LCP element is text in the ledger opening. Core Web Vitals NOT_RUN until built.", "basis": [{"type": "EVIDENCE", "ref": "EV-UX-11"}]},
+    {"id": "D-MOT-1", "area": "motion", "decision": "Only motion: scope-check answers expand in place (150 ms) and situation markers settle onto the spine once; none under reduced motion.", "basis": [{"type": "EVIDENCE", "ref": "EV-UX-01"}, {"type": "ARTISTIC_JUDGMENT", "rationale": "Motion confirms an answer was placed; it never competes with the request action."}]}
+  ],
+  "claims": [
+    {"id": "C1", "text": "All five partners are certified tax advisers (Steuerberater/Steuerberaterin).", "type": "credential", "source": "USER_GIVEN", "evidence_ref": "P1", "visible_label": "Register link to Steuerberaterkammer München next to each name (to be supplied)"},
+    {"id": "C2", "text": "Advice available in German, Turkish and English.", "type": "other", "source": "USER_GIVEN", "evidence_ref": "P3", "visible_label": "Per-partner language list; shown only once P3 is confirmed"},
+    {"id": "C3", "text": "First consultation fee and duration: [amount] for [minutes], plus VAT.", "type": "price", "source": "PLACEHOLDER", "evidence_ref": "P4", "visible_label": true},
+    {"id": "C4", "text": "Specialised in cross-border taxation between Germany and Türkiye.", "type": "other", "source": "USER_GIVEN", "evidence_ref": "USER_BRIEF:cross-border specialism", "visible_label": "Supported by situation pages and case patterns (P6)"}
+  ],
+  "persuasion": [
+    {"tactic": "credentials", "purpose": "Show competence verifiably to S1 and referrers", "honest_basis": "Public register entries of the Steuerberaterkammer München per partner (P1)"},
+    {"tactic": "clear-total-price", "purpose": "Remove fear of a surprise invoice", "honest_basis": "Owner-supplied first-consultation fee and billing basis (P4)"},
+    {"tactic": "risk-reduction", "purpose": "Let visitors check fit before contacting", "honest_basis": "Written scope definition and named alternatives (P5)"},
+    {"tactic": "reassurance-contact", "purpose": "Offer phone and in-person routes", "honest_basis": "Real office phone with stated language windows (P8)"},
+    {"tactic": "guided-choice", "purpose": "Route visitors to the right situation page or alternative", "honest_basis": "Scope check options derived from the partners' actual mandate types (RQ1)"}
+  ],
+  "artifacts": [],
+  "experiments": [
+    {"id": "EXP-1", "hypothesis": "The scope check reduces out-of-scope enquiries without reducing qualified requests.", "metric": "O1 qualified requests/month and O2 out-of-scope enquiries/month, partner-classified", "variants": ["3-month pre-launch baseline", "3 months after launch"], "sample_size": "All enquiries in both windows (expected low volume; not a powered experiment)", "duration_days": 180, "method": "Before/after comparison plus moderated usability tests (5 per language) of the scope check; no causal uplift claimed (R-18, R-36)", "result": "NOT_RUN"}
+  ],
+  "evaluation": [
+    {"criterion": "business-alignment", "judgment": "STRONG", "basis_type": "HEURISTIC_JUDGMENT", "evidence_refs": [], "notes": "Plan review: scope check entry in first viewport, qualification built into the reading path, out-of-scope route serves O2, fee terms beside the action. Not observed in a browser; no conversion data."},
+    {"criterion": "emotional-coherence", "judgment": "ADEQUATE", "basis_type": "HEURISTIC_JUDGMENT", "evidence_refs": [], "notes": "Orientation is carried from the ledger opening through the scope check to the success screen. Warmth depends on portraits that do not exist yet; austere risk remains. Visitor feeling untested."},
+    {"criterion": "distinctiveness", "judgment": "ADEQUATE", "basis_type": "AUTOMATED_CHECK", "evidence_refs": [], "notes": "design_plan.py validate: anti-generic formula and pairwise checks raised no findings and the D1 structured_signature did not near-clone PORTFOLIO_MEMORY. Text/structure check only; rendered sameness not compared."},
+    {"criterion": "visual-quality", "judgment": "NOT_ASSESSED", "basis_type": "NOT_RUN", "evidence_refs": [], "notes": "No storyboard, render or screenshot produced; cannot be judged at PLAN stage."},
+    {"criterion": "hierarchy-usability", "judgment": "WEAK", "basis_type": "HEURISTIC_JUDGMENT", "evidence_refs": [], "notes": "First pass: ledger meaning relied on left/right position and the situation list was phrased as asset locations only, which S2 visitors may not map to their goals. Repairs R1 and R2 address this; scope-check usability untested."},
+    {"criterion": "accessibility-mobile-performance", "judgment": "ADEQUATE", "basis_type": "AUTOMATED_CHECK", "evidence_refs": [], "notes": "Token contrast pairs computed with palette_engine.contrast all meet AA (text 14.24, muted 6.47, action 7.88, border 3.48 non-text). Reflow, keyboard, screen reader and Core Web Vitals NOT_RUN."},
+    {"criterion": "interaction-feasibility", "judgment": "STRONG", "basis_type": "HEURISTIC_JUDGMENT", "evidence_refs": [], "notes": "Plain HTML forms with progressive enhancement, static locale pages and CSS grid; no fragile widgets. Server-side form handling and spam protection still need a provider decision."},
+    {"criterion": "evidence-honesty", "judgment": "WEAK", "basis_type": "HEURISTIC_JUDGMENT", "evidence_refs": [], "notes": "Labels are honest, but core proof (P1 register links, P3 languages, P4 fees, P2 portraits) is MISSING or TO_PRODUCE, and a first draft carried an unsupported response-time promise. Repair R3 and the owner content request address this."}
+  ],
+  "repairs": [
+    {"id": "R1", "criterion": "hierarchy-usability", "severity": "P1", "weakness": "Ledger meaning carried by left/right position is lost on mobile reflow and for screen-reader users.", "proposal": "Real country headings on every column, DE-then-TR order on mobile with a sticky mini-label, no position-only meaning (D-A11Y-1).", "status": "REVIEWED", "verification": {"basis_type": "HEURISTIC_JUDGMENT", "result": "Plan re-reviewed: D-A11Y-1 and D-COMP-1 now specify headings and mobile order. Browser reflow and screen-reader test NOT_RUN."}},
+    {"id": "R2", "criterion": "hierarchy-usability", "severity": "P2", "weakness": "Situation finder options phrased only as asset locations; S2 visitors think in goals such as setting up a German company.", "proposal": "Phrase scope-check options as goals and situations ('I am moving my business to Germany'), with the ledger showing where each lands; test in RQ4.", "status": "REVIEWED", "verification": {"basis_type": "HEURISTIC_JUDGMENT", "result": "D-CONV-1 third question now asks for the goal. Usability with S2 participants NOT_RUN."}},
+    {"id": "R3", "criterion": "evidence-honesty", "severity": "P0", "weakness": "Draft copy promised 'response within 24 hours' with no data, and fee/language claims depend on missing proof.", "proposal": "Remove the response-time promise until owner-confirmed; mark fee claim C3 as visible placeholder; show languages only per partner once P3 exists; issue content request P1-P8.", "status": "APPLIED", "verification": {"basis_type": "AUTOMATED_CHECK", "result": "design_plan.py validate (ethics scan_plan) accepts claims: C3 is a labelled PLACEHOLDER, no INVENTED sources. Owner content still outstanding."}},
+    {"id": "R4", "criterion": "emotional-coherence", "severity": "P2", "weakness": "Paper-and-ink ledger may feel austere and bureaucratic, the feeling to avoid.", "proposal": "Partners section breaks the grid with full-bleed portraits; 'how a first meeting runs' borrowed from D2; warm surface tone instead of pure white.", "status": "REVIEWED", "verification": {"basis_type": "HEURISTIC_JUDGMENT", "result": "D-COMP-2 and surface token #E9E5DC added. Whether visitors feel warmth is untested."}}
+  ],
+  "anti_generic": {
+    "justifications": {},
+    "notes": "No formula elements kept deliberately. Fee information is a terms section, not a pricing-tier grid."
+  },
+  "delivery_state": {
+    "stage": "PLAN",
+    "not_run": ["Browser rendering, reflow and keyboard checks", "Screen-reader test", "Turkish/German glyph specimens and font licence checks", "Core Web Vitals", "Moderated usability tests (RQ4)", "Enquiry-log baseline (O1/O2)", "Visitor feeling", "Conversion effect", "Portfolio comparison with rendered screenshots", "Legal review of professional advertising rules and Impressum"],
+    "owner_content_request": ["P1 register links", "P2 portrait session", "P3 partner languages", "P4 fee terms", "P5 scope definition", "P6 consented case patterns", "P7 signed guidance notes", "P8 office, phone windows, insurance"],
+    "note": "A valid plan is not proof of beauty, emotion, legal compliance or uplift, and is not permission to build or deploy."
+  }
+}
