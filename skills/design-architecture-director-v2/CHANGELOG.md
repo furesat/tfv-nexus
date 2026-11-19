@@ -1,4 +1,13 @@
-## 2.3.1 | Emotion-First Art Direction + Iterative Visual QA
+## 2.3.2 | VIRE: Visual Intuition & Reflection Engine
+
+- Preserve full 2.3.2 execution and all 2.2.4 behavior/anti-clone checks.
+- Default-on, explicitly toggleable VIRE free first intuition before image, without premature ten-layer aesthetic paperwork.
+- Blind review request contains only the actual image; separate reviewer optional and provenance truthful.
+- Decisions limited to KEEP / REFINE / REIMAGINE, with evidence and protected concept; reimagine history and bounded loop.
+- Full art-direction and real code/visual screenshot QA remain mandatory AFTER accepted visual choice; learning record is not a style preset.
+- Full A/B visual evaluation remains NOT_RUN unless both real sites and screenshots exist.
+
+## 2.3.2 | Emotion-First Art Direction + Iterative Visual QA
 
 - Pre-render emotional/aesthetic justification for all ten UI design layers, including typography, microcopy, palette, boxes and interactions.
 - Research-review ledger for ten relevant Studio disciplines, with limits and explicit exclusion rationale.
@@ -8,19 +17,19 @@
 
 ## 2.3.0 (Visual-First Architecture)
 
-- Retain full Studio 2.3.1 behavior-contract, clone and keyword-camouflage checks.
+- Retain full Studio 2.3.2 behavior-contract, clone and keyword-camouflage checks.
 - Add mandatory real reference artboard gate between validated PLAN and BUILD.
 - Add SHA-bound image provenance, real browser screenshot diff, visual review and honest NOT_RUN controls.
 - Do not modify TFV Nexus WordPress Studio or its runtime.
 
 # Changelog
 
-## 2.3.1 (2026-11-19)
+## 2.3.2 (2026-11-19)
 - **Security/quality:** close Keyword Camouflage blocking-gate false negative found in archived Studio 2.2.3 A/B/C test. Earliest mandatory task event beats later optional concern/evidence keywords in action-flow parsing.
 - Infer first actionable wireframe control and primary proof by textual position, not hard-coded regex category ordering. Skip explicitly optional/secondary cue markers and inspect first chronological clauses.
 - Cross-check stated room-first/concern-first/dates-first thesis against the declared first decision and intended task/wireframe artifacts. Conflicting claims are blocking errors; unknown cues remain NOT_VERIFIED review.
 - Preserve 2.2.3 A/B regression and guard false positives (shared booking endpoint, concern-first routes with photographs, optional notes, multilingual action connectors). Add the original immutable C plan fixture plus ten regressions.
-- Bump canonical portable Skill and all package manifests to **2.3.1**; release ChatGPT plugin under new ID `furesart-design-director-studio-224` (never recycle -221/-222/-223).
+- Bump canonical portable Skill and all package manifests to **2.3.2**; release ChatGPT plugin under new ID `furesart-design-director-studio-224` (never recycle -221/-222/-223).
 - Validation limitation unchanged: author-authored PLAN text is not actual user behavior, rendered browser, verified proof provenance, or WordPress/PHP validator parity.
 
 ## 2.2.3 (2026-11-19)
