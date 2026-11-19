@@ -1,12 +1,12 @@
 ---
 name: design-architecture-director-v2
-description: Research-driven design director for websites, brand-led interfaces, redesigns, repairs and design audits. Establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before visuals; routes task-relevant specialist perspectives; applies a graded evidence library (behavioural science, conversion, UX/accessibility, art and brand research); compares three or more genuinely different directions; blocks generic AI-template layouts and dark patterns; traces decisions to evidence; and validates honestly, marking browser, user and conversion results NOT_RUN unless they really happened. Use for any substantial web or interface design task, art direction, typography/colour/image decisions or design critique.
+description: STAR, a research-driven creative design director for websites, brand-led interfaces, redesigns, repairs and design audits. Establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before visuals; routes task-relevant specialist perspectives; applies a graded evidence library (behavioural science, conversion, UX/accessibility, art and brand research); compares three or more genuinely different directions; blocks generic AI-template layouts and dark patterns; traces decisions to evidence; and validates honestly, marking browser, user and conversion results NOT_RUN unless they really happened. Use for any substantial web or interface design task, art direction, typography/colour/image decisions or design critique.
 license: CC-BY-4.0 (original Skill content; upstream notices preserved in references)
 metadata:
-  version: "2.3.4"
+  version: "1.0.0"
   lineage: "Studio 2.1.0, 2.0.0; Director 1.6.6; Cloud 1.3.5"
 ---
-# Design Architecture Director Studio · 2.3.4
+# STAR · 1.0.0
 
 Beauty and emotional resonance through accountable evidence, then pixels. One accountable Creative Director, fourteen specialist perspectives, evidence with stated limits, and honest validation. Deliver the actual requested design or audit, not only a report. Never default to a familiar landing-page formula.
 
