@@ -34,12 +34,12 @@ jobs:
           from pathlib import Path
           base = Path('dist')
           source = base / 'design-director-skill-chatgpt-v2.2.0.zip'
-          output = base / 'design-director-studio-plugin-v2.2.1.zip'
+          output = base / 'design-director-studio-plugin-v2.2.2.zip'
           manifest = {
             '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
             'name': 'design-architecture-director-studio',
-            'version': '2.2.1',
-            'description': 'Design Director Studio 2.2 with the latest PR 106 originality and PLAN-validation fixes.',
+            'version': '2.2.2',
+            'description': 'Design Director Studio 2.2 with the latest PR 107 originality and PLAN-validation fixes.',
             'author': {'name': 'FuresArt'},
             'license': 'CC-BY-4.0',
             'keywords': ['web-design', 'art-direction', 'typography', 'accessibility', 'wordpress'],
@@ -50,7 +50,7 @@ jobs:
                   'displayName': 'Design Director Studio 2.2',
                   'developerName': 'FuresArt',
                   'shortDescription': 'Evidence-led design and anti-clone reviews',
-                  'longDescription': 'Complete Design Architecture Director Studio 2.2 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.1 includes fixes merged through PR 106. No MCP service or automatic deployment is bundled.',
+                  'longDescription': 'Complete Design Architecture Director Studio 2.2 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.2 includes fixes merged through PR 107. No MCP service or automatic deployment is bundled.',
                   'defaultPrompt': [
                     'Use Design Director Studio 2.2 for three different directions and an original website.',
                     'Audit this design with Studio 2.2 and explain the repeated house traits.',
@@ -64,8 +64,8 @@ jobs:
           codex['interface'] = manifest['extensions']['com.openai']['interface']
           codex['skills'] = './skills'
           readme = (
-            '# Design Director Studio 2.2.1 ChatGPT Plugin\n\n'
-            'Contains the canonical v2.2.0 skill after PR #106 fixes. '
+            '# Design Director Studio 2.2.2 ChatGPT Plugin\n\n'
+            'Contains the canonical v2.2.0 skill after PR #107 fixes. '
             'Install the ZIP as a ChatGPT Plugin. '
             'It includes skills, references, scripts, examples and tests, '
             'but has no embedded MCP server or direct WordPress deployment.\n'
@@ -86,14 +86,17 @@ jobs:
             assert 'skills/design-architecture-director-v2/scripts/design_plan.py' in z.namelist()
             assert 'skills/design-architecture-director-v2/scripts/test_intelligence.py' in z.namelist()
             assert 'PLAN stage needs critique' in z.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
+            assert "SCHEMA = 'design-plan/2.3'" in z.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
+            assert 'FAIL_SEMANTIC_CLONE' in z.read('skills/design-architecture-director-v2/scripts/anti_generic.py').decode()
+            assert 'class SemanticCloneTrap' in z.read('skills/design-architecture-director-v2/scripts/test_intelligence.py').decode()
             print('VALID_PLUGIN_PACKAGE', len(z.namelist()), 'files', output.stat().st_size, 'bytes')
 
-          # Different plugin identity avoids a retained deleted-name collision.
+          # Preserve the alternative plugin identity across upgrades; this is a version update.
           manifest['name'] = 'furesart-design-director-studio-221'
-          manifest['extensions']['com.openai']['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.1'
+          manifest['extensions']['com.openai']['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.2'
           codex['name'] = manifest['name']
-          codex['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.1'
-          alternative = base / 'furesart-design-director-studio-v2.2.1.zip'
+          codex['interface']['displayName'] = 'FuresArt Design Director Studio 2.2.2'
+          alternative = base / 'furesart-design-director-studio-v2.2.2.zip'
           with zipfile.ZipFile(output) as original, zipfile.ZipFile(alternative, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as rebuilt:
             for member in original.namelist():
               if member not in ('plugin.json', '.codex-plugin/plugin.json'):
@@ -112,9 +115,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=design-director-studio-v2.2.1
+          TAG=design-director-studio-v2.2.2
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.1.zip dist/furesart-design-director-studio-v2.2.1.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
+            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
           else
-            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.1.zip dist/furesart-design-director-studio-v2.2.1.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.1 (PR 106)'               --notes 'ChatGPT plugin 2.2.1 packages canonical Skill 2.2.0 at the PR 106 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
+            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.2.zip dist/furesart-design-director-studio-v2.2.2.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.2 (PR 107)'               --notes 'ChatGPT plugin 2.2.2 packages canonical Skill 2.2.0 at the PR 107 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
           fi
