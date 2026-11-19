@@ -6,7 +6,7 @@
 - Force two distinct browser capture comparison rounds, explicit code-repair notes and immutable plan/reference hashes.
 - Retain legacy 2.2.4 semantic-clone and anti-generic validators; no TFV Nexus runtime code changed.
 
-## 2.3.1 (Visual-First Architecture)
+## 2.3.0 (Visual-First Architecture)
 
 - Retain full Studio 2.3.1 behavior-contract, clone and keyword-camouflage checks.
 - Add mandatory real reference artboard gate between validated PLAN and BUILD.
