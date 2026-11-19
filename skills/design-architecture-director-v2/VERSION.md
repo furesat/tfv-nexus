@@ -1,4 +1,4 @@
-2.3.2
+2.3.3
 
-Lineage: VIRE after Visual-First 2.3.1; Studio 2.2.4, 2.2.3, 2.1.0; Director 1.6.6; Cloud 1.3.5.
+Lineage: VIRE 2.3.2, Visual-First 2.3.1, Studio 2.2.4, 2.2.3, 2.1.0; Director 1.6.6; Cloud 1.3.5.
 License: CC-BY-4.0 original Skill, upstream notices preserved.
