@@ -330,7 +330,7 @@ def validate(plan, evidence_ids=None):
                     if not (text(breaks.get(t), 15) or text(kept.get(t), 15)):
                         E.append(f'design_memory: say how the chosen direction breaks house trait {t}, or why it is kept for this brand')
                     if text(breaks.get(t), 15):
-                        rationale = re.sub(r'\\W+', ' ', breaks[t].casefold()).strip()
+                        rationale = re.sub(r'\W+', ' ', breaks[t].casefold()).strip()
                         if rationale in seen_breaks:
                             E.append(f'design_memory.breaks: duplicate explanation for {seen_breaks[rationale]} and {t}; each trait needs a specific change')
                         else:
