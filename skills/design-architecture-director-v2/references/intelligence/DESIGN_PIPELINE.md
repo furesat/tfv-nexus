@@ -31,3 +31,7 @@ At PLAN stage the validator requires purpose, rule ledger, specialists and chall
 
 ## What the pipeline does not do
 It does not prove beauty, emotion or conversion. A valid plan means the reasoning is complete, traceable and honestly labelled. Rendered quality needs real screens. Emotional response needs visitors. Uplift needs a controlled experiment (R-18).
+
+## Visual-First 2.3.1 addendum
+
+After selected plan and behavior/anti-generic validation, apply the full decision-and-evidence process in [Art Direction Constitution](../studio/ART_DIRECTION_CONSTITUTION.md), then render a real image reference, implement from that reference, screenshot the browser, compare, repair and recapture. Ten aesthetic layers require emotionally specific rationales and rejected conventional choices. Never substitute popular/safe design recipes for visual artistry; remain truthful and accessible. Emoji and stock UI icon packs are forbidden; draw unique SVGs or use no icon. This does not replace any of the 14 specialist checks, evidence rules or existing QA.
