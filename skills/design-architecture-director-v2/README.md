@@ -1,8 +1,8 @@
-# Design Architecture Director Studio 2.3.4
+# STAR 1.0.0
 
-A research-driven design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
+STAR is a research-driven creative design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
 
-It is a design *intelligence*, not a template generator. It does not deploy anything. WordPress/TFV Nexus integration is a separate future phase. The adapter notes and manifest contract are kept compatible.
+STAR is a design *intelligence*, not a template generator. It does not deploy anything. WordPress/TFV Nexus integration is a separate future phase. The adapter notes and manifest contract are kept compatible.
 
 ## What is in the box
 | Layer | Files |
