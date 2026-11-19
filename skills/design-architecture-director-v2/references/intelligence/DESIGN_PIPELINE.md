@@ -42,3 +42,7 @@ After the already validated three-direction design plan, see [VIRE_PROTOCOL](../
 ## 2.3.3 Artist's copy freedom
 
 The design process is not visitor copy. Keep rationale, sources, caveats, NOT_RUN status and abstract emotional mechanism labels in the design plan / QA report, not as automatic decorative captions on the page. A poetic triptych, section number or explanatory label is allowed when genuinely authored for the brand and visitor, but never required. At review, ask whether removing each metadata-like label improves the artwork without removing useful information. This must not create a new mandatory aesthetic template.
+
+## 2.3.4 Open possibility field before curated directions
+
+The legacy three-or-more direction schema remains a formal comparison minimum, not the boundaries of what the creative director can imagine. Brief/research first; then permit unrestricted mental associations, emotional inversions, material and scale changes, unusual visitor roles and unexpected media. Record an open, optional creative trail only if it influences the choice; do not fabricate counts or require a concept quota. After intuitive exploration, present enough distinct, fully grounded routes for the established validator. Choose a strong idea even if it was the first. See [OPEN_POSSIBILITY](../studio/OPEN_POSSIBILITY.md). No user-visible mini-labels about the idea search.
