@@ -86,14 +86,23 @@ jobs:
           PY
           cd dist
           sha256sum *.zip > SHA256SUMS
-      - name: Publish separate GitHub Release ZIP
+      - name: Publish separate GitHub Release ZIP (safe rerun)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create design-director-vire-v2.3.2 \
-            dist/furesart-design-director-vire-v2.3.2.zip \
-            dist/design-director-skill-chatgpt-v2.3.2.zip \
-            dist/SHA256SUMS \
-            --target $GITHUB_SHA \
-            --title "FuresArt Design Director VIRE 2.3.2" \
-            --notes "VIRE 2.3.2: default-on intuition-first stage, blind visual review and KEEP/REFINE/REIMAGINE; legacy 2.3.1 opt-out preserved. No WordPress runtime change."
+          TAG=design-director-vire-v2.3.2
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              dist/furesart-design-director-vire-v2.3.2.zip \
+              dist/design-director-skill-chatgpt-v2.3.2.zip \
+              dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA"
+          else
+            gh release create "$TAG" \
+              dist/furesart-design-director-vire-v2.3.2.zip \
+              dist/design-director-skill-chatgpt-v2.3.2.zip \
+              dist/SHA256SUMS \
+              --target "$GITHUB_SHA" \
+              --title "FuresArt Design Director VIRE 2.3.2" \
+              --notes "VIRE 2.3.2: default-on intuition-first stage, blind review, KEEP/REFINE/REIMAGINE, 2.3.1 opt-out preserved."
+          fi
