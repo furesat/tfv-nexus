@@ -337,7 +337,7 @@
       },
       {
         "id": "visual-artist",
-        "position": "The horizontal day band with its terrain edge is the compositional signature: long, low, quiet bands like a walked contour, alternating with full-width eye-level path photographs. Restraint is the expression; the profile line is the one drawn gesture.",
+        "position": "The horizontal day band with its measured terrain edge is the compositional signature: long, low, quiet bands alternating with full-width eye-level path photographs. Type stays at reading scale; the photograph and the profile dominate, not giant display type or aphorisms.",
         "evidence_refs": [
           "ARTISTIC_JUDGMENT",
           "R-41",
@@ -359,7 +359,7 @@
       },
       {
         "id": "typography-director",
-        "position": "Literata (screen-optimised oldstyle) for headings and day narratives, Source Sans 3 for data, labels, forms and numbers with tabular figures; 20px body, 1.55 line height, 60-70 character measure, German labels sized for the longest locale. Glyph and licence checks NOT_RUN.",
+        "position": "Source Sans 3 as the single family for all roles: headings at modest scale (max about 2.5rem), 20px body, 1.55 line height, 60-70 character measure, tabular figures for distances and steps; German labels budgeted at +30%. Single family breaks the portfolio serif/sans habit and suits data-heavy reading. Glyph and licence checks NOT_RUN.",
         "evidence_refs": [
           "EV-UX-06",
           "EV-UX-07",
@@ -372,7 +372,7 @@
       },
       {
         "id": "color-specialist",
-        "position": "Limestone paper surface, near-black ink, one rust route colour reserved for the walking profile line and one deep sea-teal for actions. Chosen for legibility and the material of the places, not for colour-emotion claims; tested pairs toward 7:1 for text.",
+        "position": "White and cool grey surfaces with near-black ink; colour comes from the real path photographs only; one deep blue for actions and a rust focus ring. Chosen for legibility, low complexity and to avoid the portfolio warm-paper habit, not for colour-emotion claims; text pairs tested toward 7:1.",
         "evidence_refs": [
           "R-13",
           "EV-ART-05",
@@ -470,8 +470,8 @@
         "from": "ux-researcher",
         "to": "typography-director",
         "concern": "Using a serif (Literata) for long day narratives may be less comfortable for some older readers than a humanist sans; the evidence on serif vs sans on screen is not decisive.",
-        "resolution": "OPEN",
-        "outcome": "Kept Literata for headings and day narratives at 21px, Source Sans 3 for all data, labels and forms. To be tested in the moderated sessions (EXP-01) with both settings of the day narrative."
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Resolved structurally by the house-style revision: day narratives now set in Source Sans 3 at 20px, no serif body. Whether one sans family reads as premium enough for this audience remains a question for EXP-01."
       },
       {
         "from": "image-art-director",
@@ -479,6 +479,13 @@
         "concern": "Direction B depends entirely on adviser portraits that may never be supplied; stock models would be fake people presented as staff.",
         "resolution": "ACCEPTED",
         "outcome": "B rejected as the lead; the adviser rail from B is borrowed in a form that works without photographs."
+      },
+      {
+        "from": "quality-director",
+        "to": "creative-director",
+        "concern": "House-style check: Direction A as first drafted (limestone paper, ink and rust accent; Literata display with Source Sans body) repeated two portfolio house traits, warm-paper-ink-palette and serif-display-sans-body, i.e. the studio formula rather than this brand.",
+        "resolution": "ACCEPTED",
+        "outcome": "Palette changed to neutral surfaces with colour from photographs only; typography changed to one sans family. All seven house traits now broken (design_memory). Recorded as REP-05."
       }
     ]
   },
@@ -659,8 +666,8 @@
       "axes": {
         "information_architecture": "tour-first, filtered by walking level, region, month, length",
         "spatial_grammar": "long horizontal day bands stacked like a ledger with a persistent side rail",
-        "typography_voice": "screen oldstyle serif headings and narrative with humanist sans data and tabular figures",
-        "color_strategy": "limestone paper and near-black ink with one rust route line and one sea-teal action colour",
+        "typography_voice": "one humanist sans family (Source Sans 3) at reading scale, hierarchy by size and weight, tabular figures for walking data",
+        "color_strategy": "neutral white and cool grey with near-black ink; colour comes only from the path photographs; one deep blue for actions",
         "media_grammar": "eye-level path photographs paired with drawn walking profiles and data tables",
         "density_rhythm": "quiet photo band then compact measured facts, alternating per day",
         "interaction_model": "faceted finder, expandable day rows, optional inline self-check that pre-fills the request",
@@ -695,9 +702,9 @@
         "product_layout": "editorial-list",
         "section_flow": "finder-ledger-check-request",
         "spatial_family": "editorial",
-        "font_display": "literata",
+        "font_display": "source sans 3",
         "font_body": "source sans 3",
-        "palette_logic": "warm-material"
+        "palette_logic": "photo-colour-on-neutral"
       }
     },
     {
@@ -828,8 +835,8 @@
       "visual_rhythm": "Calm alternation of photograph and measured facts suits a slow tour; needs deliberate pauses so long tours do not feel like a spreadsheet.",
       "information_order": "Best of the three: facts, days, fit check, people, price, request follows the visitor's real questions in order.",
       "imagery": "Eye-level path photos are proof, not decoration, but depend entirely on P-03 being produced.",
-      "typography": "Serif narrative plus sans data with tabular figures supports both reading and scanning; serif body for older readers is an open question.",
-      "color": "Low complexity, high contrast; the rust route line is the only expressive colour and must not carry meaning alone.",
+      "typography": "One humanist sans at 20px body and modest heading sizes keeps data and narrative in one voice and avoids the house serif/sans pairing; risk of flatness, so hierarchy relies on weight, size and generous spacing.",
+      "color": "Neutral surfaces let the real path photographs carry all colour and keep complexity low (R-35); the profile line is near-black with hatching for steep or stepped segments, so no meaning depends on hue.",
       "interaction": "Familiar finder and request; inline self-check must be optional (REP-01). Profile needs a table equivalent (REP-02).",
       "emotional_narrative": "Moves from anticipation (the path) to relief (the numbers) to trust (the person) to commitment; carries the feeling into the task path."
     },
@@ -937,7 +944,7 @@
     {
       "id": "D-03",
       "area": "typography",
-      "decision": "Literata for headings and day narratives (21px), Source Sans 3 for body UI, data, labels and forms at 20px with tabular figures; line height 1.55; measure 60-70 characters; German labels budgeted at +30% length. Glyph test for ae/oe/ue/sz and Italian accents NOT_RUN.",
+      "decision": "Source Sans 3 for all roles: headings at modest scale (max about 2.5rem), day narratives and body at 20px, line height 1.55, measure 60-70 characters, tabular figures for walking data; sentence case, no tracked uppercase labels or eyebrows; German labels budgeted at +30% length. Glyph test for ae/oe/ue/sz and Italian accents NOT_RUN.",
       "basis": [
         {
           "type": "EVIDENCE",
@@ -964,7 +971,7 @@
     {
       "id": "D-04",
       "area": "color",
-      "decision": "Tokens: surface #F5F0E6, surface-alt #E9E1D2, ink #1E2124, ink-muted #4A4D50 (surface only), route #8C3A1C (profile line and day numbers, never sole carrier of meaning), action #1F4E5F with white text, focus #0B5CAD, rule #8A8174.",
+      "decision": "Tokens: surface #FFFFFF, surface-alt #EEF1F3, ink #16191C, ink-muted #454B52, profile line #16191C with hatching for steep or stepped segments (no hue-only meaning), action #0F4C81 with white text, focus ring #B3471D, rule #8A939B. All other colour comes from the real path photographs.",
       "basis": [
         {
           "type": "EVIDENCE",
@@ -984,7 +991,7 @@
         },
         {
           "type": "ARTISTIC_JUDGMENT",
-          "rationale": "Limestone and rust echo the stone and terracotta of the actual sites without claiming any colour emotion."
+          "rationale": "Neutral ground lets the stone, light and terrain of each real photograph supply the colour, which differs per tour, instead of a fixed studio palette."
         }
       ]
     },
@@ -1294,9 +1301,10 @@
       "tool": "scripts/anti_generic.py --plan and design_plan.py portfolio comparison",
       "evidence_refs": [
         "anti_generic.py",
-        "D-01"
+        "D-01",
+        "REP-05"
       ],
-      "notes": "anti_generic.py --plan: no formula-sequence or clone findings; portfolio memory comparison below clone threshold. Limit: several signature values are new vocabulary and score 0 without proving difference; visual sameness needs rendered comparison."
+      "notes": "anti_generic.py --plan: no formula-sequence or clone findings; portfolio memory comparison below clone threshold; design_memory breaks all seven baseline house traits after REP-05. Limits: several signature values are new vocabulary and score 0 without proving difference; house_style.py check needs HTML and is NOT_RUN; visual sameness needs rendered comparison."
     },
     {
       "criterion": "visual-quality",
@@ -1327,7 +1335,7 @@
         "REP-02",
         "REP-03"
       ],
-      "notes": "Token contrast checked with a helper using scripts/palette_engine.py contrast (ink 14.24:1, muted 7.49:1, action 9.08:1, route 6.76:1). Profile text equivalent and mobile stacking planned (REP-02). Reflow, keyboard, screen reader and Core Web Vitals NOT_RUN."
+      "notes": "Token contrast checked with contrast_check.py using scripts/palette_engine.py contrast(): ink 17.65:1, ink-muted 8.82:1 (7.77:1 on surface-alt), action 8.86:1, focus 5.47:1. Profile text equivalent and mobile stacking planned (REP-02). Reflow, keyboard, screen reader, text over photo and Core Web Vitals NOT_RUN."
     },
     {
       "criterion": "interaction-feasibility",
@@ -1390,16 +1398,16 @@
       "id": "REP-03",
       "criterion": "accessibility-mobile-performance",
       "severity": "P2",
-      "weakness": "First-draft muted text token #6B6E70 gave 4.52:1 on surface and 3.95:1 on surface-alt: below the 7:1 older-adult target and below AA on surface-alt.",
-      "proposal": "Darken ink-muted to #4A4D50 and restrict it to the main surface; use ink on surface-alt.",
+      "weakness": "First-draft muted text token #6A7178 gave 4.95:1 on white and 4.36:1 on surface-alt #EEF1F3: below the 7:1 older-adult target everywhere and below AA on surface-alt.",
+      "proposal": "Darken ink-muted to #454B52.",
       "status": "VERIFIED",
       "verification": {
         "basis_type": "AUTOMATED_CHECK",
-        "tool": "scratchpad contrast_check.py using scripts/palette_engine.py contrast()",
+        "tool": "contrast_check.py (scratchpad helper calling scripts/palette_engine.py contrast())",
         "evidence_refs": [
           "contrast_check.out.json"
         ],
-        "result": "ink-muted #4A4D50 on #F5F0E6 = 7.49:1 (passes 7:1 target); on #E9E1D2 = 6.55:1 (AA pass, below 7:1, hence restricted to main surface)."
+        "result": "ink-muted #454B52 = 8.82:1 on #FFFFFF and 7.77:1 on #EEF1F3; both meet the 7:1 target. Rendered text over photos NOT_RUN."
       }
     },
     {
@@ -1414,6 +1422,23 @@
         "tool": "",
         "evidence_refs": [],
         "result": ""
+      }
+    },
+    {
+      "id": "REP-05",
+      "criterion": "distinctiveness",
+      "severity": "P2",
+      "weakness": "Chosen direction as first drafted kept two portfolio house traits (warm-paper-ink-palette, serif-display-sans-body): the studio formula, not a brand-specific choice.",
+      "proposal": "Neutral surfaces with colour from the real photographs only; one sans family; keep type at reading scale, sentence case, factual day-and-place headings.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "D-03",
+          "D-04"
+        ],
+        "result": "Plan revised; design_memory records a break for every house trait. house_style.py check on built HTML NOT_RUN (no build)."
       }
     }
   ],
@@ -1503,9 +1528,10 @@
     "role_systems": [
       {
         "id": "TS-A",
-        "display": "Literata",
+        "display": "Source Sans 3",
         "body": "Source Sans 3",
-        "data": "Source Sans 3 tabular"
+        "data": "Source Sans 3 tabular",
+        "note": "single sans family (chosen after house-style revision); earlier draft Literata + Source Sans 3 rejected as house trait"
       },
       {
         "id": "TS-B",
@@ -1530,7 +1556,7 @@
     "architectures": [
       {
         "id": "CA-1",
-        "logic": "limestone paper, ink, single rust route line, sea-teal action (chosen)"
+        "logic": "neutral white/cool grey, near-black ink, photo colour only, deep blue action (chosen; replaces draft warm limestone paper + rust accent)"
       },
       {
         "id": "CA-2",
@@ -1553,5 +1579,30 @@
     "Local colour meaning checks",
     "Legal review: package travel protection (UK ATOL/ABTA, DE Pauschalreiserecht), EAA scope",
     "design-manifest.json (no build handoff in this run)"
-  ]
+  ],
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "design_plan.py init pre-fill from references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (bundled FuresArt baseline scan, 2026-11-19); live portfolio not accessible to this run; house_style.py scan NOT_RUN.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Headings stay at reading scale (max about 2.5rem); the eye-level path photograph and the measured walking profile dominate the first viewport, not type.",
+      "numbered-section-labels": "No 01 / II. section labels; wayfinding uses real day numbers with place names (\"Day 4, Orvieto\") and region names, which are content, not decoration.",
+      "uppercase-tracked-labels": "Sentence case throughout in the body face; hierarchy by size and weight, which also reads better for older eyes.",
+      "warm-paper-ink-palette": "Neutral white and cool grey surfaces; colour comes only from the real path photographs; a single deep blue marks actions.",
+      "serif-display-sans-body": "One humanist sans family (Source Sans 3) for every role, including day narratives and data.",
+      "eyebrow-labels": "No kickers above headings; the heading itself states day, place and walking facts.",
+      "two-sentence-aphorism": "Headlines are factual or are the visitor's own question (\"Day 4, Orvieto: 3.2 km, 140 steps\"; \"Can I sit this part out?\")."
+    },
+    "kept": {},
+    "prior_attempts": [],
+    "prior_attempts_note": "No earlier attempt at this brief was inspected: this is a blind evaluation run and other result folders were deliberately not opened. Any prior attempts are unknown to this plan, not absent."
+  }
 }

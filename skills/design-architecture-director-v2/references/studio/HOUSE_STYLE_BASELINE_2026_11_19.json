@@ -5,10 +5,10 @@
   "giant-fluid-display": "23/26",
   "numbered-section-labels": "21/26",
   "uppercase-tracked-labels": "21/26",
-  "warm-paper-ink-palette": "21/26",
   "serif-display-sans-body": "20/26",
   "eyebrow-labels": "19/26",
   "two-sentence-aphorism": "15/26",
+  "warm-paper-ink-palette": "15/26",
   "mono-micro-type": "11/26",
   "marquee-or-ticker": "10/26",
   "split-italic-headline": "9/26",
@@ -19,19 +19,19 @@
   "giant-fluid-display",
   "numbered-section-labels",
   "uppercase-tracked-labels",
-  "warm-paper-ink-palette",
   "serif-display-sans-body",
   "eyebrow-labels",
-  "two-sentence-aphorism"
+  "two-sentence-aphorism",
+  "warm-paper-ink-palette"
  ],
  "house_trait_descriptions": {
   "giant-fluid-display": "Very large clamp() display type (max 6rem or more)",
   "numbered-section-labels": "Numbered or Roman-numeral section labels (01 /, II., [06])",
   "uppercase-tracked-labels": "Uppercase, letter-spaced micro labels",
-  "warm-paper-ink-palette": "Cream/paper background, dark ink and a warm accent",
   "serif-display-sans-body": "Elegant serif display paired with a clean sans body",
   "eyebrow-labels": "Small eyebrow/kicker labels above headings",
-  "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")"
+  "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")",
+  "warm-paper-ink-palette": "Cream/paper background, dark ink and a warm accent"
  },
  "frequent_fonts": [
   [
@@ -527,8 +527,7 @@
     "marquee-or-ticker",
     "mono-micro-type",
     "numbered-section-labels",
-    "split-italic-headline",
-    "warm-paper-ink-palette"
+    "split-italic-headline"
    ],
    "fonts": [
     "dm mono",
@@ -815,8 +814,7 @@
     "mono-micro-type",
     "numbered-section-labels",
     "two-sentence-aphorism",
-    "uppercase-tracked-labels",
-    "warm-paper-ink-palette"
+    "uppercase-tracked-labels"
    ],
    "fonts": [
     "archivo black",
@@ -1094,8 +1092,7 @@
     "mono-micro-type",
     "numbered-section-labels",
     "serif-display-sans-body",
-    "two-sentence-aphorism",
-    "warm-paper-ink-palette"
+    "two-sentence-aphorism"
    ],
    "fonts": [
     "barlow",
@@ -1407,8 +1404,7 @@
     "serif-display-sans-body",
     "split-italic-headline",
     "two-sentence-aphorism",
-    "uppercase-tracked-labels",
-    "warm-paper-ink-palette"
+    "uppercase-tracked-labels"
    ],
    "fonts": [
     "ibm plex mono",
@@ -1564,8 +1560,7 @@
     "numbered-section-labels",
     "serif-display-sans-body",
     "split-italic-headline",
-    "two-sentence-aphorism",
-    "warm-paper-ink-palette"
+    "two-sentence-aphorism"
    ],
    "fonts": [
     "barlow condensed",
@@ -1705,8 +1700,7 @@
     "serif-display-sans-body",
     "split-italic-headline",
     "two-sentence-aphorism",
-    "uppercase-tracked-labels",
-    "warm-paper-ink-palette"
+    "uppercase-tracked-labels"
    ],
    "fonts": [
     "cormorant garamond",

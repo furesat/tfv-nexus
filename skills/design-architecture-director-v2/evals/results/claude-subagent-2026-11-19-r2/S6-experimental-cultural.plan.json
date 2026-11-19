@@ -448,7 +448,7 @@
   "evidence": {
     "universal_rules_acknowledged": {
       "status": "APPLIED",
-      "note": "Universal rules R-03, R-04, R-05, R-12, R-13, R-14, R-18, R-20, R-26, R-32, R-37, R-38, R-39, R-41 honoured; R-10 contraindicated and decided individually; R-19 and R-29 restated individually."
+      "note": "Universal rules R-03, R-04, R-05, R-12, R-13, R-14, R-18, R-20, R-26, R-32, R-37, R-38, R-39, R-41 honoured; R-10 contraindicated and ADAPTED individually; R-19 and R-29 restated individually."
     },
     "rule_ledger": [
       {
@@ -556,6 +556,11 @@
         "contraindicated_here": []
       },
       {
+        "rule_id": "R-10",
+        "status": "ADAPTED",
+        "note": "Contraindicated for experimental-cultural: poetic cell names are allowed in the art layer, but every route to dates, access and registration uses literal NL/EN labels."
+      },
+      {
         "rule_id": "R-19",
         "status": "APPLIED",
         "note": "Hard rule: reduced-motion removes scroll descent and echo decay; motion never sits on the register path."
@@ -604,9 +609,9 @@
         "NL | EN"
       ],
       "copy_samples": [
-        "NL: Daal af. Elke cel is een luistersessie van veertig minuten voor twaalf mensen. (placeholder)",
+        "NL: Elke cel is een luistersessie van veertig minuten voor twaalf mensen (placeholder)",
         "EN: Each cell is one listening session. Free. Register for a time below.",
-        "NL: Vol? Dan kom je op de wachtlijst en mailen we je als er een plek vrijkomt."
+        "NL: Is de sessie vol, dan kom je op de wachtlijst en mailen we je zodra er een plek vrijkomt"
       ],
       "strengths": [
         "Central gesture comes directly from the silo typology (T-2) and sound decay (T-1)",
@@ -623,7 +628,7 @@
         "product_layout": "editorial-list",
         "section_flow": "vertical-descent",
         "spatial_family": "shaft",
-        "font_display": "barlow condensed",
+        "font_display": "ibm plex sans condensed",
         "font_body": "commissioner",
         "palette_logic": "monochrome-signal"
       }
@@ -717,7 +722,7 @@
         "NL | EN"
       ],
       "copy_samples": [
-        "NL: Hier is het stil. Dat blijft het tot je gaat luisteren.",
+        "NL: Hier is het stil tot je zelf gaat luisteren",
         "EN: Transcript, cell 2: a low hum, then rain on the roof hatch, twelve seconds of decay."
       ],
       "strengths": [
@@ -848,7 +853,7 @@
     {
       "id": "DEC-3",
       "area": "typography",
-      "decision": "Display: Barlow Condensed (condensed-poster, industrial signage) for the reverb column, echo lines as aria-hidden decorative copies with decreasing opacity; reading: Commissioner (humanist); data: IBM Plex Mono for times and places. Task labels never in display face. Licences and NL glyphs (ij, ë, é) NOT_TESTED.",
+      "decision": "Display: IBM Plex Sans Condensed (industrial-technical, engineering-label voice) for the reverb column, echo lines as aria-hidden decorative copies with decreasing opacity; reading: Commissioner (humanist); data: JetBrains Mono for times and places; display capped at 4.5rem, scale comes from stacked echo lines and column height. Task labels never in display face. Licences and NL glyphs (ij, ë, é) NOT_TESTED.",
       "basis": [
         {
           "type": "BRAND_TRAIT",
@@ -871,7 +876,7 @@
     {
       "id": "DEC-4",
       "area": "color",
-      "decision": "Tokens: shaft-dark #101112, silo-paper #E4E2DD, concrete-ink #1B1C1D, concrete-mid #8A8884 (on dark only), concrete-mid-on-paper #62605C, signal #F2B705 (hatch, focus, live states only), signal-deep #7A4E00 (signal on paper). Final concrete values to be resampled from P-2 photos.",
+      "decision": "Tokens: shaft-dark #101112, silo-paper #DADBD8 (cool neutral, not cream), concrete-ink #1B1C1D, concrete-mid #8A8884 (on dark only), concrete-mid-on-paper #5C5D5B, signal #F2B705 (hatch, focus, live states only), signal-deep #7A4E00 (signal on paper). Final concrete values to be resampled from P-2 photos.",
       "basis": [
         {
           "type": "BRAND_TRAIT",
@@ -1122,7 +1127,7 @@
         "DEC-1",
         "anti_generic.py"
       ],
-      "notes": "anti_generic.py --plan found no formula sequence or clone; the gesture is derived from silo facts. Rated ADEQUATE, not STRONG, because no rendered comparison exists and portfolio vocabulary is too small for a meaningful signature match."
+      "notes": "anti_generic.py --plan found no formula sequence or clone; design_memory breaks all seven baseline house traits after REP-6; the gesture is derived from silo facts. Rated ADEQUATE, not STRONG, because no rendered comparison exists and portfolio vocabulary is too small for a meaningful signature match."
     },
     {
       "criterion": "visual-quality",
@@ -1178,14 +1183,14 @@
       "id": "REP-1",
       "criterion": "accessibility-mobile-performance",
       "severity": "P1",
-      "weakness": "Proposed token concrete-mid #8A8884 on silo-paper #E4E2DD measured 2.73:1, failing text (4.5:1) and non-text (3:1) contrast.",
-      "proposal": "Restrict #8A8884 to shaft-dark backgrounds (5.34:1) and add concrete-mid-on-paper #62605C (4.85:1) for secondary text on paper.",
+      "weakness": "Proposed token concrete-mid #8A8884 on the first silo-paper #E4E2DD measured 2.73:1, failing text (4.5:1) and non-text (3:1) contrast.",
+      "proposal": "Restrict #8A8884 to shaft-dark backgrounds (5.34:1) and add a darker concrete-mid-on-paper for secondary text on paper; after REP-6 changed silo-paper to #DADBD8, use #5C5D5B.",
       "status": "VERIFIED",
       "verification": {
         "basis_type": "AUTOMATED_CHECK",
         "tool": "scripts/palette_engine.py contrast() via scratchpad helper",
         "evidence_refs": [],
-        "result": "Recomputed: #62605C on #E4E2DD 4.85:1, #8A8884 on #101112 5.34:1, #F2B705 on #101112 10.4:1, #1B1C1D on #E4E2DD 13.18:1. Token pairs only, not rendered pages."
+        "result": "Recomputed after REP-6: #5C5D5B on #DADBD8 4.76:1, #1B1C1D on #DADBD8 12.28:1, #7A4E00 on #DADBD8 5.18:1, #8A8884 on #101112 5.34:1, #F2B705 on #101112 10.4:1. Token pairs only, not rendered pages."
       }
     },
     {
@@ -1235,6 +1240,18 @@
         "basis_type": "HEURISTIC_JUDGMENT",
         "result": "Applied in must_avoid, claims and DEC-10; to be rechecked in build copy with anti_generic.py --html and a manual review."
       }
+    },
+    {
+      "id": "REP-6",
+      "criterion": "distinctiveness",
+      "severity": "P2",
+      "weakness": "First draft of D1 repeated the portfolio house style: Barlow Condensed and IBM Plex Mono are frequent house fonts, the near-cream silo-paper drifted toward warm-paper-ink, and copy samples used two-sentence aphorisms.",
+      "proposal": "Switch display to IBM Plex Sans Condensed and data to JetBrains Mono, move paper to cool neutral #DADBD8, cap display size, and rewrite copy samples as single statements.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "Re-reviewed against HOUSE_STYLE_BASELINE trait list and frequent_fonts; house_style.py check on real HTML remains NOT_RUN."
+      }
     }
   ],
   "anti_generic": {
@@ -1243,7 +1260,7 @@
   },
   "design_memory": {
     "status": "BASELINE_ONLY",
-    "basis": "bundled HOUSE_STYLE_BASELINE_2026_11_19.json; rescan the live portfolio with scripts/house_style.py scan when available",
+    "basis": "bundled references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (26 designs, scan dated 2026-11-19); no live portfolio access; house_style.py check needs HTML and is NOT_RUN at PLAN stage",
     "house_traits": [
       "giant-fluid-display",
       "numbered-section-labels",
@@ -1262,9 +1279,18 @@
       "eyebrow-labels": "Small eyebrow/kicker labels above headings",
       "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")"
     },
-    "breaks": {},
+    "breaks": {
+      "giant-fluid-display": "Display capped at about 4.5rem in a narrow column; scale comes from vertical stacking of decaying echo lines and the shaft height, not from giant clamp() type.",
+      "numbered-section-labels": "No 01 / II. labels; cells are identified by date, time and session title, which are real data rather than decorative ordinals.",
+      "uppercase-tracked-labels": "Task labels and data in sentence case (Commissioner, JetBrains Mono at normal tracking); no letter-spaced micro caps.",
+      "warm-paper-ink-palette": "Primary ground is shaft-dark #101112; the practical floor uses cool neutral concrete #DADBD8, not cream; the only accent is a functional harbour-signal yellow.",
+      "serif-display-sans-body": "No serif at all: condensed industrial sans display with humanist sans reading and mono data.",
+      "eyebrow-labels": "No kicker above headings; each cell heading is one line with time and title.",
+      "two-sentence-aphorism": "Headlines are a single word (reverb column) or literal session titles; copy samples rewritten to avoid the \"X. Y.\" pattern."
+    },
     "kept": {},
-    "prior_attempts": []
+    "prior_attempts": [],
+    "prior_attempts_note": "No earlier attempts at this brief were available to this run (blind evaluation); none invented."
   },
   "bold_selection": {
     "predictable_industry_template": "Festival site: full-bleed crowd photo with date overlay, line-up grid of artist cards, ticket CTA band, sponsor logo strip.",
@@ -1336,7 +1362,7 @@
     "status": "DRAFT; twelve-candidate handoff NOT_RUN",
     "candidates_considered": {
       "condensed-poster": [
-        "Barlow Condensed",
+        "Barlow Condensed (rejected: house font)",
         "Archivo Narrow",
         "Fjalla One"
       ],
@@ -1359,9 +1385,13 @@
       ]
     },
     "chosen_roles": {
-      "display": "Barlow Condensed",
+      "display": "IBM Plex Sans Condensed",
       "reading": "Commissioner",
-      "data": "IBM Plex Mono"
+      "data": "JetBrains Mono"
+    },
+    "rejected_for_house_style": {
+      "Barlow Condensed": "frequent house font (6/26 in HOUSE_STYLE_BASELINE)",
+      "IBM Plex Mono": "frequent house font (4/26)"
     },
     "glyph_specimen": "NOT_RUN: font_catalog.py specimen emits DE/TR strings; NL specimen (IJsselmeer, ijs, geëerd, café, ’t) still to render",
     "license_status": "NOT_TESTED"
@@ -1375,10 +1405,10 @@
     "chosen": "D1",
     "tokens": {
       "shaft-dark": "#101112",
-      "silo-paper": "#E4E2DD",
+      "silo-paper": "#DADBD8",
       "concrete-ink": "#1B1C1D",
       "concrete-mid": "#8A8884",
-      "concrete-mid-on-paper": "#62605C",
+      "concrete-mid-on-paper": "#5C5D5B",
       "signal": "#F2B705",
       "signal-deep": "#7A4E00"
     },
@@ -1394,7 +1424,7 @@
     "Core Web Vitals measurement",
     "Font licence, NL glyph specimen and twelve-candidate typography handoff",
     "palette_engine.py select and three-colour architecture handoff with real photo sampling",
-    "Portfolio comparison with real screenshots (Design Memory)",
+    "Portfolio comparison with real screenshots (Design Memory) and house_style.py check on HTML",
     "Venue facts, schedule, recordings, photos and registration backend (proof P-1 to P-5)"
   ]
 }

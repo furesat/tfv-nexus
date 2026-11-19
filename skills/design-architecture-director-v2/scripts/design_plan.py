@@ -316,10 +316,20 @@ def validate(plan, evidence_ids=None):
                 if unknown:
                     E.append('design_memory: unknown house traits ' + ', '.join(unknown))
                 breaks, kept = dm.get('breaks', {}), dm.get('kept', {})
+                od = dm.get('owner_directed', {})
+                owner = set(od.get('traits', [])) & set(house)
+                if owner and not (isinstance(od.get('source'), str) and od['source'].startswith('USER_GIVEN') and text(od['source'], 20)):
+                    E.append('design_memory.owner_directed needs source "USER_GIVEN: <what the owner specified>"')
+                    owner = set()
+                if owner:
+                    W.append('owner-directed house traits (recorded, not counted as repetition): ' + ', '.join(sorted(owner)))
                 for t in house:
+                    if t in owner:
+                        continue
                     if not (text(breaks.get(t), 15) or text(kept.get(t), 15)):
                         E.append(f'design_memory: say how the chosen direction breaks house trait {t}, or why it is kept for this brand')
-                if house and len([t for t in house if text(kept.get(t), 15)]) > len(house) // 2:
+                free = [t for t in house if t not in owner]
+                if free and len([t for t in free if text(kept.get(t), 15)]) > len(free) // 2:
                     E.append('design_memory: the chosen direction keeps most of the house style; break at least half of the house traits')
                 if not text(dm.get('basis'), 10):
                     E.append('design_memory.basis: scan command, folder/baseline and date')

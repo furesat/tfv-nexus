@@ -1,0 +1,1542 @@
+{
+  "schema": "design-plan/2.2",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "Claude (claude-opus-5-5) subagent following design-architecture-director-v2 2.2.0",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-19"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fictional 40-room luxury hotel on the Adriatic coast wants guests to book directly on its website instead of through online travel agencies. Guests are affluent couples and families from Germany, Austria and Italy. Site languages: English, German, Italian. The owner has professional photography of all rooms, a rate table with taxes, and verified guest reviews from its booking engine.",
+    "target": "static (PLAN only; no build or deployment in this task)",
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "fact_labels": {
+      "USER_GIVEN": [
+        "Fictional hotel; 40 rooms; luxury positioning; Adriatic coast",
+        "Objective: shift bookings from online travel agencies (OTAs) to the hotel website",
+        "Guests: affluent couples and families from Germany, Austria and Italy",
+        "Languages: English, German, Italian",
+        "Assets: professional photography of all rooms; rate table with taxes; verified guest reviews from the booking engine"
+      ],
+      "INFERRED": [
+        "The hotel already runs a booking engine (reviews come from it), so the site hands off to or embeds that engine rather than building a new transaction system",
+        "Price parity / OTA comparison is the main hesitation of guests who found the hotel on an OTA",
+        "Families need room configuration and child-price clarity more than couples do"
+      ],
+      "UNKNOWN": [
+        "Country (Croatia, Slovenia, Italy, Montenegro or Albania) and therefore tourist-tax rules, VAT display, legal notices and whether Italian guests are domestic",
+        "Whether rooms are booked as individual rooms or as categories in the booking engine",
+        "Whether the room photographs show views from the windows, and whether any photos of beach, restaurant, pool, staff or exterior exist",
+        "Photo licence scope (web use, all locales, crops, duration) and photographer credit requirements",
+        "Direct-booking benefits the owner is willing to give (rate, cancellation, perks); rate-parity contracts with OTAs",
+        "Cancellation, deposit and payment terms",
+        "Booking-engine API: live availability, deep links with dates/room preselected, locale parameter, theming",
+        "Owner history, ownership, architecture, any real heritage"
+      ],
+      "CONCEPT_ONLY": [
+        "The hotel itself is fictional; nothing in this plan may be presented as a real property"
+      ]
+    }
+  },
+  "purpose": {
+    "context_tags": [
+      "booking",
+      "hospitality",
+      "luxury",
+      "multilingual",
+      "pricing"
+    ],
+    "context_tags_status": "CONFIRMED_AGAINST_BRIEF: booking (direct booking is the objective), hospitality (hotel), luxury (stated), multilingual (EN/DE/IT), pricing (rate table with taxes). Not older-adults (no age stated), not people-photography (no staff photos supplied).",
+    "who": {
+      "segments": [
+        {
+          "id": "S1",
+          "description": "Affluent couples from Germany and Austria planning a seaside stay, often comparing the hotel on an OTA before or after visiting its website",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "N1",
+              "need": "See the actual room they would sleep in, including what the window or balcony looks onto"
+            },
+            {
+              "id": "N2",
+              "need": "Know the full price for their dates including taxes and fees before committing"
+            },
+            {
+              "id": "N3",
+              "need": "Confidence that booking direct is at least as safe and good value as the OTA they know"
+            },
+            {
+              "id": "N4",
+              "need": "Read the German page in natural German, not translated marketing"
+            }
+          ],
+          "barriers": [
+            "Worry the OTA is cheaper or has better cancellation",
+            "Distrust of reviews shown on a hotel's own site",
+            "Unfamiliar payment/deposit process on a small hotel site",
+            "Language quality signalling care or carelessness"
+          ],
+          "cultural_context": "German and Austrian German (Austrian usage such as \"Jänner\" and \"Zimmer mit Meerblick\" register differs slightly; formal \"Sie\"); expectations of precise terms, total prices and Impressum-like transparency. Audience needs inferred from the brief, not researched (R-22, EV-BRD-07 forbids deriving design from national scores)."
+        },
+        {
+          "id": "S2",
+          "description": "Affluent families from Germany, Austria and Italy booking school-holiday stays with children",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "N5",
+              "need": "Find rooms or room combinations that sleep their family, with bed configuration stated"
+            },
+            {
+              "id": "N6",
+              "need": "Understand child prices and child tourist-tax rules for their dates"
+            },
+            {
+              "id": "N7",
+              "need": "Ask a person about an unusual configuration (connecting rooms, cot) without starting a booking"
+            }
+          ],
+          "barriers": [
+            "Room-category names that do not state who fits",
+            "Child pricing hidden until the last step",
+            "Fear of arriving to a room that does not fit the family"
+          ],
+          "cultural_context": "School-holiday windows differ by German state, Austrian region and Italy; Italian families may expect Italian-language phone contact; formal \"Sie\" in German, \"Lei\" or a warm plural \"voi\" register in Italian to be decided with a native editor."
+        },
+        {
+          "id": "S3",
+          "description": "Previous guests and guests who first booked via an OTA, now considering booking direct for a return stay",
+          "basis": "INFERRED",
+          "needs": [
+            {
+              "id": "N8",
+              "need": "A quick route straight to dates and their preferred room"
+            },
+            {
+              "id": "N9",
+              "need": "Clear, owner-confirmed reasons to book direct this time"
+            }
+          ],
+          "barriers": [
+            "Habit of using an OTA account and its loyalty programme",
+            "Unclear direct-booking benefit"
+          ],
+          "cultural_context": "Same three locales; these guests already know the property, so atmosphere matters less than speed and terms."
+        }
+      ]
+    },
+    "why": {
+      "objectives": [
+        {
+          "id": "O1",
+          "objective": "Increase the share of room nights booked directly on the website",
+          "metric": "Direct room nights / all room nights per month from the PMS/booking engine, compared with the 12 months before launch (baseline TO_ESTABLISH; observational, not causal)",
+          "priority": 1
+        },
+        {
+          "id": "O2",
+          "objective": "Reduce OTA commission cost per occupied room night",
+          "metric": "Total OTA commission / occupied room nights per month",
+          "priority": 2
+        },
+        {
+          "id": "O3",
+          "objective": "Make the direct booking path easy to complete in all three languages",
+          "metric": "Share of booking-engine sessions started from the site that complete, per locale; plus task success in moderated usability tests",
+          "priority": 2
+        }
+      ]
+    },
+    "feeling": {
+      "target": "Settled certainty: the guest has already seen their room, its light and its price, and the remaining decision feels calm and small.",
+      "why_appropriate": "The objective is to move guests away from OTAs, whose advantage is familiarity and comparison. Affluent guests choosing a 40-room hotel are reassured by specificity (this room, this total), not by spectacle; calm restraint also fits luxury positioning (EV-BRD-05). Visceral: real light in a real room. Behavioural: no surprises in price or terms. Reflective: \"we chose this room ourselves\". Hypothesis only (R-37).",
+      "avoid": "OTA-style pressure (badges, urgency, deal framing); brochure gloss that hides price; resort exuberance that the photographed rooms cannot back up.",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "PR1",
+        "asset": "Professional photography of all 40 rooms (owner-supplied)",
+        "status": "AVAILABLE",
+        "supports": "N1, room choice, R-11; web licence scope and credit still to confirm"
+      },
+      {
+        "id": "PR2",
+        "asset": "Rate table including taxes (owner-supplied)",
+        "status": "AVAILABLE",
+        "supports": "N2, N6, total-price display (R-01); needs dates/season structure and child rules confirmed"
+      },
+      {
+        "id": "PR3",
+        "asset": "Verified guest reviews from the booking engine",
+        "status": "AVAILABLE",
+        "supports": "N3, trust; needs the engine's verification method stated on the page (EV-ETH-06) and the full set, not a hand-picked few"
+      },
+      {
+        "id": "PR4",
+        "asset": "Live availability and deep-link handoff from the booking engine",
+        "status": "TO_PRODUCE",
+        "supports": "Availability display, R-05, R-28"
+      },
+      {
+        "id": "PR5",
+        "asset": "Written cancellation, deposit and payment terms in EN/DE/IT",
+        "status": "MISSING",
+        "supports": "N3, risk reduction; must exist before any \"book direct\" reassurance"
+      },
+      {
+        "id": "PR6",
+        "asset": "Owner-confirmed direct-booking benefits",
+        "status": "MISSING",
+        "supports": "N9, O1; nothing may be claimed until confirmed"
+      },
+      {
+        "id": "PR7",
+        "asset": "Simple property plan showing each room's floor and orientation (sea, garden, street)",
+        "status": "TO_PRODUCE",
+        "supports": "N1, N5; drawn from architect plans or owner input, not imagined"
+      },
+      {
+        "id": "PR8",
+        "asset": "Photographs of shared spaces, the shore and staff",
+        "status": "MISSING",
+        "supports": "Arrival and place scenes; shot list required; no stock substitute (R-11, R-33)"
+      },
+      {
+        "id": "PR9",
+        "asset": "Native-edited German (incl. Austrian review) and Italian copy",
+        "status": "TO_PRODUCE",
+        "supports": "N4, S2 Italian families"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Choose dates and guests, pick a specific room (or category) seen in photos, see the tax-inclusive total and book it in the hotel's own booking engine",
+        "type": "booking"
+      },
+      "secondary": [
+        "Ask reception about a family configuration by phone or email without starting a booking",
+        "Read the complete stay terms (cancellation, deposit, taxes, children) on one page",
+        "Share a room link with a travel partner",
+        "\"Not now\": leave with the room page bookmarked; no pop-ups or exit interception"
+      ],
+      "offline_alternative": "Phone and email reception with stated hours (time zone CET) and the languages actually spoken at reception (to be confirmed by owner; never assumed)."
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "T1",
+          "trait": "Shows every room as it is",
+          "evidence": "USER_BRIEF: owner has professional photography of all rooms, not a few showcase rooms"
+        },
+        {
+          "id": "T2",
+          "trait": "Open about price",
+          "evidence": "USER_BRIEF: owner holds a rate table that already includes taxes"
+        },
+        {
+          "id": "T3",
+          "trait": "Small enough to be known room by room",
+          "evidence": "USER_BRIEF: 40 rooms; a scale at which a guest can choose an individual room rather than a category"
+        },
+        {
+          "id": "T4",
+          "trait": "Lets guests speak with provenance",
+          "evidence": "USER_BRIEF: reviews are verified by the booking engine, not collected informally"
+        }
+      ],
+      "positioning": "The direct website is the only place where the guest can choose this exact room with its exact total. That is something an OTA room-type listing cannot offer, and it is true only because of T1-T3.",
+      "architecture_idea": "A room register: the site is organised as a calm, ledger-like index of the 40 rooms, one line per room with its photograph, floor, orientation and tax-inclusive total for the chosen dates, so that the guest books a room they have seen rather than a category.",
+      "must_avoid": [
+        "OTA-like badges, ribbons, \"deal\" labels and urgency",
+        "Invented heritage, owner stories or awards",
+        "Stock imagery of beaches, couples or food presented as the property",
+        "Darkened full-bleed hero photography that hides the room",
+        "Copy clichés such as \"nestled\", \"unforgettable\", \"erleben Sie\""
+      ]
+    },
+    "research_questions": [
+      "Booking engine: are specific rooms bookable, or only categories? Does it expose live availability and deep links with dates, guests, room and locale?",
+      "Which direct-booking benefits will the owner actually commit to (rate, flexible cancellation, perks), and do OTA rate-parity contracts restrict how they can be shown?",
+      "Which country is the hotel in, and what tourist-tax and child-tax rules must the total-price display follow?",
+      "Do the room photos show window views and balconies, and is there any photography of shared spaces, beach, food or staff?",
+      "In a moderated test with 5-8 participants per locale (DE, AT, IT), can guests find a room that fits them and state the total for given dates without help?",
+      "What do the verified reviews actually praise and criticise? (Read the export before writing any copy that echoes them.)"
+    ]
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Lead with the room register: the strongest true asset (every room photographed) becomes the decision interface itself. Keep expression in light, scale and pace; keep the booking layer conventional.",
+        "evidence_refs": [
+          "PR1",
+          "R-03",
+          "EV-BEH-07",
+          "BRAND_EVIDENCE:T1"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Brand traits come only from operational facts in the brief; no heritage until the owner supplies it. Position direct booking as \"the room you have seen\", not as \"cheaper\".",
+        "evidence_refs": [
+          "R-23",
+          "R-38",
+          "EV-BRD-03",
+          "EV-BRD-05"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "Total price early reduces late-stage surprise; choice among 40 rooms is manageable with filters (dates, guests, orientation) rather than by hiding rooms. Social-norm and rounded-price effects are mixed: treat as hypotheses.",
+        "evidence_refs": [
+          "EV-BEH-09",
+          "EV-BEH-10",
+          "EV-BEH-11",
+          "EV-MKT-05",
+          "EV-MKT-07"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "Needs are inferred from the brief; plan a moderated task test per locale (find a fitting room, state the total, find cancellation terms) before launch. Families are a distinct segment with configuration needs.",
+        "evidence_refs": [
+          "EV-UX-03",
+          "EV-MKT-02",
+          "R-22",
+          "USER_BRIEF:families"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Dates and guests reachable in the first viewport; selection, total and terms kept together through the handoff to the booking engine; direct-booking reasons shown only when owner-confirmed. Serve the evaluation loop (compare rooms, terms, reviews) rather than repeating CTAs.",
+        "evidence_refs": [
+          "R-01",
+          "R-02",
+          "R-27",
+          "R-28",
+          "R-40",
+          "EV-MKT-12"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Top-level labels with strong scent in each locale: Rooms & prices / Zimmer & Preise / Camere e prezzi; Families; Stay terms; Getting here; Guest reviews; Contact. Terms are one page, linked from every price.",
+        "evidence_refs": [
+          "R-10",
+          "EV-BEH-12",
+          "R-15",
+          "EV-UX-12"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "The register is a wide, low, quiet composition: long horizontal lines like a ledger, photographs at generous scale, white space as the luxury signal. Avoid poster headlines in every section; let one sentence per scene carry the voice.",
+        "evidence_refs": [
+          "ARTISTIC_JUDGMENT",
+          "EV-BRD-05",
+          "R-41"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "Each room photo gets a desktop and a 375 px crop that keeps the window/bed relation visible; no dark overlays. Shot list for missing shared spaces, shore and staff; no stock stand-ins. Confirm licence per image.",
+        "evidence_refs": [
+          "PR1",
+          "PR8",
+          "R-11",
+          "R-12",
+          "EV-ART-01",
+          "EV-ART-09"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "One humanist sans family (Source Sans 3 candidate) at reading scale for everything: weight, not a second display face, distinguishes room names; tabular figures align dates and totals like a timetable. This deliberately avoids the portfolio's serif-display/sans-body habit. German compounds and Italian accents set label widths; glyph and licence checks NOT_RUN.",
+        "evidence_refs": [
+          "R-14",
+          "R-15",
+          "EV-ART-04",
+          "EV-ART-03",
+          "EV-UX-12"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Neutral white/stone surfaces and near-black cool ink so that the room photographs supply the colour; no cream paper and no warm decorative accent (portfolio house trait). One functional accent, sampled from the photographs once inspected (no hexes observed yet), reserved for focus and the booking action. Contrast is tested, not assumed; no claim that a colour creates calm.",
+        "evidence_refs": [
+          "R-13",
+          "EV-ART-05",
+          "EV-ART-06",
+          "EV-UX-01"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "A persistent \"your stay\" summary (dates, guests, room, total) from first selection to the engine handoff; considered empty (no room fits), error (engine unavailable: phone/email fallback) and success (confirmation and what happens next) states.",
+        "evidence_refs": [
+          "R-25",
+          "R-28",
+          "EV-BEH-14",
+          "EV-UX-03"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "WCAG 2.2 AA in every direction: native date inputs or an accessible date picker, reflow at 320 px, 24x24 px targets, focus not obscured by the sticky summary, reduced motion. Flag likely European Accessibility Act scope for the owner (booking engine included).",
+        "evidence_refs": [
+          "R-29",
+          "EV-UX-01",
+          "EV-UX-02",
+          "EV-UX-13",
+          "R-19"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Static, server-rendered pages per locale with hreflang; register works as a plain HTML list and filter form without JavaScript, enhanced with live availability. Image budget with responsive AVIF/WebP for 40+ rooms; LCP target 2.5 s measured later.",
+        "evidence_refs": [
+          "R-32",
+          "R-20",
+          "EV-ENG-02",
+          "EV-ENG-03",
+          "EV-UX-11"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Strongest failure: the register promises a specific room that the booking engine cannot guarantee. Second: the third-party engine breaks language, feeling and price clarity at the last step. Both block a release until resolved.",
+        "evidence_refs": [
+          "R-01",
+          "R-26",
+          "PR4",
+          "EV-UX-09"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "creative-director",
+        "concern": "Strongest plausible failure: if the booking engine sells categories, a guest who chooses \"the corner room on the second floor\" may be given a different room. The register's core promise then becomes misleading (P0).",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Register stays, but each line shows the bookable category; individual photos are labelled \"this room\" only where the engine can guarantee it, otherwise \"a room of this type, photographed\". Research question added; release blocked until answered."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "visual-artist",
+        "concern": "A wide, slow photographic register pushes date entry below the first viewport on mobile and delays the useful action.",
+        "resolution": "ACCEPTED",
+        "outcome": "Dates and guests field placed in the first viewport on mobile and desktop; the register filters itself after entry; pace is kept in the photographs, not by hiding the form (R-02)."
+      },
+      {
+        "from": "behavioral-researcher",
+        "to": "conversion-strategist",
+        "concern": "An early draft wanted a \"cheaper than OTAs\" line. There is no evidence for it, it may breach rate-parity contracts, and comparison framing undercuts luxury positioning.",
+        "resolution": "ACCEPTED",
+        "outcome": "No comparative price claim. Direct-booking reasons are a labelled placeholder until the owner confirms real benefits (PR6); R-24 applied."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "interaction-designer",
+        "concern": "A drag-to-scroll horizontal register and a custom date picker are likely keyboard and screen-reader traps.",
+        "resolution": "ACCEPTED",
+        "outcome": "Register is a vertical semantic list on all widths; horizontal motion only as an optional gallery inside a room page with buttons; date input native or a tested accessible picker."
+      },
+      {
+        "from": "typography-director",
+        "to": "information-architect",
+        "concern": "Labels sized for English (\"Rooms\") will break in German (\"Zimmer & Preise\", \"Aufenthaltsbedingungen\") and Italian (\"Condizioni del soggiorno\").",
+        "resolution": "ACCEPTED",
+        "outcome": "Navigation and buttons sized for the longest locale; \"Stay terms\" shortened to \"Bedingungen\" / \"Condizioni\" with full title on the page (R-15)."
+      },
+      {
+        "from": "brand-strategist",
+        "to": "team",
+        "concern": "Traits come only from operational facts; the brand may read as efficient but characterless without the owner's own voice, history or view of the place.",
+        "resolution": "OPEN",
+        "outcome": "Owner interview requested; until then copy stays factual and sensory about what the photos show. Visible in delivery."
+      },
+      {
+        "from": "image-art-director",
+        "to": "direction",
+        "concern": "Only room photographs exist. If they do not show the sea, the arrival and place scenes have no proof and the register's first image may not convey the coast at all.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "First image chosen from the room set by window view after inspection; shot list for shore, shared spaces and staff (PR8); place scene stays text-and-map until real photos exist."
+      },
+      {
+        "from": "visual-artist",
+        "to": "creative-director",
+        "concern": "The first D1 draft paired an oldstyle serif display with a humanist sans body over warm neutrals: two of the seven portfolio house traits, chosen by habit rather than from the brief.",
+        "resolution": "ACCEPTED",
+        "outcome": "D1 now uses one sans family at reading scale and neutral surfaces with colour from the photographs only; design_memory records how every house trait is broken."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "Universal rules R-03, R-04, R-05, R-10, R-12, R-13, R-14, R-18, R-19, R-20, R-26, R-29, R-32, R-37, R-38, R-39, R-41 are honoured; R-29 and R-18 also have explicit entries below because they need owner-facing notes."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-01",
+        "rule": "Show the full price including mandatory fees before the final step; no surprise costs.",
+        "status": "APPLIED",
+        "note": "Tax-inclusive total from PR2 shown on every room line once dates are entered, and repeated in the stay summary before handoff; any engine-added fee must be shown before the final step or the engine is reconfigured.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-02",
+        "rule": "Keep a recognisable entry to the critical action reachable in the first viewport on mobile and desktop.",
+        "status": "APPLIED",
+        "note": "Dates and guests entry in the first viewport on mobile and desktop, labelled in each locale.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-06",
+        "rule": "Avoid charm endings (.99/.90) for luxury or premium positioning; prefer calm, rounded presentation as a testable hypothesis.",
+        "status": "APPLIED",
+        "note": "Totals shown as the rate table states them; no .99/.90 endings. Whether to round is the owner's pricing decision; rounding is a hypothesis, not a lever (EV-MKT-07 mixed).",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-08",
+        "rule": "Reduce extraneous complexity in the first viewport and keep one dominant focal point tied to the promise.",
+        "status": "APPLIED",
+        "note": "First viewport: one photographed room with its window view, one line of copy and the dates entry. No badges, sliders or secondary promos.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-09",
+        "rule": "Structure choice with guided entry, filters, defaults and comparison instead of cutting options dogmatically.",
+        "status": "ADAPTED",
+        "note": "40 rooms are shown in full but filtered by dates, party size and orientation, with a sensible default sort (fits your party first); no arbitrary cutting of options.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-11",
+        "rule": "Let actual place, product, work and people carry the promise; generic stock cannot be primary proof.",
+        "status": "APPLIED",
+        "note": "Owner room photographs (PR1) carry the promise; missing shore/shared-space photos are a shot list, not stock.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-15",
+        "rule": "Set reading measure at about 45-75 characters and design labels for the longest locale.",
+        "status": "APPLIED",
+        "note": "Body measure 45-75 characters; labels designed against German and Italian string lengths.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-17",
+        "rule": "Ask only the fields needed to qualify or fulfil a request, explain why, and never force account creation.",
+        "status": "APPLIED",
+        "note": "Site collects only dates, party and room before handing to the engine; no account creation; contact form asks only name, email, question, with why.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-22",
+        "rule": "Adapt to culture and demographics from research on the actual audience, not national stereotypes.",
+        "status": "APPLIED",
+        "note": "No design decision derived from national culture scores; locale research questions and per-locale usability tests planned.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-23",
+        "rule": "Build authenticity only from true continuity, credibility, integrity and symbolism: real history, makers and practice.",
+        "status": "APPLIED",
+        "note": "No heritage or founder claims until the owner supplies verifiable facts; authenticity comes from showing each real room.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-24",
+        "rule": "Luxury: restraint, no discount framing or competitor comparison tables, while availability and price stay easy to reach.",
+        "status": "APPLIED",
+        "note": "No discount framing, no OTA comparison table; price and availability are one step from every page.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-25",
+        "rule": "Design confirmation, success, empty, error and recovery states as considered experience moments.",
+        "status": "APPLIED",
+        "note": "Empty (no fitting room), engine error (phone/email fallback with the selection kept), handoff and post-booking confirmation states designed.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-27",
+        "rule": "Group price, conditions and the dependent action by proximity or common region.",
+        "status": "APPLIED",
+        "note": "Each room line groups photo, total, key conditions (cancellation summary, breakfast inclusion if true) and the book action in one common region.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-28",
+        "rule": "Keep selections (dates, items, package, price) visible across steps; do not rely on recall.",
+        "status": "APPLIED",
+        "note": "Persistent stay summary keeps dates, guests, room and total visible across register, room page and handoff.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-31",
+        "rule": "Express atmosphere through honest servicescape cues (light, material, spacing, sound described truthfully, real people).",
+        "status": "APPLIED",
+        "note": "Atmosphere carried by real light and materials visible in the room photographs; sensory copy only describes what photos show.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-33",
+        "rule": "Prefer real, consented photos of hosts, guides or advisers over anonymous stock when trust depends on people.",
+        "status": "ADAPTED",
+        "note": "No staff photos exist; reception contact is named by role until consented portraits are produced (PR8); no stock people.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-34",
+        "rule": "Every pricing tier or option must be a genuinely useful offer; no fake decoys.",
+        "status": "APPLIED",
+        "note": "Every room and rate option shown is a real bookable offer from the rate table; no decoy rooms or rates.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-35",
+        "rule": "Calibrate visual complexity and colourfulness to the audience: lower for general and older audiences, higher only where the audience seeks it.",
+        "status": "APPLIED",
+        "note": "Low colourfulness and low visual complexity across all three locales; no locale-specific stereotyped styling.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-40",
+        "rule": "Serve the evaluation phase of the journey with comparison, proof, terms and FAQs, not only repeated CTAs.",
+        "status": "APPLIED",
+        "note": "Evaluation phase served by room comparison in the register, a single stay-terms page, the full verified reviews and an FAQ built from real reception questions.",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-18",
+        "rule": "",
+        "status": "APPLIED",
+        "note": "No uplift claims; direct-share tracking is observational; usability tests proposed; an A/B test is unlikely to be powered at 40 rooms (EV-MKT-02).",
+        "contraindicated_here": []
+      },
+      {
+        "rule_id": "R-29",
+        "rule": "",
+        "status": "APPLIED",
+        "note": "WCAG 2.2 AA target for every direction; likely European Accessibility Act scope for an EU consumer booking service flagged for the owner, including the third-party booking engine (not legal advice).",
+        "contraindicated_here": []
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Room Register",
+      "thesis": "The site is a calm ledger of the 40 rooms. The guest enters dates once and reads down a list of real photographed rooms, each with its floor, orientation and tax-inclusive total, then books the one they have seen.",
+      "reading_path": [
+        "dates-entry-with-window-view",
+        "room-register",
+        "room-page-with-total",
+        "stay-terms",
+        "families-configurations",
+        "reviews",
+        "getting-here",
+        "booking-handoff"
+      ],
+      "hero": {
+        "medium": "owner room photograph (window view) with dates entry",
+        "geometry": "wide low band: photograph across the full width at reduced height, dates entry set on a plain strip below it, never over the image"
+      },
+      "axes": {
+        "information_architecture": "room-first index: every room is a navigable line; categories are filters, not pages",
+        "spatial_grammar": "long horizontal ledger lines, wide low proportions, generous left margin for room names",
+        "typography_voice": "one humanist sans family at reading scale; weight and tabular figures carry hierarchy, no display face",
+        "color_strategy": "neutral white/stone surfaces, cool near-black ink, colour supplied only by the photographs, one photo-sampled functional accent",
+        "media_grammar": "one photograph per room line at consistent scale; room pages add 3-5 photos with view first",
+        "density_rhythm": "dense, quiet list alternating with spacious single-room pages",
+        "interaction_model": "filter-and-list with a persistent stay summary; engine handoff with selection prefilled",
+        "emotional_mechanism": "certainty through specificity: seeing the exact room and total"
+      },
+      "nav_labels": [
+        "Rooms & prices",
+        "Families",
+        "Stay terms",
+        "Getting here",
+        "Guest reviews",
+        "Contact"
+      ],
+      "copy_samples": [
+        "EN: Second floor, facing the sea. Balcony, [size] m², sleeps two. Your 3 nights: [total incl. taxes].",
+        "DE: Zweiter Stock, zum Meer. Balkon, [Fläche] m², für zwei Personen. Ihre 3 Nächte: [Gesamtpreis inkl. Steuern].",
+        "IT: Secondo piano, vista mare. Balcone, [superficie] m², per due persone. Le vostre 3 notti: [totale tasse incluse]."
+      ],
+      "strengths": [
+        "Uses the strongest available proof as the interface",
+        "Makes direct booking uniquely useful versus OTAs",
+        "Price clarity built into the structure, not bolted on"
+      ],
+      "risks": [
+        "Misleading if specific rooms cannot be guaranteed by the engine",
+        "A list can feel administrative without careful pace and photography",
+        "Depends on consistent quality across all 40 photographs"
+      ],
+      "structured_signature": {
+        "hero_geometry": "wide-low-band",
+        "product_layout": "editorial-list",
+        "section_flow": "register-room-terms-booking",
+        "spatial_family": "ledger",
+        "font_display": "source sans 3",
+        "font_body": "source sans 3",
+        "palette_logic": "photo-colour-on-neutral"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Stay Planner",
+      "thesis": "The first screen is a typographic conversation: \"When are you coming, and who is coming with you?\" The answer reshapes the page into the rooms that fit, followed by a day-rhythm photo essay of what the rooms are like morning to evening.",
+      "reading_path": [
+        "stay-question",
+        "matching-rooms",
+        "day-rhythm-photo-essay",
+        "families-configurations",
+        "stay-terms",
+        "reviews",
+        "contact-reception"
+      ],
+      "hero": {
+        "medium": "typographic question with inline date and party fields (text-led, no photograph)",
+        "geometry": "single centred column of large type, fields embedded in the sentence"
+      },
+      "axes": {
+        "information_architecture": "query-first: the page assembles itself around the guest's dates and party",
+        "spatial_grammar": "single narrow column, conversational stacking, no grid",
+        "typography_voice": "one serif family throughout (Literata candidate) in several optical sizes and weights",
+        "color_strategy": "near-neutral paper and ink with almost no hue; photographs supply all colour",
+        "media_grammar": "type first, then a sequenced photo essay ordered by time of day",
+        "density_rhythm": "sparse and slow, one question or answer per screen",
+        "interaction_model": "conversational form with progressive disclosure",
+        "emotional_mechanism": "being personally attended to, like a reception conversation"
+      },
+      "nav_labels": [
+        "Plan your stay",
+        "Rooms",
+        "Families",
+        "Terms",
+        "Reviews",
+        "Contact"
+      ],
+      "copy_samples": [
+        "EN: When would you like to come, and who is travelling with you?",
+        "DE: Wann möchten Sie kommen, und wer reist mit Ihnen?",
+        "IT: Quando desiderate arrivare, e chi viaggia con voi?"
+      ],
+      "strengths": [
+        "Single-family typography option",
+        "Fastest route for returning guests (S3)",
+        "Feels personal without inventing hosts"
+      ],
+      "risks": [
+        "Text-led first screen shows no proof of place; weak first impression for guests who have not seen the hotel",
+        "Conversational forms are harder to make accessible and to translate naturally",
+        "Day-rhythm essay needs light-specific photos that may not exist"
+      ],
+      "structured_signature": {
+        "hero_geometry": "typographic-column",
+        "product_layout": "filtered-list",
+        "section_flow": "query-rooms-essay",
+        "spatial_family": "single-column",
+        "font_display": "literata",
+        "font_body": "literata",
+        "palette_logic": "near-neutral"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Shoreline Plan",
+      "thesis": "An original illustrated plan of the building along the shoreline is the entry point: guests pick a room by where it sits (floor, sea or garden side, distance to the water) and the plan opens the room's photographs and total.",
+      "reading_path": [
+        "shoreline-plan",
+        "orientation-chooser",
+        "room-photo-proof",
+        "total-price-panel",
+        "arrival-and-region",
+        "reviews",
+        "reserve"
+      ],
+      "hero": {
+        "medium": "original architectural illustration of the property plan (not photo-led)",
+        "geometry": "long horizontal panorama, full width, plan read left to right along the coast"
+      },
+      "axes": {
+        "information_architecture": "spatial: rooms found by location on a plan, with a list alternative",
+        "spatial_grammar": "cartographic panorama with annotations and leader lines",
+        "typography_voice": "technical-annotation pairing: humanist sans (Commissioner candidate) with a monospace for plan labels",
+        "color_strategy": "two-ink drawing palette (line colour plus sea tint) with photographs held in neutral frames",
+        "media_grammar": "drawing leads, photographs appear as evidence on selection",
+        "density_rhythm": "one dense explorable plan followed by quiet detail panels",
+        "interaction_model": "explorable map with a synchronised accessible list",
+        "emotional_mechanism": "orientation and anticipation: knowing where you will wake up"
+      },
+      "nav_labels": [
+        "Rooms on the plan",
+        "Prices",
+        "Getting here",
+        "Reviews",
+        "Contact"
+      ],
+      "copy_samples": [
+        "EN: Sea side or garden side, ground floor or top floor: choose where you wake up.",
+        "DE: Meerseite oder Gartenseite, Erdgeschoss oder oben: wählen Sie, wo Sie aufwachen.",
+        "IT: Lato mare o lato giardino, piano terra o ultimo piano: scegliete dove svegliarvi."
+      ],
+      "strengths": [
+        "Non-photo-led route that is still factual",
+        "Strong for families comparing configurations and floors",
+        "Very distinct from category and portfolio formulas"
+      ],
+      "risks": [
+        "Requires an accurate plan (PR7) that does not yet exist",
+        "Interactive maps are an accessibility and mobile risk",
+        "Illustration may feel less luxurious than photography for a first impression"
+      ],
+      "structured_signature": {
+        "hero_geometry": "illustrated-panorama",
+        "product_layout": "map-plus-list",
+        "section_flow": "plan-room-price",
+        "spatial_family": "cartographic",
+        "font_display": "commissioner",
+        "font_body": "commissioner",
+        "palette_logic": "two-ink-drawing"
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Wide low band and ledger lines give a distinctive horizontal calm; risk of monotony over 40 lines unless room photos vary in crop and the list breaks into floors.",
+      "visual_rhythm": "Dense list versus spacious room page gives a clear two-beat rhythm; needs a pause (stay terms, reviews) to avoid an endless scroll.",
+      "information_order": "Strongest of the three: dates, rooms, total, terms in task order; families and reviews reachable from labels.",
+      "imagery": "Uses all owner photos as proof; quality depends on consistency of the 40-room shoot and on having window views.",
+      "typography": "A single sans at reading scale suits a ledger and breaks the portfolio's serif-display habit; risk of reading as administrative unless spacing and photography carry the luxury. Must test German compound room names at mobile width.",
+      "color": "Neutral surfaces leave colour to the real rooms; a single functional accent risks feeling austere if too sparse, and cool neutrals must not read as clinical next to warm interiors.",
+      "interaction": "Filter-and-list is conventional and robust; persistent summary must not obscure focus on mobile.",
+      "emotional_narrative": "Certainty through specificity carries from first screen to handoff, provided the engine handoff keeps the room and total visible."
+    },
+    "D2": {
+      "composition": "Elegant single column but conventional; little to remember once the question is answered.",
+      "visual_rhythm": "Slow and even; may feel too slow for returning guests after the first answer.",
+      "information_order": "Good for intent-led guests, poor for browsers who want to see rooms before stating dates.",
+      "imagery": "First screen has no proof at all; photo essay needs time-of-day images we may not have.",
+      "typography": "Single-family system is coherent and restful; risk of flatness in data-heavy room lines.",
+      "color": "Near-neutral leaves all colour to photographs, which suits luxury but gives the brand no identifiable tone.",
+      "interaction": "Sentence-embedded fields are harder to label, translate and test with assistive technology.",
+      "emotional_narrative": "Personal attention is a credible hypothesis, but it promises a human conversation the site then hands to a generic engine."
+    },
+    "D3": {
+      "composition": "The most memorable composition; panorama along the coast is unique to this property if the plan is accurate.",
+      "visual_rhythm": "One dense exploratory moment, then quiet panels; strong contrast but the plan can dominate.",
+      "information_order": "Location before price is right for families, wrong for couples who decide by view and total.",
+      "imagery": "Drawing leads and photos become secondary; under-uses the strongest available asset.",
+      "typography": "Annotation pairing fits the plan but reads technical rather than luxurious.",
+      "color": "Two-ink drawing is distinctive; needs care so the sea tint does not become a cliché blue.",
+      "interaction": "Explorable map needs a synchronised list and keyboard model; highest build and test cost.",
+      "emotional_narrative": "Anticipation of waking by the sea is strong, but depends on a plan asset that does not yet exist."
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "It turns the strongest available proof (photographs of all 40 rooms, PR1) and the tax-inclusive rate table (PR2) into the decision interface, which directly serves O1 and needs N1 and N2.",
+      "It gives guests a reason to book direct that is true and that an OTA category listing cannot match, without any comparative or discount claim (R-24).",
+      "Its task layer is conventional (filter, list, summary, handoff) while its expression (ledger geometry, low wide band) is distinct (R-03)."
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "Its first screen shows no proof of the place, which is weakest for first-time guests coming from an OTA, and its conversational form adds translation and accessibility risk across three locales."
+      },
+      {
+        "id": "D3",
+        "reason": "It depends on an accurate property plan that does not exist yet (PR7) and puts the strongest asset, the room photographs, in a secondary role; the explorable map also carries the highest accessibility and build cost."
+      }
+    ],
+    "borrowed": [
+      {
+        "from": "D3",
+        "element": "A small orientation diagram (floor and sea/garden side) on each room line, produced only once PR7 exists"
+      },
+      {
+        "from": "D2",
+        "element": "The plain question \"When are you coming, and who is coming with you?\" as the label of the dates entry"
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "DC1",
+      "area": "composition",
+      "decision": "Hero is a wide, reduced-height band of one owner room photograph with the dates entry on a plain strip beneath it, never overlaid on the image.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-08"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "A low, wide proportion echoes the horizon line and the ledger structure, and keeps the photograph unobscured."
+        }
+      ]
+    },
+    {
+      "id": "DC2",
+      "area": "information-architecture",
+      "decision": "Room-first structure: a register of all rooms filtered by dates, party and orientation; one stay-terms page linked from every price; labels sized for German and Italian.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N5"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-09"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-BEH-12"
+        }
+      ]
+    },
+    {
+      "id": "DC3",
+      "area": "typography",
+      "decision": "Candidate system: Source Sans 3 alone at reading scale (no display face); room names by weight, totals and dates in tabular figures; sentence case throughout, no tracked uppercase or eyebrow labels. Alternatives kept for the handoff comparison: Literata single-family (D2), Commissioner plus IBM Plex Mono (D3).",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-14"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-04"
+        },
+        {
+          "type": "ARTISTIC_JUDGMENT",
+          "rationale": "A register of rooms and totals reads like a well-set timetable; one calm sans at reading scale lets the photographs, not headlines, carry the luxury, and avoids the portfolio house pairing."
+        }
+      ]
+    },
+    {
+      "id": "DC4",
+      "area": "color",
+      "decision": "Neutral white/stone surfaces and cool near-black ink; colour comes from the room photographs; a single functional accent sampled from the inspected photos for focus and booking; contrast tested per token pair; no cream paper, no warm decorative accent, no colour-emotion claims.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-13"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-05"
+        },
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        }
+      ]
+    },
+    {
+      "id": "DC5",
+      "area": "imagery",
+      "decision": "Every room line uses that room's own photograph with a desktop and 375 px crop keeping window and bed visible; no overlays; shot list for shore, shared spaces and staff; no stock.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "PR1"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-11"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-12"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ART-09"
+        }
+      ]
+    },
+    {
+      "id": "DC6",
+      "area": "conversion",
+      "decision": "Dates entry in the first viewport; tax-inclusive total on every room line after dates are entered; price, conditions and book action grouped; selection handed to the booking engine prefilled; direct-booking benefits shown only when owner-confirmed.",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "O1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N2"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-27"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-24"
+        }
+      ]
+    },
+    {
+      "id": "DC7",
+      "area": "interaction",
+      "decision": "Persistent stay summary (dates, guests, room, total) across register, room page and handoff; designed empty, engine-error and confirmation states; engine failure falls back to phone/email with the selection kept.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-28"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-25"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O3"
+        }
+      ]
+    },
+    {
+      "id": "DC8",
+      "area": "accessibility",
+      "decision": "Register as a semantic list with real headings; native date inputs or a tested accessible picker; sticky summary never covers focused elements; reflow at 320 px; reduced motion honoured.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-29"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-01"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-13"
+        }
+      ]
+    },
+    {
+      "id": "DC9",
+      "area": "copy",
+      "decision": "Copy states what the photographs show (floor, orientation, balcony, size) and avoids superlatives; German and Italian are native-edited, not translated taglines.",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "T1"
+        },
+        {
+          "type": "USER_NEED",
+          "ref": "N4"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-23"
+        }
+      ]
+    },
+    {
+      "id": "DC10",
+      "area": "performance",
+      "decision": "Responsive AVIF/WebP with lazy loading below the first room lines; one served font family pair with only required weights; LCP/INP/CLS measured before release.",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "R-20"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-UX-11"
+        }
+      ]
+    },
+    {
+      "id": "DC11",
+      "area": "conversion",
+      "decision": "Reviews shown as the complete verified set from the booking engine with its verification statement, sorted by recency by default, not a hand-picked carousel.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N3"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "PR3"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "EV-ETH-06"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-04"
+        }
+      ]
+    },
+    {
+      "id": "DC12",
+      "area": "interaction",
+      "decision": "Before handoff, a site-styled summary page in the guest's language restates room, dates, total and terms; the engine is opened with the locale parameter and, if supported, the hotel's theme.",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "N4"
+        },
+        {
+          "type": "EVIDENCE",
+          "ref": "R-28"
+        },
+        {
+          "type": "OBJECTIVE",
+          "ref": "O3"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL1",
+      "text": "Total price for your dates, including taxes",
+      "type": "price",
+      "source": "USER_GIVEN",
+      "evidence_ref": "PR2",
+      "visible_label": "Incl. taxes, from the hotel rate table"
+    },
+    {
+      "id": "CL2",
+      "text": "Verified guest reviews",
+      "type": "rating",
+      "source": "VERIFIED_EXTERNAL",
+      "evidence_ref": "PR3",
+      "visible_label": "Reviews from guests who stayed, verified by [booking engine]; how verification works linked"
+    },
+    {
+      "id": "CL3",
+      "text": "Room available for your dates",
+      "type": "availability",
+      "source": "LIVE_DATA",
+      "evidence_ref": "PR4",
+      "visible_label": "Live from our booking system, checked [time]"
+    },
+    {
+      "id": "CL4",
+      "text": "Photographs show the actual room (or a room of this type)",
+      "type": "other",
+      "source": "USER_GIVEN",
+      "evidence_ref": "PR1",
+      "visible_label": "\"This room\" or \"a room of this type\", depending on engine capability"
+    },
+    {
+      "id": "CL5",
+      "text": "Reasons to book direct",
+      "type": "other",
+      "source": "PLACEHOLDER",
+      "evidence_ref": "PR6",
+      "visible_label": true
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "clear-total-price",
+      "purpose": "Remove price uncertainty that sends guests back to OTAs",
+      "honest_basis": "Owner rate table with taxes (PR2)"
+    },
+    {
+      "tactic": "genuine-reviews",
+      "purpose": "Trust in a small hotel's own site",
+      "honest_basis": "Booking-engine verified reviews with verification statement (PR3)"
+    },
+    {
+      "tactic": "live-availability",
+      "purpose": "Show only rooms that can be booked",
+      "honest_basis": "Booking-engine feed (PR4), time-stamped"
+    },
+    {
+      "tactic": "reassurance-contact",
+      "purpose": "Families with unusual configurations",
+      "honest_basis": "Reception phone/email with real hours and languages (to confirm)"
+    },
+    {
+      "tactic": "risk-reduction",
+      "purpose": "Cancellation and payment confidence",
+      "honest_basis": "Only once written terms exist (PR5, currently MISSING); not shown before"
+    }
+  ],
+  "artifacts": [],
+  "experiments": [
+    {
+      "id": "X1",
+      "status": "PROPOSED",
+      "metric": "Task success and time to state the total for given dates; finding cancellation terms",
+      "variants": [
+        "D1 prototype"
+      ],
+      "sample_size": "5-8 participants per locale (DE, AT, IT)",
+      "duration_days": 14,
+      "method": "Moderated remote usability test with think-aloud",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "X2",
+      "status": "PROPOSED",
+      "metric": "Direct room-night share (O1)",
+      "variants": [
+        "pre-launch 12 months",
+        "post-launch 12 months"
+      ],
+      "sample_size": "All room nights",
+      "duration_days": 365,
+      "method": "Observational before/after with seasonality noted; not causal (EV-MKT-02: 40 rooms unlikely to power an A/B test)",
+      "result": "NOT_RUN"
+    }
+  ],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC6",
+        "DC2",
+        "RP1"
+      ],
+      "notes": "Dates entry in first viewport and totals on every room line serve O1/O3. First pass was WEAK because the plan gave no honest reason to book direct; after RP1 the reason is the room-specific choice plus owner-confirmed benefits (still MISSING), so not STRONG."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC12",
+        "DC7",
+        "RP2"
+      ],
+      "notes": "Certainty through specificity is carried from hero to room page. First pass WEAK: the third-party engine would break language, look and summary at the last step. RP2 adds a site-styled pre-handoff summary and locale/theme handoff; actual engine behaviour unknown."
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC1",
+        "D1"
+      ],
+      "notes": "Architecture idea derives from brief facts (all rooms photographed, 40 rooms, rate table). scripts/anti_generic.py --plan: formula similarity 0.12-0.14, no clone pairs. After RP5, D1 breaks all seven baseline house traits on paper; the legacy signature comparison is exact-string only and proves little. house_style.py check on HTML and rendered comparison NOT_RUN."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": "No design or screens exist at PLAN stage."
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC2",
+        "DC7",
+        "DC8"
+      ],
+      "notes": "Labels with clear scent in three locales, persistent summary, one terms page. Room filtering for 40 items is plausible but untested; X1 proposed."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC8",
+        "DC10"
+      ],
+      "notes": "WCAG 2.2 AA targets, semantic list, native inputs, reduced motion and media budget are specified. Contrast, reflow and performance are NOT_RUN; third-party engine accessibility unknown and flagged (EAA)."
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "DC7",
+        "DC12"
+      ],
+      "notes": "Filter-and-list works as plain HTML forms with enhancement; feasibility of live availability and prefilled deep links depends on the engine (research question)."
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "AUTOMATED_CHECK",
+      "tool": "scripts/design_plan.py validate (includes ethics_scan.scan_plan claims register check)",
+      "evidence_refs": [
+        "CL1",
+        "CL2",
+        "CL3",
+        "CL5",
+        "RP3"
+      ],
+      "notes": "Claims register passes: availability is LIVE_DATA, ratings have evidence_ref, direct-booking benefits are a labelled placeholder. The check covers the register structure only; whether review display is complete and unbiased is a heuristic finding (RP3)."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "RP1",
+      "criterion": "business-alignment",
+      "severity": "P2",
+      "weakness": "First-pass plan had no honest answer to \"why book here instead of the OTA?\"; the only candidate was an unverified price claim.",
+      "proposal": "Make room-specific choice with photo and total the structural reason (DC6, architecture idea); add a direct-booking panel that shows only owner-confirmed benefits, labelled placeholder until PR6 exists.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DC6",
+          "CL5"
+        ],
+        "result": "Plan amended; criterion re-reviewed as ADEQUATE. Not STRONG until owner benefits and engine room-specific booking are confirmed."
+      }
+    },
+    {
+      "id": "RP2",
+      "criterion": "emotional-coherence",
+      "severity": "P2",
+      "weakness": "The final step happens in a third-party booking engine whose language, look and price presentation may contradict the site.",
+      "proposal": "Add a site-styled pre-handoff summary (DC12), pass locale and selection in the deep link, request engine theming, and design the return/confirmation page.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DC12",
+          "SC6",
+          "SC7"
+        ],
+        "result": "Plan amended; engine behaviour remains NOT_RUN and must be observed in a browser."
+      }
+    },
+    {
+      "id": "RP3",
+      "criterion": "evidence-honesty",
+      "severity": "P1",
+      "weakness": "A hand-picked review carousel would misrepresent verified reviews, and the page did not state how reviews are verified (EV-ETH-06).",
+      "proposal": "Show the complete verified set sorted by recency with the engine's verification statement and a link to its method (DC11).",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DC11",
+          "CL2"
+        ],
+        "result": "Plan amended; implementation and the actual review export must still be checked."
+      }
+    },
+    {
+      "id": "RP4",
+      "criterion": "evidence-honesty",
+      "severity": "P0",
+      "weakness": "The register may promise a specific room that the engine cannot guarantee (quality-director challenge).",
+      "proposal": "Label photos \"this room\" only where room-specific booking is guaranteed; otherwise \"a room of this type\"; block release until the engine capability is confirmed.",
+      "status": "APPLIED",
+      "verification": {
+        "basis_type": "NOT_RUN",
+        "tool": "",
+        "evidence_refs": [
+          "CL4"
+        ],
+        "result": "Rule written into CL4 and DC5; engine capability not yet known."
+      }
+    },
+    {
+      "id": "RP5",
+      "criterion": "distinctiveness",
+      "severity": "P2",
+      "weakness": "First D1 draft repeated two portfolio house traits (serif-display-sans-body, warm-paper-ink-palette) found in the bundled house-style baseline.",
+      "proposal": "Single humanist sans at reading scale; neutral surfaces with photo colour and one photo-sampled functional accent (DC3, DC4).",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "tool": "",
+        "evidence_refs": [
+          "DC3",
+          "DC4"
+        ],
+        "result": "Plan re-reviewed against the baseline trait list. Cannot be VERIFIED until scripts/house_style.py check runs on built HTML."
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {}
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json (26 FuresArt designs, scanned 2026-11-19) as pre-filled by design_plan.py init; no live portfolio folder is accessible in this session, so scripts/house_style.py scan was not run.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "warm-paper-ink-palette",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism"
+    ],
+    "house_trait_descriptions": {
+      "giant-fluid-display": "Very large clamp() display type (max 6rem or more)",
+      "numbered-section-labels": "Numbered or Roman-numeral section labels (01 /, II., [06])",
+      "uppercase-tracked-labels": "Uppercase, letter-spaced micro labels",
+      "warm-paper-ink-palette": "Cream/paper background, dark ink and a warm accent",
+      "serif-display-sans-body": "Elegant serif display paired with a clean sans body",
+      "eyebrow-labels": "Small eyebrow/kicker labels above headings",
+      "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")"
+    },
+    "breaks": {
+      "giant-fluid-display": "No display scale at all: type stays at reading size; the room photograph and the register lines dominate the first viewport.",
+      "numbered-section-labels": "No 01/II section labels; wayfinding uses real data (floor, orientation, room category) and plain headings.",
+      "uppercase-tracked-labels": "Sentence case in the body face everywhere; emphasis by weight, never by tracking.",
+      "warm-paper-ink-palette": "Neutral white/stone surfaces, cool near-black ink, colour from the room photographs only; no cream paper and no warm decorative accent.",
+      "serif-display-sans-body": "One humanist sans family for every role (Source Sans 3 candidate); no serif display face.",
+      "eyebrow-labels": "No kicker labels above headings; each room line is self-describing data.",
+      "two-sentence-aphorism": "Headlines are a plain visitor question (\"When are you coming, and who is coming with you?\") or factual room descriptions."
+    },
+    "kept": {},
+    "prior_attempts": [],
+    "prior_attempts_note": "No earlier attempt at this brief is accessible to this session; none recorded rather than invented."
+  },
+  "scenes": [
+    {
+      "id": "SC1",
+      "visitor_question": "Is this the place, and can I check my dates?",
+      "feeling": "calm recognition",
+      "proof": "PR1 room with window view",
+      "leading_medium": "photography",
+      "action": "enter dates and guests",
+      "headline_mode": "quiet"
+    },
+    {
+      "id": "SC2",
+      "visitor_question": "Which rooms fit us, and what do they cost in total?",
+      "feeling": "control",
+      "proof": "PR1, PR2, PR4",
+      "leading_medium": "interface (register)",
+      "action": "open a room",
+      "headline_mode": "typographic-data"
+    },
+    {
+      "id": "SC3",
+      "visitor_question": "What is this specific room really like?",
+      "feeling": "anticipation",
+      "proof": "PR1 (3-5 photos), PR7 orientation",
+      "leading_medium": "photography",
+      "action": "add to stay summary / book",
+      "headline_mode": "descriptive"
+    },
+    {
+      "id": "SC4",
+      "visitor_question": "What if plans change, and what exactly is included?",
+      "feeling": "reassurance",
+      "proof": "PR5 terms (MISSING)",
+      "leading_medium": "editorial-prose",
+      "action": "return to the room",
+      "headline_mode": "descriptive"
+    },
+    {
+      "id": "SC5",
+      "visitor_question": "Do guests like us confirm this?",
+      "feeling": "trust",
+      "proof": "PR3 verified reviews",
+      "leading_medium": "typography",
+      "action": "back to register",
+      "headline_mode": "none"
+    },
+    {
+      "id": "SC6",
+      "visitor_question": "Have I got it right before I pay?",
+      "feeling": "settled certainty",
+      "proof": "PR2 total, PR4 availability",
+      "leading_medium": "interface",
+      "action": "continue to booking engine or call reception",
+      "headline_mode": "quiet"
+    },
+    {
+      "id": "SC7",
+      "visitor_question": "Is it done, and what happens next?",
+      "feeling": "relief",
+      "proof": "Engine confirmation",
+      "leading_medium": "editorial-prose",
+      "action": "save confirmation, plan arrival",
+      "headline_mode": "quiet"
+    }
+  ],
+  "typography": {
+    "status": "DRAFT_NOT_RUN",
+    "candidates_considered": [
+      "Newsreader",
+      "Literata",
+      "Spectral",
+      "Crimson Pro",
+      "EB Garamond (oldstyle-book)",
+      "Source Sans 3",
+      "Alegreya Sans",
+      "Commissioner",
+      "Fira Sans (humanist-reading)",
+      "Instrument Serif (organic-editorial)",
+      "Manrope (geometric-system)",
+      "IBM Plex Mono (monospace-information)"
+    ],
+    "note": "From scripts/font_catalog.py offline seed; the --latin-ext filter returned 0 because latin-ext is unknown for all seed entries. German and Italian glyph specimens and licences NOT_RUN."
+  },
+  "color": {
+    "status": "DRAFT_NOT_RUN",
+    "architectures": [
+      "D1 photo colour on neutral surfaces + one photo-sampled functional accent",
+      "D2 near-neutral paper/ink, photographs supply colour",
+      "D3 two-ink drawing palette"
+    ],
+    "note": "scripts/palette_engine.py select returned dark mineral/aquamarine candidates from a text brief only; not used because no photo hexes are observed yet. Re-run with --photo-hex after inspecting PR1."
+  },
+  "not_run": [
+    "Inspection of the actual room photographs, rate table and review export (fictional brief: assets described, not seen)",
+    "Browser rendering, responsive screenshots, keyboard and screen-reader checks",
+    "Contrast tests of any palette",
+    "Font glyph specimens in DE/IT and licence verification",
+    "Booking-engine capability check (room-specific booking, deep links, locale, theme)",
+    "Portfolio memory refresh: scripts/house_style.py scan on the live portfolio (bundled 2026-11-19 baseline only) and house_style.py check on built HTML",
+    "Usability tests (X1) and direct-share measurement (X2)",
+    "scripts/anti_generic.py --html, scripts/ethics_scan.py --html, site_qa.py: no HTML exists"
+  ]
+}

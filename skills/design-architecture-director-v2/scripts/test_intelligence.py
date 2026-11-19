@@ -474,5 +474,32 @@ class DesignMemoryGate(unittest.TestCase):
         self.assertTrue(plan['design_memory']['house_traits'])
 
 
+class OwnerDirectedAndBackground(unittest.TestCase):
+    def test_dark_page_is_not_warm_paper(self):
+        dark = HOUSE_HTML.replace(':root{', ':root{--night:#180e10;').replace('</style>', 'body{background:var(--night)}</style>')
+        self.assertNotIn('warm-paper-ink-palette', house_style.traits(dark))
+        self.assertIn('warm-paper-ink-palette', house_style.traits(HOUSE_HTML))
+
+    def test_owner_directed_traits_not_counted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            HouseStyle().make_portfolio(tmp)
+            new = Path(tmp) / 'candidate'; new.mkdir(); (new / 'index.html').write_text(HOUSE_HTML, encoding='utf-8')
+            full = house_style.check(tmp, str(new / 'index.html'))
+            owned = house_style.check(tmp, str(new / 'index.html'), owner_directed=full['house_traits'])
+            self.assertEqual([], owned['house_traits_repeated'])
+            self.assertEqual(full['house_traits'], owned['owner_directed_traits'])
+
+    def test_owner_directed_in_plan_needs_user_source(self):
+        p = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        dm = p['design_memory']
+        dm['owner_directed'] = {'traits': ['eyebrow-labels'], 'source': 'model preference'}
+        self.assertIn('USER_GIVEN', errors_of(p))
+        dm['owner_directed']['source'] = 'USER_GIVEN: owner supplied the eyebrow label system from the printed brand book'
+        del dm['breaks']['eyebrow-labels']
+        errs, warns = validate(p)
+        self.assertEqual([], errs)
+        self.assertTrue(any('owner-directed' in w for w in warns))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -66,6 +66,22 @@ def palette(src):
     return out
 
 
+def page_background(src):
+    """Resolve body/html background to a colour when declared via hex or a custom property."""
+    m = re.search(r'(?:^|[\s}])(?:body|html)\s*\{[^}]*?background(?:-color)?:\s*(var\(--([\w-]+)\)|#[0-9a-fA-F]{3,6})', src)
+    if not m:
+        return None
+    value = m.group(1)
+    if value.startswith('var('):
+        d = re.search(r'--' + re.escape(m.group(2)) + r':\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\b', src)
+        if not d:
+            return None
+        value = d.group(1)
+    r, g, b = _hex_to_rgb(value)
+    h, l, s_ = colorsys.rgb_to_hls(r, g, b)
+    return {'hex': value.lower(), 'h': round(h * 360), 'l': round(l, 2)}
+
+
 def fonts(src):
     names = {n.replace('+', ' ').casefold() for n in re.findall(r'family=([A-Za-z+]+)', src)}
     names |= {m.strip().strip('"\'').casefold() for m in re.findall(r'font-family:\s*["\']?([A-Za-z][A-Za-z \-]+)', src) if not m.strip().startswith('var')}
@@ -96,10 +112,12 @@ def traits(src):
     if any(any(s in f for s in SERIF_DISPLAY) for f in fs) and any(any(s in f for s in SANS) for f in fs):
         t.add('serif-display-sans-body')
     pal = palette(src)
+    bg = page_background(src)
     light_warm = any(c['l'] >= 0.82 and (c['h'] <= 60 or c['h'] >= 330) and c['s'] >= 0.15 for c in pal)
     accent_warm = any(0.3 <= c['l'] <= 0.7 and c['s'] >= 0.35 and (c['h'] <= 45 or c['h'] >= 340) for c in pal)
     dark_ink = any(c['l'] <= 0.2 for c in pal)
-    if light_warm and accent_warm and dark_ink:
+    bg_ok = bg is None or (bg['l'] >= 0.8 and (bg['h'] <= 60 or bg['h'] >= 330))
+    if light_warm and accent_warm and dark_ink and bg_ok:
         t.add('warm-paper-ink-palette')
     maxes = [float(m.group(1)) * (16 if m.group(2) == 'rem' else 1) for m in re.finditer(r'font-size:\s*clamp\([^,]+,[^,]+,\s*([\d.]+)(rem|px)\)', low)]
     if maxes and max(maxes) >= 96:
@@ -141,7 +159,7 @@ def scan(root, exclude=()):
             'limits': 'Source-observed traits only; not rendered composition, imagery or quality. Snapshot of the folder at scan time.'}
 
 
-def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7):
+def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7, owner_directed=()):
     cand_folder = Path(html).parent
     if str(root).endswith('.json'):
         memory = json.loads(Path(root).read_text(encoding='utf-8'))
@@ -152,7 +170,8 @@ def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7):
     src = read_design(cand_folder) if Path(html).name == 'index.html' else Path(html).read_text(encoding='utf-8', errors='ignore')
     cand = {'traits': traits(src), 'fonts': fonts(src)}
     house = memory['house_traits']
-    shared = [t for t in cand['traits'] if t in house]
+    owner = [t for t in owner_directed if t in house]
+    shared = [t for t in cand['traits'] if t in house and t not in owner]
     share = round(len(shared) / len(house), 2) if house else 0.0
     neigh = sorted(({'design': f['design'], 'trait_similarity': jaccard(cand['traits'], f['traits']), 'shared_fonts': sorted(set(cand['fonts']) & set(f['fonts']))}
                     for f in memory['fingerprints']), key=lambda x: (-x['trait_similarity'], -len(x['shared_fonts'])))[:5]
@@ -163,7 +182,7 @@ def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7):
         findings.append({'severity': 'FAIL', 'kind': 'near-neighbour', 'detail': f"trait similarity {neigh[0]['trait_similarity']} with {neigh[0]['design']}"})
     if neigh and len(neigh[0]['shared_fonts']) >= 2:
         findings.append({'severity': 'REVIEW', 'kind': 'same-font-pair', 'detail': f"same fonts as {neigh[0]['design']}: {', '.join(neigh[0]['shared_fonts'])}"})
-    return {'candidate': str(html), 'candidate_traits': cand['traits'], 'candidate_fonts': cand['fonts'], 'house_traits': house,
+    return {'candidate': str(html), 'owner_directed_traits': owner, 'candidate_traits': cand['traits'], 'candidate_fonts': cand['fonts'], 'house_traits': house,
             'house_traits_repeated': shared, 'house_share': share, 'nearest': neigh, 'findings': findings,
             'status': 'FAIL' if any(f['severity'] == 'FAIL' for f in findings) else 'PASS_WITH_REVIEW' if findings else 'PASS',
             'portfolio_designs': memory['designs'], 'note': memory['limits']}
@@ -174,7 +193,7 @@ def main(argv=None):
     sp = p.add_subparsers(dest='cmd', required=True)
     s = sp.add_parser('scan'); s.add_argument('--root', required=True); s.add_argument('--output'); s.add_argument('--exclude', action='append', default=[])
     c = sp.add_parser('check'); c.add_argument('--root', required=True); c.add_argument('--html', required=True); c.add_argument('--exclude', action='append', default=[])
-    c.add_argument('--max-house-share', type=float, default=0.5); c.add_argument('--max-neighbour', type=float, default=0.7)
+    c.add_argument('--owner-directed', default='', help='comma-separated house traits the owner explicitly specified (recorded, not counted as repetition)'); c.add_argument('--max-house-share', type=float, default=0.5); c.add_argument('--max-neighbour', type=float, default=0.7)
     a = p.parse_args(argv)
     if a.cmd == 'scan':
         out = scan(a.root, a.exclude)
@@ -186,7 +205,7 @@ def main(argv=None):
         else:
             print(text)
         return 0
-    out = check(a.root, a.html, a.exclude, a.max_house_share, a.max_neighbour)
+    out = check(a.root, a.html, a.exclude, a.max_house_share, a.max_neighbour, [t for t in a.owner_directed.split(',') if t])
     print(json.dumps(out, indent=2, ensure_ascii=False))
     return 1 if out['status'] == 'FAIL' else 0
 
