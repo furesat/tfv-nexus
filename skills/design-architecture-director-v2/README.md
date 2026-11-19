@@ -1,4 +1,4 @@
-# Design Architecture Director Studio 2.3.0
+# Design Architecture Director Studio 2.3.1
 
 A research-driven design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
 
@@ -20,8 +20,8 @@ Build both packages from the canonical source (deterministic, offline):
 ```sh
 cd skills/design-architecture-director-v2
 python3 scripts/check_package.py
-python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v2.3.0-chatgpt.zip
-python3 scripts/package_studio.py --target claude  --output ../../dist/design-architecture-director-studio-v2.3.0-claude.zip
+python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v2.3.1-chatgpt.zip
+python3 scripts/package_studio.py --target claude  --output ../../dist/design-architecture-director-studio-v2.3.1-claude.zip
 ```
 Both ZIPs contain one folder, `design-architecture-director-v2/`, with `SKILL.md` at its root (Agent Skills layout). The ChatGPT build adds `agents/openai.yaml` (display name and default prompt) and `chatgpt-project/`. The Claude build omits these OpenAI-only files. CI also publishes both ZIPs as workflow artifacts.
 
@@ -48,5 +48,9 @@ Ask for the actual job: "Design the homepage for ...", "Redesign ...", "Audit th
 ## Licence
 CC-BY-4.0 for original Skill content. Upstream source notices are preserved in `references/`. Research is summarised in original words; no copyrighted collections are reproduced.
 
-## New 2.3.0 Visual-First Gate
+## New 2.3.1 Visual-First Gate
 Plan and select as before; generate a real artboard for the chosen direction, implement it as responsive code, and compare a real screenshot. See `references/studio/VISUAL_FIRST_CONTRACT.md` and `scripts/visual_first.py`. It is a workflow plus offline verifier, NOT a bundled image or browser generation API.
+
+## Visual-First 2.3.1: Art direction before visuals
+
+Think → justified emotional choices (ten layers, relevant source reviews) → render a REAL UI reference image → code → browser screenshot → compare → repair → second screenshot → review. New offline tools: scripts/art_direction.py, scripts/visual_first.py and scripts/no_stock_icons.py. Read references/studio/ART_DIRECTION_CONSTITUTION.md. All legacy Studio evidence, semantic clone and site QA checks are still active. No bundled image generator or browser, and no modifications to TFV Nexus WordPress runtime.
