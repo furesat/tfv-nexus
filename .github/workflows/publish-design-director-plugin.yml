@@ -1,0 +1,102 @@
+name: Publish Design Director Studio plugin ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-design-director-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canonical Studio skill and regression suite
+        working-directory: skills/design-architecture-director-v2
+        run: |
+          python3 scripts/check_package.py
+          python3 scripts/sync_to_studio.py --check
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Build official skill ZIPs
+        working-directory: skills/design-architecture-director-v2
+        run: |
+          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-director-skill-chatgpt-v2.2.0.zip
+          python3 scripts/package_studio.py --target claude --output ../../dist/design-director-skill-claude-v2.2.0.zip
+      - name: Build complete ChatGPT Plugin ZIP from canonical skill
+        run: |
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+          base = Path('dist')
+          source = base / 'design-director-skill-chatgpt-v2.2.0.zip'
+          output = base / 'design-director-studio-plugin-v2.2.1.zip'
+          manifest = {
+            '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+            'name': 'design-architecture-director-studio',
+            'version': '2.2.1',
+            'description': 'Design Director Studio 2.2 with the latest PR 106 originality and PLAN-validation fixes.',
+            'author': {'name': 'FuresArt'},
+            'license': 'CC-BY-4.0',
+            'keywords': ['web-design', 'art-direction', 'typography', 'accessibility', 'wordpress'],
+            'extensions': {
+              'com.openai': {
+                'interface': {
+                  'category': 'Creativity',
+                  'displayName': 'Design Director Studio 2.2',
+                  'developerName': 'FuresArt',
+                  'shortDescription': 'Evidence-led design and anti-clone reviews',
+                  'longDescription': 'Complete Design Architecture Director Studio 2.2 library with original references, scripts, tests and anti-generic design checks. Plugin packaging version 2.2.1 includes fixes merged through PR 106. No MCP service or automatic deployment is bundled.',
+                  'defaultPrompt': [
+                    'Use Design Director Studio 2.2 for three different directions and an original website.',
+                    'Audit this design with Studio 2.2 and explain the repeated house traits.',
+                    'Run Design Director 2.2 PLAN validation without building a site.'
+                  ]
+                }
+              }
+            }
+          }
+          codex = {k: v for k, v in manifest.items() if k not in ('$schema', 'extensions')}
+          codex['interface'] = manifest['extensions']['com.openai']['interface']
+          codex['skills'] = './skills'
+          readme = (
+            '# Design Director Studio 2.2.1 ChatGPT Plugin\n\n'
+            'Contains the canonical v2.2.0 skill after PR #106 fixes. '
+            'Install the ZIP as a ChatGPT Plugin. '
+            'It includes skills, references, scripts, examples and tests, '
+            'but has no embedded MCP server or direct WordPress deployment.\n'
+          )
+          with zipfile.ZipFile(source) as src, zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as dest:
+            entries = [n for n in src.namelist() if n and not n.endswith('/')]
+            assert len(entries) >= 250, f'Expected complete skill package, got {len(entries)} files'
+            for name in entries:
+              assert name.startswith('design-architecture-director-v2/'), name
+              dest.writestr('skills/' + name, src.read(name))
+            dest.writestr('plugin.json', json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+            dest.writestr('.codex-plugin/plugin.json', json.dumps(codex, indent=2, ensure_ascii=False) + '\n')
+            dest.writestr('README.md', readme)
+          with zipfile.ZipFile(output) as z:
+            assert z.testzip() is None
+            assert 'plugin.json' in z.namelist()
+            assert 'skills/design-architecture-director-v2/SKILL.md' in z.namelist()
+            assert 'skills/design-architecture-director-v2/scripts/design_plan.py' in z.namelist()
+            assert 'skills/design-architecture-director-v2/scripts/test_intelligence.py' in z.namelist()
+            assert 'PLAN stage needs critique' in z.read('skills/design-architecture-director-v2/scripts/design_plan.py').decode()
+            print('VALID_PLUGIN_PACKAGE', len(z.namelist()), 'files', output.stat().st_size, 'bytes')
+          PY
+          cd dist
+          sha256sum *.zip | tee SHA256SUMS
+      - name: Publish ZIPs as GitHub Release assets (no Actions artifact quota)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=design-director-studio-v2.2.1
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/design-director-studio-plugin-v2.2.1.zip dist/design-director-skill-chatgpt-v2.2.0.zip dist/design-director-skill-claude-v2.2.0.zip dist/SHA256SUMS --clobber
+          else
+            gh release create "$TAG"               dist/design-director-studio-plugin-v2.2.1.zip               dist/design-director-skill-chatgpt-v2.2.0.zip               dist/design-director-skill-claude-v2.2.0.zip               dist/SHA256SUMS               --target "$GITHUB_SHA"               --title 'Design Director Studio 2.2.1 (PR 106)'               --notes 'ChatGPT plugin 2.2.1 packages canonical Skill 2.2.0 at the PR 106 merge. Includes Python regression fixes. No WP site deployment. Actions artifact quota is bypassed by release assets.'
+          fi
