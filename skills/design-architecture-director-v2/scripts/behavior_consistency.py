@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Conservative cross-check of authored wireframes and task flows.
+
+This only verifies consistency of PLAN intent text. It does not observe a
+browser, verify image/testimonial rights, or measure actual visitor behavior.
+Unknown phrases and missing scene bindings are NOT_VERIFIED, never PASS.
+"""
+import re
+
+TERMINALS = {"submit_booking", "complete_checkout", "register_event", "start_contact", "request_call"}
+ACTIONS = [
+    ("select_concern", r"choose concern|select concern|select (?:question|priority)"),
+    ("inspect_evidence", r"inspect .*?(?:guest evidence|source|testimon|record)|read .*?(?:guest review|evidence)"),
+    ("enter_dates", r"enter dates|enter arrival|arrival and departure|date and occupancy|select dates"),
+    ("review_offers", r"view .*?(?:bookable|available) offers|review offers|show offers"),
+    ("compare_items", r"compare .*?(?:price|offers|room|cancellation)"),
+    ("select_item", r"click room image|click .*?(?:room|offer) (?:photo|tile)|select (?:matched )?room|choose room|select offer"),
+    ("inspect_item", r"inspect .*?(?:photo|image|size|spec|bed)|review room spec"),
+    ("review_total", r"review total|check total|grand total"),
+    ("review_terms", r"review terms|review policy"),
+    ("submit_booking", r"submit booking|complete booking|confirm reservation"),
+    ("complete_checkout", r"complete checkout"),
+    ("start_contact", r"start contact|contact hotel"),
+    ("select_product", r"select product"),
+    ("add_to_cart", r"add to cart"),
+]
+TOP = [
+    ("choose_concern", r"what matters\?|<sleep>|<access>|<sunlight>|choose concern"),
+    ("choose_item", r"<choose room>|room a photo.*room b photo|<select room>"),
+    ("enter_constraints", r"\[arrival\].*\[departure\]|\[dates\].*\[guests\]"),
+    ("compare_offers", r"compare offers"),
+]
+PROOF = [
+    ("attributed_experiences", r"attributed.*?(?:dated|guest|evidence)|dated guest|testimon.*source"),
+    ("item_visual_and_specs", r"(?:room|bathroom).*?(?:photo|spec|bed|size|area)|photo.*?(?:spec|size|bed)"),
+    ("live_offers", r"offer / room / total|available offers|bookable offers|live availability"),
+]
+FIRST_FROM_ACTION = {
+    "select_item": "choose_item", "select_concern": "choose_concern",
+    "enter_dates": "enter_constraints", "review_offers": "compare_offers",
+    "select_product": "choose_product", "start_contact": "contact_human",
+}
+FIRST_ACTION = {v: k for k, v in FIRST_FROM_ACTION.items()}
+PROOF_ACTION = {
+    "attributed_experiences": "inspect_evidence",
+    "item_visual_and_specs": "inspect_item", "live_offers": "review_offers",
+}
+GROUP = {"choose_item": "item", "choose_concern": "concern",
+         "enter_constraints": "date", "compare_offers": "offer"}
+
+
+def match(value, patterns):
+    if not isinstance(value, str):
+        return None
+    return next((code for code, pat in patterns if re.search(pat, value.casefold())), None)
+
+
+def extract(direction):
+    wire, flow = direction.get("wireframe_text"), direction.get("observable_task_flow")
+    if not isinstance(wire, dict) or not isinstance(flow, list) or not flow:
+        return None
+    steps = [match(s, ACTIONS) for s in flow]
+    first_flow = FIRST_FROM_ACTION.get(steps[0])
+    first_top = match(wire.get("top"), TOP)
+    proof_wire = match(wire.get("middle"), PROOF)
+    proof_flow = next((proof for proof, action in PROOF_ACTION.items() if action in steps[1:3]), None)
+    return {
+        "steps": steps, "first_flow": first_flow, "first_top": first_top,
+        "first_decision": first_flow if first_flow and first_flow == first_top else None,
+        "proof_wire": proof_wire, "proof_flow": proof_flow,
+        "proof_mechanism": proof_wire if proof_wire and proof_wire == proof_flow else None,
+        "grouping_key": GROUP.get(first_top),
+    }
+
+
+def issue(direction, severity, kind, message):
+    return {"severity": severity, "kind": kind,
+            "detail": str(direction.get("id", "?")) + ": " + message}
+
+
+def direction_audit(direction):
+    contract = direction.get("behavior_contract")
+    inferred = extract(direction)
+    if inferred is None or not isinstance(contract, dict):
+        return [issue(direction, "REVIEW", "NOT_VERIFIED_ARTIFACTS",
+                      "No complete authored wireframe/task-flow/contract cross-check available.")], inferred
+    findings = []
+    if not inferred["first_decision"]:
+        findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_FIRST_CLICK",
+                              "First action and top wireframe cannot be jointly classified."))
+    elif contract.get("first_decision") != inferred["first_decision"]:
+        findings.append(issue(direction, "FAIL", "FAIL_FIRST_DECISION_TRACE",
+                              "Claimed first decision conflicts with first task action and top wireframe."))
+    if not inferred["proof_mechanism"]:
+        findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_PROOF",
+                              "Primary proof cannot be independently reconciled across task and wireframe."))
+    elif contract.get("proof_mechanism") != inferred["proof_mechanism"]:
+        findings.append(issue(direction, "FAIL", "FAIL_PROOF_TRACE",
+                              "Declared proof contradicts the visible primary evidence."))
+    if inferred["grouping_key"] and contract.get("grouping_key") != inferred["grouping_key"]:
+        findings.append(issue(direction, "FAIL", "FAIL_GROUPING_TRACE",
+                              "Declared grouping contradicts the first visible selector."))
+    steps = inferred["steps"]
+    if any(step is None for step in steps):
+        findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_ACTIONS",
+                              "Unrecognized task-flow phrases, no automatic fidelity claim."))
+    elif isinstance(contract.get("action_path"), list):
+        declared = contract["action_path"]
+        invented = set(declared) - set(steps)
+        omitted = set(steps) - set(declared)
+        critical = {"select_concern", "inspect_evidence", "enter_dates", "submit_booking"}
+        if (invented | omitted) & critical:
+            findings.append(issue(direction, "FAIL", "FAIL_ORDERED_TASK_GRAPH",
+                                  "Critical actions inserted or omitted: declared=" + repr(declared) + ", actual=" + repr(steps)))
+        elif invented or omitted:
+            findings.append(issue(direction, "REVIEW", "REVIEW_ACTION_COVERAGE",
+                                  "Noncritical action missing/added: declared=" + repr(declared) + ", actual=" + repr(steps)))
+        elif declared != steps:
+            findings.append(issue(direction, "REVIEW", "REVIEW_ACTION_ORDER",
+                                  "Same actions but different order: declared=" + repr(declared) + ", actual=" + repr(steps)))
+    # Scene names do not prove the correct components exist. Optional bindings
+    # are checked when provided, otherwise explicitly NOT_VERIFIED.
+    bindings = direction.get("scene_components")
+    if not isinstance(bindings, dict):
+        findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_SCENE_BINDING",
+                              "scene_refs exist only as tokens; provide role/region/action/proof component bindings."))
+    else:
+        refs = contract.get("scene_refs", {})
+        role_rules = {
+            "first_decision": ("top", FIRST_ACTION.get(contract.get("first_decision")), None),
+            "proof": ("middle", PROOF_ACTION.get(contract.get("proof_mechanism")),
+                      contract.get("proof_mechanism")),
+            "action_entry": ("bottom", None, None),
+        }
+        for role, (region, expected_action, expected_proof) in role_rules.items():
+            binding = bindings.get(refs.get(role)) if isinstance(refs, dict) else None
+            if not isinstance(binding, dict):
+                findings.append(issue(direction, "REVIEW", "NOT_VERIFIED_SCENE_BINDING",
+                                      "Missing component mapping for " + role))
+                continue
+            if binding.get("role") != role or binding.get("region") != region:
+                findings.append(issue(direction, "FAIL", "FAIL_SCENE_ROLE_BINDING",
+                                      "Component role/region contradicts " + role))
+            if expected_action and binding.get("action") != expected_action:
+                findings.append(issue(direction, "FAIL", "FAIL_SCENE_ACTION_BINDING",
+                                      "Component action contradicts " + role))
+            if expected_proof and binding.get("proof_mechanism") != expected_proof:
+                findings.append(issue(direction, "FAIL", "FAIL_SCENE_PROOF_BINDING",
+                                      "Component proof contradicts " + role))
+    return findings, inferred
+
+
+def _core(steps):
+    return tuple(steps[:-1] if steps and steps[-1] in TERMINALS else steps)
+
+
+def review_plan(plan):
+    directions = plan.get("directions", [])
+    audits = [direction_audit(d) for d in directions]
+    pairs = []
+    for i, a in enumerate(directions):
+        pa = audits[i][1]
+        if pa is None or None in pa["steps"]:
+            continue
+        for j in range(i + 1, len(directions)):
+            b, pb = directions[j], audits[j][1]
+            if pb is None or None in pb["steps"]:
+                continue
+            if (pa["first_decision"] and pa["first_decision"] == pb["first_decision"]
+                    and pa["proof_mechanism"] and pa["proof_mechanism"] == pb["proof_mechanism"]
+                    and len(_core(pa["steps"])) >= 3 and _core(pa["steps"]) == _core(pb["steps"])):
+                pairs.append({
+                    "severity": "FAIL", "kind": "FAIL_SEMANTIC_TASK_GRAPH_CLONE",
+                    "detail": f"{a.get('id')}/{b.get('id')}: authored tasks have the same first decision, primary proof and preterminal graph, despite declared contract differences."
+                })
+    return {
+        "directions": [{"direction": d.get("id"), "derived": audit[1], "findings": audit[0]}
+                       for d, audit in zip(directions, audits)],
+        "pairwise": pairs,
+        "note": "Author-authored PLAN artifacts only. Not an observed browser or user journey."
+    }
