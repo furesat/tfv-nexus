@@ -32,13 +32,16 @@ jobs:
         run: python3 scripts/evidence.py validate
       - name: Validate reference design plan
         run: python3 scripts/design_plan.py validate --input examples/design-plan-luxury-hotel.json
-      - name: Run legacy, V2.1, V2.2 and V2.2.3 regression tests without model APIs
+      - name: Run legacy, V2.1, V2.2, V2.2.3 and V2.2.4 regression tests without model APIs
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
-      - name: Verify archived A/B with raw native CLI outputs and exact exit codes
+      - name: Verify archived A/B/C with raw native CLI outputs and exact exit codes
         run: |
           set +e
-          for PLAN in A B; do
-            INPUT="examples/adversarial/contract-wireframe-${PLAN}.json"
+          for PLAN in A B C; do
+            case "$PLAN" in
+              A|B) INPUT="examples/adversarial/contract-wireframe-${PLAN}.json" ;;
+              C) INPUT="examples/adversarial/keyword-camouflage-C.json" ;;
+            esac
             for VALIDATOR in anti_generic design_plan; do
               if [ "$VALIDATOR" = anti_generic ]; then
                 python3 scripts/anti_generic.py --plan "$INPUT" > "/tmp/${PLAN}_${VALIDATOR}.stdout" 2> "/tmp/${PLAN}_${VALIDATOR}.stderr"
@@ -46,12 +49,14 @@ jobs:
                 python3 scripts/design_plan.py validate --input "$INPUT" > "/tmp/${PLAN}_${VALIDATOR}.stdout" 2> "/tmp/${PLAN}_${VALIDATOR}.stderr"
               fi
               STATUS=$?
-              echo "STUDIO223_PLAN=${PLAN} VALIDATOR=${VALIDATOR} EXIT_CODE=${STATUS}"
+              echo "STUDIO224_PLAN=${PLAN} VALIDATOR=${VALIDATOR} EXIT_CODE=${STATUS}"
               echo "BEGIN_STDOUT"; cat "/tmp/${PLAN}_${VALIDATOR}.stdout"; echo "END_STDOUT"
               echo "BEGIN_STDERR"; cat "/tmp/${PLAN}_${VALIDATOR}.stderr"; echo "END_STDERR"
-              if [ "$PLAN" = A ]; then [ "$STATUS" -eq 0 ] || exit 1
-              else [ "$STATUS" -eq 1 ] || exit 1
-                   grep -q FAIL_SEMANTIC_TASK_GRAPH_CLONE "/tmp/${PLAN}_${VALIDATOR}.stdout" || exit 1
+              if [ "$PLAN" = A ]; then
+                [ "$STATUS" -eq 0 ] || exit 1
+              else
+                [ "$STATUS" -eq 1 ] || exit 1
+                grep -q FAIL_SEMANTIC_TASK_GRAPH_CLONE "/tmp/${PLAN}_${VALIDATOR}.stdout" || exit 1
               fi
             done
           done
