@@ -4,4 +4,6 @@ The full 2.3.2 principles still apply: beautiful, emotionally appropriate and or
 
 In VIRE-on mode, capture an uncensored first intuition first, materialize it into a REAL image, observe the image without seeing its earlier explanation, then KEEP/REFINE/REIMAGINE. Only AFTER a visual choice has survived reflection, complete the full ten-layer art-direction register. This keeps creative exploration free of premature rationalization. In VIRE-off legacy mode, the full register continues to precede image generation.
 
+**Microcopy authenticity:** Never add decorative "the theme is...", "this is a visual metaphor", "not real data", AI originality claims or fake analysis labels to demonstrate that the design followed research rules. If the user needs a disclosure, serve it where the interaction occurs or in accessible information with precise language. Do not impose a slash-separated triptych or all-caps caption as a house style. Silence and unlabelled visual composition may be the strongest art direction.
+
 Original icon creation, material plausibility, brand-specific choices, accessible controls, ethical claims, responsive screenshots, visual repair and anti-generic rules remain mandatory. Good visual ideas do not need modification for novelty alone. See [VIRE_PROTOCOL](VIRE_PROTOCOL.md).
