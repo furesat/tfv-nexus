@@ -272,6 +272,27 @@ class Scanners(unittest.TestCase):
         self.assertGreaterEqual(anti_generic.formula_similarity(['hero', 'logos', 'features', 'zigzag', 'testimonials', 'pricing', 'faq', 'cta']), 0.9)
         self.assertEqual(0.0, anti_generic.formula_similarity(['panorama', 'rooms-by-view', 'lake-day', 'boathouse']))
 
+    def test_shared_photo_hero_triggers_semantic_review_not_clone_failure(self):
+        plan = {'directions': [
+            {'id': 'photo-room', 'hero': {'medium': 'Gerçek oda fotoğrafı', 'geometry': 'split'},
+             'reading_path': ['room-evidence', 'dates', 'booking']},
+            {'id': 'photo-album', 'hero': {'medium': 'Photographic coastal album', 'geometry': 'stacked'},
+             'reading_path': ['gallery-cover', 'captioned-rooms', 'rates']},
+            {'id': 'price-matrix', 'hero': {'medium': 'Vergiler dahil fiyat tablosu', 'geometry': 'matrix'},
+             'reading_path': ['total-price', 'filters', 'confirmed-booking']},
+        ]}
+        report = anti_generic.review_plan(plan)
+        self.assertEqual([], report['pairwise'])
+        self.assertEqual(1, len(report['pairwise_reviews']))
+        self.assertEqual('shared-photo-led-mechanism', report['pairwise_reviews'][0]['kind'])
+        self.assertIn('photo-room/photo-album', report['pairwise_reviews'][0]['detail'])
+
+    def test_original_fixture_surfaces_portfolio_semantic_review_as_warning(self):
+        plan = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        errors, warnings = validate(plan)
+        self.assertEqual([], errors)
+        self.assertTrue(any('shared-photo-led-mechanism' in warning for warning in warnings))
+
     def test_multilingual_cliches(self):
         self.assertTrue(anti_generic.cliches_in('Erleben Sie ein unvergessliches Wochenende'))
         self.assertTrue(anti_generic.cliches_in('Eşsiz deneyim için keşfedin'))
