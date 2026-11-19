@@ -218,7 +218,11 @@ def run(args):
                 errors.append("STALE_VISUAL_REVIEW")
             if args.require_human:
                 errors.append("HUMAN_REVIEW_NOT_INDEPENDENTLY_VERIFIABLE")
+        learning = None
+        if args.phase == "release" and not errors and m.get("vire_enabled"):
+            learning = vire.learn(args.project, m)
         return emit({"status": "BLOCKED" if errors else "PASS", "errors": errors,
+                     "vire_learning": learning,
                      "limits": "This is a structural gate, not a beauty, accessibility or user-test certification."},
                     2 if errors else 0)
 
@@ -338,12 +342,8 @@ def run(args):
         }
         m["stage"] = "REVIEWED" if args.decision == "approve" else "REVISE_REQUIRED"
         write(dest, m)
-        learning = None
-        if m.get("vire_enabled") and args.decision == "approve":
-            learning = vire.learn(args.project, m)
         return emit({"status": "REVIEW_RECORDED", "decision": args.decision,
-                     "vire_learning": learning,
-                     "basis": "Self-declared review; independent human verification NOT_RUN."})
+                     "basis": "Self-declared review; independent human verification NOT_RUN. Learning is written only after the release gate passes."})
 
     if args.action == "status":
         return emit(m)
