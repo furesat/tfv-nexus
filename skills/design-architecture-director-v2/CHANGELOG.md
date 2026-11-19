@@ -1,3 +1,10 @@
+## 1.0.0 | STAR launch (rename of VIRE 2.3.4)
+
+- Public plugin identity: STAR, displayed as STAR 1.0. The internal semantic version is 1.0.0.
+- Retains FuresArt Design Director VIRE 2.3.4 Open Possibility, visual intuition, blind review, KEEP/REFINE/REIMAGINE, artboard-to-site visual gates, research, accessibility and all prior checks.
+- Installable Agent Skill folder renamed to `star`; historical source directory remains `design-architecture-director-v2` for backwards-compatible source maintenance.
+- No new visual constraints, feature removal, WordPress changes or automatic image/browser execution claimed.
+
 ## 2.3.4 | Open Possibility without creative option quotas
 
 - Add an open-ended associative design philosophy before the mandatory legacy direction comparison. Three directions remain a validator MINIMUM, never a creative maximum.
