@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visual-First 2.3.1: chosen plan -> art rationale -> image -> code -> screenshots -> repair.
+"""Visual-First 2.3.2: optional intuition-first VIRE with sealed visual decision before coding.
 
 The script validates evidence files and comparison provenance, not subjective beauty.
 It cannot independently establish that a PNG actually came from a browser.
@@ -15,6 +15,7 @@ from pathlib import Path
 
 from art_direction import prompt as art_prompt, seed as seed_art, validate as validate_art
 from no_stock_icons import check_text as icon_policy_findings
+import vire
 
 WEB_TEXT_EXT = frozenset((".html", ".htm", ".css", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"))
 WEB_ASSET_EXT = frozenset((".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2"))
@@ -131,23 +132,35 @@ def run(args):
         if dest.exists():
             raise ValueError("Existing visual-first evidence cannot be silently overwritten.")
         art = seed_art(plan, args.project)
+        if args.vire == "on":
+            vire.init(args.project)
         write(dest, {
-            "schema": "visual-first/1.1", "plan": str(p), "plan_sha256": sha(p),
+            "schema": "visual-first/1.2", "plan": str(p), "plan_sha256": sha(p),
+            "vire_enabled": args.vire == "on",
             "direction": chosen, "art_direction": str(art), "art_sha256": None,
             "prompt": str(dest.parent / "generate-desktop.txt"), "reference": None,
             "reference_sha256": None, "reference_source": None,
             "actual": None, "audit": None, "audits": [],
-            "review": None, "stage": "AWAITING_ART_DIRECTION", "created_at": stamp()
+            "review": None, "stage": "FIRST_INTUITION" if args.vire == "on" else "AWAITING_ART_DIRECTION", "created_at": stamp()
         })
-        return emit({"status": "AWAITING_ART_DIRECTION", "art_direction": str(art),
-                     "next": "Fill the entire art-direction.json, then run prepare.",
+        return emit({"status": "FIRST_INTUITION" if args.vire == "on" else "AWAITING_ART_DIRECTION",
+                     "art_direction": str(art),
+                     "first_intuition": str(vire.root(args.project) / "first-intuition.json") if args.vire == "on" else None,
+                     "next": "Fill initial intuition, then prepare; write detailed art direction only AFTER visual reflection."
+                         if args.vire == "on" else "Fill art-direction.json, then prepare.",
                      "plan_warnings": warnings})
 
     m = checked(args.project)
     dest = file(args.project)
     if args.action == "prepare":
         if m.get("reference"):
-            raise ValueError("Reference already attached; changing art direction requires a new run.")
+            raise ValueError("Reference already attached; redesign requires a deliberate REIMAGINE decision.")
+        if m.get("vire_enabled"):
+            output = vire.prepare(args.project, read(m["plan"]))
+            m["stage"] = "RENDER_READY"
+            write(dest, m)
+            return emit({"status": "RENDER_READY", "prompt": output,
+                         "note": "Intuition preserved without premature aesthetic rationalization."})
         art = read(m["art_direction"])
         problems = validate_art(art, read(m["plan"]))
         if problems:
@@ -159,8 +172,30 @@ def run(args):
         return emit({"status": "RENDER_READY", "prompt": m["prompt"],
                      "limits": "This does not prove the research was read or the art is beautiful."})
 
+    if args.action == "finalize-art":
+        if not m.get("vire_enabled"):
+            raise ValueError("finalize-art is for VIRE mode; legacy completes art direction at prepare.")
+        if not m.get("reference"):
+            raise ValueError("Visual reference must be materialized before reasoned art-direction sign-off.")
+        veto = vire.status_errors(args.project, m.get("reference_sha256"))
+        if veto:
+            return emit({"status": "BLOCKED", "errors": veto}, 2)
+        problems = validate_art(read(m["art_direction"]), read(m["plan"]))
+        if problems:
+            return emit({"status": "BLOCKED", "errors": problems}, 2)
+        m["art_sha256"] = sha(m["art_direction"])
+        m["stage"] = "READY_TO_BUILD"
+        write(dest, m)
+        return emit({"status": "READY_TO_BUILD", "art_direction_sha256": m["art_sha256"]})
+
     if args.action == "gate":
-        errors = art_errors(m) if args.phase == "render" else reference_errors(m)
+        errors = (
+            vire.render_errors(args.project) if m.get("vire_enabled") and args.phase == "render"
+            else art_errors(m) if args.phase == "render"
+            else reference_errors(m)
+        )
+        if m.get("vire_enabled") and args.phase != "render":
+            errors.extend(vire.status_errors(args.project, m.get("reference_sha256")))
         if args.phase == "release":
             if not args.site_root:
                 errors.append("MISSING_SOURCE_ICON_AUDIT")
@@ -188,7 +223,7 @@ def run(args):
                     2 if errors else 0)
 
     if args.action == "attach":
-        errors = art_errors(m)
+        errors = vire.render_errors(args.project) if m.get("vire_enabled") else art_errors(m)
         if errors:
             return emit({"status": "BLOCKED", "errors": errors}, 2)
         p = Path(args.reference).resolve()
@@ -203,14 +238,21 @@ def run(args):
             dims = list(im.size)
         if m.get("reference"):
             raise ValueError("A different reference requires a fresh design run.")
+        if m.get("vire_enabled"):
+            vire.attached(args.project, p)
         m.update(reference=str(p), reference_sha256=sha(p),
-                 reference_source=args.source, size=dims, stage="REFERENCE_READY")
+                 reference_source=args.source, size=dims,
+                 stage="BLIND_REVIEW_REQUIRED" if m.get("vire_enabled") else "REFERENCE_READY")
         write(dest, m)
         return emit({"status": "ATTACHED", "dimensions": dims,
-                     "sha256": m["reference_sha256"], "source": args.source})
+                     "sha256": m["reference_sha256"], "source": args.source,
+                     "next": "Open only vire/blind-review-prompt.md and the image, record blind observation before the intention is revealed."
+                       if m.get("vire_enabled") else "Implement from visual reference."})
 
     if args.action == "compare":
         errors = reference_errors(m)
+        if m.get("vire_enabled"):
+            errors.extend(vire.status_errors(args.project, m.get("reference_sha256")))
         if errors:
             return emit({"status": "BLOCKED", "errors": errors}, 2)
         if len(args.capture_details.strip()) < 25:
@@ -296,7 +338,11 @@ def run(args):
         }
         m["stage"] = "REVIEWED" if args.decision == "approve" else "REVISE_REQUIRED"
         write(dest, m)
+        learning = None
+        if m.get("vire_enabled") and args.decision == "approve":
+            learning = vire.learn(args.project, m)
         return emit({"status": "REVIEW_RECORDED", "decision": args.decision,
+                     "vire_learning": learning,
                      "basis": "Self-declared review; independent human verification NOT_RUN."})
 
     if args.action == "status":
@@ -310,7 +356,9 @@ def main():
     init = sub.add_parser("init")
     init.add_argument("--plan", required=True)
     init.add_argument("--project", required=True)
-    for name in ("prepare", "gate", "attach", "compare", "review", "status"):
+    init.add_argument("--vire", choices=("on", "off"), default="on",
+                      help="VIRE is on by default; off preserves legacy 2.3.1 workflow.")
+    for name in ("prepare", "finalize-art", "gate", "attach", "compare", "review", "status"):
         sub.add_parser(name).add_argument("--project", required=True)
     gate = sub.choices["gate"]
     gate.add_argument("--phase", choices=("render", "build", "release"), required=True)
