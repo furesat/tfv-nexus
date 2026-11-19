@@ -273,6 +273,11 @@ class SemanticCloneTrap(unittest.TestCase):
     def setUp(self):
         self.base = json.loads(FIXTURE.read_text(encoding='utf-8'))
         self.base['schema'] = 'design-plan/2.3'
+        # Make literal paths disjoint too: the trap must survive a zero-token-overlap baseline.
+        d2_path = self.base['directions'][1]['reading_path']
+        self.base['directions'][1]['reading_path'] = [
+            'documented-costs' if token == 'prices-and-terms' else token for token in d2_path
+        ]
         values = [
             ('choose_item', 'item_visual_and_specs', 'item',
              ['inspect_item', 'select_item', 'enter_dates', 'review_total', 'submit_booking'],
