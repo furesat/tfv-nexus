@@ -31,5 +31,26 @@ class IconOriginalityTests(unittest.TestCase):
         p=self.run_check('<p>Vienna 1200, handcrafted porcelain. 39 €</p>',".html")
         self.assertEqual(p.returncode,0,p.stdout+p.stderr)
 
+    def test_exposed_internal_qa_note_is_rejected(self):
+        html = '<div class="wave-footer"><span>REPETITION / TENSION / RELEASE</span><span data-en="AN ORIGINAL VISUAL METAPHOR. NO AUDIO ANALYSIS.">AN ORIGINAL VISUAL METAPHOR. NO AUDIO ANALYSIS.</span></div>'
+        p=self.run_check(html,".html")
+        self.assertEqual(p.returncode,2,p.stdout+p.stderr)
+        self.assertIn("creator/QA commentary",p.stdout)
+
+    def test_localized_visible_disclaimer_is_rejected(self):
+        html = '<span data-tr="GÖRSEL YORUM / CANLI SES DEĞİL">ILLUSTRATION / NOT LIVE AUDIO</span>'
+        p=self.run_check(html,".html")
+        self.assertEqual(p.returncode,2,p.stdout+p.stderr)
+
+    def test_technical_note_only_in_report_is_not_flagged(self):
+        html = '<!doctype html><html><head><title>Gallery</title></head><body><main><svg role="img" aria-label="Abstract rhythm, not live audio data"></svg><h1>Stay inside the light.</h1></main></body></html>'
+        p=self.run_check(html,".html")
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+
+    def test_poetic_triptych_is_permitted_when_intentional(self):
+        html = '<main><p>REPETITION / TENSION / RELEASE</p></main>'
+        p=self.run_check(html,".html")
+        self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+
 if __name__=="__main__":
     unittest.main()
