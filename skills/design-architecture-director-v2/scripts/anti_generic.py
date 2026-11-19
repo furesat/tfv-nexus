@@ -17,6 +17,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+import behavior_consistency
+
 FORMULA = ['hero-centered', 'logo-strip', 'feature-cards', 'alternating-rows', 'stats-band', 'testimonials', 'pricing-tiers', 'faq', 'cta-band']
 SYNONYMS = {
     'hero-centered': ['hero', 'centered-hero', 'hero-centered', 'hero-centred', 'hero-headline', 'hero-with-two-ctas', 'hero-image-overlay', 'photo-hero', 'hero-photo', 'hero-video', 'video-hero', 'hero-slider', 'image-hero', 'photo-hero-with-dates'],
@@ -262,8 +264,13 @@ def review_plan(plan):
             jac = path_jaccard(dirs[i].get('reading_path', []), dirs[j].get('reading_path', []))
             if jac > 0.6:
                 pairs.append({'severity': 'FAIL', 'kind': 'direction-clone', 'detail': f"{dirs[i].get('id')}/{dirs[j].get('id')} share {jac} of their reading-path sections"})
+    consistency = behavior_consistency.review_plan(plan)
+    for item, audit in zip(reports, consistency['directions']):
+        item['consistency'] = audit['derived']
+        item['findings'].extend(audit['findings'])
+    pairs.extend(consistency['pairwise'])
     return {'directions': reports, 'pairwise': pairs, 'pairwise_reviews': pairwise_reviews,
-            'note': 'Text/structure triggers only; shared photo-led media requires semantic human review. Visual similarity still needs screenshots and judgement.'}
+            'note': 'Textual PLAN consistency only: no browser/user validation. Missing wireframe/task artifacts remain NOT_VERIFIED.'}
 
 
 class _Text(HTMLParser):
