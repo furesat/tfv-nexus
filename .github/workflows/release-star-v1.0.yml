@@ -1,0 +1,111 @@
+name: Release STAR 1.0
+on:
+  push:
+    branches:
+      - release/star-v1.0
+    paths:
+      - .github/workflows/release-star-v1.0.yml
+      - skills/design-architecture-director-v2/**
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  validate-package-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image test dependency
+        run: python -m pip install pillow
+
+      - name: Check STAR source and full inherited regression suite
+        working-directory: skills/design-architecture-director-v2
+        run: |
+          python3 scripts/check_package.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+
+      - name: Package independent installable STAR 1.0
+        run: |
+          mkdir -p dist
+          cd skills/design-architecture-director-v2
+          python3 scripts/package_star.py --target chatgpt --output ../../dist/star-skill-v1.0.zip
+          cd ../..
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          source = Path("dist/star-skill-v1.0.zip")
+          output = Path("dist/star-v1.0.zip")
+          manifest = {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "name": "star",
+            "version": "1.0.0",
+            "description": "STAR 1.0: an artistic design director with Open Possibility, VIRE, evidence-led planning, real visual reference gates, accessibility and honest visual QA.",
+            "author": {"name": "FuresArt"},
+            "license": "CC-BY-4.0",
+            "keywords": ["design", "art-direction", "open-possibility", "vire", "visual-first"],
+            "extensions": {
+              "com.openai": {
+                "interface": {
+                  "category": "Creativity",
+                  "displayName": "STAR 1.0",
+                  "developerName": "FuresArt",
+                  "shortDescription": "Explore openly, imagine visually, choose deliberately, build and compare.",
+                  "longDescription": "STAR 1.0 is the independent branded version of FuresArt Design Director VIRE 2.3.4. It retains the Open Possibility philosophy, real image-first artboards, blind-review process, KEEP/REFINE/REIMAGINE reflection, research, originality, semantic behavior validators and screenshot comparison workflow. It produces reference prompts and validation tooling; actual image generation, browser screenshots, website deployment and WordPress backend are not bundled.",
+                  "defaultPrompt": [
+                    "Use STAR 1.0 to explore open creative possibilities and produce a unique original site. Visualize the chosen direction first, assess it, code the site and compare a real screenshot if tooling is available.",
+                    "Use STAR 1.0 to critique this design, protect its personality and refine verified visual issues."
+                  ]
+                }
+              }
+            }
+          }
+          codex = {k: v for k, v in manifest.items() if k not in ("$schema", "extensions")}
+          codex["interface"] = manifest["extensions"]["com.openai"]["interface"]
+          codex["skills"] = "./skills"
+          with zipfile.ZipFile(source) as upstream, zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as destination:
+            contents = [p for p in upstream.namelist() if p and not p.endswith("/")]
+            assert len(contents) > 250, len(contents)
+            for path in contents:
+              assert path.startswith("star/"), path
+              destination.writestr("skills/" + path, upstream.read(path))
+            destination.writestr("plugin.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+            destination.writestr(".codex-plugin/plugin.json", json.dumps(codex, ensure_ascii=False, indent=2) + "\n")
+            destination.writestr("README.md", "# STAR 1.0\n\nOpen Possibility and VIRE design skill. Source lineage: FuresArt Design Director VIRE 2.3.4. This plugin does not include an image-generation service or browser. See skills/star/SKILL.md.\n")
+          with zipfile.ZipFile(output) as check:
+            assert check.testzip() is None
+            names = set(check.namelist())
+            assert "skills/star/SKILL.md" in names
+            assert "skills/star/scripts/visual_first.py" in names
+            assert "skills/star/scripts/vire.py" in names
+            assert "skills/star/references/studio/OPEN_POSSIBILITY.md" in names
+            assert "skills/star/agents/openai.yaml" in names
+            fm = check.read("skills/star/SKILL.md").decode("utf8")
+            assert fm.startswith("---\nname: star\n"), fm[:60]
+            assert 'version: "1.0.0"' in fm
+            assert check.read("plugin.json") == json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n"
+            assert json.loads(check.read("plugin.json"))["extensions"]["com.openai"]["interface"]["displayName"] == "STAR 1.0"
+            assert "$star" in check.read("skills/star/agents/openai.yaml").decode()
+            assert "CHOSEN INTUITIVE WORLD" in check.read("skills/star/scripts/vire.py").decode()
+            assert "FAIL_SEMANTIC_TASK_GRAPH_CLONE" in check.read("skills/star/scripts/behavior_consistency.py").decode()
+            print("VALID_STAR_PLUGIN", len(names), output.stat().st_size)
+          PY
+          cd dist
+          sha256sum *.zip > SHA256SUMS
+
+      - name: Publish STAR release (safe rerun)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=star-v1.0
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/star-v1.0.zip dist/star-skill-v1.0.zip dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA" --title "STAR 1.0"
+          else
+            gh release create "$TAG" dist/star-v1.0.zip dist/star-skill-v1.0.zip dist/SHA256SUMS --target "$GITHUB_SHA" --title "STAR 1.0" --notes "Independent STAR 1.0 plugin (internal SemVer 1.0.0). Renamed from FuresArt Design Director VIRE 2.3.4, with Open Possibility, VIRE and inherited creative and QA engine intact. Original releases and WordPress runtime remain unchanged."
+          fi
