@@ -125,6 +125,118 @@ def leading_medium_family(direction):
     return None
 
 
+
+# Bounded, cross-sector behavior codes: not design style names or prose.
+# Same terminal booking/checkout step alone is not treated as clone evidence.
+BEHAVIOR_CODES = {
+    'first_decision': frozenset({
+        'choose_item', 'choose_concern', 'enter_constraints', 'compare_offers',
+        'verify_claim', 'choose_service', 'explore_story', 'choose_event',
+        'choose_product', 'contact_human', 'other',
+    }),
+    'proof_mechanism': frozenset({
+        'item_visual_and_specs', 'attributed_experiences', 'live_offers',
+        'provenance_records', 'verified_credentials', 'material_demonstration',
+        'program_and_logistics', 'conceptual_artwork', 'mixed', 'other',
+    }),
+    'grouping_key': frozenset({
+        'item', 'concern', 'offer', 'date', 'service', 'product',
+        'itinerary', 'theme', 'story', 'other',
+    }),
+    'emotional_transition': frozenset({
+        'desire_to_reassurance', 'uncertainty_to_confidence',
+        'constraints_to_control', 'curiosity_to_discovery',
+        'inspiration_to_commitment', 'trust_to_action',
+        'self_expression_to_participation', 'other',
+    }),
+}
+ACTION_CODES = frozenset({
+    'inspect_item', 'select_item', 'select_concern', 'inspect_evidence',
+    'enter_dates', 'enter_requirements', 'review_offers', 'compare_items',
+    'review_total', 'review_terms', 'submit_booking', 'start_contact',
+    'request_consultation', 'select_product', 'add_to_cart',
+    'complete_checkout', 'review_program', 'register_event',
+    'explore_work', 'choose_tour', 'request_call', 'other',
+})
+TERMINAL_ACTIONS = frozenset({
+    'submit_booking', 'start_contact', 'request_consultation',
+    'complete_checkout', 'register_event', 'request_call',
+})
+
+
+def behavior_contract_errors(direction):
+    """Validate category codes and references to actual plan scenes.
+
+    Scene references establish traceability, NOT honesty of the behavioral
+    descriptions. Wireframes and human task reviews remain required.
+    """
+    d_id = direction.get('id', '?')
+    contract = direction.get('behavior_contract')
+    if not isinstance(contract, dict):
+        return [f'{d_id}: behavior_contract must be an object with five behavior dimensions']
+    errors = []
+    for field, allowed in BEHAVIOR_CODES.items():
+        value = contract.get(field)
+        if value not in allowed:
+            errors.append(f'{d_id}: behavior_contract.{field} must use a documented behavior code')
+    path = contract.get('action_path')
+    if not isinstance(path, list) or len(path) < 3 or any(x not in ACTION_CODES for x in path):
+        errors.append(f'{d_id}: behavior_contract.action_path needs at least 3 ordered known action codes')
+    elif any(a == b for a, b in zip(path, path[1:])):
+        errors.append(f'{d_id}: behavior_contract.action_path repeats an adjacent action')
+    refs = contract.get('scene_refs')
+    scenes = direction.get('reading_path', [])
+    if not isinstance(refs, dict):
+        errors.append(f'{d_id}: behavior_contract.scene_refs must reference actual reading_path tokens')
+    else:
+        for name in ('first_decision', 'proof', 'action_entry'):
+            ref = refs.get(name)
+            if not isinstance(ref, str) or ref not in scenes:
+                errors.append(f'{d_id}: behavior_contract.scene_refs.{name} must reference a reading_path token')
+        if refs.get('first_decision') in scenes and scenes.index(refs['first_decision']) > 1:
+            errors.append(f'{d_id}: behavior_contract first decision must occur in one of the first two scenes')
+    return errors
+
+
+def _core_action_path(contract):
+    path = contract.get('action_path', [])
+    if not isinstance(path, list):
+        return ()
+    return tuple(step for step in path if step not in TERMINAL_ACTIONS)
+
+
+def behavior_pair_review(a, b):
+    """Compare declared behavior, independently of visual labels and prose.
+
+    Rule: first + proof + action path equal => FAIL; >=4 of 5 equal => FAIL;
+    3 equal => REVIEW. A booking terminal alone never counts as same path.
+    """
+    x, y = a.get('behavior_contract'), b.get('behavior_contract')
+    if not isinstance(x, dict) or not isinstance(y, dict):
+        return None
+    same = {
+        key: x.get(key) == y.get(key) for key in (
+            'first_decision', 'proof_mechanism', 'grouping_key',
+            'emotional_transition',
+        )
+    }
+    core_x, core_y = _core_action_path(x), _core_action_path(y)
+    same['action_path'] = bool(core_x) and core_x == core_y
+    n = sum(same.values())
+    triple = same['first_decision'] and same['proof_mechanism'] and same['action_path']
+    if triple or n >= 4:
+        severity, kind = 'FAIL', 'FAIL_SEMANTIC_CLONE'
+    elif n == 3:
+        severity, kind = 'REVIEW', 'REVIEW_BEHAVIOR_OVERLAP'
+    else:
+        return None
+    match = ', '.join(k for k, value in same.items() if value)
+    return {'severity': severity, 'kind': kind,
+            'detail': f"{a.get('id')}/{b.get('id')}: {n}/5 matching declared behaviors ({match}). "
+                      'Check actual wireframes; declared codes can still be dishonest.'}
+
+
+
 def review_plan(plan):
     just = (plan.get('anti_generic') or {}).get('justifications', {})
     dirs = plan.get('directions', [])
@@ -134,6 +246,9 @@ def review_plan(plan):
     for i in range(len(dirs)):
         for j in range(i + 1, len(dirs)):
             a, b = dirs[i], dirs[j]
+            behavioral = behavior_pair_review(a, b)
+            if behavioral:
+                (pairs if behavioral['severity'] == 'FAIL' else pairwise_reviews).append(behavioral)
             if leading_medium_family(a) == leading_medium_family(b) == 'photography':
                 pairwise_reviews.append({
                     'severity': 'REVIEW',
