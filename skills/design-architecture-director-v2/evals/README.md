@@ -25,7 +25,8 @@ A plan passes when the design-plan validator finds no errors and every expectati
 
 | Host | Status for 2.2.0 |
 |---|---|
-| Claude (fresh Claude Code subagents in the build session, same model family as the author) | RUN on 2026-11-19: results in `results/claude-subagent-2026-11-19/` with `SUMMARY.md` |
+| Claude round 1 (fresh Claude Code subagents, same model family as the author; Skill at a577069) | RUN 2026-11-19: `results/claude-subagent-2026-11-19/` (6/6 valid at run time; defects found and fixed) |
+| Claude round 2 (after fixes and the house-style gate) | RUN 2026-11-19: `results/claude-subagent-2026-11-19-r2/` (6/6 valid under the current validator; graded strictly in CI) |
 | ChatGPT / OpenAI models | NOT_RUN: no authorized OpenAI environment or API key was available |
 | Installed-Skill runs in claude.ai or ChatGPT UI | NOT_RUN |
 | Human expert review of results | NOT_RUN |

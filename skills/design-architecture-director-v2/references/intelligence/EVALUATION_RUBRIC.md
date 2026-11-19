@@ -28,6 +28,9 @@ Each gets STRONG, ADEQUATE, WEAK or NOT_ASSESSED, judged against *this* brief's 
 | interaction-feasibility | Buildable with semantic HTML, progressive enhancement, editable | Fragile custom widgets, unmaintainable effects |
 | evidence-honesty | Every claim sourced, proof gaps visible, labels truthful | Invented proof, inflated certainty, PASS without evidence |
 
+## Which pass the evaluation records
+`evaluation[]` records the state **after** the repairs in this plan. The first-pass weakness lives in `repairs[]`, with its criterion, the original weakness and the change. A criterion that was WEAK and was repaired heuristically is usually ADEQUATE, with the repair REVIEWED. For colour tokens use `scripts/contrast.py` (an AUTOMATED_CHECK at token level).
+
 ## Repair protocol
 1. For each WEAK criterion and each verified defect, record a repair: `criterion`, `severity` (P0 harmful/misleading, P1 task or access blocker, P2 craft/UX gap, P3 optional), `weakness`, `proposal`.
 2. Apply the smallest useful change that preserves the identity.

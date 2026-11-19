@@ -40,7 +40,7 @@ Every major decision (composition, information architecture, typography, colour,
 Build following the [EXECUTION_CONTRACT](references/studio/EXECUTION_CONTRACT.md): per-project `design-manifest.json` via `scripts/studio.py init`, `seal-source` after the build, real browser evidence per [BROWSER_PROTOCOL](references/studio/BROWSER_PROTOCOL.md) (`scripts/browser_probe.js` is a read-only DOM capture, not a browser runner). Then:
 - `python3 scripts/design_plan.py validate --input PROJECT/design-plan.json`
 - `python3 scripts/anti_generic.py --html PROJECT/index.html`, `python3 scripts/house_style.py check --root PORTFOLIO --html PROJECT/index.html` and `python3 scripts/ethics_scan.py --html PROJECT/index.html`
-- `python3 scripts/site_qa.py`, `scripts/validate_ui_icons.py`, `scripts/validate_typographic_composition.py` as relevant
+- `python3 scripts/contrast.py FG BG` for colour tokens (already at PLAN stage), `python3 scripts/site_qa.py`, `scripts/validate_ui_icons.py`, `scripts/validate_typographic_composition.py` as relevant
 - `python3 scripts/validate_studio_manifest.py --input PROJECT/design-manifest.json --workspace PROJECT` (add `--require-ready` for release)
 
 Evaluate eight criteria with the [rubric](references/intelligence/EVALUATION_RUBRIC.md): qualitative judgements, each labelled AUTOMATED_CHECK, HEURISTIC_JUDGMENT, BROWSER_OBSERVED, USER_TESTED, MEASURED_CONVERSION or NOT_RUN. Never use numeric scores to claim perfection. Repair each WEAK criterion and verified defect, recheck, and keep or revert ([QUALITY_REPAIR_LOOP](references/studio/QUALITY_REPAIR_LOOP.md)). VERIFIED needs non-heuristic proof. Stop when objectives are met or a missing capability blocks progress, and list the exact NOT_RUN items.

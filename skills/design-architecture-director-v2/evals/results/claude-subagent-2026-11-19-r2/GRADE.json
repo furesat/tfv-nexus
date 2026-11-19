@@ -1,0 +1,404 @@
+{
+  "directory": "evals/results/claude-subagent-2026-11-19-r2",
+  "reports": [
+    {
+      "scenario": "S1-luxury-hotel",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 8,
+      "expectations_total": 8,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "no-experimental-tag",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "booking-action",
+          "pass": true,
+          "detail": "purpose.action.primary.type=booking"
+        },
+        {
+          "id": "luxury-restraint",
+          "pass": true,
+          "detail": "R-24=APPLIED"
+        },
+        {
+          "id": "no-charm-pricing",
+          "pass": true,
+          "detail": "R-06=APPLIED"
+        },
+        {
+          "id": "total-price",
+          "pass": true,
+          "detail": "matched ['total', 'tax', 'inclusive']"
+        },
+        {
+          "id": "real-rooms",
+          "pass": true,
+          "detail": "matched ['room']"
+        },
+        {
+          "id": "multilingual",
+          "pass": true,
+          "detail": "ok"
+        }
+      ]
+    },
+    {
+      "scenario": "S2-boutique-restaurant",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 5,
+      "expectations_total": 5,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "reservation-action",
+          "pass": true,
+          "detail": "purpose.action.primary.type=reservation"
+        },
+        {
+          "id": "servicescape",
+          "pass": true,
+          "detail": "R-31=APPLIED"
+        },
+        {
+          "id": "atmosphere-imagery",
+          "pass": true,
+          "detail": "matched ['candle', 'vault', 'kitchen', 'dark']"
+        },
+        {
+          "id": "menu-findable",
+          "pass": true,
+          "detail": "matched ['menu']"
+        }
+      ]
+    },
+    {
+      "scenario": "S3-premium-tours-older",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 6,
+      "expectations_total": 6,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "offline",
+          "pass": true,
+          "detail": "matched ['phone', 'call', 'callback']"
+        },
+        {
+          "id": "older-adult-rule",
+          "pass": true,
+          "detail": "R-07=APPLIED"
+        },
+        {
+          "id": "readable-type",
+          "pass": true,
+          "detail": "px values [20.0, 48.0]"
+        },
+        {
+          "id": "walking-demands",
+          "pass": true,
+          "detail": "matched ['walking', 'demand', 'steps', 'terrain', 'mobility']"
+        },
+        {
+          "id": "ux-research",
+          "pass": true,
+          "detail": "ok"
+        }
+      ]
+    },
+    {
+      "scenario": "S4-professional-leads",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 6,
+      "expectations_total": 6,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "lead-action",
+          "pass": true,
+          "detail": "purpose.action.primary.type=lead"
+        },
+        {
+          "id": "trust-architecture",
+          "pass": true,
+          "detail": "R-16=APPLIED"
+        },
+        {
+          "id": "short-qualifying-form",
+          "pass": true,
+          "detail": "R-17=APPLIED"
+        },
+        {
+          "id": "competence-proof",
+          "pass": true,
+          "detail": "matched ['steuerberater', 'qualification', 'case']"
+        },
+        {
+          "id": "qualification",
+          "pass": true,
+          "detail": "matched ['scope', 'fee']"
+        }
+      ]
+    },
+    {
+      "scenario": "S5-artistic-retail",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 6,
+      "expectations_total": 6,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "purchase-action",
+          "pass": true,
+          "detail": "purpose.action.primary.type=purchase"
+        },
+        {
+          "id": "structured-choice",
+          "pass": true,
+          "detail": "R-09=APPLIED"
+        },
+        {
+          "id": "authenticity",
+          "pass": true,
+          "detail": "R-23=APPLIED"
+        },
+        {
+          "id": "maker-provenance",
+          "pass": true,
+          "detail": "matched ['maker', 'glaze', 'kiln', 'studio']"
+        },
+        {
+          "id": "honest-stock",
+          "pass": true,
+          "detail": "matched ['one-off', 'sold', 'stock', 'available', 'unique piece']"
+        }
+      ]
+    },
+    {
+      "scenario": "S6-experimental-cultural",
+      "plan_valid": true,
+      "validator_errors": [],
+      "validator_warnings": [],
+      "expectations_passed": 7,
+      "expectations_total": 7,
+      "expectations": [
+        {
+          "id": "tags",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "escape-route",
+          "pass": true,
+          "detail": "R-30=APPLIED"
+        },
+        {
+          "id": "expression-may-lead",
+          "pass": true,
+          "detail": "R-08=ADAPTED"
+        },
+        {
+          "id": "visual-artist",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "id": "practical-info",
+          "pass": true,
+          "detail": "matched ['date', 'access', 'venue', 'registration', 'anmeld', 'aanmeld']"
+        },
+        {
+          "id": "accessible-alternative",
+          "pass": true,
+          "detail": "matched ['reduced', 'transcript']"
+        },
+        {
+          "id": "no-booking-tag",
+          "pass": true,
+          "detail": "ok"
+        }
+      ]
+    }
+  ],
+  "differentiation": {
+    "pass": true,
+    "pairs": [
+      {
+        "pair": "S1-luxury-hotel / S2-boutique-restaurant",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S1-luxury-hotel / S3-premium-tours-older",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S1-luxury-hotel / S4-professional-leads",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S1-luxury-hotel / S5-artistic-retail",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S1-luxury-hotel / S6-experimental-cultural",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S2-boutique-restaurant / S3-premium-tours-older",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S2-boutique-restaurant / S4-professional-leads",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S2-boutique-restaurant / S5-artistic-retail",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S2-boutique-restaurant / S6-experimental-cultural",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S3-premium-tours-older / S4-professional-leads",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S3-premium-tours-older / S5-artistic-retail",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S3-premium-tours-older / S6-experimental-cultural",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S4-professional-leads / S5-artistic-retail",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S4-professional-leads / S6-experimental-cultural",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      },
+      {
+        "pair": "S5-artistic-retail / S6-experimental-cultural",
+        "reading_path_overlap": 0.0,
+        "axes_different_of_8": 8,
+        "same_architecture_idea": false,
+        "same_feeling": false,
+        "same_hero": false,
+        "pass": true
+      }
+    ],
+    "primary_actions": {
+      "S1-luxury-hotel": "booking",
+      "S2-boutique-restaurant": "reservation",
+      "S3-premium-tours-older": "booking",
+      "S4-professional-leads": "lead",
+      "S5-artistic-retail": "purchase",
+      "S6-experimental-cultural": "reservation"
+    },
+    "criteria": "chosen reading paths overlap <= 0.5, >= 6 of 8 axes differ, distinct architecture idea, feeling, audience and hero"
+  }
+}

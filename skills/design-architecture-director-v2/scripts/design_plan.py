@@ -199,7 +199,7 @@ def validate(plan, evidence_ids=None):
         if ch and all(c.get('resolution') == 'REJECTED' for c in ch):
             W.append('every challenge was rejected; check the critique is not ceremonial')
     for c in ch:
-        if c.get('from') not in SPECIALISTS or c.get('to') not in set(SPECIALISTS) | {'direction', 'team'}:
+        if c.get('from') not in SPECIALISTS or c.get('to') not in set(SPECIALISTS) | {'direction', 'team'} | {d.get('id') for d in plan.get('directions', [])}:
             E.append('challenge from/to must name specialists (or direction/team)')
         if not text(c.get('concern'), 15) or c.get('resolution') not in RESOLUTIONS or not text(c.get('outcome'), 10):
             E.append('each challenge needs concern, resolution and outcome')

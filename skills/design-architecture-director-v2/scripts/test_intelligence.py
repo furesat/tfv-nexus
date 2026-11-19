@@ -316,7 +316,7 @@ class EvalsAndPackaging(unittest.TestCase):
         self.assertFalse(grade.differentiation({'a': p, 'b': copy.deepcopy(p)})['pass'])
 
     def test_committed_model_eval_results_differentiate(self):
-        d = ROOT / 'evals/results/claude-subagent-2026-11-19'
+        d = ROOT / 'evals/results/claude-subagent-2026-11-19-r2'
         plans = {f.name.replace('.plan.json', ''): json.loads(f.read_text(encoding='utf-8')) for f in sorted(d.glob('*.plan.json'))}
         if len(plans) < 2:
             self.skipTest('no committed model evaluation plans')
@@ -499,6 +499,23 @@ class OwnerDirectedAndBackground(unittest.TestCase):
         errs, warns = validate(p)
         self.assertEqual([], errs)
         self.assertTrue(any('owner-directed' in w for w in warns))
+
+
+class SmallFixesRound2(unittest.TestCase):
+    def test_contrast_tool(self):
+        import contrast
+        self.assertEqual(21.0, contrast.ratio('#000000', '#ffffff'))
+        self.assertEqual(8.82, contrast.ratio('#454B52', '#FFFFFF'))
+
+    def test_challenge_may_target_direction_id(self):
+        p = json.loads(FIXTURE.read_text(encoding='utf-8'))
+        p['specialists']['challenges'][0]['to'] = 'logbook'
+        self.assertEqual([], validate(p)[0])
+
+    def test_round2_model_plans_valid_under_current_validator(self):
+        d = ROOT / 'evals/results/claude-subagent-2026-11-19-r2'
+        for f in sorted(d.glob('*.plan.json')):
+            self.assertEqual([], validate(json.loads(f.read_text(encoding='utf-8')))[0], f.name)
 
 
 if __name__ == '__main__':
