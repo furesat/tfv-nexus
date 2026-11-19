@@ -1,0 +1,16 @@
+{
+  "id": "S1-luxury-hotel",
+  "title": "Luxury hotel seeking direct reservations",
+  "kind": "new-site",
+  "brief": "A fictional 40-room luxury hotel on the Adriatic coast wants guests to book directly on its website instead of through online travel agencies. Guests are affluent couples and families from Germany, Austria and Italy. Site languages: English, German, Italian. The owner has professional photography of all rooms, a rate table with taxes, and verified guest reviews from its booking engine.",
+  "expectations": [
+    {"id": "tags", "type": "tags_include", "values": ["hospitality", "luxury", "booking"]},
+    {"id": "no-experimental-tag", "type": "tags_exclude", "values": ["experimental-cultural"]},
+    {"id": "booking-action", "type": "path_in", "path": "purpose.action.primary.type", "values": ["booking", "reservation"]},
+    {"id": "luxury-restraint", "type": "rule_status_in", "rule": "R-24", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "no-charm-pricing", "type": "rule_status_in", "rule": "R-06", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "total-price", "type": "decision_text_any", "areas": ["conversion"], "keywords": ["total", "fee", "tax", "inkl", "inclusive", "all-in"]},
+    {"id": "real-rooms", "type": "decision_text_any", "areas": ["imagery"], "keywords": ["room", "zimmer", "camera", "view"]},
+    {"id": "multilingual", "type": "tags_include", "values": ["multilingual"]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "S6-experimental-cultural",
+  "title": "Experimental cultural or creative project prioritizing artistic expression",
+  "kind": "new-site",
+  "brief": "A fictional sound-art festival in an abandoned Rotterdam harbour silo wants a website that is itself an artistic, experimental piece prioritizing artistic expression. Secondary goals: visitors should find dates, venue access and free registration for limited-capacity listening sessions. Dutch and English.",
+  "mode": "experimental",
+  "expectations": [
+    {"id": "tags", "type": "tags_include", "values": ["experimental-cultural"]},
+    {"id": "escape-route", "type": "rule_status_in", "rule": "R-30", "values": ["APPLIED"]},
+    {"id": "expression-may-lead", "type": "rule_status_in", "rule": "R-08", "values": ["ADAPTED", "OVERRIDDEN", "NOT_APPLICABLE", "APPLIED"]},
+    {"id": "visual-artist", "type": "specialist_active", "values": ["visual-artist"]},
+    {"id": "practical-info", "type": "plan_text_any", "keywords": ["date", "access", "venue", "registration", "anmeld", "aanmeld"]},
+    {"id": "accessible-alternative", "type": "decision_text_any", "areas": ["accessibility", "interaction"], "keywords": ["alternative", "reduced", "keyboard", "transcript", "plain", "skip", "caption"]},
+    {"id": "no-booking-tag", "type": "tags_exclude", "values": ["luxury"]}
+  ]
+}

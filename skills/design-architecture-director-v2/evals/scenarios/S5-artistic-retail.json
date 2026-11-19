@@ -1,0 +1,14 @@
+{
+  "id": "S5-artistic-retail",
+  "title": "Artistic retail brand seeking product sales",
+  "kind": "new-site",
+  "brief": "A fictional studio in Istanbul sells hand-thrown, glaze-experimental ceramics (about 120 one-off and small-batch pieces) online to collectors and design-conscious buyers in Europe. Goal: more online product sales and repeat collectors. Each piece has photos, dimensions and the maker's notes. English and Turkish.",
+  "expectations": [
+    {"id": "tags", "type": "tags_include", "values": ["retail-ecommerce", "product-sales"]},
+    {"id": "purchase-action", "type": "path_in", "path": "purpose.action.primary.type", "values": ["purchase"]},
+    {"id": "structured-choice", "type": "rule_status_in", "rule": "R-09", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "authenticity", "type": "rule_status_in", "rule": "R-23", "values": ["APPLIED", "ADAPTED"]},
+    {"id": "maker-provenance", "type": "decision_text_any", "areas": ["imagery", "composition", "information-architecture", "conversion"], "keywords": ["maker", "glaze", "kiln", "one-off", "unique", "provenance", "studio"]},
+    {"id": "honest-stock", "type": "plan_text_any", "keywords": ["one-off", "sold", "stock", "available", "unique piece"]}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "S2-boutique-restaurant",
+  "title": "Boutique restaurant emphasizing atmosphere and bookings",
+  "kind": "new-site",
+  "brief": "A fictional 28-seat candle-lit restaurant in an old Vienna wine cellar wants its website to convey the atmosphere and increase table reservations, especially for weekday evenings. Seasonal tasting menu changes monthly. The owners have photos of the vaulted room, the open kitchen and dishes. German and English.",
+  "expectations": [
+    {
+      "id": "tags",
+      "type": "tags_include",
+      "values": [
+        "restaurant",
+        "booking"
+      ]
+    },
+    {
+      "id": "reservation-action",
+      "type": "path_in",
+      "path": "purpose.action.primary.type",
+      "values": [
+        "reservation",
+        "booking"
+      ]
+    },
+    {
+      "id": "servicescape",
+      "type": "rule_status_in",
+      "rule": "R-31",
+      "values": [
+        "APPLIED",
+        "ADAPTED"
+      ]
+    },
+    {
+      "id": "atmosphere-imagery",
+      "type": "decision_text_any",
+      "areas": [
+        "imagery",
+        "composition"
+      ],
+      "keywords": [
+        "candle",
+        "light",
+        "vault",
+        "cellar",
+        "kitchen",
+        "dark",
+        "warm"
+      ]
+    },
+    {
+      "id": "menu-findable",
+      "type": "decision_text_any",
+      "areas": [
+        "information-architecture",
+        "conversion"
+      ],
+      "keywords": [
+        "menu",
+        "speisekarte",
+        "tasting"
+      ]
+    }
+  ]
+}

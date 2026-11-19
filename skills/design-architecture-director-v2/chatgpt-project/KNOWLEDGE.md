@@ -1,3 +1,3 @@
-# Knowledge routing, 2.1
+# Knowledge routing, 2.2
 
-Read the three execution contract files first. Use SKILL.md's on-demand table for the relevant design decision. Query font/palette/research catalogs without dumping them into context. Preserve original source and licensing notices. The historical 27-source applicability ledger is for full new designs, not every small repair. Refresh Design Memory and use actual rendered evidence rather than trusting source signatures alone.
+Start with references/intelligence/DESIGN_PIPELINE.md, then the execution contract and evidence protocol. Query the evidence library (scripts/evidence.py or references/evidence-library/INDEX.md) instead of loading every catalogue. Respect each source's strength, limitations and do_not_apply_when. Preserve original source and licensing notices. Refresh Design Memory and use rendered evidence rather than source signatures alone.

@@ -23,15 +23,27 @@ jobs:
         working-directory: skills/design-architecture-director-v2
     steps:
       - uses: actions/checkout@v4
-      - name: Verify package integrity and retained knowledge
+      - name: Verify Agent Skills frontmatter, versions, links and retained knowledge
         run: python3 scripts/check_package.py
-      - name: Run legacy and V2.1 regression checks without model APIs
+      - name: Validate evidence library and rule links
+        run: python3 scripts/evidence.py validate
+      - name: Validate reference design plan
+        run: python3 scripts/design_plan.py validate --input examples/design-plan-luxury-hotel.json
+      - name: Run legacy, V2.1 and V2.2 regression tests without model APIs
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Grade committed model-evaluation plans and cross-scenario differentiation
+        run: python3 evals/grade.py --all evals/results/claude-subagent-2026-11-19 > /dev/null
       - name: Check read-only browser probe syntax
         run: node --check scripts/browser_probe.js
-      - name: Build deterministic ChatGPT Skill ZIP
-        run: python3 scripts/package_studio.py --output ../../dist/design-architecture-director-studio-v2.1.0-chatgpt.zip
+      - name: Build deterministic ChatGPT and Claude Skill ZIPs
+        run: |
+          VERSION=$(sed -n '1p' VERSION.md)
+          python3 scripts/package_studio.py --target chatgpt --output ../../dist/design-architecture-director-studio-v${VERSION}-chatgpt.zip
+          python3 scripts/package_studio.py --target claude --output ../../dist/design-architecture-director-studio-v${VERSION}-claude.zip
+          (cd ../../dist && sha256sum *.zip | tee SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: design-architecture-director-studio-v2.1.0-chatgpt
-          path: dist/design-architecture-director-studio-v2.1.0-chatgpt.zip
+          name: design-architecture-director-studio-skill-packages
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
