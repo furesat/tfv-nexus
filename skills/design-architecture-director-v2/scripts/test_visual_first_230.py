@@ -21,6 +21,9 @@ class VisualFirstContractTests(unittest.TestCase):
         self.project=Path(self.tmp.name)
         self.plan=self.project/"design-plan.json"
         self.plan.write_text(PLAN.read_text(encoding="utf8"),encoding="utf8")
+        self.site=self.project/"site"
+        self.site.mkdir()
+        (self.site/"index.html").write_text("<main><h1>FALTE / WIEN</h1></main>",encoding="utf8")
 
     def run_cli(self,*args):
         p=subprocess.run([sys.executable,str(CLI),*map(str,args)],
@@ -113,25 +116,26 @@ class VisualFirstContractTests(unittest.TestCase):
         first=self.project/"first.png"
         Image.new("RGB",(1440,900),"black").save(first)
         rc,j=self.run_cli("compare","--project",self.project,"--actual",first,
-                           "--capture-details",capture)
+                           "--capture-details",capture,"--site-root",self.site)
         self.assertEqual(rc,0,j)
-        rc,j=self.run_cli("gate","--project",self.project,"--phase","release")
+        rc,j=self.run_cli("gate","--project",self.project,"--phase","release","--site-root",self.site)
         self.assertEqual(rc,2,j)
         self.assertIn("MISSING_VISUAL_REPAIR_ITERATION",j["errors"])
         second=self.project/"second.png"
+        (self.site/"index.html").write_text("<main class='rebuilt'><h1>FALTE / WIEN</h1><p>Handmade light.</p></main>",encoding="utf8")
         Image.new("RGB",(1440,900),"gray").save(second)
         rc,j=self.run_cli("compare","--project",self.project,"--actual",second,
-                           "--capture-details",capture)
+                           "--capture-details",capture,"--site-root",self.site)
         self.assertEqual(rc,0,j)
         rc,j=self.run_cli("review","--project",self.project,"--decision","approve",
                            "--notes","Visual rhythm and text proportions were inspected in the second screenshot.",
                            "--changes","Adjusted gallery scale, typography position and light/dark rhythm.")
         self.assertEqual(rc,0,j)
-        rc,j=self.run_cli("gate","--project",self.project,"--phase","release")
+        rc,j=self.run_cli("gate","--project",self.project,"--phase","release","--site-root",self.site)
         self.assertEqual(rc,0,j)
         self.assertTrue((self.project/"visual-first/diff-desktop-round-01.png").exists())
         self.assertTrue((self.project/"visual-first/diff-desktop-round-02.png").exists())
-        rc,j=self.run_cli("gate","--project",self.project,"--phase","release",
+        rc,j=self.run_cli("gate","--project",self.project,"--phase","release","--site-root",self.site,
                            "--require-human")
         self.assertEqual(rc,2,j)
         self.assertIn("HUMAN_REVIEW_NOT_INDEPENDENTLY_VERIFIABLE",j["errors"])
@@ -142,9 +146,10 @@ class VisualFirstContractTests(unittest.TestCase):
         Image.new("RGB",(1440,900),"black").save(first)
         details="Chromium screenshot at 1440 by 900 from tested static local page."
         self.run_cli("compare","--project",self.project,"--actual",first,
-                     "--capture-details",details)
+                     "--capture-details",details,"--site-root",self.site)
+        (self.site/"index.html").write_text("<main><h1>Updated!</h1></main>",encoding="utf8")
         rc,j=self.run_cli("compare","--project",self.project,"--actual",first,
-                           "--capture-details",details)
+                           "--capture-details",details,"--site-root",self.site)
         self.assertEqual(rc,2,j)
         self.assertIn("Repeated screenshot",j["error"])
 
@@ -152,9 +157,16 @@ class VisualFirstContractTests(unittest.TestCase):
         ref=self.prepared_reference()
         details="Chromium screenshot at 1440 by 900 from tested static local page."
         rc,j=self.run_cli("compare","--project",self.project,"--actual",ref,
-                           "--capture-details",details)
+                           "--capture-details",details,"--site-root",self.site)
         self.assertEqual(rc,0,j)
         self.assertTrue(j["suspicious_identical_files"])
+
+    def test_emoji_blocks_release(self):
+        self.prepared_reference()
+        (self.site/"index.html").write_text('<main><p>Look 😀</p></main>',encoding="utf8")
+        rc,j=self.run_cli("gate","--project",self.project,"--phase","release","--site-root",self.site)
+        self.assertEqual(rc,2,j)
+        self.assertTrue(any("FORBIDDEN_UI_ICON" in issue for issue in j["errors"]))
 
 if __name__=="__main__":
     unittest.main()
