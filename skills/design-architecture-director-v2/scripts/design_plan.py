@@ -21,6 +21,8 @@ import anti_generic  # noqa: E402
 import house_style  # noqa: E402
 import ethics_scan  # noqa: E402
 
+from originality import originality_errors
+GLOBAL_BASELINE = 'GLOBAL_AI_STYLE_BASELINE_2026_11_20.json'
 SCHEMA = 'design-plan/2.3'
 LEGACY_SCHEMA = 'design-plan/2.2'
 KINDS = {'new-site', 'redesign', 'repair', 'audit', 'typography', 'color', 'interaction'}
@@ -486,6 +488,12 @@ def validate(plan, evidence_ids=None, require_behavior=False):
     open_p = [r.get('id') for r in plan.get('repairs', []) if r.get('severity') in ('P0', 'P1') and r.get('status') in ('PROPOSED', 'REJECTED')]
     if stage == 'RELEASE_CANDIDATE' and open_p:
         E.append('release candidate with open P0/P1 repairs: ' + ', '.join(open_p))
+    # 1.0.2 global originality: a visual idea traced to a specific cited source, and
+    # a reason for every common AI default the plan keeps on purpose.
+    if 'originality' in plan:
+        E.extend(originality_errors(plan))
+    elif substantial(plan) and kind in ('new-site', 'redesign'):
+        W.append('originality register missing: release will block (SOURCE_MOTIF_MISSING). Add originality.source_motifs; see references/studio/GLOBAL_ORIGINALITY.md')
     return E, W
 
 
@@ -525,6 +533,7 @@ def init(brief, kind, tags=None, mode='standard'):
         'evaluation': [{'criterion': c, 'judgment': 'NOT_ASSESSED', 'basis_type': 'NOT_RUN', 'evidence_refs': [], 'notes': ''} for c in CRITERIA],
         'repairs': [], 'anti_generic': {'justifications': {}},
         'design_memory': _baseline_memory(),
+        'originality': {'source_motifs': [], 'kept_common_traits': {}, 'global_baseline': GLOBAL_BASELINE},
     }
 
 

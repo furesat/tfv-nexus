@@ -861,5 +861,21 @@
       "warm-paper-ink-palette": "Linen and larch are the real interior materials (B1); kept for text bands only, while the dominant colour is the photographed lake."
     },
     "prior_attempts": []
+  },
+  "originality": {
+    "source_motifs": [
+      {
+        "area": "composition",
+        "motif": "The page is built like a Plätte: one long flat horizontal base band carries every scene, and the booking panel rises at the end like the boat's raised prow that doubles as a landing stage.",
+        "source": {
+          "title": "Gschmå Platzl – The boat to the lake (Salzkammergut tourism board, Plätte / Traunerl)",
+          "url": "https://www.salzkammergut.at/en/salzkammergut-lakes/oesterreich-poi/detail/430015143/gschmaa-platzl-das-boot-zum-see.html"
+        },
+        "specific_to": "Salzkammergut lake boats and the hotel's 1911 boathouse",
+        "how_used": "Fixed low horizon line in the layout; the date-entry panel is the only element that lifts above it, so the booking entry reads as the place where you step on board."
+      }
+    ],
+    "kept_common_traits": {},
+    "global_baseline": "GLOBAL_AI_STYLE_BASELINE_2026_11_20.json"
   }
 }

@@ -24,6 +24,8 @@ jobs:
         working-directory: skills/design-architecture-director-v2
     steps:
       - uses: actions/checkout@v4
+      - name: Install test image dependency
+        run: python3 -m pip install --user Pillow
       - name: Verify Agent Skills frontmatter, versions, links and retained knowledge
         run: python3 scripts/check_package.py
       - name: Check the TFV Dynamic Studio copy of the design intelligence has not drifted

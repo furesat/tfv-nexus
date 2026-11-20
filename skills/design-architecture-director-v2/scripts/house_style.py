@@ -159,7 +159,7 @@ def scan(root, exclude=()):
             'limits': 'Source-observed traits only; not rendered composition, imagery or quality. Snapshot of the folder at scan time.'}
 
 
-def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7, owner_directed=()):
+def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7, owner_directed=(), max_font_share=0.3):
     cand_folder = Path(html).parent
     if str(root).endswith('.json'):
         memory = json.loads(Path(root).read_text(encoding='utf-8'))
@@ -180,6 +180,17 @@ def check(root, html, exclude=(), max_house_share=0.5, max_neighbour=0.7, owner_
         findings.append({'severity': 'FAIL', 'kind': 'house-style-repeat', 'detail': f'{len(shared)}/{len(house)} portfolio house traits repeated: {", ".join(shared)}'})
     if neigh and neigh[0]['trait_similarity'] >= max_neighbour:
         findings.append({'severity': 'FAIL', 'kind': 'near-neighbour', 'detail': f"trait similarity {neigh[0]['trait_similarity']} with {neigh[0]['design']}"})
+    # 1.0.2: a font that a large share of the portfolio already uses is a house default.
+    n_designs = len(memory['fingerprints']) or 1
+    font_freq = {}
+    for f in memory['fingerprints']:
+        for name in set(f.get('fonts', [])):
+            font_freq[name] = font_freq.get(name, 0) + 1
+    overused = sorted(f for f in cand['fonts'] if font_freq.get(f, 0) / n_designs >= max_font_share and f'font:{f}' not in owner_directed
+                      and not any(m in f for m in MONO))
+    if overused:
+        findings.append({'severity': 'FAIL', 'kind': 'portfolio-overused-font',
+                         'detail': ', '.join(f"{f} in {font_freq[f]}/{n_designs} portfolio designs" for f in overused)})
     if neigh and len(neigh[0]['shared_fonts']) >= 2:
         findings.append({'severity': 'REVIEW', 'kind': 'same-font-pair', 'detail': f"same fonts as {neigh[0]['design']}: {', '.join(neigh[0]['shared_fonts'])}"})
     return {'candidate': str(html), 'owner_directed_traits': owner, 'candidate_traits': cand['traits'], 'candidate_fonts': cand['fonts'], 'house_traits': house,

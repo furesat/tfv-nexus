@@ -1,0 +1,997 @@
+{
+  "schema": "design-plan/2.3",
+  "stage": "PLAN",
+  "mode": "standard",
+  "provenance": {
+    "produced_by": "GPT-6 using installed ANDROMEDA 1.0.1 skill",
+    "mode": "single-model-role-procedure",
+    "independent_review": false,
+    "reviewers": [],
+    "date": "2026-11-20"
+  },
+  "task": {
+    "kind": "new-site",
+    "substantial": true,
+    "brief": "Fırın Yıldız / Bäckerei Yıldız, Favoriten Wien Quellenstraße. 1998 family bakery, Emine Yıldız, 05:00 Steinofen, simit poğaça pide açma Kipferl, Sunday pre-order until Saturday evening for Sunday morning pickup, weddings and engagements trays with at least three days notice. Full German and Turkish, older phone-preferring Turkish customers, German-speaking workers, couples. No verified product photos, reviews or prices. Do not fake urgency, reviews, statistics, add-ons or opening hours."
+  },
+  "purpose": {
+    "context_tags": [
+      "restaurant",
+      "older-adults",
+      "lead-generation",
+      "multilingual",
+      "mobile-first",
+      "brand-existing"
+    ],
+    "context_tags_status": "USER_BRIEF_REVIEWED",
+    "who": {
+      "segments": [
+        {
+          "id": "family",
+          "description": "Turkish neighborhood families, often over 45, preferring the telephone",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "n1",
+              "need": "Request Sunday orders simply with phone still available"
+            }
+          ],
+          "barriers": [
+            "Small interactive targets",
+            "Unknown confirmation and pickup arrangements"
+          ],
+          "cultural_context": "Full Turkish content and direct local phone service"
+        },
+        {
+          "id": "workers",
+          "description": "German-reading Viennese neighborhood workers seeking breakfast",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "n2",
+              "need": "Read availability and bakery hours without guessing prices"
+            }
+          ],
+          "barriers": [
+            "Too much decorative text",
+            "Missing complete opening hours"
+          ],
+          "cultural_context": "German-first view and quick practical information"
+        },
+        {
+          "id": "couples",
+          "description": "Young couples planning wedding and engagement trays",
+          "basis": "USER_GIVEN",
+          "needs": [
+            {
+              "id": "n3",
+              "need": "Send tray enquiry at least three days before their celebration"
+            }
+          ],
+          "barriers": [
+            "Unclear response and price",
+            "Unconfirmed quantity and pickup"
+          ],
+          "cultural_context": "Either full Turkish or German with logistics-first ordering"
+        }
+      ]
+    },
+    "research_questions": [],
+    "why": {
+      "objectives": [
+        {
+          "id": "o1",
+          "objective": "Increase written Sunday pre-order enquiries without eliminating phone",
+          "metric": "Netlify Sunday form submission counts / total enquiries",
+          "priority": "high"
+        },
+        {
+          "id": "o2",
+          "objective": "Move wedding tray initial requests from phone queue to structured form",
+          "metric": "Netlify celebration form submissions / total celebration enquiries",
+          "priority": "high"
+        }
+      ]
+    },
+    "feeling": {
+      "target": "quiet trust and a generous early bakery morning",
+      "why_appropriate": "Family tradition and an open oven at 05:00 are genuine local facts that can provide continuity without promotional pressure",
+      "avoid": "Artificial scarcity, trendy SaaS layout or fictional happy customers",
+      "status": "HYPOTHESIS"
+    },
+    "proof": [
+      {
+        "id": "p1",
+        "asset": "Established in 1998 and owned by Emine Yıldız",
+        "status": "AVAILABLE",
+        "supports": "Business origin as user given"
+      },
+      {
+        "id": "p2",
+        "asset": "Stone oven in use every morning at 05:00",
+        "status": "AVAILABLE",
+        "supports": "Morning bakery ritual as user given"
+      },
+      {
+        "id": "p3",
+        "asset": "Actual bakery and product photographs",
+        "status": "MISSING",
+        "supports": "Photographic proof absent; concept illustration clearly not a photo"
+      },
+      {
+        "id": "p4",
+        "asset": "Verified customer reviews and price list",
+        "status": "MISSING",
+        "supports": "No reviews or prices are represented in UI"
+      },
+      {
+        "id": "p5",
+        "asset": "Exact house number, closing hours and verified production telephone number",
+        "status": "MISSING",
+        "supports": "Footer flags missing detail; demo details must be checked"
+      }
+    ],
+    "action": {
+      "primary": {
+        "action": "Send a Sunday pre-order request or an event tray enquiry via static Netlify Form; await confirmation",
+        "type": "lead"
+      },
+      "secondary": [
+        "Call the bakery",
+        "Visit at Quellenstraße"
+      ],
+      "offline_alternative": "Clearly displayed telephone and walk-in information, no online-only gate"
+    },
+    "expression": {
+      "brand_traits": [
+        {
+          "id": "t1",
+          "trait": "long-standing family craft",
+          "evidence": "USER_BRIEF: family bakery since 1998"
+        },
+        {
+          "id": "t2",
+          "trait": "early morning stone-oven ritual",
+          "evidence": "USER_BRIEF: every morning from 05:00"
+        },
+        {
+          "id": "t3",
+          "trait": "Viennese-Turkish belonging",
+          "evidence": "USER_BRIEF: Favoriten, Simit to Wiener Kipferl, DE+TR"
+        }
+      ],
+      "architecture_idea": "A neighborhood bakery handbill with a dawn rail, small product order ledger and two clearly distinguished enquiry registers",
+      "must_avoid": [
+        "Invented customer reviews",
+        "Fake scarcity and timers",
+        "Prechecked Ayran upcharge",
+        "Generic hero logos cards stats testimonials pricing FAQ CTA formula"
+      ]
+    }
+  },
+  "specialists": {
+    "active": [
+      {
+        "id": "creative-director",
+        "position": "Choose the bakery order-ledger metaphor and preserve a direct human telephone fallback rather than a generic conversion funnel.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "brand-strategist",
+        "position": "Ground the visual identity in the supplied 1998 family story, the dawn stone oven and the two languages, never imaginary customer praise.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "behavioral-researcher",
+        "position": "Prevent urgency bias and preselected add-ons, and keep requests reversible and the Sunday pickup promise non-binding.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "ux-researcher",
+        "position": "Make large affordances and unambiguous German or Turkish navigation for older telephone-preferring and younger visitors.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "conversion-strategist",
+        "position": "Separate recurring Sunday pickup from wedding enquiries with a first visitor service choice and explicit confirmation state.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "information-architect",
+        "position": "Use visitor task grouping before product education: choose request type, provide details, and receive human confirmation.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "visual-artist",
+        "position": "Interpret the morning oven as a vintage print engraving; use a real generated concept illustration, not fabricated premises photography.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "image-art-director",
+        "position": "Keep generated illustration recognisably illustrative, crop only the image art from the real VIRE reference, and mark photography missing.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "typography-director",
+        "position": "Contrast typographic human scale with a distinctive serif title and readable body; ensure Turkish glyphs render.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "color-specialist",
+        "position": "Use ink burgundy on light paper with contrast measurements; colour conveys print craft but not claimed consumer emotion.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "interaction-designer",
+        "position": "Provide working locale switch, accessible tab state, visible required-field errors and honest form submission feedback.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "accessibility-expert",
+        "position": "Preserve labels, keyboard tab transitions, sufficient contrast and reduced motion, especially for 45+ visitors.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "design-engineer",
+        "position": "Implement dependency-light static HTML/CSS/JS and Netlify-detectable static forms, avoiding simulated form success.",
+        "evidence_refs": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "quality-director",
+        "position": "Main plausible failure: a beautiful artboard could conceal non-functioning requests and unverified opening hours; require real browser and deployment QA.",
+        "evidence_refs": [
+          "p3",
+          "p4",
+          "p5"
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "from": "quality-director",
+        "to": "D1",
+        "concern": "The page could look convincing while the production telephone, house number and form delivery are still unverified.",
+        "resolution": "ACCEPTED",
+        "outcome": "Mark real-world details as missing and require live submission and release verification."
+      },
+      {
+        "from": "accessibility-expert",
+        "to": "D1",
+        "concern": "Decorative serif labels and dark red form buttons can hinder older adults at mobile sizes.",
+        "resolution": "PARTLY_ACCEPTED",
+        "outcome": "Use labeled inputs, 16px body text, larger targets and colour contrast checks."
+      },
+      {
+        "from": "conversion-strategist",
+        "to": "D2",
+        "concern": "Product browsing before Sunday inquiry creates friction in a repeat transactional task.",
+        "resolution": "ACCEPTED",
+        "outcome": "Reject product-first as main visitor journey, retain concise product ledger after service entry."
+      }
+    ]
+  },
+  "evidence": {
+    "universal_rules_acknowledged": {
+      "status": "APPLIED",
+      "note": "No fabricated scarcity, prices, testimonials, source attributions or conversion claims. WCAG and request state reviewed explicitly."
+    },
+    "rule_ledger": [
+      {
+        "rule_id": "R-02",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-07",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-08",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-09",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-11",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-15",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-16",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-17",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-21",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-22",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-23",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-25",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-31",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-35",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      },
+      {
+        "rule_id": "R-40",
+        "status": "APPLIED",
+        "note": "Large, explicitly bilingual request and phone routes, factual claims only, no manufactured proof; test actual behavior after release."
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "D1",
+      "name": "Sabahın Defteri / Morning Order Ledger",
+      "thesis": "Visitors choose service first: Sunday pre-order versus wedding tray enquiry; 1998 and 05:00 form the evidence backdrop.",
+      "reading_path": [
+        "choose-service",
+        "oven-provenance",
+        "product-ledger",
+        "request-form",
+        "phone-and-visit"
+      ],
+      "hero": {
+        "medium": "typographic editorial with original oven engraving",
+        "geometry": "side annotation rail with asymmetric type and illustration"
+      },
+      "axes": {
+        "information_architecture": "service-first double-language enquiry",
+        "spatial_grammar": "offset letterpress ledger with side rail",
+        "typography_voice": "large handbill serif plus readable sans",
+        "color_strategy": "burgundy ink on bakery paper",
+        "media_grammar": "crafted oven illustration separated from proofs",
+        "density_rhythm": "slow editorial entry to compact request module",
+        "interaction_model": "two ARIA tabs, distinct real forms",
+        "emotional_mechanism": "family trust to action"
+      },
+      "nav_labels": [
+        "Sortiment/Ürünler",
+        "Vorbestellen/Sipariş",
+        "Besuchen/Ziyaret"
+      ],
+      "copy_samples": [
+        "Seit 1998 / 1998’den beri",
+        "Sonntagsvorbestellung / Pazar ön siparişi"
+      ],
+      "strengths": [
+        "Visitor-specific task is clearly recognizable",
+        "Truthful provenance is tied to business facts"
+      ],
+      "risks": [
+        "A user might mistake submitted enquiries for confirmed orders"
+      ],
+      "behavior_contract": {
+        "first_decision": "choose_service",
+        "proof_mechanism": "provenance_records",
+        "grouping_key": "service",
+        "action_path": [
+          "review_terms",
+          "enter_requirements",
+          "start_contact"
+        ],
+        "emotional_transition": "trust_to_action",
+        "scene_refs": {
+          "first_decision": "choose-service",
+          "proof": "oven-provenance",
+          "action_entry": "request-form"
+        }
+      },
+      "wireframe_text": {
+        "top": "DE: Sonntag oder Festtafeln als erste Dienstleistungsentscheidung. TR: Önce pazar siparişi mi, düğün ikramı mı seçimi.",
+        "middle": "DE: Steinofen ab 05:00, seit 1998, fünf benannte Produkte ohne Preis. TR: Taş fırın sabah 05.00, 1998’den beri, fiyat uydurulmamış beş ürün.",
+        "bottom": "DE: Gewähltes Formular, Telefonnummer als Alternative, Bestätigung durch Bäckerei. TR: Seçilen form, telefon alternatifi, fırından insan onayı."
+      },
+      "observable_task_flow": [
+        "DE: Besucher wählt zuerst Sonntag oder Festtafel. TR: Kullanıcı önce pazar siparişi ya da ikram talebini seçer.",
+        "DE: Besucher liest belegte Angaben 1998 und Ofen 05:00. TR: 1998 ve 05.00 bilgisini görür.",
+        "DE: Besucher prüft Bedingungen, trägt Bedarf ein. TR: Koşulları inceler ve ihtiyacını yazar.",
+        "DE: Anfrage per Formular oder Telefon starten. TR: Form veya telefonla iletişime geçer."
+      ],
+      "scene_components": {
+        "choose-service": {
+          "role": "first_decision",
+          "region": "top",
+          "action": "choose_service",
+          "proof_mechanism": "not asserted"
+        },
+        "oven-provenance": {
+          "role": "proof",
+          "region": "middle",
+          "action": "read_proof",
+          "proof_mechanism": "provenance_records"
+        },
+        "product-ledger": {
+          "role": "evidence-or-explanation",
+          "region": "middle",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        },
+        "request-form": {
+          "role": "action_entry",
+          "region": "bottom",
+          "action": "start_contact",
+          "proof_mechanism": "not asserted"
+        },
+        "phone-and-visit": {
+          "role": "evidence-or-explanation",
+          "region": "bottom",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Gebäckregal / Product Atlas",
+      "thesis": "The first decision is which bakery product to inspect; service only follows product discovery.",
+      "reading_path": [
+        "choose-product",
+        "inspect-product-material",
+        "pick-quantity",
+        "choose-occasion",
+        "send-request"
+      ],
+      "hero": {
+        "medium": "hand-drawn product typologies with material specification",
+        "geometry": "horizontal product inventory slices and detail drawer"
+      },
+      "axes": {
+        "information_architecture": "product-first inventory discovery",
+        "spatial_grammar": "horizontal trays with nested detail drawers",
+        "typography_voice": "compact industrial grotesk with slab labels",
+        "color_strategy": "chalk slate and butter cream",
+        "media_grammar": "schematic labeled product silhouettes",
+        "density_rhythm": "fast alternating detail and quantity",
+        "interaction_model": "product selection first then request type",
+        "emotional_mechanism": "curiosity to clear selection"
+      },
+      "nav_labels": [
+        "Sortiment/Ürünler",
+        "Vorbestellen/Sipariş",
+        "Besuchen/Ziyaret"
+      ],
+      "copy_samples": [
+        "Seit 1998 / 1998’den beri",
+        "Sonntagsvorbestellung / Pazar ön siparişi"
+      ],
+      "strengths": [
+        "Visitor-specific task is clearly recognizable",
+        "Truthful provenance is tied to business facts"
+      ],
+      "risks": [
+        "A user might mistake submitted enquiries for confirmed orders"
+      ],
+      "behavior_contract": {
+        "first_decision": "choose_product",
+        "proof_mechanism": "material_demonstration",
+        "grouping_key": "product",
+        "action_path": [
+          "select_product",
+          "inspect_item",
+          "enter_requirements",
+          "start_contact"
+        ],
+        "emotional_transition": "curiosity_to_discovery",
+        "scene_refs": {
+          "first_decision": "choose-product",
+          "proof": "inspect-product-material",
+          "action_entry": "choose-occasion"
+        }
+      },
+      "wireframe_text": {
+        "top": "DE: Zuerst Simit, Poğaça, Pide, Açma oder Kipferl auswählen. TR: Önce ürün seçimi.",
+        "middle": "DE: Zutaten und Zubereitung nur soweit verifiziert, kein Foto/Preis. TR: Doğrulanmamış malzeme, fotoğraf ve fiyat yok; açıklamalar kontrol edilir.",
+        "bottom": "DE: Danach Anlass wählen, Menge angeben, Anfrage senden. TR: Ardından etkinlik, adet ve talep formu."
+      },
+      "observable_task_flow": [
+        "DE: Select product / Produkt auswählen. TR: Ürün seç.",
+        "DE: Inspect item description. TR: Ürün açıklamasını incele.",
+        "DE: Enter requirements for quantity. TR: Miktar ihtiyacını yaz.",
+        "DE: Start contact with the bakery. TR: Fırınla iletişim başlat."
+      ],
+      "scene_components": {
+        "choose-product": {
+          "role": "first_decision",
+          "region": "top",
+          "action": "select_product",
+          "proof_mechanism": "not asserted"
+        },
+        "inspect-product-material": {
+          "role": "proof",
+          "region": "middle",
+          "action": "read_proof",
+          "proof_mechanism": "material_demonstration"
+        },
+        "pick-quantity": {
+          "role": "evidence-or-explanation",
+          "region": "middle",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        },
+        "choose-occasion": {
+          "role": "action_entry",
+          "region": "bottom",
+          "action": "start_contact",
+          "proof_mechanism": "not asserted"
+        },
+        "send-request": {
+          "role": "evidence-or-explanation",
+          "region": "bottom",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Festkalender / Occasion Planner",
+      "thesis": "Date-first celebration planning starts with the wedding date, checks the three-day notice constraint and builds a clear tray request.",
+      "reading_path": [
+        "choose-event-date",
+        "verify-lead-time",
+        "review-tray-options",
+        "write-enquiry",
+        "phone-confirmation"
+      ],
+      "hero": {
+        "medium": "calendar interface and crisp typographic logistics",
+        "geometry": "vertical sequence of large calendar columns and timing rules"
+      },
+      "axes": {
+        "information_architecture": "date-first celebration journey",
+        "spatial_grammar": "tall appointment columns with progress",
+        "typography_voice": "modern monospaced calendar and neutral grotesk",
+        "color_strategy": "indigo ink and off-white grid",
+        "media_grammar": "calendar coordinates and paper separators",
+        "density_rhythm": "procedural, progressive disclosure",
+        "interaction_model": "date entry, 3-day proof, event enquiry",
+        "emotional_mechanism": "constraints to control"
+      },
+      "nav_labels": [
+        "Sortiment/Ürünler",
+        "Vorbestellen/Sipariş",
+        "Besuchen/Ziyaret"
+      ],
+      "copy_samples": [
+        "Seit 1998 / 1998’den beri",
+        "Sonntagsvorbestellung / Pazar ön siparişi"
+      ],
+      "strengths": [
+        "Visitor-specific task is clearly recognizable",
+        "Truthful provenance is tied to business facts"
+      ],
+      "risks": [
+        "A user might mistake submitted enquiries for confirmed orders"
+      ],
+      "behavior_contract": {
+        "first_decision": "enter_constraints",
+        "proof_mechanism": "program_and_logistics",
+        "grouping_key": "date",
+        "action_path": [
+          "enter_dates",
+          "review_terms",
+          "enter_requirements",
+          "start_contact"
+        ],
+        "emotional_transition": "constraints_to_control",
+        "scene_refs": {
+          "first_decision": "choose-event-date",
+          "proof": "verify-lead-time",
+          "action_entry": "write-enquiry"
+        }
+      },
+      "wireframe_text": {
+        "top": "DE: Daten zuerst. Hochzeitstermin eintragen. TR: Önce tarih. Düğün tarihini seç.",
+        "middle": "DE: Mindestens 3 Tage Vorlauf prüfen, Mengen überlegen. TR: En az 3 gün kuralını doğrula ve tepsi miktarlarını değerlendir.",
+        "bottom": "DE: Kontaktangaben eingeben und Festanfrage starten. TR: İletişim bilgilerini yazıp talebi gönder."
+      },
+      "observable_task_flow": [
+        "DE: Enter dates for wedding. TR: Düğün tarihini gir.",
+        "DE: Review terms requiring 3 days notice. TR: Üç günlük süreyi incele.",
+        "DE: Enter requirements and guest count. TR: Tepsi miktarı ve kişi sayısını yaz.",
+        "DE: Start contact. TR: İletişim talebi oluştur."
+      ],
+      "scene_components": {
+        "choose-event-date": {
+          "role": "first_decision",
+          "region": "top",
+          "action": "enter_dates",
+          "proof_mechanism": "not asserted"
+        },
+        "verify-lead-time": {
+          "role": "proof",
+          "region": "middle",
+          "action": "read_proof",
+          "proof_mechanism": "program_and_logistics"
+        },
+        "review-tray-options": {
+          "role": "evidence-or-explanation",
+          "region": "middle",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        },
+        "write-enquiry": {
+          "role": "action_entry",
+          "region": "bottom",
+          "action": "start_contact",
+          "proof_mechanism": "not asserted"
+        },
+        "phone-confirmation": {
+          "role": "evidence-or-explanation",
+          "region": "bottom",
+          "action": "read",
+          "proof_mechanism": "not asserted"
+        }
+      }
+    }
+  ],
+  "critique": {
+    "D1": {
+      "composition": "Strong illustrated oven balances an actionable handwritten order ledger",
+      "visual_rhythm": "Dawn motif provides a continuous visual rhythm without a card template",
+      "information_order": "Two services obvious; phone remains available",
+      "imagery": "Original drawing is concept art, not evidence of the physical bakery",
+      "typography": "Serif warmth risks tiny labels; use 16px+ body",
+      "color": "Burgundy paper requires AA testing",
+      "interaction": "Tab state and submit status must be real",
+      "emotional_narrative": "Family craft to reassurance is a hypothesis only"
+    },
+    "D2": {
+      "composition": "Product strips are tangible but delay the urgent Sunday service task",
+      "visual_rhythm": "Five product detail rows distribute visual attention",
+      "information_order": "First user question about products, not pickup",
+      "imagery": "Unknown recipe and price limit credible details",
+      "typography": "Compact industrial letters may feel alien to traditional customers",
+      "color": "Cold slate makes artisan warmth harder to communicate",
+      "interaction": "Product choices can increase form friction",
+      "emotional_narrative": "Discovery before order could frustrate repeat older customers"
+    },
+    "D3": {
+      "composition": "Calendar architecture serves couples but excludes morning regulars",
+      "visual_rhythm": "Long vertical timing grid creates a highly procedural cadence",
+      "information_order": "Date-first is good for weddings but weak for daily breakfast",
+      "imagery": "Dates are real input, but no availability service exists",
+      "typography": "Monospaced schedule is legible but impersonal",
+      "color": "Cool ink direction has little bakery-specific affinity",
+      "interaction": "Scheduling rules can falsely imply automatic booking",
+      "emotional_narrative": "Control comes before family trust; lower neighborhood resonance"
+    }
+  },
+  "selection": {
+    "chosen": "D1",
+    "reasons": [
+      "Two actual customer jobs get separate form states within one recognisable visitor entry.",
+      "Older adults retain an equally visible phone option, and factual morning history drives the illustration."
+    ],
+    "rejected": [
+      {
+        "id": "D2",
+        "reason": "Catalogue-first delays the booking goal and no approved prices, ingredients or product photography exist to support product-detail proof."
+      },
+      {
+        "id": "D3",
+        "reason": "Calendar-first overweights occasional wedding couples and fails the daily local bakery audience despite clear three-day timing."
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "dec-composition",
+      "area": "composition",
+      "decision": "An asymmetric bakery handbill with side oven-hours rail and product ledger",
+      "basis": [
+        {
+          "type": "BRAND_TRAIT",
+          "ref": "t2"
+        }
+      ]
+    },
+    {
+      "id": "dec-information-architecture",
+      "area": "information-architecture",
+      "decision": "Separate Sunday and event enquiries and keep telephone nearby",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "o1"
+        }
+      ]
+    },
+    {
+      "id": "dec-typography",
+      "area": "typography",
+      "decision": "Use warm large serif headings and legible body text with complete Turkish glyph support",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "n1"
+        }
+      ]
+    },
+    {
+      "id": "dec-color",
+      "area": "color",
+      "decision": "Use verified high-contrast burgundy ink and pale paper, with accent only on decorative strokes",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "n1"
+        }
+      ]
+    },
+    {
+      "id": "dec-imagery",
+      "area": "imagery",
+      "decision": "Use a generated print-style illustration only, not a fictional photograph of the bakery",
+      "basis": [
+        {
+          "type": "EVIDENCE",
+          "ref": "p3"
+        }
+      ]
+    },
+    {
+      "id": "dec-conversion",
+      "area": "conversion",
+      "decision": "Request submissions must state not confirmed, no prices or prepaid extras",
+      "basis": [
+        {
+          "type": "OBJECTIVE",
+          "ref": "o2"
+        }
+      ]
+    },
+    {
+      "id": "dec-interaction",
+      "area": "interaction",
+      "decision": "Tabs, keyboard focus, field validation and real form transport with server error feedback",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "n3"
+        }
+      ]
+    },
+    {
+      "id": "dec-accessibility",
+      "area": "accessibility",
+      "decision": "Explicit labels, keyboard tabs, reduced motion, responsive reflow",
+      "basis": [
+        {
+          "type": "USER_NEED",
+          "ref": "n1"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Seit 1998 / 1998’den beri",
+      "type": "heritage",
+      "source": "USER_GIVEN",
+      "evidence_ref": "p1",
+      "visible_label": "since 1998"
+    },
+    {
+      "id": "c2",
+      "text": "Stone oven at 05:00 daily",
+      "type": "heritage",
+      "source": "USER_GIVEN",
+      "evidence_ref": "p2",
+      "visible_label": "from 05:00"
+    }
+  ],
+  "persuasion": [
+    {
+      "tactic": "clear-deadline",
+      "purpose": "Clarify Sunday and event ordering windows",
+      "honest_basis": "USER_GIVEN: Saturday evening; at least 3 days for celebration"
+    },
+    {
+      "tactic": "phone-alternative",
+      "purpose": "Let phone-preferring older adults contact bakery",
+      "honest_basis": "USER_GIVEN: callers prefer telephone"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "artboard",
+      "type": "GENERATED_CONCEPT_IMAGE",
+      "path": "artboard-1440x900.png",
+      "status": "CREATED",
+      "basis": "Real image-generation output, not a bakery photo"
+    }
+  ],
+  "experiments": [],
+  "evaluation": [
+    {
+      "criterion": "business-alignment",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "dec-conversion"
+      ],
+      "notes": "Pre-build assessment of the authored direction only, not user outcome or conversion measurement."
+    },
+    {
+      "criterion": "emotional-coherence",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "distinctiveness",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "dec-conversion"
+      ],
+      "notes": "Pre-build assessment of the authored direction only, not user outcome or conversion measurement."
+    },
+    {
+      "criterion": "visual-quality",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "hierarchy-usability",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "dec-conversion"
+      ],
+      "notes": "Pre-build assessment of the authored direction only, not user outcome or conversion measurement."
+    },
+    {
+      "criterion": "accessibility-mobile-performance",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "interaction-feasibility",
+      "judgment": "NOT_ASSESSED",
+      "basis_type": "NOT_RUN",
+      "evidence_refs": [],
+      "notes": ""
+    },
+    {
+      "criterion": "evidence-honesty",
+      "judgment": "ADEQUATE",
+      "basis_type": "HEURISTIC_JUDGMENT",
+      "evidence_refs": [
+        "dec-conversion"
+      ],
+      "notes": "Pre-build assessment of the authored direction only, not user outcome or conversion measurement."
+    }
+  ],
+  "repairs": [
+    {
+      "id": "rep1",
+      "criterion": "hierarchy-usability",
+      "severity": "P2",
+      "weakness": "The generated visual concept used two simultaneous forms and too many small bilingual labels.",
+      "proposal": "Keep only one form visible after tab selection and translate each entire page without repeated microcopy.",
+      "status": "REVIEWED",
+      "verification": {
+        "basis_type": "HEURISTIC_JUDGMENT",
+        "result": "HTML presents one active form, but public deployment remains unverified."
+      }
+    }
+  ],
+  "anti_generic": {
+    "justifications": {
+      "D1": "The hero is an asymmetrical actual bakery order handbill with no logos, statistics, testimonial band, pricing tiers or FAQ."
+    }
+  },
+  "design_memory": {
+    "status": "BASELINE_ONLY",
+    "basis": "Bundled HOUSE_STYLE_BASELINE_2026_11_19.json dated 2026-11-19; live scan not run.",
+    "house_traits": [
+      "giant-fluid-display",
+      "numbered-section-labels",
+      "uppercase-tracked-labels",
+      "serif-display-sans-body",
+      "eyebrow-labels",
+      "two-sentence-aphorism",
+      "warm-paper-ink-palette"
+    ],
+    "breaks": {
+      "giant-fluid-display": "Hero is not a centered giant full-bleed slogan; the functional oven time rail and image own distinct columns.",
+      "numbered-section-labels": "Remove all decorative section chapter labels; product numbers are inventory identifiers rather than page chapters.",
+      "uppercase-tracked-labels": "Replace generic all-cap repeated slogan strips with specific service and practical instructions in readable mixed case.",
+      "eyebrow-labels": "Avoid a repeating ornamental label above every visitor scene; remaining text names location or an actual form purpose."
+    },
+    "kept": {
+      "serif-display-sans-body": "Old print-shop editorial texture is a deliberate visual interpretation, not a claimed historical brand identity.",
+      "two-sentence-aphorism": "The true since-1998 morning story merits a short two-part sentence, not an empty marketing slogan.",
+      "warm-paper-ink-palette": "Bakery paper and ink are materials of this chosen illustrative handbill concept, not universal style tokens."
+    },
+    "prior_attempts": []
+  },
+  "not_run": [
+    "Independent human VIRE blind review",
+    "Actual buyer testing",
+    "Measured conversion uplift",
+    "Real Netlify form delivery until deployed and configured"
+  ]
+}

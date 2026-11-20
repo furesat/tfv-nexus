@@ -18,7 +18,7 @@ from package_studio import ROOT, collect, MAX_BYTES
 
 PUBLIC_NAME = "star"
 SOURCE_NAME = ROOT.name
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 def package(output: str | Path, target: str = "chatgpt"):

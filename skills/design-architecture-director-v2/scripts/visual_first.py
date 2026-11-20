@@ -22,6 +22,9 @@ from no_stock_icons import check_text as icon_policy_findings
 import vire
 import anti_generic
 import ethics_scan
+import global_style
+import house_style
+from originality import broken_promises, originality_errors
 from text_quality import evidence_text_errors
 
 WEB_TEXT_EXT = frozenset((".html", ".htm", ".css", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"))
@@ -102,6 +105,32 @@ def site_html_errors(site_root, justification=""):
             if f["severity"] == "FAIL":
                 errors.append(f"GENERIC_TEMPLATE: {rel}: {f['kind']}: {f['detail'][:200]}")
     return errors
+
+
+HOUSE_BASELINE = Path(__file__).resolve().parents[1] / "references/studio/HOUSE_STYLE_BASELINE_2026_11_19.json"
+
+
+def originality_gate_errors(plan, plan_path, site_root, portfolio=None):
+    """1.0.2 release rules: global AI defaults, portfolio house style, promises, source motifs."""
+    errors = []
+    g = global_style.check(site_root, plan)
+    errors.extend(f"GLOBAL_AI_STYLE: {f['detail']}" for f in g["findings"] if f["severity"] == "FAIL")
+    dm = plan.get("design_memory") or {}
+    root = portfolio or dm.get("portfolio_root")
+    if root and not Path(root).is_absolute():
+        root = str((Path(plan_path).parent / root).resolve())
+    if not root or not Path(root).exists():
+        root = str(HOUSE_BASELINE)
+    site = Path(site_root)
+    html = site / "index.html" if site.is_dir() else site
+    od = dm.get("owner_directed") or {}
+    owner = list(od.get("traits", [])) if str(od.get("source", "")).startswith("USER_GIVEN") else []
+    h = house_style.check(root, html, owner_directed=owner)
+    errors.extend(f"HOUSE_STYLE: {f['kind']}: {f['detail']}" for f in h["findings"] if f["severity"] == "FAIL")
+    for trait in broken_promises(plan, h["candidate_traits"]):
+        errors.append(f"BROKEN_PROMISE: design_memory.breaks says '{trait}' is removed, but the built site still shows it")
+    errors.extend("SOURCE_MOTIF_MISSING: " + e for e in originality_errors(plan))
+    return errors, {"global": g["status"], "house": h["status"], "portfolio": Path(root).name, "global_traits": g["counted"]}
 
 
 def stamp():
@@ -263,6 +292,8 @@ def run(args):
                     plan = read(m["plan"])
                     reason = str(((plan.get("anti_generic") or {}).get("justifications") or {}).get(m.get("direction"), "") or "")
                     errors.extend(site_html_errors(args.site_root, reason))
+                    more, originality_report = originality_gate_errors(plan, m["plan"], args.site_root, args.portfolio)
+                    errors.extend(more)
                 except ValueError as err:
                     errors.append("SOURCE_AUDIT_FAILED: " + str(err))
             audits = m.get("audits") or []
@@ -287,7 +318,7 @@ def run(args):
         if args.phase == "release" and not errors and m.get("vire_enabled"):
             learning = vire.learn(args.project, m)
         return emit({"status": "BLOCKED" if errors else "PASS", "errors": errors,
-                     "vire_learning": learning,
+                     "vire_learning": learning, "originality": locals().get("originality_report"),
                      "limits": "This is a structural gate, not a beauty, accessibility or user-test certification."},
                     2 if errors else 0)
 
@@ -441,6 +472,7 @@ def main():
     gate = sub.choices["gate"]
     gate.add_argument("--phase", choices=("render", "build", "release"), required=True)
     gate.add_argument("--site-root", help="Required on release: scan real site source for emoji and off-the-shelf icon packs.")
+    gate.add_argument("--portfolio", help="Release: portfolio folder (or house-style baseline JSON) to compare with; default plan.design_memory.portfolio_root, else the bundled baseline.")
     gate.add_argument("--require-human", action="store_true",
                       help="Deliberately blocks because a CLI cannot prove a human reviewed it.")
     attach = sub.choices["attach"]
