@@ -109,10 +109,10 @@ jobs:
             assert "andromeda/scripts/vire.py" in names
             assert "andromeda/scripts/test_gates_101.py" in names
             assert "plugin.json" not in names
-            assert check.read("andromeda/SKILL.md").startswith(b"---\\nname: andromeda\\n")
+            assert check.read("andromeda/SKILL.md").startswith(b"---\nname: andromeda\n")
             print("VALID_ANDROMEDA_SKILL", len(names), skill_dst.stat().st_size)
           (Path("dist")/"ANDROMEDA_SHA256SUMS").write_text(
-            "".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\\n" for p in (dst, skill_dst)))
+            "".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in (dst, skill_dst)))
           PY
       - name: Publish a separate ANDROMEDA release
         env:
