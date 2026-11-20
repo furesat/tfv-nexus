@@ -1,3 +1,21 @@
+## 1.0.2 | Global originality: the world's AI default, the portfolio and the plan's own promises
+
+Found by a real 1.0.1 run (Fırın Yıldız, 2026-11-20). It passed every check that was run and was published. But STAR's own house-style scan fails it, and it stacks nine "tasteful default" AI traits: cream paper, Fraunces + DM Sans, clay accent, italic headline word, eyebrows, ticker, 01/02 markers and "A · B · C" strings. Its plan promised to remove three house traits that the site still shows. A scan of the 37-design FuresArt portfolio finds the same second-wave defaults in 35 designs.
+
+- **New global rule** ([references/studio/GLOBAL_ORIGINALITY.md](references/studio/GLOBAL_ORIGINALITY.md)). Originality is now checked against the world's AI default, the portfolio and the plan's own promises.
+- **`references/studio/GLOBAL_AI_STYLE_BASELINE_2026_11_20.json`**: 25 traits in two waves, each tied to sources. The sources are two peer-reviewed homogenisation studies (Doshi & Hauser 2024; Anderson et al. 2024), The New Yorker's "Claude aesthetic" reporting, practitioner catalogues, a community-comment analysis and a 2,190-site font count.
+- **`scripts/global_style.py list|check`** detects those traits in built HTML/CSS/JS. 6 or more distinct defaults, or 4 or more from one wave, FAIL; 3 to 5 are a review trigger. Traits kept with a brand reason in `originality.kept_common_traits` are not counted.
+- **`house_style.py check`** now also fails a font used in 30% or more of the portfolio (`portfolio-overused-font`). An owner-directed `font:<name>` is exempt.
+- **`plan.originality.source_motifs`** (`scripts/originality.py`): at least one visual idea traced to a specific, cited source outside design trends, and at least one for typography, colour or composition. Galleries, trend lists and AI-slop articles are rejected as sources. `design_plan.py init` writes the register. Validation errors when the register exists and warns when it is missing.
+- **Release gate** now blocks on four new codes:
+  - `GLOBAL_AI_STYLE`
+  - `HOUSE_STYLE` (`--portfolio PATH`, or `design_memory.portfolio_root`, else the bundled baseline)
+  - `BROKEN_PROMISE` (a `design_memory.breaks` trait still present)
+  - `SOURCE_MOTIF_MISSING`
+- **Fixtures and tests.** `examples/adversarial/firin-yildiz/` is the real failing site. `examples/design-plan-luxury-hotel.json` gains a sourced Plätte composition motif. New tests are in `scripts/test_originality_102.py`.
+
+Limits: these are source checks against a dated, researched snapshot. They cannot see images, judge beauty, prove a source was read or know every tool's current default. Refresh the baseline at least every six months.
+
 ## 1.0.1 | Gates that fake evidence can no longer open
 
 Found in a hostile end-to-end test on 2026-11-20: a flat-colour "artboard", a blind review copied from the intention, lorem-ipsum rationale and a "screenshot" that was the artboard itself reached `release: PASS`, and the release gate never looked at the site that shipped.

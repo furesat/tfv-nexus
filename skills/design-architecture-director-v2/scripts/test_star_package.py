@@ -15,13 +15,13 @@ class StarPackageTests(unittest.TestCase):
             out=Path(d)/"star-skill-v1.0.zip"
             stats=package(out, "chatgpt")
             self.assertEqual(stats["name"], "star")
-            self.assertEqual(stats["version"], "1.0.1")
+            self.assertEqual(stats["version"], "1.0.2")
             with zipfile.ZipFile(out) as z:
                 names=set(z.namelist())
                 self.assertEqual({n.split("/")[0] for n in names},{"star"})
                 doc=frontmatter(z.read("star/SKILL.md").decode())
                 self.assertEqual(doc["name"],"star")
-                self.assertEqual(doc["metadata"]["version"],"1.0.1")
+                self.assertEqual(doc["metadata"]["version"],"1.0.2")
                 self.assertIn("OPEN_POSSIBILITY.md", z.read("star/SKILL.md").decode())
                 self.assertIn("KEEP", z.read("star/scripts/vire.py").decode())
                 self.assertIn("$star",z.read("star/agents/openai.yaml").decode())
