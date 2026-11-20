@@ -402,7 +402,22 @@ def validate(plan, evidence_ids=None, require_behavior=False):
     W += warns
 
     # Evaluation: qualitative, labelled by real evidence type, no invented precision.
-    ev = {e.get('criterion'): e for e in plan.get('evaluation', [])}
+    entries = [e for e in plan.get('evaluation', []) if isinstance(e, dict)]
+    if len(entries) != len(plan.get('evaluation', []) or []):
+        E.append('evaluation: every entry must be an object')
+    # 1.0.1: an entry outside the eight criteria, or a second entry for one
+    # criterion, was silently skipped, so a fake USER_TESTED or MEASURED_CONVERSION
+    # claim could ride along unchecked. Every entry is now accounted for.
+    seen_criteria = {}
+    for e in entries:
+        c = e.get('criterion')
+        if c not in CRITERIA:
+            E.append(f'evaluation: unknown criterion {c!r}; use exactly the eight rubric criteria ({", ".join(CRITERIA)})')
+        seen_criteria[c] = seen_criteria.get(c, 0) + 1
+    for c, n in seen_criteria.items():
+        if c in CRITERIA and n > 1:
+            E.append(f'evaluation {c}: {n} entries for one criterion; keep one (first pass belongs in repairs[])')
+    ev = {e.get('criterion'): e for e in entries}
     artifacts = {a.get('id'): a for a in plan.get('artifacts', []) if isinstance(a, dict)}
     for c in CRITERIA:
         e = ev.get(c)

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from text_quality import evidence_text_errors, flatten
 from pathlib import Path
 
 AREAS = (
@@ -156,6 +157,15 @@ def validate(data: dict, plan: dict) -> list[str]:
     for key in ("why_beauty_leads", "tradeoffs_that_preserve_truth_accessibility_and_conversion"):
         if not _meaningful(acc.get(key), 20):
             errs.append(f"accountability.{key}: required")
+    # 1.0.1: filler and copy-paste are not rationale. Structure alone used to pass.
+    register = {
+        "intent": intent,
+        "research_review": {k: {f: (v or {}).get(f) for f in ("decision_impact", "limitations")} for k, v in research.items()},
+        "design_decisions": {k: {f: (v or {}).get(f) for f in MIN_LEN} for k, v in decisions.items()},
+        "icon_policy": {k: icon.get(k) for k in ("visual_language", "how_originality_will_be_checked")},
+        "accountability": {k: acc.get(k) for k in ("why_beauty_leads", "tradeoffs_that_preserve_truth_accessibility_and_conversion")},
+    }
+    errs.extend(evidence_text_errors(flatten(register), "art_direction"))
     # This is the intentional boundary: no algorithm can certify a visual is beautiful.
     return errs
 

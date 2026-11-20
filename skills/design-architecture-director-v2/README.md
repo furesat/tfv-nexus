@@ -1,4 +1,4 @@
-# STAR 1.0.0
+# STAR 1.0.1
 
 STAR is a research-driven creative design intelligence Skill for ChatGPT and Claude. It works like a coordinated design studio with one accountable director: it establishes audience, business objective, intended feeling, authentic proof, useful action and brand expression before any visual choice. It then applies graded evidence, compares genuinely different directions, blocks generic AI-template layouts and dark patterns, traces decisions and validates honestly.
 

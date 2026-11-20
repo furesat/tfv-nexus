@@ -3,6 +3,7 @@
 import json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from PIL import Image
+from fixture_images import detailed_image
 ROOT=Path(__file__).resolve().parents[1]
 VIS=ROOT/"scripts/visual_first.py"
 VIRE=ROOT/"scripts/vire.py"
@@ -24,14 +25,14 @@ class VireRegression(unittest.TestCase):
             d[k]="A gentle lakeside editorial composition, recognizable by the horizontal reflection."
         p.write_text(json.dumps(d))
         rc,res=self.call(VIS,"prepare","--project",self.proj);self.assertEqual(rc,0,res)
-        img=self.p/"visual.png";Image.new("RGB",(1440,900),"white").save(img)
+        img=self.p/"visual.png";detailed_image(img,1)
         rc,res=self.call(VIS,"attach","--project",self.proj,"--reference",img,"--source","image_gen")
         self.assertEqual(rc,0,res)
         return img
     def observe(self,verdict="KEEP"):
         p=self.v/"blind-review.json";d=json.loads(p.read_text())
         for k in ("visual_identity","atmosphere","original_features","ai_cliches","type_color_spacing","gaze_path","function_and_aesthetic_fit","strongest_character","risk_if_changed","visible_evidence"):
-            d[k]="The observed editorial geometry directs attention along an open room selection with one long horizon."
+            d[k]=f"For {k.replace('_',' ')}: the observed editorial geometry directs attention along an open room selection with one long horizon."
         p.write_text(json.dumps(d))
         rc,res=self.call(VIRE,"observe","--project",self.proj);self.assertEqual(rc,0,res)
         p=self.v/"decision.json"; d=json.loads(p.read_text())

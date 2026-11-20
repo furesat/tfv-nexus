@@ -2,8 +2,10 @@
 """Anti-generic and anti-clone review triggers for direction plans and HTML.
 
 Detects the familiar AI landing-page formula (centred hero, logo strip, three feature
-cards, alternating rows, testimonials, three pricing tiers, FAQ, CTA band), cliché copy
-in EN/DE/TR, vague navigation labels and visual clichés. Findings are review triggers:
+cards, alternating rows, stats band, testimonials, three pricing tiers, FAQ, CTA band) in
+a plan's reading path and, since 1.0.1, in the built HTML (section class names and
+repeated section shapes), plus cliché copy in EN/DE/TR, vague navigation labels and
+visual clichés. Findings are review triggers:
 a direction may keep a formula element when the plan states a brand-specific reason.
 This is structural text analysis, not visual similarity or taste certification.
 
@@ -45,6 +47,9 @@ VISUAL_CLICHES = ['glassmorphism', 'purple gradient', 'purple-blue gradient', 'b
                   'floating 3d shapes', 'stock photo with dark overlay', 'dark overlay hero', 'generic stock', 'drop shadow cards', 'rounded cards with icons']
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿]')
 FORMULA_THRESHOLD = 0.6
+# Built pages: FAIL needs six or more distinct formula sections in formula order.
+# Three to five (a hotel with rooms, quotes, FAQ and booking) is a REVIEW trigger.
+HTML_FAIL_ELEMENTS = 6
 
 
 def canon(token):
@@ -299,11 +304,181 @@ class _Text(HTMLParser):
             self.links[-1] += data
 
 
-def review_html(html):
+VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
+SECTION_TAGS = frozenset(('section', 'article', 'aside', 'header', 'footer'))
+PRICE = re.compile(r'(?:[€$£₺]\s?\d[\d.,]*|\d[\d.,]*\s?(?:€|eur\b|usd\b|£|tl\b|₺)|/\s?(?:mo|month|monat|ay)\b|per (?:month|year)|pro monat|aylık)', re.I)
+FAQ_HEAD = re.compile(r'\b(faq|frequently asked|häufig gestellte|häufige fragen|sık sorulan|sss)\b', re.I)
+LOGO_COPY = re.compile(r'(trusted by|as seen in|featured in|our clients|partners|bekannt aus|vertrauen uns|unsere kunden|güvenen|referanslar|iş ortakları)', re.I)
+
+
+class _Node:
+    __slots__ = ('tag', 'attrs', 'children', 'parts', 'parent')
+
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.children, self.parts, self.parent = tag, dict(attrs), [], [], parent
+
+    def text(self):
+        return ' '.join(' '.join(p if isinstance(p, str) else p.text() for p in self.parts).split())
+
+    def walk(self):
+        for child in self.children:
+            yield child
+            yield from child.walk()
+
+    def find(self, *tags):
+        return [n for n in self.walk() if n.tag in tags]
+
+    def tokens(self):
+        raw = (self.attrs.get('class') or '') + ' ' + (self.attrs.get('id') or '')
+        out = []
+        for tok in raw.split():
+            tok = tok.casefold()
+            out.append(tok)
+            bits = re.split(r'[-_]+', tok)
+            out.extend(bits)
+            out.extend('-'.join(bits[i:i + 2]) for i in range(len(bits) - 1))
+        return out
+
+
+class _Tree(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node('#root', {}, None)
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        node = _Node(tag, attrs, self.cur)
+        self.cur.children.append(node)
+        self.cur.parts.append(node)
+        if tag not in VOID:
+            self.cur = node
+
+    def handle_startendtag(self, tag, attrs):
+        node = _Node(tag, attrs, self.cur)
+        self.cur.children.append(node)
+        self.cur.parts.append(node)
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not self.root and n.tag != tag:
+            n = n.parent
+        if n is not self.root:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        if self.cur.tag not in ('script', 'style', 'template'):
+            self.cur.parts.append(data)
+
+
+def _class_code(node):
+    for tok in node.tokens():
+        code = CANON.get(tok)
+        if code in FORMULA:
+            return code
+    return None
+
+
+def _blocks(root):
+    """Top-level page regions in reading order: sections, or children of main/body."""
+    blocks = []
+
+    def visit(node):
+        for child in node.children:
+            if child.tag in ('script', 'style', 'template', 'nav'):
+                continue
+            if child.tag in SECTION_TAGS or (child.tag == 'div' and _class_code(child)):
+                blocks.append(child)
+            else:
+                visit(child)
+    visit(root)
+    if not blocks:
+        main = next((n for n in root.walk() if n.tag == 'main'), None) or next((n for n in root.walk() if n.tag == 'body'), root)
+        blocks = [c for c in main.children if c.tag not in ('script', 'style', 'nav')]
+    content = []
+    for b in blocks:
+        # A site header or footer that only carries navigation/credits is not a scene.
+        if b.tag in ('header', 'footer') and not b.find('h1', 'h2'):
+            continue
+        content.append(b)
+    return content
+
+
+def _repeated_group(node, minimum=3):
+    """Largest set (>= minimum) of same-tag sibling elements anywhere in the block."""
+    best = []
+    for n in [node] + list(node.walk()):
+        kids = [c for c in n.children if c.tag not in VOID and c.tag not in ('br', 'span', 'a', 'strong', 'em', 'b', 'i')]
+        by_tag = {}
+        for c in kids:
+            by_tag.setdefault(c.tag, []).append(c)
+        for group in by_tag.values():
+            if len(group) >= minimum and len(group) > len(best):
+                best = group
+    return best
+
+
+def _structural_code(block, index, total):
+    text = block.text()
+    heads = ' '.join(h.text() for h in block.find('h1', 'h2', 'h3', 'h4'))
+    if len(block.find('details')) >= 2 or FAQ_HEAD.search(heads):
+        return 'faq'
+    group = _repeated_group(block)
+    priced = [g for g in group if PRICE.search(g.text())]
+    if len(priced) >= 3 or len(PRICE.findall(text)) >= 3 and len(group) >= 3:
+        return 'pricing-tiers'
+    if block.find('blockquote', 'q') or len(re.findall(r'["“„«].{6,200}?["”“»]\s*[–—-]\s*\w', text)) >= 1:
+        return 'testimonials'
+    if len(group) >= 3 and all(len(g.text()) <= 48 and re.search(r'\d', g.text()) for g in group) and not any(g.find('img', 'picture') for g in group):
+        return 'stats-band'
+    if len(group) >= 3 and sum(1 for g in group if g.find('img', 'picture') and g.find('h2', 'h3', 'h4')) >= 3:
+        return 'alternating-rows'
+    if len(group) >= 3 and sum(1 for g in group if g.find('h2', 'h3', 'h4', 'h5', 'strong') and len(g.text()) <= 400) >= 3:
+        return 'feature-cards'
+    imgs = block.find('img', 'svg')
+    if (len(imgs) >= 3 and len(text) <= 160 and not block.find('h3', 'h4')) or (LOGO_COPY.search(text) and len(imgs) >= 2):
+        return 'logo-strip'
+    cta = block.find('button') or [a for a in block.find('a') if re.search(r'\b(btn|button|cta)\b', a.attrs.get('class') or '')]
+    if index == 0 and block.find('h1') and cta:
+        return 'hero-centered'
+    if index == total - 1 and block.find('h2', 'h3') and cta and len(text) <= 240:
+        return 'cta-band'
+    return None
+
+
+def html_formula(html):
+    """Observed section sequence of the built page and its formula similarity (0..1).
+
+    1.0.1: the built page is now read structurally (class names and repeated
+    section shapes), not only for cliché words. A heuristic: a section may be
+    misread, and a formula element can be right for a brand. Not visual review.
+    """
+    tree = _Tree()
+    tree.feed(html)
+    blocks = _blocks(tree.root)
+    path = []
+    for i, block in enumerate(blocks):
+        path.append(_class_code(block) or _structural_code(block, i, len(blocks)))
+    found = [p for p in path if p]
+    sim = round(lcs(found, FORMULA) / max(len(blocks), 5), 2) if blocks else 0.0
+    return {'sections': len(blocks), 'sequence': [p or 'unclassified' for p in path],
+            'formula_elements': sorted(set(found), key=FORMULA.index), 'formula_similarity': sim}
+
+
+def review_html(html, justification=''):
     parser = _Text()
     parser.feed(html)
     text = ' '.join(parser.text)
     findings = []
+    structure = html_formula(html)
+    sim, elements = structure['formula_similarity'], structure['formula_elements']
+    if sim >= FORMULA_THRESHOLD and len(elements) >= HTML_FAIL_ELEMENTS:
+        justified = len(justification.strip()) >= 40
+        findings.append({'severity': 'REVIEW' if justified else 'FAIL', 'kind': 'formula-structure',
+                         'detail': f"built page follows the generic landing-page formula ({sim}): {' > '.join(structure['sequence'])}"
+                                   + (f" | justified: {justification.strip()[:160]}" if justified else '')})
+    elif sim >= 0.4 and len(elements) >= 3:  # e.g. hero, cards, quotes, FAQ, CTA: plausible, so a review trigger
+        findings.append({'severity': 'REVIEW', 'kind': 'formula-structure',
+                         'detail': f"partial formula structure ({sim}): {' > '.join(structure['sequence'])}"})
     cl = cliches_in(text)
     if cl:
         findings.append({'severity': 'REVIEW' if len(cl) < 3 else 'FAIL', 'kind': 'cliche-copy', 'detail': ', '.join(cl)})
@@ -312,7 +487,8 @@ def review_html(html):
         findings.append({'severity': 'REVIEW', 'kind': 'vague-link-label', 'detail': ', '.join(sorted(set(vague)))})
     if EMOJI.search(text):
         findings.append({'severity': 'REVIEW', 'kind': 'emoji-shortcut', 'detail': 'emoji characters in visible text'})
-    return {'findings': findings, 'note': 'Copy and label triggers only; layout originality needs rendered review.'}
+    return {'findings': findings, 'structure': structure,
+            'note': 'Source-structure and copy triggers; layout originality and beauty still need rendered review.'}
 
 
 def main(argv=None):
@@ -320,12 +496,13 @@ def main(argv=None):
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument('--plan')
     g.add_argument('--html')
+    p.add_argument('--justify', default='', help='HTML mode: brand-specific reason (40+ chars) for keeping formula sections; downgrades the structure FAIL to REVIEW and is printed in the report.')
     a = p.parse_args(argv)
     if a.plan:
         rep = review_plan(json.loads(Path(a.plan).read_text(encoding='utf-8')))
         fails = [f for d in rep['directions'] for f in d['findings'] if f['severity'] == 'FAIL'] + rep['pairwise']
     else:
-        rep = review_html(Path(a.html).read_text(encoding='utf-8'))
+        rep = review_html(Path(a.html).read_text(encoding='utf-8'), a.justify)
         fails = [f for f in rep['findings'] if f['severity'] == 'FAIL']
     rep['status'] = 'FAIL' if fails else 'PASS_WITH_REVIEW' if json.dumps(rep).count('"REVIEW"') else 'PASS'
     print(json.dumps(rep, indent=2, ensure_ascii=False))

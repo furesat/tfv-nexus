@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Visual-First 2.3.2: optional intuition-first VIRE with sealed visual decision before coding.
+"""Visual-First 2.3.2 (STAR 1.0.1): optional intuition-first VIRE with sealed visual decision before coding.
 
 The script validates evidence files and comparison provenance, not subjective beauty.
-It cannot independently establish that a PNG actually came from a browser.
+It cannot independently establish that a PNG actually came from an image tool or a
+browser. 1.0.1 closes the cheapest fakes: blank or single-colour images, a
+"screenshot" that is the artboard itself, filler review text, and a site that is
+swapped after approval. Release also runs the dark-pattern and generic-template
+scans on the reviewed site source.
 """
 from __future__ import annotations
 
@@ -16,6 +20,9 @@ from pathlib import Path
 from art_direction import prompt as art_prompt, seed as seed_art, validate as validate_art
 from no_stock_icons import check_text as icon_policy_findings
 import vire
+import anti_generic
+import ethics_scan
+from text_quality import evidence_text_errors
 
 WEB_TEXT_EXT = frozenset((".html", ".htm", ".css", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"))
 WEB_ASSET_EXT = frozenset((".svg", ".png", ".jpg", ".jpeg", ".webp", ".avif", ".woff", ".woff2"))
@@ -49,6 +56,52 @@ def audit_sources(root):
                 violations.append(relative + ": " + problem)
     return digest.hexdigest(), violations, len(picked)
 
+
+
+# Share of strong edge pixels below which an image shows no text, shapes or photo
+# detail. A real artboard or browser capture with a single word of text measures
+# ~7x above this; a flat colour or a smooth gradient measures 0.
+BLANK_EDGE_SHARE = 0.00005
+IDENTICAL_DELTA = 0.003
+
+
+def image_content_errors(path, label):
+    """Reject blank, single-colour or detail-free images (cheap fakes).
+
+    A bounded check: it cannot tell a real artboard from any other detailed image.
+    """
+    from PIL import Image, ImageFilter
+    with Image.open(path) as im:
+        rgb = im.convert("RGB")
+    grey = rgb.convert("L")
+    edges = grey.filter(ImageFilter.FIND_EDGES)
+    if edges.width > 16 and edges.height > 16:
+        edges = edges.crop((4, 4, edges.width - 4, edges.height - 4))
+    hist = edges.histogram()
+    strong = sum(hist[24:]) / max(1, sum(hist))
+    colours = len(rgb.resize((160, 100)).quantize(64).getcolors() or [])
+    errors = []
+    if colours <= 2 or strong < BLANK_EDGE_SHARE:
+        errors.append(f"{label}_BLANK_OR_FLAT: the image has no visible text, shapes or photo detail (edge share {strong:.6f}, colours {colours}); attach the real generated artboard or browser capture")
+    return errors
+
+
+def site_html_errors(site_root, justification=""):
+    """Dark-pattern BLOCKERs and generic-template FAILs in the site's HTML files."""
+    root = Path(site_root).resolve()
+    files = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.suffix.lower() in (".html", ".htm")
+                                                and not any(part in SOURCE_EXCLUDE for part in p.parts))
+    errors = []
+    for path in files:
+        html = path.read_text(encoding="utf8", errors="replace")
+        rel = path.name if root.is_file() else path.relative_to(root).as_posix()
+        for f in ethics_scan.scan_html(html):
+            if f["severity"] == "BLOCKER":
+                errors.append(f"DARK_PATTERN: {rel}:{f['line']}: {f['kind']} {f['match']!r}")
+        for f in anti_generic.review_html(html, justification)["findings"]:
+            if f["severity"] == "FAIL":
+                errors.append(f"GENERIC_TEMPLATE: {rel}: {f['kind']}: {f['detail'][:200]}")
+    return errors
 
 
 def stamp():
@@ -201,8 +254,15 @@ def run(args):
                 errors.append("MISSING_SOURCE_ICON_AUDIT")
             else:
                 try:
-                    _, icon_issues, count = audit_sources(args.site_root)
+                    site_hash, icon_issues, count = audit_sources(args.site_root)
                     errors.extend("FORBIDDEN_UI_ICON: " + issue for issue in icon_issues)
+                    # 1.0.1: release is bound to the site that was compared and approved.
+                    reviewed = (m.get("review") or {}).get("audited_site_sha256") or (m.get("audit") or {}).get("site_source_sha256")
+                    if reviewed and site_hash != reviewed:
+                        errors.append("SITE_CHANGED_AFTER_REVIEW: the site source differs from the one screenshotted and approved; capture, compare and review again")
+                    plan = read(m["plan"])
+                    reason = str(((plan.get("anti_generic") or {}).get("justifications") or {}).get(m.get("direction"), "") or "")
+                    errors.extend(site_html_errors(args.site_root, reason))
                 except ValueError as err:
                     errors.append("SOURCE_AUDIT_FAILED: " + str(err))
             audits = m.get("audits") or []
@@ -216,6 +276,11 @@ def run(args):
                 errors.append("MISSING_APPROVED_VISUAL_REVIEW")
             elif m["review"].get("audited_sha256") != m["audit"].get("actual_sha256"):
                 errors.append("STALE_VISUAL_REVIEW")
+            else:
+                errors.extend(evidence_text_errors({"notes": m["review"].get("notes", ""),
+                                                    "changes": m["review"].get("changes_since_previous_round", "")}, "review"))
+            if m.get("audit") and m["audit"].get("suspicious_identical_files"):
+                errors.append("SCREENSHOT_IS_THE_ARTBOARD")
             if args.require_human:
                 errors.append("HUMAN_REVIEW_NOT_INDEPENDENTLY_VERIFIABLE")
         learning = None
@@ -240,6 +305,9 @@ def run(args):
             if min(im.size) < 320:
                 raise ValueError("Artboard dimensions too small.")
             dims = list(im.size)
+        blank = image_content_errors(p, "ARTBOARD")
+        if blank:
+            return emit({"status": "BLOCKED", "errors": blank}, 2)
         if m.get("reference"):
             raise ValueError("A different reference requires a fresh design run.")
         if m.get("vire_enabled"):
@@ -265,6 +333,9 @@ def run(args):
         if not actual.is_file():
             raise ValueError("No actual screenshot file supplied.")
         actual_sha = sha(actual)
+        blank = image_content_errors(actual, "SCREENSHOT")
+        if blank:
+            return emit({"status": "BLOCKED", "errors": blank}, 2)
         site_hash, icon_issues, source_file_count = audit_sources(args.site_root)
         if icon_issues:
             return emit({"status": "BLOCKED", "errors": icon_issues}, 2)
@@ -287,6 +358,9 @@ def run(args):
             distance = sum(ImageStat.Stat(diff).mean) / 3 / 255
             low = sum(ImageStat.Stat(ImageChops.difference(
                 r.resize((16, 16)), b.resize((16, 16)))).mean) / 3 / 255
+            if actual_sha == m["reference_sha256"] or (same_size and distance < IDENTICAL_DELTA):
+                return emit({"status": "BLOCKED", "errors": [
+                    f"SCREENSHOT_IS_THE_ARTBOARD: the capture is (nearly) the reference image itself (mean delta {distance:.5f}); a browser render of real code never matches the artboard pixel for pixel"]}, 2)
             number = len(m.get("audits") or []) + 1
             folder = dest.parent
             diff.save(folder / f"diff-desktop-round-{number:02}.png")
@@ -306,7 +380,7 @@ def run(args):
             "dimensions_match": same_size,
             "mean_rgb_delta": round(distance, 5),
             "composition_delta": round(low, 5),
-            "suspicious_identical_files": actual_sha == m["reference_sha256"],
+            "suspicious_identical_files": actual_sha == m["reference_sha256"] or (same_size and distance < IDENTICAL_DELTA),
             "created_at": stamp(),
             "note": "Pixel diff and self-declared capture; inspect emotional impact, type, image crops, functionality."
         }
@@ -325,6 +399,9 @@ def run(args):
             raise ValueError("Capture and compare an actual website screenshot first.")
         if len(args.notes.strip()) < 25:
             raise ValueError("Write a concrete visual review of composition, typography and feeling.")
+        filler = evidence_text_errors({"notes": args.notes, "changes": args.changes or ""}, "review")
+        if filler:
+            raise ValueError("; ".join(filler))
         if args.decision == "approve":
             if len(m.get("audits", [])) < 2:
                 raise ValueError("Approve only after a real screenshot -> repair -> second screenshot comparison.")
@@ -338,6 +415,7 @@ def run(args):
             "decision": args.decision, "notes": args.notes.strip(),
             "changes_since_previous_round": (args.changes or "").strip(),
             "audited_sha256": audit["actual_sha256"],
+            "audited_site_sha256": audit.get("site_source_sha256"),
             "at": stamp(), "basis": "DECLARED_REVIEW_NOT_INDEPENDENT_HUMAN"
         }
         m["stage"] = "REVIEWED" if args.decision == "approve" else "REVISE_REQUIRED"
