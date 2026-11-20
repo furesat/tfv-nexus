@@ -96,8 +96,23 @@ jobs:
             assert z.read("skills/andromeda/SKILL.md").startswith(b"---\nname: andromeda\n")
             assert b"$andromeda" in z.read("skills/andromeda/agents/openai.yaml")
             print("VALID_ANDROMEDA_PLUGIN",len(names),dst.stat().st_size)
+          skill_dst = Path("dist/andromeda-skill-v1.0.1.zip")
+          with zipfile.ZipFile(dst) as plugin, zipfile.ZipFile(skill_dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as skill:
+            paths = [p for p in plugin.namelist() if p.startswith("skills/andromeda/") and not p.endswith("/")]
+            assert len(paths) > 250, len(paths)
+            for path in paths:
+              skill.writestr(path.removeprefix("skills/"), plugin.read(path))
+          with zipfile.ZipFile(skill_dst) as check:
+            assert check.testzip() is None
+            names = set(check.namelist())
+            assert "andromeda/SKILL.md" in names
+            assert "andromeda/scripts/vire.py" in names
+            assert "andromeda/scripts/test_gates_101.py" in names
+            assert "plugin.json" not in names
+            assert check.read("andromeda/SKILL.md").startswith(b"---\\nname: andromeda\\n")
+            print("VALID_ANDROMEDA_SKILL", len(names), skill_dst.stat().st_size)
           (Path("dist")/"ANDROMEDA_SHA256SUMS").write_text(
-            hashlib.sha256(dst.read_bytes()).hexdigest()+"  "+dst.name+"\n")
+            "".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\\n" for p in (dst, skill_dst)))
           PY
       - name: Publish a separate ANDROMEDA release
         env:
@@ -105,7 +120,7 @@ jobs:
         run: |
           TAG="andromeda-v1.0.1"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/andromeda-v1.0.1.zip dist/ANDROMEDA_SHA256SUMS --clobber
+            gh release upload "$TAG" dist/andromeda-v1.0.1.zip dist/andromeda-skill-v1.0.1.zip dist/ANDROMEDA_SHA256SUMS --clobber
           else
-            gh release create "$TAG" dist/andromeda-v1.0.1.zip dist/ANDROMEDA_SHA256SUMS --target "$GITHUB_SHA" --title "ANDROMEDA 1.0.1" --notes "Complete STAR 1.0.1, rebranded with independent plugin and skill identities; installable alongside STAR."
+            gh release create "$TAG" dist/andromeda-v1.0.1.zip dist/andromeda-skill-v1.0.1.zip dist/ANDROMEDA_SHA256SUMS --target "$GITHUB_SHA" --title "ANDROMEDA 1.0.1" --notes "Complete STAR 1.0.1, rebranded with independent plugin and skill identities; installable alongside STAR."
           fi
