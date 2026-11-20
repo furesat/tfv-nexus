@@ -10,7 +10,7 @@ class V2Tests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.example=json.loads((ROOT/'examples/golge-v2-manifest.json').read_text())
  def test_manifest_passes(self):self.assertEqual([],validate(self.example))
- def test_one_skill_folder(self):self.assertIn(ROOT.name,('design-architecture-director-v2','star'));self.assertIn("version: \"1.0.2\"",(ROOT/"SKILL.md").read_text())
+ def test_one_skill_folder(self):self.assertIn(ROOT.name,('design-architecture-director-v2','star'));self.assertIn("version: \"1.0.3\"",(ROOT/"SKILL.md").read_text())
  def test_image_art_director_activated(self):
   x=route('fotoğraflardan butik otel sitesi tasarla',photos=True)
   self.assertIn('image-art-director',x['team']);self.assertIn('references/PHOTO_TO_SITE_ROUTE.md',x['on_demand']['photo']);self.assertTrue(all(x['existing_paths'].values()))

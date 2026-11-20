@@ -1,3 +1,13 @@
+## 1.0.3 | The gates must actually run; dark pages are not cream pages
+
+- **SKILL.md section 0, "Run the gates; never publish on NOT_RUN".**
+  - Readable skill files must be copied into the working directory and run.
+  - The release checks are listed by name, and choosing only the passing ones does not count as a run.
+  - Any NOT_RUN or BLOCKED check means BLOCKED: no publish, no gallery entry.
+  - `owner_directed` only when the owner literally asked.
+  - Found in the ARCANA run: the site was published after its report said the validators "cannot be executed", yet the same runtime runs Python 3.13. A later run executed only `contrast.py`, `site_qa.py` and the typography check, and never ran the five originality and ethics checks it was asked for.
+- **Fix, `global_style.py`:** when the page background cannot be resolved, only colours used as a background count towards `cream-paper-background` (background declarations, `--bg/--paper/--canvas/--surface/--cream` variables). ARCANA, a dark page with cream text, was wrongly flagged as cream paper and, through it, forest green. ARCANA still fails, now on 6 correct traits.
+
 ## 1.0.2 | Global originality: the world's AI default, the portfolio and the plan's own promises
 
 Found by a real 1.0.1 run (Fırın Yıldız, 2026-11-20). It passed every check that was run and was published. But STAR's own house-style scan fails it, and it stacks nine "tasteful default" AI traits: cream paper, Fraunces + DM Sans, clay accent, italic headline word, eyebrows, ticker, 01/02 markers and "A · B · C" strings. Its plan promised to remove three house traits that the site still shows. A scan of the 37-design FuresArt portfolio finds the same second-wave defaults in 35 designs.

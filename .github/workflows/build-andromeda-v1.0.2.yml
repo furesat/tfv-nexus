@@ -6,7 +6,6 @@ on:
       - release/andromeda-v1.0.2
     paths:
       - .github/workflows/build-andromeda-v1.0.2.yml
-      - skills/design-architecture-director-v2/**
   workflow_dispatch:
 permissions:
   contents: write
