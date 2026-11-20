@@ -8,32 +8,64 @@ Unknown phrases and missing scene bindings are NOT_VERIFIED, never PASS.
 import re
 
 TERMINALS = {"submit_booking", "complete_checkout", "register_event", "start_contact", "request_call"}
+# 1.0.1: German and Turkish task phrases map to the same codes as English, so a
+# clone written in another language is compared, not left NOT_VERIFIED. Text is
+# matched after casefold (ß -> ss, Turkish dotted I -> i). Other languages still
+# stay NOT_VERIFIED rather than being guessed.
+_W = r"[\wçğıöşüäß]*"  # word tail for inflected forms (Fotoğrafına, Zimmerbild)
 ACTIONS = [
-    ("select_concern", r"choose concern|select concern|select (?:question|priority)"),
-    ("inspect_evidence", r"inspect .*?(?:guest evidence|source|testimon|record)|read .*?(?:guest review|evidence)"),
-    ("enter_dates", r"enter dates|enter arrival|arrival and departure|date and occupancy|select dates"),
-    ("review_offers", r"view .*?(?:bookable|available) offers|review offers|show offers"),
-    ("compare_items", r"compare .*?(?:price|offers|room|cancellation)"),
-    ("select_item", r"click room image|click .*?(?:room|offer) (?:photo|tile)|select (?:matched )?room|choose room|select offer"),
-    ("inspect_item", r"inspect .*?(?:photo|image|size|spec|bed)|review room spec"),
-    ("review_total", r"review total|check total|grand total"),
-    ("review_terms", r"review terms|review policy"),
-    ("submit_booking", r"submit booking|complete booking|confirm reservation"),
-    ("complete_checkout", r"complete checkout"),
-    ("start_contact", r"start contact|contact hotel"),
-    ("select_product", r"select product"),
-    ("add_to_cart", r"add to cart"),
+    ("select_concern", r"choose concern|select concern|select (?:question|priority)"
+                       r"|anliegen (?:wählen|auswählen)|(?:priorität|frage|thema) (?:wählen|auswählen)|was (?:ihnen|dir) wichtig ist (?:wählen|auswählen)"
+                       r"|(?:öncel(?:ik|iğ)|endişe|kaygı|konu|soru)" + _W + r" seç"),
+    ("inspect_evidence", r"inspect .*?(?:guest evidence|source|testimon|record)|read .*?(?:guest review|evidence)"
+                         r"|(?:gäste|gast)(?:bewertung|stimme|bericht|erfahrung)" + _W + r".*?(?:lesen|ansehen|prüfen)|(?:bewertungen|belege|nachweise|quellen?) (?:lesen|ansehen|prüfen)"
+                         r"|misafir (?:yorum|deneyim|görüş)" + _W + r".*?(?:oku|incele)|(?:kanıt|kaynak|yorum)" + _W + r" (?:oku|incele|kontrol e[td])"),
+    ("enter_dates", r"enter dates|enter arrival|arrival and departure|date and occupancy|select dates"
+                    r"|an- und abreise|anreise und abreise|reisedaten|(?:daten|datum|zeitraum) (?:eingeben|wählen|auswählen)"
+                    r"|giriş ve çıkış|tarih" + _W + r" (?:gir|seç)|konaklama tarih"),
+    ("review_offers", r"view .*?(?:bookable|available) offers|review offers|show offers"
+                      r"|(?:verfügbare|buchbare) angebote|angebote (?:ansehen|anzeigen|prüfen)"
+                      r"|(?:müsait|uygun) teklif|teklifler" + _W + r" (?:gör|incele)"),
+    ("compare_items", r"compare .*?(?:price|offers|room|cancellation)"
+                      r"|(?:preise|angebote|zimmer) vergleichen|(?:fiyat|teklif|oda)" + _W + r" karşılaştır"),
+    ("select_item", r"click room image|click .*?(?:room|offer) (?:photo|tile)|select (?:matched )?room|choose room|select offer"
+                    r"|zimmer(?:bild|foto)" + _W + r" .*?(?:anklicken|antippen)|zimmer (?:[a-z0-9] )?(?:wählen|auswählen|anklicken)|passendes zimmer (?:wählen|auswählen)|angebot (?:wählen|auswählen)"
+                    r"|oda" + _W + r"(?: [a-z0-9])? (?:fotoğraf|görsel|resm)" + _W + r" tıkla|oda" + _W + r" (?:seç|tıkla)|uygun oda" + _W + r" seç|teklif" + _W + r" seç"),
+    ("inspect_item", r"inspect .*?(?:photo|image|size|spec|bed)|review room spec"
+                     r"|(?:foto|bild|grösse|ausstattung|bett|fläche|zimmerdetails|details)" + _W + r"\b.*?(?:ansehen|prüfen|anschauen|betrachten)"
+                     r"|(?:fotoğraf|görsel|özellik|boyut|yatak|metrekare|detay)" + _W + r"\b.*?incele"),
+    ("review_total", r"review total|check total|grand total"
+                     r"|gesamtpreis|endpreis|gesamtsumme|toplam (?:fiyat|tutar)"),
+    ("review_terms", r"review terms|review policy"
+                     r"|(?:bedingungen|stornobedingungen|agb) (?:prüfen|lesen)|(?:koşul|iptal koşul)" + _W + r" (?:oku|incele)"),
+    ("submit_booking", r"submit booking|complete booking|confirm reservation"
+                       r"|buchung (?:absenden|abschliessen|bestätigen)|verbindlich buchen|reservierung (?:absenden|bestätigen|abschliessen)"
+                       r"|rezervasyon" + _W + r" (?:gönder|tamamla|onayla)|rezervasyon yap"),
+    ("complete_checkout", r"complete checkout|kauf abschliessen|bestellung abschliessen|ödeme" + _W + r" tamamla|satın alma" + _W + r" tamamla"),
+    ("start_contact", r"start contact|contact hotel|hotel kontaktieren|kontakt aufnehmen|otel" + _W + r" iletişim|iletişime geç"),
+    ("select_product", r"select product|produkt (?:wählen|auswählen)|ürün" + _W + r" seç"),
+    ("add_to_cart", r"add to cart|in den warenkorb|sepete ekle"),
 ]
 TOP = [
-    ("choose_concern", r"what matters\?|<sleep>|<access>|<sunlight>|choose concern"),
-    ("choose_item", r"<choose room>|room a photo.*room b photo|<select room>"),
-    ("enter_constraints", r"\[arrival\].*\[departure\]|\[dates\].*\[guests\]"),
-    ("compare_offers", r"compare offers"),
+    ("choose_concern", r"what matters\?|<sleep>|<access>|<sunlight>|choose concern"
+                       r"|was ist (?:ihnen|dir) wichtig\?|<schlaf>|<ruhe>|<barrierefrei" + _W + r">|<sonne" + _W + r">|anliegen wählen"
+                       r"|(?:sizin için )?ne önemli\?|<uyku>|<erişim>|<güneş" + _W + r">|<sessizlik>"),
+    ("choose_item", r"<choose room>|room a photo.*room b photo|<select room>"
+                    r"|<zimmer (?:wählen|auswählen)>|zimmer a foto.*zimmer b foto"
+                    r"|[<\[]oda" + _W + r" seç[>\]]|oda a (?:fotoğraf|görsel).*oda b (?:fotoğraf|görsel)"),
+    ("enter_constraints", r"\[arrival\].*\[departure\]|\[dates\].*\[guests\]"
+                          r"|\[anreise\].*\[abreise\]|\[daten\].*\[gäste\]|\[giriş\].*\[çıkış\]|\[tarih" + _W + r"\].*\[misafir"),
+    ("compare_offers", r"compare offers|angebote vergleichen|teklifleri karşılaştır"),
 ]
 PROOF = [
-    ("attributed_experiences", r"attributed.*?(?:dated|guest|evidence)|dated guest|testimon.*source"),
-    ("item_visual_and_specs", r"(?:room|bathroom).*?(?:photo|spec|bed|size|area)|photo.*?(?:spec|size|bed)"),
-    ("live_offers", r"offer / room / total|available offers|bookable offers|live availability"),
+    ("attributed_experiences", r"attributed.*?(?:dated|guest|evidence)|dated guest|testimon.*source"
+                               r"|(?:zugeordnete|datierte|belegte) (?:gäste)?(?:stimmen|bewertungen|erfahrungen)|gäste(?:stimmen|bewertungen).*?quelle"
+                               r"|(?:tarihli|kaynaklı|kaynağı belirtilmiş) misafir|misafir (?:yorum|deneyim)" + _W + r".*?kaynak"),
+    ("item_visual_and_specs", r"(?:room|bathroom).*?(?:photo|spec|bed|size|area)|photo.*?(?:spec|size|bed)"
+                              r"|(?:zimmer|bad).*?(?:foto|bild|fläche|bett|grösse|ausblick|ausstattung)|(?:foto|bild).*?(?:fläche|bett|grösse)"
+                              r"|(?:oda|banyo).*?(?:fotoğraf|görsel|m²|m2|yatak|manzara|metrekare|özellik)|(?:fotoğraf|görsel).*?(?:yatak|m²|metrekare)"),
+    ("live_offers", r"offer / room / total|available offers|bookable offers|live availability"
+                    r"|(?:verfügbare|buchbare) angebote|live-verfügbarkeit|(?:müsait|uygun) teklifler|canlı müsaitlik"),
 ]
 FIRST_FROM_ACTION = {
     "select_item": "choose_item", "select_concern": "choose_concern",
@@ -73,7 +105,12 @@ def _optional_at(value, match_obj):
     """
     tail = value[match_obj.end(): match_obj.end() + 42].casefold()
     # Require immediate optional marker, not an unrelated later region.
-    return bool(re.match(r"\s*(?:[\]\)>:.,-]*\s*)?(?:\(|\[)?(?:optional|secondary|footer|facultative|opsiyonel)\b", tail))
+    return bool(re.match(r"\s*(?:[\]\)>:.,-]*\s*)?(?:\(|\[)?(?:optional|secondary|footer|facultative|opsiyonel|zusätzlich|sekundär|isteğe bağlı|ikincil)\b", tail))
+
+
+def fold(value):
+    """casefold with Turkish dotted capital I collapsed (İ -> i, not i + dot)."""
+    return value.replace("İ", "i").replace("I\u0307", "i").casefold()
 
 
 def match(value, patterns):
@@ -84,7 +121,7 @@ def match(value, patterns):
     """
     if not isinstance(value, str):
         return None
-    lowered = value.casefold()
+    lowered = fold(value)
     hits = []
     for order, (code, pat) in enumerate(patterns):
         for found in re.finditer(pat, lowered):
@@ -94,9 +131,12 @@ def match(value, patterns):
 
 
 THESIS_FIRST = [
-    ("choose_item", r"\broom[- ]first\b|(?:first click|first action|first choice|first decision).*?(?:room tile|room photo|room image|select room|choose room)"),
-    ("choose_concern", r"\bconcern[- ]first\b|(?:first click|first action|first decision).*?(?:choose concern|select concern|question)"),
-    ("enter_constraints", r"\bdates?[- ]first\b|(?:first click|first action|first decision).*?(?:enter dates|arrival|departure)"),
+    ("choose_item", r"\broom[- ]first\b|(?:first click|first action|first choice|first decision).*?(?:room tile|room photo|room image|select room|choose room)"
+                    r"|\bzimmer zuerst\b|\bzuerst (?:das )?zimmer\b|\bönce oda\b|\boda öncelikli\b"),
+    ("choose_concern", r"\bconcern[- ]first\b|(?:first click|first action|first decision).*?(?:choose concern|select concern|question)"
+                       r"|\banliegen zuerst\b|\bzuerst (?:das )?anliegen\b|\bönce (?:kaygı|endişe|öncelik)\b"),
+    ("enter_constraints", r"\bdates?[- ]first\b|(?:first click|first action|first decision).*?(?:enter dates|arrival|departure)"
+                          r"|\b(?:reise)?daten zuerst\b|\bzuerst (?:die )?(?:reise)?daten\b|\bönce tarih"),
 ]
 
 

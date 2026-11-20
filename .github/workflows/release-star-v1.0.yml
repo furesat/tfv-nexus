@@ -1,4 +1,4 @@
-name: Release STAR 1.0
+name: Release STAR 1.0.x
 on:
   push:
     branches:
@@ -28,24 +28,29 @@ jobs:
           python3 scripts/check_package.py
           python3 -m unittest discover -s scripts -p 'test_*.py'
 
-      - name: Package independent installable STAR 1.0
+      - name: Read STAR version
+        run: echo "STAR_VERSION=$(head -n1 skills/design-architecture-director-v2/VERSION.md | tr -d '[:space:]')" >> "$GITHUB_ENV"
+
+      - name: Package independent installable STAR
         run: |
           mkdir -p dist
           cd skills/design-architecture-director-v2
-          python3 scripts/package_star.py --target chatgpt --output ../../dist/star-skill-v1.0.zip
+          python3 scripts/package_star.py --target chatgpt --output ../../dist/star-skill-v${STAR_VERSION}.zip
           cd ../..
           python3 - <<'PY'
           import json
+          import os
           import zipfile
           from pathlib import Path
 
-          source = Path("dist/star-skill-v1.0.zip")
-          output = Path("dist/star-v1.0.zip")
+          version = os.environ["STAR_VERSION"]
+          source = Path(f"dist/star-skill-v{version}.zip")
+          output = Path(f"dist/star-v{version}.zip")
           manifest = {
             "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             "name": "star",
-            "version": "1.0.0",
-            "description": "STAR 1.0: an artistic design director with Open Possibility, VIRE, evidence-led planning, real visual reference gates, accessibility and honest visual QA.",
+            "version": version,
+            "description": f"STAR {version}: an artistic design director with Open Possibility, VIRE, evidence-led planning, real visual reference gates, accessibility and honest visual QA.",
             "author": {"name": "FuresArt"},
             "license": "CC-BY-4.0",
             "keywords": ["design", "art-direction", "open-possibility", "vire", "visual-first"],
@@ -76,7 +81,7 @@ jobs:
               destination.writestr("skills/" + path, upstream.read(path))
             destination.writestr("plugin.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
             destination.writestr(".codex-plugin/plugin.json", json.dumps(codex, ensure_ascii=False, indent=2) + "\n")
-            destination.writestr("README.md", "# STAR 1.0\n\nOpen Possibility and VIRE design skill. Source lineage: FuresArt Design Director VIRE 2.3.4. This plugin does not include an image-generation service or browser. See skills/star/SKILL.md.\n")
+            destination.writestr("README.md", f"# STAR {version}\n\nOpen Possibility and VIRE design skill. Source lineage: FuresArt Design Director VIRE 2.3.4. This plugin does not include an image-generation service or browser. See skills/star/SKILL.md.\n")
           with zipfile.ZipFile(output) as check:
             assert check.testzip() is None
             names = set(check.namelist())
@@ -87,7 +92,8 @@ jobs:
             assert "skills/star/agents/openai.yaml" in names
             fm = check.read("skills/star/SKILL.md").decode("utf8")
             assert fm.startswith("---\nname: star\n"), fm[:60]
-            assert 'version: "1.0.0"' in fm
+            assert f'version: "{version}"' in fm
+            assert "text_quality.py" in "".join(names) and "test_gates_101.py" in "".join(names)
             assert check.read("plugin.json") == json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n"
             assert json.loads(check.read("plugin.json"))["extensions"]["com.openai"]["interface"]["displayName"] == "STAR 1.0"
             assert "$star" in check.read("skills/star/agents/openai.yaml").decode()
@@ -102,10 +108,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=star-v1.0
+          TAG="star-v${STAR_VERSION}"
+          FILES="dist/star-v${STAR_VERSION}.zip dist/star-skill-v${STAR_VERSION}.zip dist/SHA256SUMS"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/star-v1.0.zip dist/star-skill-v1.0.zip dist/SHA256SUMS --clobber
-            gh release edit "$TAG" --target "$GITHUB_SHA" --title "STAR 1.0"
+            gh release upload "$TAG" $FILES --clobber
+            gh release edit "$TAG" --target "$GITHUB_SHA" --title "STAR ${STAR_VERSION}"
           else
-            gh release create "$TAG" dist/star-v1.0.zip dist/star-skill-v1.0.zip dist/SHA256SUMS --target "$GITHUB_SHA" --title "STAR 1.0" --notes "Independent STAR 1.0 plugin (internal SemVer 1.0.0). Renamed from FuresArt Design Director VIRE 2.3.4, with Open Possibility, VIRE and inherited creative and QA engine intact. Original releases and WordPress runtime remain unchanged."
+            gh release create "$TAG" $FILES --target "$GITHUB_SHA" --title "STAR ${STAR_VERSION}" --notes "STAR ${STAR_VERSION} (display name STAR 1.0). See skills/design-architecture-director-v2/CHANGELOG.md. Earlier releases stay unchanged; WordPress runtime unchanged."
           fi

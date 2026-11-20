@@ -1,3 +1,20 @@
+## 1.0.1 | Gates that fake evidence can no longer open
+
+Found in a hostile end-to-end test on 2026-11-20: a flat-colour "artboard", a blind review copied from the intention, lorem-ipsum rationale and a "screenshot" that was the artboard itself reached `release: PASS`, and the release gate never looked at the site that shipped.
+
+- **Release is bound to the reviewed site.** `review` records the site source hash; `gate --phase release` fails with `SITE_CHANGED_AFTER_REVIEW` when the source differs, and now runs the dark-pattern scan (`DARK_PATTERN`) and the HTML formula scan (`GENERIC_TEMPLATE`) on every HTML file. A plan justification for the chosen direction (`anti_generic.justifications`) still downgrades the formula finding.
+- **Blank images refused.** `attach` and `compare` reject single-colour, gradient-only or detail-free images (`ARTBOARD_BLANK_OR_FLAT`, `SCREENSHOT_BLANK_OR_FLAT`). A one-word minimal page is still accepted.
+- **The artboard is not a screenshot.** `compare` refuses a capture that is the reference file or within 0.3% mean pixel difference of it (`SCREENSHOT_IS_THE_ARTBOARD`).
+- **Filler is not evidence.** New `scripts/text_quality.py`: lorem ipsum, TODO/TBD/placeholder text and one answer pasted into several fields are rejected in the art-direction register, blind review, VIRE decision and visual review.
+- **Blind review must observe, not restate.** `vire.py observe` refuses a review whose distinct words come mostly (55%+) from `first-intuition.json` or that repeats six words of it verbatim (`BLIND_REVIEW_ECHOES_INTUITION`). `learning.json` is never written from filler or echoed observations and now states `evidence_basis: SELF_DECLARED_OBSERVATIONS_NOT_INDEPENDENTLY_VERIFIED`.
+- **Built HTML is checked for the AI landing-page formula.** `anti_generic.py --html` reads section class names and repeated section shapes (logo strip, three cards, stats, testimonials, three price tiers, FAQ, CTA band) and compares the order with the formula. Six or more formula sections in order FAIL; three to five are a REVIEW trigger. `--justify` records a brand reason.
+- **Plan evaluation entries are all checked.** Criteria outside the eight rubric criteria and a second entry for one criterion are errors, so a fake `USER_TESTED` or `MEASURED_CONVERSION` entry can no longer ride along unchecked.
+- **Dark-pattern scan:** a pre-ticked box is judged by its label text (enclosing `<label>`, `<label for>`, or text right after it), not only its attributes; German and Turkish confirmshaming ("Nein danke, ich bezahle lieber mehr", "Hayır, daha fazla ödemeyi tercih ederim") added.
+- **Clone defence in German and Turkish.** Task-flow, wireframe, proof and thesis phrases in DE and TR map to the same behaviour codes as English, so a room-first clone written in another language fails like an English one. Other languages stay NOT_VERIFIED.
+- 32 regression tests (`scripts/test_gates_101.py`); 28 fail on 1.0.0. Existing tests now use detailed synthetic images (`scripts/fixture_images.py`) and distinct field text.
+
+Limits that remain: every check is a bounded heuristic. A detailed but unrelated image, plausible but invented review text, or a dark pattern phrased outside the listed patterns can still pass. None of this proves beauty, real image generation, a real browser capture or visitor behaviour.
+
 ## 1.0.0 | STAR launch (rename of VIRE 2.3.4)
 
 - Public plugin identity: STAR, displayed as STAR 1.0. The internal semantic version is 1.0.0.

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from PIL import Image
+from fixture_images import detailed_image
 
 BASE=Path(__file__).resolve().parents[1]
 CLI=BASE/"scripts/visual_first.py"
@@ -38,21 +39,21 @@ class VisualFirstContractTests(unittest.TestCase):
         path=self.project/"visual-first/art-direction.json"
         data=json.loads(path.read_text())
         for k in data["intent"]:
-            data["intent"][k]="A material-led experience moves from surprise to trust with deliberate theatrical light."
+            data["intent"][k]=f"For {k.replace('_',' ')}: a material-led experience moves from surprise to trust with deliberate theatrical light."
         for k,row in data["research_review"].items():
             row["status"]="APPLIED"
-            row["decision_impact"]="The source changes how this project's visual scenes express true materials."
-            row["limitations"]="It cannot scientifically certify personal beauty or conversion."
+            row["decision_impact"]=f"The {k} source changes how this project's visual scenes express true materials."
+            row["limitations"]=f"The {k} source cannot scientifically certify personal beauty or conversion."
         for k,row in data["design_decisions"].items():
             row.update({
               "choice":f"Use a custom brand-specific {k} rhythm with intentional variation.",
-              "emotion":"Create tangible intimacy with a distinct sensory tension and visual relief.",
-              "beauty_rationale":"Reflect directional light across a crafted visual rhythm; reject easy decoration.",
-              "brand_specificity":"Tie the aesthetic to the studio's material, clients and atmosphere.",
-              "rejected_convention":"Generic symmetrical card grid and generic safe decoration.",
-              "rejection_reason":"It flattens the studio's material and lacks a distinctive visual gesture.",
-              "implementation":"Build an original responsive composition using semantic CSS and genuine assets.",
-              "self_critique":"Risks visual fatigue; check rhythm, legibility and hierarchy in screenshots.",
+              "emotion":f"{k}: Create tangible intimacy with a distinct sensory tension and visual relief.",
+              "beauty_rationale":f"{k}: Reflect directional light across a crafted visual rhythm; reject easy decoration.",
+              "brand_specificity":f"{k}: Tie the aesthetic to the studio's material, clients and atmosphere.",
+              "rejected_convention":f"{k}: Generic symmetrical card grid and generic safe decoration.",
+              "rejection_reason":f"{k}: It flattens the studio's material and lacks a distinctive visual gesture.",
+              "implementation":f"{k}: Build an original responsive composition using semantic CSS and genuine assets.",
+              "self_critique":f"{k}: Risks visual fatigue; check rhythm, legibility and hierarchy in screenshots.",
               "basis":"ARTISTIC_JUDGMENT",
             })
         data["icon_policy"]={
@@ -71,7 +72,7 @@ class VisualFirstContractTests(unittest.TestCase):
         rc,j=self.run_cli("prepare","--project",self.project)
         self.assertEqual(rc,0,j)
         ref=self.project/"visual.png"
-        Image.new("RGB",(1440,900),"white").save(ref)
+        detailed_image(ref,1)
         rc,j=self.run_cli("attach","--project",self.project,
                           "--reference",ref,"--source","image_gen")
         self.assertEqual(rc,0,j)
@@ -114,7 +115,7 @@ class VisualFirstContractTests(unittest.TestCase):
         self.prepared_reference()
         capture="Chromium locally captured project homepage at a 1440x900 viewport."
         first=self.project/"first.png"
-        Image.new("RGB",(1440,900),"black").save(first)
+        detailed_image(first,2)
         rc,j=self.run_cli("compare","--project",self.project,"--actual",first,
                            "--capture-details",capture,"--site-root",self.site)
         self.assertEqual(rc,0,j)
@@ -123,7 +124,7 @@ class VisualFirstContractTests(unittest.TestCase):
         self.assertIn("MISSING_VISUAL_REPAIR_ITERATION",j["errors"])
         second=self.project/"second.png"
         (self.site/"index.html").write_text("<main class='rebuilt'><h1>FALTE / WIEN</h1><p>Handmade light.</p></main>",encoding="utf8")
-        Image.new("RGB",(1440,900),"gray").save(second)
+        detailed_image(second,3)
         rc,j=self.run_cli("compare","--project",self.project,"--actual",second,
                            "--capture-details",capture,"--site-root",self.site)
         self.assertEqual(rc,0,j)
@@ -143,7 +144,7 @@ class VisualFirstContractTests(unittest.TestCase):
     def test_reusing_the_same_screenshot_does_not_count_as_repair(self):
         self.prepared_reference()
         first=self.project/"first.png"
-        Image.new("RGB",(1440,900),"black").save(first)
+        detailed_image(first,2)
         details="Chromium screenshot at 1440 by 900 from tested static local page."
         self.run_cli("compare","--project",self.project,"--actual",first,
                      "--capture-details",details,"--site-root",self.site)
@@ -154,12 +155,13 @@ class VisualFirstContractTests(unittest.TestCase):
         self.assertIn("Repeated screenshot",j["error"])
 
     def test_matching_artboard_bytes_are_not_approved(self):
+        # 1.0.1: the artboard itself is refused already at compare, not only at approval.
         ref=self.prepared_reference()
         details="Chromium screenshot at 1440 by 900 from tested static local page."
         rc,j=self.run_cli("compare","--project",self.project,"--actual",ref,
                            "--capture-details",details,"--site-root",self.site)
-        self.assertEqual(rc,0,j)
-        self.assertTrue(j["suspicious_identical_files"])
+        self.assertEqual(rc,2,j)
+        self.assertTrue(any("SCREENSHOT_IS_THE_ARTBOARD" in e for e in j["errors"]))
 
     def test_emoji_blocks_release(self):
         self.prepared_reference()

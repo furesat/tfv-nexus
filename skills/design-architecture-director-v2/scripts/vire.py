@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
+from text_quality import containment, content_tokens, evidence_text_errors, shared_run
+
 INTUITION_FIELDS = ("composition", "typography", "light_and_color", "page_rhythm", "signature_to_preserve")
 OBSERVATION_FIELDS = (
     "visual_identity", "atmosphere", "original_features", "ai_cliches",
@@ -21,6 +23,14 @@ OBSERVATION_FIELDS = (
 DECISION_FIELDS = ("verdict", "observed_evidence", "first_idea_match",
                    "protected_character", "change_scope", "reason")
 DECISIONS = ("KEEP", "REFINE", "REIMAGINE")
+# 1.0.1 echo guard. A blind review is written before the intention is revealed, so
+# it should describe the picture in its own words. When most of its distinct words
+# come from first-intuition.json, or it repeats a run of six words verbatim, it is
+# treated as a copy of the intention, not an observation. Bounded heuristic: a
+# reviewer who saw a faithful render will share some words, which is allowed.
+ECHO_CONTAINMENT = 0.55
+ECHO_MIN_WORDS = 8
+ECHO_RUN = 6
 # No arbitrary creative-possibility or reimagination count ceiling.
 # Each REIMAGINE is still grounded in visible evidence, explicit failure and a human/agent decision.
 
@@ -180,6 +190,12 @@ def observe(project):
              if not isinstance(data.get(k),str) or len(data[k].strip())<20]
     if missing:
         raise ValueError("BLIND_REVIEW_INCOMPLETE: "+",".join(missing))
+    filler = evidence_text_errors({k: data.get(k, "") for k in OBSERVATION_FIELDS}, "blind_review")
+    if filler:
+        raise ValueError("BLIND_REVIEW_NOT_OBSERVATION: " + "; ".join(filler))
+    echo = blind_echo(project, data)
+    if echo:
+        raise ValueError(echo)
     if data.get("review_mode") not in (
       "SINGLE_MODEL_BLIND_PROMPT_ONLY_NOT_INDEPENDENT",
       "SEPARATE_CONTEXT_SELF_REVIEW",
@@ -200,6 +216,27 @@ def observe(project):
         "fundamental failure and explain why limited edits cannot repair it.\n"
         "Only observable visual evidence, honest inference and actual constraints justify a decision.\n",encoding="utf-8")
 
+def intention_text(project):
+    value = load(root(project) / "first-intuition.json")
+    parts = [value.get("vision", "")] + [value.get(k, "") for k in INTUITION_FIELDS] + list(value.get("possibilities") or [])
+    return " ".join(p for p in parts if isinstance(p, str))
+
+
+def blind_echo(project, data):
+    """Return an error when the blind review restates the sealed intention."""
+    intention = intention_text(project)
+    review = " ".join(str(data.get(k, "")) for k in OBSERVATION_FIELDS)
+    words = set(content_tokens(review))
+    share = containment(review, intention)
+    if len(words) >= ECHO_MIN_WORDS and share >= ECHO_CONTAINMENT:
+        return (f"BLIND_REVIEW_ECHOES_INTUITION: {round(share * 100)}% of the review's distinct words come from first-intuition.json; "
+                "describe what the image visibly shows, in your own words, without reading the intention")
+    for k in OBSERVATION_FIELDS:
+        if shared_run(str(data.get(k, "")), intention, ECHO_RUN):
+            return f"BLIND_REVIEW_ECHOES_INTUITION: blind_review.{k} repeats a {ECHO_RUN}-word passage of first-intuition.json verbatim"
+    return None
+
+
 def decide(project):
     s=get(project)
     if s["phase"]!="DECISION":
@@ -217,6 +254,10 @@ def decide(project):
              and (not isinstance(value.get(k),str) or len(value[k].strip())<20)]
     if missing:
         raise ValueError("DECISION_INCOMPLETE: "+",".join(missing))
+    filler = evidence_text_errors({k: value.get(k, "") for k in DECISION_FIELDS if k != "verdict"}
+                                  | {"why_refine_insufficient": value.get("why_refine_insufficient", "")}, "decision")
+    if filler:
+        raise ValueError("DECISION_NOT_EVIDENCE: " + "; ".join(filler))
     if verdict=="REIMAGINE" and len(value.get("why_refine_insufficient","").strip())<30:
         raise ValueError("REIMAGINE requires explicit fundamental failure and why REFINE cannot work.")
     # Creative exploration has no arbitrary numeric ceiling. The evidence-based
@@ -285,6 +326,12 @@ def learn(project, manifest):
         raise ValueError("Learning record needs accepted visual choice and completed comparison.")
     decision=load(root(project)/"decision.json")
     blind=load(root(project)/"blind-review.json")
+    # Defence in depth: never store filler or echoed observations as learning.
+    junk = evidence_text_errors({k: blind.get(k, "") for k in OBSERVATION_FIELDS}, "blind_review") \
+        + evidence_text_errors({k: decision.get(k, "") for k in DECISION_FIELDS if k != "verdict"}, "decision")
+    echo = blind_echo(project, blind)
+    if junk or echo:
+        raise ValueError("LEARNING_REFUSED: observations are filler or echo the intention; nothing was learned")
     result={
         "schema":"vire-learning/1",
         "policy":"LEARN_ERRORS_NOT_STYLE_TEMPLATES",
@@ -300,6 +347,7 @@ def learn(project, manifest):
         "successful_choices":decision.get("protected_character"),
         "problematic_choices":decision.get("observed_evidence"),
         "caution":"Do not use prior success as a default future layout, palette, font or scene formula.",
+        "evidence_basis":"SELF_DECLARED_OBSERVATIONS_NOT_INDEPENDENTLY_VERIFIED",
         "created_at":now()
     }
     path=root(project)/"learning.json"
