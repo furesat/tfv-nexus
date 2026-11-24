@@ -10,8 +10,24 @@ metadata:
 
 Beauty and emotional resonance through accountable evidence, then pixels. One accountable Creative Director, fourteen specialist perspectives, evidence with stated limits, and honest validation. Deliver the actual requested design or audit, not only a report. Never default to a familiar landing-page formula.
 
-## 0. Run the gates; never publish on NOT_RUN (1.0.3)
-If you can read this skill's files, you can run them. Copy `scripts/` and `references/` from the skill folder into your working directory (`cp -r <skill>/scripts <skill>/references ./mars/`), then run them from there. A skill folder that is not on your path is a copy step, not a missing runtime; "not executable here" may only be reported after an actual failed `python3 --version` and failed copy. Before any publish, deploy, gallery entry or "release" claim, run at least: `global_style.py check`, `house_style.py check` (with `--portfolio` when a portfolio exists), `no_stock_icons.py`, `ethics_scan.py --html`, `anti_generic.py --html`, `design_plan.py validate` and `visual_first.py gate --phase release`. Report their real output. Choosing only the checks that pass is not a run. If any of these is NOT_RUN or BLOCKED, the state is **BLOCKED**: do not publish, and say which check is missing. Never label a choice `owner_directed` unless the owner literally asked for it.
+## 0. Run MARS; never publish on NOT_RUN or an empty cell (1.0.3)
+One command runs every gate. Run it by absolute path from this skill's folder; there is nothing to copy or install:
+
+    python3 <skill>/scripts/mars_check.py --site ./site --portfolio ./earlier-designs
+
+It runs, in one pass: the plan validator, the originality register, world AI defaults, portfolio house style, plan promises, emoji/stock icons, dark patterns, the landing-page formula, missing local files, image status, a desktop (1440) and mobile (390) browser probe for sideways scroll, overflow, broken images and JS errors, and the VIRE release gate. It writes `mars-report.md` and `mars-report.json` beside the site.
+
+- **Paste `mars-report.md` as it is.** Do not write your own test table. A table with an empty cell, a row you left out, or a result you summarised as "done" is not a MARS run.
+- **Obey the STATE line.** Only `RELEASE_OK` may be published, deployed, added to a gallery or called released. With `FAIL` or `BLOCKED`, fix what the report says and run again. If you cannot fix something, deliver it as an unpublished preview and quote the BLOCKED rows.
+- **BLOCKED rows say what unblocks them.** No Playwright: open the page in your own browser tool at both sizes, evaluate `scripts/browser_probe.js`, save each result as JSON and pass `--probe desktop.json --probe mobile.json`. VIRE not started: run the `visual_first.py init` command the row prints, then follow each `next` step.
+- **"Not executable here"** may only be claimed after `python3 --version` actually failed. Paste that error.
+- Never label a choice `owner_directed` unless the owner literally asked for it.
+
+### Images you cannot save
+An image generator, worker or MCP sometimes shows its result but your sandbox cannot download it (DNS, proxy or expired URL). Do not stop at a broken `<img>`, and do not quietly swap in drawings and call the site finished.
+1. Try the tool's own file or base64 output first. Then save the image into the site folder (`assets/`).
+2. If that is impossible, keep the placeholder, mark it `data-mars-placeholder="<slot>"`, and set `images: {"status": "pending", "reason": "<what failed>"}` in the plan. The check will then say `BLOCKED: IMAGES_PENDING`.
+3. Tell the owner which images to download and attach, then put them in and run the check again. Placeholders are for previews, never for a release.
 
 ## 1. Route the task (always)
 Run `python3 scripts/run_studio.py route --task 'actual brief' --kind new-site --target static` with the real kind (`new-site`, `redesign`, `repair`, `audit`, `typography`, `color`, `interaction`) and target. Confirm or correct its `context_tags` against the brief (`--tags` overrides). It returns the specialists to activate, who leads, applicable rules and the files to open. Read first (the route's `read_first`): [DESIGN_PIPELINE](references/intelligence/DESIGN_PIPELINE.md), [EXECUTION_CONTRACT](references/studio/EXECUTION_CONTRACT.md), [EVIDENCE_PROTOCOL](references/studio/EVIDENCE_PROTOCOL.md). The route's `specialists` (14) are plan perspectives; its `team` (11) are the manifest handoff roles they map onto. Open other references only when their decision comes up. Without Python, follow the same files manually and mark unrun checks NOT_RUN.
