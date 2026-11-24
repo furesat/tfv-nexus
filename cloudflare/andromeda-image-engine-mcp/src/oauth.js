@@ -42,7 +42,13 @@ export const identity = {
         consent.headers.set('Content-Type', 'text/html; charset=utf-8');
         // Chromium sends Origin: null on form navigations under no-referrer.
         consent.headers.set('Referrer-Policy', 'same-origin');
-        consent.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
+        // Chromium applies form-action to the OAuth redirects as well as the POST.
+        consent.headers.set('Content-Security-Policy', [
+          "default-src 'none'",
+          "frame-ancestors 'none'",
+          "form-action 'self' https://github.com/login/oauth/authorize https://chatgpt.com/connector_platform_oauth_redirect https://chatgpt.com/connector/oauth/",
+          "base-uri 'none'",
+        ].join('; '));
         return new Response(`<!doctype html>
 <meta charset="utf-8">
 <title>Authorize Image Engine</title>

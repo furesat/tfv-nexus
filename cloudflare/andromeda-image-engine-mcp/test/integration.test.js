@@ -128,6 +128,9 @@ export default class extends WorkerEntrypoint {
     const consent = await authorize();
     assert.equal(consent.status, 200, await consent.clone().text());
     assert.equal(consent.headers.get('referrer-policy'), 'same-origin');
+    const csp = consent.headers.get('content-security-policy').split('; ');
+    assert.ok(csp.includes("frame-ancestors 'none'"));
+    assert.ok(csp.includes("form-action 'self' https://github.com/login/oauth/authorize https://chatgpt.com/connector_platform_oauth_redirect https://chatgpt.com/connector/oauth/"));
     const handle = (await consent.text()).match(/name="handle" value="([^"]+)"/)[1];
     const body = { handle, decision: 'allow' };
     assert.equal((await call('/authorize', tokenForm(body))).status, 403);
