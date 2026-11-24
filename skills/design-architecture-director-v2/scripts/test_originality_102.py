@@ -89,6 +89,16 @@ class GlobalStyle(unittest.TestCase):
             self.assertNotEqual("FAIL", rep["status"], (name, rep["traits"]))
             self.assertLessEqual(len(rep["counted"]), 1, (name, rep["traits"]))
 
+    def test_dark_page_with_cream_text_is_not_cream_paper(self):
+        # 1.0.3: ARCANA-style dark page, body background from an image, cream text colour.
+        html = ("<style>:root{--ink:#f4ecdb;--night:#071019;--moss:#175335}body{overflow:hidden;background-image:url(x.jpg)}"
+                ".panel{background:#071019;color:#f4ecdb}</style><h1>Night</h1>")
+        rep = global_style.check(write(self.p / "dark", html))
+        self.assertNotIn("cream-paper-background", rep["traits"])
+        self.assertNotIn("forest-green-primary", rep["traits"])
+        light = "<style>:root{--paper:#f4ecdb}.page{background:#f4ecdb}</style><h1>Day</h1>"
+        self.assertIn("cream-paper-background", global_style.check(write(self.p / "light", light))["traits"])
+
     def test_grey_soft_shadow_is_not_glow(self):
         rep = global_style.check(write(self.p / "s", "<style>.c{box-shadow:0 0 40px rgba(0,0,0,.12)}</style><p>x</p>"))
         self.assertNotIn("glass-or-glow", rep["traits"])

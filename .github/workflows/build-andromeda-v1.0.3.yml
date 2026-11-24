@@ -1,0 +1,215 @@
+name: Publish ANDROMEDA 1.0.3
+on:
+  push:
+    branches:
+      - release/andromeda-v1.0.1
+      - release/andromeda-v1.0.3
+    paths:
+      - .github/workflows/build-andromeda-v1.0.3.yml
+      - skills/design-architecture-director-v2/**
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image checks
+        run: python -m pip install pillow
+      - name: Verify upstream source
+        working-directory: skills/design-architecture-director-v2
+        run: |
+          test "$(head -n1 VERSION.md)" = "1.0.3"
+          python3 scripts/check_package.py
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Build full ANDROMEDA plugin from STAR 1.0.3
+        run: |
+          mkdir -p dist
+          cd skills/design-architecture-director-v2
+          python3 scripts/package_star.py --target chatgpt --output ../../dist/star-skill-v1.0.3.zip
+          cd ../..
+          python3 - <<'PY'
+          import json, zipfile, hashlib
+          from pathlib import Path
+          src = Path("dist/star-skill-v1.0.3.zip")
+          dst = Path("dist/andromeda-v1.0.3.zip")
+          v = "1.0.3"
+          interface = {
+            "category": "Creativity",
+            "displayName": "ANDROMEDA 1.0.3",
+            "developerName": "FuresArt",
+            "shortDescription": "Explore openly, imagine visually, choose deliberately, build and compare.",
+            "longDescription": "ANDROMEDA 1.0.3 is a separately installable, identity-renamed build of the complete STAR 1.0.3 design director. It retains Open Possibility, VIRE, the visual-first and blind-review workflow, source-linked evidence gates, accessibility, and design QA. Real image generation, browser screenshots, and deployment require external tools.",
+            "defaultPrompt": [
+              "Use ANDROMEDA 1.0.3 to explore open creative possibilities and produce a unique original site. Visualize the chosen direction first, assess it, code the site and compare a real screenshot if tooling is available.",
+              "Use ANDROMEDA 1.0.3 to critique this design, protect its personality and refine verified visual issues."
+            ]
+          }
+          manifest = {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+            "name": "andromeda", "version": v,
+            "description": "ANDROMEDA 1.0.3: complete STAR 1.0.3 design engine with a unique plugin identity.",
+            "author": {"name": "FuresArt"}, "license": "CC-BY-4.0",
+            "keywords": ["design", "art-direction", "open-possibility", "vire", "visual-first"],
+            "extensions": {"com.openai": {"interface": interface}}
+          }
+          codex = {k: val for k, val in manifest.items() if k not in ("$schema", "extensions")}
+          codex["interface"] = interface
+          codex["skills"] = "./skills"
+          with zipfile.ZipFile(src) as original, zipfile.ZipFile(dst,"w",zipfile.ZIP_DEFLATED,compresslevel=9) as out:
+            entries = [p for p in original.namelist() if p and not p.endswith("/")]
+            assert len(entries) > 250, f"incomplete upstream ZIP: {len(entries)}"
+            for path in entries:
+              assert path.startswith("star/"), path
+              data = original.read(path)
+              newpath = "skills/andromeda/" + path[5:]
+              if path == "star/SKILL.md":
+                txt = data.decode("utf-8")
+                assert txt.startswith("---\nname: star\n"), txt[:100]
+                assert 'version: "1.0.3"' in txt, "version mismatch"
+                txt = txt.replace("name: star\n", "name: andromeda\n", 1)
+                txt = txt.replace("# STAR · 1.0.3", "# ANDROMEDA · 1.0.3", 1)
+                data = txt.encode("utf-8")
+              elif path == "star/agents/openai.yaml":
+                txt = data.decode("utf-8").replace("$star", "$andromeda")
+                txt = txt.replace("STAR 1.0", "ANDROMEDA 1.0.3")
+                data = txt.encode("utf-8")
+              out.writestr(newpath, data)
+            out.writestr("plugin.json", json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+            out.writestr(".codex-plugin/plugin.json",json.dumps(codex,ensure_ascii=False,indent=2)+"\n")
+            out.writestr("README.md", "# ANDROMEDA 1.0.3\n\nA separately installable identity of STAR 1.0.3, retaining all upstream skill source files.\n\nSkill: `skills/andromeda/SKILL.md`.\n")
+          with zipfile.ZipFile(dst) as z:
+            assert z.testzip() is None
+            names = set(z.namelist())
+            assert "skills/andromeda/SKILL.md" in names
+            assert "skills/andromeda/scripts/text_quality.py" in names
+            assert "skills/andromeda/scripts/test_gates_101.py" in names
+            assert "skills/andromeda/scripts/global_style.py" in names
+            assert "skills/andromeda/scripts/test_originality_102.py" in names
+            assert "skills/andromeda/references/studio/GLOBAL_AI_STYLE_BASELINE_2026_11_20.json" in names
+            assert "skills/andromeda/scripts/visual_first.py" in names
+            assert "skills/andromeda/scripts/vire.py" in names
+            assert len(names)>250, len(names)
+            assert json.loads(z.read("plugin.json"))["name"]=="andromeda"
+            assert json.loads(z.read(".codex-plugin/plugin.json"))["name"]=="andromeda"
+            assert z.read("skills/andromeda/SKILL.md").startswith(b"---\nname: andromeda\n")
+            assert b"$andromeda" in z.read("skills/andromeda/agents/openai.yaml")
+            print("VALID_ANDROMEDA_PLUGIN",len(names),dst.stat().st_size)
+          skill_dst = Path("dist/andromeda-skill-v1.0.3.zip")
+          with zipfile.ZipFile(dst) as plugin, zipfile.ZipFile(skill_dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as skill:
+            paths = [p for p in plugin.namelist() if p.startswith("skills/andromeda/") and not p.endswith("/")]
+            assert len(paths) > 250, len(paths)
+            for path in paths:
+              skill.writestr(path.removeprefix("skills/"), plugin.read(path))
+          with zipfile.ZipFile(skill_dst) as check:
+            assert check.testzip() is None
+            names = set(check.namelist())
+            assert "andromeda/SKILL.md" in names
+            assert "andromeda/scripts/vire.py" in names
+            assert "andromeda/scripts/test_gates_101.py" in names
+            assert "plugin.json" not in names
+            assert check.read("andromeda/SKILL.md").startswith(b"---\nname: andromeda\n")
+            print("VALID_ANDROMEDA_SKILL", len(names), skill_dst.stat().st_size)
+          (Path("dist")/"ANDROMEDA_SHA256SUMS").write_text(
+            "".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in (dst, skill_dst)))
+          PY
+      - name: Build independent MARS 1.0.3 plugin and skill ZIPs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, zipfile, hashlib
+          dist = Path("dist")
+          src = dist / "andromeda-v1.0.3.zip"
+          dst = dist / "mars-v1.0.3.zip"
+          
+          def relabel_interface(obj):
+              obj["displayName"] = "MARS 1.0.3"
+              obj["shortDescription"] = "Original creative direction, visual research and verified production."
+              obj["longDescription"] = "MARS 1.0.3 is an independent identity for the full STAR 1.0.3 design engine, including global originality checks, Open Possibility, VIRE, visual-first evaluation, source evidence and QA."
+              obj["defaultPrompt"] = [
+                  "Use MARS 1.0.3 to explore original design directions, visualize the strongest concept, build and compare real output.",
+                  "Use MARS 1.0.3 to audit this design against generic AI patterns and refine its visual identity."
+              ]
+              return obj
+          
+          with zipfile.ZipFile(src) as original, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as out:
+              original_names = [p for p in original.namelist() if p and not p.endswith("/")]
+              assert len(original_names) > 250, "Incomplete ANDROMEDA source"
+              for oldpath in original_names:
+                  newpath = oldpath.replace("skills/andromeda/", "skills/mars/", 1)
+                  data = original.read(oldpath)
+                  if oldpath in ("plugin.json", ".codex-plugin/plugin.json"):
+                      manifest = json.loads(data)
+                      manifest["name"] = "mars"
+                      manifest["version"] = "1.0.3"
+                      manifest["description"] = "MARS 1.0.3: complete STAR 1.0.3 design engine, independently installable."
+                      if "extensions" in manifest:
+                          relabel_interface(manifest["extensions"]["com.openai"]["interface"])
+                      if "interface" in manifest:
+                          relabel_interface(manifest["interface"])
+                      data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+                  elif oldpath == "skills/andromeda/SKILL.md":
+                      s = data.decode("utf-8")
+                      assert s.startswith("---\nname: andromeda\n"), "Unexpected skill metadata"
+                      s = s.replace("name: andromeda\n", "name: mars\n", 1).replace("# ANDROMEDA · 1.0.3", "# MARS · 1.0.3", 1)
+                      data = s.encode("utf-8")
+                  elif oldpath == "skills/andromeda/agents/openai.yaml":
+                      data = data.decode("utf-8").replace("$andromeda", "$mars").replace("ANDROMEDA", "MARS").encode("utf-8")
+                  elif oldpath == "README.md":
+                      data = data.decode("utf-8").replace("ANDROMEDA", "MARS").replace("andromeda", "mars").encode("utf-8")
+                  out.writestr(newpath, data)
+          
+          with zipfile.ZipFile(dst) as check:
+              assert check.testzip() is None
+              entries = set(check.namelist())
+              assert len(entries) > 250, len(entries)
+              assert json.loads(check.read("plugin.json"))["name"] == "mars"
+              assert json.loads(check.read(".codex-plugin/plugin.json"))["name"] == "mars"
+              assert check.read("skills/mars/SKILL.md").startswith(b"---\nname: mars\n")
+              assert b"$mars" in check.read("skills/mars/agents/openai.yaml")
+              assert "skills/mars/scripts/global_style.py" in entries
+              assert "skills/mars/scripts/test_originality_102.py" in entries
+              assert "skills/mars/references/studio/GLOBAL_AI_STYLE_BASELINE_2026_11_20.json" in entries
+              print("VALID_MARS_PLUGIN", len(entries), dst.stat().st_size)
+          
+          skill_dst = dist / "mars-skill-v1.0.3.zip"
+          with zipfile.ZipFile(dst) as plugin, zipfile.ZipFile(skill_dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as skill:
+              paths = [p for p in plugin.namelist() if p.startswith("skills/mars/") and not p.endswith("/")]
+              for p in paths:
+                  skill.writestr(p.removeprefix("skills/"), plugin.read(p))
+          with zipfile.ZipFile(skill_dst) as check:
+              assert check.testzip() is None
+              assert check.read("mars/SKILL.md").startswith(b"---\nname: mars\n")
+              assert len(check.namelist()) > 250
+              print("VALID_MARS_SKILL", len(check.namelist()), skill_dst.stat().st_size)
+          
+          (dist / "MARS_SHA256SUMS").write_text(
+              "".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in (dst, skill_dst))
+          )
+          PY
+      - name: Publish separate MARS 1.0.3 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="mars-v1.0.3"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/mars-v1.0.3.zip dist/mars-skill-v1.0.3.zip dist/MARS_SHA256SUMS --clobber
+          else
+            gh release create "$TAG" dist/mars-v1.0.3.zip dist/mars-skill-v1.0.3.zip dist/MARS_SHA256SUMS --target "$GITHUB_SHA" --title "MARS 1.0.3" --notes "Full STAR 1.0.3 engine branded MARS, with global AI-default originality checks and independent install identity."
+          fi
+      - name: Publish a separate ANDROMEDA release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="andromeda-v1.0.3"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/andromeda-v1.0.3.zip dist/andromeda-skill-v1.0.3.zip dist/ANDROMEDA_SHA256SUMS --clobber
+          else
+            gh release create "$TAG" dist/andromeda-v1.0.3.zip dist/andromeda-skill-v1.0.3.zip dist/ANDROMEDA_SHA256SUMS --target "$GITHUB_SHA" --title "ANDROMEDA 1.0.3" --notes "ANDROMEDA 1.0.3: global originality rule (world AI defaults, portfolio, plan promises, source-derived motifs). See skills/andromeda/CHANGELOG.md."
+          fi

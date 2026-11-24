@@ -111,8 +111,15 @@ def detect(src):
         t.add("landing-formula")
     # Wave 2
     bg = house_style.page_background(src)
-    light_vars = [c for c in cols if c[1] >= 0.88 and 25 <= c[0] <= 60 and 0.12 <= c[2] <= 0.8]
-    if (bg and bg["l"] >= 0.86 and 20 <= bg["h"] <= 60) or (bg is None and light_vars) or re.search(r"\bbg-(?:stone|amber|orange)-50\b", low):
+    # 1.0.3: when body/html has no resolvable colour, only colours actually used as a
+    # background (background declarations, --bg/--paper/--canvas/--surface/--cream vars)
+    # count. A cream *text* colour on a dark page is not a cream page.
+    bg_cols = [_hsl(c) for c in re.findall(r"background(?:-color)?\s*:\s*(#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3}))\b", src)]
+    bg_cols += [_hsl(c) for c in re.findall(r"--[\w-]*(?:bg|background|paper|canvas|surface|page|cream|base)[\w-]*\s*:\s*(#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3}))\b", src, re.I)]
+    light_bg = [c for c in bg_cols if c[1] >= 0.86 and 20 <= c[0] <= 60 and 0.12 <= c[2] <= 0.8]
+    dark_bg = [c for c in bg_cols if c[1] <= 0.15]
+    if (bg and bg["l"] >= 0.86 and 20 <= bg["h"] <= 60) or (bg is None and light_bg and len(light_bg) >= len(dark_bg)) \
+            or re.search(r"\bbg-(?:stone|amber|orange)-50\b", low):
         if bg is None or bg["l"] >= 0.86:
             t.add("cream-paper-background")
     if any(8 <= c[0] <= 32 and c[2] >= 0.35 and 0.38 <= c[1] <= 0.68 for c in cols):

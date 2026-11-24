@@ -1,3 +1,24 @@
+## 1.0.3 | The gates must actually run; dark pages are not cream pages
+
+- **SKILL.md section 0, "Run the gates; never publish on NOT_RUN".**
+  - Readable skill files must be copied into the working directory and run.
+  - The release checks are listed by name, and choosing only the passing ones does not count as a run.
+  - Any NOT_RUN or BLOCKED check means BLOCKED: no publish, no gallery entry.
+  - `owner_directed` only when the owner literally asked.
+  - Found in the ARCANA run: the site was published after its report said the validators "cannot be executed", yet the same runtime runs Python 3.13. A later run executed only `contrast.py`, `site_qa.py` and the typography check, and never ran the five originality and ethics checks it was asked for.
+- **`scripts/mars_check.py`: one command, every gate, no blank rows.** It runs the plan, originality, world-default, house-style, promise, icon, dark-pattern, landing-formula, missing-file and image checks, a desktop/mobile browser probe and the VIRE release gate. Every row ends PASS, FAIL or BLOCKED with a reason, and a crashed check counts as BLOCKED. It writes `mars-report.md/.json`. Only `RELEASE_OK` may be published. It runs by absolute path from a read-only skill folder, and without Playwright it accepts `browser_probe.js` JSON from the host browser (`--probe`).
+  - Found in the THALORA run (MARS 1.0.2, 2026-11-24). The agent's report left four of six result cells empty, VIRE was NOT_RUN and the other validators "did not finish". It held the site back correctly, but no gate gave it a result it could act on.
+- **Craft floor: MARS no longer rewards underdesign** (`scripts/craft_floor.py`, SKILL.md section 0.1). Every earlier gate checked what must not be on a page, so a bare page passed them all. Rendered measurements of the 38-design FuresArt portfolio showed the MARS-era sites below the lower quartile of the earlier work: half as deep, flatter type, almost nothing layered or drawn, thin copy. Nachklang measured 4.8 screens, type ratio 6.4, 1 layered section, 0 drawn pieces and 280 words.
+  - The floor measures 7 axes in the browser: depth ≥ 6 screens, ≥ 7 sections, ≥ 14 text sizes, type ratio ≥ 10, ≥ 3 layered sections, ≥ 4 drawn SVG/canvas/video pieces and ≥ 350 words.
+  - 3 or more axes below the floor: FAIL `UNDERDESIGNED`. 2 axes: REVIEW. Each axis names its fix.
+  - On the portfolio, 23 designs pass and 7 are flagged REVIEW. All 4 MARS-era sites fail: Nachklang, Fırın Yıldız, XXI Studio 223 and Falte Wien.
+  - `plan.signature_moment` (idea + selector) is required and must exist on the page.
+  - Song studies, posters and manifestos may use `craft.mode: art_piece`, but only with the owner's words. Type range, layering and drawing still count.
+  - SKILL.md 0.1 pairs every banned default with what to build instead, asks for specifics over mood lines, and asks for effort on the page rather than the paperwork.
+  - `browser_probe.js` now returns `craft`. `mars_check.py` adds the "Craft floor" row (13 checks).
+- **Images that cannot be saved** (SKILL.md section 0). When a generator's output cannot be downloaded (THALORA: Cloudflare images, DNS), mark the placeholders `data-mars-placeholder`, set `images.status: "pending"` with the reason, and ask the owner to attach the files. The check then reports `BLOCKED: IMAGES_PENDING`, so drawings can no longer ship as the finished site. `design_plan.py init` now writes `images: pending`.
+- **Fix, `global_style.py`:** when the page background cannot be resolved, only colours used as a background count towards `cream-paper-background` (background declarations, `--bg/--paper/--canvas/--surface/--cream` variables). ARCANA, a dark page with cream text, was wrongly flagged as cream paper and, through it, forest green. ARCANA still fails, now on 6 correct traits.
+
 ## 1.0.2 | Global originality: the world's AI default, the portfolio and the plan's own promises
 
 Found by a real 1.0.1 run (Fırın Yıldız, 2026-11-20). It passed every check that was run and was published. But STAR's own house-style scan fails it, and it stacks nine "tasteful default" AI traits: cream paper, Fraunces + DM Sans, clay accent, italic headline word, eyebrows, ticker, 01/02 markers and "A · B · C" strings. Its plan promised to remove three house traits that the site still shows. A scan of the 37-design FuresArt portfolio finds the same second-wave defaults in 35 designs.
