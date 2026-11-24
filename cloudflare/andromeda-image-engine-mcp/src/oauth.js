@@ -40,7 +40,8 @@ export const identity = {
         const details = await oauth.describeConsent(auth);
         const consent = await oauth.beginConsent(auth);
         consent.headers.set('Content-Type', 'text/html; charset=utf-8');
-        consent.headers.set('Referrer-Policy', 'no-referrer');
+        // Chromium sends Origin: null on form navigations under no-referrer.
+        consent.headers.set('Referrer-Policy', 'same-origin');
         consent.headers.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
         return new Response(`<!doctype html>
 <meta charset="utf-8">

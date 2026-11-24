@@ -127,9 +127,13 @@ export default class extends WorkerEntrypoint {
   async function githubRoundTrip() {
     const consent = await authorize();
     assert.equal(consent.status, 200, await consent.clone().text());
+    assert.equal(consent.headers.get('referrer-policy'), 'same-origin');
     const handle = (await consent.text()).match(/name="handle" value="([^"]+)"/)[1];
     const body = { handle, decision: 'allow' };
     assert.equal((await call('/authorize', tokenForm(body))).status, 403);
+    assert.equal((await call('/authorize', {
+      ...tokenForm(body), headers: { Origin: 'null' },
+    })).status, 403);
     const consentCookie = consent.headers.getSetCookie().find(cookie => cookie.startsWith('__Host-oauth-consent')).split(';')[0];
     const outgoing = await call('/authorize', {
       ...tokenForm(body), headers: { Origin: origin, Cookie: consentCookie },
