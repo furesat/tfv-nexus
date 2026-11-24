@@ -56,6 +56,18 @@ Read `references/VISUAL_DNA_PROTOCOL.md`. The v1.2 structure signature alone can
 8. NATIVE DELIVERY PLAN: Gutenberg blocks, fonts and assets must be verified against real installed WordPress capabilities. Define editable element-to-attribute map; do not use opaque Custom HTML layouts, fabricated blocks, inaccessible gestures or fake reviews. Include responsive 320/375/768/1024/1440, focus, keyboard, alt text, text expansion, reduced motion and no-JS behavior.
 9. CRITIQUE AND VERIFY: screen recognition, hierarchy, alignment, image truth, mobile recomposition and editability. If there is no live evidence, label NOT_RUN. Do not award subjective quality scores in this Skill. The Apple-grade skill audits craft after receiving this architecture handoff.
 
+## Typography Diversity Gate | Required for every design (2026-11-17)
+
+Before settling on the habitual bold-sans / italic-serif / mono-label combination, read `references/TYPOGRAPHY_DIVERSITY_PROTOCOL.md`. This is a real **selection gate**, not a request to use a large number of webfonts on one page.
+
+- Investigate at least **12 candidates in 4 construction families**, then propose **3 typography systems** that differ visibly by letter anatomy, text color/contrast *independent of color palette*, weight distribution, optical sizing and body/display structure. Different font names with the same silhouette do not count.
+- Explicitly map the photographed client's lettering and material culture to brand/heading/body/label roles. If the client already has an exact sign or type logo, honor that identity while making the rest of the typography distinctive.
+- Compare the `type_role_signature` and role grammar against at least **five recent portfolio entries** (including live FURESART examples when available). Repeating a role pattern used twice in the last five requires an alternative proposal or documented brand justification.
+- Verify license, actual glyph coverage in **German AND Turkish** when required (İ / ı / ğ / ş / ö / ü / ß), available weights, rendering/fallback and actual browser screenshots. Mark unknown verification NOT_RUN; don't falsely call it approved.
+- Load only the **chosen** 2 or 3 production families with required variants, not the entire research shortlist. Prefer variable WOFF2 or licensed self-hosted fontFace with correct theme.json integration.
+
+Document at least the selected type system, two rejected alternatives, signature comparison, font/license sources and unresolved checks in the design handoff without inventing schema fields. **Do not alter the handoff schema or rollout permissions for this research rule.**
+
 ## Mandatory iconography policy | NO EMOJI / NO GLYPH ICONS
 **HARD DESIGN GATE:** Never generate or approve emoji, smileys, dingbats, Unicode pictographs, text stars, hearts, decorative arrows, checkmarks, flag emoji or emoji-style bullets as website UI icons. This includes brand marks, hero accents, navigation, buttons, banners, carousels, empty states, alerts and toasts. Decorative text symbols are not a professional icon system. A font glyph rendering as a monochrome icon is still not an acceptable substitute.
 
