@@ -1,0 +1,6 @@
+SOURCE_REGISTRY | ANDROMEDA Creative Intelligence Library | Phase 1 | strict source fidelity
+id|name|url|status|method|notes
+SRC-001|Color Hunt popular palettes|https://colorhunt.co/palettes/popular|COLLECTED_PARTIAL|browser fetch of site feed (POST /php/feed.php), sort=popular, timeframes 4000/365/30|lists: all-time top100, year top100, 30-day top30. likes are snapshot values. 31 category lists (top100 each) exist only as a file on the user's Mac: NOT_ARCHIVED
+SRC-002|fontpair.co pairings|https://fontpair.co/all|COLLECTED_PARTIAL|browser DOM read|300 pairing names archived verbatim. 500-pairing categorized file exists only on the user's Mac: NOT_ARCHIVED
+SRC-003|fontpair.co palettes|https://fontpair.co/?type=palette|COLLECTED_RECONSTRUCTED|browser DOM read (bg/text/color/palette slug from links)|463 palettes, raw triplets only
+SRC-004|Land-book|https://land-book.com|NOT_COLLECTED|none|Terms of Service prohibit automated collection and AI/ML reuse without written consent

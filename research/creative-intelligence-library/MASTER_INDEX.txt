@@ -1,0 +1,22 @@
+MASTER_INDEX | Creative Intelligence Library | Phase 1
+Indexing only. No content was added, altered or interpreted. Missing = UNKNOWN.
+
+path|type|source|records|status
+RAW/TYPOGRAPHY/fontpair_300_pairings.txt|raw original|SRC-002|300 pairings|ORIGINAL (byte-identical to delivered file)
+RAW/COLOR/fontpair_palettes_463_reconstructed.txt|raw extract|SRC-003|463 palettes|RECONSTRUCTED, sha256 verified vs browser digest
+RAW/COLOR/colorhunt_popular_alltime_top100_reconstructed.txt|raw extract|SRC-001|100 palettes|RECONSTRUCTED, codes digest verified
+RAW/COLOR/colorhunt_popular_year_top100_reconstructed.txt|raw extract|SRC-001|100 palettes|RECONSTRUCTED, codes digest verified
+RAW/COLOR/colorhunt_popular_month_top30_reconstructed.txt|raw extract|SRC-001|30 palettes|RECONSTRUCTED, codes digest verified (after fixing a rank 16/17 swap)
+RAW/LAND_BOOK/README.txt|status note|SRC-004|0|NOT_COLLECTED
+COLOR/fontpair_palettes_index.tsv|technical index|SRC-003|463|derived by script from RAW
+COLOR/colorhunt_lists_index.tsv|technical index|SRC-001|230 rows (230 distinct codes)|derived by script from RAW
+TYPOGRAPHY/fontpair_300_pairings_index.tsv|technical index|SRC-002|300|derived by script from RAW
+SOURCES/SOURCE_REGISTRY.txt|registry|all|4 sources|-
+MANIFEST.json|checksums|all|-|-
+QUALITY_REPORT.txt|validation|all|-|-
+CHANGELOG.md|log|-|-|-
+
+NOT ARCHIVED (exist only on the user's Mac Downloads; workspace had no access):
+colorhunt_kategoriler_top100.txt
+fontpair_500_kalip_kategorik.txt
+fontpair_500_font_ve_463_renk_paleti_kategorik.txt
