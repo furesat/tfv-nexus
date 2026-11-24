@@ -1,0 +1,303 @@
+FONTPAIR.CO - FONT PAIRINGS (ilk 300, https://fontpair.co/all sirasiyla)
+Her eslestirmenin sayfasi: https://fontpair.co/pairings/<isim-slug> (ornek: https://fontpair.co/pairings/gloock-inter)
+
+1. Gloock + Inter
+2. Epilogue + Baskervville
+3. Bitter + Raleway
+4. Archivo + IBM Plex Mono
+5. PT Serif + Lato
+6. SUSE Mono + SUSE
+7. Karla + Inconsolata
+8. Libre Franklin + Eczar
+9. Space Mono + Work Sans
+10. Recia + Chivo
+11. Zalando Sans + JetBrains Mono
+12. Gloock + Epilogue
+13. Aleo + Archivo
+14. Work Sans + JetBrains Mono
+15. Epunda Slab + Epunda Sans
+16. Spectral + Karla
+17. Besley + Figtree
+18. Arvo + Geist
+19. Alfa Slab One + Gentium Book Plus
+20. Bespoke Slab + Bespoke Sans
+21. Instrument Sans + Chivo Mono
+22. Source Sans Pro + Source Code Pro
+23. Instrument Serif + Inter
+24. Besley + Fustat
+25. Abril Fatface + Fira Sans
+26. Arvo + Montserrat
+27. Young Serif + Geist
+28. DM Serif Display + DM Sans
+29. Playfair Display + Nunito
+30. Manrope + Lora
+31. Roboto Slab + Roboto
+32. Fira Code + Work Sans
+33. Chivo + IBM Plex Serif
+34. Inter + JetBrains Mono
+35. Alegreya Sans + Merriweather
+36. Zilla Slab + Nunito Sans
+37. Recia + Manrope
+38. Merriweather + Merriweather Sans
+39. Inconsolata + Fira Code
+40. Bespoke Serif + Bespoke Sans
+41. Source Serif 4 + Source Sans Pro
+42. Space Mono + Roboto Mono
+43. Brawler + Nunito Sans
+44. JetBrains Mono + Inter
+45. Abril Fatface + Raleway
+46. Space Mono + Space Grotesk
+47. Libre Baskerville + Inter
+48. Gloock + Instrument Sans
+49. Manrope + Newsreader
+50. Chivo + Spectral
+51. Libre Franklin + Libre Baskerville
+52. Fraunces + DM Sans
+53. Chivo + Lora
+54. Maitree + Roboto
+55. Space Mono + Rethink Sans
+56. Abril Fatface + PT Sans
+57. Instrument Sans + Geist Mono
+58. Roboto + Roboto Mono
+59. Noto Serif Display + Noto Sans
+60. Alegreya + Source Sans Pro
+61. Abril Fatface + Roboto
+62. Chivo + Tinos
+63. Be Vietnam Pro + Spectral
+64. Manrope + IBM Plex Mono
+65. Archivo + Spectral
+66. General Sans + IBM Plex Mono
+67. News Cycle + Newsreader
+68. IBM Plex Mono + Inter
+69. Fraunces + Instrument Sans
+70. Sharpie + Ranade
+71. Recia + Karla
+72. Fraunces + Epilogue
+73. Manrope + Geist Mono
+74. Inter + Inconsolata
+75. Gambarino + Switzer
+76. Epilogue + Gambetta
+77. Epilogue + Spectral
+78. Tanker + Erode
+79. Merriweather + Open Sans
+80. Satoshi + Erode
+81. Playfair Display + Fira Sans
+82. Trench Slab + General Sans
+83. Archivo Narrow + Lora
+84. Alegreya Sans + Petrona
+85. Fraunces + Space Grotesk
+86. Chivo + Rasa
+87. Inknut Antiqua + Satoshi
+88. JetBrains Mono + Roboto Mono
+89. Bitter + Be Vietnam Pro
+90. Alegreya Sans + Faustina
+91. Space Grotesk + Lora
+92. Tanker + Bespoke Serif
+93. Alegreya Sans + David Libre
+94. Ubuntu Sans Mono + Ubuntu Sans
+95. IBM Plex Sans Condensed + IBM Plex Serif
+96. Archivo Narrow + Source Serif 4
+97. Abril Fatface + Nunito
+98. Archivo + Lora
+99. PT Sans Narrow + PT Serif
+100. Karla + David Libre
+101. Inknut Antiqua + Instrument Sans
+102. Bitter + Inter
+103. Inknut Antiqua + Inter
+104. Rajdhani + Sentient
+105. Inknut Antiqua + General Sans
+106. Boska + Switzer
+107. Roboto Serif + Roboto
+108. Arsenal + Tiro Tamil
+109. Epilogue + Newsreader
+110. Libre Franklin + David Libre
+111. IBM Plex Serif + IBM Plex Sans
+112. Epilogue + Sentient
+113. Ubuntu + Roboto Mono
+114. Manrope + Faustina
+115. Chubbo + DM Sans
+116. Alegreya Sans + Alegreya
+117. Bitter + Archivo
+118. Ubuntu Sans Mono + Ubuntu Mono
+119. Roboto Slab + Roboto Serif
+120. Bitter + Fira Sans
+121. Chubbo + Supreme
+122. Oswald + Sentient
+123. Bitter + Roboto
+124. Recia + DM Sans
+125. Source Serif 4 + Source Sans 3
+126. Jua + Enriqueta
+127. Inknut Antiqua + Mulish
+128. Red Hat Display + Aleo
+129. Fraunces + Alpino
+130. Karla + IBM Plex Serif
+131. Sour Gummy + Maitree
+132. Hasköy + FreeSerif
+133. Bitter + PT Sans
+134. Host Grotesk + Pitagon Serif
+135. General Sans + Gambetta
+136. Roboto Serif + Hedvig Letters Sans
+137. Instrument Sans + Recia
+138. News Cycle + Triodion
+139. Laila + Gowun Batang
+140. Archivo Narrow + Gambetta
+141. Recia + Space Grotesk
+142. Playpen Sans + Huninn
+143. LINE Seed JP + Ruwudu
+144. Manrope + Merriweather
+145. Playfair Display + Be Vietnam Pro
+146. Karla + Faustina
+147. Source Sans 3 + Source Serif 4
+148. Spectral + Dauphine
+149. General Sans + Recia
+150. Open Sans + Lora
+151. PT Sans + Lora
+152. Libre Franklin + Faustina
+153. Karma + Mandali
+154. Philosopher + LT Soul
+155. TASA Orbiter + Cardo
+156. Calistoga + National Park
+157. Anton SC + Hepta Slab
+158. Arsenal + Gulzar
+159. DM Sans + Spectral
+160. Syne + Newsreader
+161. Olympic + Thasadith
+162. Quattrocento Sans + Bellefair
+163. PT Sans + Spectral
+164. Alegreya Sans + Aleo
+165. Raleway + Lora
+166. Archivo Narrow + David Libre
+167. Archivo + Source Serif 4
+168. Honoria + Quattrocento Sans
+169. Iosevka Charon + Newsreader
+170. Open Sans + Merriweather
+171. Laila + Aref Ruqaa
+172. PT Sans + Shafarik
+173. Noto Serif + Noto Sans
+174. DM Sans + DM Mono
+175. DM Sans + Source Serif 4
+176. Boska + General Sans
+177. Quilon + Rowan
+178. General Sans + Lora
+179. DM Sans + Lora
+180. Parkinsans + Charis SIL
+181. Be Vietnam Pro + Merriweather
+182. Arsenal + Cactus Classical Serif
+183. Trench Slab + DM Sans
+184. Oak Sans + LT Soul
+185. Libertinus Sans + Jomolhari
+186. Karla + Newsreader
+187. Inknut Antiqua + Switzer
+188. Playfair Display + Source Sans Pro
+189. Poppins + Rasa
+190. Zilla Slab + Armata
+191. Archivo Narrow + Noto Serif
+192. Afacad + Domine
+193. Figtree + Aleo
+194. Noto Naskh Arabic + Assistant
+195. Rondel + Isenheim
+196. Kanchenjunga + Koh Santepheap
+197. Chau Philomene One + Tienne
+198. Dela Gothic One + Mirza
+199. Patua One + Rubik
+200. Mala Tempora Currunt + Lusitana
+201. Kumbh Sans + Pitagon Serif
+202. Pridi + Mitr
+203. Neuton + Atkinson Hyperlegible
+204. Alumni Sans SC + Gentium Book Plus
+205. Combat + Chivo
+206. Staatliches + Manuale
+207. Elsie + Philosopher
+208. Merienda + Cause
+209. Iosevka Charon + Libre Baskerville
+210. DM Serif Display + Strichpunkt Sans
+211. Akatab + Koh Santepheap
+212. Bungee + Platypi
+213. Roboto + Roboto Serif
+214. Merriweather + Libertinus Sans
+215. Overlock + Averia Serif Libre
+216. Sofia Sans Condensed + Neuton
+217. Clash Grotesk + Unna
+218. Boxing + National Park
+219. Josefin Sans + Ibarra Real Nova
+220. Nunito + Gentium Plus
+221. Solide Mirage + KyivType Sans
+222. Mitr + Eczar
+223. Coustard + Cabin
+224. Aoboshi One + FreeSans
+225. REM + Domine
+226. Libre Clarendon + KyivType Sans
+227. BIZ UDMincho + Bertioga Sans
+228. Sarala + Noto Naskh Arabic
+229. Trench Slab + Cossette Texte
+230. Funnel Display + Averia Serif Libre
+231. League Spartan + Crimson Pro
+232. Anuphan + Vesper Libre
+233. Elsie + Georama
+234. Ledger + Overpass
+235. Piazzolla + Bespoke Sans
+236. Signal + Funnel Sans
+237. Comic Relief + Nunito Sans
+238. Familjen Grotesk + Pitagon Serif
+239. Pridi + Biryani
+240. Noto Kufi Arabic + Frank Ruhl Libre
+241. Puritan + PT Serif
+242. Monaspace Radon + Cantarell
+243. Gravure + Meridian
+244. Cause + Buenard
+245. Yellowtail + Bellota Text
+246. Averia Sans Libre + Averia Serif Libre
+247. BBH Bogle + Baskervville
+248. Satoshi + Caladea
+249. Phudu + Maitree
+250. Montserrat Alternates + Neco
+251. Synonym + Gelasio
+252. Spline Sans + LT Generic Serif
+253. Arimo + Yrsa
+254. Battambang + Mallanna
+255. Rosario + Gentium Plus
+256. Bubblegum Sans + Google Sans Flex
+257. Dai Banna SIL + Bertioga Sans
+258. Oswald + Quattrocento
+259. Texturina + Alpino
+260. Ranade + Wittgenstein
+261. Ouroboros + Philosopher
+262. DynaPuff + Petrona
+263. California Gothic + FreeSerif
+264. Martel + Alegreya Sans
+265. Gelasio + Commissioner
+266. Pilcrow Rounded + Maitree
+267. Permanent Marker + Gabarito
+268. Eczar + Biryani
+269. Kierkegaard + Author
+270. Raleway + EB Garamond
+271. Playpen Sans + Nunito Sans
+272. Asta Sans + Vesper Libre
+273. Amaranth + Solway
+274. Bricolage Grotesque + Platypi
+275. Zodiak + Skeena Indigenous
+276. KoHo + Mirza
+277. Momo Trust Display + Faustina
+278. Belanosima + Solway
+279. Bevan + National Park
+280. Special Gothic + Brawler
+281. Heebo + Merriweather
+282. Reddit Sans + Manuale
+283. Abhaya Libre + FreeSans
+284. Shantell Sans + Parkinsans
+285. Freeman + LT Generic Serif
+286. Concert One + Solway
+287. Source Sans 3 + Yrsa
+288. Lily Script One + LT Amour
+289. Odor Mean Chey + Frank Ruhl Libre
+290. El Messiri + Aref Ruqaa
+291. Yrsa + PT Sans Caption
+292. Zalando Sans Expanded + Recia
+293. Oswald + Vollkorn
+294. CAT Eckmann + Amiamie
+295. Odor Mean Chey + Cairo
+296. Elms Sans + Cardo
+297. Battambang + Prodigy Sans
+298. Kalnia + KyivType Sans
+299. Ubuntu + Aleo
+300. Cantora One + Brygada 1918
