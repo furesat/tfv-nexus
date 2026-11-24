@@ -30,6 +30,12 @@ This standalone MCP deployment uses the tested ANDROMEDA image validation and mu
 
 The GitHub OAuth App client ID and secret authenticate the Worker to GitHub. ChatGPT uses the separate DCR registration, bound to the exact redirect URI and resource. Only a successful GitHub sign-in as the configured owner can issue a grant. Consent and authorization cookies are browser-bound. To revoke a ChatGPT connection, disconnect it there and use the revocation endpoint returned by OAuth discovery if revoking its token directly. To invalidate all existing grants immediately, bind a fresh empty KV namespace and redeploy. Removing a GitHub login grant alone does not revoke previously issued Worker refresh tokens.
 
+## ChatGPT image delivery
+
+The three image tools link to an MCP Apps preview. The card renders the original MCP image block, can save its unmodified bytes through the host, and can send a new reference-generation request. For images up to 512 × 512 and 1 MB, use the returned `referenceId` directly in `reference_images`. The preview scales larger reference inputs locally while preserving the original download. `view_image` opens an existing asset by `asset_id` without running inference. Assets and the UI resource use the same owner-only OAuth protection.
+
+For an existing ChatGPT connection, open its settings in [ChatGPT Plugins](https://chatgpt.com/plugins), select **Refresh**, and test in a new chat. The tool list should include `view_image`.
+
 ## Verification after deployment
 
 - Send anonymous requests to `/mcp` and `/mcp/assets/<uuid>`. Both must reject the request. Check that `/.well-known/oauth-protected-resource/mcp` advertises the same issuer and that `/.well-known/oauth-authorization-server` advertises `/register`, S256 and refresh tokens.

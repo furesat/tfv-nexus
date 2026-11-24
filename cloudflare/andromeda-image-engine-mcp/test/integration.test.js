@@ -190,19 +190,32 @@ export default class extends WorkerEntrypoint {
     const init = await postMcp('initialize', { protocolVersion: '2025-11-25' }, token);
     assert.equal((await init.json()).result.protocolVersion, '2025-11-25');
     const listing = await postMcp('tools/list', {}, token);
-    assert.deepEqual((await listing.json()).result.tools.map(tool => tool.name),
-      ['generate_image', 'edit_image', 'generate_from_reference']);
+    const descriptors = (await listing.json()).result.tools;
+    assert.deepEqual(descriptors.map(tool => tool.name),
+      ['generate_image', 'edit_image', 'generate_from_reference', 'view_image']);
+    const widgetUri = descriptors[0]._meta.ui.resourceUri;
+    for (const tool of descriptors) {
+      assert.equal(tool._meta.ui.resourceUri, widgetUri);
+      assert.equal(tool.outputSchema.properties.filename.type, 'string');
+    }
+    assert.equal((await postMcp('resources/read', { uri: widgetUri })).status, 401);
+    const template = (await (await postMcp('resources/read', { uri: widgetUri }, token)).json()).result.contents[0];
+    assert.equal(template.mimeType, 'text/html;profile=mcp-app');
+    assert.match(template.text, /Download original/);
 
+    let original;
     for (const [name, prompt, count] of [
       ['generate_image', 'test-generate', 0], ['edit_image', 'test-edit', 1],
       ['generate_from_reference', 'test-reference', 2],
     ]) {
       const args = { prompt, width: 512, height: 512, seed: 17 };
       if (count) args.reference_images = Array(count).fill('data:image/png;base64,' + png);
+      if (count === 2) args.reference_images[0] = original.referenceId;
       const response = await postMcp('tools/call', { name, arguments: args }, token);
       assert.equal(response.status, 200);
       const { result } = await response.json();
       assert.deepEqual(result.content[0], { type: 'image', mimeType: 'image/png', data: png });
+      if (!count) original = result.structuredContent;
       const uri = result.structuredContent.downloadUrl;
       assert.ok(uri);
       const resource = await postMcp('resources/read', { uri }, token);
@@ -214,5 +227,13 @@ export default class extends WorkerEntrypoint {
     }
     const throttled = await postMcp('tools/call', { name: 'generate_image', arguments: { prompt: 'test-generate' } }, token);
     assert.match((await throttled.json()).result.content[0].text, /Rate limit reached/);
+    const view = await postMcp('tools/call', { name: 'view_image', arguments: { asset_id: original.assetId } }, token);
+    const viewed = (await view.json()).result;
+    assert.deepEqual(viewed.structuredContent, original);
+    assert.equal(viewed.content[0].data, png);
+    const missing = await postMcp('tools/call', {
+      name: 'view_image', arguments: { asset_id: '00000000-0000-4000-8000-000000000000' },
+    }, token);
+    assert.equal((await missing.json()).result.isError, true);
   });
 });

@@ -1,12 +1,35 @@
 import OAuthProvider, { insufficientScope } from '@cloudflare/workers-oauth-provider';
 import { identity, allowedRedirect, SCOPE } from './oauth.js';
-import { generate, MODEL, tools, fail } from './images.js';
+import { generate, dimensions, MODEL, MAX_IMAGE, tools, fail } from './images.js';
+import { widget, widgetResource, outputSchema } from './image-ui.js';
 export { Budget } from './budget.js';
 
 const noStore = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const resource = env => env.ORIGIN + '/mcp';
 const protocols = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const assetPath = /^\/mcp\/assets\/([a-f0-9-]{36})$/;
+const viewTool = {
+  name: 'view_image',
+  description: 'View or download a previously generated private image using its assetId. This does not generate an image or consume inference quota.',
+  inputSchema: {
+    type: 'object',
+    properties: { asset_id: { type: 'string', description: 'The assetId from an earlier result, or the final UUID segment of its downloadUrl.' } },
+    required: ['asset_id'],
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: true, openWorldHint: false },
+};
+
+const toolDescriptors = [...tools, viewTool].map(tool => ({
+  ...tool,
+  outputSchema,
+  _meta: {
+    ui: { resourceUri: widget.uri },
+    'openai/outputTemplate': widget.uri,
+    'openai/widgetAccessible': true,
+    securitySchemes: [{ type: 'oauth2', scopes: [SCOPE] }],
+  },
+}));
 
 function rpc(id, result) {
   return Response.json({ jsonrpc: '2.0', id, result }, { headers: noStore });
@@ -38,6 +61,21 @@ async function requestJson(request) {
 async function asset(env, uid, path) {
   const id = assetPath.exec(path)?.[1];
   return id && env.OAUTH_KV.getWithMetadata('asset:' + uid + ':' + id, 'arrayBuffer');
+}
+
+function imageResult(env, { data, bytes, mimeType, width, height }, assetId) {
+  const filename = 'andromeda.' + (mimeType === 'image/png' ? 'png' : 'jpg');
+  const content = [{ type: 'image', data, mimeType }];
+  const metadata = { filename, mimeType, width, height, model: MODEL };
+  if (assetId) {
+    metadata.assetId = assetId;
+    metadata.downloadUrl = resource(env) + '/assets/' + assetId;
+    if (width <= 512 && height <= 512 && bytes.length <= MAX_IMAGE) {
+      metadata.referenceId = 'andromeda-asset:' + assetId;
+    }
+    content.push({ type: 'resource_link', name: filename, uri: metadata.downloadUrl, mimeType });
+  }
+  return { content, structuredContent: metadata };
 }
 
 const api = {
@@ -81,13 +119,14 @@ const api = {
       case 'ping':
         return rpc(id, {});
       case 'tools/list':
-        return rpc(id, { tools });
+        return rpc(id, { tools: toolDescriptors });
       case 'resources/list':
-        return rpc(id, { resources: [] });
+        return rpc(id, { resources: [widget] });
       case 'resources/templates/list':
         return rpc(id, { resourceTemplates: [] });
       case 'resources/read': {
         const uri = message.params?.uri;
+        if (uri === widget.uri) return rpc(id, { contents: [widgetResource()] });
         if (typeof uri !== 'string' || !uri.startsWith(env.ORIGIN + '/mcp/assets/')) {
           return rpcError(id, -32002, 'Image unavailable or expired.');
         }
@@ -97,21 +136,32 @@ const api = {
       }
       case 'tools/call':
         try {
-          const { data, bytes, mimeType, width, height } = await generate(message.params?.name, message.params?.arguments, env);
+          if (message.params?.name === 'view_image') {
+            const assetId = message.params.arguments?.asset_id;
+            const entry = typeof assetId === 'string' && await asset(env, ctx.props.githubId, '/mcp/assets/' + assetId);
+            if (!entry?.value) throw fail('Image unavailable or expired.', 404);
+            const bytes = new Uint8Array(entry.value);
+            const mimeType = entry.metadata.mimeType;
+            const [width, height] = dimensions(bytes, mimeType);
+            return rpc(id, imageResult(env, { bytes, data: bytes.toBase64(), mimeType, width, height }, assetId));
+          }
+          const image = await generate(
+            message.params?.name, message.params?.arguments, env,
+            assetId => asset(env, ctx.props.githubId, '/mcp/assets/' + assetId),
+          );
+          const { bytes, mimeType } = image;
           const filename = 'andromeda.' + (mimeType === 'image/png' ? 'png' : 'jpg');
           const assetId = crypto.randomUUID();
-          const content = [{ type: 'image', data, mimeType }];
-          const metadata = { filename, mimeType, width, height, model: MODEL };
           try {
             await env.OAUTH_KV.put('asset:' + ctx.props.githubId + ':' + assetId, bytes, {
               metadata: { filename, mimeType }, expirationTtl: 86_400,
             });
-            metadata.downloadUrl = resource(env) + '/assets/' + assetId;
-            content.push({ type: 'resource_link', name: filename, uri: metadata.downloadUrl, mimeType });
           } catch {
-            content.push({ type: 'text', text: 'The download could not be stored. Save the returned image bytes.' });
+            const result = imageResult(env, image);
+            result.content.push({ type: 'text', text: 'The image could not be stored. Save the original bytes from the preview.' });
+            return rpc(id, result);
           }
-          return rpc(id, { content, structuredContent: metadata });
+          return rpc(id, imageResult(env, image, assetId));
         } catch (error) {
           return rpc(id, { isError: true, content: [{ type: 'text', text: error.status ? error.message : 'Image generation is temporarily unavailable.' }] });
         }

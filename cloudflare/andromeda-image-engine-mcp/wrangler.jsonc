@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "andromeda-image-engine-mcp",
   "main": "src/index.js",
+  "build": { "command": "node scripts/build-widget.mjs" },
   "compatibility_date": "2026-11-24",
   "workers_dev": true,
   "preview_urls": false,
