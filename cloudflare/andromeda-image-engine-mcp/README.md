@@ -24,7 +24,7 @@ This standalone MCP deployment uses the tested ANDROMEDA image validation and mu
 | Token URL | `<origin>/token` |
 | Registration URL | `<origin>/register` |
 | Redirect URI to GitHub | `<origin>/github/callback` |
-| Downstream redirect URI | Use the exact ChatGPT-generated callback. The Worker accepts `https://chatgpt.com/connector/oauth` and its callback-ID variant. |
+| Downstream redirect URI | Use the exact ChatGPT-generated callback. The Worker accepts the stable `https://chatgpt.com/connector_platform_oauth_redirect` and `https://chatgpt.com/connector/oauth/<callback-id>`. |
 | Scopes | `images:generate offline_access` |
 | Grant | Authorization code + S256 PKCE. Refresh tokens expire 30 days after grant creation. |
 

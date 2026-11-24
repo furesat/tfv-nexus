@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 
 const origin = 'https://andromeda.example';
-const callback = 'https://chatgpt.com/connector/oauth/test_callback';
+const callback = 'https://chatgpt.com/connector_platform_oauth_redirect';
 const ownerId = '197773282';
 const scope = 'images:generate';
 const verifier = 'test-code-verifier-for-sha256-andromeda-image-engine';
@@ -106,6 +106,10 @@ export default class extends WorkerEntrypoint {
     };
     const invalid = await call('/register', json({ ...options, redirect_uris: [callback.replace('chatgpt.com', 'chatgpt.com.example')] }));
     assert.equal(invalid.status, 400);
+    const callbackSpecific = await call('/register', json({
+      ...options, redirect_uris: ['https://chatgpt.com/connector/oauth/test_callback'],
+    }));
+    assert.equal(callbackSpecific.status, 201);
     const created = await call('/register', json(options));
     assert.equal(created.status, 201, await created.clone().text());
     ({ client_id: clientId } = await created.json());

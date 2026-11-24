@@ -5,7 +5,7 @@ const escape = value => value.replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) 
 
 export function allowedRedirect(value) {
   return typeof value === 'string' &&
-    /^https:\/\/chatgpt\.com\/connector\/oauth(?:\/[A-Za-z0-9_-]{1,128})?$/.test(value);
+    /^https:\/\/chatgpt\.com\/(?:connector_platform_oauth_redirect|connector\/oauth\/[A-Za-z0-9_-]{1,128})$/.test(value);
 }
 
 async function s256(value) {
