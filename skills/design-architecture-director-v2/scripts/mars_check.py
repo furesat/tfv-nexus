@@ -85,7 +85,7 @@ def owner_traits(plan):
     return list(od.get("traits", [])) if str(od.get("source", "")).startswith("USER_GIVEN") else []
 
 
-def browser_probes(site, out, given):
+def browser_probes(site, out, given, sig_selector=None):
     """Return {viewport: probe-dict} from Playwright, or from probe JSON the host browser produced."""
     if given:
         probes = {}
@@ -115,9 +115,17 @@ def browser_probes(site, out, given):
             page.on("pageerror", lambda e, errors=errors: errors.append(str(e)[:200]))
             page.goto((site / "index.html").resolve().as_uri(), wait_until="load")
             page.wait_for_timeout(800)
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")  # let scroll reveals run
+            page.wait_for_timeout(500)
+            page.evaluate("window.scrollTo(0, 0)")
             shot = out / f"mars-{name}.png"
             page.screenshot(path=str(shot), full_page=True)
-            data = page.evaluate(probe_js + "\ncaptureStudioState()")
+            data = page.evaluate("(() => {" + probe_js + "\nreturn captureStudioState();})()")
+            if sig_selector:
+                try:
+                    data["signature_found"] = page.query_selector(sig_selector) is not None
+                except Exception:
+                    data["signature_found"] = False
             data["js_errors"], data["screenshot"] = errors, str(shot)
             probes[name] = data
             page.close()
@@ -245,7 +253,7 @@ def main(argv=None):
     probes = {}
 
     def c_browser(r):
-        got, why = browser_probes(site, out, a.probe)
+        got, why = browser_probes(site, out, a.probe, ((plan or {}).get('signature_moment') or {}).get('selector'))
         if why:
             return r.block(why)
         probes.update(got)
@@ -263,6 +271,28 @@ def main(argv=None):
             problems.extend(f"{name}: JS error: {e}" for e in d.get("js_errors", []))
         r.note = "screenshots: " + ", ".join(Path(d["screenshot"]).name for d in got.values() if d.get("screenshot")) if any(d.get("screenshot") for d in got.values()) else "host-browser probes"
         r.fail(problems)
+
+    def c_craft(r):
+        import craft_floor
+        d = probes.get("desktop")
+        if not d or not d.get("craft"):
+            return r.block("needs the desktop browser probe (with craft data from browser_probe.js)")
+        found = d.get("signature_found")
+        sel = ((plan or {}).get("signature_moment") or {}).get("selector")
+        if found is None and sel:
+            src = " ".join(p.read_text(encoding="utf-8", errors="replace") for p in html_files)
+            token = sel.split()[-1]
+            found = (token.lstrip("#.") in src) if token[:1] in "#." else (f"<{token}" in src)
+        res = craft_floor.check(d["craft"], plan if not plan_problem else None, found)
+        m = res["metrics"]
+        r.note = (f"{res['status']}: depth {m['depth']} screens, {m['sections']} sections, {m['type_sizes']} sizes, "
+                  f"ratio {m['type_ratio']}, {m['layered']} layered, {m['drawn']} drawn, {m['words']} words")
+        items = [f"UNDERDESIGNED {f['axis']} {f['value']} < {f['floor']} ({f['what']}): {f['fix']}" for f in res["below_floor"]] if res["status"] == "FAIL" else []
+        if res["signature_error"]:
+            items.append("SIGNATURE_MOMENT: " + res["signature_error"])
+        if plan_problem:
+            items.append("SIGNATURE_MOMENT: needs design-plan.json with signature_moment")
+        r.fail(items)
 
     def c_vire(r):
         state = project / "visual-first" / "visual-first.json"
@@ -291,6 +321,7 @@ def main(argv=None):
         ("Local files exist", "site_qa", c_assets),
         ("Images final", "plan.images", c_images),
         ("Browser: desktop + mobile overflow, images, JS", "browser_probe.js", c_browser),
+        ("Craft floor (not underdesigned)", "craft_floor", c_craft),
         ("VIRE visual release gate", "visual_first gate --phase release", c_vire),
     ]
     for check, tool, fn in checks:

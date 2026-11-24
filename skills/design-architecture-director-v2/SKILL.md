@@ -29,6 +29,25 @@ An image generator, worker or MCP sometimes shows its result but your sandbox ca
 2. If that is impossible, keep the placeholder, mark it `data-mars-placeholder="<slot>"`, and set `images: {"status": "pending", "reason": "<what failed>"}` in the plan. The check will then say `BLOCKED: IMAGES_PENDING`.
 3. Tell the owner which images to download and attach, then put them in and run the check again. Placeholders are for previews, never for a release.
 
+## 0.1 Ambition: build like a senior studio, not an intern (1.0.3)
+Avoiding AI defaults is not design. The MARS gates say what must not be on the page, and a bare five-section page passes all of them. Measured on the FuresArt portfolio, MARS-era sites came out half as deep and flatter than the earlier work. Nachklang: 4.8 screens, type ratio 6.4, one layered section, nothing drawn, 280 words. So:
+
+- **Spend the effort on the page.** The plan, ledgers and VIRE records serve the build. Keep them short and true, and put most of the work into the site itself. A thin site with a perfect plan is a failed job.
+- **Name a signature moment** in `plan.signature_moment` (`idea` and the CSS `selector`). It is the one thing a visitor will remember: a drawn map of the vineyard slopes, a room picker that rebuilds the floor plan, type that sets the season. Build it first and best.
+- **Replace every default you remove.** A ban is not a design decision.
+
+  | Removed default | Put this in its place |
+  |---|---|
+  | emoji or stock icons | your own drawn SVG: marks, maps, diagrams, plans, data |
+  | eyebrow labels and 01/02 markers | a real wayfinding system from the brand: map coordinates, menu courses, vintages, room numbers |
+  | glow, glass, uniform rounding | depth from composition: overlap, crop, offset grid, sticky layers, scale jumps |
+  | cream paper and clay | a palette taken from the source motif, measured from a photo or material |
+  | the safe split hero | a composition only this brand would use |
+
+- **Write specifics.** Names, numbers, times, prices, materials, routes, menus, distances. Fictive content is allowed when the site says it is fictive. Vague mood lines ("a house for long evenings") are not content.
+- **Before validating, run `mars_check.py` and read the craft row.** "Craft floor" fails when the page is below the portfolio's lower quartile on 3 of 7 axes: depth (6 screens), sections (7), text sizes (14), type ratio (10), layered sections (3), drawn pieces (4) and words (350). Each failed axis names its fix. Do a depth pass, then check again.
+- **Exceptions need the owner's own words.** For a song study, poster or manifesto, the owner may ask for a short piece (`craft: {"mode": "art_piece", "source": "USER_GIVEN: …"}`). Type range, layering and drawing still count. Never claim this mode for yourself.
+
 ## 1. Route the task (always)
 Run `python3 scripts/run_studio.py route --task 'actual brief' --kind new-site --target static` with the real kind (`new-site`, `redesign`, `repair`, `audit`, `typography`, `color`, `interaction`) and target. Confirm or correct its `context_tags` against the brief (`--tags` overrides). It returns the specialists to activate, who leads, applicable rules and the files to open. Read first (the route's `read_first`): [DESIGN_PIPELINE](references/intelligence/DESIGN_PIPELINE.md), [EXECUTION_CONTRACT](references/studio/EXECUTION_CONTRACT.md), [EVIDENCE_PROTOCOL](references/studio/EVIDENCE_PROTOCOL.md). The route's `specialists` (14) are plan perspectives; its `team` (11) are the manifest handoff roles they map onto. Open other references only when their decision comes up. Without Python, follow the same files manually and mark unrun checks NOT_RUN.
 

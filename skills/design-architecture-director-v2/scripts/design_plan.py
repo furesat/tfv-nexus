@@ -534,6 +534,8 @@ def init(brief, kind, tags=None, mode='standard'):
         'repairs': [], 'anti_generic': {'justifications': {}},
         'design_memory': _baseline_memory(),
         'originality': {'source_motifs': [], 'kept_common_traits': {}, 'global_baseline': GLOBAL_BASELINE},
+        'signature_moment': {'idea': '', 'selector': ''},
+        'craft': {'mode': 'site'},
         'images': {'status': 'pending', 'reason': 'final images not produced yet; set status to final once they are files in the site'},
     }
 

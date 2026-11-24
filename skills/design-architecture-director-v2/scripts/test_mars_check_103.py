@@ -54,7 +54,7 @@ class MarsCheck(unittest.TestCase):
         shutil.copytree(FIRIN, d)
         rc = mars_check.main(["--site", str(d)] + self.probes())
         rep = self.report(d)
-        self.assertEqual(len(rep["checks"]), 12)
+        self.assertEqual(len(rep["checks"]), 13)
         self.assertTrue(all(c["status"] in ("PASS", "FAIL", "BLOCKED") for c in rep["checks"]))
         self.assertNotEqual(rc, 0)
         self.assertNotEqual(rep["state"], "RELEASE_OK")
@@ -142,6 +142,71 @@ class MarsCheck(unittest.TestCase):
             for p in [ro, *ro.rglob("*")]:
                 os.chmod(p, 0o755 if p.is_dir() else 0o644)
         self.assertIn("STATE: BLOCKED", res.stdout, res.stderr[-500:])
+
+
+
+THIN = {"page_height": 4300, "viewport_height": 900, "sections": [{"layered": i == 0} for i in range(8)],
+        "font_sizes": [14, 15, 16, 18, 20, 21, 24, 28, 34, 44, 60, 90], "drawn": 0, "words": 280}  # Nachklang, measured
+RICH = {"page_height": 9000, "viewport_height": 900, "sections": [{"layered": i % 2 == 0} for i in range(10)],
+        "font_sizes": list(range(11, 30)) + [48, 72, 140], "drawn": 9, "words": 620}
+SIG = {"signature_moment": {"idea": "drawn map of the slopes that the room picker redraws", "selector": "#slopes"}}
+
+
+class CraftFloor(unittest.TestCase):
+    def setUp(self):
+        import craft_floor
+        self.cf = craft_floor
+
+    def test_nachklang_is_underdesigned(self):
+        r = self.cf.check(THIN, SIG, True)
+        self.assertEqual(r["status"], "FAIL")
+        self.assertGreaterEqual(len(r["below_floor"]), 5)
+        self.assertTrue(all(f["fix"] for f in r["below_floor"]))
+
+    def test_rich_page_passes(self):
+        r = self.cf.check(RICH, SIG, True)
+        self.assertEqual(r["status"], "PASS")
+        self.assertIsNone(r["signature_error"])
+
+    def test_art_piece_needs_owner_words(self):
+        claimed = dict(SIG, craft={"mode": "art_piece", "source": "agent judgement"})
+        self.assertEqual(self.cf.check(THIN, claimed, True)["mode"], "site")
+        owner = dict(SIG, craft={"mode": "art_piece", "source": "USER_GIVEN: kısa bir şarkı çalışması olsun"})
+        r = self.cf.check(THIN, owner, True)
+        self.assertEqual(r["mode"], "art_piece")
+        self.assertNotIn("words", [f["axis"] for f in r["below_floor"]])
+
+    def test_art_piece_still_needs_craft(self):
+        owner = dict(SIG, craft={"mode": "art_piece", "source": "USER_GIVEN: poster"})
+        flat = dict(THIN, font_sizes=[16, 18, 24], drawn=0, sections=[{"layered": False}] * 3)
+        self.assertEqual(self.cf.check(flat, owner, True)["status"], "FAIL")
+
+    def test_signature_moment_required_and_present(self):
+        self.assertIn("needs an idea", self.cf.check(RICH, {}, None)["signature_error"])
+        self.assertIn("not on the page", self.cf.check(RICH, SIG, False)["signature_error"])
+
+    def test_mars_check_reports_underdesigned(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            d = tmp / "site"
+            d.mkdir()
+            (d / "index.html").write_text(CLEAN.replace("<main>", '<main id="slopes">'), encoding="utf-8")
+            plan = json.loads(HOTEL_PLAN.read_text())
+            plan.update(SIG)
+            (d / "design-plan.json").write_text(json.dumps(plan))
+            args = []
+            for name, w in (("d", 1440), ("m", 390)):
+                p = tmp / f"{name}.json"
+                p.write_text(json.dumps(dict(probe(w), craft=THIN)))
+                args += ["--probe", str(p)]
+            mars_check.main(["--site", str(d)] + args)
+            rows = {c["check"]: c for c in json.loads((d / "mars-report.json").read_text())["checks"]}
+            craft = rows["Craft floor (not underdesigned)"]
+            self.assertEqual(craft["status"], "FAIL")
+            self.assertTrue(any("UNDERDESIGNED depth" in f for f in craft["findings"]))
+            self.assertFalse(any("SIGNATURE" in f for f in craft["findings"]))
+        finally:
+            shutil.rmtree(tmp)
 
 
 if __name__ == "__main__":
