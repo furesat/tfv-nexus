@@ -8,6 +8,7 @@ on:
       - 'packages/studio/includes/class-creative-compiler.php'
       - 'packages/studio/includes/class-atelier*.php'
       - 'packages/studio/tests/php/test-creative-compiler.php'
+      - 'packages/studio/tests/php/test-atelier*.php'
       - '.github/workflows/atelier-worker.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'packages/studio/includes/class-creative-compiler.php'
       - 'packages/studio/includes/class-atelier*.php'
       - 'packages/studio/tests/php/test-creative-compiler.php'
+      - 'packages/studio/tests/php/test-atelier*.php'
       - '.github/workflows/atelier-worker.yml'
   workflow_dispatch:
 permissions:
@@ -32,5 +34,8 @@ jobs:
           php -l packages/studio/includes/class-creative-compiler.php
           php -l packages/studio/includes/class-atelier-runs.php
           php -l packages/studio/includes/class-atelier.php
+          php -l packages/studio/includes/class-atelier-components.php
+          php -l packages/studio/tests/php/test-atelier-components.php
+          php -l packages/studio/tests/php/test-atelier-runs.php
           php -l packages/studio/includes/class-abilities.php
           php -l packages/studio/tests/php/test-creative-compiler.php
