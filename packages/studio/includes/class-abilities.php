@@ -24,10 +24,33 @@ final class Abilities {
 	const CATEGORY = 'tfv-studio';
 
 	/**
-	 * Registers hooks.
+	 * Return the creative protocol or advisory fingerprint comparison.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
 	 */
 	public static function atelier( $input ) {
 		return Atelier::run( $input );
+	}
+
+	/**
+	 * Read a project journal.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_status( $input ) {
+		return Atelier_Runs::status( $input );
+	}
+
+	/**
+	 * Record a revisioned planning step.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_transition( $input ) {
+		return Atelier_Runs::transition( $input );
 	}
 
 	/**
@@ -133,6 +156,32 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier-status'                => array(
+				'label'       => 'Read the Atelier project journal',
+				'description' => 'Read the originating actor’s site-local creative journal or a limited mirror packet without concept intent. The packet does not prove reviewer independence.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'run_id' => self::str( 'Existing select-skills run ID.' ),
+					'view'   => self::str( 'full or mirror.', array( 'enum' => array( 'full', 'mirror' ) ) ),
+				),
+				'required'    => array( 'run_id' ),
+				'callback'    => 'atelier_status',
+			),
+			'atelier-transition'            => array(
+				'label'       => 'Record an Atelier creative decision',
+				'description' => 'Advance the site-local planning journal with current revision and exact ATELIER ACTION revision confirmation. Actions: start, intuition, prototype, critique, decide, handoff, feedback. No page writes, code execution, model calls or publishing.',
+				'capability'  => 'edit_posts',
+				'input'       => array(
+					'run_id'       => self::str( 'Existing select-skills run ID.' ),
+					'action'       => self::str( 'Planning step.', array( 'enum' => array( 'start', 'intuition', 'prototype', 'critique', 'decide', 'handoff', 'feedback' ) ) ),
+					'revision'     => self::int( 'Current revision from atelier-status.' ),
+					'confirmation' => self::str( 'ATELIER ACTION revision, e.g. ATELIER START 0.' ),
+					'data'         => self::obj( 'intuition: vision; prototype: attachment_id; critique: observation; decide: decision (KEEP/REFINE/REIMAGINE), reason; handoff: implementation, content_map, capability_gaps; feedback: lesson.' ),
+				),
+				'required'    => array( 'run_id', 'action', 'revision', 'confirmation' ),
+				'callback'    => 'atelier_transition',
+			),
 			'atelier'                       => array(
 				'label'       => 'Nexus Atelier creative exploration',
 				'description' => 'Read-only creative freedom protocol or advisory comparison of supplied design DNA. No model invocation, visual inspection, execution or site mutation. Existing project selection gates still apply.',
