@@ -34,6 +34,16 @@ final class Abilities {
 	}
 
 	/**
+	 * Compile creative presentation without writing a site.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_preview_creative( $input ) {
+		return Creative_Compiler::preview( $input );
+	}
+
+	/**
 	 * Retrieve bounded past creative lessons.
 	 *
 	 * @return array|\WP_Error
@@ -165,6 +175,18 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier-preview-creative'      => array(
+				'label'       => 'Preview a creative layout with editable content',
+				'description' => 'Read-only design-first compiler for tfv.creative-layout.v1. Requires completed owner choices. Returns separate native Gutenberg markup, scoped responsive CSS, content map and capability blockers. No source code execution, site changes or publish authority.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(
+					'run_id'   => self::str( 'Existing owner-selected design-first run.' ),
+					'document' => self::obj( 'schema, layout tree, native content regions, unresolved_features. See Creative Compiler documentation.' ),
+				),
+				'required'    => array( 'run_id', 'document' ),
+				'callback'    => 'atelier_preview_creative',
+			),
 			'atelier-memory'                => array(
 				'label'       => 'Read past Atelier lessons',
 				'description' => 'Read bounded actor-reported lessons from recent Atelier journals on this site. No cross-site data, model training or design-template reuse.',
