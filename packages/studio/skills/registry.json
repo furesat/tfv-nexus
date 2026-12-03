@@ -155,7 +155,8 @@
         "tfv-studio/atelier-status",
         "tfv-studio/atelier-transition",
         "tfv-studio/atelier-memory",
-        "tfv-studio/atelier-preview-creative"
+        "tfv-studio/atelier-preview-creative",
+        "tfv-studio/atelier-components"
       ],
       "aliases": [
         "art director",
@@ -213,7 +214,8 @@
         "tfv-studio/atelier-status",
         "tfv-studio/atelier-transition",
         "tfv-studio/atelier-memory",
-        "tfv-studio/atelier-preview-creative"
+        "tfv-studio/atelier-preview-creative",
+        "tfv-studio/atelier-components"
       ],
       "aliases": [
         "design architecture director",
@@ -455,7 +457,9 @@
         "tfv-studio/update-block",
         "tfv-studio/insert-section",
         "tfv-studio/set-responsive",
-        "tfv-studio/save-component-styles"
+        "tfv-studio/save-component-styles",
+        "tfv-studio/atelier-components",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "interactive block architect",
