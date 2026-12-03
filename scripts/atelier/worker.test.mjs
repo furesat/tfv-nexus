@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execute, roleRequests } from './worker.mjs';
+import { createHash } from 'node:crypto';
+import { execute, roleRequests, reviewBuild } from './worker.mjs';
 
 test('mirror gets only pixels, never the brief, vision or prior response id', () => {
 	const req=roleRequests({brief:'SECRET_BRIEF',vision:'SECRET_VISION',image:Buffer.from('test'),reviewModel:'review'}).mirror();
@@ -57,5 +58,34 @@ test('provider failure produces failure record and never continues',async()=>{
 		assert.equal(count,1);
 		const prov=JSON.parse(await readFile(join(out,'06-provenance.json'),'utf8'));
 		assert.equal(prov.status,'FAILED');
+	}finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test('build review checks three distinct capture hashes and only submits actual image bytes',async()=>{
+	const dir=await mkdtemp(join(tmpdir(),'atelier-review-'));
+	try{
+		const captureDir=join(dir,'capture');await mkdir(captureDir);
+		const fake=(width,height)=>{const b=Buffer.alloc(24);Buffer.from('89504e470d0a1a0a','hex').copy(b);b.write('IHDR',12);b.writeUInt32BE(width,16);b.writeUInt32BE(height,20);return b;};
+		const prototype=join(dir,'prototype.png');await writeFile(prototype,fake(1536,1024));
+		const viewports=[];
+		for(const [name,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]]){
+			const bytes=fake(width,height),file=name+'.png';
+			await writeFile(join(captureDir,file),bytes);
+			viewports.push({file,viewport:{width,height},sha256:createHash('sha256').update(bytes).digest('hex')});
+		}
+		await writeFile(join(captureDir,'capture.json'),JSON.stringify({status:'CAPTURED',viewports}));
+		let calls=0;
+		const request=async(path,body)=>{
+			calls++;
+			assert.equal(path,'/responses');
+			assert.equal(body.input[0].content.filter(x=>x.type==='input_image').length,4);
+			return {id:'review',status:'completed',output:[{type:'message',content:[{type:'output_text',text:'Compare the visible hierarchy.'}]}]};
+		};
+		const result=await reviewBuild({prototype,captureDir,out:join(dir,'review'),reviewModel:'vision',request});
+		assert.equal(result.scope,'VISIBLE_VIEWPORTS_ONLY');
+		assert.equal(result.editor_status,'NOT_RUN');
+		await writeFile(join(captureDir,'mobile.png'),fake(400,844));
+		await assert.rejects(reviewBuild({prototype,captureDir,out:join(dir,'bad'),reviewModel:'vision',request}),/changed/);
+		assert.equal(calls,1);
 	}finally{await rm(dir,{recursive:true,force:true});}
 });
