@@ -26,6 +26,13 @@ final class Abilities {
 	/**
 	 * Registers hooks.
 	 */
+	public static function atelier( $input ) {
+		return Atelier::run( $input );
+	}
+
+	/**
+	 * Registers hooks.
+	 */
 	public static function init() {
 		add_action( 'wp_abilities_api_categories_init', array( __CLASS__, 'register_category' ) );
 		add_action( 'wp_abilities_api_init', array( __CLASS__, 'register' ) );
@@ -126,6 +133,22 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier'                       => array(
+				'label'       => 'Nexus Atelier creative exploration',
+				'description' => 'Read-only creative freedom protocol or advisory comparison of supplied design DNA. No model invocation, visual inspection, execution or site mutation. Existing project selection gates still apply.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'action'     => self::str( 'protocol or compare.', array( 'enum' => array( 'protocol', 'compare' ) ) ),
+					'candidate'  => self::obj( 'Fingerprint with id, composition, reading_path, first_decision, proof, typography, imagery, interaction, rhythm.' ),
+					'references' => array(
+						'type'     => 'array',
+						'maxItems' => 20,
+						'items'    => self::obj( 'Reference fingerprint with the same fields.' ),
+					),
+				),
+				'callback'    => 'atelier',
+			),
 			'get-design-elements'           => array(
 				'label'       => 'Discover FuresArt design elements',
 				'description' => 'Discover named native Gutenberg design blocks with source CSS selectors, JS behaviors and editor control mappings. Use these reusable elements in NEW designs; never paste the original page code into WordPress.',
