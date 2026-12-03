@@ -25,6 +25,49 @@ The script copies actual PNG bytes and records their hash and dimensions.
 It never calls a model, generates images, or claims reviewer independence.
 No additional model API fees are introduced; existing client limits apply.
 
+
+## Creative Sandbox: local HTML, CSS and JavaScript exploration
+
+The connected artist writes a standalone HTML document with inline CSS/JS and
+embedded data assets. No fixed layout or aesthetic vocabulary is required.
+The document is a disposable experiment, not a WordPress import or a
+production component.
+
+    node scripts/atelier/sandbox.mjs --html concept.html --image LOCAL_RENDERER@sha256:VERIFIED_DIGEST --out /private/path/experiment-01
+
+Prerequisites: an operator-managed trusted local Docker engine and an audited
+renderer image, already present and pinned by digest. The image must contain
+Node.js, Playwright (including routeWebSocket), Chromium and required OS
+libraries, with Playwright resolvable in /opt/atelier and a browser usable
+as UID/GID 10001 with Chromium sandboxing enabled. Do not mount the Docker
+socket into a WordPress service or grant the plugin container-management
+permissions. A reproducible image build and actual compatibility/security
+tests are still required; no verified renderer image is supplied here.
+
+The controller uses no host mounts, no automatic image pulls, no host
+credential forwarding, a read-only container filesystem, a private
+temporary filesystem, no network, a non-root identity, dropped capabilities,
+no-new-privileges, bounded memory/CPU/processes, a 90-second deadline and
+bounded input/output. Chromium runs with sandboxing explicitly enabled.
+A synthetic document origin, CSP and browser interception further restrict
+prototype access; only inline scripts/styles and embedded media are supported.
+This is defense in depth, not a proof of absolute containment. Use an
+isolated machine for untrusted code. If Chromium fails under the host's
+security policy, stop rather than disabling its sandbox or granting extra
+capabilities. No source code executes on the WordPress server.
+
+On success: desktop/tablet/mobile PNGs, source hash, renderer identity, capture
+hashes and basic layout measurements. The visual status is NOT_REVIEWED until
+a connected agent actually sees the images. On failure: a failed-evidence
+record, no claim of successful rendering. Each experiment has a new output
+directory; previous attempts remain unchanged. The artist can refine or
+discard experiments without touching existing sites. Transfer only
+authorized, non-confidential evidence to the Atelier journal.
+
+The offline unit tests use mocked renderer output and test the command and
+evidence contract; they do not prove that Docker or Chromium actually runs.
+No additional model API is used.
+
 ## Capture implemented draft
 
 Requires Playwright with Chromium and routeWebSocket support. Run only on an
@@ -70,5 +113,5 @@ The script checks file hashes and prepares a local review packet. Supply its ima
 
     node --test scripts/atelier/*.test.mjs
 
-Offline tests exercise image-only packet preparation, evidence hashes, no model API transport and overwrite refusal. Capture policy tests exercise URL and method filtering. They do not run Chromium. Run Studio PHP single/multisite,
+Offline tests exercise image-only packet preparation, evidence hashes, no model API transport and overwrite refusal. Capture policy tests exercise URL and method filtering. They do not run Chromium or Docker. Run Studio PHP single/multisite,
 MCP, browser editor tests and PHPCS separately before release.
