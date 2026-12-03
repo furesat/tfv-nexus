@@ -130,7 +130,9 @@ $arch_example = json_decode( file_get_contents( Skills::dir() . 'design-architec
 T::same( array(), Json_Schema::validate( $arch_example, Skills::schema( 'design-architecture-director' ) ), 'Complete 27-source architecture example validates' );
 $arch_missing = json_decode( wp_json_encode( $arch_example ) );
 array_pop( $arch_missing->source_coverage );
-T::ok( (bool) Json_Schema::validate( $arch_missing, Skills::schema( 'design-architecture-director' ) ), 'Source ledger cannot omit one source' );
+$missing_run = Skills::select( 'Build a new bakery website' )['run_id'];
+$missing_result = Skill_Runs::submit( $missing_run, 'design-architecture-director', json_decode( wp_json_encode( $arch_missing ), true ) );
+T::contains( 'source_coverage', implode( ' ', $missing_result['errors'] ), 'Source ledger cannot omit one source outside Atelier freedom' );
 $arch_wrong = json_decode( wp_json_encode( $arch_example ) );
 $arch_wrong->source_coverage[0]->id = 'AGDI-SRC-27';
 $arch_run = Skills::select( 'Build a new bakery website' )['run_id'];
@@ -368,7 +370,7 @@ T::ok( isset( Studio::run( 'get-skill', array( 'skill' => 'customer-editability-
 // Skill_Runs::LIMIT evicts older IDs, so never reuse the initial $site run.
 $handoff_run = Studio::run(
 	'select-skills',
-	array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' )
+	array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form', 'project_phase' => 'initial-design', 'design_priority' => 'editability-first' )
 );
 T::ok( is_array( $handoff_run ) && isset( $handoff_run['run_id'] ), 'Fresh full-site run exists for all handoff fixtures' );
 $run = $handoff_run['run_id'];

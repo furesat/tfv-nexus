@@ -148,9 +148,9 @@ jobs:
           wp plugin activate tfv-dynamic-studio --network --path=/tmp/native-wp
           wp site option update tfv_nexus_native_enabled 1 --path=/tmp/native-wp
           wp language core install de_DE --path=/tmp/native-wp
-          curl -fsSL https://downloads.wordpress.org/plugin/easy-mcp-ai.2.4.1.zip -o /tmp/easy-mcp-ai.zip
-          echo 'd3cab79b7a5bbf6aeffa7c3a8798879baa9b1b8ef3fcf34962179e2d0b78dd92  /tmp/easy-mcp-ai.zip' | sha256sum -c -
-          unzip -q /tmp/easy-mcp-ai.zip -d /tmp/native-wp/wp-content/plugins
+          # Use the repository's previously imported 2.4.1 snapshot. The upstream
+          # ZIP no longer matches the recorded provenance hash; do not repin it.
+          cp -a sources/tfv-dynamic-studio/research/easy-mcp-ai/upstream /tmp/native-wp/wp-content/plugins/easy-mcp-ai
       - name: Test native discovery, OAuth, isolation and permissions
         env:
           WP_ROOT: /tmp/native-wp
