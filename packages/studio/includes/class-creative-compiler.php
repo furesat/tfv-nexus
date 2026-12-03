@@ -134,16 +134,54 @@ final class Creative_Compiler {
 	 * compiler owns escaping and media validation. Special blocks are a
 	 * separate reviewed component route, not arbitrary source execution.
 	 */
+	private static function inline_safe( $value ) {
+		return wp_kses( $value, array( 'a' => array( 'href' => true, 'title' => true ), 'strong' => array(), 'em' => array(), 'br' => array(), 'code' => array() ) ) === $value;
+	}
+
 	private static function content_nodes( $nodes, $depth = 0 ) {
 		if ( ! self::list_array( $nodes ) || $depth > 16 ) {
 			return false;
 		}
+		$fields = array(
+			'group' => array( 'children' ),
+			'section' => array( 'children' ),
+			'heading' => array( 'level', 'text', 'html' ),
+			'paragraph' => array( 'text', 'html' ),
+			'image' => array( 'media_id', 'alt' ),
+			'buttons' => array( 'items' ),
+			'list' => array( 'items' ),
+			'columns' => array( 'children' ),
+			'column' => array( 'width', 'children' ),
+		);
 		foreach ( $nodes as $node ) {
-			if ( ! is_array( $node ) || ! in_array( $node['type'] ?? '', array( 'group', 'section', 'heading', 'paragraph', 'image', 'buttons', 'list', 'columns', 'column' ), true ) ) {
+			if ( ! is_array( $node ) || ! is_string( $node['type'] ?? null ) || ! isset( $fields[ $node['type'] ] ) || array_diff( array_keys( $node ), array_merge( array( 'type' ), $fields[ $node['type'] ] ) ) ) {
+				return false;
+			}
+			if ( isset( $node['text'], $node['html'] ) ) {
 				return false;
 			}
 			if ( isset( $node['children'] ) && ! self::content_nodes( $node['children'], $depth + 1 ) ) {
 				return false;
+			}
+			// Reject ambiguous or unsafe inline text rather than silently deleting it.
+			foreach ( array( 'text', 'html' ) as $key ) {
+				if ( isset( $node[ $key ] ) && ( ! is_string( $node[ $key ] ) || ! self::inline_safe( $node[ $key ] ) ) ) {
+					return false;
+				}
+			}
+			if ( in_array( $node['type'], array( 'buttons', 'list' ), true ) ) {
+				if ( ! self::list_array( $node['items'] ?? null ) || ! $node['items'] ) {
+					return false;
+				}
+				foreach ( $node['items'] as $item ) {
+					if ( 'list' === $node['type'] ) {
+						if ( ! is_string( $item ) || ! self::inline_safe( $item ) ) {
+							return false;
+						}
+					} elseif ( ! is_array( $item ) || ! is_string( $item['text'] ?? null ) || ! self::inline_safe( $item['text'] ) || ! is_string( $item['url'] ?? null ) || '' === esc_url_raw( $item['url'] ) ) {
+						return false;
+					}
+				}
 			}
 		}
 		return true;
