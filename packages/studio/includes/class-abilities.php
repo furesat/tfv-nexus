@@ -161,7 +161,9 @@ final class Abilities {
 				'input'       => array(
 					'task'            => self::str( 'The task as the user wrote it.' ),
 					'project_phase'   => self::str( 'Classify initial site design, complete redesign or routine work. Initial design and redesign require an explicit owner choice.', array( 'enum' => array( 'initial-design', 'redesign', 'routine' ) ) ),
-					'design_priority' => self::str( 'Only the explicit owner choice; do not infer from design ambition.', array( 'enum' => Design_Priority::MODES ) ),
+					'design_priority'      => self::str( 'Explicit owner choice: editability-first, design-first, or auto only when the owner chose 0.', array( 'enum' => array( 'editability-first', 'design-first', 'auto' ) ) ),
+					'recommended_priority' => self::str( 'Recommendation only if the owner delegated the priority decision.', array( 'enum' => Design_Priority::MODES ) ),
+					'priority_reason'      => self::str( 'Explain the recommended mode when auto was chosen.' ),
 					'skills'          => array(
 						'type'        => 'array',
 						'description' => 'Skills the user asked for by name, e.g. ["creative-art-director"].',
@@ -174,6 +176,28 @@ final class Abilities {
 				),
 				'required' => array( 'task' ),
 				'callback' => 'select_skills',
+			),
+			'project-design-choice'         => array(
+				'label'       => 'Research and select the project design',
+				'description' => 'Initial design flow after select-skills: propose four sourced palettes, wait for a numbered choice, propose four structurally different sourced designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Use actual Design Knowledge source paths. Get architecture signature/visual_dna schema with get-skill.',
+				'capability'  => 'edit_posts',
+				'input'       => array(
+					'run_id'                => self::str( 'Project skill run on the target site.' ),
+					'action'                => self::str( 'Stage action.', array( 'enum' => array( 'status', 'propose-palettes', 'choose-palette', 'propose-directions', 'choose-direction' ) ) ),
+					'revision'              => self::int( 'Current project revision from status; required for transitions.' ),
+					'options'               => array(
+						'type'     => 'array',
+						'minItems' => 4,
+						'maxItems' => 4,
+						'items'    => self::obj( 'number (1-4), name, rationale, source_path, source_application. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+					),
+					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
+					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),
+					'choice'                => self::int( 'Actual owner choice 1-4, or 0 for explicitly delegated automatic choice.' ),
+					'confirmation'          => self::str( 'After owner response only: CHOOSE PALETTE n or CHOOSE DIRECTION n.' ),
+				),
+				'required'    => array( 'run_id', 'action' ),
+				'callback'    => 'project_design_choice',
 			),
 			'set-design-priority'           => array(
 				'label'       => 'Save the owner-selected design priority',
@@ -1367,10 +1391,32 @@ final class Abilities {
 		if ( '' === $phase && preg_match( '~\b(?:build|create|design|make|launch)\b.{0,80}\b(?:new\b.{0,40})?(?:website|test site|site from scratch)\b|\b(?:new website|complete redesign|full redesign|neue website|neue webseite|yeni web sitesi|yeni site)\b~iu', (string) ( $input['task'] ?? '' ) ) ) {
 			$phase = 'initial-design';
 		}
+		$method = 'manual';
+		if ( 'auto' === $priority ) {
+			$priority = $input['recommended_priority'] ?? '';
+			if ( ! in_array( $priority, Design_Priority::MODES, true ) || empty( $input['priority_reason'] ) ) {
+				return new \WP_Error( 'tfv_priority_auto', 'Auto requires the owner’s explicit 0 choice, a valid recommended_priority and priority_reason.', array( 'status' => 400 ) );
+			}
+			$method = 'automatic';
+		}
 		if ( in_array( $phase, array( 'initial-design', 'redesign' ), true ) && ! in_array( $priority, Design_Priority::MODES, true ) ) {
 			return Design_Priority::question();
 		}
-		return Skills::select( $input['task'] ?? '', (array) ( $input['skills'] ?? array() ), $input['mode'] ?? 'brief', $priority );
+		$result = Skills::select( $input['task'] ?? '', (array) ( $input['skills'] ?? array() ), $input['mode'] ?? 'brief', $priority, $phase, $method );
+		if ( ! is_wp_error( $result ) && 'automatic' === $method ) {
+			$result['priority_reason'] = sanitize_text_field( $input['priority_reason'] );
+		}
+		return $result;
+	}
+
+	/**
+	 * Progress the source-based project choice on the authorized site.
+	 *
+	 * @param array $input Run and stage arguments.
+	 * @return array|\WP_Error
+	 */
+	private static function project_design_choice( $input ) {
+		return Skill_Runs::project_design( $input );
 	}
 
 	/**

@@ -43,9 +43,11 @@ final class Skill_Runs {
 	 * @param string $task Task.
 	 * @param array  $selected Selected skills.
 	 * @param string $priority Project priority snapshot.
+	 * @param string $phase    Project phase.
+	 * @param string $method   Manual or delegated mode choice.
 	 * @return array Run.
 	 */
-	public static function start( $task, $selected, $priority = 'editability-first' ) {
+	public static function start( $task, $selected, $priority = 'editability-first', $phase = '', $method = 'manual' ) {
 		$runs = self::all();
 		$id   = 'run_' . strtolower( wp_generate_password( 12, false, false ) );
 		$run  = array(
@@ -59,6 +61,9 @@ final class Skill_Runs {
 			'handoffs' => array(),
 			'priority' => in_array( $priority, Design_Priority::MODES, true ) ? $priority : 'editability-first',
 		);
+		if ( in_array( $phase, array( 'initial-design', 'redesign' ), true ) ) {
+			$run['project_design'] = Project_Design::initial( $method );
+		}
 		$runs[ $id ] = $run;
 		self::store( $runs );
 		return $run;
@@ -81,6 +86,38 @@ final class Skill_Runs {
 			return new \WP_Error( 'tfv_skill_run_forbidden', 'This skill run belongs to another user.', array( 'status' => 403 ) );
 		}
 		return $run;
+	}
+
+	/**
+	 * Read or advance the project choice of an authorized run.
+	 *
+	 * @param array $input Run and stage arguments.
+	 * @return array|\WP_Error
+	 */
+	public static function project_design( array $input ) {
+		$run = self::get( $input['run_id'] ?? '' );
+		if ( is_wp_error( $run ) ) {
+			return $run;
+		}
+		if ( ! isset( $run['project_design'] ) ) {
+			return new \WP_Error( 'tfv_project_design_missing', 'This routine or legacy run does not require project choices. Start a new initial-design or redesign run.', array( 'status' => 400 ) );
+		}
+		$state = Project_Design::advance( $run['project_design'], $input );
+		if ( is_wp_error( $state ) ) {
+			return $state;
+		}
+		if ( 'status' !== ( $input['action'] ?? 'status' ) ) {
+			$run['project_design'] = $state;
+			$runs                  = self::all();
+			$runs[ $run['id'] ]    = $run;
+			self::store( $runs );
+		}
+		return array(
+			'run_id'         => $run['id'],
+			'project_design' => $state,
+			'design_ready'   => 'SELECTED' === $state['stage'],
+			'limitation'     => 'Checks source path existence, declared design diversity and selected palette contrast pairs. Not proof of source interpretation, actual visual originality, browser quality or owner consent.',
+		);
 	}
 
 	/**
@@ -120,9 +157,11 @@ final class Skill_Runs {
 		$blocked = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
 		$audit   = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
 		$ready   = '' === $next && ! $blocked;
+		$project = $run['project_design'] ?? null;
 		$policy  = Design_Priority::policy( $run['priority'] ?? 'editability-first' );
 		$gates   = array(
 			'all_handoffs_accepted'   => '' === $next,
+			'project_design_selected' => null === $project || 'SELECTED' === $project['stage'],
 			'audit_editability_100'   => isset( $audit['measured_score'] ) ? 100 === (int) $audit['measured_score'] : null,
 			'customer_role_roundtrip' => isset( $audit['roundtrip'] ) ? $audit['roundtrip'] : 'NOT_RUN',
 			'content_edit_scope'      => $audit['edit_scope'] ?? 'full',
@@ -132,6 +171,7 @@ final class Skill_Runs {
 		$edit_gate = $policy['full_audit_100_needed'] ? true === $gates['audit_editability_100'] : ( 'content' === $gates['content_edit_scope'] && $gates['content_role_evidence'] && 'PASS' === $gates['customer_role_roundtrip'] );
 		return array(
 			'design_priority' => $policy,
+			'project_design'  => $project,
 			'run_id'          => $run['id'],
 			'task'            => $run['task'],
 			'site_id'         => (int) $run['site_id'],
@@ -139,7 +179,7 @@ final class Skill_Runs {
 			'next'            => $next,
 			'blocked'         => $blocked,
 			'gates'           => $gates,
-			'ready'           => $ready && $edit_gate,
+			'ready'           => $ready && $edit_gate && $gates['project_design_selected'],
 			'summary'         => $ready ? ( $edit_gate ? 'Handoffs accepted for the selected priority; inspect evidence and obtain owner release approval.' : 'All handoffs accepted; the selected editability evidence gate is not met.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
 		);
 	}
@@ -160,6 +200,9 @@ final class Skill_Runs {
 		$skill = Skills::resolve( $skill );
 		if ( ! $skill || ! in_array( $skill, $run['skills'], true ) ) {
 			return new \WP_Error( 'tfv_skill_not_in_run', 'This skill is not part of the run. Skills in it: ' . implode( ', ', $run['skills'] ) . '. Start a new run with select-skills to add one.', array( 'status' => 400 ) );
+		}
+		if ( 'design-architecture-director' === $skill && isset( $run['project_design'] ) && 'SELECTED' !== $run['project_design']['stage'] ) {
+			return new \WP_Error( 'tfv_project_design_pending', 'Complete the palette and direction owner choices before the architecture handoff. This does not consume an attempt.', array( 'status' => 409 ) );
 		}
 		$h = isset( $run['handoffs'][ $skill ] ) ? $run['handoffs'][ $skill ] : array(
 			'state'    => 'missing',
@@ -368,8 +411,24 @@ final class Skill_Runs {
 			}
 			$directions = isset( $data['directions'] ) ? $data['directions'] : array();
 			$ids        = wp_list_pluck( $directions, 'id' );
+			if ( isset( $run['project_design']['selected_direction'] ) ) {
+				$project = $run['project_design'];
+				$chosen  = 'direction-' . $project['selected_direction']['number'];
+				if ( Project_Design::COUNT !== count( $directions ) || $chosen !== $data['selected_direction'] ) {
+					$errors[] = '$.selected_direction: use all four owner-reviewed directions and the actual chosen direction ID.';
+				}
+				foreach ( $project['directions']['options'] as $option ) {
+					$id = 'direction-' . $option['number'];
+					foreach ( $directions as $direction ) {
+						if ( $id === $direction['id'] && $option['signature'] == $direction['signature'] && $option['visual_dna'] == $direction['visual_dna'] ) { // phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison -- JSON object key order is irrelevant; values were schema validated.
+							continue 2;
+						}
+					}
+					$errors[] = '$.directions: preserve the reviewed signature and visual DNA of ' . $id . '.';
+				}
+			}
 			if ( count( $ids ) !== count( array_unique( $ids ) ) || ! in_array( $data['selected_direction'], $ids, true ) ) {
-				$errors[] = '$.selected_direction: must name exactly one of three distinct direction ids.';
+				$errors[] = '$.selected_direction: must name exactly one of the distinct direction ids.';
 			}
 			$axis_names = array( 'information_architecture', 'spatial_grammar', 'typography_voice', 'color_strategy', 'media_grammar', 'density_rhythm', 'interaction_model' );
 			// Layout-first validation prevents unique prose from disguising a cloned

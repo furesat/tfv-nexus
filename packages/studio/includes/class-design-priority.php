@@ -56,9 +56,9 @@ final class Design_Priority {
 	public static function question() {
 		return array(
 			'status'       => 'OWNER_CHOICE_REQUIRED',
-			'question'     => 'Which is your priority: full design editability or maximum design freedom? In both modes you can freely edit all texts, images, links and business content in WordPress. Ask in the owner’s language and wait for an explicit choice.',
-			'choices'      => self::MODES,
-			'next'         => 'Call select-skills again with the same task, project_phase and the explicit design_priority. Save the choice on the actual target site with set-design-priority only when authorized. Do not start design or creation before the answer.',
+			'question'     => 'Choose 1 = full design editability, 2 = maximum design freedom, or 0 = automatic (agent recommends and explains a mode for the project). In both modes all content is editable. Ask in the owner’s language and wait for an explicit choice.',
+			'choices'      => array( '1' => 'editability-first', '2' => 'design-first', '0' => 'auto' ),
+			'next'         => 'Call select-skills again with the same task, project_phase and explicit design_priority (auto only if the owner chose 0; include recommended_priority and priority_reason). Save the choice on the actual target site with set-design-priority only when authorized. Do not start design or creation before the answer.',
 			'site_id'      => get_current_blog_id(),
 			'design_ready' => false,
 		);
