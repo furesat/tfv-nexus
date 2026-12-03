@@ -53,6 +53,10 @@ Record these before choosing a visual direction:
 
 If the target site, role, brand color or business claims are unknown, choose a reversible creative **proposal** with an explicit assumption and `UNVERIFIED` labels. Do not invent trust badges, awards, ratings, testimonials, prices, real customer names or operating hours.
 
+## Atelier free exploration (optional)
+
+When enabled, call `tfv-studio/atelier` with `action: protocol` before exploration. Genesis is a free creative pass, not another design checklist. Research is optional during this pass; later owner selection gates still require their existing evidence. Record the first intuition before evaluating it. Compare candidate and actual prior fingerprints using `action: compare`; identical structural labels flag review, not failure. Never invent fingerprints, screenshots or a separate model session. Mirror should evaluate actual visual artifacts without reading intent if independent context is available. The Director may keep, refine or reimagine with a concrete reason and within a bounded budget. Do not equate unusual layouts with quality. Use existing owner-approved design priority and the existing content editability, safety and release gates. This ability is advisory; it does not generate an image, execute code, store memory, or grant permissions.
+
 ## Creative workflow for AI agents
 
 ### 1. Define one memorable visual thesis
