@@ -52,6 +52,11 @@ final class Atelier_Components {
 		return is_string( $value ) && strlen( $value ) <= $max && ( $empty || '' !== trim( $value ) ) && wp_strip_all_tags( $value ) === $value && ! preg_match( Skill_Runs::INJECTION, $value ) && ! preg_match( '/[\x00-\x08\x0B\x0C\x0E-\x1F]/', $value );
 	}
 
+	private static function same_value( $expected, $actual ) {
+		// WordPress number schemas may normalize an integral number to float.
+		return $expected === $actual || ( is_int( $expected ) && is_float( $actual ) && (float) $expected === $actual );
+	}
+
 	private static function local_image( $id ) {
 		return is_int( $id ) && $id > 0 && wp_attachment_is_image( $id ) && current_user_can( 'read_post', $id ) && (bool) wp_get_attachment_image_url( $id, 'large' );
 	}
@@ -202,14 +207,14 @@ final class Atelier_Components {
 		}
 		// Reject any attribute normalization that drops caller content.
 		foreach ( $content as $key => $value ) {
-			if ( 'images' !== $key && ( ! array_key_exists( $key, $prepared ) || $prepared[ $key ] !== $value ) ) {
+			if ( 'images' !== $key && ( ! array_key_exists( $key, $prepared ) || ! self::same_value( $value, $prepared[ $key ] ) ) ) {
 				return self::error( 'Content changed during native attribute preparation: ' . $key );
 			}
 		}
 		if ( 'gallery.v1' === $id ) {
 			foreach ( $content['images'] as $index => $image ) {
 				foreach ( $image as $key => $value ) {
-					if ( ( $prepared['images'][ $index ][ $key ] ?? null ) !== $value ) {
+					if ( ! self::same_value( $value, $prepared['images'][ $index ][ $key ] ?? null ) ) {
 						return self::error( 'Gallery content changed during preparation.' );
 					}
 				}
