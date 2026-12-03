@@ -22,6 +22,19 @@ try {
 	}
 	$older = Design_Knowledge::run( array( 'mode' => 'records', 'collection' => 'rules', 'query' => 'older-adults' ) );
 	T::ok( ! is_wp_error( $older ) && $older['total_matches'] > 0, 'audience-specific rules discoverable' );
+	$palettes = Design_Knowledge::run( array( 'mode' => 'recommend-palettes', 'query' => 'heritage hotel', 'theme' => 'light', 'brand_color' => '#123456', 'limit' => 3 ) );
+	T::ok( ! is_wp_error( $palettes ) && ! empty( $palettes['candidates'] ), 'contextual palette recommendations' );
+	if ( ! is_wp_error( $palettes ) && ! empty( $palettes['candidates'] ) ) {
+		$candidate = $palettes['candidates'][0];
+		T::same( '#123456', $candidate['tfv_token_proposal']['primary'], 'fixed brand color preserved' );
+		T::same( 'light', $candidate['mode'], 'requested theme preserved' );
+		T::ok( $candidate['contrast_checks']['text_on_primary']['aa_normal'], 'brand primary text contrast tested' );
+	}
+	$fonts = Design_Knowledge::run( array( 'mode' => 'records', 'collection' => 'fonts', 'query' => 'Cormorant Garamond' ) );
+	T::ok( ! is_wp_error( $fonts ) && ! empty( $fonts['records'] ), 'font lookup works' );
+	if ( ! is_wp_error( $fonts ) && ! empty( $fonts['records'] ) ) {
+		T::same( 'cormorant-garamond', $fonts['records'][0]['tfv_font_tokens']['family'], 'native font token mapped' );
+	}
 	$contrast = Design_Knowledge::run( array( 'mode' => 'contrast', 'foreground' => '#000000', 'background' => '#FFFFFF' ) );
 	T::ok( ! is_wp_error( $contrast ) && 21.0 === $contrast['contrast']['ratio'], 'black white contrast' );
 	T::error( Design_Knowledge::run( array( 'mode' => 'read', 'path' => '../../wp-config.php' ) ), 'path traversal rejected' );

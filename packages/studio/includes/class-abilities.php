@@ -1443,6 +1443,11 @@ final class Abilities {
 				'tokens'        => Design_System::tokens(),
 				'presets'       => array_keys( Design_System::presets() ),
 			),
+			'design_knowledge' => array(
+				'available' => Modules::active( 'design-knowledge' ),
+				'ability'   => Modules::active( 'design-knowledge' ) ? 'tfv-studio/get-design-knowledge' : null,
+				'usage'     => 'Optional research and design candidates; no extra skill or mandatory design workflow.',
+			),
 			'collections'    => $collections,
 			'blocks'         => array_keys( Blocks::schema() ),
 			'patterns'       => $patterns,

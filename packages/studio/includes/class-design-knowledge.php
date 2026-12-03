@@ -189,6 +189,102 @@ final class Design_Knowledge {
 		);
 	}
 
+	/** Link discovery candidates to the existing native font registry without
+	 * implying that an unregistered family is installed or licensed.
+	 */
+	private static function font_candidate( array $row, $collection ) {
+		$roles = 'fonts' === $collection ? array( 'family' ) : array( 'heading_font', 'body_font' );
+		$registered = Design_System::fonts();
+		foreach ( $roles as $role ) {
+			$row['tfv_font_tokens'][ $role ] = null;
+			foreach ( $registered as $slug => $font ) {
+				if ( isset( $row[ $role ], $font['name'] ) && 0 === strcasecmp( $row[ $role ], $font['name'] ) ) {
+					$row['tfv_font_tokens'][ $role ] = $slug;
+					break;
+				}
+			}
+		}
+		$row['delivery_note'] = 'Null means no native TFV font token; verify installation, license and glyphs separately. No font files downloaded.';
+		return $row;
+	}
+
+	/** Return compatible token proposals, not a site mutation. */
+	private static function palette_proposal( array $row, $brand ) {
+		$c = $row['colors'];
+		$tokens = array(
+			'primary'     => $c['primary'],
+			'on_primary'  => $c['on_primary'],
+			'accent'      => $c['accent'],
+			'surface'     => $c['background'],
+			'surface_alt' => $c['surface_alt'],
+			'ink'         => $c['text'],
+			'muted'       => $c['muted_text'],
+			'line'        => $c['border'],
+		);
+		if ( '' !== $brand ) {
+			$tokens['primary'] = $brand;
+			$dark = self::contrast( '#000000', $brand );
+			$light = self::contrast( '#FFFFFF', $brand );
+			$tokens['on_primary'] = $dark['ratio'] >= $light['ratio'] ? '#000000' : '#FFFFFF';
+		}
+		$row['tfv_token_proposal'] = $tokens;
+		$row['contrast_checks'] = array(
+			'ink_on_surface' => self::contrast( $tokens['ink'], $tokens['surface'] ),
+			'ink_on_surface_alt' => self::contrast( $tokens['ink'], $tokens['surface_alt'] ),
+			'muted_on_surface' => self::contrast( $tokens['muted'], $tokens['surface'] ),
+			'text_on_primary' => self::contrast( $tokens['on_primary'], $tokens['primary'] ),
+			'primary_on_surface' => self::contrast( $tokens['primary'], $tokens['surface'] ),
+		);
+		$row['brand_identity'] = '' !== $brand ? $brand : null;
+		return $row;
+	}
+
+	/** Native lexical candidate ranking. It is not the Python engine or a
+	 * validated prediction of brand fit, emotion, or conversion.
+	 */
+	private static function recommend_palettes( array $terms, $theme, $brand, $limit ) {
+		$groups = array();
+		foreach ( self::rows( 'palettes' ) as $row ) {
+			if ( '' !== $theme && $row['mode'] !== $theme ) {
+				continue;
+			}
+			$score = 0;
+			$subject = self::fold( $row['subjects'] . ' ' . $row['material'] . ' ' . $row['anchor'] );
+			$mood = self::fold( $row['feelings'] . ' ' . $row['harmony'] . ' ' . $row['tone'] );
+			foreach ( $terms as $term ) {
+				$score += false !== strpos( $subject, $term ) ? 4 : 0;
+				$score += false !== strpos( $mood, $term ) ? 2 : 0;
+			}
+			if ( $terms && 0 === $score ) {
+				continue;
+			}
+			// Retain the best candidate per anchor/harmony, not thousands of arrays.
+			$key = $row['anchor'] . '/' . $row['harmony'];
+			$tiebreak = hexdec( substr( hash( 'sha256', $row['id'] . implode( ' ', $terms ) ), 0, 6 ) ) / 16777215;
+			$rank = $score + $tiebreak / 1000;
+			if ( ! isset( $groups[ $key ] ) || $groups[ $key ]['rank'] < $rank ) {
+				$groups[ $key ] = array( 'rank' => $rank, 'row' => $row );
+			}
+		}
+		uasort( $groups, static function ( $a, $b ) { return $b['rank'] <=> $a['rank']; } );
+		$out = array();
+		$anchors = array();
+		$harmonies = array();
+		foreach ( $groups as $entry ) {
+			$row = $entry['row'];
+			if ( isset( $anchors[ $row['anchor'] ] ) || isset( $harmonies[ $row['harmony'] ] ) ) {
+				continue;
+			}
+			$out[] = self::palette_proposal( $row, $brand );
+			$anchors[ $row['anchor'] ] = true;
+			$harmonies[ $row['harmony'] ] = true;
+			if ( count( $out ) >= min( 8, $limit ) ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
 	public static function run( array $input ) {
 		if ( ! self::available() || ! Modules::active( 'design-knowledge' ) ) {
 			return self::error( 'Design knowledge is unavailable or switched off.' );
@@ -261,12 +357,24 @@ final class Design_Knowledge {
 							continue;
 						}
 						if ( $total >= $offset && count( $out['records'] ) < $limit ) {
-							$out['records'][] = $row;
+							$out['records'][] = in_array( $collection, array( 'fonts', 'font-pairs' ), true ) ? self::font_candidate( $row, $collection ) : $row;
 						}
 						++$total;
 					}
 					$out['total_matches'] = $total;
 					$out['next_offset'] = $offset + $limit < $total ? $offset + $limit : null;
+					break;
+				case 'recommend-palettes':
+					$brand = (string) ( $input['brand_color'] ?? '' );
+					$theme = (string) ( $input['theme'] ?? '' );
+					if ( ( '' !== $brand && ! preg_match( '/^#[0-9a-f]{6}$/iD', $brand ) ) || ! in_array( $theme, array( '', 'light', 'dark' ), true ) ) {
+						return self::error( 'Use a valid #RRGGBB brand color and light/dark theme.' );
+					}
+					if ( ! $terms ) {
+						return self::error( 'Provide relevant search terms (e.g. hotel heritage warm).' );
+					}
+					$out['candidates'] = self::recommend_palettes( $terms, $theme, $brand, $limit );
+					$out['method'] = 'Lexical ranking of source candidates with diverse anchors and harmonies. Query in English for the indexed palette tags. No visual or conversion validation. Token proposals are not applied; inspect contrast failures and preserve existing brand constraints before using update-design-tokens.';
 					break;
 				case 'contrast':
 					$result = self::contrast( (string) ( $input['foreground'] ?? '' ), (string) ( $input['background'] ?? '' ) );
