@@ -216,7 +216,7 @@ final class Creative_Compiler {
 			$state['used'][ $content_id ] = true;
 			$region = $state['content'][ $content_id ];
 			$inner = $region['markup'];
-			$state['map'][] = array( 'content_id' => $content_id, 'wrapper_class' => $class, 'editor' => 'NATIVE_GUTENBERG', 'verification' => 'CUSTOMER_ROLE_NOT_RUN' );
+			$state['map'][] = array( 'content_id' => $content_id, 'wrapper_class' => $class, 'editor' => 'NATIVE_GUTENBERG', 'component' => $region['component'] ?? null, 'content_fields' => $region['content_fields'] ?? array(), 'required_checks' => $region['required_checks'] ?? array(), 'verification' => 'CUSTOMER_ROLE_NOT_RUN' );
 		} elseif ( 'group' === $kind ) {
 			if ( array_key_exists( 'content_id', $node ) || ! self::list_array( $node['children'] ?? null ) || ! $node['children'] ) {
 				return self::error( 'A layout group needs ordered child nodes.' );
@@ -261,15 +261,28 @@ final class Creative_Compiler {
 			$blockers[] = array( 'code' => 'REVIEWED_COMPONENT_NEEDED', 'feature' => $feature );
 		}
 		foreach ( $document['content'] as $region ) {
-			if ( ! is_array( $region ) || array_diff( array_keys( $region ), array( 'id', 'document' ) ) || ! self::slug( $region['id'] ?? null ) || isset( $state['content'][ $region['id'] ] ) || ! is_array( $region['document'] ?? null ) || ! self::content_nodes( $region['document']['nodes'] ?? null ) ) {
-				return self::error( 'Each content region must contain a distinct ID and supported native content IR.' );
+			if ( ! is_array( $region ) || array_diff( array_keys( $region ), array( 'id', 'document', 'component' ) ) || ! self::slug( $region['id'] ?? null ) || isset( $state['content'][ $region['id'] ] ) || array_key_exists( 'document', $region ) === array_key_exists( 'component', $region ) ) {
+				return self::error( 'Each region needs a distinct ID and exactly one native document or reviewed component.' );
 			}
-			$result = Design_Compiler::compile( $region['document'] );
-			if ( is_wp_error( $result ) ) {
-				return $result;
-			}
-			if ( empty( $result['ready_for_draft'] ) ) {
-				$blockers[] = array( 'code' => 'NATIVE_CONTENT_BLOCKED', 'content_id' => $region['id'], 'details' => $result['report']['blockers'] );
+			if ( array_key_exists( 'component', $region ) ) {
+				$result = Atelier_Components::compile( $region['component'] );
+				if ( is_wp_error( $result ) ) {
+					return $result;
+				}
+				if ( empty( $result['ready_for_draft'] ) ) {
+					$blockers[] = array( 'code' => 'INTERACTIVE_COMPONENT_BLOCKED', 'content_id' => $region['id'], 'details' => $result['blockers'] );
+				}
+			} else {
+				if ( ! is_array( $region['document'] ) || ! self::content_nodes( $region['document']['nodes'] ?? null ) ) {
+					return self::error( 'Invalid native content region.' );
+				}
+				$result = Design_Compiler::compile( $region['document'] );
+				if ( is_wp_error( $result ) ) {
+					return $result;
+				}
+				if ( empty( $result['ready_for_draft'] ) ) {
+					$blockers[] = array( 'code' => 'NATIVE_CONTENT_BLOCKED', 'content_id' => $region['id'], 'details' => $result['report']['blockers'] );
+				}
 			}
 			$state['content'][ $region['id'] ] = $result;
 		}
