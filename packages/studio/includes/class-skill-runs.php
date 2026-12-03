@@ -510,7 +510,11 @@ final class Skill_Runs {
 						$matching = $existing['id'];
 					}
 					if ( $score >= 75 || $identical_structure ) {
-						$errors[] = '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+						if ( $freedom ) {
+							$warnings[] = 'Atelier originality review (declared similarity, not visual proof): ' . '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+						} else {
+							$errors[] = '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+						}
 					}
 				}
 				// Independent type-role, palette-relationship and editorial-rhythm review.
@@ -539,7 +543,11 @@ final class Skill_Runs {
 							$dna_nearest = $existing['id'];
 						}
 						if ( $style_similarity >= 75 ) {
-							$errors[] = '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
+							if ( $freedom ) {
+								$warnings[] = 'Atelier originality review (declared similarity, not visual proof): ' . '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
+							} else {
+								$errors[] = '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
+							}
 						}
 					}
 					$facts['portfolio_visual_dna_max']     = $dna_maximum;
