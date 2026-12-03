@@ -39,6 +39,12 @@ final class Atelier {
 				'limits' => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
 				'provenance' => 'No model is executed by this tool. Use single-model-role-procedure unless separate client sessions actually ran; the plugin cannot start those sessions. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
 				'visual_status' => 'NOT_RUN',
+				'creative_sandbox' => array(
+					'runner' => 'scripts/atelier/sandbox.mjs in the Nexus repository',
+					'status' => 'EXTERNAL_OPERATOR_RUNTIME_REQUIRED',
+					'usage' => 'Explore standalone HTML/CSS/JS with embedded assets in an audited, isolated local container. Import actual visual evidence through authorized journal tools only. No fixed layouts or source quotas.',
+					'limitations' => 'Requires a verified pinned renderer image and trusted Docker host. WordPress does not execute the experiment or manage containers. Never claim rendered evidence without a successful real run.',
+				),
 				'implementation' => 'Use existing capability discovery, preview-design and compile-design for supported native structures. Custom presentation needs separately reviewed components; never execute arbitrary code.',
 				'publish_authority' => 'NOT_GRANTED',
 			);
