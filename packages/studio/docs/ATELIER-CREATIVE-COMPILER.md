@@ -103,10 +103,40 @@ evidence of that round trip.
    Correct defects and repeat. Do not equate no declared blockers with
    actual fidelity. All existing publication and deployment gates remain.
 
+## Interactive component adapters
+
+Call `tfv-studio/atelier-components` to discover the reviewed adapters and
+actual registered schemas on the target. A creative content region may
+contain exactly one `document` or `component`. A component has an ID, a
+separate content object and a presentation object.
+
+- `gallery.v1`: local image IDs, alt text and captions; grid/masonry/slider/
+  carousel and lightbox. Autoplay stays off in this adapter.
+- `depth-scene.v1`: headline, local poster and alt text; optional 2.5D tilt.
+- `inquiry.v1`: customer-editable form labels, selection options, consent
+  and success text; delivery configuration remains outside the component.
+
+A new component must be implemented and reviewed in source, with explicit
+field validation, editor controls and functional tests. Registration alone
+does not prove accessibility or customer editing. No arbitrary scripts,
+remote image URLs or caller-defined form recipients enter this adapter.
+
+## Self-correction
+
+After the draft is implemented through authorized tools, record build-review
+with its real page ID, distinct screenshot attachment and observations.
+Record repair-plan with reason and 1-12 specific corrections; apply the
+authorized fixes separately in staging. Revisit the same draft with a fresh
+capture, up to four recorded repair rounds. Record finish-review only after
+a new review of the current draft. The journal checks saved page content and
+capture hashes, not all stylesheet or browser state. Review completion is an
+actor-reported conclusion, not publication approval. Actual responsive,
+functional, accessibility and customer-role evidence is still mandatory.
+
 ## Remaining work
 
 - Browser-to-layout adapter and pixel/interaction coverage tests.
-- Reviewed custom component and motion route, not arbitrary JS injection.
+- Additional reviewed component adapters and bespoke motion implementations (including advanced WebGL), not arbitrary JS injection.
 - Full content manifest across pages, navigation, forms and collections.
 - Actual single-site and Multisite integration, editor/browser, PHPCS and
   staging tests. No production installation has been performed by this work.
