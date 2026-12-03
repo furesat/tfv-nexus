@@ -42,12 +42,13 @@ final class Skill_Runs {
 	 *
 	 * @param string $task Task.
 	 * @param array  $selected Selected skills.
+	 * @param string $priority Project priority snapshot.
 	 * @return array Run.
 	 */
-	public static function start( $task, $selected ) {
-		$runs        = self::all();
-		$id          = 'run_' . strtolower( wp_generate_password( 12, false, false ) );
-		$run         = array(
+	public static function start( $task, $selected, $priority = 'editability-first' ) {
+		$runs = self::all();
+		$id   = 'run_' . strtolower( wp_generate_password( 12, false, false ) );
+		$run  = array(
 			'id'       => $id,
 			'site_id'  => get_current_blog_id(),
 			'user'     => get_current_user_id(),
@@ -56,6 +57,7 @@ final class Skill_Runs {
 			'skills'   => wp_list_pluck( $selected, 'id' ),
 			'why'      => wp_list_pluck( $selected, 'why', 'id' ),
 			'handoffs' => array(),
+			'priority' => in_array( $priority, Design_Priority::MODES, true ) ? $priority : 'editability-first',
 		);
 		$runs[ $id ] = $run;
 		self::store( $runs );
@@ -118,22 +120,27 @@ final class Skill_Runs {
 		$blocked = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
 		$audit   = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
 		$ready   = '' === $next && ! $blocked;
+		$policy  = Design_Priority::policy( $run['priority'] ?? 'editability-first' );
 		$gates   = array(
 			'all_handoffs_accepted'   => '' === $next,
 			'audit_editability_100'   => isset( $audit['measured_score'] ) ? 100 === (int) $audit['measured_score'] : null,
 			'customer_role_roundtrip' => isset( $audit['roundtrip'] ) ? $audit['roundtrip'] : 'NOT_RUN',
+			'content_edit_scope'      => $audit['edit_scope'] ?? 'full',
+			'content_role_evidence'   => ! empty( $audit['content_role_evidence'] ),
 			'design_review'           => 'NOT_MEASURED: the 90/100 design standard is scored by a person on screenshots (skills/QUALITY_STANDARD.md).',
 		);
+		$edit_gate = $policy['full_audit_100_needed'] ? true === $gates['audit_editability_100'] : ( 'content' === $gates['content_edit_scope'] && $gates['content_role_evidence'] && 'PASS' === $gates['customer_role_roundtrip'] );
 		return array(
-			'run_id'  => $run['id'],
-			'task'    => $run['task'],
-			'site_id' => (int) $run['site_id'],
-			'skills'  => $skills,
-			'next'    => $next,
-			'blocked' => $blocked,
-			'gates'   => $gates,
-			'ready'   => $ready && true === $gates['audit_editability_100'],
-			'summary' => $ready ? ( true === $gates['audit_editability_100'] ? 'All handoffs accepted and audit-editability is 100. Customer-role edit test: ' . $gates['customer_role_roundtrip'] . '.' : 'All handoffs accepted; audit-editability is not 100 yet.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
+			'design_priority' => $policy,
+			'run_id'          => $run['id'],
+			'task'            => $run['task'],
+			'site_id'         => (int) $run['site_id'],
+			'skills'          => $skills,
+			'next'            => $next,
+			'blocked'         => $blocked,
+			'gates'           => $gates,
+			'ready'           => $ready && $edit_gate,
+			'summary'         => $ready ? ( $edit_gate ? 'Handoffs accepted for the selected priority; inspect evidence and obtain owner release approval.' : 'All handoffs accepted; the selected editability evidence gate is not met.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
 		);
 	}
 
@@ -697,6 +704,13 @@ final class Skill_Runs {
 			}
 			$tests              = isset( $data['edit_tests'] ) ? $data['edit_tests'] : array();
 			$facts['roundtrip'] = $tests && ! wp_list_filter( $tests, array( 'save_reopen' => 'PASS' ), 'NOT' ) ? 'PASS' : ( wp_list_filter( $tests, array( 'save_reopen' => 'FAIL' ) ) ? 'FAIL' : 'NOT_RUN' );
+			$facts['edit_scope'] = $data['edit_scope'] ?? 'full';
+			// A content-only handoff is not a full visual editability claim. Evidence
+			// references are submitted by the agent, not independently authenticated.
+			$facts['content_role_evidence'] = 'design-first' === ( $run['priority'] ?? '' ) && 'content' === $facts['edit_scope'] && 'STAGING_VERIFIED' === $data['verdict'] && ! empty( $data['customer_role']['actual_role_verified'] ) && isset( $facts['measured_score'] ) && 'PASS' === $facts['roundtrip'];
+			if ( 'content' === $facts['edit_scope'] && 'design-first' !== ( $run['priority'] ?? '' ) ) {
+				$errors[] = '$.edit_scope: full editability is required for this run.';
+			}
 		}
 
 		// Order: say so when an upstream skill of this run has no accepted handoff yet.
@@ -751,8 +765,8 @@ final class Skill_Runs {
 			}
 			return $sum;
 		};
-		$x   = $lum( $a );
-		$y   = $lum( $b );
+		$x = $lum( $a );
+		$y = $lum( $b );
 		if ( null === $x || null === $y ) {
 			return null;
 		}

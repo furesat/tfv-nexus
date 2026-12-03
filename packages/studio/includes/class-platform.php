@@ -71,17 +71,18 @@ final class Platform {
 			);
 		}
 		$status = array(
-			'studio'    => TFV_STUDIO_VERSION,
-			'wordpress' => get_bloginfo( 'version' ),
-			'multisite' => is_multisite(),
-			'site_id'   => get_current_blog_id(),
-			'modules'   => $modules,
-			'mcp'       => Bridge::status(),
-			'skills'    => Modules::active( 'skills-bridge' ) ? Skills_Bridge::names() : array(),
-			'rules'     => array(
+			'studio'          => TFV_STUDIO_VERSION,
+			'wordpress'       => get_bloginfo( 'version' ),
+			'multisite'       => is_multisite(),
+			'site_id'         => get_current_blog_id(),
+			'modules'         => $modules,
+			'mcp'             => Bridge::status(),
+			'skills'          => Modules::active( 'skills-bridge' ) ? Skills_Bridge::names() : array(),
+			'design_priority' => Design_Priority::policy(),
+			'rules'           => array(
 				'Start every design or site task with tfv-studio/select-skills and follow the skills it returns.',
-				'Build with core and TFV blocks, design tokens and the palette. No Custom HTML, no classic content, no !important, no hand-written CSS.',
-				'Before you report a task as done: tfv-studio/audit-editability must be 100 on every changed page, and check the page on desktop and mobile.',
+				'Both priorities require all customer content editable. In design-first, use approved scoped presentation styles or reviewed components when necessary; no opaque customer content, arbitrary scripts or permission bypass.',
+				'Before initial design ask the owner for a priority. Audit honestly in both modes; full score 100 is required only in editability-first. Both modes need actual customer-role content editing and desktop/mobile verification.',
 			),
 		);
 		if ( ! $status['mcp']['easy_mcp_ai'] ) {
@@ -210,11 +211,11 @@ final class Platform {
 						'items'       => array( 'type' => 'integer' ),
 						'description' => 'Block path: "2.1" or [2,1].',
 					),
-					'attributes'         => array( 'type' => 'object' ),
-					'innerHTML'          => array( 'type' => 'string' ),
-					'block'              => array( 'type' => 'object' ),
-					'wrapper'            => array( 'type' => 'object' ),
-					'position'           => array(
+					'attributes' => array( 'type' => 'object' ),
+					'innerHTML'  => array( 'type' => 'string' ),
+					'block'      => array( 'type' => 'object' ),
+					'wrapper'    => array( 'type' => 'object' ),
+					'position'   => array(
 						'type'        => array( 'string', 'integer' ),
 						'description' => 'insert-child: "start", "end" (default) or an index.',
 					),

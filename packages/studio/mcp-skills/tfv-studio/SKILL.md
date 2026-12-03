@@ -6,10 +6,13 @@ license: GPL-2.0-or-later
 
 # TFV Dynamic Studio: how to work on this site
 
-This site is built by AI agents and then handed to a customer who edits it in the normal WordPress editor. Two rules hold at the same time and neither excuses the other:
+Before the first design of a new project or a complete redesign, ask the owner in their language: **Editability First or Design First?** Both require all customer content (text, images, videos, links, menus, forms, contact details, tours, prices, dates and business data) freely editable in the normal WordPress UI. Never infer the choice from the request for a beautiful design. Routine content changes do not require asking again.
 
-1. **The design is excellent** on desktop, tablet and mobile.
-2. **The customer can change everything by hand.** The measure is the editability score (0-100, target 100).
+- **Editability First:** full native presentation editability and target audit-editability 100.
+- **Design First:** creative presentation freedom using all Nexus resources; design layout, colors, typography, decorative effects and interactions need not be customer-editable. Use native content blocks/fields and separately scoped, approved custom styles or reviewed components. No raw customer content in code. The full audit is reported honestly, not a 100-point delivery requirement. Verify every applicable content field with actual customer-role edit/save/reopen evidence.
+
+Select with project_phase and design_priority. If OWNER_CHOICE_REQUIRED, stop and ask. Once answered, save on the actual target site using set-design-priority with exact confirmation. Existing sites without a choice remain strict; nothing is changed automatically. This project policy controls the scope of editability in all skill instructions, not security, permissions, source truth, visual QA, accessibility, or publishing approval. No arbitrary scripts or unapproved file modifications.
+
 
 ## Order of work
 
@@ -22,10 +25,10 @@ This site is built by AI agents and then handed to a customer who edits it in th
    - Header, footer and templates that still come from the theme: `wp_ability_tfv_studio_customize_template` gives them a post ID (the same copy the Site Editor saves; nothing changes on the site), then edit them like a page.
    - Core, theme and plugin patterns (names from `wp_list_patterns`) and synced patterns: `wp_ability_tfv_studio_insert_pattern`. For TFV patterns use the Studio tools.
    - General tools (`wp_update_post`, `wp_update_post_blocks`, `wp_update_template` …) only when no TFV tool does the job. Check the markup with `wp_ability_tfv_studio_lint_content` before you send it.
-5. `wp_ability_tfv_studio_audit_editability` on every page you changed. Fix the findings and run it again until the score is 100.
+5. `wp_ability_tfv_studio_audit_editability` on every page you changed. Report actual score in both modes; require 100 in editability-first and actual content editing in design-first.
 6. `wp_ability_tfv_studio_name_sections` on every page you built: each section gets a name in the editor's List View from its own heading, so the customer finds it. Name the sections it lists as skipped yourself (`update-attrs` with `metadata: {name}`).
    If the customer wants protection against breaking the layout by accident, run `wp_ability_tfv_studio_set_customer_mode` with `mode: "content"` on the finished pages; tell them they lift it with "Edit pattern".
-7. `wp_ability_tfv_studio_get_guard_report` – no page you wrote to may be left below 100 without a reason.
+7. `wp_ability_tfv_studio_get_guard_report` – report any visual-only findings honestly; content findings remain blockers.
 8. Look at the result on desktop and mobile, then report: what changed, the final score, anything left open and why.
 
 ## What gets a write paused

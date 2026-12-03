@@ -391,6 +391,14 @@
     "next_action": {
       "type": "string",
       "minLength": 1
+    },
+    "edit_scope": {
+      "type": "string",
+      "enum": [
+        "full",
+        "content"
+      ],
+      "description": "Content scope is allowed only for a design-first run. It covers every customer-owned field and requires actual role edit/save/reopen evidence. Full static audit score must remain truthful."
     }
   },
   "allOf": [

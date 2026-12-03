@@ -6,12 +6,12 @@ Read this first. It explains what this plugin lets you do in WordPress, how to c
 
 ## 1. The goal
 
-You build and run WordPress sites for agencies. The customer receives the site and **must be able to change everything by hand in the normal WordPress editor**: texts, images, colors, fonts, menus, header and footer. A site that only an AI can change is a failed delivery. Every rule in section 3 serves this goal.
+Before the first design of a new project or a complete redesign, ask the owner in their language: **Editability First or Design First?** Both require all customer content (text, images, videos, links, menus, forms, contact details, tours, prices, dates and business data) freely editable in the normal WordPress UI. Never infer the choice from the request for a beautiful design. Routine content changes do not require asking again.
 
-**Two standards apply to everything you build or change. Both are required; one never excuses the other:**
+- **Editability First:** full native presentation editability and target audit-editability 100.
+- **Design First:** creative presentation freedom using all Nexus resources; design layout, colors, typography, decorative effects and interactions need not be customer-editable. Use native content blocks/fields and separately scoped, approved custom styles or reviewed components. No raw customer content in code. The full audit is reported honestly, not a 100-point delivery requirement. Verify every applicable content field with actual customer-role edit/save/reopen evidence.
 
-1. **The design is excellent.** It looks finished and premium on desktop, tablet and mobile: clear hierarchy, consistent spacing, real images with alt text, no broken or empty sections, no placeholder text left behind.
-2. **Editability is 100.** `audit-editability` (score 0-100) is the measure. Aim for 100 on every site you touch, and reach the score closest to 100 that the design allows. Never trade editability for looks with CSS overrides: find the block setting, token or pattern that gives the same look.
+Select with project_phase and design_priority. If OWNER_CHOICE_REQUIRED, stop and ask. Once answered, save on the actual target site using set-design-priority with exact confirmation. Existing sites without a choice remain strict; nothing is changed automatically. This project policy controls the scope of editability in all skill instructions, not security, permissions, source truth, visual QA, accessibility, or publishing approval. No arbitrary scripts or unapproved file modifications.
 
 ## 2. Tools
 
@@ -26,6 +26,7 @@ Tools reach you through MCP (Easy MCP AI) as `wp_ability_<namespace>_<name>`, or
 | `submit-skill-handoff`, `get-skill-run` | Return each skill's structured result. It is checked against its schema and the site (registered blocks, this site only, fonts and contrast, the real audit-editability score, evidence for customer edit tests, no hidden instructions). Rejected: fix the named fields. 3 rejections block the skill for the owner. `get-skill-run` shows what is missing and the release gates |
 | `get-ai-guide` | This guide. `topic` returns one section: `goal`, `tools`, `rules`, `workflows`, `network`, `limits`, `errors` |
 | `get-design-knowledge` | **Optional design intelligence:** catalog, search or read source-linked research and visual methods; query font, palette, font-pair and audience records; recommend palettes with native token proposals and contrast checks. Font results include native token matches. Use when useful; no new skill, no compulsory MARS stages or craft floor. Translate decisions through existing editable block, token and Design Forge tools. |
+| `set-design-priority` | Save the explicit project choice on the actual target site only, after asking. Both modes require editable content. |
 | `get-site-context` | **Call before building.** Active design preset and tokens, collections, blocks, patterns, page templates |
 | `get-design-elements` | **Semantic design workshop:** from FuresArt sources, identify reusable registered native Gutenberg blocks/patterns by stable element ID; source CSS selectors and JS function names map to editable attributes, never to pasted page scripts. Status may be only a hypothesis until editor/browser QA. |
 | `get-blueprint-schema`, `validate-blueprint`, `apply-blueprint`, `export-blueprint` | **Site Blueprint**: the preferred way to build or copy a whole site (section 4.1) |
@@ -122,7 +123,7 @@ Do not embed the source page's CSS/JavaScript in posts. Expose every public-faci
 1. **Build with blocks.** Use TFV blocks (`tfv/hero`, `tfv/cards`, `tfv/gallery`, `tfv/timeline`, `tfv/accordion`, `tfv/tabs`, `tfv/map`, `tfv/inquiry-form` …) and core blocks. Never use `core/html` or classic content for layout or text. The customer cannot edit that visually.
 2. **Brand styling goes into design tokens.** The editor offers TFV font sizes (`tfv-sm` … `tfv-display`, fluid between mobile and desktop) and spacing steps (`tfv-xs` … `tfv-2xl`). Use them instead of fixed pixel values. Set colors, fonts, radius and spacing with `apply-design-preset` / `update-design-tokens`. The customer changes them later in **TFV Studio → Design**, and every block follows.
 3. **Per-block styling goes into block attributes.** Use the block's own settings (colors, overlay, height, alignment, columns, spacing). The customer sees these in the editor sidebar.
-4. **Do not style with custom CSS.**
+4. **Styling by priority.** In editability-first avoid custom CSS. In design-first use the existing guarded, scoped style tools for visual gaps; never bypass review.
    - Never write `!important`, and never fix sizes or colors in Global Styles CSS or Additional CSS. Such rules override the editor, so the customer's changes have no effect.
    - A look that repeats (sections, buttons, cards, boxes) is a **block style** (`save-block-style`), not a CSS class.
    - The inside of TFV blocks (card title, accordion item, tab, timeline step, hero heading), the menu and the language switcher are **component styles** (`save-component-styles`), not CSS rules.
@@ -131,7 +132,7 @@ Do not embed the source page's CSS/JavaScript in posts. Expose every public-faci
 6. **Header, footer and menus** are template parts and `wp_navigation` menus. Edit them with `manage-navigation`, or copy them with `sync-site-layout`. Do not hard-code menus in page content.
 7. **Repeated content** (tours, rooms, offers) belongs in collections (`save-collection-item`). The customer then edits a list instead of page markup.
 8. **Links** are relative or point to the same site. Language switching is automatic (translation groups). Do not add hidden language links with CSS.
-9. **Measure, fix, repeat.** After every task, run `audit-editability` on each site you changed (`site_id` on a network). Fix the findings, highest severity first, and run it again until the score is 100. If a finding cannot be fixed without hurting the design, leave it, and tell the user the score, the finding and why. Never report a task as done without the final score.
+9. **Measure, fix, repeat.** After every task, run `audit-editability` on each site you changed (`site_id` on a network). Fix all content-editing and accessibility findings in both modes. In editability-first fix presentation findings until the score is 100; in design-first report intentional visual limitations and test all content fields. If a finding cannot be fixed without hurting the design, leave it, and tell the user the score, the finding and why. Never report a task as done without the final score.
 10. **No lock-in.** The customer must keep a working, editable site without TFV:
     - Design, header, footer and templates go into the theme. Use `export-theme` for a standalone block theme.
     - `convert-to-core` produces plugin-free pages.

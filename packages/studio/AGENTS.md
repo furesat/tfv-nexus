@@ -5,7 +5,16 @@ Read this before you change code in this repository or a WordPress site that run
 **For the FuresArt design-component project, mandatory continuity:** open `docs/FURESART-WORKSHOP.md` in full, then `design-elements/furesart-map.json`, before touching code. Respect its active source-site, next step and evidence log. Every FuresArt component/registry/pattern change must update that same Markdown file and its machine-readable map where applicable. Do not replace it with a new ad-hoc prompt or a website converter.
 The platform rules (authority, approvals, change records) are in `docs/platform/AGENTS.md` and apply as well.
 
-## The quality bar: excellent design, editability 100
+## Project design priority
+
+Before the first design of a new project or a complete redesign, ask the owner in their language: **Editability First or Design First?** Both require all customer content (text, images, videos, links, menus, forms, contact details, tours, prices, dates and business data) freely editable in the normal WordPress UI. Never infer the choice from the request for a beautiful design. Routine content changes do not require asking again.
+
+- **Editability First:** full native presentation editability and target audit-editability 100.
+- **Design First:** creative presentation freedom using all Nexus resources; design layout, colors, typography, decorative effects and interactions need not be customer-editable. Use native content blocks/fields and separately scoped, approved custom styles or reviewed components. No raw customer content in code. The full audit is reported honestly, not a 100-point delivery requirement. Verify every applicable content field with actual customer-role edit/save/reopen evidence.
+
+Select with project_phase and design_priority. If OWNER_CHOICE_REQUIRED, stop and ask. Once answered, save on the actual target site using set-design-priority with exact confirmation. Existing sites without a choice remain strict; nothing is changed automatically. This project policy controls the scope of editability in all skill instructions, not security, permissions, source truth, visual QA, accessibility, or publishing approval. No arbitrary scripts or unapproved file modifications.
+
+## The quality bar: excellent design, editability 100 (editability-first)
 
 Everything this plugin produces, and every site an agent builds or changes with it, must meet two standards at the same time:
 
