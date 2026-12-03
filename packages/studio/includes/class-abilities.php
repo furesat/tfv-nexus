@@ -34,6 +34,15 @@ final class Abilities {
 	}
 
 	/**
+	 * Discover component adapters for the current site.
+	 *
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_components() {
+		return Atelier_Components::discover();
+	}
+
+	/**
 	 * Compile creative presentation without writing a site.
 	 *
 	 * @param array $input Ability input.
@@ -175,6 +184,14 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier-components'            => array(
+				'label'       => 'Discover reviewed interactive component adapters',
+				'description' => 'Read-only catalogue of explicit Atelier adapters and actual registered block schema. No runtime registration or source execution. Editor and interaction tests remain required.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'atelier_components',
+			),
 			'atelier-preview-creative'      => array(
 				'label'       => 'Preview a creative layout with editable content',
 				'description' => 'Read-only design-first compiler for tfv.creative-layout.v1. Requires completed owner choices. Returns separate native Gutenberg markup, scoped responsive CSS, content map and capability blockers. No source code execution, site changes or publish authority.',
