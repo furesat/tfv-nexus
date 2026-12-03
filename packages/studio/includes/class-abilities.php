@@ -34,6 +34,15 @@ final class Abilities {
 	}
 
 	/**
+	 * Retrieve bounded past creative lessons.
+	 *
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_memory() {
+		return Atelier_Runs::memory();
+	}
+
+	/**
 	 * Read a project journal.
 	 *
 	 * @param array $input Ability input.
@@ -156,6 +165,14 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier-memory'                => array(
+				'label'       => 'Read past Atelier lessons',
+				'description' => 'Read bounded actor-reported lessons from recent Atelier journals on this site. No cross-site data, model training or design-template reuse.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'atelier_memory',
+			),
 			'atelier-status'                => array(
 				'label'       => 'Read the Atelier project journal',
 				'description' => 'Read the originating actor’s site-local creative journal or a limited mirror packet without concept intent. The packet does not prove reviewer independence.',
@@ -251,7 +268,7 @@ final class Abilities {
 			),
 			'project-design-choice'         => array(
 				'label'       => 'Research and select the project design',
-				'description' => 'Initial design flow after select-skills: propose four sourced palettes, wait for a numbered choice, propose four structurally different sourced designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Use actual Design Knowledge source paths. Get architecture signature/visual_dna schema with get-skill.',
+				'description' => 'Initial design flow after select-skills: propose four palettes, wait for a numbered choice, propose four structurally different designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
 					'run_id'                => self::str( 'Project skill run on the target site.' ),
@@ -261,7 +278,7 @@ final class Abilities {
 						'type'     => 'array',
 						'minItems' => 4,
 						'maxItems' => 4,
-						'items'    => self::obj( 'number (1-4), name, rationale, source_path, source_application. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+						'items'    => self::obj( 'number (1-4), name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
 					),
 					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
 					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),
