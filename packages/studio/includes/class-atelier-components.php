@@ -135,7 +135,7 @@ final class Atelier_Components {
 			if ( isset( $style['ratio'] ) && ( ! is_string( $style['ratio'] ) || ! preg_match( '/^(auto|[1-9][0-9]?\/[1-9][0-9]?)$/D', $style['ratio'] ) ) ) {
 				return self::error( 'Invalid gallery ratio.' );
 			}
-			if ( 'none' === ( $style['captions'] ?? 'none' ) && empty( $style['lightbox'] ) && array_filter( array_column( $content['images'], 'caption' ) ) ) {
+			if ( 'none' === ( $style['captions'] ?? 'none' ) && false === ( $style['lightbox'] ?? true ) && array_filter( array_column( $content['images'], 'caption' ) ) ) {
 				// Captions are user content. Do not silently hide them.
 				return self::error( 'Choose visible captions or an enabled lightbox when captions are provided.' );
 			}
@@ -149,10 +149,14 @@ final class Atelier_Components {
 				return self::error( 'Tilt must be 0-100.' );
 			}
 		} elseif ( 'inquiry.v1' === $id ) {
-			foreach ( array( 'formName', 'successMessage', 'consentText' ) as $field ) {
+			foreach ( array( 'formName', 'successMessage' ) as $field ) {
 				if ( ! self::plain( $content[ $field ] ?? null, 1500 ) ) {
 					return self::error( 'Provide explicit form name, success and consent text in the page language.' );
 				}
+			}
+			$consent = $content['consentText'] ?? null;
+			if ( ! is_string( $consent ) || strlen( $consent ) > 1500 || '' === trim( wp_strip_all_tags( $consent ) ) || wp_kses( $consent, array( 'a' => array( 'href' => true, 'title' => true ), 'strong' => array() ) ) !== $consent || preg_match( Skill_Runs::INJECTION, $consent ) ) {
+				return self::error( 'Consent must contain readable text and may include a safe privacy-policy link.' );
 			}
 			$labels = $content['labels'] ?? null;
 			$required = array( 'name', 'email', 'message', 'submit' );
