@@ -36,7 +36,7 @@ try {
 		T::same( 'cormorant-garamond', $fonts['records'][0]['tfv_font_tokens']['family'], 'native font token mapped' );
 	}
 	$contrast = Design_Knowledge::run( array( 'mode' => 'contrast', 'foreground' => '#000000', 'background' => '#FFFFFF' ) );
-	T::ok( ! is_wp_error( $contrast ) && 21.0 === $contrast['contrast']['ratio'], 'black white contrast' );
+	T::ok( ! is_wp_error( $contrast ) && 21.0 === (float) $contrast['contrast']['ratio'], 'black white contrast' );
 	T::error( Design_Knowledge::run( array( 'mode' => 'read', 'path' => '../../wp-config.php' ) ), 'path traversal rejected' );
 	T::error( Design_Knowledge::run( array( 'mode' => 'read', 'path' => 'references/unknown.md' ) ), 'unknown reference rejected' );
 	Modules::save( array_diff( array_keys( array_filter( $old ) ), array( 'design-knowledge' ) ) );

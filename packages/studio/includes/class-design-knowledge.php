@@ -180,8 +180,8 @@ final class Design_Knowledge {
 			throw new \RuntimeException( 'Invalid pinned palette catalog.' );
 		}
 		$start += strlen( $marker );
-		$last   = strrpos( $raw, ']' );
-		$count  = 0;
+		$last  = strrpos( $raw, ']' );
+		$count = 0;
 		while ( $start < $last ) {
 			$end  = strpos( $raw, '},{"id":', $start );
 			$stop = false === $end ? $last : $end + 1;
@@ -482,7 +482,7 @@ final class Design_Knowledge {
 						++$total;
 					}
 					$out['total_matches'] = $total;
-					$out['next_offset']  = $offset + $limit < $total ? $offset + $limit : null;
+					$out['next_offset']   = $offset + $limit < $total ? $offset + $limit : null;
 					break;
 				case 'recommend-palettes':
 					$brand = (string) ( $input['brand_color'] ?? '' );

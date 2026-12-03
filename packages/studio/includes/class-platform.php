@@ -136,8 +136,9 @@ final class Platform {
 						'description' => 'Records per page, default 8, max 25; read mode uses a bounded text chunk.',
 					),
 					'theme'       => array(
-						'type' => 'string',
-						'enum' => array( 'light', 'dark' ), 'description' => 'Optional theme filter for recommend-palettes.',
+						'type'        => 'string',
+						'enum'        => array( 'light', 'dark' ),
+						'description' => 'Optional theme filter for recommend-palettes.',
 					),
 					'brand_color' => array(
 						'type'        => 'string',
