@@ -229,8 +229,33 @@ final class Atelier_Runs {
 				$state['handoff']          = $event;
 				$state['stage']            = 'HANDED_OFF';
 				break;
+			case 'build-review':
+				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED' ), true ) || ! self::text( $data['observation'] ?? null, 8000 ) ) {
+					return self::error( 'Submit a review of the implemented draft after handoff.' );
+				}
+				$page_id = $data['page_id'] ?? 0;
+				$page = is_int( $page_id ) && $page_id > 0 ? get_post( $page_id ) : null;
+				if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->post_status, array( 'draft', 'pending', 'private' ), true ) || ! current_user_can( 'edit_post', $page_id ) ) {
+					return self::error( 'Provide an editable, non-public draft page on this site.' );
+				}
+				$artifact = self::artifact( $data['attachment_id'] ?? 0 );
+				if ( is_wp_error( $artifact ) ) {
+					return $artifact;
+				}
+				if ( $artifact['sha256'] === $state['handoff']['prototype_sha256'] ) {
+					return self::error( 'A prototype image cannot be reused as implementation evidence.' );
+				}
+				$event['artifact'] = $artifact;
+				$event['page_id'] = $page_id;
+				$event['page_content_sha256'] = hash( 'sha256', $page->post_content );
+				$event['page_modified_gmt'] = $page->post_modified_gmt;
+				$event['observation'] = $data['observation'];
+				$event['provenance'] = 'ACTOR_REPORTED_RENDER_NOT_BROWSER_VERIFIED';
+				$state['build_review'] = $event;
+				$state['stage'] = 'BUILD_REVIEWED';
+				break;
 			case 'feedback':
-				if ( 'HANDED_OFF' !== $stage || ! self::text( $data['lesson'] ?? null ) ) {
+				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED' ), true ) || ! self::text( $data['lesson'] ?? null ) ) {
 					return self::error( 'Record a concrete lesson after handoff.' );
 				}
 				$event['lesson'] = $data['lesson'];
