@@ -156,22 +156,35 @@ final class Abilities {
 			),
 			'select-skills'                 => array(
 				'label'       => 'Select the skills for a task',
-				'description' => 'CALL FIRST for every design, build, conversion, content or operations task. Pass the task as the user wrote it. Returns the skills to use in working order (always-on skills, skills the user named, skills that match the task), each with a brief of its rules, the abilities it may call and the handoff fields it must return, plus a run_id for submit-skill-handoff. skills: names the user asked for ("use the creative-art-director skill"). mode: brief (default, short) or full.',
+				'description' => 'CALL FIRST. For a new website or complete redesign pass project_phase initial-design or redesign; ask the owner to choose editability-first or design-first before creating anything. Both require editable content. Pass design_priority only after explicit choice. For every design, build, conversion, content or operations task. Pass the task as the user wrote it. Returns the skills to use in working order (always-on skills, skills the user named, skills that match the task), each with a brief of its rules, the abilities it may call and the handoff fields it must return, plus a run_id for submit-skill-handoff. skills: names the user asked for ("use the creative-art-director skill"). mode: brief (default, short) or full.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
-					'task'   => self::str( 'The task as the user wrote it.' ),
-					'skills' => array(
+					'task'            => self::str( 'The task as the user wrote it.' ),
+					'project_phase'   => self::str( 'Classify initial site design, complete redesign or routine work. Initial design and redesign require an explicit owner choice.', array( 'enum' => array( 'initial-design', 'redesign', 'routine' ) ) ),
+					'design_priority' => self::str( 'Only the explicit owner choice; do not infer from design ambition.', array( 'enum' => Design_Priority::MODES ) ),
+					'skills'          => array(
 						'type'        => 'array',
 						'description' => 'Skills the user asked for by name, e.g. ["creative-art-director"].',
 						'items'       => array( 'type' => 'string' ),
 					),
-					'mode'   => array(
+					'mode'            => array(
 						'type' => 'string',
 						'enum' => array( 'brief', 'full' ),
 					),
 				),
-				'required'    => array( 'task' ),
-				'callback'    => 'select_skills',
+				'required' => array( 'task' ),
+				'callback' => 'select_skills',
+			),
+			'set-design-priority'           => array(
+				'label'       => 'Save the owner-selected design priority',
+				'description' => 'Save the explicit owner choice on this target site only. Both modes keep customer content editable. Does not grant permissions or change existing pages. Ask first; confirmation must be SET DESIGN PRIORITY followed by the chosen mode.',
+				'capability'  => 'manage_options',
+				'input'       => array(
+					'design_priority' => self::str( 'Explicit choice.', array( 'enum' => Design_Priority::MODES ) ),
+					'confirmation'    => self::str( 'Exact SET DESIGN PRIORITY editability-first or SET DESIGN PRIORITY design-first.' ),
+				),
+				'required' => array( 'design_priority', 'confirmation' ),
+				'callback' => 'save_design_priority',
 			),
 			'get-skill'                     => array(
 				'label'       => 'Read an agent skill',
@@ -182,8 +195,8 @@ final class Abilities {
 					'skill' => self::str( 'Skill id, e.g. block-theme-architect.' ),
 					'part'  => self::str( 'instructions, schema, example, evals, quality, sources, rules, evidence, house-style, protocols, all or a section title.' ),
 				),
-				'required'    => array( 'skill' ),
-				'callback'    => 'get_skill',
+				'required' => array( 'skill' ),
+				'callback' => 'get_skill',
 			),
 			'submit-skill-handoff'          => array(
 				'label'       => 'Return a skill handoff',
@@ -195,8 +208,8 @@ final class Abilities {
 					'handoff'      => self::obj( 'The handoff object (see get-skill part schema / example).' ),
 					'handoff_json' => self::str( 'The handoff as a JSON string, instead of handoff.' ),
 				),
-				'required'    => array( 'run_id', 'skill' ),
-				'callback'    => 'submit_skill_handoff',
+				'required' => array( 'run_id', 'skill' ),
+				'callback' => 'submit_skill_handoff',
 			),
 			'get-skill-run'                 => array(
 				'label'       => 'Status of a skill run',
@@ -246,8 +259,8 @@ final class Abilities {
 					'parts'     => array( 'type' => 'boolean' ),
 					'front'     => array( 'type' => 'boolean' ),
 				),
-				'required'    => array( 'blueprint' ),
-				'callback'    => 'apply_blueprint',
+				'required' => array( 'blueprint' ),
+				'callback' => 'apply_blueprint',
 			),
 			'export-blueprint'              => array(
 				'label'       => 'Export the site as a Site Blueprint',
@@ -281,8 +294,8 @@ final class Abilities {
 					'post_id' => $post_id,
 					'mode'    => self::str( 'copy (default), replace or dry_run.' ),
 				),
-				'required'    => array( 'post_id' ),
-				'callback'    => 'convert_to_core',
+				'required' => array( 'post_id' ),
+				'callback' => 'convert_to_core',
 			),
 			'preview-design'                => array(
 				'label'       => 'Preview design-to-Gutenberg conversion (read only)',
@@ -292,8 +305,8 @@ final class Abilities {
 				'input'       => array(
 					'document' => self::obj( 'tfv.design-ir.v1, from the separate browser capture adapter.' ),
 				),
-				'required'    => array( 'document' ),
-				'callback'    => 'preview_design',
+				'required' => array( 'document' ),
+				'callback' => 'preview_design',
 			),
 			'compile-design'                => array(
 				'label'       => 'Compile source IR into editable Gutenberg (draft only)',
@@ -304,21 +317,21 @@ final class Abilities {
 					'mode'     => self::str( 'dry_run (default) or draft only.' ),
 					'title'    => self::str( 'Required title for new draft.' ),
 				),
-				'required'    => array( 'document' ),
-				'callback'    => 'compile_design',
+				'required' => array( 'document' ),
+				'callback' => 'compile_design',
 			),
 			'design-page'                   => array(
 				'label'       => 'Design a page from a brief',
 				'description' => 'AI Designer: describe the page in words (German, English or Turkish) and get an editable block page. Picks the industry, design preset and library sections from the brief (e.g. "Boutique hotel at the Adriatic coast, rooms, gallery, prices and booking request"), sets the TFV landing template and returns the outline with text slots to fill via update-block. Options: title, headline, tagline, industry (boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa, agency), preset, sections (pattern slugs, overrides the planner), apply_design (also switch the site preset), brand {primary, accent, heading_font, body_font}, status, dry_run (plan only).',
 				'capability'  => 'edit_pages',
 				'input'       => array(
-					'brief'        => self::str( 'What the page is about, who it is for and what it must contain.' ),
-					'title'        => self::str( 'Page title.' ),
-					'headline'     => self::str( 'Optional hero heading.' ),
-					'tagline'      => self::str( 'Optional hero text.' ),
-					'industry'     => self::str( 'Optional: boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa or agency.' ),
-					'preset'       => self::str( 'Optional design preset slug.' ),
-					'sections'     => array(
+					'brief'    => self::str( 'What the page is about, who it is for and what it must contain.' ),
+					'title'    => self::str( 'Page title.' ),
+					'headline' => self::str( 'Optional hero heading.' ),
+					'tagline'  => self::str( 'Optional hero text.' ),
+					'industry' => self::str( 'Optional: boutique-hotel, tour-operator, classic-car-tours, destination, wellness-spa or agency.' ),
+					'preset'   => self::str( 'Optional design preset slug.' ),
+					'sections' => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
 						'description' => 'Optional pattern slugs; overrides the planner.',
@@ -327,9 +340,9 @@ final class Abilities {
 						'type'        => 'boolean',
 						'description' => 'Also apply the chosen preset to the whole site.',
 					),
-					'brand'        => self::obj( 'Optional brand tokens, e.g. {"primary":"#0b2a3c","accent":"#c8a45a"}.' ),
-					'status'       => self::str( '"draft" (default) or "publish".' ),
-					'dry_run'      => array(
+					'brand'   => self::obj( 'Optional brand tokens, e.g. {"primary":"#0b2a3c","accent":"#c8a45a"}.' ),
+					'status'  => self::str( '"draft" (default) or "publish".' ),
+					'dry_run' => array(
 						'type'        => 'boolean',
 						'description' => 'Only return the plan.',
 					),
@@ -346,8 +359,8 @@ final class Abilities {
 					'device'   => self::str( 'desktop, tablet or mobile.' ),
 					'settings' => self::obj( 'e.g. {"hide":true} or {"paddingTop":"24px","textAlign":"center","fontScale":85}.' ),
 				),
-				'required'    => array( 'post_id', 'block', 'device', 'settings' ),
-				'callback'    => 'set_responsive',
+				'required' => array( 'post_id', 'block', 'device', 'settings' ),
+				'callback' => 'set_responsive',
 			),
 			'list-block-styles'             => array(
 				'label'       => 'List block styles',
@@ -439,8 +452,8 @@ final class Abilities {
 					'design'  => self::str( 'Design slug, e.g. header-classic.' ),
 					'menu_id' => self::int( 'Optional wp_navigation post ID.' ),
 				),
-				'required'    => array( 'area', 'design' ),
-				'callback'    => 'apply_theme_part',
+				'required' => array( 'area', 'design' ),
+				'callback' => 'apply_theme_part',
 			),
 			'restore-theme-part'            => array(
 				'label'       => 'Restore the previous header or footer',
@@ -458,8 +471,8 @@ final class Abilities {
 					'post_id'  => $post_id,
 					'template' => self::str( 'Template slug or "default".' ),
 				),
-				'required'    => array( 'post_id', 'template' ),
-				'callback'    => 'set_page_template',
+				'required' => array( 'post_id', 'template' ),
+				'callback' => 'set_page_template',
 			),
 			'list-site-kits'                => array(
 				'label'       => 'List ready-made site kits',
@@ -480,8 +493,8 @@ final class Abilities {
 					'parts'  => array( 'type' => 'boolean' ),
 					'front'  => array( 'type' => 'boolean' ),
 				),
-				'required'    => array( 'kit' ),
-				'callback'    => 'install_site_kit',
+				'required' => array( 'kit' ),
+				'callback' => 'install_site_kit',
 			),
 			'remove-site-kit'               => array(
 				'label'       => 'Remove an installed site kit',
@@ -515,8 +528,8 @@ final class Abilities {
 				'input'       => array(
 					'contract' => self::obj( 'Structured component contract; call get-component-contract-schema first. Unknown keys, executable source and raw HTML/CSS are rejected.' ),
 				),
-				'required'    => array( 'contract' ),
-				'callback'    => 'plan_adaptive_component',
+				'required' => array( 'contract' ),
+				'callback' => 'plan_adaptive_component',
 			),
 			'analyze-design-needs'          => array(
 				'label'       => 'Analyze design requirements against installed blocks',
@@ -535,8 +548,8 @@ final class Abilities {
 						'minItems'    => 1,
 						'maxItems'    => Design_Interpreter::MAX_REQUIREMENTS,
 						'items'       => array(
-							'type'                 => 'object',
-							'properties'           => array(
+							'type'       => 'object',
+							'properties' => array(
 								'id'      => array(
 									'type'        => 'string',
 									'maxLength'   => 64,
@@ -557,8 +570,8 @@ final class Abilities {
 						),
 					),
 				),
-				'required'    => array( 'requirements' ),
-				'callback'    => 'analyze_design_needs',
+				'required' => array( 'requirements' ),
+				'callback' => 'analyze_design_needs',
 			),
 			'get-design-capabilities'       => array(
 				'label'       => 'Inspect design capabilities',
@@ -637,8 +650,8 @@ final class Abilities {
 						'description' => 'Keep custom token overrides (default false).',
 					),
 				),
-				'required'    => array( 'preset' ),
-				'callback'    => 'apply_preset',
+				'required' => array( 'preset' ),
+				'callback' => 'apply_preset',
 			),
 			'update-design-tokens'          => array(
 				'label'       => 'Update design tokens',
@@ -666,8 +679,8 @@ final class Abilities {
 						'description' => 'Style the theme\'s own elements too.',
 					),
 				),
-				'required'    => array( 'apply_to_theme' ),
-				'callback'    => 'set_design_scope',
+				'required' => array( 'apply_to_theme' ),
+				'callback' => 'set_design_scope',
 			),
 			'create-page'                   => array(
 				'label'       => 'Create a page from TFV sections',
@@ -681,11 +694,11 @@ final class Abilities {
 						'description' => 'Optional pattern slugs to compose instead of a template, e.g. ["hero-cinematic","tours-collection","contact-inquiry"].',
 						'items'       => array( 'type' => 'string' ),
 					),
-					'hero'     => self::obj( 'Optional attributes merged into the first tfv/hero block, e.g. {"heading":"…","text":"…","imageId":123}.' ),
-					'status'   => self::str( '"draft" (default) or "publish".' ),
+					'hero'   => self::obj( 'Optional attributes merged into the first tfv/hero block, e.g. {"heading":"…","text":"…","imageId":123}.' ),
+					'status' => self::str( '"draft" (default) or "publish".' ),
 				),
-				'required'    => array( 'title' ),
-				'callback'    => 'create_page',
+				'required' => array( 'title' ),
+				'callback' => 'create_page',
 			),
 			'get-page-outline'              => array(
 				'label'       => 'Get the block outline of a page',
@@ -715,8 +728,8 @@ final class Abilities {
 					),
 					'position'     => $position,
 				),
-				'required'    => array( 'post_id' ),
-				'callback'    => 'insert_section',
+				'required' => array( 'post_id' ),
+				'callback' => 'insert_section',
 			),
 			'update-block'                  => array(
 				'label'       => 'Update a TFV block',
@@ -729,8 +742,8 @@ final class Abilities {
 					'occurrence' => self::int( 'When block is a name: which occurrence (1 = first).' ),
 					'attributes' => self::obj( 'Attributes to merge (see list-blocks).' ),
 				),
-				'required'    => array( 'post_id', 'block', 'attributes' ),
-				'callback'    => 'update_block',
+				'required' => array( 'post_id', 'block', 'attributes' ),
+				'callback' => 'update_block',
 			),
 			'remove-block'                  => array(
 				'label'       => 'Remove a block from a page',
@@ -741,17 +754,17 @@ final class Abilities {
 					'post_id' => $post_id,
 					'block'   => self::str( 'Path from get-page-outline, e.g. "3" or "3.1".' ),
 				),
-				'required'    => array( 'post_id', 'block' ),
-				'callback'    => 'remove_block',
+				'required' => array( 'post_id', 'block' ),
+				'callback' => 'remove_block',
 			),
 			'add-cards'                     => array(
 				'label'       => 'Add content cards',
 				'description' => 'Adds cards (tours, rooms, offers, services…) to a Smart Content Cards block. If the page has no manual cards block yet (or none is referenced), a new cards section is appended. Card fields: title, text, badge, features (array), price, pricePrefix, priceSuffix, buttonText, buttonUrl, imageId. Do not invent prices.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
-					'post_id'  => $post_id,
-					'block'    => self::str( 'Optional path of an existing tfv/cards block.' ),
-					'cards'    => array(
+					'post_id' => $post_id,
+					'block'   => self::str( 'Optional path of an existing tfv/cards block.' ),
+					'cards'   => array(
 						'type'        => 'array',
 						'description' => 'Cards to add.',
 						'minItems'    => 1,
@@ -763,8 +776,8 @@ final class Abilities {
 					),
 					'settings' => self::obj( 'Optional tfv/cards attributes when a new block is created (layout, columns, cardStyle…).' ),
 				),
-				'required'    => array( 'post_id', 'cards' ),
-				'callback'    => 'add_cards',
+				'required' => array( 'post_id', 'cards' ),
+				'callback' => 'add_cards',
 			),
 			'connect-collection'            => array(
 				'label'       => 'Connect a listing to a content collection',
@@ -778,8 +791,8 @@ final class Abilities {
 					'count'      => self::int( 'Number of entries to show (default 6).' ),
 					'layout'     => self::str( '"grid" or "carousel".' ),
 				),
-				'required'    => array( 'post_id', 'collection' ),
-				'callback'    => 'connect_collection',
+				'required' => array( 'post_id', 'collection' ),
+				'callback' => 'connect_collection',
 			),
 			'create-gallery'                => array(
 				'label'       => 'Create a responsive image gallery',
@@ -794,12 +807,12 @@ final class Abilities {
 						'maxItems'    => 60,
 						'items'       => array( 'type' => 'integer' ),
 					),
-					'layout'    => self::str( 'grid (default), masonry, slider or carousel.' ),
-					'columns'   => self::int( 'Desktop columns (1–6, default 3).' ),
-					'position'  => $position,
+					'layout'   => self::str( 'grid (default), masonry, slider or carousel.' ),
+					'columns'  => self::int( 'Desktop columns (1–6, default 3).' ),
+					'position' => $position,
 				),
-				'required'    => array( 'post_id', 'image_ids' ),
-				'callback'    => 'create_gallery',
+				'required' => array( 'post_id', 'image_ids' ),
+				'callback' => 'create_gallery',
 			),
 			'list-collection-items'         => array(
 				'label'       => 'List collection entries',
@@ -810,8 +823,8 @@ final class Abilities {
 					'collection' => self::str( 'Collection post type, e.g. "tfv_room".' ),
 					'count'      => self::int( 'Maximum number of entries (default 20).' ),
 				),
-				'required'    => array( 'collection' ),
-				'callback'    => 'list_items',
+				'required' => array( 'collection' ),
+				'callback' => 'list_items',
 			),
 			'save-collection-item'          => array(
 				'label'       => 'Create or update a collection entry',
@@ -827,8 +840,8 @@ final class Abilities {
 					'image_id'   => self::int( 'Media Library ID for the featured image.' ),
 					'status'     => self::str( '"draft" or "publish".' ),
 				),
-				'required'    => array( 'collection' ),
-				'callback'    => 'save_item',
+				'required' => array( 'collection' ),
+				'callback' => 'save_item',
 			),
 		);
 	}
@@ -878,10 +891,10 @@ final class Abilities {
 			wp_register_ability(
 				'tfv-studio/' . $name,
 				$args + array(
-					'label'               => $def['label'],
-					'description'         => $def['description'],
-					'category'            => self::CATEGORY,
-					'output_schema'       => array(
+					'label'         => $def['label'],
+					'description'   => $def['description'],
+					'category'      => self::CATEGORY,
+					'output_schema' => array(
 						'type'                 => 'object',
 						'additionalProperties' => true,
 					),
@@ -916,8 +929,8 @@ final class Abilities {
 			'tfv-studio/v1',
 			'/run/(?P<name>[a-z0-9-]+)',
 			array(
-				'methods'             => 'POST',
-				'callback'            => static function ( $request ) {
+				'methods'  => 'POST',
+				'callback' => static function ( $request ) {
 					$input = $request->get_json_params();
 					return rest_ensure_response( Abilities::run( $request['name'], is_array( $input ) ? $input : array(), true ) );
 				},
@@ -1326,7 +1339,7 @@ final class Abilities {
 			'version'   => TFV_STUDIO_VERSION,
 			'multisite' => is_multisite(),
 			'topics'    => array_keys( $map ),
-			'start'     => 'Call select-skills with the task before you design, build or change anything. Follow the skills it returns in order and submit each handoff with submit-skill-handoff.',
+			'start'     => 'Before initial design or a complete redesign, ask editability-first or design-first (all content editable in both). Call select-skills with project_phase and explicit design_priority; stop on OWNER_CHOICE_REQUIRED. Routine edits use the saved site policy. Follow the selected handoffs.',
 			'skills'    => $skills,
 			'guide'     => $guide,
 		);
@@ -1348,7 +1361,26 @@ final class Abilities {
 	 * @return array|\WP_Error
 	 */
 	private static function select_skills( $input ) {
-		return Skills::select( isset( $input['task'] ) ? $input['task'] : '', isset( $input['skills'] ) ? (array) $input['skills'] : array(), isset( $input['mode'] ) ? $input['mode'] : 'brief' );
+		$phase    = $input['project_phase'] ?? '';
+		$priority = $input['design_priority'] ?? '';
+		// Backwards-compatible fallback for old agents sending obvious new-site requests.
+		if ( '' === $phase && preg_match( '~\b(?:build|create|design|make|launch)\b.{0,80}\b(?:new\b.{0,40})?(?:website|test site|site from scratch)\b|\b(?:new website|complete redesign|full redesign|neue website|neue webseite|yeni web sitesi|yeni site)\b~iu', (string) ( $input['task'] ?? '' ) ) ) {
+			$phase = 'initial-design';
+		}
+		if ( in_array( $phase, array( 'initial-design', 'redesign' ), true ) && ! in_array( $priority, Design_Priority::MODES, true ) ) {
+			return Design_Priority::question();
+		}
+		return Skills::select( $input['task'] ?? '', (array) ( $input['skills'] ?? array() ), $input['mode'] ?? 'brief', $priority );
+	}
+
+	/**
+	 * Persist the explicitly selected project priority.
+	 *
+	 * @param array $input Owner choice and confirmation.
+	 * @return array|\WP_Error
+	 */
+	private static function save_design_priority( $input ) {
+		return Design_Priority::save( $input );
 	}
 
 	/**
@@ -1434,25 +1466,26 @@ final class Abilities {
 		$site_language = get_option( 'WPLANG', '' );
 		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		return array(
-			'plugin_version'   => TFV_STUDIO_VERSION,
-			'site'             => get_bloginfo( 'name' ),
-			'language'         => $site_language,
-			'design'           => array(
+			'plugin_version' => TFV_STUDIO_VERSION,
+			'site'           => get_bloginfo( 'name' ),
+			'language'       => $site_language,
+			'design'         => array(
 				'active_preset' => $state['preset'],
 				'overrides'     => $state['overrides'],
 				'tokens'        => Design_System::tokens(),
 				'presets'       => array_keys( Design_System::presets() ),
 			),
+			'design_priority'  => Design_Priority::policy(),
 			'design_knowledge' => array(
 				'available' => Modules::active( 'design-knowledge' ),
 				'ability'   => Modules::active( 'design-knowledge' ) ? 'tfv-studio/get-design-knowledge' : null,
 				'usage'     => 'Optional research and design candidates; no extra skill or mandatory design workflow.',
 			),
-			'collections'      => $collections,
-			'blocks'           => array_keys( Blocks::schema() ),
-			'patterns'         => $patterns,
-			'page_templates'   => $templates,
-			'guidelines'       => array(
+			'collections'    => $collections,
+			'blocks'         => array_keys( Blocks::schema() ),
+			'patterns'       => $patterns,
+			'page_templates' => $templates,
+			'guidelines'     => array(
 				'TFV blocks are stored as block comments with JSON attributes only, e.g. <!-- wp:tfv/hero {"heading":"…"} /-->. Never write HTML for them.',
 				'Prefer Media Library IDs (imageId) over external image URLs.',
 				'Do not invent testimonials, prices or availability. Leave such fields empty for the site owner.',

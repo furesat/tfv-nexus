@@ -54,7 +54,7 @@ T::ok( (bool) Json_Schema::validate( json_decode( '{"x":1}' ), array( '$defs' =>
 
 // Selection.
 wp_set_current_user( $admin );
-$site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' ) );
+$site = Studio::run( 'select-skills', array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form', 'project_phase' => 'initial-design', 'design_priority' => 'editability-first' ) );
 T::same( $ids, $site['order'], 'A new website uses all ten skills in order' );
 T::ok( preg_match( '~^run_[a-z0-9]{12}$~', $site['run_id'] ), 'Selection starts a run' );
 T::same( array( 'always on' ), $site['selected'][0]['why'], 'Operator is always on' );
@@ -440,7 +440,7 @@ T::error( Skill_Runs::get( $run ), 'Another user cannot read the run' );
 $sub = wp_insert_user( array( 'user_login' => 'tfv-skill-sub-' . wp_rand( 1000, 999999 ), 'user_pass' => wp_generate_password(), 'role' => 'subscriber' ) );
 wp_set_current_user( $sub );
 $req = new WP_REST_Request( 'POST', '/tfv-studio/v1/run/select-skills' );
-$req->set_body_params( array( 'task' => 'Build a website' ) );
+$req->set_body_params( array( 'task' => 'Build a website', 'project_phase' => 'routine' ) );
 T::ok( rest_do_request( $req )->get_status() >= 401, 'A subscriber cannot select skills over REST' );
 wp_set_current_user( 0 );
 T::ok( rest_do_request( $req )->get_status() >= 401, 'A visitor cannot select skills over REST' );

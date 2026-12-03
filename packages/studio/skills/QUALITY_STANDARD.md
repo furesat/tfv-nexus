@@ -2,6 +2,15 @@
 
 **Applies to all 10 adapted AI-agent skills.** This document is an internal agent quality and test protocol, **not a runtime permission grant, a new skill, a plugin feature or a customer-facing UI**. `AGENTS.md`, `docs/platform/AGENTS.md` and `includes/ai-guide.md` remain authoritative.
 
+## Project priority (owner choice)
+
+Before the first design of a new project or a complete redesign, ask the owner in their language: **Editability First or Design First?** Both require all customer content (text, images, videos, links, menus, forms, contact details, tours, prices, dates and business data) freely editable in the normal WordPress UI. Never infer the choice from the request for a beautiful design. Routine content changes do not require asking again.
+
+- **Editability First:** full native presentation editability and target audit-editability 100.
+- **Design First:** creative presentation freedom using all Nexus resources; design layout, colors, typography, decorative effects and interactions need not be customer-editable. Use native content blocks/fields and separately scoped, approved custom styles or reviewed components. No raw customer content in code. The full audit is reported honestly, not a 100-point delivery requirement. Verify every applicable content field with actual customer-role edit/save/reopen evidence.
+
+Select with project_phase and design_priority. If OWNER_CHOICE_REQUIRED, stop and ask. Once answered, save on the actual target site using set-design-priority with exact confirmation. Existing sites without a choice remain strict; nothing is changed automatically. This project policy controls the scope of editability in all skill instructions, not security, permissions, source truth, visual QA, accessibility, or publishing approval. No arbitrary scripts or unapproved file modifications.
+
 ## Two independent outputs, never conflated
 
 1. **An excellent customer-specific design**, with coherent business outcomes and accessible, intentional visual decisions.

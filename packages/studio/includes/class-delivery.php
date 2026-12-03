@@ -74,8 +74,9 @@ final class Delivery {
 				$todo[] = get_the_title( $post ) . ' (' . $score . ')';
 			}
 		}
-		$site  = Editability::audit( array( 'limit' => $limit ) );
-		$ready = ! is_wp_error( $site ) && 100 === $site['score'] && ! $todo && $pages;
+		$site   = Editability::audit( array( 'limit' => $limit ) );
+		$ready  = ! is_wp_error( $site ) && 100 === $site['score'] && ! $todo && $pages;
+		$policy = Design_Priority::policy();
 		return array(
 			'site'           => array(
 				'name'     => get_bloginfo( 'name' ),
@@ -83,14 +84,15 @@ final class Delivery {
 				'language' => $site_language,
 				'design'   => self::design_name(),
 			),
-			'ready'          => $ready,
-			'verdict'        => $ready ? 'Ready for delivery: every page scores 100 and the customer can edit everything in the editor.' : ( $pages ? 'Not ready yet: fix the findings below, then run this report again.' : 'No published pages yet.' ),
-			'site_score'     => is_wp_error( $site ) ? null : $site['score'],
-			'site_findings'  => is_wp_error( $site ) ? array() : array_slice( wp_list_pluck( $site['findings'], 'issue' ), 0, 20 ),
-			'pages'          => $pages,
-			'pages_to_fix'   => $todo,
-			'customer_guide' => self::guide( $site_language ),
-			'still_to_check' => array(
+			'design_priority' => $policy,
+			'ready'           => $policy['full_audit_100_needed'] ? $ready : false,
+			'verdict'         => ! $policy['full_audit_100_needed'] ? 'Design-first: full audit remains diagnostic. Review content ownership, actual customer-role save/reopen evidence in the skill run and browser tests separately; this static report cannot certify delivery.' : ( $ready ? 'Ready for delivery: every page scores 100 and the customer can edit everything in the editor.' : ( $pages ? 'Not ready yet: fix the findings below, then run this report again.' : 'No published pages yet.' ) ),
+			'site_score'      => is_wp_error( $site ) ? null : $site['score'],
+			'site_findings'   => is_wp_error( $site ) ? array() : array_slice( wp_list_pluck( $site['findings'], 'issue' ), 0, 20 ),
+			'pages'           => $pages,
+			'pages_to_fix'    => $todo,
+			'customer_guide'  => self::guide( $site_language ),
+			'still_to_check'  => array(
 				'Look at every page on desktop and mobile (screenshots) before delivery; this report cannot see the design.',
 				'Images: real photos from the media library with alt text in the page language.',
 			),
