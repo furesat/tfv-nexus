@@ -1,49 +1,29 @@
 # Nexus Atelier Visual Lab
 
-Optional **external** runtime. WordPress remains the authority for site selection,
-content editability, existing skill gates and deployment. The worker does not
-execute generated PHP/JS on WordPress, or create, approve or publish pages.
+Connected-agent workflow only. No separate paid model API, key, API account,
+or autonomous external model worker. WordPress remains the authority for site
+selection, customer content, skill gates and deployment.
 
-## Two execution modes
+## Creative and review flow
 
-- Connected agent: use available image generation and browser tools, then record
-  the resulting local images and observations using Nexus Atelier abilities.
-  No additional API subscription is required by the WordPress journal itself.
-- External worker: an operator explicitly invokes the standalone Node runner.
-  Each role uses a separate stateless API request. This is context separation,
-  not proof of independent human expertise or separate underlying models.
-  API charges apply; a ChatGPT subscription does not provide API credits.
+The active ChatGPT or Claude client performs Genesis and Director roles,
+using its existing tools and subscription limits. Generate a visual prototype
+only when actual image tools are available. Otherwise create a local visual
+prototype with existing authorized design tools and mark unavailable evidence.
+Never substitute an invented screenshot.
 
-## Generate a concept and critique
+For a separate review, open a fresh client conversation with just the image
+and the review packet. This can be done by the operator or a client that
+actually supports separate contexts. Nexus does not open conversations.
+If the same context performs both roles, report a single-model-role-procedure.
 
-Requires Node 20+, a separately configured OpenAI API account, and supported
-text/vision and image model IDs. Put API keys in the local environment, never
-the repository, WordPress options, prompts, or handoff records. The brief and
-images will be sent to the configured provider; only use authorized material.
-The code sets store:false on Responses calls; provider retention policies still apply.
+Prepare an image-only packet offline (Node 20+):
 
-Set OPENAI_API_KEY, ATELIER_MODEL, ATELIER_REVIEW_MODEL (optional, defaults to
-ATELIER_MODEL) and ATELIER_IMAGE_MODEL. Choose an image model supporting PNG
-1536x1024 output through the Images API. Run from repository root:
+    node scripts/atelier/worker.mjs --mirror /private/path/prototype.png --out /private/path/mirror-01
 
-    node scripts/atelier/worker.mjs --execute brief.txt --out /private/path/attempt-01
-
-Each new attempt needs a new output directory. Output:
-1. First creative vision
-2. Actual PNG artboard and its SHA-256
-3. Mirror observations (image input only; no brief, intent, or prior response ID)
-4. Director verdict: KEEP, REFINE, REIMAGINE
-5. Journal import packet (manual transfer; not a WordPress write)
-6. Provider response IDs/model names/usage when returned
-
-The worker makes at most four requests in one invocation. No autonomous retry,
-publication, or hidden background execution. On REFINE/REIMAGINE, review the
-reason and explicitly initiate another attempt. The model's opinion does not
-certify visual originality. PNG header checks are basic, not full decoding.
-
-API references:
-- https://developers.openai.com/api/reference/resources/responses/methods/create
-- https://developers.openai.com/api/reference/resources/images/methods/generate
+The script copies actual PNG bytes and records their hash and dimensions.
+It never calls a model, generates images, or claims reviewer independence.
+No additional model API fees are introduced; existing client limits apply.
 
 ## Capture implemented draft
 
@@ -65,10 +45,7 @@ Full-page capture, keyboard and form tests remain separate requirements.
 
     node scripts/atelier/worker.mjs --review-build /private/path/attempt-01/02-prototype.png /private/path/capture-01 --out /private/path/review-01
 
-The comparison checks the captured file hashes, then submits the concept and
-three screenshots for a fresh visual review. It reports observations and
-prioritized corrections, not automated proof of fidelity or accessibility.
-Fix the actual draft and capture again in a new directory.
+The script checks file hashes and prepares a local review packet. Supply its images to the connected client for actual visual evaluation. The packet itself contains no model judgment. Fix the draft and capture again in a new directory.
 
 ## Connect to the WordPress journal
 
@@ -79,8 +56,7 @@ Fix the actual draft and capture again in a new directory.
    only if disclosure is acceptable. Media Library uploads may have public
    URLs even when the page is private; never upload confidential previews to
    production.
-4. Record prototype, critique and decide using the worker output. Report
-   model provenance as external/reported; never claim server-verified calls.
+4. Record prototype, critique and decide using actual connected-client output. Report whether review occurred in a separate context or the same conversation; never claim server-verified calls.
 5. After KEEP and owner choices, record handoff with editable content map and
    native compiler IR (where supported). Missing components require reviewed
    staging implementation; do not silently flatten or substitute the design.
@@ -94,7 +70,5 @@ Fix the actual draft and capture again in a new directory.
 
     node --test scripts/atelier/*.test.mjs
 
-Mock provider tests exercise context separation, evidence hashes, failures and
-overwrite refusal. Capture policy tests exercise URL and method filtering.
-They do not call paid APIs or run Chromium. Run Studio PHP single/multisite,
+Offline tests exercise image-only packet preparation, evidence hashes, no model API transport and overwrite refusal. Capture policy tests exercise URL and method filtering. They do not run Chromium. Run Studio PHP single/multisite,
 MCP, browser editor tests and PHPCS separately before release.
