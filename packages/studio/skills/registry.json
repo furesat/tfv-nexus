@@ -151,7 +151,10 @@
         "tfv-studio/list-design-presets",
         "tfv-studio/get-site-context",
         "tfv-studio/list-site-kits",
-        "tfv-studio/atelier"
+        "tfv-studio/atelier",
+        "tfv-studio/atelier-status",
+        "tfv-studio/atelier-transition",
+        "tfv-studio/atelier-memory"
       ],
       "aliases": [
         "art director",
@@ -205,7 +208,10 @@
         "tfv-studio/list-blocks",
         "tfv-studio/audit-editability",
         "tfv-studio/get-page-outline",
-        "tfv-studio/atelier"
+        "tfv-studio/atelier",
+        "tfv-studio/atelier-status",
+        "tfv-studio/atelier-transition",
+        "tfv-studio/atelier-memory"
       ],
       "aliases": [
         "design architecture director",
