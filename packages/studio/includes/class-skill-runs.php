@@ -154,12 +154,12 @@ final class Skill_Runs {
 				$next = $skill;
 			}
 		}
-		$blocked = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
-		$audit   = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
-		$ready   = '' === $next && ! $blocked;
-		$project = $run['project_design'] ?? null;
-		$policy  = Design_Priority::policy( $run['priority'] ?? 'editability-first' );
-		$gates   = array(
+		$blocked   = array_values( wp_list_pluck( wp_list_filter( $skills, array( 'state' => 'blocked' ) ), 'skill' ) );
+		$audit     = isset( $run['handoffs']['customer-editability-auditor']['facts'] ) ? $run['handoffs']['customer-editability-auditor']['facts'] : array();
+		$ready     = '' === $next && ! $blocked;
+		$project   = $run['project_design'] ?? null;
+		$policy    = Design_Priority::policy( $run['priority'] ?? 'editability-first' );
+		$gates     = array(
 			'all_handoffs_accepted'   => '' === $next,
 			'project_design_selected' => null === $project || 'SELECTED' === $project['stage'],
 			'audit_editability_100'   => isset( $audit['measured_score'] ) ? 100 === (int) $audit['measured_score'] : null,
@@ -761,8 +761,8 @@ final class Skill_Runs {
 					$errors[] = '$.static_audit.score: reported ' . (int) $reported . ', but audit-editability measures ' . $facts['measured_score'] . ' on this site now. Run audit-editability and report its result.';
 				}
 			}
-			$tests              = isset( $data['edit_tests'] ) ? $data['edit_tests'] : array();
-			$facts['roundtrip'] = $tests && ! wp_list_filter( $tests, array( 'save_reopen' => 'PASS' ), 'NOT' ) ? 'PASS' : ( wp_list_filter( $tests, array( 'save_reopen' => 'FAIL' ) ) ? 'FAIL' : 'NOT_RUN' );
+			$tests               = isset( $data['edit_tests'] ) ? $data['edit_tests'] : array();
+			$facts['roundtrip']  = $tests && ! wp_list_filter( $tests, array( 'save_reopen' => 'PASS' ), 'NOT' ) ? 'PASS' : ( wp_list_filter( $tests, array( 'save_reopen' => 'FAIL' ) ) ? 'FAIL' : 'NOT_RUN' );
 			$facts['edit_scope'] = $data['edit_scope'] ?? 'full';
 			// A content-only handoff is not a full visual editability claim. Evidence
 			// references are submitted by the agent, not independently authenticated.
@@ -824,8 +824,8 @@ final class Skill_Runs {
 			}
 			return $sum;
 		};
-		$x = $lum( $a );
-		$y = $lum( $b );
+		$x   = $lum( $a );
+		$y   = $lum( $b );
 		if ( null === $x || null === $y ) {
 			return null;
 		}

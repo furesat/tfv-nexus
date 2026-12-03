@@ -220,7 +220,7 @@ final class Project_Design {
 			if ( is_wp_error( $options ) ) {
 				return $options;
 			}
-			$state[ $key ] = array(
+			$state[ $key ]         = array(
 				'options'               => $options,
 				'recommended'           => $recommended,
 				'recommendation_reason' => $input['recommendation_reason'],
@@ -241,8 +241,8 @@ final class Project_Design {
 				'method' => 0 === $choice ? 'automatic' : 'manual',
 				'option' => $state[ $key ]['options'][ $number - 1 ],
 			);
-			$state['stage']        = $to;
-			$state['instructions'] = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each direction must cite a different primary source and a concrete application.';
+			$state['stage']                   = $to;
+			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each direction must cite a different primary source and a concrete application.';
 		} else {
 			return self::error( 'Unknown project design action.' );
 		}

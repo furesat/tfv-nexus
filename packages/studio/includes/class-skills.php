@@ -50,9 +50,9 @@ final class Skills {
 			'skills'    => array(),
 		);
 		foreach ( $data['skills'] as $id => &$skill ) {
-			$folder = self::dir() . $id . '/';
-			$meta   = self::front_matter( $folder . 'SKILL.md' );
-			$schema = glob( $folder . '*.schema.json' );
+			$folder               = self::dir() . $id . '/';
+			$meta                 = self::front_matter( $folder . 'SKILL.md' );
+			$schema               = glob( $folder . '*.schema.json' );
 			$skill['id']          = $id;
 			$skill['name']        = isset( $meta['name'] ) ? $meta['name'] : 'tfv-' . $id;
 			$skill['label']       = ucwords( str_replace( '-', ' ', $id ) );
@@ -108,8 +108,8 @@ final class Skills {
 	 * @return array
 	 */
 	public static function save_settings( $input ) {
-		$ids      = array_keys( self::registry()['skills'] );
-		$settings = array(
+		$ids                   = array_keys( self::registry()['skills'] );
+		$settings              = array(
 			'always_on' => array_values( array_intersect( array_map( 'sanitize_key', (array) ( isset( $input['always_on'] ) ? $input['always_on'] : array() ) ), $ids ) ),
 			'disabled'  => array_values( array_intersect( array_map( 'sanitize_key', (array) ( isset( $input['disabled'] ) ? $input['disabled'] : array() ) ), $ids ) ),
 		);
@@ -221,8 +221,8 @@ final class Skills {
 			if ( ! isset( $chosen[ $id ] ) ) {
 				continue;
 			}
-			$upstream  = array_values( array_intersect( $skill['consumes'], array_keys( $chosen ) ) );
-			$from_site = array_values( array_diff( $skill['consumes'], array_keys( $chosen ) ) );
+			$upstream   = array_values( array_intersect( $skill['consumes'], array_keys( $chosen ) ) );
+			$from_site  = array_values( array_diff( $skill['consumes'], array_keys( $chosen ) ) );
 			$selected[] = array(
 				'id'               => $id,
 				'name'             => $skill['name'],
