@@ -105,3 +105,8 @@ Added independent network-site creation and an optional network-wide TFV permiss
 ## 2026-11-15: Native MCP derivative
 
 See [native architecture and release report](native-mcp/REPORT.md), [per-tool matrix](native-mcp/FEATURE-MATRIX.csv) and [migration instructions](native-mcp/INSTALL-MIGRATE.md). Baseline main 5fe9be4f (PR #68 already merged), upstream 5ec3612a / 2.4.1. Full source runtime pinned, transformed into TFV_Native_MCP; no separate plugin, SDK telemetry or automatic source sync. Source identity and GPL provenance verified; release remains a candidate pending network/HTTP/browser/provider validation.
+
+
+## 2026-11-18: ACHT dining typography fidelity
+
+Reuses already bundled Playfair Display and DM Sans OFL self-hosted fonts, adds Barlow Condensed 400–800 Latin/Latin-ext from Fontsource (OFL 1.1, full notice bundled). No new runtime dependency, server, remote font service or additional plugin. WordPress theme.json font families remain individually editable. Source-to-WordPress visual parity is not inferred from structural CI tests.

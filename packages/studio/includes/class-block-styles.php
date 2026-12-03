@@ -54,6 +54,16 @@ final class Block_Styles {
 	 * @return void
 	 */
 	public static function register() {
+		// Native core/image style: caption remains editable in the standard
+		// Gutenberg sidebar/canvas, while the overlay look is user-switchable.
+		register_block_style(
+			'core/image',
+			array(
+				'name'         => 'tfv-overlay-caption',
+				'label'        => __( 'TFV Overlay Caption', 'tfv-dynamic-studio' ),
+				'inline_style' => '.wp-block-image.is-style-tfv-overlay-caption{position:relative;overflow:hidden}.wp-block-image.is-style-tfv-overlay-caption img{display:block;width:100%;height:auto}.wp-block-image.is-style-tfv-overlay-caption figcaption{position:absolute;bottom:22px;left:30px;right:auto;width:auto;max-width:calc(100% - 60px);margin:0;padding:7px 11px;background:var(--wp--preset--color--tfv-surface,#f2eee4);color:var(--wp--preset--color--tfv-ink,#272927);font-size:10px;font-weight:600;letter-spacing:.15em;line-height:1.4}@media(max-width:580px){.wp-block-image.is-style-tfv-overlay-caption figcaption{bottom:14px;left:15px;max-width:calc(100% - 30px)}}',
+			)
+		);
 		foreach ( self::all() as $style ) {
 			foreach ( $style['blocks'] as $block ) {
 				register_block_style(

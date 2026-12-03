@@ -27,6 +27,7 @@
       "default": "55-45",
       "enum": [
         "50-50",
+        "49-51",
         "55-45",
         "65-35",
         "40-60"
@@ -44,6 +45,11 @@
     "reverse": {
       "type": "boolean",
       "default": false
+    },
+    "collapseAt": {
+      "type": "string",
+      "default": "781",
+      "enum": ["781", "860"]
     },
     "mobileOrder": {
       "type": "string",

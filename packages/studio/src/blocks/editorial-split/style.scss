@@ -5,6 +5,7 @@
 	min-height: var(--tfv-split-height, 560px);
 	--tfv-split-pad: clamp(25px, 5vw, 90px);
 	&.tfv-editorial-split--ratio-50-50 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	&.tfv-editorial-split--ratio-49-51 { grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); }
 	&.tfv-editorial-split--ratio-65-35 { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); }
 	&.tfv-editorial-split--ratio-40-60 { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
 	&.tfv-editorial-split--gap-small { gap: var(--wp--preset--spacing--30, 16px); }
@@ -25,8 +26,6 @@
 	}
 }
 @media (max-width: 781px) {
-	// Match the more-specific desktop ratio modifiers too. Without this selector
-	// --ratio-50-50 / --ratio-65-35 wins the cascade on narrow screens.
 	.tfv-editorial-split,
 	.tfv-editorial-split[class*="tfv-editorial-split--ratio-"],
 	.tfv-editorial-split:is(.block-editor-block-list__block) > .block-editor-inner-blocks > .block-editor-block-list__layout {
@@ -36,4 +35,15 @@
 	.tfv-editorial-split > .wp-block-group { padding: clamp(20px, 5vw, 48px); }
 	.tfv-editorial-split--mobile-reverse > :first-child { order: 2; }
 	.tfv-editorial-split--mobile-reverse > :nth-child(2) { order: 1; }
+}
+
+@media (max-width: 860px) {
+	.tfv-editorial-split--collapse-860[class*="tfv-editorial-split--ratio-"],
+	.tfv-editorial-split--collapse-860:is(.block-editor-block-list__block) > .block-editor-inner-blocks > .block-editor-block-list__layout {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+	}
+	.tfv-editorial-split--collapse-860 > .wp-block-group {
+		padding: clamp(20px, 5vw, 48px);
+	}
 }

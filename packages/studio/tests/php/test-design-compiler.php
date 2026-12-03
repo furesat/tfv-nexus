@@ -217,5 +217,60 @@ $duplicate_css = $aligned;
 $duplicate_css['nodes'][0]['children'][0]['source_style'] = 'text-align:left;text-align:center;';
 T::ok( ! Design_Compiler::compile( $duplicate_css )['ready_for_draft'], 'Ambiguous duplicate declarations cannot be imported' );
 
+
+/* ACHT Wilde Küche: native, editable split, typography, menu prices and caption. */
+$acht_ir = array(
+    'schema' => Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array(
+            'type'       => 'tfv-block',
+            'name'       => 'tfv/editorial-split',
+            'attributes' => array( 'ratio' => '49-51', 'minHeight' => 780 ),
+            'children'   => array(
+                array( 'type' => 'group', 'children' => array(
+                    array( 'type' => 'paragraph', 'text' => 'Photo licensed separately' ),
+                ) ),
+                array( 'type' => 'group', 'children' => array(
+                    array( 'type' => 'heading', 'text' => 'Wald. Feuer. Teller.', 'source_style' => 'font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-0.08em' ),
+                    array( 'type' => 'paragraph', 'text' => 'Wild aus verantwortungsvoller Herkunft.', 'source_style' => 'font-family:"DM Sans",Arial,sans-serif;font-size:18px;line-height:1.65' ),
+                    array( 'type' => 'columns', 'children' => array(
+                        array( 'type' => 'column', 'width' => '80%', 'children' => array(
+                            array( 'type' => 'heading', 'level' => 3, 'text' => 'Hirschragout aus dem Kupfertopf', 'source_style' => 'font-family:"Playfair Display";font-size:17px' ),
+                            array( 'type' => 'paragraph', 'text' => 'Preiselbeeren · Serviettenknödel' ),
+                        ) ),
+                        array( 'type' => 'column', 'width' => '20%', 'children' => array(
+                            array( 'type' => 'paragraph', 'text' => '€ 29', 'source_style' => 'text-align:right;font-family:"Barlow Condensed";font-weight:700;font-size:19px' ),
+                        ) ),
+                    ) ),
+                ) ),
+            ),
+        ),
+    ),
+);
+$acht_preview = Design_Compiler::compile( $acht_ir );
+T::ok( ! is_wp_error( $acht_preview ) && $acht_preview['ready_for_draft'], 'ACHT editorial menu compiles into native Gutenberg and Studio blocks' );
+if ( is_array( $acht_preview ) ) {
+    $acht_parsed = array_values( array_filter( parse_blocks( $acht_preview['markup'] ), static function ( $b ) { return ! empty( $b['blockName'] ); } ) );
+    T::same( 'tfv/editorial-split', $acht_parsed[0]['blockName'], 'Actual TFV split is the top-level block' );
+    T::same( '49-51', $acht_parsed[0]['attrs']['ratio'], 'Source 49/51 ratio survives as an editor control' );
+    T::same( 2, count( $acht_parsed[0]['innerBlocks'] ), 'Both separate editorial regions remain editable groups' );
+    T::contains( 'has-tfv-font-playfair-display-font-family', $acht_preview['markup'], 'Self-hosted Playfair font family maps to Gutenberg' );
+    T::contains( 'has-tfv-font-dm-sans-font-family', $acht_preview['markup'], 'Self-hosted DM Sans font family maps to Gutenberg' );
+    T::contains( 'has-tfv-font-barlow-condensed-font-family', $acht_preview['markup'], 'Licensed self-hosted Barlow maps to Gutenberg' );
+    T::contains( 'has-text-align-right', $acht_preview['markup'], 'Source prices remain right-aligned in a native column' );
+    T::same( 'unverified', $acht_preview['report']['visual_fidelity'], 'Structural acceptance does not claim visual parity' );
+}
+T::contains( 'is-style-tfv-overlay-caption', \TFV\Studio\Markup::image( 'https://example.com/dining.jpg', 'Cuisine', 17, 'is-style-tfv-overlay-caption', 'SYMBOLBILD · SAISONALE KÜCHE', 'overlay' ), 'Core image style allows a switchable overlay' );
+T::contains( '<figcaption class="wp-element-caption">SYMBOLBILD', \TFV\Studio\Markup::image( 'https://example.com/dining.jpg', 'Cuisine', 17, 'is-style-tfv-overlay-caption', 'SYMBOLBILD · SAISONALE KÜCHE', 'overlay' ), 'Caption text stays in the editable image instead of becoming a paragraph below' );
+$acht_bad_split = $acht_ir;
+$acht_bad_split['nodes'][0]['children'][] = array( 'type' => 'group', 'children' => array() );
+T::ok( ! Design_Compiler::compile( $acht_bad_split )['ready_for_draft'], 'Unverified three-panel split cannot silently compile' );
+$acht_unmapped_font = $acht_ir;
+$acht_unmapped_font['nodes'][0]['children'][1]['children'][0]['source_style'] = 'font-family:UnknownFace';
+T::ok( ! Design_Compiler::compile( $acht_unmapped_font )['ready_for_draft'], 'Unknown font blocks rather than silently falling back' );
+$acht_unmapped_css = $acht_ir;
+$acht_unmapped_css['nodes'][0]['children'][1]['children'][0]['source_style'] = 'font-family:"Playfair Display";filter:blur(2px)';
+T::ok( ! Design_Compiler::compile( $acht_unmapped_css )['ready_for_draft'], 'Unmapped design effect remains a visible fidelity blocker' );
+
 $bad_mode = Studio::run( 'compile-design', array( 'document' => $source, 'mode' => 'publish' ) );
 T::error( $bad_mode, 'Publish mode is forbidden' );

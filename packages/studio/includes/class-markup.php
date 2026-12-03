@@ -75,6 +75,13 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
+		$family     = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		$font_class = '';
+		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
+			$attrs['fontFamily'] = $family;
+			$font_class          = 'has-' . $family . '-font-family';
+		}
+		unset( $typography['fontFamily'] );
 		$align_class = '';
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
@@ -87,7 +94,7 @@ final class Markup {
 		if ( $css ) {
 			$attrs['style'] = array( 'typography' => $typography );
 		}
-		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s"%4$s>%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name, $align_class ) ), $text, $css ? ' style="' . esc_attr( $css ) . '"' : '' ) );
+		return self::block( 'heading', $attrs, sprintf( '<h%1$d class="%2$s"%4$s>%3$s</h%1$d>', $level, self::cls( array( 'wp-block-heading', $class_name, $font_class, $align_class ) ), $text, $css ? ' style="' . esc_attr( $css ) . '"' : '' ) );
 	}
 
 	/**
@@ -103,6 +110,12 @@ final class Markup {
 	public static function paragraph( $text, $class_name = '', $text_align = '', $typography = array(), $responsive = array() ) {
 		$attrs   = $class_name ? array( 'className' => $class_name ) : array();
 		$classes = array( $class_name );
+		$family  = isset( $typography['fontFamily'] ) ? $typography['fontFamily'] : '';
+		if ( in_array( $family, array( 'tfv-font-playfair-display', 'tfv-font-dm-sans', 'tfv-font-barlow-condensed' ), true ) ) {
+			$attrs['fontFamily'] = $family;
+			$classes[]           = 'has-' . $family . '-font-family';
+		}
+		unset( $typography['fontFamily'] );
 		if ( in_array( $text_align, array( 'left', 'center', 'right' ), true ) ) {
 			$attrs['textAlign'] = $text_align;
 			$classes[]          = 'has-text-align-' . $text_align;
@@ -130,6 +143,15 @@ final class Markup {
 		}
 		if ( ! empty( $style['lineHeight'] ) && preg_match( '/^[0-9](?:\.[0-9]{1,2})?$/', $style['lineHeight'] ) ) {
 			$css[] = 'line-height:' . $style['lineHeight'];
+		}
+		if ( ! empty( $style['fontWeight'] ) && preg_match( '/^(400|500|600|700|800)$/', $style['fontWeight'] ) ) {
+			$css[] = 'font-weight:' . $style['fontWeight'];
+		}
+		if ( ! empty( $style['letterSpacing'] ) && preg_match( '/^-?(?:0|[0-9]{1,2})(?:\\.[0-9]{1,3})?(?:px|em)$/', $style['letterSpacing'] ) ) {
+			$css[] = 'letter-spacing:' . $style['letterSpacing'];
+		}
+		if ( ! empty( $style['fontStyle'] ) && in_array( $style['fontStyle'], array( 'normal', 'italic' ), true ) ) {
+			$css[] = 'font-style:' . $style['fontStyle'];
 		}
 		return implode( ';', $css );
 	}
@@ -257,9 +279,11 @@ final class Markup {
 	 * @param string $alt   Alt text.
 	 * @param int    $id    Attachment ID (0 = external/bundled image).
 	 * @param string $class_name Extra class.
+	 * @param string $caption Caption text.
+	 * @param string $caption_style Overlay or normal caption display.
 	 * @return string
 	 */
-	public static function image( $url, $alt = '', $id = 0, $class_name = 'is-style-tfv-frame' ) {
+	public static function image( $url, $alt = '', $id = 0, $class_name = 'is-style-tfv-frame', $caption = '', $caption_style = '' ) {
 		$attrs = array();
 		if ( $id ) {
 			$attrs['id'] = (int) $id;
@@ -269,10 +293,14 @@ final class Markup {
 		if ( $class_name ) {
 			$attrs['className'] = $class_name;
 		}
+		if ( $caption_style && 'overlay' !== $caption_style && 'below' !== $caption_style ) {
+			return '';
+		}
+		$figcaption = '' !== $caption ? '<figcaption class="wp-element-caption">' . wp_kses_post( $caption ) . '</figcaption>' : '';
 		return self::block(
 			'image',
 			$attrs,
-			'<figure class="' . self::cls( array( 'wp-block-image', 'size-large', $class_name ) ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . ( $id ? ' class="wp-image-' . (int) $id . '"' : '' ) . '/></figure>'
+			'<figure class="' . self::cls( array( 'wp-block-image', 'size-large', $class_name ) ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"' . ( $id ? ' class="wp-image-' . (int) $id . '"' : '' ) . '/>' . $figcaption . '</figure>'
 		);
 	}
 

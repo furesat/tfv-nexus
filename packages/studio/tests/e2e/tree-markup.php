@@ -129,4 +129,31 @@ $out['Nexus Design Compiler native output'] = ! is_wp_error( $tfv_compiler_outpu
 	? $tfv_compiler_output['markup']
 	: 'ERROR: Design Compiler fixture rejected or its output is not editor-ready';
 
+
+// Source-grounded ACHT editorial split compiled from Design IR into
+// independently editable Gutenberg panels, price and font family.
+$acht_compiler_ir = array(
+    'schema' => \TFV\Studio\Design_Compiler::SCHEMA,
+    'nodes'  => array(
+        array(
+            'type' => 'tfv-block', 'name' => 'tfv/editorial-split',
+            'attributes' => array( 'ratio' => '49-51', 'collapseAt' => '860', 'minHeight' => 780 ),
+            'children' => array(
+                array( 'type' => 'group', 'children' => array( array( 'type' => 'paragraph', 'text' => 'Lizenzierte Fotografie einfügen' ) ) ),
+                array( 'type' => 'group', 'children' => array(
+                    array( 'type' => 'heading', 'text' => 'Wald. Feuer. Teller.', 'source_style' => 'font-family:"Playfair Display";font-weight:400;font-size:65px' ),
+                    array( 'type' => 'columns', 'children' => array(
+                        array( 'type' => 'column', 'width' => '80%', 'children' => array( array( 'type' => 'heading', 'level' => 3, 'text' => 'Hirschragout aus dem Kupfertopf' ) ) ),
+                        array( 'type' => 'column', 'width' => '20%', 'children' => array( array( 'type' => 'paragraph', 'text' => '€ 29', 'source_style' => 'font-family:"Barlow Condensed";font-weight:700;text-align:right' ) ) ),
+                    ) ),
+                ) ),
+            ),
+        ),
+    ),
+);
+$acht_compiled = \TFV\Studio\Design_Compiler::compile( $acht_compiler_ir );
+$out['Nexus Compiler ACHT Wilde Kueche'] = ! is_wp_error( $acht_compiled ) && ! empty( $acht_compiled['ready_for_draft'] )
+    ? $acht_compiled['markup']
+    : 'ERROR: ACHT visual fidelity fixture did not compile into native blocks';
+
 echo wp_json_encode( $out );
