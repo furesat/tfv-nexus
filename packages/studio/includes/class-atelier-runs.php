@@ -250,6 +250,27 @@ final class Atelier_Runs {
 				if ( is_wp_error( $artifact ) || $artifact['sha256'] !== $state['prototype']['sha256'] ) {
 					return self::error( 'Approved prototype bytes are no longer available.', 409 );
 				}
+				$route = $data['route'] ?? 'unresolved';
+				if ( ! in_array( $route, array( 'native-compiler', 'reviewed-component-needed', 'unresolved' ), true ) ) {
+					return self::error( 'Choose native-compiler, reviewed-component-needed or unresolved.' );
+				}
+				$event['route'] = $route;
+				$event['implementation_status'] = 'BLOCKED_OR_NOT_RUN';
+				if ( 'native-compiler' === $route ) {
+					$document = $data['design_ir'] ?? null;
+					$json = wp_json_encode( $document );
+					if ( ! is_array( $document ) || ! $json || strlen( $json ) > 24000 ) {
+						return self::error( 'Native route requires a bounded Design IR document (24 KB). Larger documents need separate compiler preview.' );
+					}
+					$preview = Design_Compiler::compile( $document );
+					if ( is_wp_error( $preview ) ) {
+						return $preview;
+					}
+					$event['design_ir'] = $document;
+					$event['design_ir_sha256'] = hash( 'sha256', $json );
+					$event['implementation_status'] = ! empty( $preview['ready_for_draft'] ) ? 'NATIVE_PREVIEW_READY_NOT_BUILT' : 'COMPILER_FIDELITY_BLOCKED';
+					$event['compiler_report'] = $preview['report'] ?? array();
+				}
 				$event['implementation']  = $data['implementation'];
 				$event['content_map']      = $data['content_map'];
 				$event['capability_gaps']  = $data['capability_gaps'];
