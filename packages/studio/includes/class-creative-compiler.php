@@ -9,8 +9,9 @@ namespace TFV\Studio;
 
 defined( 'ABSPATH' ) || exit;
 
+/** Atelier processing and validation. */
 final class Creative_Compiler {
-	const SCHEMA = 'tfv.creative-layout.v1';
+	const SCHEMA    = 'tfv.creative-layout.v1';
 	const MAX_BYTES = 262144;
 	const MAX_NODES = 64;
 	const MAX_DEPTH = 8;
@@ -20,43 +21,153 @@ final class Creative_Compiler {
 	 * can be added after security review and browser tests.
 	 */
 	const PROPERTIES = array(
-		'display', 'grid-template-columns', 'grid-template-rows', 'grid-auto-flow',
-		'grid-auto-columns', 'grid-auto-rows', 'grid-column', 'grid-row',
-		'flex-direction', 'flex-wrap', 'flex-grow', 'flex-shrink', 'flex-basis',
-		'align-items', 'align-self', 'align-content', 'justify-items', 'justify-self',
-		'justify-content', 'gap', 'row-gap', 'column-gap', 'order',
-		'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height',
-		'aspect-ratio', 'box-sizing', 'margin', 'margin-top', 'margin-right',
-		'margin-bottom', 'margin-left', 'padding', 'padding-top', 'padding-right',
-		'padding-bottom', 'padding-left', 'position', 'top', 'right', 'bottom', 'left',
-		'z-index', 'isolation', 'overflow', 'overflow-x', 'overflow-y',
-		'background', 'background-color', 'background-image', 'background-size',
-		'background-position', 'background-repeat', 'color', 'border', 'border-top',
-		'border-right', 'border-bottom', 'border-left', 'border-radius', 'box-shadow',
-		'font-family', 'font-size', 'font-weight', 'font-style', 'line-height',
-		'letter-spacing', 'text-align', 'text-transform', 'text-decoration',
-		'white-space', 'overflow-wrap', 'writing-mode', 'text-orientation',
-		'transform', 'transform-origin', 'clip-path',
+		'display',
+		'grid-template-columns',
+		'grid-template-rows',
+		'grid-auto-flow',
+		'grid-auto-columns',
+		'grid-auto-rows',
+		'grid-column',
+		'grid-row',
+		'flex-direction',
+		'flex-wrap',
+		'flex-grow',
+		'flex-shrink',
+		'flex-basis',
+		'align-items',
+		'align-self',
+		'align-content',
+		'justify-items',
+		'justify-self',
+		'justify-content',
+		'gap',
+		'row-gap',
+		'column-gap',
+		'order',
+		'width',
+		'min-width',
+		'max-width',
+		'height',
+		'min-height',
+		'max-height',
+		'aspect-ratio',
+		'box-sizing',
+		'margin',
+		'margin-top',
+		'margin-right',
+		'margin-bottom',
+		'margin-left',
+		'padding',
+		'padding-top',
+		'padding-right',
+		'padding-bottom',
+		'padding-left',
+		'position',
+		'top',
+		'right',
+		'bottom',
+		'left',
+		'z-index',
+		'isolation',
+		'overflow',
+		'overflow-x',
+		'overflow-y',
+		'background',
+		'background-color',
+		'background-image',
+		'background-size',
+		'background-position',
+		'background-repeat',
+		'color',
+		'border',
+		'border-top',
+		'border-right',
+		'border-bottom',
+		'border-left',
+		'border-radius',
+		'box-shadow',
+		'font-family',
+		'font-size',
+		'font-weight',
+		'font-style',
+		'line-height',
+		'letter-spacing',
+		'text-align',
+		'text-transform',
+		'text-decoration',
+		'white-space',
+		'overflow-wrap',
+		'writing-mode',
+		'text-orientation',
+		'transform',
+		'transform-origin',
+		'clip-path',
 	);
 
 	const FUNCTIONS = array(
-		'calc', 'min', 'max', 'clamp', 'minmax', 'repeat', 'fit-content',
-		'rgb', 'rgba', 'hsl', 'hsla', 'oklch', 'oklab', 'lab', 'lch',
-		'linear-gradient', 'radial-gradient', 'conic-gradient',
-		'repeating-linear-gradient', 'repeating-radial-gradient',
-		'translate', 'translatex', 'translatey', 'scale', 'scalex', 'scaley',
-		'rotate', 'skew', 'skewx', 'skewy', 'matrix',
-		'inset', 'circle', 'ellipse', 'polygon',
+		'calc',
+		'min',
+		'max',
+		'clamp',
+		'minmax',
+		'repeat',
+		'fit-content',
+		'rgb',
+		'rgba',
+		'hsl',
+		'hsla',
+		'oklch',
+		'oklab',
+		'lab',
+		'lch',
+		'linear-gradient',
+		'radial-gradient',
+		'conic-gradient',
+		'repeating-linear-gradient',
+		'repeating-radial-gradient',
+		'translate',
+		'translatex',
+		'translatey',
+		'scale',
+		'scalex',
+		'scaley',
+		'rotate',
+		'skew',
+		'skewx',
+		'skewy',
+		'matrix',
+		'inset',
+		'circle',
+		'ellipse',
+		'polygon',
 	);
 
+	/**
+	 * Error.
+	 *
+	 * @param mixed $message Input value.
+	 * @return mixed
+	 */
 	private static function error( $message ) {
 		return new \WP_Error( 'tfv_creative_layout', $message, array( 'status' => 400 ) );
 	}
 
+	/**
+	 * Slug.
+	 *
+	 * @param mixed $value Input value.
+	 * @return mixed
+	 */
 	private static function slug( $value ) {
 		return is_string( $value ) && preg_match( '/^[a-z][a-z0-9-]{0,39}$/D', $value );
 	}
 
+	/**
+	 * List array.
+	 *
+	 * @param mixed $value Input value.
+	 * @return mixed
+	 */
 	private static function list_array( $value ) {
 		return is_array( $value ) && ( array() === $value || array_keys( $value ) === range( 0, count( $value ) - 1 ) );
 	}
@@ -65,6 +176,9 @@ final class Creative_Compiler {
 	 * Strict token grammar: no selectors, URL functions, escapes, comments,
 	 * at-rules, custom properties, strings or declaration delimiters.
 	 * Browser support and visual effects still require actual preview.
+	 *
+	 * @param mixed $property Input value.
+	 * @param mixed $value Input value.
 	 */
 	private static function declaration( $property, $value ) {
 		if ( ! in_array( $property, self::PROPERTIES, true ) || ! is_string( $value ) || strlen( $value ) > 240 ) {
@@ -105,6 +219,14 @@ final class Creative_Compiler {
 		return $value;
 	}
 
+	/**
+	 * Styles.
+	 *
+	 * @param mixed $styles Input value.
+	 * @param mixed $selector Input value.
+	 * @param mixed $rules Input value.
+	 * @return mixed
+	 */
 	private static function styles( $styles, $selector, &$rules ) {
 		if ( ! is_array( $styles ) || array_diff( array_keys( $styles ), array( 'base', 'tablet', 'mobile' ) ) ) {
 			return self::error( 'Styles must use base, tablet and mobile objects.' );
@@ -133,25 +255,46 @@ final class Creative_Compiler {
 	 * Only allow native content nodes in this first bridge. The existing
 	 * compiler owns escaping and media validation. Special blocks are a
 	 * separate reviewed component route, not arbitrary source execution.
+	 *
+	 * @param mixed $value Input value.
 	 */
 	private static function inline_safe( $value ) {
-		return wp_kses( $value, array( 'a' => array( 'href' => true, 'title' => true ), 'strong' => array(), 'em' => array(), 'br' => array(), 'code' => array() ) ) === $value;
+		return wp_kses(
+			$value,
+			array(
+				'a'      => array(
+					'href'  => true,
+					'title' => true,
+				),
+				'strong' => array(),
+				'em'     => array(),
+				'br'     => array(),
+				'code'   => array(),
+			)
+		) === $value;
 	}
 
+	/**
+	 * Content nodes.
+	 *
+	 * @param mixed $nodes Input value.
+	 * @param mixed $depth Input value.
+	 * @return mixed
+	 */
 	private static function content_nodes( $nodes, $depth = 0 ) {
 		if ( ! self::list_array( $nodes ) || $depth > 16 ) {
 			return false;
 		}
 		$fields = array(
-			'group' => array( 'children' ),
-			'section' => array( 'children' ),
-			'heading' => array( 'level', 'text', 'html' ),
+			'group'     => array( 'children' ),
+			'section'   => array( 'children' ),
+			'heading'   => array( 'level', 'text', 'html' ),
 			'paragraph' => array( 'text', 'html' ),
-			'image' => array( 'media_id', 'alt' ),
-			'buttons' => array( 'items' ),
-			'list' => array( 'items' ),
-			'columns' => array( 'children' ),
-			'column' => array( 'width', 'children' ),
+			'image'     => array( 'media_id', 'alt' ),
+			'buttons'   => array( 'items' ),
+			'list'      => array( 'items' ),
+			'columns'   => array( 'children' ),
+			'column'    => array( 'width', 'children' ),
 		);
 		foreach ( $nodes as $node ) {
 			if ( ! is_array( $node ) || ! is_string( $node['type'] ?? null ) || ! isset( $fields[ $node['type'] ] ) || array_diff( array_keys( $node ), array_merge( array( 'type' ), $fields[ $node['type'] ] ) ) ) {
@@ -187,6 +330,15 @@ final class Creative_Compiler {
 		return true;
 	}
 
+	/**
+	 * Layout.
+	 *
+	 * @param mixed $node Input value.
+	 * @param mixed $scope Input value.
+	 * @param mixed $state Input value.
+	 * @param mixed $depth Input value.
+	 * @return mixed
+	 */
 	private static function layout( $node, $scope, &$state, $depth = 0 ) {
 		if ( ! is_array( $node ) || $depth > self::MAX_DEPTH || ++$state['count'] > self::MAX_NODES || array_diff( array_keys( $node ), array( 'id', 'kind', 'tag', 'styles', 'children', 'content_id' ) ) ) {
 			return self::error( 'Layout node invalid or budget exceeded.' );
@@ -196,9 +348,9 @@ final class Creative_Compiler {
 			return self::error( 'Every layout node needs a distinct stable slug.' );
 		}
 		$state['ids'][ $id ] = true;
-		$class = $scope . '-' . $id;
-		$selector = 0 === $depth ? '.' . $scope . '.' . $class : '.' . $scope . ' .' . $class;
-		$styles = self::styles( $node['styles'] ?? array(), $selector, $state['rules'] );
+		$class               = $scope . '-' . $id;
+		$selector            = 0 === $depth ? '.' . $scope . '.' . $class : '.' . $scope . ' .' . $class;
+		$styles              = self::styles( $node['styles'] ?? array(), $selector, $state['rules'] );
 		if ( is_wp_error( $styles ) ) {
 			return $styles;
 		}
@@ -206,7 +358,7 @@ final class Creative_Compiler {
 		if ( ! in_array( $tag, array( 'div', 'section', 'article', 'aside', 'header', 'footer' ), true ) ) {
 			return self::error( 'Unsupported semantic container tag.' );
 		}
-		$kind = $node['kind'] ?? '';
+		$kind  = $node['kind'] ?? '';
 		$inner = '';
 		if ( 'slot' === $kind ) {
 			$content_id = $node['content_id'] ?? '';
@@ -214,9 +366,17 @@ final class Creative_Compiler {
 				return self::error( 'Each content slot must refer to one unique native content region.' );
 			}
 			$state['used'][ $content_id ] = true;
-			$region = $state['content'][ $content_id ];
-			$inner = $region['markup'];
-			$state['map'][] = array( 'content_id' => $content_id, 'wrapper_class' => $class, 'editor' => 'NATIVE_GUTENBERG', 'component' => $region['component'] ?? null, 'content_fields' => $region['content_fields'] ?? array(), 'required_checks' => $region['required_checks'] ?? array(), 'verification' => 'CUSTOMER_ROLE_NOT_RUN' );
+			$region                       = $state['content'][ $content_id ];
+			$inner                        = $region['markup'];
+			$state['map'][]               = array(
+				'content_id'      => $content_id,
+				'wrapper_class'   => $class,
+				'editor'          => 'NATIVE_GUTENBERG',
+				'component'       => $region['component'] ?? null,
+				'content_fields'  => $region['content_fields'] ?? array(),
+				'required_checks' => $region['required_checks'] ?? array(),
+				'verification'    => 'CUSTOMER_ROLE_NOT_RUN',
+			);
 		} elseif ( 'group' === $kind ) {
 			if ( array_key_exists( 'content_id', $node ) || ! self::list_array( $node['children'] ?? null ) || ! $node['children'] ) {
 				return self::error( 'A layout group needs ordered child nodes.' );
@@ -231,7 +391,15 @@ final class Creative_Compiler {
 		} else {
 			return self::error( 'Unknown layout kind; use group or slot.' );
 		}
-		return Markup::group( $inner, array( 'class' => ( 0 === $depth ? $scope . ' ' : '' ) . $class, 'tag' => $tag, 'align' => 0 === $depth ? 'full' : '', 'layout' => array( 'type' => 'default' ) ) );
+		return Markup::group(
+			$inner,
+			array(
+				'class'  => ( 0 === $depth ? $scope . ' ' : '' ) . $class,
+				'tag'    => $tag,
+				'align'  => 0 === $depth ? 'full' : '',
+				'layout' => array( 'type' => 'default' ),
+			)
+		);
 	}
 
 	/**
@@ -250,15 +418,29 @@ final class Creative_Compiler {
 		if ( ! $json || strlen( $json ) > self::MAX_BYTES || ! self::list_array( $document['content'] ?? null ) || ! $document['content'] || count( $document['content'] ) > self::MAX_NODES || ! self::list_array( $document['unresolved_features'] ?? null ) || count( $document['unresolved_features'] ) > 32 ) {
 			return self::error( 'Document exceeds limits or is missing content/unresolved features.' );
 		}
-		$hash = hash( 'sha256', $json );
-		$scope = 'tfv-atelier-' . substr( $hash, 0, 20 );
-		$state = array( 'count' => 0, 'ids' => array(), 'content' => array(), 'used' => array(), 'map' => array(), 'rules' => array( 'base' => array(), 'tablet' => array(), 'mobile' => array() ) );
+		$hash     = hash( 'sha256', $json );
+		$scope    = 'tfv-atelier-' . substr( $hash, 0, 20 );
+		$state    = array(
+			'count'   => 0,
+			'ids'     => array(),
+			'content' => array(),
+			'used'    => array(),
+			'map'     => array(),
+			'rules'   => array(
+				'base'   => array(),
+				'tablet' => array(),
+				'mobile' => array(),
+			),
+		);
 		$blockers = array();
 		foreach ( $document['unresolved_features'] as $feature ) {
 			if ( ! is_string( $feature ) || '' === trim( $feature ) || strlen( $feature ) > 400 || wp_strip_all_tags( $feature ) !== $feature ) {
 				return self::error( 'Unresolved features must be bounded plain text.' );
 			}
-			$blockers[] = array( 'code' => 'REVIEWED_COMPONENT_NEEDED', 'feature' => $feature );
+			$blockers[] = array(
+				'code'    => 'REVIEWED_COMPONENT_NEEDED',
+				'feature' => $feature,
+			);
 		}
 		foreach ( $document['content'] as $region ) {
 			if ( ! is_array( $region ) || array_diff( array_keys( $region ), array( 'id', 'document', 'component' ) ) || ! self::slug( $region['id'] ?? null ) || isset( $state['content'][ $region['id'] ] ) || array_key_exists( 'document', $region ) === array_key_exists( 'component', $region ) ) {
@@ -270,7 +452,11 @@ final class Creative_Compiler {
 					return $result;
 				}
 				if ( empty( $result['ready_for_draft'] ) ) {
-					$blockers[] = array( 'code' => 'INTERACTIVE_COMPONENT_BLOCKED', 'content_id' => $region['id'], 'details' => $result['blockers'] );
+					$blockers[] = array(
+						'code'       => 'INTERACTIVE_COMPONENT_BLOCKED',
+						'content_id' => $region['id'],
+						'details'    => $result['blockers'],
+					);
 				}
 			} else {
 				if ( ! is_array( $region['document'] ) || ! self::content_nodes( $region['document']['nodes'] ?? null ) ) {
@@ -281,7 +467,11 @@ final class Creative_Compiler {
 					return $result;
 				}
 				if ( empty( $result['ready_for_draft'] ) ) {
-					$blockers[] = array( 'code' => 'NATIVE_CONTENT_BLOCKED', 'content_id' => $region['id'], 'details' => $result['report']['blockers'] );
+					$blockers[] = array(
+						'code'       => 'NATIVE_CONTENT_BLOCKED',
+						'content_id' => $region['id'],
+						'details'    => $result['report']['blockers'],
+					);
 				}
 			}
 			$state['content'][ $region['id'] ] = $result;
@@ -294,25 +484,28 @@ final class Creative_Compiler {
 			return self::error( 'Unplaced customer content is not allowed.' );
 		}
 		$css = implode( "\n", $state['rules']['base'] );
-		foreach ( array( 'tablet' => 1024, 'mobile' => 600 ) as $viewport => $width ) {
+		foreach ( array(
+			'tablet' => 1024,
+			'mobile' => 600,
+		) as $viewport => $width ) {
 			if ( $state['rules'][ $viewport ] ) {
 				$css .= "\n@media (max-width:" . $width . "px){\n" . implode( "\n", $state['rules'][ $viewport ] ) . "\n}";
 			}
 		}
 		return array(
-			'schema' => self::SCHEMA,
-			'document_sha256' => $hash,
-			'scope_class' => $scope,
-			'markup' => $markup,
-			'scoped_css' => $css,
-			'content_map' => $state['map'],
-			'blockers' => $blockers,
+			'schema'                          => self::SCHEMA,
+			'document_sha256'                 => $hash,
+			'scope_class'                     => $scope,
+			'markup'                          => $markup,
+			'scoped_css'                      => $css,
+			'content_map'                     => $state['map'],
+			'blockers'                        => $blockers,
 			'ready_for_guarded_draft_preview' => ! $blockers,
-			'status' => $blockers ? 'BLOCKED' : 'PREVIEW_ONLY',
-			'visual_status' => 'NOT_RUN',
-			'editor_status' => 'NOT_RUN',
-			'publish_authority' => 'NOT_GRANTED',
-			'next' => 'Review generated markup and scoped CSS; use existing guarded draft and site style operations only after authorization. Test actual customer edits and desktop/tablet/mobile fidelity. Unreported source features and unsupported CSS values are not automatically detected.',
+			'status'                          => $blockers ? 'BLOCKED' : 'PREVIEW_ONLY',
+			'visual_status'                   => 'NOT_RUN',
+			'editor_status'                   => 'NOT_RUN',
+			'publish_authority'               => 'NOT_GRANTED',
+			'next'                            => 'Review generated markup and scoped CSS; use existing guarded draft and site style operations only after authorization. Test actual customer edits and desktop/tablet/mobile fidelity. Unreported source features and unsupported CSS values are not automatically detected.',
 		);
 	}
 
@@ -330,7 +523,7 @@ final class Creative_Compiler {
 		if ( is_wp_error( $run ) ) {
 			return $run;
 		}
-		if ( (int) $run['site_id'] !== get_current_blog_id() || (int) $run['user'] !== get_current_user_id() || 'design-first' !== $run['priority'] || 'SELECTED' !== ( $run['project_design']['stage'] ?? '' ) ) {
+		if ( get_current_blog_id() !== (int) $run['site_id'] || get_current_user_id() !== (int) $run['user'] || 'design-first' !== $run['priority'] || 'SELECTED' !== ( $run['project_design']['stage'] ?? '' ) ) {
 			return new \WP_Error( 'tfv_creative_choice_required', 'Complete the actual design-first owner choices on this site before creative compilation.', array( 'status' => 409 ) );
 		}
 		return self::compile( $input['document'] ?? null );

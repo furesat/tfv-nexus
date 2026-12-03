@@ -395,13 +395,13 @@ final class Skill_Runs {
 			$atlas    = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
 			$expected = is_array( $atlas ) && isset( $atlas['records'] ) ? wp_list_pluck( $atlas['records'], 'id' ) : array();
 			$used     = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
-			$freedom = ! empty( $run['project_design']['creative_freedom'] ) && Modules::active( 'atelier' );
+			$freedom  = ! empty( $run['project_design']['creative_freedom'] ) && Modules::active( 'atelier' );
 			if ( count( $used ) !== count( array_unique( $used ) ) || array_diff( $used, $expected ) || ( ! $freedom && ( 27 !== count( $expected ) || 27 !== count( $used ) || array_diff( $expected, $used ) ) ) ) {
 				$errors[] = '$.source_coverage: no invented or duplicate ids; all 27 bundled AGDI sources are required outside design-first Atelier mode.';
 			}
 			if ( $freedom && count( $used ) < 27 ) {
 				$facts['atelier_sources_used'] = count( $used );
-				$warnings[] = 'Design-first Atelier: research coverage is optional. Unlisted sources were not claimed as consulted.';
+				$warnings[]                    = 'Design-first Atelier: research coverage is optional. Unlisted sources were not claimed as consulted.';
 			}
 			foreach ( isset( $data['source_coverage'] ) ? $data['source_coverage'] : array() as $i => $coverage ) {
 				foreach ( isset( $atlas['records'] ) ? $atlas['records'] : array() as $source ) {
@@ -511,7 +511,7 @@ final class Skill_Runs {
 					}
 					if ( $score >= 75 || $identical_structure ) {
 						if ( $freedom ) {
-							$warnings[] = 'Atelier originality review (declared similarity, not visual proof): ' . '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
+							$warnings[] = 'Atelier originality review (declared similarity, not visual proof): $.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
 						} else {
 							$errors[] = '$.selected_direction: approximate portfolio clone of ' . $existing['id'] . ' (' . $score . '/100 declared signature similarity). Regenerate structural layout or request a manual brand-continuity review.';
 						}
@@ -544,7 +544,7 @@ final class Skill_Runs {
 						}
 						if ( $style_similarity >= 75 ) {
 							if ( $freedom ) {
-								$warnings[] = 'Atelier originality review (declared similarity, not visual proof): ' . '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
+								$warnings[] = 'Atelier originality review (declared similarity, not visual proof): $.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
 							} else {
 								$errors[] = '$.selected_direction: visual DNA repeats ' . $existing['id'] . ' (' . $style_similarity . '/100 declared design grammar). Choose a different type system, color relationship and/or rhythm.';
 							}

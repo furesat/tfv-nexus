@@ -17,50 +17,94 @@ final class Atelier_Components {
 
 	const VERSION = 'tfv.atelier-components.v1';
 
+	/**
+	 * Catalog.
+	 *
+	 * @return mixed
+	 */
 	private static function catalog() {
 		return array(
-			'gallery.v1' => array(
-				'block' => 'tfv/gallery',
-				'content' => array( 'images' ),
+			'gallery.v1'     => array(
+				'block'        => 'tfv/gallery',
+				'content'      => array( 'images' ),
 				'presentation' => array( 'layout', 'columns', 'columnsTablet', 'columnsMobile', 'gap', 'ratio', 'lightbox', 'captions', 'hover', 'transition', 'showArrows', 'showDots' ),
-				'checks' => array( 'media_replace', 'caption_edit', 'alt_edit', 'reorder', 'keyboard', 'touch', 'lightbox_escape_focus', 'reduced_motion' ),
+				'checks'       => array( 'media_replace', 'caption_edit', 'alt_edit', 'reorder', 'keyboard', 'touch', 'lightbox_escape_focus', 'reduced_motion' ),
 			),
 			'depth-scene.v1' => array(
-				'block' => 'tfv/depth-scene',
-				'content' => array( 'headline', 'poster', 'poster_alt' ),
+				'block'        => 'tfv/depth-scene',
+				'content'      => array( 'headline', 'poster', 'poster_alt' ),
 				'presentation' => array( 'tilt', 'motion_enabled' ),
-				'checks' => array( 'headline_edit', 'media_replace', 'alt_edit', 'reduced_motion', 'touch_fallback' ),
+				'checks'       => array( 'headline_edit', 'media_replace', 'alt_edit', 'reduced_motion', 'touch_fallback' ),
 			),
-			'inquiry.v1' => array(
-				'block' => 'tfv/inquiry-form',
-				'content' => array( 'formName', 'labels', 'consentText', 'successMessage', 'interestLabel', 'interestOptions', 'showPhone', 'showDates', 'showGuests', 'showInterest' ),
+			'inquiry.v1'     => array(
+				'block'        => 'tfv/inquiry-form',
+				'content'      => array( 'formName', 'labels', 'consentText', 'successMessage', 'interestLabel', 'interestOptions', 'showPhone', 'showDates', 'showGuests', 'showInterest' ),
 				'presentation' => array( 'variant' ),
-				'checks' => array( 'labels_edit', 'options_edit', 'consent_edit', 'success_message_edit', 'keyboard', 'validation', 'privacy', 'authorized_test_delivery' ),
+				'checks'       => array( 'labels_edit', 'options_edit', 'consent_edit', 'success_message_edit', 'keyboard', 'validation', 'privacy', 'authorized_test_delivery' ),
 			),
 		);
 	}
 
+	/**
+	 * Error.
+	 *
+	 * @param mixed $message Input value.
+	 * @return mixed
+	 */
 	private static function error( $message ) {
 		return new \WP_Error( 'tfv_atelier_component', $message, array( 'status' => 400 ) );
 	}
 
+	/**
+	 * List array.
+	 *
+	 * @param mixed $value Input value.
+	 * @return mixed
+	 */
 	private static function list_array( $value ) {
 		return is_array( $value ) && ( array() === $value || array_keys( $value ) === range( 0, count( $value ) - 1 ) );
 	}
 
-	private static function plain( $value, $max = 500, $empty = false ) {
-		return is_string( $value ) && strlen( $value ) <= $max && ( $empty || '' !== trim( $value ) ) && wp_strip_all_tags( $value ) === $value && ! preg_match( Skill_Runs::INJECTION, $value ) && ! preg_match( '/[\x00-\x08\x0B\x0C\x0E-\x1F]/', $value );
+	/**
+	 * Plain.
+	 *
+	 * @param mixed $value Input value.
+	 * @param mixed $max Input value.
+	 * @param mixed $allow_empty Input value.
+	 * @return mixed
+	 */
+	private static function plain( $value, $max = 500, $allow_empty = false ) {
+		return is_string( $value ) && strlen( $value ) <= $max && ( $allow_empty || '' !== trim( $value ) ) && wp_strip_all_tags( $value ) === $value && ! preg_match( Skill_Runs::INJECTION, $value ) && ! preg_match( '/[\x00-\x08\x0B\x0C\x0E-\x1F]/', $value );
 	}
 
+	/**
+	 * Same value.
+	 *
+	 * @param mixed $expected Input value.
+	 * @param mixed $actual Input value.
+	 * @return mixed
+	 */
 	private static function same_value( $expected, $actual ) {
 		// WordPress number schemas may normalize an integral number to float.
 		return $expected === $actual || ( is_int( $expected ) && is_float( $actual ) && (float) $expected === $actual );
 	}
 
+	/**
+	 * Local image.
+	 *
+	 * @param mixed $id Input value.
+	 * @return mixed
+	 */
 	private static function local_image( $id ) {
 		return is_int( $id ) && $id > 0 && wp_attachment_is_image( $id ) && current_user_can( 'read_post', $id ) && (bool) wp_get_attachment_image_url( $id, 'large' );
 	}
 
+	/**
+	 * Runtime.
+	 *
+	 * @param mixed $definition Input value.
+	 * @return mixed
+	 */
 	private static function runtime( $definition ) {
 		$type = \WP_Block_Type_Registry::get_instance()->get_registered( $definition['block'] );
 		if ( ! $type || ! $type->is_dynamic() ) {
@@ -85,15 +129,20 @@ final class Atelier_Components {
 		}
 		$out = array();
 		foreach ( self::catalog() as $id => $entry ) {
-			$type = self::runtime( $entry );
-			$entry['id'] = $id;
-			$entry['status'] = $type ? 'RUNTIME_REGISTERED_UNVERIFIED' : 'MISSING_OR_SCHEMA_DRIFT';
-			$entry['attributes'] = $type ? array_intersect_key( $type->attributes, array_flip( array_merge( $entry['content'], $entry['presentation'] ) ) ) : array();
-			$entry['editor_status'] = 'NOT_RUN';
+			$type                       = self::runtime( $entry );
+			$entry['id']                = $id;
+			$entry['status']            = $type ? 'RUNTIME_REGISTERED_UNVERIFIED' : 'MISSING_OR_SCHEMA_DRIFT';
+			$entry['attributes']        = $type ? array_intersect_key( $type->attributes, array_flip( array_merge( $entry['content'], $entry['presentation'] ) ) ) : array();
+			$entry['editor_status']     = 'NOT_RUN';
 			$entry['functional_status'] = 'NOT_RUN';
-			$out[] = $entry;
+			$out[]                      = $entry;
 		}
-		return array( 'schema' => self::VERSION, 'components' => $out, 'extension' => 'For other interactions implement a reviewed native component in the repository, register an explicit adapter with field validators and test it in disposable staging. No arbitrary JS/PHP import.', 'publish_authority' => 'NOT_GRANTED' );
+		return array(
+			'schema'            => self::VERSION,
+			'components'        => $out,
+			'extension'         => 'For other interactions implement a reviewed native component in the repository, register an explicit adapter with field validators and test it in disposable staging. No arbitrary JS/PHP import.',
+			'publish_authority' => 'NOT_GRANTED',
+		);
 	}
 
 	/**
@@ -107,13 +156,22 @@ final class Atelier_Components {
 		if ( ! is_array( $spec ) || array_diff( array_keys( $spec ), array( 'id', 'content', 'presentation' ) ) || ! is_string( $spec['id'] ?? null ) || ! is_array( $spec['content'] ?? null ) || ! is_array( $spec['presentation'] ?? null ) || strlen( (string) wp_json_encode( $spec ) ) > 48000 ) {
 			return self::error( 'Invalid bounded component contract.' );
 		}
-		$id = $spec['id'];
+		$id         = $spec['id'];
 		$definition = self::catalog()[ $id ] ?? null;
 		if ( ! $definition ) {
 			return self::error( 'Unknown component; use the reviewed component development route.' );
 		}
 		if ( ! self::runtime( $definition ) ) {
-			return array( 'markup' => '', 'blockers' => array( array( 'code' => 'COMPONENT_UNAVAILABLE', 'component' => $id ) ), 'ready_for_draft' => false );
+			return array(
+				'markup'          => '',
+				'blockers'        => array(
+					array(
+						'code'      => 'COMPONENT_UNAVAILABLE',
+						'component' => $id,
+					),
+				),
+				'ready_for_draft' => false,
+			);
 		}
 		$content = $spec['content'];
 		$style   = $spec['presentation'];
@@ -160,12 +218,25 @@ final class Atelier_Components {
 				}
 			}
 			$consent = $content['consentText'] ?? null;
-			if ( ! is_string( $consent ) || strlen( $consent ) > 1500 || '' === trim( wp_strip_all_tags( $consent ) ) || wp_kses( $consent, array( 'a' => array( 'href' => true, 'title' => true ), 'strong' => array() ) ) !== $consent || preg_match( Skill_Runs::INJECTION, $consent ) ) {
+			if ( ! is_string( $consent ) || strlen( $consent ) > 1500 || '' === trim( wp_strip_all_tags( $consent ) ) || wp_kses(
+				$consent,
+				array(
+					'a'      => array(
+						'href'  => true,
+						'title' => true,
+					),
+					'strong' => array(),
+				)
+			) !== $consent || preg_match( Skill_Runs::INJECTION, $consent ) ) {
 				return self::error( 'Consent must contain readable text and may include a safe privacy-policy link.' );
 			}
-			$labels = $content['labels'] ?? null;
+			$labels   = $content['labels'] ?? null;
 			$required = array( 'name', 'email', 'message', 'submit' );
-			foreach ( array( 'showPhone' => array( 'phone' ), 'showDates' => array( 'dateFrom', 'dateTo' ), 'showGuests' => array( 'guests' ) ) as $toggle => $fields ) {
+			foreach ( array(
+				'showPhone'  => array( 'phone' ),
+				'showDates'  => array( 'dateFrom', 'dateTo' ),
+				'showGuests' => array( 'guests' ),
+			) as $toggle => $fields ) {
 				if ( ! is_bool( $content[ $toggle ] ?? null ) ) {
 					return self::error( 'Explicitly choose the inquiry field visibility.' );
 				}
@@ -221,14 +292,14 @@ final class Atelier_Components {
 			}
 		}
 		return array(
-			'markup' => Markup::block( $definition['block'], $prepared ),
-			'blockers' => array(),
-			'ready_for_draft' => true,
-			'component' => $id,
-			'block' => $definition['block'],
-			'content_fields' => array_keys( $content ),
-			'required_checks' => $definition['checks'],
-			'editor_status' => 'NOT_RUN',
+			'markup'            => Markup::block( $definition['block'], $prepared ),
+			'blockers'          => array(),
+			'ready_for_draft'   => true,
+			'component'         => $id,
+			'block'             => $definition['block'],
+			'content_fields'    => array_keys( $content ),
+			'required_checks'   => $definition['checks'],
+			'editor_status'     => 'NOT_RUN',
 			'functional_status' => 'NOT_RUN',
 		);
 	}

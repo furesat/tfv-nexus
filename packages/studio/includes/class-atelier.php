@@ -4,10 +4,12 @@
  *
  * @package TFV\Studio
  */
+
 namespace TFV\Studio;
 
 defined( 'ABSPATH' ) || exit;
 
+/** Advisory Atelier protocol. */
 final class Atelier {
 
 	const AXES = array( 'composition', 'reading_path', 'first_decision', 'proof', 'typography', 'imagery', 'interaction', 'rhythm' );
@@ -25,27 +27,27 @@ final class Atelier {
 		}
 		if ( 'compare' !== ( $input['action'] ?? 'protocol' ) ) {
 			return array(
-				'version' => 'tfv.atelier.v1',
-				'resources' => 'OPTIONAL_DURING_EXPLORATION',
-				'execution' => 'CONNECTED_CLIENT_ONLY: use the existing ChatGPT or Claude session and available MCP tools. No separate paid model API, key or autonomous provider calls.',
-				'roles' => array(
-					'genesis' => 'Explore freely; preserve the first intuition; no required palette, layout, source quota or style during exploration.',
-					'mirror' => 'Observe actual prototype without its intent where possible. Record visible problems and structural repetition; no invented visual evidence.',
-					'director' => 'Keep, refine or reimagine with a concrete reason. A strong first idea may survive. Stop on budget or lack of improvement.',
+				'version'           => 'tfv.atelier.v1',
+				'resources'         => 'OPTIONAL_DURING_EXPLORATION',
+				'execution'         => 'CONNECTED_CLIENT_ONLY: use the existing ChatGPT or Claude session and available MCP tools. No separate paid model API, key or autonomous provider calls.',
+				'roles'             => array(
+					'genesis'   => 'Explore freely; preserve the first intuition; no required palette, layout, source quota or style during exploration.',
+					'mirror'    => 'Observe actual prototype without its intent where possible. Record visible problems and structural repetition; no invented visual evidence.',
+					'director'  => 'Keep, refine or reimagine with a concrete reason. A strong first idea may survive. Stop on budget or lack of improvement.',
 					'developer' => 'Translate selected vision into editable content and approved presentation. Report unsupported features rather than silently substitute.',
 				),
-				'project_choice' => 'Preserve owner-selected priority, palette and direction gates. In explicitly selected design-first Atelier projects research is optional; declare intuition honestly. Strict mode remains sourced.',
-				'axes' => self::AXES,
-				'limits' => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
-				'provenance' => 'No model is executed by this tool. Use single-model-role-procedure unless separate client sessions actually ran; the plugin cannot start those sessions. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
-				'visual_status' => 'NOT_RUN',
-				'creative_sandbox' => array(
-					'runner' => 'scripts/atelier/sandbox.mjs in the Nexus repository',
-					'status' => 'EXTERNAL_OPERATOR_RUNTIME_REQUIRED',
-					'usage' => 'Explore standalone HTML/CSS/JS with embedded assets in an audited, isolated local container. Import actual visual evidence through authorized journal tools only. No fixed layouts or source quotas.',
+				'project_choice'    => 'Preserve owner-selected priority, palette and direction gates. In explicitly selected design-first Atelier projects research is optional; declare intuition honestly. Strict mode remains sourced.',
+				'axes'              => self::AXES,
+				'limits'            => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
+				'provenance'        => 'No model is executed by this tool. Use single-model-role-procedure unless separate client sessions actually ran; the plugin cannot start those sessions. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
+				'visual_status'     => 'NOT_RUN',
+				'creative_sandbox'  => array(
+					'runner'      => 'scripts/atelier/sandbox.mjs in the Nexus repository',
+					'status'      => 'EXTERNAL_OPERATOR_RUNTIME_REQUIRED',
+					'usage'       => 'Explore standalone HTML/CSS/JS with embedded assets in an audited, isolated local container. Import actual visual evidence through authorized journal tools only. No fixed layouts or source quotas.',
 					'limitations' => 'Requires a verified pinned renderer image and trusted Docker host. WordPress does not execute the experiment or manage containers. Never claim rendered evidence without a successful real run.',
 				),
-				'implementation' => 'Use existing capability discovery, preview-design and compile-design for supported native structures. For owner-selected design-first runs use atelier-preview-creative for original scoped layouts with native content. Discover reviewed interactive adapters with atelier-components. Other interactions require reviewed component code and staging tests. Record draft review, repair-plan, new capture and finish-review; never execute arbitrary code or publish from the journal.',
+				'implementation'    => 'Use existing capability discovery, preview-design and compile-design for supported native structures. For owner-selected design-first runs use atelier-preview-creative for original scoped layouts with native content. Discover reviewed interactive adapters with atelier-components. Other interactions require reviewed component code and staging tests. Record draft review, repair-plan, new capture and finish-review; never execute arbitrary code or publish from the journal.',
 				'publish_authority' => 'NOT_GRANTED',
 			);
 		}
@@ -63,7 +65,7 @@ final class Atelier {
 			if ( is_wp_error( $other ) ) {
 				return $other;
 			}
-			$same = array();
+			$same      = array();
 			$different = array();
 			foreach ( self::AXES as $axis ) {
 				if ( $candidate[ $axis ] === $other[ $axis ] ) {
@@ -74,18 +76,18 @@ final class Atelier {
 			}
 			$structure = array( 'composition', 'reading_path', 'first_decision', 'proof', 'interaction' );
 			$results[] = array(
-				'id' => $other['id'],
-				'matching_axes' => $same,
+				'id'             => $other['id'],
+				'matching_axes'  => $same,
 				'different_axes' => $different,
-				'review' => count( array_intersect( $structure, $same ) ) >= 4 ? 'REVIEW_STRUCTURAL_REPETITION' : 'MANUAL_REVIEW',
+				'review'         => count( array_intersect( $structure, $same ) ) >= 4 ? 'REVIEW_STRUCTURAL_REPETITION' : 'MANUAL_REVIEW',
 			);
 		}
 		return array(
-			'candidate' => $candidate['id'],
-			'comparisons' => $results,
-			'status' => empty( $results ) ? 'NO_REFERENCE_DATA' : 'ADVISORY_ONLY',
-			'method' => 'Exact normalized agent-supplied labels; not image analysis or semantic similarity. Different wording may hide a clone. Verify real wireframes, interaction paths and screenshots independently.',
-			'visual_status' => 'NOT_RUN',
+			'candidate'         => $candidate['id'],
+			'comparisons'       => $results,
+			'status'            => empty( $results ) ? 'NO_REFERENCE_DATA' : 'ADVISORY_ONLY',
+			'method'            => 'Exact normalized agent-supplied labels; not image analysis or semantic similarity. Different wording may hide a clone. Verify real wireframes, interaction paths and screenshots independently.',
+			'visual_status'     => 'NOT_RUN',
 			'publish_authority' => 'NOT_GRANTED',
 		);
 	}

@@ -21,15 +21,16 @@ final class Project_Design {
 	 * Start the project selection after the owner has chosen the priority.
 	 *
 	 * @param string $method Manual or delegated priority selection.
+	 * @param string $priority Owner design priority.
 	 * @return array
 	 */
 	public static function initial( $method, $priority = 'editability-first' ) {
 		return array(
-			'stage'           => 'PALETTES_REQUIRED',
-			'revision'        => 0,
-			'priority_method' => $method,
+			'stage'            => 'PALETTES_REQUIRED',
+			'revision'         => 0,
+			'priority_method'  => $method,
 			'creative_freedom' => 'design-first' === $priority && Modules::active( 'atelier' ),
-			'instructions'    => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
+			'instructions'     => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
 		);
 	}
 
@@ -94,8 +95,8 @@ final class Project_Design {
 			unset( $channel );
 			return 0.2126 * $rgb[0] + 0.7152 * $rgb[1] + 0.0722 * $rgb[2];
 		};
-		$a = $luminance( $foreground );
-		$b = $luminance( $background );
+		$a         = $luminance( $foreground );
+		$b         = $luminance( $background );
 		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 ) >= 4.5;
 	}
 
@@ -104,6 +105,7 @@ final class Project_Design {
 	 *
 	 * @param array $options    Numbered candidates.
 	 * @param bool  $directions Whether these are design routes.
+	 * @param bool  $freedom Whether Atelier creative freedom applies.
 	 * @return array|\WP_Error
 	 */
 	private static function options( array $options, $directions, $freedom = false ) {

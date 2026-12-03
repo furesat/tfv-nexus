@@ -63,6 +63,43 @@ jobs:
         with:
           name: native-mcp-candidate
           path: packages/studio/dist/*
+  single-site:
+    needs: package
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: native-disposable
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -pnative-disposable"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, zip, gd, mbstring
+          tools: wp-cli
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-mcp-candidate
+          path: candidate
+      - name: Create disposable WordPress single site
+        run: |
+          mkdir -p /tmp/single-wp
+          wp core download --version=6.9.8 --path=/tmp/single-wp
+          wp config create --path=/tmp/single-wp --dbname=single_qa --dbuser=root --dbpass=native-disposable --dbhost=127.0.0.1
+          wp db create --path=/tmp/single-wp
+          wp core install --path=/tmp/single-wp --url=http://localhost:18993 --title='Disposable QA' --admin_user=native-owner --admin_password=native-disposable-only --admin_email=qa@example.test --skip-email
+          unzip -q candidate/tfv-dynamic-studio.zip -d /tmp/single-wp/wp-content/plugins
+          wp plugin activate tfv-dynamic-studio --path=/tmp/single-wp
+      - name: Run complete Studio single-site regressions
+        env:
+          WP_ROOT: /tmp/single-wp
+          WP_HOST: localhost:18993
+        run: php packages/studio/tests/php/run.php
   multisite:
     needs: package
     runs-on: ubuntu-latest
