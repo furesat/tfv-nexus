@@ -19,5 +19,5 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - name: Run mock API and capture policy tests
+      - name: Run offline evidence and capture policy tests
         run: node --test scripts/atelier/*.test.mjs
