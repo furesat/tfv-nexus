@@ -1,0 +1,9 @@
+SPDX-License-Identifier: CC-BY-4.0
+
+Design Architecture Director Studio portable Skill.
+The original package declares Creative Commons Attribution 4.0 International.
+This update preserves that license and the original source/research provenance.
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Research notes are original summaries and links, not permission to copy third-party
+articles, fonts or photographs. Asset licenses must be checked individually.

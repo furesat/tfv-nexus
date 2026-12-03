@@ -1,0 +1,66 @@
+{
+ "phase": 1,
+ "generated": "2026-11-24",
+ "files": {
+  "CHANGELOG.md": {
+   "sha256": "5644a0b91f1cf911d9594e46e6f7b3f997f37ed20c3c484eaae4eb010192fd8d",
+   "bytes": 158
+  },
+  "COLOR/colorhunt_lists_index.tsv": {
+   "sha256": "6040694ca2c4043700539ce4c471207932ae1ac05d094c165fb9f151a1f0601b",
+   "bytes": 36144
+  },
+  "COLOR/fontpair_palettes_index.tsv": {
+   "sha256": "270073bb631df9b9dd900a5f0cb7cdc01edbde6d8654fa81e2274383d777e1c8",
+   "bytes": 105220
+  },
+  "MASTER_INDEX.txt": {
+   "sha256": "cc897c02b1f9be620562101188823cb0c81a3d29bba42e6c37690f32a42cee8a",
+   "bytes": 1543
+  },
+  "QUALITY_REPORT.txt": {
+   "sha256": "3b132e3b84163bcb90ad9eda338de18486eaf9df80975db38c667a02b33d7737",
+   "bytes": 1006
+  },
+  "RAW/COLOR/colorhunt_popular_alltime_top100_reconstructed.txt": {
+   "sha256": "833fac78f2230eb7213b5ecc5bca541f2bc22b9d61d1f4b974b6352f292cc103",
+   "bytes": 4392
+  },
+  "RAW/COLOR/colorhunt_popular_month_top30_reconstructed.txt": {
+   "sha256": "8dad570b3bc7fd5038b11cfd86f8963d60298782313ef3e7343a8cc896440e4d",
+   "bytes": 1253
+  },
+  "RAW/COLOR/colorhunt_popular_year_top100_reconstructed.txt": {
+   "sha256": "e888ba73a85e9b6b4fd2f6e83d10e947de51d601d3951745600767b7d868c7dc",
+   "bytes": 4293
+  },
+  "RAW/COLOR/fontpair_palettes_463_reconstructed.txt": {
+   "sha256": "fcfa1a9de1464440dd051fab7c0a47eba6614c5e34c05e1d0eaeb6c768045f76",
+   "bytes": 26893
+  },
+  "RAW/LAND_BOOK/README.txt": {
+   "sha256": "0a39fdca4eb89726b2800b6fa71620412c4c1a5e6fe77e311d2fe895b2843be5",
+   "bytes": 1101
+  },
+  "RAW/OTHER_SOURCES/README.txt": {
+   "sha256": "f7022151bf47c4ee780c89ac015b74a25c5c403a120e6a11a67752d18fef41c8",
+   "bytes": 95
+  },
+  "RAW/TYPOGRAPHY/fontpair_300_pairings.txt": {
+   "sha256": "3ebfae3b45cf1ae070b3ef96e554ae39aba7b12e69aaa1fb0c0e5f1a8168c857",
+   "bytes": 8548
+  },
+  "README.md": {
+   "sha256": "5207a6c8cbb1d882376ccbf73568e051883f987c5b4dd7bf2ec94d2727cf9d4c",
+   "bytes": 673
+  },
+  "SOURCES/SOURCE_REGISTRY.txt": {
+   "sha256": "4986133bc04ade7832a2b71c2e2ed900c3c2da276c387d6938fd7c748723a9bd",
+   "bytes": 986
+  },
+  "TYPOGRAPHY/fontpair_300_pairings_index.tsv": {
+   "sha256": "202a4731b76de5b2183d0b972b7916d8f730b71b5fcc4961e2731137d8073013",
+   "bytes": 30009
+  }
+ }
+}

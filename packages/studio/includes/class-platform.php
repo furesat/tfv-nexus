@@ -24,6 +24,8 @@ use TFV\Studio\Tree\Page_Tools;
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/class-design-knowledge.php';
+
 /**
  * Definitions and handlers of the platform abilities.
  */
@@ -103,6 +105,24 @@ final class Platform {
 				'required'    => array(),
 			),
 		);
+		if ( Modules::active( 'design-knowledge' ) ) {
+			$defs['get-design-knowledge'] = array(
+				'label'       => 'Design knowledge and research',
+				'description' => 'Optional read-only creative resources for any agent, not a skill. Discover all MARS 1.0.3 research, typography, color, imagery, composition and originality references; search or read them, query font/palette/research records, or calculate WCAG contrast. Use catalog first. No site mutation, no required creative process.',
+				'readonly'    => true,
+				'properties'  => array(
+					'mode'       => array( 'type' => 'string', 'enum' => array( 'catalog', 'search', 'read', 'records', 'contrast' ) ),
+					'query'      => array( 'type' => 'string', 'description' => 'Space-separated case-insensitive terms (all must match).' ),
+					'collection' => array( 'type' => 'string', 'enum' => array_keys( Design_Knowledge::COLLECTIONS ) ),
+					'path'       => array( 'type' => 'string', 'description' => 'Exact packaged reference path from catalog or search.' ),
+					'offset'     => array( 'type' => 'integer', 'description' => 'Pagination offset; bytes in read mode.' ),
+					'limit'      => array( 'type' => 'integer', 'description' => 'Records per page, default 8, max 25; read mode uses a bounded text chunk.' ),
+					'foreground' => array( 'type' => 'string', 'description' => 'Foreground #RRGGBB in contrast mode.' ),
+					'background' => array( 'type' => 'string', 'description' => 'Background #RRGGBB in contrast mode.' ),
+				),
+				'required'    => array(),
+			);
+		}
 		if ( Modules::active( 'editability-guard' ) ) {
 			$defs['lint-content']     = array(
 				'label'       => 'Lint block markup',
@@ -317,6 +337,8 @@ final class Platform {
 		switch ( $name ) {
 			case 'get-status':
 				return self::status();
+			case 'get-design-knowledge':
+				return Design_Knowledge::run( $input );
 			case 'lint-content':
 				$findings = Content_Lint::scan( isset( $input['content'] ) ? (string) $input['content'] : '' );
 				return array(

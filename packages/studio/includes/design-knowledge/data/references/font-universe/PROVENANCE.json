@@ -1,0 +1,11 @@
+{
+  "adopted_from_pr": 79,
+  "repository": "furesat/tfv-nexus",
+  "pr_status_at_capture": "open/draft",
+  "pr_head_sha_at_capture": "d925399a1ec5d7df40feed8cfc1e3316dbd911bc",
+  "related_live_atlas": "https://github.com/furesat/furesart/blob/main/type-atlas/index.html",
+  "source_metadata_mirror": "https://github.com/hasinhayder/google-fonts",
+  "mirror_snapshot_count": 1938,
+  "source_research": "Fontsource API and Google Developer API public documentation",
+  "font_binary_files": 0
+}

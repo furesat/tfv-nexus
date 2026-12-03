@@ -1,0 +1,135 @@
+{
+  "edition": "supplemental design/typographic research",
+  "researched_utc_date": "2026-11-17",
+  "authoring": "Original synthesis from public pages and metadata, not reproduced licensed material",
+  "base_sources_preserved": 27,
+  "additional_records": 14,
+  "records": [
+    {
+      "id": "butterick-font-mixing",
+      "url": "https://practicaltypography.com/public/mixing-fonts.html",
+      "topic": "Typography",
+      "file": "butterick-font-mixing.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Font mixing is optional; one family can create hierarchy and roles should be stable. Limit intra-paragraph mixing rather than changing voice for each word.",
+      "original_exercise": "Build a headline entirely in one family using spacing, weight, width and negative space; compare to a two-voice headline."
+    },
+    {
+      "id": "google-responsive-typography",
+      "url": "https://web.dev/learn/design/typography",
+      "topic": "Typography",
+      "file": "google-responsive-typography.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Typographic quality includes line measure, line height, language support, font scaling and real responsive wrapping. Typeface count is a weak proxy.",
+      "original_exercise": "Test same headline at 320,375,768,1440 and enlarged text; adapt composition rather than shrink words until fit."
+    },
+    {
+      "id": "google-fluid-baseline-2025",
+      "url": "https://web.dev/articles/baseline-in-action-fluid-type",
+      "topic": "Responsive",
+      "file": "google-fluid-baseline-2025.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Recent platform guidance makes user zoom/text preferences part of typography planning; fluid type must preserve user scaling.",
+      "original_exercise": "Derive range for heading/body with rem+viewport balance and test user zoom rather than vw-only display sizing."
+    },
+    {
+      "id": "every-layout-axioms",
+      "url": "https://every-layout.dev/rudiments/axioms/",
+      "topic": "Composition",
+      "file": "every-layout-axioms.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Layouts should embrace intrinsic wrapping and readable measures; rigid fixed screen designs can fail at zoom or translated content.",
+      "original_exercise": "Create prose-led, image-led and catalogue-led versions using intrinsic layouts, then compare their silhouettes."
+    },
+    {
+      "id": "atlassian-applying-type",
+      "url": "https://atlassian.design/foundations/typography/applying-typography",
+      "topic": "Typography",
+      "file": "atlassian-applying-type.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Hierarchy comes from weight, size, roles and context rather than mandatory alternation of font families.",
+      "original_exercise": "Create a hierarchy map with one family, then contrast with a deliberately dual-voice option."
+    },
+    {
+      "id": "typotheque-type-systems",
+      "url": "https://www.typotheque.com/articles/designing-type-systems",
+      "topic": "Typography",
+      "file": "typotheque-type-systems.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Coordinated family systems can include matching expressive/condensed/mono branches; a coherent family can have varied character without pasted-in italic words.",
+      "original_exercise": "Sketch one-family editorial, condensed utility and typographic masthead compositions."
+    },
+    {
+      "id": "typotheque-hierarchy-roles",
+      "url": "https://www.typotheque.com/articles/charlie-typeface",
+      "topic": "Typography",
+      "file": "typotheque-hierarchy-roles.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Type style, size, color and proximity form a hierarchy together; display typography is one part of communication.",
+      "original_exercise": "Make a mockup that relies on placement/proximity instead of color-split words."
+    },
+    {
+      "id": "mdn-grid-layout",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout",
+      "topic": "Composition",
+      "file": "mdn-grid-layout.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Grid controls relationships, layering, and proportion, not merely uniform cards.",
+      "original_exercise": "Produce unequal modular, full-bleed, index and single-column compositions without swapping visual themes."
+    },
+    {
+      "id": "mdn-grid-subgrid",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid",
+      "topic": "Composition",
+      "file": "mdn-grid-subgrid.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Subgrid can align components to a shared typographic and spatial rhythm while preserving content flexibility.",
+      "original_exercise": "Create an asymmetric magazine spread with aligned baseline/captions and mobile reflow."
+    },
+    {
+      "id": "smashing-art-direction",
+      "url": "https://www.smashingmagazine.com/printed-books/",
+      "topic": "Art direction",
+      "file": "smashing-art-direction.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Art direction examines original compositions beyond rectangle-heavy web templates. Public overview only; no access to paid book chapters.",
+      "original_exercise": "Art-direct a product through two distinct visual metaphors with different placement, density and media emphasis."
+    },
+    {
+      "id": "smashing-reframe-process",
+      "url": "https://www.smashingmagazine.com/2024/12/three-approaches-amplify-design-projects/",
+      "topic": "Process",
+      "file": "smashing-reframe-process.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Change the framing of the design problem before polishing components. Read source as process inspiration, not a universal method.",
+      "original_exercise": "Rewrite the visual brief from the visitor job first, then create non-obvious brand-specific composition."
+    },
+    {
+      "id": "ibm-carbon-design-tokens",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "topic": "Systems",
+      "file": "ibm-carbon-design-tokens.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Color and semantic UI roles require a design system with interaction and accessible states, not arbitrarily different accent HEX strings.",
+      "original_exercise": "Define surface/action/status/focus token roles and compare palettes by actual relationship."
+    },
+    {
+      "id": "designsystems-type-guide",
+      "url": "https://www.designsystems.com/typography-guides/",
+      "topic": "Systems",
+      "file": "designsystems-type-guide.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "Typography guides combine weight, style, size, line-height and responsive behavior into a repeatable hierarchy.",
+      "original_exercise": "Write type tokens by semantic role with no mandatory decorative italics."
+    },
+    {
+      "id": "smashing-ai-product-critique",
+      "url": "https://www.smashingmagazine.com/2025/08/beyond-hype-what-ai-can-do-product-design/",
+      "topic": "Review",
+      "file": "smashing-ai-product-critique.md",
+      "access": "public web snippet/page consulted 2026-11-17",
+      "original_takeaway": "AI-generated concepts benefit from multiple alternatives and a critical second-pass review; source does not provide evidence of conversion results.",
+      "original_exercise": "Require alternative challenge and screenshots, with hypotheses separated from measured outcomes."
+    }
+  ]
+}
