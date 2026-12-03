@@ -50,9 +50,9 @@ final class Skills {
 			'skills'    => array(),
 		);
 		foreach ( $data['skills'] as $id => &$skill ) {
-			$folder = self::dir() . $id . '/';
-			$meta   = self::front_matter( $folder . 'SKILL.md' );
-			$schema = glob( $folder . '*.schema.json' );
+			$folder               = self::dir() . $id . '/';
+			$meta                 = self::front_matter( $folder . 'SKILL.md' );
+			$schema               = glob( $folder . '*.schema.json' );
 			$skill['id']          = $id;
 			$skill['name']        = isset( $meta['name'] ) ? $meta['name'] : 'tfv-' . $id;
 			$skill['label']       = ucwords( str_replace( '-', ' ', $id ) );
@@ -108,8 +108,8 @@ final class Skills {
 	 * @return array
 	 */
 	public static function save_settings( $input ) {
-		$ids      = array_keys( self::registry()['skills'] );
-		$settings = array(
+		$ids                   = array_keys( self::registry()['skills'] );
+		$settings              = array(
 			'always_on' => array_values( array_intersect( array_map( 'sanitize_key', (array) ( isset( $input['always_on'] ) ? $input['always_on'] : array() ) ), $ids ) ),
 			'disabled'  => array_values( array_intersect( array_map( 'sanitize_key', (array) ( isset( $input['disabled'] ) ? $input['disabled'] : array() ) ), $ids ) ),
 		);
@@ -148,13 +148,15 @@ final class Skills {
 	/**
 	 * Pick the skills for a task.
 	 *
-	 * @param string $task Task as the user wrote it.
+	 * @param string $task     Task as the user wrote it.
 	 * @param array  $explicit Skill ids or names the user asked for.
-	 * @param string $mode brief (default) or full instructions.
+	 * @param string $mode     brief (default) or full instructions.
 	 * @param string $priority Explicit project priority or saved site default.
+	 * @param string $phase    Project phase.
+	 * @param string $method   Manual or delegated priority decision.
 	 * @return array|\WP_Error
 	 */
-	public static function select( $task, $explicit = array(), $mode = 'brief', $priority = '' ) {
+	public static function select( $task, $explicit = array(), $mode = 'brief', $priority = '', $phase = '', $method = 'manual' ) {
 		$registry = self::registry();
 		$settings = self::settings();
 		$task     = trim( wp_strip_all_tags( (string) $task ) );
@@ -219,8 +221,8 @@ final class Skills {
 			if ( ! isset( $chosen[ $id ] ) ) {
 				continue;
 			}
-			$upstream  = array_values( array_intersect( $skill['consumes'], array_keys( $chosen ) ) );
-			$from_site = array_values( array_diff( $skill['consumes'], array_keys( $chosen ) ) );
+			$upstream   = array_values( array_intersect( $skill['consumes'], array_keys( $chosen ) ) );
+			$from_site  = array_values( array_diff( $skill['consumes'], array_keys( $chosen ) ) );
 			$selected[] = array(
 				'id'               => $id,
 				'name'             => $skill['name'],
@@ -238,15 +240,17 @@ final class Skills {
 			);
 		}
 		$policy = Design_Priority::policy( $priority );
-		$run    = Skill_Runs::start( $task, $selected, $policy['mode'] );
+		$run    = Skill_Runs::start( $task, $selected, $policy['mode'], $phase, $method );
 		return array(
 			'run_id'          => $run['id'],
 			'design_priority' => $policy,
+			'project_design'  => $run['project_design'] ?? null,
 			'site_id'         => get_current_blog_id(),
 			'selected'        => $selected,
 			'skipped'         => $skipped,
 			'order'           => wp_list_pluck( $selected, 'id' ),
 			'rules'           => array(
+				'If project_design is present, complete project-design-choice: four palettes, owner choice, four original directions, owner choice. No design implementation before SELECTED. Use Design Knowledge sources. All skills must respect the owner-approved palette and direction; internal alternative exploration does not replace that choice. Routine work has no new choice flow.',
 				'Work in the order given. Each skill reads the accepted handoffs of the skills before it (uses_handoffs_of) and the current site for the rest (reads_from_site).',
 				'Return every skill\'s handoff with submit-skill-handoff {run_id, skill, handoff}. Fix only the fields it names when it is rejected.',
 				'Call only the listed abilities for a skill. Writes go through their own previews and confirmations; a handoff never grants permission.',

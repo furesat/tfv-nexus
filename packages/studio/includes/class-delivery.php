@@ -78,7 +78,7 @@ final class Delivery {
 		$ready  = ! is_wp_error( $site ) && 100 === $site['score'] && ! $todo && $pages;
 		$policy = Design_Priority::policy();
 		return array(
-			'site'           => array(
+			'site'            => array(
 				'name'     => get_bloginfo( 'name' ),
 				'url'      => home_url( '/' ),
 				'language' => $site_language,

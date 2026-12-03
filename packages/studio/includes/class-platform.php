@@ -211,11 +211,11 @@ final class Platform {
 						'items'       => array( 'type' => 'integer' ),
 						'description' => 'Block path: "2.1" or [2,1].',
 					),
-					'attributes' => array( 'type' => 'object' ),
-					'innerHTML'  => array( 'type' => 'string' ),
-					'block'      => array( 'type' => 'object' ),
-					'wrapper'    => array( 'type' => 'object' ),
-					'position'   => array(
+					'attributes'         => array( 'type' => 'object' ),
+					'innerHTML'          => array( 'type' => 'string' ),
+					'block'              => array( 'type' => 'object' ),
+					'wrapper'            => array( 'type' => 'object' ),
+					'position'           => array(
 						'type'        => array( 'string', 'integer' ),
 						'description' => 'insert-child: "start", "end" (default) or an index.',
 					),
