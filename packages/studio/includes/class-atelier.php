@@ -27,6 +27,7 @@ final class Atelier {
 			return array(
 				'version' => 'tfv.atelier.v1',
 				'resources' => 'OPTIONAL_DURING_EXPLORATION',
+				'execution' => 'CONNECTED_CLIENT_ONLY: use the existing ChatGPT or Claude session and available MCP tools. No separate paid model API, key or autonomous provider calls.',
 				'roles' => array(
 					'genesis' => 'Explore freely; preserve the first intuition; no required palette, layout, source quota or style during exploration.',
 					'mirror' => 'Observe actual prototype without its intent where possible. Record visible problems and structural repetition; no invented visual evidence.',
@@ -36,7 +37,7 @@ final class Atelier {
 				'project_choice' => 'Preserve owner-selected priority, palette and direction gates. In explicitly selected design-first Atelier projects research is optional; declare intuition honestly. Strict mode remains sourced.',
 				'axes' => self::AXES,
 				'limits' => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
-				'provenance' => 'No model is executed by this tool. Use single-model-role-procedure unless separate sessions actually ran. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
+				'provenance' => 'No model is executed by this tool. Use single-model-role-procedure unless separate client sessions actually ran; the plugin cannot start those sessions. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
 				'visual_status' => 'NOT_RUN',
 				'implementation' => 'Use existing capability discovery, preview-design and compile-design for supported native structures. Custom presentation needs separately reviewed components; never execute arbitrary code.',
 				'publish_authority' => 'NOT_GRANTED',
