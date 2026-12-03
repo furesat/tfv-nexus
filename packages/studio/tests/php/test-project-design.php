@@ -56,9 +56,12 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 		foreach ( $schema['visual_dna']['properties'] as $key => $field ) {
 			$dna[$key] = $field['enum'][$i];
 		}
-		$dirs[] = array( 'number' => $i + 1, 'name' => 'Direction ' . ( $i + 1 ), 'rationale' => 'A distinct route for the same audience.', 'source_path' => $refs[$i], 'source_application' => 'Apply the source to the composition.', 'composition' => 'Distinct composition.', 'typography' => 'Distinct type voice.', 'imagery' => 'Distinct visual narrative.', 'interaction' => 'Distinct interaction.', 'tradeoff' => 'Explain design tradeoffs.', 'wireframe' => 'Conceptual layout zones.', 'signature' => $signature, 'visual_dna' => $dna );
+		$dirs[] = array( 'number' => $i + 1, 'name' => 'Direction ' . ( $i + 1 ), 'rationale' => 'A distinct route for the same audience.', 'source_path' => $refs[$i], 'source_application' => 'Apply the source to the composition.', 'palette_number' => 2, 'palette_application' => 'Use the selected palette as the foundation.', 'composition' => 'Distinct composition.', 'typography' => 'Distinct type voice.', 'imagery' => 'Distinct visual narrative.', 'interaction' => 'Distinct interaction.', 'tradeoff' => 'Explain design tradeoffs.', 'wireframe' => 'Conceptual layout zones.', 'signature' => $signature, 'visual_dna' => $dna );
 	}
 	$proposal = array( 'revision' => 2, 'recommended' => 1, 'recommendation_reason' => 'Strong information hierarchy.', 'options' => $dirs );
+	$bad = $proposal;
+	$bad['options'][0]['palette_number'] = 1;
+	T::error( $call( 'propose-directions', $bad ), 'chosen palette cannot be replaced' );
 	$bad = $proposal;
 	$bad['options'][1]['signature'] = $bad['options'][0]['signature'];
 	$bad['options'][1]['visual_dna'] = $bad['options'][0]['visual_dna'];

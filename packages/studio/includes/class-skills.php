@@ -148,12 +148,12 @@ final class Skills {
 	/**
 	 * Pick the skills for a task.
 	 *
-	 * @param string $task Task as the user wrote it.
+	 * @param string $task     Task as the user wrote it.
 	 * @param array  $explicit Skill ids or names the user asked for.
-	 * @param string $mode brief (default) or full instructions.
+	 * @param string $mode     brief (default) or full instructions.
 	 * @param string $priority Explicit project priority or saved site default.
-	 * @param string $phase Project phase.
-	 * @param string $method Manual or delegated priority decision.
+	 * @param string $phase    Project phase.
+	 * @param string $method   Manual or delegated priority decision.
 	 * @return array|\WP_Error
 	 */
 	public static function select( $task, $explicit = array(), $mode = 'brief', $priority = '', $phase = '', $method = 'manual' ) {
@@ -250,7 +250,7 @@ final class Skills {
 			'skipped'         => $skipped,
 			'order'           => wp_list_pluck( $selected, 'id' ),
 			'rules'           => array(
-				'If project_design is present, complete project-design-choice: four palettes, owner choice, four original directions, owner choice. No design implementation before SELECTED. Use Design Knowledge sources. Routine work has no new choice flow.',
+				'If project_design is present, complete project-design-choice: four palettes, owner choice, four original directions, owner choice. No design implementation before SELECTED. Use Design Knowledge sources. All skills must respect the owner-approved palette and direction; internal alternative exploration does not replace that choice. Routine work has no new choice flow.',
 				'Work in the order given. Each skill reads the accepted handoffs of the skills before it (uses_handoffs_of) and the current site for the rest (reads_from_site).',
 				'Return every skill\'s handoff with submit-skill-handoff {run_id, skill, handoff}. Fix only the fields it names when it is rejected.',
 				'Call only the listed abilities for a skill. Writes go through their own previews and confirmations; a handoff never grants permission.',

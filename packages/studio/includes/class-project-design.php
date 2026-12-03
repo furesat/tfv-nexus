@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Project_Design {
 
-	const COUNT = 4;
+	const COUNT  = 4;
 	const COLORS = array( 'surface', 'surface_alt', 'ink', 'primary', 'on_primary', 'accent' );
 
 	/**
@@ -117,6 +117,7 @@ final class Project_Design {
 				return self::error( 'Option names must be distinct.' );
 			}
 			$names[ $name ] = true;
+
 			$source = self::source( $option );
 			if ( is_wp_error( $source ) ) {
 				return $source;
@@ -126,7 +127,7 @@ final class Project_Design {
 					return self::error( 'Each direction needs a different primary research source; shared secondary research is welcome.' );
 				}
 				$sources[ $option['source_path'] ] = true;
-				foreach ( array( 'composition', 'typography', 'imagery', 'interaction', 'tradeoff', 'wireframe' ) as $key ) {
+				foreach ( array( 'composition', 'typography', 'imagery', 'interaction', 'tradeoff', 'wireframe', 'palette_application' ) as $key ) {
 					if ( ! self::valid_text( $option[ $key ] ?? '', 800 ) ) {
 						return self::error( 'Direction ' . ( $i + 1 ) . ' needs ' . $key . '.' );
 					}
@@ -159,7 +160,7 @@ final class Project_Design {
 				}
 				if ( $directions ) {
 					$structure = array( 'hero_geometry', 'product_layout', 'section_flow' );
-					$delta = 0;
+					$delta     = 0;
 					foreach ( $structure as $key ) {
 						if ( $first['signature'][ $key ] !== $second['signature'][ $key ] ) {
 							++$delta;
@@ -208,6 +209,13 @@ final class Project_Design {
 			if ( ! is_int( $recommended ) || $recommended < 1 || $recommended > self::COUNT || ! self::valid_text( $input['recommendation_reason'] ?? '', 800 ) || ! is_array( $input['options'] ?? null ) ) {
 				return self::error( 'Provide four options, recommended number 1-4 and the recommendation reason.' );
 			}
+			if ( 'directions' === $key ) {
+				foreach ( $input['options'] as $candidate ) {
+					if ( ! is_array( $candidate ) || ( $candidate['palette_number'] ?? null ) !== $state['selected_palette']['number'] ) {
+						return self::error( 'Every direction must use the owner-selected palette number and explain its application.' );
+					}
+				}
+			}
 			$options = self::options( $input['options'], 'directions' === $key );
 			if ( is_wp_error( $options ) ) {
 				return $options;
@@ -221,11 +229,13 @@ final class Project_Design {
 			$state['instructions'] = 'Show all four numbered candidates in the owner’s language. For palettes show labeled swatches/hex colors and usage; for directions show distinct concept thumbnails or wireframes if available, typography, media, composition, interactions, tradeoffs and actual source applications. Clearly label conceptual previews. Show the recommendation and 0 = automatic. Wait for 0, 1, 2, 3 or 4; do not infer consent.';
 		} elseif ( isset( $choose[ $action ] ) ) {
 			list( $from, $to, $key, $singular ) = $choose[ $action ];
+
 			$choice = $input['choice'] ?? -1;
 			if ( $from !== $state['stage'] || ! is_int( $choice ) || $choice < 0 || $choice > self::COUNT || ( 'CHOOSE ' . strtoupper( $singular ) . ' ' . $choice ) !== ( $input['confirmation'] ?? '' ) ) {
 				return self::error( 'Wait for the owner’s numbered choice and pass exact CHOOSE PALETTE n or CHOOSE DIRECTION n confirmation. 0 requires explicit delegation.' );
 			}
 			$number = 0 === $choice ? $state[ $key ]['recommended'] : $choice;
+
 			$state[ 'selected_' . $singular ] = array(
 				'number' => $number,
 				'method' => 0 === $choice ? 'automatic' : 'manual',

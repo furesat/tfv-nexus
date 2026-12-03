@@ -40,7 +40,7 @@ final class Skill_Runs {
 	/**
 	 * Start a run.
 	 *
-	 * @param string $task Task.
+	 * @param string $task     Task.
 	 * @param array  $selected Selected skills.
 	 * @param string $priority Project priority snapshot.
 	 * @param string $phase    Project phase.
@@ -180,7 +180,7 @@ final class Skill_Runs {
 			'blocked'         => $blocked,
 			'gates'           => $gates,
 			'ready'           => $ready && $edit_gate && $gates['project_design_selected'],
-			'summary'         => $ready ? ( $edit_gate ? 'Handoffs accepted for the selected priority; inspect evidence and obtain owner release approval.' : 'All handoffs accepted; the selected editability evidence gate is not met.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
+			'summary'         => $ready ? ( $edit_gate && $gates['project_design_selected'] ? 'Handoffs accepted for the selected priority; inspect evidence and obtain owner release approval.' : 'All handoffs accepted; the selected editability evidence gate is not met.' ) : ( $blocked ? 'Blocked: ' . implode( ', ', $blocked ) . ' needs the owner.' : 'Next: ' . $next . '.' ),
 		);
 	}
 
@@ -420,7 +420,7 @@ final class Skill_Runs {
 				foreach ( $project['directions']['options'] as $option ) {
 					$id = 'direction-' . $option['number'];
 					foreach ( $directions as $direction ) {
-						if ( $id === $direction['id'] && $option['signature'] == $direction['signature'] && $option['visual_dna'] == $direction['visual_dna'] ) { // phpcs:ignore WordPress.PHP.StrictComparisons.LooseComparison -- JSON object key order is irrelevant; values were schema validated.
+						if ( $id === $direction['id'] && ! array_diff_assoc( $option['signature'], $direction['signature'] ) && ! array_diff_assoc( $option['visual_dna'], $direction['visual_dna'] ) ) {
 							continue 2;
 						}
 					}

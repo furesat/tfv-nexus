@@ -156,26 +156,26 @@ final class Abilities {
 			),
 			'select-skills'                 => array(
 				'label'       => 'Select the skills for a task',
-				'description' => 'CALL FIRST. For a new website or complete redesign pass project_phase initial-design or redesign; ask the owner to choose editability-first or design-first before creating anything. Both require editable content. Pass design_priority only after explicit choice. For every design, build, conversion, content or operations task. Pass the task as the user wrote it. Returns the skills to use in working order (always-on skills, skills the user named, skills that match the task), each with a brief of its rules, the abilities it may call and the handoff fields it must return, plus a run_id for submit-skill-handoff. skills: names the user asked for ("use the creative-art-director skill"). mode: brief (default, short) or full.',
+				'description' => 'CALL FIRST. For a new website or complete redesign pass project_phase initial-design or redesign; ask the owner to choose 1 editability-first, 2 design-first or 0 automatic, before creating anything. Both require editable content. After priority, use project-design-choice for the required palette and design selections. Pass design_priority only after explicit choice. For every design, build, conversion, content or operations task. Pass the task as the user wrote it. Returns the skills to use in working order (always-on skills, skills the user named, skills that match the task), each with a brief of its rules, the abilities it may call and the handoff fields it must return, plus a run_id for submit-skill-handoff. skills: names the user asked for ("use the creative-art-director skill"). mode: brief (default, short) or full.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
-					'task'            => self::str( 'The task as the user wrote it.' ),
-					'project_phase'   => self::str( 'Classify initial site design, complete redesign or routine work. Initial design and redesign require an explicit owner choice.', array( 'enum' => array( 'initial-design', 'redesign', 'routine' ) ) ),
+					'task'                 => self::str( 'The task as the user wrote it.' ),
+					'project_phase'        => self::str( 'Classify initial site design, complete redesign or routine work. Initial design and redesign require an explicit owner choice.', array( 'enum' => array( 'initial-design', 'redesign', 'routine' ) ) ),
 					'design_priority'      => self::str( 'Explicit owner choice: editability-first, design-first, or auto only when the owner chose 0.', array( 'enum' => array( 'editability-first', 'design-first', 'auto' ) ) ),
 					'recommended_priority' => self::str( 'Recommendation only if the owner delegated the priority decision.', array( 'enum' => Design_Priority::MODES ) ),
 					'priority_reason'      => self::str( 'Explain the recommended mode when auto was chosen.' ),
-					'skills'          => array(
+					'skills'               => array(
 						'type'        => 'array',
 						'description' => 'Skills the user asked for by name, e.g. ["creative-art-director"].',
 						'items'       => array( 'type' => 'string' ),
 					),
-					'mode'            => array(
+					'mode'                 => array(
 						'type' => 'string',
 						'enum' => array( 'brief', 'full' ),
 					),
 				),
-				'required' => array( 'task' ),
-				'callback' => 'select_skills',
+				'required'    => array( 'task' ),
+				'callback'    => 'select_skills',
 			),
 			'project-design-choice'         => array(
 				'label'       => 'Research and select the project design',
@@ -189,7 +189,7 @@ final class Abilities {
 						'type'     => 'array',
 						'minItems' => 4,
 						'maxItems' => 4,
-						'items'    => self::obj( 'number (1-4), name, rationale, source_path, source_application. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+						'items'    => self::obj( 'number (1-4), name, rationale, source_path, source_application. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
 					),
 					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
 					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),
@@ -207,8 +207,8 @@ final class Abilities {
 					'design_priority' => self::str( 'Explicit choice.', array( 'enum' => Design_Priority::MODES ) ),
 					'confirmation'    => self::str( 'Exact SET DESIGN PRIORITY editability-first or SET DESIGN PRIORITY design-first.' ),
 				),
-				'required' => array( 'design_priority', 'confirmation' ),
-				'callback' => 'save_design_priority',
+				'required'    => array( 'design_priority', 'confirmation' ),
+				'callback'    => 'save_design_priority',
 			),
 			'get-skill'                     => array(
 				'label'       => 'Read an agent skill',
@@ -1363,7 +1363,7 @@ final class Abilities {
 			'version'   => TFV_STUDIO_VERSION,
 			'multisite' => is_multisite(),
 			'topics'    => array_keys( $map ),
-			'start'     => 'Before initial design or a complete redesign, ask editability-first or design-first (all content editable in both). Call select-skills with project_phase and explicit design_priority; stop on OWNER_CHOICE_REQUIRED. Routine edits use the saved site policy. Follow the selected handoffs.',
+			'start'     => 'Before initial design or complete redesign, ask 1 editability-first, 2 design-first or 0 automatic (all content editable). Call select-skills; stop on OWNER_CHOICE_REQUIRED. Use project-design-choice for four palettes and four distinct design directions; wait for both numbered choices before building. Routine edits use the saved site policy.',
 			'skills'    => $skills,
 			'guide'     => $guide,
 		);
