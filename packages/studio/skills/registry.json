@@ -154,7 +154,8 @@
         "tfv-studio/atelier",
         "tfv-studio/atelier-status",
         "tfv-studio/atelier-transition",
-        "tfv-studio/atelier-memory"
+        "tfv-studio/atelier-memory",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "art director",
@@ -211,7 +212,8 @@
         "tfv-studio/atelier",
         "tfv-studio/atelier-status",
         "tfv-studio/atelier-transition",
-        "tfv-studio/atelier-memory"
+        "tfv-studio/atelier-memory",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "design architecture director",
@@ -405,7 +407,8 @@
         "tfv-studio/connect-collection",
         "tfv-studio/set-responsive",
         "tfv-network/fix-media",
-        "tfv-network/upload-media"
+        "tfv-network/upload-media",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "pattern designer",
