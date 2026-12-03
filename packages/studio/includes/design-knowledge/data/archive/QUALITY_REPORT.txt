@@ -1,0 +1,13 @@
+QUALITY_REPORT | Phase 1
+Checks run 2026-11-24:
+- Hex validity: all palette colours match [0-9A-F]{6}: PASS
+- Fontpair palettes: 463 lines, 0 duplicate lines, sha256 matches browser digest: PASS
+- Color Hunt: all-time 100, year 100, 30-day 30 rows; codes digests match: PASS (month list had ranks 16/17 swapped in the earlier chat delivery; corrected to source order)
+- Color Hunt duplicates: 230 rows, 230 distinct codes; 0 duplicates removed
+- Fontpair pairings: 300 rows, 300 distinct pairs
+- Index row counts equal RAW record counts: PASS
+- likes values are snapshots and drift live (not verifiable as fixed)
+- Land-book: NOT_COLLECTED. Designs inspected: 0. Techniques extracted: 0.
+- Not archived: the three large categorized TXT files (user's Mac only). 31 Color Hunt categories, 500 pairings, and category/usage descriptions are therefore NOT in the repo.
+- An earlier partial pastel list (raw.txt) had a malformed hex and was discarded.
+- Not run: GitHub-side checks beyond file listing (see PR).

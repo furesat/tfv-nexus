@@ -27,6 +27,7 @@ final class Modules {
 		'skills-bridge'     => array( 'easy-mcp-ai' ),
 		'editability-guard' => array(),
 		'block-tree'        => array(),
+		'design-knowledge'  => array( 'design-knowledge-data' ),
 		'guarded-files'     => array(),
 	);
 
@@ -62,6 +63,10 @@ final class Modules {
 				'label'       => __( 'Block tree editing', 'tfv-dynamic-studio' ),
 				'description' => __( 'Structural block operations with dry run and revision check (from Block MCP).', 'tfv-dynamic-studio' ),
 			),
+			'design-knowledge'  => array(
+				'label'       => __( 'Design knowledge', 'tfv-dynamic-studio' ),
+				'description' => __( 'Optional research, font and palette resources and contrast calculation for agents.', 'tfv-dynamic-studio' ),
+			),
 			'guarded-files'     => array(
 				'label'       => __( 'Guarded Files (opt-in)', 'tfv-dynamic-studio' ),
 				'description' => __( 'Read allowlisted code in bounded chunks; preview, approve and roll back protected edits. Off by default. File writes require wp-config.php opt-in, and production additionally requires TFV_GUARDED_FILES_ALLOW_PRODUCTION. See Tools → TFV Nexus.', 'tfv-dynamic-studio' ),
@@ -77,6 +82,8 @@ final class Modules {
 	 */
 	public static function has( $dependency ) {
 		switch ( $dependency ) {
+			case 'design-knowledge-data':
+				return class_exists( Design_Knowledge::class ) && Design_Knowledge::available();
 			case 'easy-mcp-ai':
 				return defined( 'EASY_MCP_AI_VERSION' ) || \TFV\Studio\Native\Engine::enabled();
 		}

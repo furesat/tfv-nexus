@@ -1,0 +1,442 @@
+{
+  "version": "wave1-2026-11-17",
+  "captured_on": "2026-11-17",
+  "existing_notes_preserved": 56,
+  "new_notes": 21,
+  "source_groups": [
+    "inspiration",
+    "research",
+    "conversion",
+    "typography",
+    "layout",
+    "accessibility",
+    "performance"
+  ],
+  "new_records": [
+    {
+      "id": "RD-01",
+      "group": "radar",
+      "publisher": "Awwwards",
+      "title": "Website Inspiration Gallery",
+      "url": "https://www.awwwards.com/websites/",
+      "path": "design-radar/sources/RD-01.md",
+      "topics": [
+        "branding",
+        "composition",
+        "imagery"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Gallery explicitly indexes typography, storytelling, photography, hotel, ecommerce and interaction categories.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Contrast three deliberately different visual approaches before deciding; describe their visual mechanics, not just their palette.",
+      "design_question": "Could this design be recognized as a different brand with its logo hidden?",
+      "limitations": "Curated inspiration, not controlled evidence that a design converts or is accessible."
+    },
+    {
+      "id": "RD-02",
+      "group": "radar",
+      "publisher": "Awwwards",
+      "title": "Hotel and Restaurant Design Gallery",
+      "url": "https://www.awwwards.com/websites/hotel-restaurant/",
+      "path": "design-radar/sources/RD-02.md",
+      "topics": [
+        "hospitality",
+        "branding",
+        "imagery"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "A dedicated hotel/restaurant design gallery supplies diverse spatial and art-direction references.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Study entry scenes, material photographs, room discovery and booking access as separate features, without copying any site.",
+      "design_question": "Is the hotel itself clearly pictured, or hidden behind typography and effects?",
+      "limitations": "Gallery inclusion is not evidence of conversion performance; screenshots and assets remain owned by their creators."
+    },
+    {
+      "id": "RD-03",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Design Research and Practice Index",
+      "url": "https://www.smashingmagazine.com/category/design/",
+      "path": "design-radar/sources/RD-03.md",
+      "topics": [
+        "composition",
+        "branding",
+        "conversion"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "This editorial index organizes practical design essays; current listings include AI feature evaluation, naming and interaction design.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Before introducing decorative interaction, check whether it clarifies the actual user task.",
+      "design_question": "Does the UI element earn its space and interaction cost?",
+      "limitations": "Index observation only; study exact linked article before claiming a particular empirical result."
+    },
+    {
+      "id": "RD-04",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Typography Practice Index",
+      "url": "https://www.smashingmagazine.com/category/typography/",
+      "path": "design-radar/sources/RD-04.md",
+      "topics": [
+        "typography",
+        "accessibility"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "The index includes typography craft, font selection, AI critique and accessibility issues for fluid type.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Run two competing type architectures with different reading paths; never default to sans plus colored italic serif.",
+      "design_question": "Can the page be expressive with just one type family?",
+      "limitations": "Index summaries are not substitutes for the detailed articles."
+    },
+    {
+      "id": "RD-05",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Accordion Icons: Which Work Best?",
+      "url": "https://www.smashingmagazine.com/2026/10/accordion-icons-which-work-best/",
+      "path": "design-radar/sources/RD-05.md",
+      "topics": [
+        "accessibility",
+        "composition"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "UI icon direction and accordion click targets deserve deliberate evaluation rather than decorative convenience.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Use consistent original SVG disclosure indicators, one clickable summary region and explicit open states.",
+      "design_question": "Does the entire summary activate one clear action using keyboard and touch?",
+      "limitations": "Editorial guidance; actual behavior still requires browser and assistive-tech testing."
+    },
+    {
+      "id": "RD-06",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Addressing Accessibility Concerns With Using Fluid Type",
+      "url": "https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/",
+      "path": "design-radar/sources/RD-06.md",
+      "topics": [
+        "typography",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Viewport-fluid text sizing can conflict with users who enlarge text and should be audited against zoom requirements.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Test heading and control text at 200% resize/zoom; avoid pure viewport-based font scaling.",
+      "design_question": "Can the longest German or Turkish heading reflow without clipping?",
+      "limitations": "The note is a technical design prompt, not evidence a particular site passes WCAG."
+    },
+    {
+      "id": "RD-07",
+      "group": "radar",
+      "publisher": "Smashing Magazine",
+      "title": "Should You Actually Add AI To That?",
+      "url": "https://www.smashingmagazine.com/2026/11/should-you-add-ai-audit-product-teams/",
+      "path": "design-radar/sources/RD-07.md",
+      "topics": [
+        "conversion",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "The November 2026 design article questions AI features that save time but create new verification burdens.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Treat generated copy, booking summaries and AI advice as features to justify through user benefit and honest verification.",
+      "design_question": "Does automation remove work or merely shift it onto the guest?",
+      "limitations": "Article addresses product-feature selection, not direct proof for hospitality conversion."
+    },
+    {
+      "id": "RD-08",
+      "group": "radar",
+      "publisher": "Nielsen Norman Group",
+      "title": "Web UX Study Guide",
+      "url": "https://www.nngroup.com/articles/web-ux-study-guide/",
+      "path": "design-radar/sources/RD-08.md",
+      "topics": [
+        "composition",
+        "conversion",
+        "accessibility"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Structured reading paths cover navigation, reading behavior, form design, search, visual design and ecommerce.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Route each page problem to the correct discipline before styling: navigation first, room facts next, visual atmosphere in its own scene.",
+      "design_question": "What is the next question a visitor must answer to proceed?",
+      "limitations": "Curated study guide; individual linked research requires separate reading for specific claims."
+    },
+    {
+      "id": "RD-09",
+      "group": "radar",
+      "publisher": "Baymard Institute",
+      "title": "Travel Accommodation UX Benchmark",
+      "url": "https://baymard.com/ux-benchmark/collections/travel-accommodations",
+      "path": "design-radar/sources/RD-09.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Travel benchmark includes hotel chains, boutique hotels, rental services and booking platforms with differentiated UX measures.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Compare a compact boutique-house booking journey on room facts, pricing and checkout clarity without copying OTA complexity.",
+      "design_question": "Can a guest choose a room after reading its capacity, inclusions and exact example price?",
+      "limitations": "Full benchmark evidence and many audits may be paywalled; visible page does not establish a site's conversion rate."
+    },
+    {
+      "id": "RD-10",
+      "group": "radar",
+      "publisher": "Baymard Institute",
+      "title": "Travel Accommodation UX Industry Research",
+      "url": "https://baymard.com/industries/travel-accommodations-ux",
+      "path": "design-radar/sources/RD-10.md",
+      "topics": [
+        "hospitality",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Accommodation evaluation spans search context, property discovery, room detail and booking checkout.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Represent location, room comparisons, amenities and reservation next actions as tangible scenes, not abstract slogans.",
+      "design_question": "Is the cost and what is included explained before the booking form?",
+      "limitations": "Industry overview, not complete premium guideline archive."
+    },
+    {
+      "id": "RD-11",
+      "group": "radar",
+      "publisher": "Typewolf",
+      "title": "Typewolf Real Web Font Use Gallery",
+      "url": "https://www.typewolf.com/",
+      "path": "design-radar/sources/RD-11.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Real-world font pairings and labeled samples can be browsed by typeface role and contextual use.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Build a typography counterexample board: mono-family, condensed+humanist, book serif+plain UI, display-free photography.",
+      "design_question": "Is the type system structurally different from DM Sans plus italic editorial serif?",
+      "limitations": "Font combinations are inspiration, not transferable font licenses; current front page dates must be checked."
+    },
+    {
+      "id": "RD-12",
+      "group": "radar",
+      "publisher": "Typewolf",
+      "title": "Adobe Fonts Guide and Less-Used Families",
+      "url": "https://www.typewolf.com/guide-to-adobe-fonts",
+      "path": "design-radar/sources/RD-12.md",
+      "topics": [
+        "typography",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "The guide emphasizes pairing decisions and lesser-used families, with attention to small-text readability.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Evaluate character shape, contrast, open counters, language support and licensing instead of just font name novelty.",
+      "design_question": "Does the font work in real interface labels and Turkish/German diacritics?",
+      "limitations": "Some detailed guides are commercial products; do not copy or promise access to paywalled parts."
+    },
+    {
+      "id": "RD-13",
+      "group": "radar",
+      "publisher": "Every Layout",
+      "title": "Intrinsic Responsive Layout Primitives",
+      "url": "https://every-layout.dev/layouts/",
+      "path": "design-radar/sources/RD-13.md",
+      "topics": [
+        "composition",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Documents Stack, Sidebar, Cover, Grid, Frame, Reel and other reusable composition primitives.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Choose layout according to content relationships: bookable comparison, image-first narrative, informative sidebar or quiet cover.",
+      "design_question": "Could a content-aware layout replace the usual split-hero and three cards?",
+      "limitations": "Some chapters can be paid; do not reproduce proprietary code or book text."
+    },
+    {
+      "id": "RD-14",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "13 Graphic Design Principles",
+      "url": "https://www.figma.com/resource-library/graphic-design-principles/",
+      "path": "design-radar/sources/RD-14.md",
+      "topics": [
+        "composition",
+        "branding"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Articulates alignment, contrast, balance, hierarchy, white space, rhythm, movement and unity as distinct design decisions.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Assign each scene one principal compositional move: scale, silence, texture, rhythm, or material detail.",
+      "design_question": "Does the scene communicate before the headline is read?",
+      "limitations": "General instruction not proof that any particular conversion design is effective."
+    },
+    {
+      "id": "RD-15",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "What is Visual Hierarchy?",
+      "url": "https://www.figma.com/resource-library/what-is-visual-hierarchy/",
+      "path": "design-radar/sources/RD-15.md",
+      "topics": [
+        "composition",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Connects hierarchy with user context, medium, scale, proximity, contrast and intentional progression.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Order the first screen around the visitor goal, not around decorative type, and test visual first fixation.",
+      "design_question": "Does the person see the room, the price or the action they came for?",
+      "limitations": "Visual hierarchy recommendation requires actual screen review to confirm."
+    },
+    {
+      "id": "RD-16",
+      "group": "radar",
+      "publisher": "Figma",
+      "title": "Consistency in Design",
+      "url": "https://www.figma.com/resource-library/consistency-in-design/",
+      "path": "design-radar/sources/RD-16.md",
+      "topics": [
+        "branding",
+        "composition"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Coherence of navigation, tokens, typography and interaction reduces relearning, even across diverse page layouts.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Vary composition scene-to-scene but retain an intelligible brand system and controls.",
+      "design_question": "Is variety enhancing storytelling or causing confusion?",
+      "limitations": "Consistency inside one brand is good; portfolio-wide imitation is not required."
+    },
+    {
+      "id": "RD-17",
+      "group": "radar",
+      "publisher": "Google web.dev",
+      "title": "Learn Responsive Design",
+      "url": "https://web.dev/learn/design/",
+      "path": "design-radar/sources/RD-17.md",
+      "topics": [
+        "accessibility",
+        "composition",
+        "imagery"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Includes lessons on internationalization, macro/micro layouts, images, fonts, interaction and accessibility.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Use content-first layouts and test long localized strings plus real photo visibility on mobile.",
+      "design_question": "Does the same visual hierarchy work on 320px and 1440px with different languages?",
+      "limitations": "Course index provides topics; individual technique detail must be checked on the corresponding lesson."
+    },
+    {
+      "id": "RD-18",
+      "group": "radar",
+      "publisher": "Google web.dev",
+      "title": "Serve Responsive Images",
+      "url": "https://web.dev/articles/serve-responsive-images/",
+      "path": "design-radar/sources/RD-18.md",
+      "topics": [
+        "imagery",
+        "accessibility"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Responsive image candidates can reduce oversized mobile downloads and improve image loading for key visible content.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Use appropriately sized source sets for hero and room images and avoid giant mobile downloads.",
+      "design_question": "Can a guest see actual room imagery quickly on a mobile connection?",
+      "limitations": "Technical recommendation; no performance metrics without actual Lighthouse or network test."
+    },
+    {
+      "id": "RD-19",
+      "group": "radar",
+      "publisher": "W3C WAI",
+      "title": "What’s New in WCAG 2.2",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+      "path": "design-radar/sources/RD-19.md",
+      "topics": [
+        "accessibility",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Explains additional WCAG 2.2 criteria and implications for interaction, focus and input affordances.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Audit focus, controls and important booking input flows alongside visual design; make non-text states perceivable.",
+      "design_question": "Are focus and selected-room states visible to keyboard users?",
+      "limitations": "Normative conformance is determined by full WCAG criteria/testing, not this summary alone."
+    },
+    {
+      "id": "RD-20",
+      "group": "radar",
+      "publisher": "Laws of UX",
+      "title": "Laws of UX Index",
+      "url": "https://lawsofux.com/laws/",
+      "path": "design-radar/sources/RD-20.md",
+      "topics": [
+        "conversion",
+        "composition"
+      ],
+      "access": "INDEX_ONLY",
+      "summary": "Collects known UX effects on choices, cognitive load, proximity, aesthetic perception and interaction speed.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Use concise room choice comparisons and predictable actions; avoid offering endless equivalent CTAs.",
+      "design_question": "Can the guest make a meaningful choice without decision overload?",
+      "limitations": "Theory index, not a controlled A/B experiment on this site."
+    },
+    {
+      "id": "RD-21",
+      "group": "radar",
+      "publisher": "Laws of UX",
+      "title": "Aesthetic-Usability Effect",
+      "url": "https://lawsofux.com/aesthetic-usability-effect/",
+      "path": "design-radar/sources/RD-21.md",
+      "topics": [
+        "branding",
+        "conversion"
+      ],
+      "access": "DIRECT_PAGE_OBSERVED",
+      "summary": "Appealing aesthetics can improve perceived ease of use while concealing genuine usability problems.",
+      "checked_on": "2026-11-17",
+      "status": "REVIEWED",
+      "licensed_content_included": false,
+      "design_application": "Preserve bold art direction but always test form errors, reading order, accessibility and mobile overlap.",
+      "design_question": "Does a beautiful page still let a first-time guest complete the core action?",
+      "limitations": "Perceptual UX insight, not evidence of measurable bookings or revenue lift."
+    }
+  ]
+}

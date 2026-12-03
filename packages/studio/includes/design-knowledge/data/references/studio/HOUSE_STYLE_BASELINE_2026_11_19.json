@@ -1,0 +1,1988 @@
+{
+ "root": "furesat/furesart tasarimlar/ at be64199 (2026-11-19)",
+ "designs": 26,
+ "trait_frequency": {
+  "giant-fluid-display": "23/26",
+  "numbered-section-labels": "21/26",
+  "uppercase-tracked-labels": "21/26",
+  "serif-display-sans-body": "20/26",
+  "eyebrow-labels": "19/26",
+  "two-sentence-aphorism": "15/26",
+  "warm-paper-ink-palette": "15/26",
+  "mono-micro-type": "11/26",
+  "marquee-or-ticker": "10/26",
+  "split-italic-headline": "9/26",
+  "emotional-sign-off": "8/26",
+  "full-viewport-hero": "0/26"
+ },
+ "house_traits": [
+  "giant-fluid-display",
+  "numbered-section-labels",
+  "uppercase-tracked-labels",
+  "serif-display-sans-body",
+  "eyebrow-labels",
+  "two-sentence-aphorism",
+  "warm-paper-ink-palette"
+ ],
+ "house_trait_descriptions": {
+  "giant-fluid-display": "Very large clamp() display type (max 6rem or more)",
+  "numbered-section-labels": "Numbered or Roman-numeral section labels (01 /, II., [06])",
+  "uppercase-tracked-labels": "Uppercase, letter-spaced micro labels",
+  "serif-display-sans-body": "Elegant serif display paired with a clean sans body",
+  "eyebrow-labels": "Small eyebrow/kicker labels above headings",
+  "two-sentence-aphorism": "Headlines as short two-sentence aphorisms (\"X. Y.\")",
+  "warm-paper-ink-palette": "Cream/paper background, dark ink and a warm accent"
+ },
+ "frequent_fonts": [
+  [
+   "dm sans",
+   12
+  ],
+  [
+   "barlow",
+   7
+  ],
+  [
+   "marcellus",
+   7
+  ],
+  [
+   "barlow condensed",
+   6
+  ],
+  [
+   "cormorant garamond",
+   6
+  ],
+  [
+   "dm mono",
+   6
+  ],
+  [
+   "fraunces",
+   4
+  ],
+  [
+   "manrope",
+   4
+  ],
+  [
+   "ibm plex mono",
+   4
+  ],
+  [
+   "instrument serif",
+   3
+  ],
+  [
+   "playfair display",
+   2
+  ],
+  [
+   "bodoni moda",
+   2
+  ]
+ ],
+ "fingerprints": [
+  {
+   "design": "acht2800",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow condensed",
+    "dm sans",
+    "playfair display"
+   ],
+   "palette": [
+    {
+     "hex": "#f2eee4",
+     "h": 43,
+     "l": 0.92,
+     "s": 0.35
+    },
+    {
+     "hex": "#e8e1d4",
+     "h": 39,
+     "l": 0.87,
+     "s": 0.3
+    },
+    {
+     "hex": "#272927",
+     "h": 120,
+     "l": 0.16,
+     "s": 0.03
+    },
+    {
+     "hex": "#65665e",
+     "h": 68,
+     "l": 0.38,
+     "s": 0.04
+    },
+    {
+     "hex": "#682b31",
+     "h": 354,
+     "l": 0.29,
+     "s": 0.41
+    },
+    {
+     "hex": "#421e26",
+     "h": 347,
+     "l": 0.19,
+     "s": 0.38
+    },
+    {
+     "hex": "#b65c39",
+     "h": 17,
+     "l": 0.47,
+     "s": 0.52
+    },
+    {
+     "hex": "#cdc5b8",
+     "h": 37,
+     "l": 0.76,
+     "s": 0.17
+    },
+    {
+     "hex": "#fffaf0",
+     "h": 40,
+     "l": 0.97,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "design": "blau-stein",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "bodoni moda",
+    "public sans",
+    "space mono"
+   ],
+   "palette": [
+    {
+     "hex": "#111c20",
+     "h": 196,
+     "l": 0.1,
+     "s": 0.31
+    },
+    {
+     "hex": "#293e93",
+     "h": 228,
+     "l": 0.37,
+     "s": 0.56
+    },
+    {
+     "hex": "#172a70",
+     "h": 227,
+     "l": 0.26,
+     "s": 0.66
+    },
+    {
+     "hex": "#f3f0e9",
+     "h": 42,
+     "l": 0.93,
+     "s": 0.29
+    },
+    {
+     "hex": "#e4ded2",
+     "h": 40,
+     "l": 0.86,
+     "s": 0.25
+    },
+    {
+     "hex": "#242b2d",
+     "h": 193,
+     "l": 0.16,
+     "s": 0.11
+    },
+    {
+     "hex": "#6e706f",
+     "h": 150,
+     "l": 0.44,
+     "s": 0.01
+    },
+    {
+     "hex": "#d0c8bd",
+     "h": 35,
+     "l": 0.78,
+     "s": 0.17
+    },
+    {
+     "hex": "#c6b18b",
+     "h": 39,
+     "l": 0.66,
+     "s": 0.34
+    },
+    {
+     "hex": "#fffdfa",
+     "h": 36,
+     "l": 0.99,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "design": "cct-art-of-driving",
+   "traits": [
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "serif-display-sans-body",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow condensed",
+    "cormorant garamond",
+    "dm sans"
+   ],
+   "palette": [
+    {
+     "hex": "#e3b65f",
+     "h": 40,
+     "l": 0.63,
+     "s": 0.7
+    },
+    {
+     "hex": "#ece7de",
+     "h": 39,
+     "l": 0.9,
+     "s": 0.27
+    },
+    {
+     "hex": "#061e31",
+     "h": 207,
+     "l": 0.11,
+     "s": 0.78
+    },
+    {
+     "hex": "#092e48",
+     "h": 205,
+     "l": 0.16,
+     "s": 0.78
+    },
+    {
+     "hex": "#143d55",
+     "h": 202,
+     "l": 0.21,
+     "s": 0.62
+    },
+    {
+     "hex": "#fcfaf7",
+     "h": 36,
+     "l": 0.98,
+     "s": 0.45
+    },
+    {
+     "hex": "#f1eadc",
+     "h": 40,
+     "l": 0.9,
+     "s": 0.43
+    },
+    {
+     "hex": "#f7f3eb",
+     "h": 40,
+     "l": 0.95,
+     "s": 0.43
+    },
+    {
+     "hex": "#ffd35a",
+     "h": 44,
+     "l": 0.68,
+     "s": 1.0
+    },
+    {
+     "hex": "#d8a95a",
+     "h": 38,
+     "l": 0.6,
+     "s": 0.62
+    }
+   ]
+  },
+  {
+   "design": "cct-bildarchiv-7c6f3d92",
+   "traits": [
+    "mono-micro-type",
+    "serif-display-sans-body",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "dm mono",
+    "dm sans",
+    "playfair display"
+   ],
+   "palette": [
+    {
+     "hex": "#152538",
+     "h": 213,
+     "l": 0.15,
+     "s": 0.45
+    },
+    {
+     "hex": "#21364b",
+     "h": 210,
+     "l": 0.21,
+     "s": 0.39
+    },
+    {
+     "hex": "#f0ede6",
+     "h": 42,
+     "l": 0.92,
+     "s": 0.25
+    },
+    {
+     "hex": "#cba878",
+     "h": 35,
+     "l": 0.63,
+     "s": 0.44
+    },
+    {
+     "hex": "#1d2b39",
+     "h": 210,
+     "l": 0.17,
+     "s": 0.33
+    },
+    {
+     "hex": "#64707a",
+     "h": 207,
+     "l": 0.44,
+     "s": 0.1
+    },
+    {
+     "hex": "#d9d2c8",
+     "h": 35,
+     "l": 0.82,
+     "s": 0.18
+    }
+   ]
+  },
+  {
+   "design": "cct-erinnerung",
+   "traits": [
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "serif-display-sans-body",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow condensed",
+    "cormorant garamond",
+    "dm sans"
+   ],
+   "palette": [
+    {
+     "hex": "#061e31",
+     "h": 207,
+     "l": 0.11,
+     "s": 0.78
+    },
+    {
+     "hex": "#092e48",
+     "h": 205,
+     "l": 0.16,
+     "s": 0.78
+    },
+    {
+     "hex": "#143d55",
+     "h": 202,
+     "l": 0.21,
+     "s": 0.62
+    },
+    {
+     "hex": "#fcfaf7",
+     "h": 36,
+     "l": 0.98,
+     "s": 0.45
+    },
+    {
+     "hex": "#f1eadc",
+     "h": 40,
+     "l": 0.9,
+     "s": 0.43
+    },
+    {
+     "hex": "#f7f3eb",
+     "h": 40,
+     "l": 0.95,
+     "s": 0.43
+    },
+    {
+     "hex": "#ffd35a",
+     "h": 44,
+     "l": 0.68,
+     "s": 1.0
+    },
+    {
+     "hex": "#d8a95a",
+     "h": 38,
+     "l": 0.6,
+     "s": 0.62
+    },
+    {
+     "hex": "#bd4a3b",
+     "h": 7,
+     "l": 0.49,
+     "s": 0.52
+    },
+    {
+     "hex": "#081828",
+     "h": 210,
+     "l": 0.09,
+     "s": 0.67
+    }
+   ]
+  },
+  {
+   "design": "deniz-yildizi",
+   "traits": [
+    "eyebrow-labels",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow",
+    "kalam",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#d9f4fa",
+     "h": 191,
+     "l": 0.92,
+     "s": 0.77
+    },
+    {
+     "hex": "#edfaff",
+     "h": 197,
+     "l": 0.96,
+     "s": 1.0
+    },
+    {
+     "hex": "#168baa",
+     "h": 193,
+     "l": 0.38,
+     "s": 0.77
+    },
+    {
+     "hex": "#11384d",
+     "h": 201,
+     "l": 0.18,
+     "s": 0.64
+    },
+    {
+     "hex": "#ba1e26",
+     "h": 357,
+     "l": 0.42,
+     "s": 0.72
+    },
+    {
+     "hex": "#94151d",
+     "h": 356,
+     "l": 0.33,
+     "s": 0.75
+    },
+    {
+     "hex": "#fff9ec",
+     "h": 41,
+     "l": 0.96,
+     "s": 1.0
+    },
+    {
+     "hex": "#f4ead5",
+     "h": 41,
+     "l": 0.9,
+     "s": 0.58
+    },
+    {
+     "hex": "#a0cfda",
+     "h": 191,
+     "l": 0.74,
+     "s": 0.44
+    }
+   ]
+  },
+  {
+   "design": "eiswerk2800",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "split-italic-headline"
+   ],
+   "fonts": [
+    "dm mono",
+    "fraunces",
+    "space grotesk"
+   ],
+   "palette": [
+    {
+     "hex": "#e9f0ee",
+     "h": 163,
+     "l": 0.93,
+     "s": 0.19
+    },
+    {
+     "hex": "#f6f6ef",
+     "h": 60,
+     "l": 0.95,
+     "s": 0.28
+    },
+    {
+     "hex": "#17232c",
+     "h": 206,
+     "l": 0.13,
+     "s": 0.31
+    },
+    {
+     "hex": "#1d3bd0",
+     "h": 230,
+     "l": 0.46,
+     "s": 0.76
+    },
+    {
+     "hex": "#ff5a34",
+     "h": 11,
+     "l": 0.6,
+     "s": 1.0
+    },
+    {
+     "hex": "#51616a",
+     "h": 202,
+     "l": 0.37,
+     "s": 0.13
+    },
+    {
+     "hex": "#bfc9c7",
+     "h": 168,
+     "l": 0.77,
+     "s": 0.08
+    }
+   ]
+  },
+  {
+   "design": "firn2800",
+   "traits": [
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "dm sans",
+    "instrument serif",
+    "manrope"
+   ],
+   "palette": [
+    {
+     "hex": "#172b2b",
+     "h": 180,
+     "l": 0.13,
+     "s": 0.3
+    },
+    {
+     "hex": "#142c2b",
+     "h": 178,
+     "l": 0.13,
+     "s": 0.38
+    },
+    {
+     "hex": "#27443e",
+     "h": 168,
+     "l": 0.21,
+     "s": 0.27
+    },
+    {
+     "hex": "#0a2023",
+     "h": 187,
+     "l": 0.09,
+     "s": 0.56
+    },
+    {
+     "hex": "#f3f0e8",
+     "h": 44,
+     "l": 0.93,
+     "s": 0.31
+    },
+    {
+     "hex": "#e9e9e1",
+     "h": 60,
+     "l": 0.9,
+     "s": 0.15
+    },
+    {
+     "hex": "#d2e4e6",
+     "h": 186,
+     "l": 0.86,
+     "s": 0.29
+    },
+    {
+     "hex": "#fdfcf8",
+     "h": 48,
+     "l": 0.98,
+     "s": 0.56
+    },
+    {
+     "hex": "#b97659",
+     "h": 18,
+     "l": 0.54,
+     "s": 0.41
+    },
+    {
+     "hex": "#c8cbc3",
+     "h": 82,
+     "l": 0.78,
+     "s": 0.07
+    }
+   ]
+  },
+  {
+   "design": "golge",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "manrope"
+   ],
+   "palette": [
+    {
+     "hex": "#eee8de",
+     "h": 37,
+     "l": 0.9,
+     "s": 0.32
+    },
+    {
+     "hex": "#f5f2ec",
+     "h": 40,
+     "l": 0.94,
+     "s": 0.31
+    },
+    {
+     "hex": "#fffdf7",
+     "h": 45,
+     "l": 0.98,
+     "s": 1.0
+    },
+    {
+     "hex": "#172329",
+     "h": 200,
+     "l": 0.13,
+     "s": 0.28
+    },
+    {
+     "hex": "#101b26",
+     "h": 210,
+     "l": 0.11,
+     "s": 0.41
+    },
+    {
+     "hex": "#687072",
+     "h": 192,
+     "l": 0.43,
+     "s": 0.05
+    },
+    {
+     "hex": "#c9c7bf",
+     "h": 48,
+     "l": 0.77,
+     "s": 0.08
+    },
+    {
+     "hex": "#9b6a4f",
+     "h": 21,
+     "l": 0.46,
+     "s": 0.32
+    },
+    {
+     "hex": "#377f82",
+     "h": 182,
+     "l": 0.36,
+     "s": 0.41
+    },
+    {
+     "hex": "#94b0b4",
+     "h": 188,
+     "l": 0.64,
+     "s": 0.18
+    }
+   ]
+  },
+  {
+   "design": "hatice-ninenin-mantilari",
+   "traits": [
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "alegreya",
+    "alegreya sans",
+    "caveat"
+   ],
+   "palette": [
+    {
+     "hex": "#f4e9d5",
+     "h": 39,
+     "l": 0.9,
+     "s": 0.58
+    },
+    {
+     "hex": "#fff9ec",
+     "h": 41,
+     "l": 0.96,
+     "s": 1.0
+    },
+    {
+     "hex": "#402b21",
+     "h": 19,
+     "l": 0.19,
+     "s": 0.32
+    },
+    {
+     "hex": "#725e50",
+     "h": 25,
+     "l": 0.38,
+     "s": 0.18
+    },
+    {
+     "hex": "#9d3f35",
+     "h": 6,
+     "l": 0.41,
+     "s": 0.5
+    },
+    {
+     "hex": "#762920",
+     "h": 6,
+     "l": 0.29,
+     "s": 0.57
+    },
+    {
+     "hex": "#486b76",
+     "h": 194,
+     "l": 0.37,
+     "s": 0.24
+    },
+    {
+     "hex": "#697347",
+     "h": 74,
+     "l": 0.36,
+     "s": 0.24
+    },
+    {
+     "hex": "#c6ab91",
+     "h": 29,
+     "l": 0.67,
+     "s": 0.32
+    },
+    {
+     "hex": "#d29a56",
+     "h": 33,
+     "l": 0.58,
+     "s": 0.58
+    }
+   ]
+  },
+  {
+   "design": "kamm2800",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "archivo black",
+    "dm mono",
+    "manrope"
+   ],
+   "palette": [
+    {
+     "hex": "#132321",
+     "h": 172,
+     "l": 0.11,
+     "s": 0.3
+    },
+    {
+     "hex": "#0c1918",
+     "h": 175,
+     "l": 0.07,
+     "s": 0.35
+    },
+    {
+     "hex": "#e7e9e2",
+     "h": 77,
+     "l": 0.9,
+     "s": 0.14
+    },
+    {
+     "hex": "#f3f0e6",
+     "h": 46,
+     "l": 0.93,
+     "s": 0.35
+    },
+    {
+     "hex": "#b9c4bd",
+     "h": 142,
+     "l": 0.75,
+     "s": 0.09
+    },
+    {
+     "hex": "#adbbb0",
+     "h": 133,
+     "l": 0.71,
+     "s": 0.09
+    },
+    {
+     "hex": "#ff6b3d",
+     "h": 14,
+     "l": 0.62,
+     "s": 1.0
+    },
+    {
+     "hex": "#a7c4c3",
+     "h": 178,
+     "l": 0.71,
+     "s": 0.2
+    }
+   ]
+  },
+  {
+   "design": "kanat",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "barlow",
+    "dm mono",
+    "dm sans",
+    "fraunces",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#103f35",
+     "h": 167,
+     "l": 0.15,
+     "s": 0.59
+    },
+    {
+     "hex": "#0b302a",
+     "h": 170,
+     "l": 0.12,
+     "s": 0.63
+    },
+    {
+     "hex": "#f5f0e4",
+     "h": 42,
+     "l": 0.93,
+     "s": 0.46
+    },
+    {
+     "hex": "#fffdf7",
+     "h": 45,
+     "l": 0.98,
+     "s": 1.0
+    },
+    {
+     "hex": "#18352e",
+     "h": 166,
+     "l": 0.15,
+     "s": 0.38
+    },
+    {
+     "hex": "#66776c",
+     "h": 141,
+     "l": 0.43,
+     "s": 0.08
+    },
+    {
+     "hex": "#d5f67b",
+     "h": 76,
+     "l": 0.72,
+     "s": 0.87
+    },
+    {
+     "hex": "#eeaa83",
+     "h": 22,
+     "l": 0.72,
+     "s": 0.76
+    },
+    {
+     "hex": "#f5c9c0",
+     "h": 10,
+     "l": 0.86,
+     "s": 0.73
+    },
+    {
+     "hex": "#d8dfd3",
+     "h": 95,
+     "l": 0.85,
+     "s": 0.16
+    }
+   ]
+  },
+  {
+   "design": "kirinti",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "archivo black",
+    "barlow",
+    "dm sans",
+    "instrument serif",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#2739cc",
+     "h": 233,
+     "l": 0.48,
+     "s": 0.68
+    },
+    {
+     "hex": "#1c2b9c",
+     "h": 233,
+     "l": 0.36,
+     "s": 0.7
+    },
+    {
+     "hex": "#f8d44c",
+     "h": 47,
+     "l": 0.64,
+     "s": 0.92
+    },
+    {
+     "hex": "#18191b",
+     "h": 220,
+     "l": 0.1,
+     "s": 0.06
+    },
+    {
+     "hex": "#f7f5ec",
+     "h": 49,
+     "l": 0.95,
+     "s": 0.41
+    },
+    {
+     "hex": "#6f6c65",
+     "h": 42,
+     "l": 0.42,
+     "s": 0.05
+    },
+    {
+     "hex": "#fff",
+     "h": 0,
+     "l": 1.0,
+     "s": 0.0
+    }
+   ]
+  },
+  {
+   "design": "kivrik",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow",
+    "georgia",
+    "marcellus",
+    "ui-sans-serif"
+   ],
+   "palette": [
+    {
+     "hex": "#20372b",
+     "h": 149,
+     "l": 0.17,
+     "s": 0.26
+    },
+    {
+     "hex": "#f8f5ed",
+     "h": 44,
+     "l": 0.95,
+     "s": 0.44
+    },
+    {
+     "hex": "#fffcf4",
+     "h": 44,
+     "l": 0.98,
+     "s": 1.0
+    },
+    {
+     "hex": "#d76038",
+     "h": 15,
+     "l": 0.53,
+     "s": 0.67
+    },
+    {
+     "hex": "#eb783e",
+     "h": 20,
+     "l": 0.58,
+     "s": 0.81
+    },
+    {
+     "hex": "#f0c571",
+     "h": 40,
+     "l": 0.69,
+     "s": 0.81
+    },
+    {
+     "hex": "#e1dccc",
+     "h": 46,
+     "l": 0.84,
+     "s": 0.26
+    },
+    {
+     "hex": "#687269",
+     "h": 126,
+     "l": 0.43,
+     "s": 0.05
+    }
+   ]
+  },
+  {
+   "design": "kose",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism"
+   ],
+   "fonts": [
+    "barlow",
+    "ibm plex mono",
+    "ibm plex sans",
+    "instrument serif",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#183830",
+     "h": 165,
+     "l": 0.16,
+     "s": 0.4
+    },
+    {
+     "hex": "#31564b",
+     "h": 162,
+     "l": 0.26,
+     "s": 0.27
+    },
+    {
+     "hex": "#edf1e9",
+     "h": 90,
+     "l": 0.93,
+     "s": 0.22
+    },
+    {
+     "hex": "#faf9f2",
+     "h": 53,
+     "l": 0.96,
+     "s": 0.44
+    },
+    {
+     "hex": "#d1d4ec",
+     "h": 233,
+     "l": 0.87,
+     "s": 0.42
+    },
+    {
+     "hex": "#f4cbc5",
+     "h": 8,
+     "l": 0.86,
+     "s": 0.68
+    },
+    {
+     "hex": "#d4e6be",
+     "h": 87,
+     "l": 0.82,
+     "s": 0.44
+    },
+    {
+     "hex": "#bc5b48",
+     "h": 10,
+     "l": 0.51,
+     "s": 0.46
+    },
+    {
+     "hex": "#b7c4b7",
+     "h": 120,
+     "l": 0.74,
+     "s": 0.1
+    }
+   ]
+  },
+  {
+   "design": "lebzelter",
+   "traits": [
+    "emotional-sign-off",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "split-italic-headline",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "alegreya sans",
+    "barlow condensed",
+    "bree serif",
+    "fira sans",
+    "georgia",
+    "grenze gotisch",
+    "source sans ",
+    "unifrakturcook"
+   ],
+   "palette": [
+    {
+     "hex": "#eab94e",
+     "h": 41,
+     "l": 0.61,
+     "s": 0.79
+    },
+    {
+     "hex": "#e5ac38",
+     "h": 40,
+     "l": 0.56,
+     "s": 0.77
+    },
+    {
+     "hex": "#25241f",
+     "h": 50,
+     "l": 0.13,
+     "s": 0.09
+    },
+    {
+     "hex": "#46332b",
+     "h": 18,
+     "l": 0.22,
+     "s": 0.24
+    },
+    {
+     "hex": "#286f72",
+     "h": 182,
+     "l": 0.3,
+     "s": 0.48
+    },
+    {
+     "hex": "#f7efdf",
+     "h": 40,
+     "l": 0.92,
+     "s": 0.6
+    },
+    {
+     "hex": "#eee1c7",
+     "h": 40,
+     "l": 0.86,
+     "s": 0.53
+    },
+    {
+     "hex": "#fff8e9",
+     "h": 41,
+     "l": 0.96,
+     "s": 1.0
+    },
+    {
+     "hex": "#ac4c3a",
+     "h": 9,
+     "l": 0.45,
+     "s": 0.5
+    },
+    {
+     "hex": "#a84f36",
+     "h": 13,
+     "l": 0.44,
+     "s": 0.51
+    }
+   ]
+  },
+  {
+   "design": "mil24",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism"
+   ],
+   "fonts": [
+    "barlow",
+    "barlow condensed",
+    "ibm plex mono",
+    "ibm plex sans",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#101818",
+     "h": 180,
+     "l": 0.08,
+     "s": 0.2
+    },
+    {
+     "hex": "#152020",
+     "h": 180,
+     "l": 0.1,
+     "s": 0.21
+    },
+    {
+     "hex": "#202d2b",
+     "h": 171,
+     "l": 0.15,
+     "s": 0.17
+    },
+    {
+     "hex": "#293732",
+     "h": 159,
+     "l": 0.19,
+     "s": 0.15
+    },
+    {
+     "hex": "#f8df53",
+     "h": 51,
+     "l": 0.65,
+     "s": 0.92
+    },
+    {
+     "hex": "#eceee5",
+     "h": 73,
+     "l": 0.92,
+     "s": 0.21
+    },
+    {
+     "hex": "#fffef8",
+     "h": 51,
+     "l": 0.99,
+     "s": 1.0
+    },
+    {
+     "hex": "#b1beb6",
+     "h": 143,
+     "l": 0.72,
+     "s": 0.09
+    },
+    {
+     "hex": "#586962",
+     "h": 155,
+     "l": 0.38,
+     "s": 0.09
+    },
+    {
+     "hex": "#0b1211",
+     "h": 171,
+     "l": 0.06,
+     "s": 0.24
+    }
+   ]
+  },
+  {
+   "design": "pof",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "barlow",
+    "dm sans",
+    "fraunces",
+    "marcellus"
+   ],
+   "palette": [
+    {
+     "hex": "#f8f4e9",
+     "h": 44,
+     "l": 0.94,
+     "s": 0.52
+    },
+    {
+     "hex": "#f2e8d3",
+     "h": 41,
+     "l": 0.89,
+     "s": 0.54
+    },
+    {
+     "hex": "#302519",
+     "h": 31,
+     "l": 0.14,
+     "s": 0.32
+    },
+    {
+     "hex": "#746958",
+     "h": 36,
+     "l": 0.4,
+     "s": 0.14
+    },
+    {
+     "hex": "#f4c94b",
+     "h": 45,
+     "l": 0.63,
+     "s": 0.88
+    },
+    {
+     "hex": "#b84e30",
+     "h": 13,
+     "l": 0.45,
+     "s": 0.59
+    },
+    {
+     "hex": "#495748",
+     "h": 116,
+     "l": 0.31,
+     "s": 0.09
+    },
+    {
+     "hex": "#d8cebb",
+     "h": 39,
+     "l": 0.79,
+     "s": 0.27
+    },
+    {
+     "hex": "#fffdf7",
+     "h": 45,
+     "l": 0.98,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "design": "quarta",
+   "traits": [
+    "giant-fluid-display",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "ibm plex mono",
+    "italiana",
+    "outfit"
+   ],
+   "palette": [
+    {
+     "hex": "#150e19",
+     "h": 278,
+     "l": 0.08,
+     "s": 0.28
+    },
+    {
+     "hex": "#0d0a0f",
+     "h": 276,
+     "l": 0.05,
+     "s": 0.2
+    },
+    {
+     "hex": "#48234e",
+     "h": 292,
+     "l": 0.22,
+     "s": 0.38
+    },
+    {
+     "hex": "#2b152f",
+     "h": 291,
+     "l": 0.13,
+     "s": 0.38
+    },
+    {
+     "hex": "#c49dd6",
+     "h": 281,
+     "l": 0.73,
+     "s": 0.41
+    },
+    {
+     "hex": "#d92a49",
+     "h": 349,
+     "l": 0.51,
+     "s": 0.7
+    },
+    {
+     "hex": "#f1e9e3",
+     "h": 26,
+     "l": 0.92,
+     "s": 0.33
+    },
+    {
+     "hex": "#f9f3ed",
+     "h": 30,
+     "l": 0.95,
+     "s": 0.5
+    },
+    {
+     "hex": "#251922",
+     "h": 315,
+     "l": 0.12,
+     "s": 0.19
+    },
+    {
+     "hex": "#c0b1bb",
+     "h": 320,
+     "l": 0.72,
+     "s": 0.11
+    }
+   ]
+  },
+  {
+   "design": "riedenhaus",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "dm mono",
+    "dm sans",
+    "fraunces"
+   ],
+   "palette": [
+    {
+     "hex": "#f6f1e6",
+     "h": 41,
+     "l": 0.93,
+     "s": 0.47
+    },
+    {
+     "hex": "#ebe5d5",
+     "h": 44,
+     "l": 0.88,
+     "s": 0.35
+    },
+    {
+     "hex": "#263e32",
+     "h": 150,
+     "l": 0.2,
+     "s": 0.24
+    },
+    {
+     "hex": "#1e332a",
+     "h": 154,
+     "l": 0.16,
+     "s": 0.26
+    },
+    {
+     "hex": "#853f3e",
+     "h": 1,
+     "l": 0.38,
+     "s": 0.36
+    },
+    {
+     "hex": "#a87449",
+     "h": 27,
+     "l": 0.47,
+     "s": 0.39
+    },
+    {
+     "hex": "#292c23",
+     "h": 80,
+     "l": 0.15,
+     "s": 0.11
+    },
+    {
+     "hex": "#6d7165",
+     "h": 80,
+     "l": 0.42,
+     "s": 0.06
+    },
+    {
+     "hex": "#cfcbbd",
+     "h": 47,
+     "l": 0.78,
+     "s": 0.16
+    }
+   ]
+  },
+  {
+   "design": "silaj",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism"
+   ],
+   "fonts": [
+    "barlow condensed",
+    "dm mono",
+    "manrope",
+    "newsreader"
+   ],
+   "palette": [
+    {
+     "hex": "#111514",
+     "h": 165,
+     "l": 0.07,
+     "s": 0.11
+    },
+    {
+     "hex": "#191d1b",
+     "h": 150,
+     "l": 0.11,
+     "s": 0.07
+    },
+    {
+     "hex": "#222725",
+     "h": 156,
+     "l": 0.14,
+     "s": 0.07
+    },
+    {
+     "hex": "#efede7",
+     "h": 45,
+     "l": 0.92,
+     "s": 0.2
+    },
+    {
+     "hex": "#c9ccc4",
+     "h": 83,
+     "l": 0.78,
+     "s": 0.07
+    },
+    {
+     "hex": "#89918a",
+     "h": 127,
+     "l": 0.55,
+     "s": 0.04
+    },
+    {
+     "hex": "#a88b66",
+     "h": 34,
+     "l": 0.53,
+     "s": 0.27
+    },
+    {
+     "hex": "#dc9d53",
+     "h": 32,
+     "l": 0.59,
+     "s": 0.66
+    }
+   ]
+  },
+  {
+   "design": "st-hippolyt",
+   "traits": [
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "cormorant garamond",
+    "source sans "
+   ],
+   "palette": [
+    {
+     "hex": "#1e2322",
+     "h": 168,
+     "l": 0.13,
+     "s": 0.08
+    },
+    {
+     "hex": "#2b3130",
+     "h": 170,
+     "l": 0.18,
+     "s": 0.07
+    },
+    {
+     "hex": "#eae6dc",
+     "h": 43,
+     "l": 0.89,
+     "s": 0.25
+    },
+    {
+     "hex": "#f3efe6",
+     "h": 42,
+     "l": 0.93,
+     "s": 0.35
+    },
+    {
+     "hex": "#ded5c6",
+     "h": 38,
+     "l": 0.82,
+     "s": 0.27
+    },
+    {
+     "hex": "#b99b65",
+     "h": 39,
+     "l": 0.56,
+     "s": 0.38
+    },
+    {
+     "hex": "#675f55",
+     "h": 33,
+     "l": 0.37,
+     "s": 0.1
+    },
+    {
+     "hex": "#cec5b6",
+     "h": 38,
+     "l": 0.76,
+     "s": 0.2
+    },
+    {
+     "hex": "#fffdfa",
+     "h": 36,
+     "l": 0.99,
+     "s": 1.0
+    }
+   ]
+  },
+  {
+   "design": "xoxi",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels"
+   ],
+   "fonts": [
+    "cormorant garamond",
+    "dm sans",
+    "italianno"
+   ],
+   "palette": [
+    {
+     "hex": "#180e10",
+     "h": 348,
+     "l": 0.07,
+     "s": 0.26
+    },
+    {
+     "hex": "#290c15",
+     "h": 341,
+     "l": 0.1,
+     "s": 0.55
+    },
+    {
+     "hex": "#641831",
+     "h": 340,
+     "l": 0.24,
+     "s": 0.61
+    },
+    {
+     "hex": "#9d2b45",
+     "h": 346,
+     "l": 0.39,
+     "s": 0.57
+    },
+    {
+     "hex": "#efd4a0",
+     "h": 39,
+     "l": 0.78,
+     "s": 0.71
+    },
+    {
+     "hex": "#e9be6b",
+     "h": 40,
+     "l": 0.67,
+     "s": 0.74
+    },
+    {
+     "hex": "#f5e7c9",
+     "h": 41,
+     "l": 0.87,
+     "s": 0.69
+    },
+    {
+     "hex": "#2b1619",
+     "h": 351,
+     "l": 0.13,
+     "s": 0.32
+    },
+    {
+     "hex": "#f1dfbf",
+     "h": 38,
+     "l": 0.85,
+     "s": 0.64
+    },
+    {
+     "hex": "#16080c",
+     "h": 343,
+     "l": 0.06,
+     "s": 0.47
+    }
+   ]
+  },
+  {
+   "design": "xxii",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "marquee-or-ticker",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "cormorant garamond",
+    "dm sans"
+   ],
+   "palette": [
+    {
+     "hex": "#eee5d7",
+     "h": 37,
+     "l": 0.89,
+     "s": 0.4
+    },
+    {
+     "hex": "#faf5eb",
+     "h": 40,
+     "l": 0.95,
+     "s": 0.6
+    },
+    {
+     "hex": "#29231e",
+     "h": 27,
+     "l": 0.14,
+     "s": 0.15
+    },
+    {
+     "hex": "#a54629",
+     "h": 14,
+     "l": 0.4,
+     "s": 0.6
+    },
+    {
+     "hex": "#d78363",
+     "h": 17,
+     "l": 0.62,
+     "s": 0.59
+    },
+    {
+     "hex": "#899c6a",
+     "h": 83,
+     "l": 0.51,
+     "s": 0.2
+    },
+    {
+     "hex": "#b9ac9d",
+     "h": 32,
+     "l": 0.67,
+     "s": 0.17
+    },
+    {
+     "hex": "#4a2728",
+     "h": 358,
+     "l": 0.22,
+     "s": 0.31
+    }
+   ]
+  },
+  {
+   "design": "xxiio",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "mono-micro-type",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "cormorant garamond",
+    "dm sans",
+    "ibm plex mono"
+   ],
+   "palette": [
+    {
+     "hex": "#eae4d7",
+     "h": 41,
+     "l": 0.88,
+     "s": 0.31
+    },
+    {
+     "hex": "#f5f0e6",
+     "h": 40,
+     "l": 0.93,
+     "s": 0.43
+    },
+    {
+     "hex": "#202727",
+     "h": 180,
+     "l": 0.14,
+     "s": 0.1
+    },
+    {
+     "hex": "#6a6c66",
+     "h": 80,
+     "l": 0.41,
+     "s": 0.03
+    },
+    {
+     "hex": "#a76b43",
+     "h": 24,
+     "l": 0.46,
+     "s": 0.43
+    },
+    {
+     "hex": "#d6aa7c",
+     "h": 31,
+     "l": 0.66,
+     "s": 0.52
+    },
+    {
+     "hex": "#d4cbbd",
+     "h": 37,
+     "l": 0.79,
+     "s": 0.21
+    },
+    {
+     "hex": "#1c292c",
+     "h": 191,
+     "l": 0.14,
+     "s": 0.22
+    },
+    {
+     "hex": "#9cb4b9",
+     "h": 190,
+     "l": 0.67,
+     "s": 0.17
+    }
+   ]
+  },
+  {
+   "design": "xxioo",
+   "traits": [
+    "emotional-sign-off",
+    "eyebrow-labels",
+    "giant-fluid-display",
+    "numbered-section-labels",
+    "serif-display-sans-body",
+    "split-italic-headline",
+    "two-sentence-aphorism",
+    "uppercase-tracked-labels",
+    "warm-paper-ink-palette"
+   ],
+   "fonts": [
+    "bodoni moda",
+    "outfit"
+   ],
+   "palette": [
+    {
+     "hex": "#101c35",
+     "h": 221,
+     "l": 0.14,
+     "s": 0.54
+    },
+    {
+     "hex": "#192c47",
+     "h": 215,
+     "l": 0.19,
+     "s": 0.48
+    },
+    {
+     "hex": "#f4ead5",
+     "h": 41,
+     "l": 0.9,
+     "s": 0.58
+    },
+    {
+     "hex": "#fbf5e9",
+     "h": 40,
+     "l": 0.95,
+     "s": 0.69
+    },
+    {
+     "hex": "#1a273c",
+     "h": 217,
+     "l": 0.17,
+     "s": 0.4
+    },
+    {
+     "hex": "#e6b869",
+     "h": 38,
+     "l": 0.66,
+     "s": 0.71
+    },
+    {
+     "hex": "#c3bba9",
+     "h": 42,
+     "l": 0.71,
+     "s": 0.18
+    },
+    {
+     "hex": "#9c4a43",
+     "h": 5,
+     "l": 0.44,
+     "s": 0.4
+    }
+   ]
+  }
+ ],
+ "limits": "Source-observed traits only; not rendered composition, imagery or quality. Snapshot of the folder at scan time."
+}

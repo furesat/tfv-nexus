@@ -1,0 +1,137 @@
+{
+  "version": "2026-11-17-furesart-code-review-v1",
+  "source": "Read-only HTML/CSS review of furesat/furesart main at 2026-11-17. Not a screenshot comparison.",
+  "limitations": "Manually curated initial baseline, NOT live automatic website discovery. Similarity uses declared source-derived categories only.",
+  "weights": {
+    "hero_geometry": 25,
+    "product_layout": 20,
+    "section_flow": 15,
+    "spatial_family": 15,
+    "font_display": 10,
+    "font_body": 10,
+    "palette_logic": 5
+  },
+  "entries": [
+    {
+      "id": "furesart-pof",
+      "source_path": "tasarimlar/pof/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "fraunces",
+        "font_body": "dm sans",
+        "palette_logic": "warm-material"
+      },
+      "visual_dna": {
+        "type_structure": "serif-led-editorial",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "warm-brown",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "giant-headline-bands"
+      }
+    },
+    {
+      "id": "furesart-kirinti",
+      "source_path": "tasarimlar/kirinti/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "poster",
+        "font_display": "archivo black",
+        "font_body": "dm sans",
+        "palette_logic": "saturated-contrast"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "blue-ink",
+        "accent_treatment": "electric-accent",
+        "section_rhythm": "poster-panels"
+      }
+    },
+    {
+      "id": "furesart-kivrik",
+      "source_path": "tasarimlar/kivrik/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "system sans",
+        "font_body": "system sans",
+        "palette_logic": "warm-material"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "soft-offwhite",
+        "ink_family": "dark-forest",
+        "accent_treatment": "muted-terra",
+        "section_rhythm": "giant-headline-bands"
+      }
+    },
+    {
+      "id": "furesart-kanat",
+      "source_path": "tasarimlar/kanat/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "cards",
+        "section_flow": "hero-catalog-story",
+        "spatial_family": "editorial",
+        "font_display": "fraunces",
+        "font_body": "dm sans",
+        "palette_logic": "deep-organic"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "uppercase-mono",
+        "surface_family": "warm-paper",
+        "ink_family": "dark-forest",
+        "accent_treatment": "dusty-pastels",
+        "section_rhythm": "giant-headline-bands"
+      }
+    },
+    {
+      "id": "furesart-kose",
+      "source_path": "tasarimlar/kose/index.html",
+      "signature": {
+        "hero_geometry": "split",
+        "product_layout": "editorial-list",
+        "section_flow": "editorial-chapters",
+        "spatial_family": "editorial",
+        "font_display": "ibm plex sans",
+        "font_body": "ibm plex sans",
+        "palette_logic": "deep-organic"
+      },
+      "visual_dna": {
+        "type_structure": "bold-sans-plus-italic-serif",
+        "type_accent": "italic-serif-interruption",
+        "label_system": "numbered-mono",
+        "surface_family": "soft-offwhite",
+        "ink_family": "dark-forest",
+        "accent_treatment": "dusty-pastels",
+        "section_rhythm": "giant-headline-bands"
+      }
+    }
+  ],
+  "visual_dna_weights": {
+    "type_structure": 25,
+    "type_accent": 15,
+    "label_system": 10,
+    "surface_family": 15,
+    "ink_family": 10,
+    "accent_treatment": 15,
+    "section_rhythm": 10
+  },
+  "visual_dna_method": "Human-interpreted CSS source and user-provided screenshot categories, not automatic screenshot/colourimetric similarity.",
+  "visual_dna_review_date": "2026-11-17"
+}

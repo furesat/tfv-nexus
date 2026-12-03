@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "created": "2026-11-17",
+  "total_source_notes": 12,
+  "research_status": "Original annotated research; public pages or accessible abstracts were consulted; no full articles copied",
+  "sources": [
+    {
+      "id": "PS-01",
+      "name": "WCAG 2.2 text contrast",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "file": "PS-01.md"
+    },
+    {
+      "id": "PS-02",
+      "name": "WCAG non-text contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast",
+      "file": "PS-02.md"
+    },
+    {
+      "id": "PS-03",
+      "name": "WCAG use of color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+      "file": "PS-03.md"
+    },
+    {
+      "id": "PS-04",
+      "name": "Color emotion systematic review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12325498/",
+      "file": "PS-04.md"
+    },
+    {
+      "id": "PS-05",
+      "name": "Josef Albers color interaction",
+      "url": "https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/",
+      "file": "PS-05.md"
+    },
+    {
+      "id": "PS-06",
+      "name": "Material 3 tonal palette process",
+      "url": "https://developer.android.com/design/ui/mobile/guides/styles/color",
+      "file": "PS-06.md"
+    },
+    {
+      "id": "PS-07",
+      "name": "MDN OKLCH",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/oklch",
+      "file": "PS-07.md"
+    },
+    {
+      "id": "PS-08",
+      "name": "Design Tokens Community Group 2025.10",
+      "url": "https://www.designtokens.org/TR/2025.10/",
+      "file": "PS-08.md"
+    },
+    {
+      "id": "PS-09",
+      "name": "IBM Carbon color architecture",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "file": "PS-09.md"
+    },
+    {
+      "id": "PS-10",
+      "name": "ColorBrewer scheme grammar",
+      "url": "https://colorbrewer2.org/learnmore/schemes.html",
+      "file": "PS-10.md"
+    },
+    {
+      "id": "PS-11",
+      "name": "Cynthia Brewer research",
+      "url": "https://pure.psu.edu/en/publications/guidelines-for-selecting-colors-for-diverging-schemes-on-maps/",
+      "file": "PS-11.md"
+    },
+    {
+      "id": "PS-12",
+      "name": "MDN color-mix and interpolation",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color-mix",
+      "file": "PS-12.md"
+    }
+  ]
+}

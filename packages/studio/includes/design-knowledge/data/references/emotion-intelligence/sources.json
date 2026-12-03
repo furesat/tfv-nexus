@@ -1,0 +1,119 @@
+[
+  {
+    "id": "EMO-01",
+    "publisher": "Nielsen Norman Group",
+    "title": "Three Pillars of User Delight",
+    "url": "https://www.nngroup.com/articles/pillars-user-delight/",
+    "date": "2022-11-27",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-01.md"
+  },
+  {
+    "id": "EMO-02",
+    "publisher": "Nielsen Norman Group",
+    "title": "Journey Mapping 101",
+    "url": "https://www.nngroup.com/articles/journey-mapping-101/",
+    "date": "2026-11-13",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-02.md"
+  },
+  {
+    "id": "EMO-03",
+    "publisher": "Harvard Business Review",
+    "title": "The New Science of Customer Emotions",
+    "url": "https://hbr.org/2015/11/the-new-science-of-customer-emotions",
+    "date": "2015-11-01",
+    "access": "SUMMARY_ONLY",
+    "file": "sources/EMO-03.md"
+  },
+  {
+    "id": "EMO-04",
+    "publisher": "Baymard Institute",
+    "title": "Travel Site UX: 5 Best Practices",
+    "url": "https://baymard.com/research-articles/travel-site-ux-best-practices",
+    "date": "2025-07-01",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-04.md"
+  },
+  {
+    "id": "EMO-05",
+    "publisher": "Baymard Institute",
+    "title": "Travel Accommodations UX Benchmark 2026",
+    "url": "https://baymard.com/research-articles/travel-accommodations-ux-benchmark-2026",
+    "date": "2026-01-15",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-05.md"
+  },
+  {
+    "id": "EMO-06",
+    "publisher": "Baymard Institute",
+    "title": "7 Types of Product Images",
+    "url": "https://baymard.com/research-articles/ux-product-image-categories",
+    "date": "DATE_NOT_VERIFIED",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-06.md"
+  },
+  {
+    "id": "EMO-07",
+    "publisher": "Interaction Design Foundation",
+    "title": "Don Norman Three Levels of Design",
+    "url": "https://www.interaction-design.org/literature/article/donald-norman-s-three-levels-of-design",
+    "date": "DATE_NOT_VERIFIED",
+    "access": "PUBLIC_SUMMARY",
+    "file": "sources/EMO-07.md"
+  },
+  {
+    "id": "EMO-08",
+    "publisher": "Italian Journal of Marketing (Springer)",
+    "title": "Emotional appeals in marketing: systematic review",
+    "url": "https://link.springer.com/article/10.1007/s43039-026-00136-2",
+    "date": "2026-06-10",
+    "access": "ABSTRACT_VERIFIED",
+    "file": "sources/EMO-08.md"
+  },
+  {
+    "id": "EMO-09",
+    "publisher": "W3C WAI",
+    "title": "WCAG 2.2 C39 prefers-reduced-motion",
+    "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html",
+    "date": "DATE_NOT_VERIFIED",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-09.md"
+  },
+  {
+    "id": "EMO-10",
+    "publisher": "Baymard Institute",
+    "title": "Inspirational Images Should Link to Depicted Products",
+    "url": "https://baymard.com/research-articles/inspirational-product-images-links",
+    "date": "2020-09-08",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-10.md"
+  },
+  {
+    "id": "EMO-11",
+    "publisher": "Nielsen Norman Group",
+    "title": "How Users Read on the Web",
+    "url": "https://www.nngroup.com/articles/how-users-read-on-the-web/",
+    "date": "1997-09-30",
+    "access": "FULL_PUBLIC",
+    "file": "sources/EMO-11.md"
+  },
+  {
+    "id": "EMO-12",
+    "publisher": "Journal of Marketing Research",
+    "title": "Emotional vs Informational TV Ads and Sales",
+    "url": "https://journals.sagepub.com/doi/full/10.1177/0022243720962505",
+    "date": "2020-11-23",
+    "access": "ABSTRACT_VERIFIED",
+    "file": "sources/EMO-12.md"
+  },
+  {
+    "id": "EMO-13",
+    "publisher": "Nielsen Norman Group",
+    "title": "Ecommerce UX: Trust and Credibility",
+    "url": "https://www.nngroup.com/reports/ecommerce-ux-trust-and-credibility/",
+    "date": "DATE_NOT_VERIFIED",
+    "access": "REPORT_OVERVIEW_ONLY",
+    "file": "sources/EMO-13.md"
+  }
+]

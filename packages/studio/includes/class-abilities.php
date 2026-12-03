@@ -1434,20 +1434,25 @@ final class Abilities {
 		$site_language = get_option( 'WPLANG', '' );
 		$site_language = is_string( $site_language ) && $site_language ? $site_language : get_locale();
 		return array(
-			'plugin_version' => TFV_STUDIO_VERSION,
-			'site'           => get_bloginfo( 'name' ),
-			'language'       => $site_language,
-			'design'         => array(
+			'plugin_version'   => TFV_STUDIO_VERSION,
+			'site'             => get_bloginfo( 'name' ),
+			'language'         => $site_language,
+			'design'           => array(
 				'active_preset' => $state['preset'],
 				'overrides'     => $state['overrides'],
 				'tokens'        => Design_System::tokens(),
 				'presets'       => array_keys( Design_System::presets() ),
 			),
-			'collections'    => $collections,
-			'blocks'         => array_keys( Blocks::schema() ),
-			'patterns'       => $patterns,
-			'page_templates' => $templates,
-			'guidelines'     => array(
+			'design_knowledge' => array(
+				'available' => Modules::active( 'design-knowledge' ),
+				'ability'   => Modules::active( 'design-knowledge' ) ? 'tfv-studio/get-design-knowledge' : null,
+				'usage'     => 'Optional research and design candidates; no extra skill or mandatory design workflow.',
+			),
+			'collections'      => $collections,
+			'blocks'           => array_keys( Blocks::schema() ),
+			'patterns'         => $patterns,
+			'page_templates'   => $templates,
+			'guidelines'       => array(
 				'TFV blocks are stored as block comments with JSON attributes only, e.g. <!-- wp:tfv/hero {"heading":"…"} /-->. Never write HTML for them.',
 				'Prefer Media Library IDs (imageId) over external image URLs.',
 				'Do not invent testimonials, prices or availability. Leave such fields empty for the site owner.',

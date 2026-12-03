@@ -1,0 +1,276 @@
+{
+  "version": "1.0.0",
+  "interpretation": "Design hypotheses; not psychometrically validated emotional profiles",
+  "drivers": [
+    {
+      "id": "safety_control",
+      "suggested_scene_levers": [
+        "clarity",
+        "real contact method",
+        "what happens next",
+        "truthful response time"
+      ]
+    },
+    {
+      "id": "belonging",
+      "suggested_scene_levers": [
+        "authentic people",
+        "small rituals",
+        "local details",
+        "welcoming language"
+      ]
+    },
+    {
+      "id": "quiet_rest",
+      "suggested_scene_levers": [
+        "negative space",
+        "soft daylight",
+        "uncluttered details",
+        "nonintrusive interaction"
+      ]
+    },
+    {
+      "id": "discovery",
+      "suggested_scene_levers": [
+        "self-directed exploration",
+        "landscape context",
+        "interactive route",
+        "relevant map"
+      ]
+    },
+    {
+      "id": "romance",
+      "suggested_scene_levers": [
+        "intimate material detail",
+        "two-person context",
+        "privacy facts",
+        "gentle pacing"
+      ]
+    },
+    {
+      "id": "playfulness",
+      "suggested_scene_levers": [
+        "unexpected but usable detail",
+        "hands-on interaction",
+        "playful microcopy",
+        "quick recovery"
+      ]
+    },
+    {
+      "id": "awe",
+      "suggested_scene_levers": [
+        "scale contrast",
+        "one vast photo",
+        "human reference",
+        "gentle transitions"
+      ]
+    },
+    {
+      "id": "craft_pride",
+      "suggested_scene_levers": [
+        "maker process",
+        "material close-ups",
+        "specific origin",
+        "visible workmanship"
+      ]
+    },
+    {
+      "id": "heritage_memory",
+      "suggested_scene_levers": [
+        "original signage",
+        "historical objects",
+        "verified chronology",
+        "slow editorial rhythm"
+      ]
+    },
+    {
+      "id": "freedom",
+      "suggested_scene_levers": [
+        "choices",
+        "open navigation",
+        "nonlinear exploration",
+        "optional experiences"
+      ]
+    },
+    {
+      "id": "serenity",
+      "suggested_scene_levers": [
+        "soft visual rhythm",
+        "few competing claims",
+        "real calm areas",
+        "clear control"
+      ]
+    },
+    {
+      "id": "comfort",
+      "suggested_scene_levers": [
+        "warm interior details",
+        "real room specifications",
+        "a practical welcome",
+        "unforced tone"
+      ]
+    },
+    {
+      "id": "anticipation",
+      "suggested_scene_levers": [
+        "concrete itinerary",
+        "room preview",
+        "clear next steps",
+        "no fake countdown"
+      ]
+    },
+    {
+      "id": "confidence",
+      "suggested_scene_levers": [
+        "transparent pricing",
+        "clear availability",
+        "policy detail",
+        "accessible forms"
+      ]
+    },
+    {
+      "id": "exclusivity",
+      "suggested_scene_levers": [
+        "authentic limited scale",
+        "specific service detail",
+        "restraint",
+        "no invented scarcity"
+      ]
+    },
+    {
+      "id": "connection",
+      "suggested_scene_levers": [
+        "shared activity",
+        "community truth",
+        "human-scale photography",
+        "authentic testimony"
+      ]
+    },
+    {
+      "id": "renewal",
+      "suggested_scene_levers": [
+        "before-after narrative",
+        "recovery ritual",
+        "specific amenities",
+        "gentle pace"
+      ]
+    },
+    {
+      "id": "adventure",
+      "suggested_scene_levers": [
+        "legitimate routes",
+        "equipment reality",
+        "weather safety facts",
+        "optional filters"
+      ]
+    },
+    {
+      "id": "nostalgia",
+      "suggested_scene_levers": [
+        "real memorabilia",
+        "restored lettering",
+        "period details",
+        "honest provenance"
+      ]
+    },
+    {
+      "id": "wonder",
+      "suggested_scene_levers": [
+        "unusual natural details",
+        "unexpected perspective",
+        "meaningful reveal",
+        "no false claims"
+      ]
+    },
+    {
+      "id": "hope",
+      "suggested_scene_levers": [
+        "small achievable steps",
+        "supportive tone",
+        "clear next action",
+        "realistic outcomes"
+      ]
+    },
+    {
+      "id": "mastery",
+      "suggested_scene_levers": [
+        "progressive disclosure",
+        "clear feedback",
+        "useful tools",
+        "sense of capability"
+      ]
+    },
+    {
+      "id": "care",
+      "suggested_scene_levers": [
+        "helpful guidance",
+        "inclusive language",
+        "thoughtful microinteractions",
+        "accessible support"
+      ]
+    },
+    {
+      "id": "appetite",
+      "suggested_scene_levers": [
+        "real food photos",
+        "texture and craft",
+        "clear menu/pricing",
+        "dietary information"
+      ]
+    },
+    {
+      "id": "relief",
+      "suggested_scene_levers": [
+        "fast orientation",
+        "problem resolution",
+        "trust signals",
+        "reassurance after action"
+      ]
+    },
+    {
+      "id": "curiosity",
+      "suggested_scene_levers": [
+        "question-first content",
+        "explorable archive",
+        "layered storytelling",
+        "specific answers"
+      ]
+    },
+    {
+      "id": "identity",
+      "suggested_scene_levers": [
+        "real cultural voice",
+        "distinct brand signs",
+        "community values",
+        "recognizable rituals"
+      ]
+    },
+    {
+      "id": "simplicity",
+      "suggested_scene_levers": [
+        "reduced decisions",
+        "strong information hierarchy",
+        "frictionless flows",
+        "clear CTA"
+      ]
+    },
+    {
+      "id": "energy",
+      "suggested_scene_levers": [
+        "dynamic but purposeful contrast",
+        "short active copy",
+        "real product movement",
+        "reduced motion"
+      ]
+    },
+    {
+      "id": "gratitude",
+      "suggested_scene_levers": [
+        "honest appreciation",
+        "aftercare",
+        "helpful followup",
+        "no forced upsell"
+      ]
+    }
+  ]
+}

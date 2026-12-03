@@ -1,0 +1,129 @@
+{
+  "version": "2026-11-17-v1",
+  "base_design_sources": 27,
+  "supplementary_type_sources": 14,
+  "additional_narrative_sources": 15,
+  "purpose": "Research-led narrative, emotional proof and scene tempo; original summaries, no copyrighted text copies",
+  "cards": [
+    {
+      "id": "NARR-01",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/imagery-in-visual-design/",
+      "path": "NARR-01-nng-imagery.md",
+      "status": "PUBLIC_READ",
+      "focus": "Using Imagery in Visual Design"
+    },
+    {
+      "id": "NARR-02",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/principles-visual-design/",
+      "path": "NARR-02-nng-visual-hierarchy.md",
+      "status": "PUBLIC_READ",
+      "focus": "5 Principles of Visual Design in UX"
+    },
+    {
+      "id": "NARR-03",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/good-visual-design/",
+      "path": "NARR-03-nng-useful-imagery.md",
+      "status": "PUBLIC_READ",
+      "focus": "Good Visual Design, Explained"
+    },
+    {
+      "id": "NARR-04",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/testing-visual-design/",
+      "path": "NARR-04-nng-visual-testing.md",
+      "status": "PUBLIC_READ",
+      "focus": "Testing Visual Design: A Comprehensive Guide"
+    },
+    {
+      "id": "NARR-05",
+      "publisher": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/2015/04/design-principles-compositional-flow-and-rhythm/",
+      "path": "NARR-05-smashing-compositional-flow.md",
+      "status": "PUBLIC_READ",
+      "focus": "Design Principles: Compositional Flow And Rhythm"
+    },
+    {
+      "id": "NARR-06",
+      "publisher": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/2018/04/art-directing-web-css-grid/",
+      "path": "NARR-06-smashing-art-direction.md",
+      "status": "PUBLIC_READ",
+      "focus": "Art Directing For The Web With CSS Grid Template Areas"
+    },
+    {
+      "id": "NARR-07",
+      "publisher": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/2019/04/art-direction-for-the-web-using-css-shapes/",
+      "path": "NARR-07-smashing-css-shapes.md",
+      "status": "PUBLIC_READ",
+      "focus": "Art Direction For The Web Using CSS Shapes"
+    },
+    {
+      "id": "NARR-08",
+      "publisher": "Baymard Institute",
+      "url": "https://baymard.com/research-articles/new-research-travel-accommodations",
+      "path": "NARR-08-baymard-boutique.md",
+      "status": "PUBLIC_READ",
+      "focus": "Travel Accommodations UX: 3 High-Level UX Takeaways"
+    },
+    {
+      "id": "NARR-09",
+      "publisher": "Baymard Institute",
+      "url": "https://baymard.com/research-articles/travel-accommodations-booking-search",
+      "path": "NARR-09-baymard-booking.md",
+      "status": "PUBLIC_READ",
+      "focus": "Make the Travel Accommodations Booking Search Feature the Primary Content on the Homepage"
+    },
+    {
+      "id": "NARR-10",
+      "publisher": "Baymard Institute",
+      "url": "https://baymard.com/research/travel-accommodations",
+      "path": "NARR-10-baymard-accommodations.md",
+      "status": "PUBLIC_READ",
+      "focus": "Hotel & Property Rental Ecommerce UX Research"
+    },
+    {
+      "id": "NARR-11",
+      "publisher": "U.S. Web Design System",
+      "url": "https://designsystem.digital.gov/design-tokens/color/overview/",
+      "path": "NARR-11-uswds-color.md",
+      "status": "PUBLIC_READ",
+      "focus": "Using Color"
+    },
+    {
+      "id": "NARR-12",
+      "publisher": "W3C WAI",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "path": "NARR-12-wcag-reflow.md",
+      "status": "PUBLIC_READ",
+      "focus": "Understanding Success Criterion 1.4.10 Reflow"
+    },
+    {
+      "id": "NARR-13",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/text-over-images/",
+      "path": "NARR-13-nng-text-on-images.md",
+      "status": "PUBLIC_READ",
+      "focus": "Ensure High Contrast for Text Over Images"
+    },
+    {
+      "id": "NARR-14",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/aesthetic-usability-effect/",
+      "path": "NARR-14-nng-aesthetic-usability.md",
+      "status": "PUBLIC_READ",
+      "focus": "The Aesthetic-Usability Effect"
+    },
+    {
+      "id": "NARR-15",
+      "publisher": "Nielsen Norman Group",
+      "url": "https://www.nngroup.com/articles/mood-boards/",
+      "path": "NARR-15-nng-moodboards.md",
+      "status": "PUBLIC_READ",
+      "focus": "Mood Boards in UX: How and Why to Use Them"
+    }
+  ]
+}
