@@ -111,16 +111,46 @@ final class Platform {
 				'description' => 'Optional read-only creative resources for any agent, not a skill. Discover all MARS 1.0.3 research, typography, color, imagery, composition and originality references; search or read them, query font/palette/research records, recommend palette candidates with native design tokens, or calculate WCAG contrast. Use catalog first. No site mutation, no required creative process.',
 				'readonly'    => true,
 				'properties'  => array(
-					'mode'       => array( 'type' => 'string', 'enum' => array( 'catalog', 'search', 'read', 'records', 'recommend-palettes', 'contrast' ) ),
-					'query'      => array( 'type' => 'string', 'description' => 'Space-separated case-insensitive terms (all must match).' ),
-					'collection' => array( 'type' => 'string', 'enum' => array_keys( Design_Knowledge::COLLECTIONS ) ),
-					'path'       => array( 'type' => 'string', 'description' => 'Exact packaged reference path from catalog or search.' ),
-					'offset'     => array( 'type' => 'integer', 'description' => 'Pagination offset; bytes in read mode.' ),
-					'limit'      => array( 'type' => 'integer', 'description' => 'Records per page, default 8, max 25; read mode uses a bounded text chunk.' ),
-					'theme'      => array( 'type' => 'string', 'enum' => array( 'light', 'dark' ), 'description' => 'Optional theme filter for recommend-palettes.' ),
-					'brand_color' => array( 'type' => 'string', 'description' => 'Optional fixed #RRGGBB brand primary for recommend-palettes proposals.' ),
-					'foreground' => array( 'type' => 'string', 'description' => 'Foreground #RRGGBB in contrast mode.' ),
-					'background' => array( 'type' => 'string', 'description' => 'Background #RRGGBB in contrast mode.' ),
+					'mode'        => array(
+						'type' => 'string',
+						'enum' => array( 'catalog', 'search', 'read', 'records', 'recommend-palettes', 'contrast' ),
+					),
+					'query'       => array(
+						'type'        => 'string',
+						'description' => 'Space-separated case-insensitive terms (all must match).',
+					),
+					'collection'  => array(
+						'type' => 'string',
+						'enum' => array_keys( Design_Knowledge::COLLECTIONS ),
+					),
+					'path'        => array(
+						'type'        => 'string',
+						'description' => 'Exact packaged reference path from catalog or search.',
+					),
+					'offset'      => array(
+						'type'        => 'integer',
+						'description' => 'Pagination offset; bytes in read mode.',
+					),
+					'limit'       => array(
+						'type'        => 'integer',
+						'description' => 'Records per page, default 8, max 25; read mode uses a bounded text chunk.',
+					),
+					'theme'       => array(
+						'type' => 'string',
+						'enum' => array( 'light', 'dark' ), 'description' => 'Optional theme filter for recommend-palettes.',
+					),
+					'brand_color' => array(
+						'type'        => 'string',
+						'description' => 'Optional fixed #RRGGBB brand primary for recommend-palettes proposals.',
+					),
+					'foreground'  => array(
+						'type'        => 'string',
+						'description' => 'Foreground #RRGGBB in contrast mode.',
+					),
+					'background'  => array(
+						'type'        => 'string',
+						'description' => 'Background #RRGGBB in contrast mode.',
+					),
 				),
 				'required'    => array(),
 			);
