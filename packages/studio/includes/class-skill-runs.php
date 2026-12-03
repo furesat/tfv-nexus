@@ -62,7 +62,7 @@ final class Skill_Runs {
 			'priority' => in_array( $priority, Design_Priority::MODES, true ) ? $priority : 'editability-first',
 		);
 		if ( in_array( $phase, array( 'initial-design', 'redesign' ), true ) ) {
-			$run['project_design'] = Project_Design::initial( $method );
+			$run['project_design'] = Project_Design::initial( $method, $run['priority'] );
 		}
 		$runs[ $id ] = $run;
 		self::store( $runs );
@@ -395,8 +395,13 @@ final class Skill_Runs {
 			$atlas    = Json_Schema::load( Skills::dir() . 'design-architecture-director/references/source-atlas.json' );
 			$expected = is_array( $atlas ) && isset( $atlas['records'] ) ? wp_list_pluck( $atlas['records'], 'id' ) : array();
 			$used     = isset( $data['source_coverage'] ) ? wp_list_pluck( $data['source_coverage'], 'id' ) : array();
-			if ( 27 !== count( $expected ) || 27 !== count( $used ) || count( $used ) !== count( array_unique( $used ) ) || array_diff( $expected, $used ) || array_diff( $used, $expected ) ) {
-				$errors[] = '$.source_coverage: must cover all 27 bundled AGDI sources exactly once, without invented or duplicate ids.';
+			$freedom = ! empty( $run['project_design']['creative_freedom'] ) && Modules::active( 'atelier' );
+			if ( count( $used ) !== count( array_unique( $used ) ) || array_diff( $used, $expected ) || ( ! $freedom && ( 27 !== count( $expected ) || 27 !== count( $used ) || array_diff( $expected, $used ) ) ) ) {
+				$errors[] = '$.source_coverage: no invented or duplicate ids; all 27 bundled AGDI sources are required outside design-first Atelier mode.';
+			}
+			if ( $freedom && count( $used ) < 27 ) {
+				$facts['atelier_sources_used'] = count( $used );
+				$warnings[] = 'Design-first Atelier: research coverage is optional. Unlisted sources were not claimed as consulted.';
 			}
 			foreach ( isset( $data['source_coverage'] ) ? $data['source_coverage'] : array() as $i => $coverage ) {
 				foreach ( isset( $atlas['records'] ) ? $atlas['records'] : array() as $source ) {
