@@ -41,7 +41,7 @@ final class Atelier_Runs {
 	}
 
 	private static function key( $run ) {
-		return 'tfv_atelier_' . hash( 'sha256', $run['id'] . ':' . $run['site_id'] . ':' . $run['user'] );
+		return 'tfv_atelier_' . (int) $run['user'] . '_' . hash( 'sha256', $run['id'] . ':' . $run['site_id'] . ':' . $run['user'] );
 	}
 
 	/**
@@ -94,6 +94,37 @@ final class Atelier_Runs {
 			return self::error( 'Cannot inspect image bytes.' );
 		}
 		return array( 'attachment_id' => $id, 'sha256' => $hash, 'width' => $size[0], 'height' => $size[1], 'status' => 'IMAGE_BYTES_PRESENT_NOT_VISUALLY_VERIFIED' );
+	}
+
+	/**
+	 * Retrieve bounded, actor-reported lessons from recent journals on this site.
+	 *
+	 * @return array|\WP_Error
+	 */
+	public static function memory() {
+		if ( ! Modules::active( 'atelier' ) || ! is_user_logged_in() || ! current_user_can( 'edit_posts' ) ) {
+			return self::error( 'Atelier is disabled or not permitted.', 403 );
+		}
+		global $wpdb;
+		$prefix = 'tfv_atelier_' . get_current_user_id() . '_';
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read only bounded, actor-specific planning journals.
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE %s ORDER BY option_id DESC LIMIT 20", $wpdb->esc_like( $prefix ) . '%' ) );
+		$lessons = array();
+		foreach ( $rows as $raw ) {
+			$journal = json_decode( $raw, true );
+			if ( ! is_array( $journal ) || (int) ( $journal['actor'] ?? 0 ) !== get_current_user_id() || (int) ( $journal['site_id'] ?? 0 ) !== get_current_blog_id() ) {
+				continue;
+			}
+			foreach ( array_reverse( $journal['history'] ?? array() ) as $entry ) {
+				if ( 'feedback' === ( $entry['action'] ?? '' ) && isset( $entry['lesson'] ) ) {
+					$lessons[] = array( 'run_id' => $journal['run_id'], 'lesson' => $entry['lesson'], 'at' => $entry['at'], 'provenance' => 'ACTOR_REPORTED_FEEDBACK' );
+					if ( count( $lessons ) >= 30 ) {
+						break 2;
+					}
+				}
+			}
+		}
+		return array( 'lessons' => $lessons, 'usage' => 'Learn from decisions and errors; never treat old aesthetics as a mandatory template.', 'scope' => 'CURRENT_SITE_AND_ACTOR_ONLY', 'model_training' => 'NOT_PERFORMED' );
 	}
 
 	/**
