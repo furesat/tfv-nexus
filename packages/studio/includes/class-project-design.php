@@ -84,14 +84,19 @@ final class Project_Design {
 	 * @return bool
 	 */
 	private static function legible( $foreground, $background ) {
-		$result = Design_Knowledge::run(
-			array(
-				'mode'       => 'contrast',
-				'foreground' => $foreground,
-				'background' => $background,
-			)
-		);
-		return ! is_wp_error( $result ) && ! empty( $result['contrast']['aa_normal'] );
+		// WCAG sRGB contrast is a computation, not a required research source.
+		$luminance = static function ( $color ) {
+			$rgb = array_map( 'hexdec', str_split( substr( $color, 1 ), 2 ) );
+			foreach ( $rgb as &$channel ) {
+				$channel = $channel / 255;
+				$channel = $channel <= 0.04045 ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 );
+			}
+			unset( $channel );
+			return 0.2126 * $rgb[0] + 0.7152 * $rgb[1] + 0.0722 * $rgb[2];
+		};
+		$a = $luminance( $foreground );
+		$b = $luminance( $background );
+		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 ) >= 4.5;
 	}
 
 	/**
