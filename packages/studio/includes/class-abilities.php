@@ -194,7 +194,7 @@ final class Abilities {
 					'action'       => self::str( 'Planning step.', array( 'enum' => array( 'start', 'intuition', 'prototype', 'critique', 'decide', 'handoff', 'build-review', 'feedback' ) ) ),
 					'revision'     => self::int( 'Current revision from atelier-status.' ),
 					'confirmation' => self::str( 'ATELIER ACTION revision, e.g. ATELIER START 0.' ),
-					'data'         => self::obj( 'intuition: vision; prototype: attachment_id; critique: observation; decide: decision (KEEP/REFINE/REIMAGINE), reason; handoff: implementation, content_map, capability_gaps; build-review: page_id, attachment_id, observation; feedback: lesson.' ),
+					'data'         => self::obj( 'intuition: vision; prototype: attachment_id; critique: observation; decide: decision (KEEP/REFINE/REIMAGINE), reason; handoff: implementation, content_map, capability_gaps, route (native-compiler/reviewed-component-needed/unresolved), design_ir when native; build-review: page_id, attachment_id, observation; feedback: lesson.' ),
 				),
 				'required'    => array( 'run_id', 'action', 'revision', 'confirmation' ),
 				'callback'    => 'atelier_transition',
