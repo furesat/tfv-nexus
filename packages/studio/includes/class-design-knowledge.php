@@ -118,7 +118,7 @@ final class Design_Knowledge {
 	 * Require every search term to occur in text.
 	 *
 	 * @param string $text Searchable text.
-	 * @param array $terms Search terms.
+	 * @param array  $terms Search terms.
 	 * @return bool
 	 */
 	private static function matches( $text, array $terms ) {
@@ -135,8 +135,8 @@ final class Design_Knowledge {
 	 * Keep response chunks valid UTF-8 at byte boundaries.
 	 *
 	 * @param string $path Validated reference path.
-	 * @param int $offset Starting byte.
-	 * @param int $length Maximum chunk length.
+	 * @param int    $offset Starting byte.
+	 * @param int    $length Maximum chunk length.
 	 * @return array
 	 * @throws \RuntimeException If packaged data cannot be read or decoded.
 	 */
@@ -180,8 +180,8 @@ final class Design_Knowledge {
 			throw new \RuntimeException( 'Invalid pinned palette catalog.' );
 		}
 		$start += strlen( $marker );
-		$last  = strrpos( $raw, ']' );
-		$count = 0;
+		$last   = strrpos( $raw, ']' );
+		$count  = 0;
 		while ( $start < $last ) {
 			$end  = strpos( $raw, '},{"id":', $start );
 			$stop = false === $end ? $last : $end + 1;
@@ -279,7 +279,7 @@ final class Design_Knowledge {
 	/**
 	 * Map discovery candidates to registered TFV font tokens.
 	 *
-	 * @param array $row Source record.
+	 * @param array  $row Source record.
 	 * @param string $collection Collection identifier.
 	 * @return array
 	 */
@@ -302,7 +302,7 @@ final class Design_Knowledge {
 	/**
 	 * Propose compatible tokens without changing the site.
 	 *
-	 * @param array $row Source palette.
+	 * @param array  $row Source palette.
 	 * @param string $brand Optional fixed brand primary.
 	 * @return array
 	 */
@@ -339,10 +339,10 @@ final class Design_Knowledge {
 	/**
 	 * Rank diverse candidates lexically, without claiming verified brand fit.
 	 *
-	 * @param array $terms Search terms.
+	 * @param array  $terms Search terms.
 	 * @param string $theme Optional theme.
 	 * @param string $brand Optional fixed brand primary.
-	 * @param int $limit Maximum candidates.
+	 * @param int    $limit Maximum candidates.
 	 * @return array
 	 */
 	private static function recommend_palettes( array $terms, $theme, $brand, $limit ) {
