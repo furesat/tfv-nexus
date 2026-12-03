@@ -1,0 +1,109 @@
+<?php
+/**
+ * Advisory creative exploration and structural comparison. No rendering, writes or AI execution.
+ *
+ * @package TFV\Studio
+ */
+namespace TFV\Studio;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Atelier {
+
+	const AXES = array( 'composition', 'reading_path', 'first_decision', 'proof', 'typography', 'imagery', 'interaction', 'rhythm' );
+
+	/**
+	 * Return the creative contract or compare explicitly supplied design fingerprints.
+	 * Similarity is a prompt for review, never a proof of originality or a publishing veto.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	public static function run( $input ) {
+		if ( ! Modules::active( 'atelier' ) ) {
+			return new \WP_Error( 'tfv_atelier_disabled', 'Atelier is disabled on this site.', array( 'status' => 403 ) );
+		}
+		if ( 'compare' !== ( $input['action'] ?? 'protocol' ) ) {
+			return array(
+				'version' => 'tfv.atelier.v1',
+				'resources' => 'OPTIONAL_DURING_EXPLORATION',
+				'roles' => array(
+					'genesis' => 'Explore freely; preserve the first intuition; no required palette, layout, source quota or style during exploration.',
+					'mirror' => 'Observe actual prototype without its intent where possible. Record visible problems and structural repetition; no invented visual evidence.',
+					'director' => 'Keep, refine or reimagine with a concrete reason. A strong first idea may survive. Stop on budget or lack of improvement.',
+					'developer' => 'Translate selected vision into editable content and approved presentation. Report unsupported features rather than silently substitute.',
+				),
+				'project_choice' => 'Preserve the existing owner-selected priority, palette and direction gates; free exploration does not bypass their current source requirements.',
+				'axes' => self::AXES,
+				'limits' => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
+				'provenance' => 'No model is executed by this tool. Use single-model-role-procedure unless separate sessions actually ran.',
+				'visual_status' => 'NOT_RUN',
+				'implementation' => 'Use existing capability discovery, preview-design and compile-design for supported native structures. Custom presentation needs separately reviewed components; never execute arbitrary code.',
+				'publish_authority' => 'NOT_GRANTED',
+			);
+		}
+		$candidate = self::fingerprint( $input['candidate'] ?? null );
+		if ( is_wp_error( $candidate ) ) {
+			return $candidate;
+		}
+		$references = $input['references'] ?? array();
+		if ( ! is_array( $references ) || count( $references ) > 20 ) {
+			return new \WP_Error( 'tfv_atelier_reference_limit', 'Provide at most 20 reference fingerprints.', array( 'status' => 400 ) );
+		}
+		$results = array();
+		foreach ( $references as $reference ) {
+			$other = self::fingerprint( $reference );
+			if ( is_wp_error( $other ) ) {
+				return $other;
+			}
+			$same = array();
+			$different = array();
+			foreach ( self::AXES as $axis ) {
+				if ( $candidate[ $axis ] === $other[ $axis ] ) {
+					$same[] = $axis;
+				} else {
+					$different[] = $axis;
+				}
+			}
+			$structure = array( 'composition', 'reading_path', 'first_decision', 'proof', 'interaction' );
+			$results[] = array(
+				'id' => $other['id'],
+				'matching_axes' => $same,
+				'different_axes' => $different,
+				'review' => count( array_intersect( $structure, $same ) ) >= 4 ? 'REVIEW_STRUCTURAL_REPETITION' : 'MANUAL_REVIEW',
+			);
+		}
+		return array(
+			'candidate' => $candidate['id'],
+			'comparisons' => $results,
+			'status' => empty( $results ) ? 'NO_REFERENCE_DATA' : 'ADVISORY_ONLY',
+			'method' => 'Exact normalized agent-supplied labels; not image analysis or semantic similarity. Different wording may hide a clone. Verify real wireframes, interaction paths and screenshots independently.',
+			'visual_status' => 'NOT_RUN',
+			'publish_authority' => 'NOT_GRANTED',
+		);
+	}
+
+	/**
+	 * Validate bounded, explicitly supplied labels.
+	 *
+	 * @param mixed $value Fingerprint.
+	 * @return array|\WP_Error
+	 */
+	private static function fingerprint( $value ) {
+		if ( ! is_array( $value ) ) {
+			return new \WP_Error( 'tfv_atelier_fingerprint', 'Provide a complete fingerprint.', array( 'status' => 400 ) );
+		}
+		$out = array();
+		foreach ( array_merge( array( 'id' ), self::AXES ) as $key ) {
+			if ( ! isset( $value[ $key ] ) || ! is_string( $value[ $key ] ) || strlen( $value[ $key ] ) > 240 ) {
+				return new \WP_Error( 'tfv_atelier_fingerprint', 'Missing or invalid fingerprint field: ' . $key, array( 'status' => 400 ) );
+			}
+			$normalized = strtolower( trim( preg_replace( '/\s+/', ' ', sanitize_text_field( $value[ $key ] ) ) ) );
+			if ( '' === $normalized ) {
+				return new \WP_Error( 'tfv_atelier_fingerprint', 'Empty fingerprint field: ' . $key, array( 'status' => 400 ) );
+			}
+			$out[ $key ] = $normalized;
+		}
+		return $out;
+	}
+}
