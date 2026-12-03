@@ -297,8 +297,28 @@ final class Atelier_Runs {
 				$state['handoff']          = $event;
 				$state['stage']            = 'HANDED_OFF';
 				break;
+			case 'repair-plan':
+				if ( 'BUILD_REVIEWED' !== $stage || ! self::text( $data['reason'] ?? null ) || ! is_array( $data['fixes'] ?? null ) || ! $data['fixes'] || count( $data['fixes'] ) > 12 || array_keys( $data['fixes'] ) !== range( 0, count( $data['fixes'] ) - 1 ) ) {
+					return self::error( 'Record 1-12 concrete corrections after an actual draft review.' );
+				}
+				if ( (int) ( $state['repair_round'] ?? 0 ) >= 4 ) {
+					return self::error( 'Repair budget exhausted; return unresolved issues to the owner.', 409 );
+				}
+				foreach ( $data['fixes'] as $fix ) {
+					if ( ! self::text( $fix, 1200 ) ) {
+						return self::error( 'Corrections must be bounded plain-text observations.' );
+					}
+				}
+				$event['reason'] = $data['reason'];
+				$event['fixes'] = $data['fixes'];
+				$event['page_id'] = $state['build_review']['page_id'];
+				$event['previous_capture_sha256'] = $state['build_review']['artifact']['sha256'];
+				$state['repair_round'] = (int) ( $state['repair_round'] ?? 0 ) + 1;
+				$state['repair_plan'] = $event;
+				$state['stage'] = 'REPAIR_REQUIRED';
+				break;
 			case 'build-review':
-				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED' ), true ) || ! self::text( $data['observation'] ?? null, 8000 ) ) {
+				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED', 'REPAIR_REQUIRED' ), true ) || ! self::text( $data['observation'] ?? null, 8000 ) ) {
 					return self::error( 'Submit a review of the implemented draft after handoff.' );
 				}
 				$page_id = $data['page_id'] ?? 0;
@@ -313,6 +333,13 @@ final class Atelier_Runs {
 				if ( $artifact['sha256'] === $state['handoff']['prototype_sha256'] ) {
 					return self::error( 'A prototype image cannot be reused as implementation evidence.' );
 				}
+				if ( 'REPAIR_REQUIRED' === $stage ) {
+					if ( $page_id !== $state['repair_plan']['page_id'] || $artifact['sha256'] === $state['repair_plan']['previous_capture_sha256'] ) {
+						return self::error( 'Repair review needs a fresh capture of the same draft, not reused evidence.', 409 );
+					}
+					$event['repair_round'] = $state['repair_round'];
+					$event['repair_plan_revision'] = $state['revision'];
+				}
 				$event['artifact'] = $artifact;
 				$event['page_id'] = $page_id;
 				$event['page_content_sha256'] = hash( 'sha256', $page->post_content );
@@ -322,8 +349,24 @@ final class Atelier_Runs {
 				$state['build_review'] = $event;
 				$state['stage'] = 'BUILD_REVIEWED';
 				break;
+			case 'finish-review':
+				if ( 'BUILD_REVIEWED' !== $stage || ! self::text( $data['reason'] ?? null ) ) {
+					return self::error( 'Record the director review conclusion after reviewing the draft.' );
+				}
+				$review = $state['build_review'];
+				$page = get_post( $review['page_id'] );
+				$artifact = self::artifact( $review['artifact']['attachment_id'] );
+				if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->post_status, array( 'draft', 'pending', 'private' ), true ) || ! current_user_can( 'edit_post', $page->ID ) || hash( 'sha256', $page->post_content ) !== $review['page_content_sha256'] || $page->post_modified_gmt !== $review['page_modified_gmt'] || is_wp_error( $artifact ) || $artifact['sha256'] !== $review['artifact']['sha256'] ) {
+					return self::error( 'Reviewed draft or capture changed; record a fresh build review first.', 409 );
+				}
+				$event['reason'] = $data['reason'];
+				$event['conclusion'] = 'DIRECTOR_REPORTED_REVIEW_COMPLETE';
+				$event['limitation'] = 'Not owner release approval, not independently verified browser evidence, not proof of unchanged styles, functionality, accessibility or customer editing.';
+				$state['review_conclusion'] = $event;
+				$state['stage'] = 'REVIEW_COMPLETE';
+				break;
 			case 'feedback':
-				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED' ), true ) || ! self::text( $data['lesson'] ?? null ) ) {
+				if ( ! in_array( $stage, array( 'HANDED_OFF', 'BUILD_REVIEWED', 'REVIEW_COMPLETE' ), true ) || ! self::text( $data['lesson'] ?? null ) ) {
 					return self::error( 'Record a concrete lesson after handoff.' );
 				}
 				$event['lesson'] = $data['lesson'];
