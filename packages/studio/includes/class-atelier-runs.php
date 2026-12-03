@@ -251,8 +251,8 @@ final class Atelier_Runs {
 					return self::error( 'Approved prototype bytes are no longer available.', 409 );
 				}
 				$route = $data['route'] ?? 'unresolved';
-				if ( ! in_array( $route, array( 'native-compiler', 'reviewed-component-needed', 'unresolved' ), true ) ) {
-					return self::error( 'Choose native-compiler, reviewed-component-needed or unresolved.' );
+				if ( ! in_array( $route, array( 'native-compiler', 'creative-compiler', 'reviewed-component-needed', 'unresolved' ), true ) ) {
+					return self::error( 'Choose native-compiler, creative-compiler, reviewed-component-needed or unresolved.' );
 				}
 				$event['route'] = $route;
 				$event['implementation_status'] = 'BLOCKED_OR_NOT_RUN';
@@ -270,6 +270,22 @@ final class Atelier_Runs {
 					$event['design_ir_sha256'] = hash( 'sha256', $json );
 					$event['implementation_status'] = ! empty( $preview['ready_for_draft'] ) ? 'NATIVE_PREVIEW_READY_NOT_BUILT' : 'COMPILER_FIDELITY_BLOCKED';
 					$event['compiler_report'] = $preview['report'] ?? array();
+				}
+				if ( 'creative-compiler' === $route ) {
+					$document = $data['creative_layout'] ?? null;
+					$json = wp_json_encode( $document );
+					if ( ! is_array( $document ) || ! $json || strlen( $json ) > 16000 ) {
+						return self::error( 'Creative journal handoff requires a bounded layout document (16 KB); use the separate compiler preview for larger documents.' );
+					}
+					$preview = Creative_Compiler::preview( array( 'run_id' => $run['id'], 'document' => $document ) );
+					if ( is_wp_error( $preview ) ) {
+						return $preview;
+					}
+					$event['creative_layout'] = $document;
+					$event['creative_layout_sha256'] = $preview['document_sha256'];
+					$event['scope_class'] = $preview['scope_class'];
+					$event['implementation_status'] = $preview['ready_for_guarded_draft_preview'] ? 'CREATIVE_PREVIEW_READY_NOT_BUILT' : 'COMPILER_FIDELITY_BLOCKED';
+					$event['compiler_report'] = array( 'blocker_count' => count( $preview['blockers'] ), 'editor_status' => 'NOT_RUN', 'visual_status' => 'NOT_RUN' );
 				}
 				$event['implementation']  = $data['implementation'];
 				$event['content_map']      = $data['content_map'];
