@@ -12,7 +12,7 @@ update_option( Modules::OPTION, $switches );
 $run = Skill_Runs::start( 'Atelier test', array(), 'design-first' );
 $id = $run['id'];
 $actor = get_current_user_id();
-$key = 'tfv_atelier_' . hash( 'sha256', $id . ':' . get_current_blog_id() . ':' . $actor );
+$key = 'tfv_atelier_' . $actor . '_' . hash( 'sha256', $id . ':' . get_current_blog_id() . ':' . $actor );
 $attachment = 0;
 $page = 0;
 $call = static function ( $action, $revision, $data = array() ) use ( $id ) {
@@ -52,7 +52,11 @@ try {
 			}
 		}
 	}
+	$memory = Atelier_Runs::memory();
+	T::ok( is_array( $memory ) && isset( $memory['lessons'] ), 'Actor-local memory is readable' );
 	T::user( 'editor' );
+	$memory = Atelier_Runs::memory();
+	T::ok( is_array( $memory ) && ! in_array( $id, array_column( $memory['lessons'], 'run_id' ), true ), 'Other actors cannot retrieve this journal feedback' );
 	T::error( Atelier_Runs::status( array( 'run_id' => $id ) ), 'Another actor cannot read journal' );
 	wp_set_current_user( $actor );
 	$switches['atelier'] = false;
