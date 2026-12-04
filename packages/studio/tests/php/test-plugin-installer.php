@@ -9,7 +9,8 @@ use TFV\Studio\Network\Plugin_Installer;
 
 T::ok( class_exists( Plugin_Installer::class ), 'Bundled Studio installer autoloads' );
 T::same(
-	is_multisite() && is_super_admin() && current_user_can( 'manage_network_plugins' ) && current_user_can( 'install_plugins' ) && current_user_can( 'update_plugins' ),
+	is_multisite() && is_super_admin() && current_user_can( 'manage_network_plugins' ) && current_user_can( 'install_plugins' ) && current_user_can( 'update_plugins' )
+		&& ( ! \TFV\Studio\Native\Engine::enabled() || \TFV\Studio\Native\Policy::site_allowed( get_main_site_id() ) ),
 	(bool) Plugin_Installer::permitted(),
 	'Only network superadmins with installer capabilities may deploy'
 );

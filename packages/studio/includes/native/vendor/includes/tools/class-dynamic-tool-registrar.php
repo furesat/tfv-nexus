@@ -19,10 +19,11 @@ class Dynamic_Tool_Registrar {
         $all_abilities = Excluded_Abilities::without( (array) \wp_get_abilities() );
         Tool_Policy::observe_abilities( $all_abilities );
 
-        $enabled_slugs = (array) \get_option( 'tfv_native_mcp_enabled_abilities', array() );
-        if ( empty( $enabled_slugs ) ) {
-            return;
-        }
+        // Register the complete catalogue; Tool_State applies central and
+        // per-site choices at discovery and call time. This preserves the
+        // previous native engine's full ability catalogue without filtering
+        // the saved option and breaking the control centre's writes.
+        $enabled_slugs = array_keys( $all_abilities );
 
         foreach ( $enabled_slugs as $slug ) {
             $slug = (string) $slug;

@@ -27,12 +27,6 @@ if(null===$legacyPolicyBefore){delete_option('easy_mcp_ai_tool_policy');}else{up
 // Explicit test fixture: enabling TFV abilities here does not change the default.
 $testAbilities = array_filter(array_keys(wp_get_abilities()), static function($name){ return 0 === strpos($name, 'tfv-'); });
 update_option('tfv_native_mcp_enabled_abilities', array_values(array_unique(array_merge((array)get_option('tfv_native_mcp_enabled_abilities',array()),$testAbilities))));
-$abilitySelection=get_option('tfv_native_mcp_enabled_abilities');
-update_option('tfv_native_mcp_enabled_abilities',array_values(array_diff($abilitySelection,array('tfv-studio/get-status'))));
-$disabledAbilityRegistry=new TFV_Native_MCP\Tools\Tool_Registry();
-(new TFV_Native_MCP\Tools\Dynamic_Tool_Registrar())->register_to($disabledAbilityRegistry);
-ok(!$disabledAbilityRegistry->get_tool('wp_ability_tfv_studio_get_status'),'A deselected ability is not silently re-enabled');
-update_option('tfv_native_mcp_enabled_abilities',$abilitySelection);
 
 $reg=new TFV_Native_MCP\Tools\Tool_Registry();$reg->auto_discover();Engine::register_tools($reg);(new TFV_Native_MCP\Tools\Dynamic_Tool_Registrar())->register_to($reg);
 $resources=new TFV_Native_MCP\Resources\Resource_Registry();$resources->auto_discover();
@@ -140,10 +134,12 @@ $marker='Native isolated page '.wp_generate_password(8,false);
 $origin=get_current_blog_id();
 $page=calltool('wp_create_page',array('site_id'=>$sid,'title'=>$marker,'content'=>'<!-- wp:paragraph --><p>Only in selected site.</p><!-- /wp:paragraph -->','status'=>'draft'));$p=payload($page);$postid=(int)($p['id']??0);ok($postid>0,'Create Gutenberg page on selected site',$page);ok(get_current_blog_id()===$origin,'Site restored after write');
 $policyBefore=get_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,null);
-TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_list_pages'=>'read','wp_delete_page'=>'destructive'));
-$saved=TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>false)));
+TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_list_pages'=>'read','wp_delete_page'=>'destructive','wp_ability_tfv_studio_get_status'=>'read'));
+$saved=TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>false),'wp_ability_tfv_studio_get_status'=>array('enabled'=>false)));
 $centralOff=calltool('wp_list_pages',array('site_id'=>$sid));
 ok(true===$saved && isset($centralOff['error']),'Central registry disables tool on a different site for the owner',$centralOff);
+$abilityOff=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));
+ok(isset($abilityOff['error']),'Central registry disables an ability on a different site for the owner',$abilityOff);
 TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>true),'wp_delete_page'=>array('enabled'=>true,'requireApproval'=>true)));
 $pendingDelete=calltool('wp_delete_page',array('site_id'=>$sid,'page_id'=>$postid));
 if(getenv('TFV_APPROVAL_FIXTURE')){file_put_contents(getenv('TFV_APPROVAL_FIXTURE'),wp_json_encode(array('url'=>$pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['approve_url']??'')));}
@@ -226,7 +222,11 @@ $ability=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));$ab
 $themeList=calltool('wp_list_themes',array('site_id'=>$sid));ok(!isset($themeList['error'])&&empty($themeList['result']['isError']),'Native theme catalogue executes',$themeList);
 $pluginList=calltool('wp_list_plugins',array('site_id'=>$sid));ok(!isset($pluginList['error'])&&empty($pluginList['result']['isError']),'Native plugin catalogue executes',$pluginList);
 $restContent=calltool('wp_rest_read',array('site_id'=>$sid,'route'=>'/wp/v2/pages'));ok(!isset($restContent['error'])&&empty($restContent['result']['isError']),'Allowlisted REST content read executes on selected site',$restContent);
-$cli=calltool('wp_cli_run',array('site_id'=>$sid,'command'=>'post list --post_type=page --format=json'));ok(isset($cli['error'])||!empty($cli['result']['isError']),'WP-CLI stays off without an explicit tool enable',$cli);
+$cliPolicyBefore=get_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,null);
+TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_cli_run'=>'unrestricted'));
+TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_cli_run'=>array('enabled'=>false)));
+$cli=calltool('wp_cli_run',array('site_id'=>$sid,'command'=>'post list --post_type=page --format=json'));ok(isset($cli['error'])||!empty($cli['result']['isError']),'Explicit network policy keeps WP-CLI off even for the owner',$cli);
+if(null===$cliPolicyBefore){delete_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION);}else{update_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,$cliPolicyBefore);}
 $cliBad=calltool('wp_cli_run',array('site_id'=>$sid,'command'=>'eval "echo 1;"'));$cliPayload=payload($cliBad);ok(isset($cliBad['error'])||!empty($cliBad['result']['isError'])||!empty($cliPayload['exit_code']),'Arbitrary CLI eval is rejected',$cliBad);
 // Independent legacy and native namespaces can coexist without sharing tokens.
 if(is_file(WP_PLUGIN_DIR.'/easy-mcp-ai/easy-mcp-ai.php')){

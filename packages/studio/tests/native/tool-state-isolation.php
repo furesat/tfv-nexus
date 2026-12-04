@@ -8,8 +8,9 @@ namespace TFV_Native_MCP {
 }
 namespace TFV_Native_MCP\Tools {
     class Base_Tool {
+        public static $default_off = false;
         public function get_name() { return 'example_tool'; }
-        public function is_disabled_by_default() { return false; }
+        public function is_disabled_by_default() { return self::$default_off; }
     }
     class Tool_Policy {
         public static $choice = null;
@@ -20,7 +21,7 @@ namespace TFV_Native_MCP\Tools {
     }
 }
 namespace TFV\Studio\Native {
-    class Policy { public static function autopilot() { return true; } }
+    class Policy { public static $owner = true; public static function autopilot() { return self::$owner; } }
 }
 namespace {
     define( 'ABSPATH', __DIR__ );
@@ -31,8 +32,15 @@ namespace {
     if ( \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
     \TFV_Native_MCP\Tools\Tool_Policy::$choice = null;
     \TFV_Native_MCP\Tools\Tool_Policy::$held = true;
-    if ( \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
+    if ( ! \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
     \TFV_Native_MCP\Tools\Tool_Policy::$held = false;
     if ( ! \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
+    \TFV_Native_MCP\Tools\Base_Tool::$default_off = true;
+    if ( ! \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
+    \TFV\Studio\Native\Policy::$owner = false;
+    if ( \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
+    \TFV\Studio\Native\Policy::$owner = true;
+    \TFV_Native_MCP\Tools\Tool_Policy::$choice = false;
+    if ( \TFV_Native_MCP\Tools\Tool_State::is_enabled( $tool ) ) { exit( 1 ); }
     echo "Owner tool policy regression checks passed.\n";
 }
