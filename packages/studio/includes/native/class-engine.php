@@ -24,6 +24,7 @@ final class Engine {
 		if ( ! self::enabled() ) {
 			return;
 		}
+		self::register_network_tool_options();
 		$subsite = is_multisite() && get_current_blog_id() !== get_main_site_id();
 		// Approval records are site-local. Load the signed approval page on a
 		// subsite only for that explicit request, without exposing another server.
@@ -53,6 +54,35 @@ final class Engine {
 		add_action( 'init', array( __CLASS__, 'schema' ), 2 );
 		// Canonical path-specific discovery must precede legacy root discovery.
 		add_action( 'init', array( __CLASS__, 'discovery' ), -10 );
+	}
+
+	/**
+	 * Tool preferences belong to the network's canonical main site.
+	 * Keep existing settings and approval choices without copying credentials,
+	 * content, user grants or site-local options to any other blog.
+	 *
+	 * @return void
+	 */
+	private static function register_network_tool_options() {
+		$options = array(
+			'tfv_native_mcp_tool_policy'           => null,
+			'tfv_native_mcp_disabled_tools'        => array(),
+			'tfv_native_mcp_enabled_tools'         => array(),
+			'tfv_native_mcp_allowed_tool_patterns' => array(),
+			'tfv_native_mcp_enabled_plugin_groups' => array(),
+			'tfv_native_mcp_disabled_plugin_tools' => array(),
+			'tfv_native_mcp_approval_required'     => false,
+			'tfv_native_mcp_approval_always'       => array(),
+			'tfv_native_mcp_approval_never'        => array(),
+		);
+		foreach ( $options as $option => $default ) {
+			$read = static function ( $value ) use ( $option, $default ) {
+				$main = get_main_site_id();
+				return get_current_blog_id() === $main ? $value : get_blog_option( $main, $option, $default );
+			};
+			add_filter( 'option_' . $option, $read, 20 );
+			add_filter( 'default_option_' . $option, $read, 20 );
+		}
 	}
 
 	/**

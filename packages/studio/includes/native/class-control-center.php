@@ -234,7 +234,7 @@ final class Control_Center {
 		echo '<p><strong>MCP endpoint:</strong> <code>' . esc_html( get_rest_url( get_main_site_id(), 'tfv-nexus-mcp/v1/mcp' ) ) . '</code></p>';
 		echo '<p>Native: ' . ( Engine::enabled() ? 'enabled' : 'disabled' ) . ' · Legacy: ' . ( defined( 'EASY_MCP_AI_VERSION' ) ? esc_html( EASY_MCP_AI_VERSION ) : 'inactive' ) . ' · Studio: ' . esc_html( TFV_STUDIO_VERSION ) . '</p>';
 		if ( Engine::enabled() ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( get_admin_url( get_main_site_id(), 'admin.php?page=tfv-nexus-mcp-tools' ) ) . '">Manage network tools</a> Manage tool groups, individual tools and approvals on the central server.</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( network_admin_url( 'admin.php?page=tfv-nexus-mcp-tools' ) ) . '">Manage network tools</a> Manage tool groups, individual tools and approvals for every existing and future site. Plugin availability and connection permissions still apply.</p>';
 		}
 		self::start_form( 'engine' );
 		echo '<label><input type="checkbox" name="enabled" value="1" ' . checked( Engine::enabled(), true, false ) . '> Enable native engine on the main site</label> ';

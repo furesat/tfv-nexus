@@ -133,9 +133,28 @@ switch_to_blog($sid);ok(TFV\Studio\Native\Engine::enabled()&&TFV\Studio\MCP\Brid
 $marker='Native isolated page '.wp_generate_password(8,false);
 $origin=get_current_blog_id();
 $page=calltool('wp_create_page',array('site_id'=>$sid,'title'=>$marker,'content'=>'<!-- wp:paragraph --><p>Only in selected site.</p><!-- /wp:paragraph -->','status'=>'draft'));$p=payload($page);$postid=(int)($p['id']??0);ok($postid>0,'Create Gutenberg page on selected site',$page);ok(get_current_blog_id()===$origin,'Site restored after write');
+// Deliberately conflicting legacy subsite preferences must not shadow the network policy.
+$networkOptionFixtures = array(
+    'tfv_native_mcp_disabled_tools' => array( 'wp_list_pages' ),
+    'tfv_native_mcp_enabled_tools' => array( 'wp_delete_page' ),
+    'tfv_native_mcp_allowed_tool_patterns' => array( 'wp_delete_page' ),
+    'tfv_native_mcp_enabled_plugin_groups' => array( 'redirection' ),
+    'tfv_native_mcp_disabled_plugin_tools' => array( 'wp_redirection_list' ),
+    'tfv_native_mcp_approval_always' => array( 'wp_delete_page' ),
+);
+foreach ( $networkOptionFixtures as $option => $conflict ) {
+    $central = get_option( $option, array() );
+    switch_to_blog( $sid );
+    update_option( $option, $conflict );
+    ok( get_option( $option, array() ) === $central, 'Network tool setting inherited on existing subsite: ' . $option );
+    restore_current_blog();
+}
 $policyBefore=get_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,null);
 TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_list_pages'=>'read','wp_delete_page'=>'destructive','wp_ability_tfv_studio_get_status'=>'read'));
 $saved=TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>false),'wp_ability_tfv_studio_get_status'=>array('enabled'=>false)));
+switch_to_blog($sid);
+ok(false===TFV_Native_MCP\Tools\Tool_Policy::enabled_choice('wp_list_pages'),'Network policy denial visible after switch_to_blog');
+restore_current_blog();
 $centralOff=calltool('wp_list_pages',array('site_id'=>$sid));
 ok(true===$saved && isset($centralOff['error']),'Central registry disables tool on a different site for the owner',$centralOff);
 $abilityOff=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));
@@ -143,6 +162,12 @@ ok(isset($abilityOff['error']),'Central registry disables an ability on a differ
 $offInventory=TFV_Native_MCP\Tools\Switched_Off_Inventory::all($reg);
 ok(in_array('wp_ability_tfv_studio_get_status',array_column($offInventory,'name'),true),'Disabled ability appears in the effective tool inventory');
 TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>true),'wp_delete_page'=>array('enabled'=>true,'requireApproval'=>true)));
+switch_to_blog($sid);
+ok(true===TFV_Native_MCP\Tools\Tool_Policy::enabled_choice('wp_list_pages'),'Network enable overrides old subsite preference');
+ok(true===TFV_Native_MCP\Tools\Tool_Policy::approval_choice('wp_delete_page'),'Central approval choice inherited after blog switch');
+restore_current_blog();
+$onAgain=calltool('wp_list_pages',array('site_id'=>$sid));
+ok(!isset($onAgain['error'])&&empty($onAgain['result']['isError']),'Network re-enable restores real subsite call',$onAgain);
 $pendingDelete=calltool('wp_delete_page',array('site_id'=>$sid,'page_id'=>$postid));
 if(getenv('TFV_APPROVAL_FIXTURE')){file_put_contents(getenv('TFV_APPROVAL_FIXTURE'),wp_json_encode(array('url'=>$pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['approve_url']??'')));}
 switch_to_blog($sid);$stillThere=get_post($postid);restore_current_blog();
