@@ -264,6 +264,16 @@ final class Tool_Policy {
     }
 
     public static function locked( callable $write ): bool {
+        // Observation and policy writes share the canonical main-site lock.
+        // Never create a competing policy when an MCP call switches blogs.
+        if ( \is_multisite() && \get_current_blog_id() !== \get_main_site_id() ) {
+            \switch_to_blog( \get_main_site_id() );
+            try {
+                return self::locked( $write );
+            } finally {
+                \restore_current_blog();
+            }
+        }
         if ( '' !== self::$lock ) {
             $write();
             return true;
