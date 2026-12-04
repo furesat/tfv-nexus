@@ -36,7 +36,7 @@ final class Atelier {
 					'director'  => 'Keep, refine or reimagine with a concrete reason. A strong first idea may survive. Stop on budget or lack of improvement.',
 					'developer' => 'Translate selected vision into editable content and approved presentation. Report unsupported features rather than silently substitute.',
 				),
-				'project_choice'    => 'Preserve owner-selected priority, palette and direction gates. In explicitly selected design-first Atelier projects research is optional; declare intuition honestly. Strict mode remains sourced.',
+				'project_choice'    => 'Preserve owner-selected priority, palette and direction gates. New project runs require project-design-choice discover-capabilities before directions; record adopt/adapt/combine/create/decline decisions without forcing a component. In explicitly selected design-first Atelier projects research is optional; declare intuition honestly. Strict mode remains sourced.',
 				'axes'              => self::AXES,
 				'limits'            => array( 'customer_content_editable', 'accessibility', 'functional_tasks', 'truth_and_rights', 'site_isolation', 'owner_approval', 'bounded_execution' ),
 				'provenance'        => 'No model is executed by this tool. Use single-model-role-procedure unless separate client sessions actually ran; the plugin cannot start those sessions. Use atelier-status, atelier-transition and atelier-memory for the revisioned creative journal.',
