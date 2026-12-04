@@ -55,7 +55,7 @@ final class Capability_Choices {
 					$candidates[ $row['id'] ] = array(
 						'id'     => $row['id'],
 						'title'  => $row['title'],
-						'status' => $row['status'],
+						'status'     => $row['status'],
 						'group'  => $group,
 						'block'  => $row['block'],
 					);
@@ -63,12 +63,12 @@ final class Capability_Choices {
 			}
 		}
 		return array(
-			'schema'      => Capability_Intelligence::VERSION,
-			'site_id'     => get_current_blog_id(),
-			'queries'     => array_keys( $results ),
-			'candidates'  => array_values( $candidates ),
-			'status'      => $candidates ? 'DISCOVERED' : 'NO_MATCHES',
-			'limitation'  => 'Server-generated discovery of registered metadata, not visual or functional evidence. Agent judgments remain declarations. Inspect full candidate contracts before implementing.',
+			'schema'     => Capability_Intelligence::VERSION,
+			'site_id'    => get_current_blog_id(),
+			'queries'    => array_keys( $results ),
+			'candidates' => array_values( $candidates ),
+			'status'     => $candidates ? 'DISCOVERED' : 'NO_MATCHES',
+			'limitation' => 'Server-generated discovery of registered metadata, not visual or functional evidence. Agent judgments remain declarations. Inspect full candidate contracts before implementing.',
 		);
 	}
 
