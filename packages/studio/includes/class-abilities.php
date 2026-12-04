@@ -319,17 +319,23 @@ final class Abilities {
 			),
 			'project-design-choice'         => array(
 				'label'       => 'Research and select the project design',
-				'description' => 'Initial design flow after select-skills: propose four palettes, wait for a numbered choice, propose four structurally different designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
+				'description' => 'Initial design flow after select-skills: propose four palettes, wait for a numbered choice, run project-scoped discover-capabilities after palette selection, propose four structurally different designs using the chosen palette and capability decisions, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
 					'run_id'                => self::str( 'Project skill run on the target site.' ),
-					'action'                => self::str( 'Stage action.', array( 'enum' => array( 'status', 'propose-palettes', 'choose-palette', 'propose-directions', 'choose-direction' ) ) ),
+					'action'                => self::str( 'Stage action.', array( 'enum' => array( 'status', 'propose-palettes', 'choose-palette', 'discover-capabilities', 'propose-directions', 'choose-direction' ) ) ),
 					'revision'              => self::int( 'Current project revision from status; required for transitions.' ),
+					'capability_queries'    => array(
+						'type'     => 'array',
+						'minItems' => 1,
+						'maxItems' => 4,
+						'items'    => self::str( 'Project-specific visitor task, interaction or composition query.' ),
+					),
 					'options'               => array(
 						'type'     => 'array',
 						'minItems' => 4,
 						'maxItems' => 4,
-						'items'    => self::obj( 'number (1-4), name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+						'items'    => self::obj( 'number (1-4), name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema; capability_decisions list of {action,ids,reason} using project discovery results. Action adopt/adapt/combine/create/decline. No component is mandatory.' ),
 					),
 					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
 					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),
@@ -1513,7 +1519,7 @@ final class Abilities {
 			'version'   => TFV_STUDIO_VERSION,
 			'multisite' => is_multisite(),
 			'topics'    => array_keys( $map ),
-			'start'     => 'Before initial design or complete redesign, ask 1 editability-first, 2 design-first or 0 automatic (all content editable). Call select-skills; stop on OWNER_CHOICE_REQUIRED. Use project-design-choice for four palettes and four distinct design directions; wait for both numbered choices before building. Routine edits use the saved site policy.',
+			'start'     => 'Before initial design or complete redesign, ask 1 editability-first, 2 design-first or 0 automatic (all content editable). Call select-skills; stop on OWNER_CHOICE_REQUIRED. Use project-design-choice for four palettes, then project capability discovery and four distinct design directions; wait for both numbered choices before building. Routine edits use the saved site policy.',
 			'skills'    => $skills,
 			'guide'     => $guide,
 		);
