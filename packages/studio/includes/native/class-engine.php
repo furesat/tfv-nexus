@@ -174,7 +174,7 @@ final class Engine {
 	 * @return mixed
 	 */
 	public static function register_tools( $registry ) {
-		foreach ( array( 'sites', 'create_site', 'status' ) as $operation ) {
+		foreach ( array( 'sites', 'create_site', 'status', 'tool_inventory' ) as $operation ) {
 			$registry->register( new Network_Tool( $operation ) );
 		}
 	}

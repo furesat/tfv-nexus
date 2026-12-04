@@ -53,9 +53,10 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 */
 	public function get_description() {
 		return array(
-			'sites'       => 'List only sites authorised by Network Admin and WordPress membership. New sites inherit the central policy automatically.',
-			'create_site' => 'Create a site in the current network. Network Owner only. Domain is fixed to the network; path must be a new child path.',
-			'status'      => 'Read native engine, caller delegation and migration status. No credentials.',
+			'sites'          => 'List only sites authorised by Network Admin and WordPress membership. New sites inherit the central policy automatically.',
+			'create_site'    => 'Create a site in the current network. Network Owner only. Domain is fixed to the network; path must be a new child path.',
+			'status'         => 'Read native engine, caller delegation and migration status. No credentials.',
+			'tool_inventory' => 'List the central native registry with groups and read/write classification. Network Owner only; registered does not mean permitted for every connection.',
 		)[ $this->operation ];
 	}
 	/**
@@ -75,7 +76,17 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 					'type'      => 'string',
 					'maxLength' => 200,
 				),
-			) : new \stdClass(),
+			) : ( 'tool_inventory' === $this->operation ? array(
+				'offset' => array(
+					'type'    => 'integer',
+					'minimum' => 0,
+				),
+				'limit'  => array(
+					'type'    => 'integer',
+					'minimum' => 1,
+					'maximum' => 200,
+				),
+			) : new \stdClass() ),
 			'required'             => 'create_site' === $this->operation ? array( 'slug', 'title' ) : array(),
 			'additionalProperties' => false,
 		);
@@ -138,6 +149,38 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 				'legacy_active' => defined( 'EASY_MCP_AI_VERSION' ),
 				'migration'     => get_site_option( 'tfv_nexus_native_migration', 'parallel-validation' ),
 			);
+		}
+		if ( 'tool_inventory' === $this->operation ) {
+			if ( ! is_super_admin( get_current_user_id() ) || ! current_user_can( 'manage_network_options' ) ) {
+				throw new \RuntimeException( 'Network Owner required.' );
+			}
+			$registry = \TFV_Native_MCP\Plugin::instance()->get_tool_registry();
+			if ( ! $registry ) {
+				throw new \RuntimeException( 'Central tool registry is unavailable.' );
+			}
+				$rows = array();
+			foreach ( $registry->get_all_definitions() as $definition ) {
+				$tool   = $registry->get_tool( $definition['name'] );
+				$rows[] = array(
+					'name'     => $definition['name'],
+					'group'    => $tool->get_category(),
+					'readOnly' => ! empty( $definition['annotations']['readOnlyHint'] ),
+				);
+			}
+				usort(
+					$rows,
+					static function ( $a, $b ) {
+						return strcmp( $a['name'], $b['name'] );
+					}
+				);
+				$offset = isset( $arguments['offset'] ) ? max( 0, (int) $arguments['offset'] ) : 0;
+				$limit  = isset( $arguments['limit'] ) ? min( 200, max( 1, (int) $arguments['limit'] ) ) : 100;
+				return array(
+					'total'  => count( $rows ),
+					'offset' => $offset,
+					'tools'  => array_slice( $rows, $offset, $limit ),
+					'note'   => 'Registered tools still require their own policy, scope, site access and WordPress capability checks.',
+				);
 		}
 		if ( ! is_super_admin( get_current_user_id() ) || ! current_user_can( 'manage_sites' ) ) {
 			throw new \RuntimeException( 'Network Owner required.' );

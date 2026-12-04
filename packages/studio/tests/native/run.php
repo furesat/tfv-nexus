@@ -16,6 +16,14 @@ $grant=array('enabled'=>true,'mode'=>'owner-autopilot','sites'=>'*','denied_tool
 update_site_option(Policy::OPTION,array(1=>$grant));
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 ok(!is_plugin_active('easy-mcp-ai/easy-mcp-ai.php') && !is_plugin_active_for_network('easy-mcp-ai/easy-mcp-ai.php'),'Easy MCP is inactive during native integration');
+$legacyBefore=get_option('easy_mcp_ai_disabled_tools',null);
+$legacyPolicyBefore=get_option('easy_mcp_ai_tool_policy',null);
+update_option('easy_mcp_ai_disabled_tools',array('wp_list_pages','bad name'));
+update_option('easy_mcp_ai_tool_policy',array('choices'=>array('wp_delete_page'=>array('enabled'=>false),'wp_create_page'=>array('enabled'=>true))));
+$legacyOff=TFV\Studio\Native\Control_Center::legacy_disabled_tools();
+ok(in_array('wp_list_pages',$legacyOff,true)&&in_array('wp_delete_page',$legacyOff,true)&&!in_array('wp_create_page',$legacyOff,true)&&!in_array('bad name',$legacyOff,true),'Legacy import reads only valid explicit denials');
+if(null===$legacyBefore){delete_option('easy_mcp_ai_disabled_tools');}else{update_option('easy_mcp_ai_disabled_tools',$legacyBefore);}
+if(null===$legacyPolicyBefore){delete_option('easy_mcp_ai_tool_policy');}else{update_option('easy_mcp_ai_tool_policy',$legacyPolicyBefore);}
 // Explicit test fixture: enabling TFV abilities here does not change the default.
 $testAbilities = array_filter(array_keys(wp_get_abilities()), static function($name){ return 0 === strpos($name, 'tfv-'); });
 update_option('tfv_native_mcp_enabled_abilities', array_values(array_unique(array_merge((array)get_option('tfv_native_mcp_enabled_abilities',array()),$testAbilities))));
@@ -148,6 +156,10 @@ $rest=calltool('wp_rest_write',array('site_id'=>1,'route'=>'/tfv-nexus-deploy/v1
 $critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(true===$critical,'Owner delegation permits the operation before the separate approval gate');
 ok(TFV\Studio\Native\Deploy_Lock::acquire(),'Atomic deployment lock acquired');ok(!TFV\Studio\Native\Deploy_Lock::acquire(),'Concurrent deployment lock refused');TFV\Studio\Native\Deploy_Lock::release();
 $discovery=rest_do_request(new WP_REST_Request('GET','/tfv-nexus-mcp/v1/discovery/oauth-protected-resource'));ok($discovery->get_status()===200,'Real REST OAuth discovery',$discovery->get_data());
+$inventory=calltool('tfv_network_tool_inventory',array('site_id'=>$sid,'limit'=>10));$inventoryData=payload($inventory);
+ok(($inventoryData['total']??0)>100&&count($inventoryData['tools']??array())===10,'Network Owner can page through the native tool inventory',$inventory);
+wp_set_current_user($uid);$inventoryDenied=calltool('tfv_network_tool_inventory',array('site_id'=>$sid));wp_set_current_user(1);
+ok(isset($inventoryDenied['error'])||!empty($inventoryDenied['result']['isError']),'Delegated user cannot inspect the network registry');
 $register=new WP_REST_Request('POST','/tfv-nexus-mcp/v1/oauth/register');$register->set_header('content-type','application/json');$register->set_body(wp_json_encode(array('client_name'=>'Native integration QA','redirect_uris'=>array('http://127.0.0.1:54321/callback'),'token_endpoint_auth_method'=>'none','grant_types'=>array('authorization_code','refresh_token','urn:ietf:params:oauth:grant-type:device_code'),'response_types'=>array('code'))));$response=rest_do_request($register);$client=$response->get_data();ok($response->get_status()===201&&!empty($client['client_id']),'OAuth dynamic client registration',$client);
 if(!empty($client['client_id'])){
  $verifier=str_repeat('a',64);$challenge=rtrim(strtr(base64_encode(hash('sha256',$verifier,true)),'+/','-_'),'=');
