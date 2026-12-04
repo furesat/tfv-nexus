@@ -1,0 +1,85 @@
+name: Apply verified rc15 formatting
+on:
+  push:
+    branches:
+      - fix/native-rc15-quality-autopilot
+    paths:
+      - '.github/workflows/native-rc15-apply-format.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-and-commit:
+    if: github.repository == 'furesat/tfv-nexus' && github.ref == 'refs/heads/fix/native-rc15-quality-autopilot'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/native-rc15-quality-autopilot
+          fetch-depth: 2
+      - name: Check branch and exact source artifact origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 5252073e1915a0ec467b7460c56e03a78702823c
+          test "$(gh api repos/furesat/tfv-nexus/actions/artifacts/15900608611 --jq .workflow_run.id)" = 47449426158
+          test "$(gh api repos/furesat/tfv-nexus/actions/runs/47449426158 --jq .head_sha)" = 5252073e1915a0ec467b7460c56e03a78702823c
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc15-formatted-sources
+          run-id: 47449426158
+          github-token: ${{ github.token }}
+          path: /tmp/rc15-formatted
+      - name: Verify the reviewed source bytes and repair the four remaining findings
+        run: |
+          cd /tmp/rc15-formatted
+          sha256sum -c <<'HASHES'
+          dfe331c82d82ec3d070c0331ba6bf2081b808502a6e53f94b2943fa59ed9e8d7  class-local-analysis.php
+          593d5f71964b6770bc37cd55e8ea8e2ea2d3a0943cb0420f5d5152ed8ce8d02b  class-clone-tool.php
+          a86e9f1ec28e8690698d3584e239c72adfafea4cb31e7890af53f46f4e2230ad  class-local-analysis-tool.php
+          HASHES
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('class-local-analysis.php')
+          s = p.read_text()
+          changes = {
+              '<?php\n\n/**': '<?php\n/**',
+              'if ( $row === array( null ) )': 'if ( array( null ) === $row )',
+              'if ( 1 === $depth && $ring && $v[0] != $v[ count( $v ) - 1 ] )': "if ( 1 === $depth && $ring && array_map( 'floatval', $v[0] ) !== array_map( 'floatval', $v[ count( $v ) - 1 ] ) )",
+              'if ( $hi == $lo )': 'if ( (float) $hi === (float) $lo )',
+          }
+          for old, new in changes.items():
+              assert s.count(old) == 1, old
+              s = s.replace(old, new)
+          p.write_text(s)
+          PY
+          echo 'ceff265b8dfa219ee2ac676e799186fbeb6c9be3deaf75e23b12846d6f7eaf28  class-local-analysis.php' | sha256sum -c
+          cp class-local-analysis.php class-local-analysis-tool.php class-clone-tool.php "$GITHUB_WORKSPACE/packages/studio/includes/native/"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - name: Validate full unchanged coding standards and local regressions
+        working-directory: packages/studio
+        run: |
+          composer install --no-interaction --prefer-dist
+          php -l includes/native/class-local-analysis.php
+          php -l includes/native/class-local-analysis-tool.php
+          php -l includes/native/class-clone-tool.php
+          php tests/native/local-analysis-unit.php
+          php tests/native/local-analysis-adapter.php
+          php tests/native/clone-adapter.php
+          vendor/bin/phpcs
+      - name: Commit only the three verified files to the repair branch
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git add -- packages/studio/includes/native/class-local-analysis.php packages/studio/includes/native/class-local-analysis-tool.php packages/studio/includes/native/class-clone-tool.php
+          test "$(git diff --cached --name-only | wc -l)" = 3
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(native): apply validated rc15 coding standards formatting'
+          git push origin HEAD:refs/heads/fix/native-rc15-quality-autopilot
