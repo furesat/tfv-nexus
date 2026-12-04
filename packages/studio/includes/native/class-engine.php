@@ -64,17 +64,18 @@ final class Engine {
 	 * @return void
 	 */
 	private static function register_network_tool_options() {
-		foreach ( array(
+		$options = array(
 			'tfv_native_mcp_tool_policy'           => null,
 			'tfv_native_mcp_disabled_tools'        => array(),
 			'tfv_native_mcp_enabled_tools'         => array(),
-			'tfv_native_mcp_allowed_tool_patterns'=> array(),
-			'tfv_native_mcp_enabled_plugin_groups'=> array(),
-			'tfv_native_mcp_disabled_plugin_tools'=> array(),
+			'tfv_native_mcp_allowed_tool_patterns' => array(),
+			'tfv_native_mcp_enabled_plugin_groups' => array(),
+			'tfv_native_mcp_disabled_plugin_tools' => array(),
 			'tfv_native_mcp_approval_required'     => false,
 			'tfv_native_mcp_approval_always'       => array(),
 			'tfv_native_mcp_approval_never'        => array(),
-		) as $option => $default ) {
+		);
+		foreach ( $options as $option => $default ) {
 			$read = static function ( $value ) use ( $option, $default ) {
 				$main = get_main_site_id();
 				return get_current_blog_id() === $main ? $value : get_blog_option( $main, $option, $default );
