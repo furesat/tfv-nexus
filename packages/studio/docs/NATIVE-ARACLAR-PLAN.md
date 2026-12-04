@@ -929,3 +929,407 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 - [ ] 598 · `mcpqa_audit_idempotency_keys`
 - [ ] 599 · `mcpqa_audit_secret_redaction`
 - [ ] 600 · `mcpqa_export_tool_coverage_matrix`
+
+## 11. Ücretsiz / açık kaynak genişleme partisi 3 (601–900)
+
+300 yeni aday; yalnızca ücretsiz çekirdek veya yerel açık kaynak uygulama kapsamı. Kaynak bağlantıları araştırma referansıdır, listelenen araç adlarının kaynaklarda bire bir var olduğunu veya Nexus'ta kesinlikle eksik olduğunu göstermez. Önce aktif ve kapalı native araçlar, vendor kaynakları, mevcut REST/CLI, önceki plan ve diğer dallarla davranış bazında eşleştir; eşdeğer varsa yeni araç yazma. WordPress.org eklentilerinde ücretsiz çekirdeği esas al; ücretli uzantı, ödeme duvarı, zorunlu API aboneliği veya lisans belirsizliği olan işlevi kabul etme. Harici gönderimler, üyelik, moderasyon, kişisel veriler, oturum iptalleri ve yayın işlemleri açık yetki/onay gerektirir. Önizlemeler yazmasız ve geri alınabilir plan üretir. Harita için yerel veri veya kullanım koşulları uygun ücretsiz tile kaynağı; sınırsız ücretsiz ağ hizmeti varsayılmaz. Font ve medya varlıklarının ayrı lisanslarını koru. Bu parti uygulama/test iddiası taşımaz.
+
+### 41. Gutenberg blok varyasyonları
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 601 · `variation_list_registered_variations`
+- [ ] 602 · `variation_inspect_default_variation`
+- [ ] 603 · `variation_resolve_variation_scope`
+- [ ] 604 · `variation_inspect_variation_attributes`
+- [ ] 605 · `variation_preview_variation_markup`
+- [ ] 606 · `variation_validate_variation_inner_blocks`
+- [ ] 607 · `variation_compare_variation_defaults`
+- [ ] 608 · `variation_preview_variation_switch`
+- [ ] 609 · `variation_inspect_transform_rules`
+- [ ] 610 · `variation_preview_block_transform`
+- [ ] 611 · `variation_detect_deprecated_attributes`
+- [ ] 612 · `variation_preview_deprecation_migration`
+- [ ] 613 · `variation_validate_block_metadata`
+- [ ] 614 · `variation_preview_variation_registration`
+- [ ] 615 · `variation_export_variation_definition`
+
+### 42. Pattern yaşam döngüsü
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 616 · `patternlife_inspect_pattern_dependencies`
+- [ ] 617 · `patternlife_inspect_nested_pattern_references`
+- [ ] 618 · `patternlife_detect_recursive_patterns`
+- [ ] 619 · `patternlife_inspect_pattern_overrides`
+- [ ] 620 · `patternlife_validate_override_names`
+- [ ] 621 · `patternlife_preview_override_resolution`
+- [ ] 622 · `patternlife_preview_pattern_detach`
+- [ ] 623 · `patternlife_preview_pattern_replace_instances`
+- [ ] 624 · `patternlife_preview_pattern_version_upgrade`
+- [ ] 625 · `patternlife_compare_pattern_instances`
+- [ ] 626 · `patternlife_find_pattern_instances_by_attribute`
+- [ ] 627 · `patternlife_validate_pattern_category_mapping`
+- [ ] 628 · `patternlife_preview_pattern_lock_settings`
+- [ ] 629 · `patternlife_inspect_pattern_source_provenance`
+- [ ] 630 · `patternlife_export_pattern_dependency_graph`
+
+### 43. Navigasyon ve bilgi mimarisi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 631 · `navflow_map_menu_to_page_hierarchy`
+- [ ] 632 · `navflow_detect_unreachable_menu_items`
+- [ ] 633 · `navflow_detect_duplicate_menu_destinations`
+- [ ] 634 · `navflow_preview_breadcrumb_trail`
+- [ ] 635 · `navflow_validate_breadcrumb_hierarchy`
+- [ ] 636 · `navflow_inspect_menu_depth`
+- [ ] 637 · `navflow_preview_menu_reparenting`
+- [ ] 638 · `navflow_preview_menu_merge`
+- [ ] 639 · `navflow_audit_mobile_menu_keyboard`
+- [ ] 640 · `navflow_inspect_current_item_state`
+- [ ] 641 · `navflow_preview_mega_menu_columns`
+- [ ] 642 · `navflow_validate_menu_label_lengths`
+- [ ] 643 · `navflow_compare_header_footer_navigation`
+- [ ] 644 · `navflow_preview_contextual_subnavigation`
+- [ ] 645 · `navflow_export_navigation_graph`
+
+### 44. CSV veri aktarımı
+
+Ücretsiz araştırma referansı: https://github.com/mholt/PapaParse
+
+- [ ] 646 · `csvdata_inspect_delimiter`
+- [ ] 647 · `csvdata_inspect_encoding`
+- [ ] 648 · `csvdata_profile_columns`
+- [ ] 649 · `csvdata_infer_column_types`
+- [ ] 650 · `csvdata_detect_duplicate_keys`
+- [ ] 651 · `csvdata_detect_missing_required_columns`
+- [ ] 652 · `csvdata_validate_column_mapping`
+- [ ] 653 · `csvdata_preview_row_transform`
+- [ ] 654 · `csvdata_preview_upsert_conflicts`
+- [ ] 655 · `csvdata_preview_taxonomy_mapping`
+- [ ] 656 · `csvdata_preview_relationship_mapping`
+- [ ] 657 · `csvdata_preview_attachment_mapping`
+- [ ] 658 · `csvdata_quarantine_invalid_rows`
+- [ ] 659 · `csvdata_export_rejected_rows`
+- [ ] 660 · `csvdata_generate_import_checkpoint`
+
+### 45. İçerik dışa aktarımı ve taşınabilirlik
+
+Ücretsiz araştırma referansı: https://github.com/wp-cli/export-command
+
+- [ ] 661 · `portable_preview_wxr_selection`
+- [ ] 662 · `portable_export_wxr_by_author`
+- [ ] 663 · `portable_export_wxr_by_date`
+- [ ] 664 · `portable_export_wxr_by_taxonomy`
+- [ ] 665 · `portable_export_wxr_by_post_type`
+- [ ] 666 · `portable_inspect_wxr_namespaces`
+- [ ] 667 · `portable_validate_wxr_references`
+- [ ] 668 · `portable_inspect_wxr_author_mapping`
+- [ ] 669 · `portable_export_content_as_markdown`
+- [ ] 670 · `portable_export_content_as_jsonl`
+- [ ] 671 · `portable_export_content_as_csv`
+- [ ] 672 · `portable_export_taxonomy_hierarchy`
+- [ ] 673 · `portable_export_attachment_manifest`
+- [ ] 674 · `portable_export_revisions_manifest`
+- [ ] 675 · `portable_validate_export_roundtrip`
+
+### 46. Yayın onayı ve editoryal iş akışı
+
+Ücretsiz araştırma referansı: https://github.com/publishpress/PublishPress-Revisions
+
+- [ ] 676 · `reviewflow_submit_revision_for_review`
+- [ ] 677 · `reviewflow_list_pending_content_reviews`
+- [ ] 678 · `reviewflow_assign_revision_reviewer`
+- [ ] 679 · `reviewflow_add_internal_review_note`
+- [ ] 680 · `reviewflow_request_revision_changes`
+- [ ] 681 · `reviewflow_approve_revision_for_schedule`
+- [ ] 682 · `reviewflow_reject_revision_proposal`
+- [ ] 683 · `reviewflow_compare_proposed_published_revision`
+- [ ] 684 · `reviewflow_preview_revision_schedule`
+- [ ] 685 · `reviewflow_inspect_revision_review_history`
+- [ ] 686 · `reviewflow_preview_revision_conflict`
+- [ ] 687 · `reviewflow_resolve_revision_conflict`
+- [ ] 688 · `reviewflow_validate_required_editorial_fields`
+- [ ] 689 · `reviewflow_inspect_review_permission_matrix`
+- [ ] 690 · `reviewflow_export_review_timeline`
+
+### 47. RSS Atom ve içerik beslemeleri
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 691 · `feed_discover_feed_urls`
+- [ ] 692 · `feed_validate_rss_xml`
+- [ ] 693 · `feed_validate_atom_xml`
+- [ ] 694 · `feed_inspect_feed_enclosures`
+- [ ] 695 · `feed_inspect_feed_item_guids`
+- [ ] 696 · `feed_detect_duplicate_feed_entries`
+- [ ] 697 · `feed_inspect_feed_item_dates`
+- [ ] 698 · `feed_preview_category_feed`
+- [ ] 699 · `feed_preview_author_feed`
+- [ ] 700 · `feed_preview_custom_post_type_feed`
+- [ ] 701 · `feed_preview_feed_excerpt_rules`
+- [ ] 702 · `feed_inspect_feed_cache_state`
+- [ ] 703 · `feed_preview_feed_import_mapping`
+- [ ] 704 · `feed_preview_feed_deduplication`
+- [ ] 705 · `feed_export_feed_validation_report`
+
+### 48. Federasyon ve ActivityPub
+
+Ücretsiz araştırma referansı: https://github.com/Automattic/wordpress-activitypub
+
+- [ ] 706 · `federation_inspect_actor_profile`
+- [ ] 707 · `federation_validate_webfinger_response`
+- [ ] 708 · `federation_inspect_nodeinfo_response`
+- [ ] 709 · `federation_inspect_outbox_pagination`
+- [ ] 710 · `federation_inspect_inbox_configuration`
+- [ ] 711 · `federation_inspect_object_visibility`
+- [ ] 712 · `federation_inspect_followers_count`
+- [ ] 713 · `federation_inspect_delivery_queue`
+- [ ] 714 · `federation_inspect_failed_deliveries`
+- [ ] 715 · `federation_preview_federated_post`
+- [ ] 716 · `federation_preview_federated_update`
+- [ ] 717 · `federation_preview_federated_delete`
+- [ ] 718 · `federation_audit_federation_optout`
+- [ ] 719 · `federation_audit_federated_media_links`
+- [ ] 720 · `federation_export_federation_diagnostics`
+
+### 49. Statik site çıktısı
+
+Ücretsiz araştırma referansı: https://github.com/Simply-Static/simply-static
+
+- [ ] 721 · `staticweb_plan_static_crawl`
+- [ ] 722 · `staticweb_inspect_static_eligible_routes`
+- [ ] 723 · `staticweb_preview_static_url_rewrite`
+- [ ] 724 · `staticweb_detect_dynamic_route_dependencies`
+- [ ] 725 · `staticweb_detect_server_form_dependencies`
+- [ ] 726 · `staticweb_detect_authenticated_route_dependencies`
+- [ ] 727 · `staticweb_preview_static_asset_collection`
+- [ ] 728 · `staticweb_validate_static_relative_links`
+- [ ] 729 · `staticweb_validate_static_external_links`
+- [ ] 730 · `staticweb_validate_static_canonical_urls`
+- [ ] 731 · `staticweb_preview_static_404_page`
+- [ ] 732 · `staticweb_generate_static_snapshot_archive`
+- [ ] 733 · `staticweb_compare_static_snapshot_manifests`
+- [ ] 734 · `staticweb_verify_static_preview_routes`
+- [ ] 735 · `staticweb_export_static_deployment_manifest`
+
+### 50. Erişilebilir içerik düzeltmeleri
+
+Ücretsiz araştırma referansı: https://github.com/dequelabs/axe-core
+
+- [ ] 736 · `accessfix_preview_heading_restructure`
+- [ ] 737 · `accessfix_preview_descriptive_link_text`
+- [ ] 738 · `accessfix_preview_button_accessible_name`
+- [ ] 739 · `accessfix_preview_form_label_association`
+- [ ] 740 · `accessfix_preview_landmark_markup`
+- [ ] 741 · `accessfix_preview_skip_link_insertion`
+- [ ] 742 · `accessfix_preview_table_scope_attributes`
+- [ ] 743 · `accessfix_preview_table_caption`
+- [ ] 744 · `accessfix_preview_decorative_image_alt`
+- [ ] 745 · `accessfix_preview_language_attribute_correction`
+- [ ] 746 · `accessfix_preview_focus_style_correction`
+- [ ] 747 · `accessfix_preview_reduced_motion_style`
+- [ ] 748 · `accessfix_preview_touch_target_spacing`
+- [ ] 749 · `accessfix_preview_text_resize_layout`
+- [ ] 750 · `accessfix_export_accessibility_remediation_patch`
+
+### 51. Yerel font üretim hattı
+
+Ücretsiz araştırma referansı: https://github.com/fonttools/fonttools
+
+- [ ] 751 · `fontpipe_inspect_font_metadata`
+- [ ] 752 · `fontpipe_inspect_font_unicode_coverage`
+- [ ] 753 · `fontpipe_inspect_variable_font_axes`
+- [ ] 754 · `fontpipe_detect_missing_locale_glyphs`
+- [ ] 755 · `fontpipe_inspect_font_embedding_flags`
+- [ ] 756 · `fontpipe_inspect_font_license_file`
+- [ ] 757 · `fontpipe_preview_font_subset`
+- [ ] 758 · `fontpipe_preview_woff2_conversion`
+- [ ] 759 · `fontpipe_compare_font_metric_compatibility`
+- [ ] 760 · `fontpipe_generate_font_face_preview`
+- [ ] 761 · `fontpipe_generate_font_unicode_range_preview`
+- [ ] 762 · `fontpipe_inspect_font_weight_mapping`
+- [ ] 763 · `fontpipe_preview_font_fallback_metric_adjustment`
+- [ ] 764 · `fontpipe_validate_font_asset_manifest`
+- [ ] 765 · `fontpipe_export_font_subset_report`
+
+### 52. SVG ve ikon sistemi
+
+Ücretsiz araştırma referansı: https://github.com/svg/svgo
+
+- [ ] 766 · `iconpipe_inspect_svg_viewbox`
+- [ ] 767 · `iconpipe_inspect_svg_dimensions`
+- [ ] 768 · `iconpipe_detect_svg_external_references`
+- [ ] 769 · `iconpipe_detect_svg_script_nodes`
+- [ ] 770 · `iconpipe_detect_svg_duplicate_ids`
+- [ ] 771 · `iconpipe_preview_svg_sanitization`
+- [ ] 772 · `iconpipe_preview_svg_optimization`
+- [ ] 773 · `iconpipe_preview_svg_id_prefixing`
+- [ ] 774 · `iconpipe_preview_svg_currentcolor_conversion`
+- [ ] 775 · `iconpipe_preview_icon_sprite_creation`
+- [ ] 776 · `iconpipe_preview_icon_sprite_subset`
+- [ ] 777 · `iconpipe_validate_icon_accessible_title`
+- [ ] 778 · `iconpipe_inspect_icon_stroke_consistency`
+- [ ] 779 · `iconpipe_compare_svg_rendered_bounds`
+- [ ] 780 · `iconpipe_export_icon_asset_manifest`
+
+### 53. Harita ve coğrafi içerik
+
+Ücretsiz araştırma referansı: https://github.com/Leaflet/Leaflet
+
+- [ ] 781 · `geodata_validate_geojson_geometry`
+- [ ] 782 · `geodata_inspect_geojson_properties`
+- [ ] 783 · `geodata_preview_marker_dataset`
+- [ ] 784 · `geodata_preview_marker_clustering`
+- [ ] 785 · `geodata_preview_polyline_dataset`
+- [ ] 786 · `geodata_preview_polygon_dataset`
+- [ ] 787 · `geodata_calculate_dataset_bounds`
+- [ ] 788 · `geodata_validate_coordinate_ranges`
+- [ ] 789 · `geodata_detect_duplicate_locations`
+- [ ] 790 · `geodata_preview_map_accessible_list`
+- [ ] 791 · `geodata_preview_map_keyboard_controls`
+- [ ] 792 · `geodata_preview_geojson_simplification`
+- [ ] 793 · `geodata_inspect_tile_attribution`
+- [ ] 794 · `geodata_preview_local_map_assets`
+- [ ] 795 · `geodata_export_geojson_collection`
+
+### 54. Veri tabloları ve grafikler
+
+Ücretsiz araştırma referansı: https://github.com/chartjs/Chart.js
+
+- [ ] 796 · `dataviz_infer_numeric_series`
+- [ ] 797 · `dataviz_validate_chart_data`
+- [ ] 798 · `dataviz_preview_line_chart`
+- [ ] 799 · `dataviz_preview_bar_chart`
+- [ ] 800 · `dataviz_preview_scatter_chart`
+- [ ] 801 · `dataviz_preview_stacked_chart`
+- [ ] 802 · `dataviz_preview_doughnut_chart`
+- [ ] 803 · `dataviz_preview_data_table`
+- [ ] 804 · `dataviz_preview_sortable_table`
+- [ ] 805 · `dataviz_preview_filterable_table`
+- [ ] 806 · `dataviz_preview_responsive_table`
+- [ ] 807 · `dataviz_preview_accessible_chart_summary`
+- [ ] 808 · `dataviz_preview_chart_print_layout`
+- [ ] 809 · `dataviz_validate_chart_label_units`
+- [ ] 810 · `dataviz_export_chart_data_contract`
+
+### 55. Ücretsiz form giriş kutusu
+
+Ücretsiz araştırma referansı: https://wordpress.org/plugins/flamingo/
+
+- [ ] 811 · `inboxforms_list_saved_form_messages`
+- [ ] 812 · `inboxforms_inspect_saved_message_schema`
+- [ ] 813 · `inboxforms_get_redacted_message_details`
+- [ ] 814 · `inboxforms_preview_message_tag_assignment`
+- [ ] 815 · `inboxforms_preview_message_status_change`
+- [ ] 816 · `inboxforms_preview_message_deduplication`
+- [ ] 817 · `inboxforms_preview_message_retention_cleanup`
+- [ ] 818 · `inboxforms_preview_message_csv_export`
+- [ ] 819 · `inboxforms_inspect_spam_folder_counts`
+- [ ] 820 · `inboxforms_inspect_message_source_form_mapping`
+- [ ] 821 · `inboxforms_inspect_contact_record_links`
+- [ ] 822 · `inboxforms_preview_contact_merge`
+- [ ] 823 · `inboxforms_preview_honeypot_field_configuration`
+- [ ] 824 · `inboxforms_preview_local_submission_rate_limits`
+- [ ] 825 · `inboxforms_export_redacted_inbox_statistics`
+
+### 56. Topluluk ve forum (bbPress)
+
+Ücretsiz araştırma referansı: https://wordpress.org/plugins/bbpress/
+
+- [ ] 826 · `forum_list_forum_hierarchy`
+- [ ] 827 · `forum_inspect_topic_status`
+- [ ] 828 · `forum_inspect_topic_reply_tree`
+- [ ] 829 · `forum_preview_forum_creation`
+- [ ] 830 · `forum_preview_topic_move`
+- [ ] 831 · `forum_preview_topic_merge`
+- [ ] 832 · `forum_preview_topic_split`
+- [ ] 833 · `forum_preview_topic_close`
+- [ ] 834 · `forum_preview_topic_sticky_state`
+- [ ] 835 · `forum_inspect_forum_visibility`
+- [ ] 836 · `forum_inspect_forum_role_matrix`
+- [ ] 837 · `forum_inspect_reported_topic_candidates`
+- [ ] 838 · `forum_inspect_orphan_replies`
+- [ ] 839 · `forum_preview_forum_subscription_cleanup`
+- [ ] 840 · `forum_export_forum_structure`
+
+### 57. Ücretsiz sosyal topluluk (BuddyPress)
+
+Ücretsiz araştırma referansı: https://wordpress.org/plugins/buddypress/
+
+- [ ] 841 · `community_inspect_enabled_components`
+- [ ] 842 · `community_inspect_profile_field_groups`
+- [ ] 843 · `community_preview_profile_field_creation`
+- [ ] 844 · `community_preview_profile_visibility_rules`
+- [ ] 845 · `community_list_public_groups`
+- [ ] 846 · `community_inspect_group_membership_policy`
+- [ ] 847 · `community_preview_group_creation`
+- [ ] 848 · `community_preview_group_role_change`
+- [ ] 849 · `community_inspect_activity_visibility`
+- [ ] 850 · `community_inspect_activity_comment_tree`
+- [ ] 851 · `community_preview_activity_moderation`
+- [ ] 852 · `community_inspect_notification_preferences`
+- [ ] 853 · `community_inspect_friendship_settings`
+- [ ] 854 · `community_preview_inactive_group_cleanup`
+- [ ] 855 · `community_export_community_aggregate_stats`
+
+### 58. Ücretsiz eğitim çekirdeği (LearnPress)
+
+Ücretsiz araştırma referansı: https://wordpress.org/plugins/learnpress/
+
+- [ ] 856 · `learning_list_course_curriculum`
+- [ ] 857 · `learning_inspect_course_structure`
+- [ ] 858 · `learning_inspect_lesson_content`
+- [ ] 859 · `learning_inspect_quiz_question_types`
+- [ ] 860 · `learning_preview_course_creation`
+- [ ] 861 · `learning_preview_curriculum_reorder`
+- [ ] 862 · `learning_preview_lesson_creation`
+- [ ] 863 · `learning_preview_quiz_creation`
+- [ ] 864 · `learning_preview_question_bank_import`
+- [ ] 865 · `learning_inspect_course_prerequisite_support`
+- [ ] 866 · `learning_inspect_course_enrollment_status`
+- [ ] 867 · `learning_inspect_lesson_completion_state`
+- [ ] 868 · `learning_inspect_quiz_attempt_summary`
+- [ ] 869 · `learning_validate_course_navigation`
+- [ ] 870 · `learning_export_course_content_manifest`
+
+### 59. Oturum ve hesap güvenliği
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/two-factor
+
+- [ ] 871 · `accountsec_inspect_two_factor_provider_availability`
+- [ ] 872 · `accountsec_inspect_two_factor_enrollment_state`
+- [ ] 873 · `accountsec_inspect_session_expiration_policy`
+- [ ] 874 · `accountsec_list_redacted_application_password_metadata`
+- [ ] 875 · `accountsec_inspect_application_password_usage`
+- [ ] 876 · `accountsec_preview_application_password_revocation`
+- [ ] 877 · `accountsec_inspect_user_session_metadata`
+- [ ] 878 · `accountsec_preview_session_revocation`
+- [ ] 879 · `accountsec_inspect_password_reset_configuration`
+- [ ] 880 · `accountsec_audit_registration_policy`
+- [ ] 881 · `accountsec_inspect_login_cookie_configuration`
+- [ ] 882 · `accountsec_audit_login_redirect_targets`
+- [ ] 883 · `accountsec_inspect_account_recovery_options`
+- [ ] 884 · `accountsec_audit_user_enumeration_exposure`
+- [ ] 885 · `accountsec_export_account_security_summary`
+
+### 60. WordPress yerelleştirme ve gettext
+
+Ücretsiz araştırma referansı: https://github.com/wp-cli/language-command
+
+- [ ] 886 · `locale_inspect_available_language_packs`
+- [ ] 887 · `locale_inspect_installed_language_pack_versions`
+- [ ] 888 · `locale_inspect_translation_update_status`
+- [ ] 889 · `locale_inspect_textdomain_loading`
+- [ ] 890 · `locale_validate_po_catalog`
+- [ ] 891 · `locale_validate_mo_catalog`
+- [ ] 892 · `locale_detect_missing_plural_forms`
+- [ ] 893 · `locale_detect_missing_translation_placeholders`
+- [ ] 894 · `locale_detect_inconsistent_translation_placeholders`
+- [ ] 895 · `locale_detect_untranslated_strings`
+- [ ] 896 · `locale_preview_po_catalog_merge`
+- [ ] 897 · `locale_preview_translation_catalog_diff`
+- [ ] 898 · `locale_preview_language_pack_install`
+- [ ] 899 · `locale_preview_user_locale_change`
+- [ ] 900 · `locale_export_translation_coverage_report`
