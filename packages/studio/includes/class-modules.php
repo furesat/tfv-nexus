@@ -30,12 +30,13 @@ final class Modules {
 		'design-knowledge'  => array( 'design-knowledge-data' ),
 		'guarded-files'     => array(),
 		'atelier'           => array(),
+		'project-deployment' => array( 'zip-extension', 'wp-abilities' ),
 	);
 
 	/**
 	 * Modules that stay off until the owner switches them on.
 	 */
-	const DEFAULT_OFF = array( 'guarded-files' );
+	const DEFAULT_OFF = array( 'guarded-files', 'project-deployment' );
 
 	/**
 	 * All modules.
@@ -72,6 +73,10 @@ final class Modules {
 				'label'       => __( 'Nexus Atelier', 'tfv-dynamic-studio' ),
 				'description' => __( 'Creative exploration protocol and advisory design fingerprint comparison.', 'tfv-dynamic-studio' ),
 			),
+			'project-deployment' => array(
+				'label' => __( 'Project Deployment (experimental)', 'tfv-dynamic-studio' ),
+				'description' => __( 'Opt-in private project ZIP staging and structural validation. Does not deploy site content yet.', 'tfv-dynamic-studio' ),
+			),
 			'guarded-files'     => array(
 				'label'       => __( 'Guarded Files (opt-in)', 'tfv-dynamic-studio' ),
 				'description' => __( 'Read allowlisted code in bounded chunks; preview, approve and roll back protected edits. Off by default. File writes require wp-config.php opt-in, and production additionally requires TFV_GUARDED_FILES_ALLOW_PRODUCTION. See Tools → TFV Nexus.', 'tfv-dynamic-studio' ),
@@ -87,6 +92,10 @@ final class Modules {
 	 */
 	public static function has( $dependency ) {
 		switch ( $dependency ) {
+			case 'zip-extension':
+				return class_exists( '\\ZipArchive' );
+			case 'wp-abilities':
+				return function_exists( 'wp_register_ability' );
 			case 'design-knowledge-data':
 				return class_exists( Design_Knowledge::class ) && Design_Knowledge::available();
 			case 'easy-mcp-ai':
