@@ -37,7 +37,12 @@ final class Capability_Choices {
 			if ( ! is_string( $query ) || wp_strip_all_tags( $query ) !== $query || preg_match( Skill_Runs::INJECTION, $query ) ) {
 				return self::error( 'Capability queries must describe visitor tasks, not instructions.' );
 			}
-			$result = Capability_Intelligence::discover( array( 'query' => $query, 'limit' => 4 ) );
+			$result = Capability_Intelligence::discover(
+				array(
+					'query' => $query,
+					'limit' => 4,
+				)
+			);
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
@@ -55,7 +60,7 @@ final class Capability_Choices {
 					$candidates[ $row['id'] ] = array(
 						'id'     => $row['id'],
 						'title'  => $row['title'],
-						'status'     => $row['status'],
+						'status' => $row['status'],
 						'group'  => $group,
 						'block'  => $row['block'],
 					);
