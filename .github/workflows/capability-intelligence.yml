@@ -1,0 +1,73 @@
+name: Capability Intelligence focused tests
+on:
+  push:
+    branches:
+      - feature/nexus-capability-intelligence-v1
+    paths:
+      - 'packages/studio/includes/class-capability-intelligence.php'
+      - 'packages/studio/includes/class-abilities.php'
+      - 'packages/studio/tests/php/test-capability-intelligence.php'
+      - '.github/workflows/capability-intelligence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: native-disposable
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -pnative-disposable"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: packages/studio/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, zip, gd, mbstring
+          tools: composer, wp-cli
+      - name: Syntax and coding standards for changed PHP
+        working-directory: packages/studio
+        run: |
+          php -l includes/class-capability-intelligence.php
+          php -l includes/class-abilities.php
+          php -l tests/php/test-capability-intelligence.php
+          composer install --no-interaction --prefer-dist
+          vendor/bin/phpcs includes/class-capability-intelligence.php includes/class-abilities.php
+      - name: Build disposable test package
+        working-directory: packages/studio
+        run: npm ci --no-audit --no-fund && npm run build && npm run zip
+      - name: Focused WordPress single-site and Multisite tests
+        run: |
+          set -eu
+          for kind in single multi; do
+            root="/tmp/capability-$kind"
+            port=18993
+            if [ "$kind" = multi ]; then port=18992; fi
+            mkdir -p "$root"
+            wp core download --version=6.9.8 --path="$root"
+            wp config create --path="$root" --dbname="capability_$kind" --dbuser=root --dbpass=native-disposable --dbhost=127.0.0.1
+            wp db create --path="$root"
+            if [ "$kind" = multi ]; then
+              wp core multisite-install --path="$root" --url="http://localhost:$port" --title='Disposable capability QA' --admin_user=native-owner --admin_password=native-disposable-only --admin_email=qa@example.test --skip-email
+            else
+              wp core install --path="$root" --url="http://localhost:$port" --title='Disposable capability QA' --admin_user=native-owner --admin_password=native-disposable-only --admin_email=qa@example.test --skip-email
+            fi
+            unzip -q packages/studio/dist/tfv-dynamic-studio.zip -d "$root/wp-content/plugins"
+            if [ "$kind" = multi ]; then
+              wp plugin activate tfv-dynamic-studio --network --path="$root"
+            else
+              wp plugin activate tfv-dynamic-studio --path="$root"
+            fi
+            WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-capability-intelligence
+          done
