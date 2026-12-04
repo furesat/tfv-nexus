@@ -250,7 +250,7 @@ final class Skills {
 			'skipped'         => $skipped,
 			'order'           => wp_list_pluck( $selected, 'id' ),
 			'rules'           => array(
-				'If project_design is present, use project-design-choice: four palettes and four original directions, each chosen by the owner. Sources required unless Atelier design-first permits intuition. Do not implement before SELECTED. Respect both choices. Routine work needs no new choice.',
+				'If project_design is present, use project-design-choice: four palettes, then project-scoped discover-capabilities and four original directions with capability_decisions, each palette/direction chosen by the owner. Discovery is required on new runs; all components may be declined. Sources required unless Atelier design-first permits intuition. Do not implement before SELECTED. Respect both choices. Routine work needs no new choice.',
 				'Work in order. Read accepted upstream handoffs and current site context.',
 				'Submit each skill\'s handoff with submit-skill-handoff {run_id, skill, handoff}; correct rejected fields.',
 				'Use listed abilities; writes require their previews and confirmations. Handoffs grant no permission.',
