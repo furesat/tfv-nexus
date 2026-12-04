@@ -8,6 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { collectComposition, auditComposition } from './composition.mjs';
 
 export const VIEWPORTS = Object.freeze([
 	{ name:'desktop', width:1440, height:900 },
@@ -73,7 +74,23 @@ export async function capture({url, out, storageState, chromium}) {
 				const bytes=await page.screenshot({fullPage:false,animations:'disabled',timeout:30000});
 				const file=viewport.name+'.png';
 				await writeFile(join(out,file),bytes,{mode:0o600,flag:'wx'});
-				results.push({viewport,file,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence});
+				const measurement=await page.evaluate(collectComposition);
+				const composition=auditComposition(measurement);
+				// Review lower sections as well as the hero. Bound screenshots per
+				// viewport; include representative positions and the footer.
+				const maxY=Math.max(0,measurement.documentHeight-viewport.height);
+				const offsets=[...new Set([Math.round(maxY/3),Math.round(maxY*2/3),maxY])].filter(y=>y>0);
+				const samples=[];
+				for(const y of offsets){
+					await page.evaluate(value=>window.scrollTo({top:value,behavior:'instant'}),y);
+					const actualY=await page.evaluate(()=>Math.round(scrollY));
+					if(actualY<=0||samples.some(s=>s.scrollY===actualY))continue;
+					const sample=await page.screenshot({fullPage:false,animations:'disabled',timeout:30000});
+					const name=viewport.name+'-section-'+(samples.length+1)+'.png';
+					await writeFile(join(out,name),sample,{mode:0o600,flag:'wx'});
+					samples.push({file:name,sha256:createHash('sha256').update(sample).digest('hex'),scrollY:actualY});
+				}
+				results.push({viewport,file,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence,measurement,composition,samples});
 			} finally { await context.close(); }
 		}
 	} finally {
@@ -84,7 +101,7 @@ export async function capture({url, out, storageState, chromium}) {
 			targetOrigin:target.origin,
 			// Preview tokens, query strings and credentials are deliberately omitted.
 			viewports:results,
-			limitations:'Read-only GET/HEAD, same-origin traffic only; external assets and writes blocked. No interaction, accessibility, authentication-role or visual-quality certification.',
+			limitations:'Read-only GET/HEAD, same-origin traffic only; external assets and writes blocked. Representative scroll samples, not exhaustive full-page coverage. DOM measurements are advisory; no interaction, accessibility, authentication-role or visual-quality certification.',
 		},null,2)+'\n',{mode:0o600,flag:'wx'});
 	}
 	return results;
