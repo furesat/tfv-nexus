@@ -254,6 +254,18 @@ final class Abilities {
 				),
 				'callback'    => 'atelier',
 			),
+			'discover-capabilities'         => array(
+				'label'       => 'Discover capabilities for project intent',
+				'description' => 'Read-only ranked discovery of registered native blocks, FuresArt design elements, reviewed Atelier adapters and source-only gaps. Search by visitor task, interaction or composition; registration is not QA. No requirement to use any candidate.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(
+					'query' => self::str( 'Specific capability and visitor-task terms, preferably English; 1-40 distinct terms.' ),
+					'limit' => self::int( 'Optional maximum per candidate group, 1-12; default 8.' ),
+				),
+				'required'    => array( 'query' ),
+				'callback'    => 'discover_capabilities',
+			),
 			'get-design-elements'           => array(
 				'label'       => 'Discover FuresArt design elements',
 				'description' => 'Discover named native Gutenberg design blocks with source CSS selectors, JS behaviors and editor control mappings. Use these reusable elements in NEW designs; never paste the original page code into WordPress.',
@@ -1199,6 +1211,16 @@ final class Abilities {
 	 */
 	private static function design_elements( $input ) {
 		return Design_Elements::discover( $input );
+	}
+
+	/**
+	 * Discover ranked project capability candidates without writing the site.
+	 *
+	 * @param array $input Search terms and optional limit.
+	 * @return array|\WP_Error
+	 */
+	private static function discover_capabilities( $input ) {
+		return Capability_Intelligence::discover( $input );
 	}
 
 	/* ------------------------------------------------------------------ Read */
