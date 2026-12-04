@@ -96,7 +96,7 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	/** {@inheritdoc} */
 	public function get_input_schema() {
 		if ( 'clone_capture_site' === $this->operation ) {
-			$hosts = array(
+			$hosts      = array(
 				'type'     => 'array',
 				'maxItems' => 15,
 				'items'    => array(
@@ -122,21 +122,41 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 					'default' => 12,
 				),
 			);
-			$required = array( 'url', 'authorized' );
+			$required   = array( 'url', 'authorized' );
 		} else {
-			$properties = array( 'job_id' => array( 'type' => 'string', 'pattern' => '^[a-f0-9]{32}$' ) );
+			$properties = array(
+				'job_id' => array(
+					'type'    => 'string',
+					'pattern' => '^[a-f0-9]{32}$',
+				),
+			);
 			$required   = array( 'job_id' );
 			if ( in_array( $this->operation, array( 'clone_inspect_page', 'clone_preview_gutenberg' ), true ) ) {
-				$properties['page_index'] = array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 39 );
-				$properties['offset']     = array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 200 );
-				$properties['limit']      = array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 25 );
+				$properties['page_index'] = array(
+					'type'    => 'integer',
+					'minimum' => 0,
+					'maximum' => 39,
+				);
+				$properties['offset']     = array(
+					'type'    => 'integer',
+					'minimum' => 0,
+					'maximum' => 200,
+				);
+				$properties['limit']      = array(
+					'type'    => 'integer',
+					'minimum' => 1,
+					'maximum' => 25,
+				);
 				$required[]               = 'page_index';
 			}
 			if ( 'clone_preview_gutenberg' === $this->operation ) {
 				$properties['asset_map'] = array(
 					'type'                 => 'object',
 					'description'          => 'Captured asset path to an existing image attachment ID in the selected WordPress site. No uploads are performed.',
-					'additionalProperties' => array( 'type' => 'integer', 'minimum' => 1 ),
+					'additionalProperties' => array(
+						'type'    => 'integer',
+						'minimum' => 1,
+					),
 				);
 			}
 		}
@@ -207,7 +227,11 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 		if ( 'clone_verify_archive' === $this->operation ) {
 			return self::request( 'verify', $body );
 		}
-		foreach ( array( 'page_index' => array( null, 0, 39 ), 'offset' => array( 0, 0, 200 ), 'limit' => array( 25, 1, 25 ) ) as $key => $rule ) {
+		foreach ( array(
+			'page_index' => array( null, 0, 39 ),
+			'offset'     => array( 0, 0, 200 ),
+			'limit'      => array( 25, 1, 25 ),
+		) as $key => $rule ) {
 			$value = $arguments[ $key ] ?? $rule[0];
 			if ( ! is_int( $value ) || $value < $rule[1] || $value > $rule[2] ) {
 				throw new \InvalidArgumentException( 'Invalid page content window.' );
