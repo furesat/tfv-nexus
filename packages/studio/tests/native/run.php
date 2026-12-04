@@ -114,6 +114,8 @@ ok(!empty($validated['valid'])&&$validated['pages']===1,'Project manifest valida
 $manifest['pages'][]=array('path'=>'/hotel/','title'=>'Duplicate');$manifest['pages'][]=array('path'=>'/../secret/','title'=>'Unsafe');
 $invalidManifest=payload(calltool('project_validate_manifest',array('site_id'=>1,'manifest'=>$manifest)));
 ok(empty($invalidManifest['valid'])&&count($invalidManifest['errors']??array())>=2,'Project manifest rejects duplicate and traversal paths');
+$serp=payload(calltool('seo_serp_preview',array('site_id'=>1,'title'=>'<b>Österreich</b>','description'=>str_repeat('a',161))));
+ok(($serp['title']??'')==='Österreich'&&($serp['title_characters']??0)===10&&!empty($serp['description_over_160']),'SERP preview strips markup and counts Unicode characters',$serp);
 $missing=calltool('wp_list_pages',array());ok(isset($missing['error']),'Missing site_id rejected',$missing);
 $bad=calltool('wp_list_pages',array('site_id'=>'1'));ok(isset($bad['error']),'String site_id rejected');
 $unauth=$server->handle_message(array('jsonrpc'=>'2.0','id'=>2,'method'=>'tools/call','params'=>array('name'=>'tfv_network_sites','arguments'=>array('site_id'=>1))),null);ok(isset($unauth['error']),'Unauthenticated call rejected');

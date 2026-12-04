@@ -31,7 +31,7 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @return mixed
 	 */
 	public function get_name() {
-		if ( in_array( $this->operation, array( 'performance_analyze_autoload', 'security_audit_permissions', 'project_validate_manifest' ), true ) ) {
+		if ( in_array( $this->operation, array( 'performance_analyze_autoload', 'security_audit_permissions', 'project_validate_manifest', 'seo_serp_preview' ), true ) ) {
 			return $this->operation;
 		}
 		return 'tfv_network_' . $this->operation; }
@@ -69,6 +69,7 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 			'performance_analyze_autoload' => 'Report aggregate count and stored bytes for autoloaded WordPress options on the selected site. Returns no option names or values and makes no changes.',
 			'security_audit_permissions'   => 'Report which site roles grant selected sensitive WordPress capabilities. Does not list users or inspect custom capabilities.',
 			'project_validate_manifest'    => 'Validate a bounded tfv.project-manifest.v1 document and report errors. No project is imported or changed.',
+			'seo_serp_preview'             => 'Preview a supplied page title and description with approximate character counts. Does not query a search engine or predict actual display.',
 		)[ $this->operation ];
 	}
 	/**
@@ -88,6 +89,16 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 					'type'      => 'string',
 					'maxLength' => 200,
 				),
+			) : ( 'seo_serp_preview' === $this->operation ? array(
+				'title'       => array(
+					'type'      => 'string',
+					'minLength' => 1,
+					'maxLength' => 500,
+				),
+				'description' => array(
+					'type'      => 'string',
+					'maxLength' => 2000,
+				),
 			) : ( 'project_validate_manifest' === $this->operation ? array(
 				'manifest' => array(
 					'type'        => 'object',
@@ -103,8 +114,8 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 					'minimum' => 1,
 					'maximum' => 200,
 				),
-			) : new \stdClass() ) ),
-			'required'             => 'create_site' === $this->operation ? array( 'slug', 'title' ) : ( 'project_validate_manifest' === $this->operation ? array( 'manifest' ) : array() ),
+			) : new \stdClass() ) ) ),
+			'required'             => 'create_site' === $this->operation ? array( 'slug', 'title' ) : ( 'project_validate_manifest' === $this->operation ? array( 'manifest' ) : ( 'seo_serp_preview' === $this->operation ? array( 'title' ) : array() ) ),
 			'additionalProperties' => false,
 		);
 	}
@@ -130,6 +141,27 @@ final class Network_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @return mixed
 	 */
 	public function execute( array $arguments ) {
+		if ( 'seo_serp_preview' === $this->operation ) {
+			$title       = isset( $arguments['title'] ) && is_string( $arguments['title'] ) ? trim( wp_strip_all_tags( $arguments['title'] ) ) : '';
+			$description = isset( $arguments['description'] ) && is_string( $arguments['description'] ) ? trim( wp_strip_all_tags( $arguments['description'] ) ) : '';
+			if ( '' === $title || strlen( $title ) > 2000 || strlen( $description ) > 8000 ) {
+				throw new \InvalidArgumentException( 'A non-empty, bounded title and description are required.' );
+			}
+			$title_count = preg_match_all( '/./us', $title );
+			$desc_count  = preg_match_all( '/./us', $description );
+			if ( false === $title_count || false === $desc_count ) {
+				throw new \InvalidArgumentException( 'Title and description must be valid UTF-8.' );
+			}
+			return array(
+				'title'                  => $title,
+				'description'            => $description,
+				'title_characters'       => $title_count,
+				'description_characters' => $desc_count,
+				'title_over_60'          => $title_count > 60,
+				'description_over_160'   => $desc_count > 160,
+				'note'                   => 'Character thresholds are rough guidance only. Search engines may rewrite text and use pixel width or other limits.',
+			);
+		}
 		if ( 'project_validate_manifest' === $this->operation ) {
 			$manifest = $arguments['manifest'] ?? null;
 			$encoded  = wp_json_encode( $manifest );

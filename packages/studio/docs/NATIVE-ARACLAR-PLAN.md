@@ -11,8 +11,8 @@ Bu yaşayan uygulama planıdır. Her adım küçük, incelenebilir bir değişik
 
 - Nexus, Easy MCP AI 2.4.1 kaynaklarından uyarlanmış, ayrı ad alanına sahip yerel bir çalışma zamanı içeriyor. Paketlenen kaynak ağacında sabitlenmiş eski sürümün 424 araç PHP dosyasının tamamının aynı yollarla bulunduğu otomatik dosya kontrolüyle doğrulandı. Bu kontrol işlev, güvenlik veya 424 ayrı araç bulunduğu anlamına gelmez.
 - Yerel dalda ağ yönetiminden araç ekranına bağlantı, ağ sahibinin oturumuyla sınırlı yönetim API'si, merkezi kapatma ve onay uygulaması, alt site onay sayfası ve kayıt envanteri eklendi. Easy MCP'de açıkça kapatılmış araçları Nexus'ta kapalı tutan isteğe bağlı aktarım eklendi; erişim veya kimlik bilgisi kopyalamaz.
-- İzole WordPress 6.9.8 / PHP 8.5 / SQLite Multisite üzerinde Easy MCP etkin değilken son tamamlanan kayıt testinde 107 kontrol, gerçek HTTP üzerinden MCP platform testinde 30 kontrol geçti. Editör testinde 31 örnek ve 215 blok geçerliydi. SQLite, tam Studio testlerinde MySQL'e özgü bir sorguyu çalıştıramadı; MySQL tek site ve Multisite testleri gereklidir.
-- `performance_analyze_autoload`, `security_audit_permissions` ve `project_validate_manifest` için yerel kod ve ilk testler yazıldı; **henüz commit edilmemiştir**, tamamlanmış sürüm sayılmaz. Autoload aracı yalnızca toplam sayı ve kayıtlı baytları; izin aracı rol seviyesindeki seçili doğrudan yetkileri bildirir.
+- İzole WordPress 6.9.8 / PHP 8.5 / SQLite Multisite üzerinde Easy MCP etkin değilken son tamamlanan kayıt testinde 108 kontrol, gerçek HTTP üzerinden MCP platform testinde 30 kontrol geçti. Editör testinde 31 örnek ve 215 blok geçerliydi. SQLite, tam Studio testlerinde MySQL'e özgü bir sorguyu çalıştıramadı; MySQL tek site ve Multisite testleri gereklidir.
+- `performance_analyze_autoload`, `security_audit_permissions` ve `project_validate_manifest` için yerel kod ve ilk testler ayrı dalda kaydedildi. `seo_serp_preview` için yerel kod ve ilk test yazıldı; tümü MySQL ve sürüm kabul testleri tamamlanana kadar kısmi sayılır. Autoload aracı yalnızca toplam sayı ve kayıtlı baytları; izin aracı rol seviyesindeki seçili doğrudan yetkileri bildirir.
 - Canlıda gözlenen Nexus sürümü `2.4.1-tfv.1`, Studio `0.24.0-rc11`; Easy MCP etkin ve geçiş durumu paralel doğrulamadır. Yerel daldaki değişikliklerin canlıya kurulduğu doğrulanmamıştır.
 - İlk yapıştırılan görünüm 309 toplam araç gösteriyordu ancak 170 ad içeriyordu. İkinci görünüm TFV Lab'de 306 toplam gösteriyor, 202 ad içeriyor. Birlikte 298 farklı ad görülebiliyor; farklı ekran ve zamanlara ait oldukları için tek bir kesin envanter sayılamazlar. Kapalı gruplar açılarak veya kaynak ayarlardan salt okunur dışa aktarımla eksiksiz liste alınmalıdır.
 - Eşleşme ölçümleri ad bazındadır: bağlı Nexus bağlantısında Easy MCP bağlantısının o anda gösterdiği 133 aracın adı görünüyordu. Bu sayı bütün araçları, uygulama eşdeğerliğini, diğer bağlantı izinlerini veya tüm siteleri kanıtlamaz.
@@ -91,7 +91,7 @@ Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve d
 - [ ] `seo_audit_site` — kapsam, tarama sınırı, teknik ve içerik bulguları.
 - [ ] `seo_bulk_update` — alan bazlı önizleme, parça parça işlem, yetki ve geri alma.
 - [ ] `seo_manage_schema` — desteklenen şema türleri, doğrulama ve çıktı kontrolü.
-- [ ] `seo_serp_preview` — başlık/açıklama önizlemesi; arama motorunun gerçek sunumu farklı olabilir.
+- [~] `seo_serp_preview` — başlık ve açıklama karakter sayıları için yazmasız ilk sürüm kodlandı; arama motorunun gerçek sunumu farklı olabilir.
 - [ ] `seo_find_broken_links` — bağlantı kapsamı, zaman aşımı, yönlendirme ve SSRF koruması.
 - [ ] `seo_find_orphan_pages` — taranan kapsamı ve eksik veri sınırlarını bildir.
 - [ ] `seo_internal_link_suggestions` — öneri ve kanıt; kendiliğinden yayımlama yok.
@@ -236,7 +236,7 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 031 · `seo_audit_site`
 - [ ] 032 · `seo_bulk_update`
 - [ ] 033 · `seo_manage_schema`
-- [ ] 034 · `seo_serp_preview`
+- [~] 034 · `seo_serp_preview`
 - [ ] 035 · `seo_find_broken_links`
 - [ ] 036 · `seo_find_orphan_pages`
 - [ ] 037 · `seo_internal_link_suggestions`
