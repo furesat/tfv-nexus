@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Scope_Map {
 
     const SCOPE_MAP = array(
-        'mcp:network:read' => array( 'tfv_network_sites', 'tfv_network_status', 'tfv_network_tool_inventory' ),
+        'mcp:network:read' => array( 'tfv_network_sites', 'tfv_network_status', 'tfv_network_tool_inventory', 'project_validate_manifest' ),
         'mcp:network:write' => array( 'tfv_network_create_site' ),
         'mcp:posts:read'         => array( 'wp_get_post', 'wp_list_posts', 'wp_get_page', 'wp_list_pages', 'wp_list_revisions', 'wp_get_revision', 'wp_get_post_meta', 'wp_get_post_types', 'wp_get_post_statuses', 'wp_count_posts', 'wp_get_post_full', 'wp_get_post_blocks', 'wp_create_preview_link', 'wp_get_page_layout', 'wp_list_layout_elements' ),
         'mcp:posts:write'        => array( 'wp_create_post', 'wp_update_post', 'wp_delete_post', 'wp_create_page', 'wp_update_page', 'wp_delete_page', 'wp_delete_revision', 'wp_restore_revision', 'wp_update_post_meta', 'wp_delete_post_meta', 'wp_get_post_statuses', 'wp_add_post_terms', 'wp_replace_in_post', 'wp_update_post_blocks', 'wp_duplicate_post', 'wp_republish_post', 'wp_update_page_layout' ),
@@ -49,7 +49,7 @@ class Scope_Map {
         'mcp:themes:read'        => array( 'wp_list_themes', 'wp_get_active_theme' ),
         'mcp:themes:write'       => array( 'wp_switch_theme', 'wp_update_theme' ),
         'mcp:theme_files:write'  => array( 'wp_install_theme', 'wp_delete_theme' ),
-        'mcp:settings:read'      => array( 'wp_get_site_settings' ),
+        'mcp:settings:read'      => array( 'wp_get_site_settings', 'performance_analyze_autoload', 'security_audit_permissions' ),
         'mcp:settings:write'     => array( 'wp_update_site_settings' ),
         'mcp:woocommerce:read'   => array( 'wp_wc_get_product', 'wp_wc_list_products', 'wp_wc_get_order', 'wp_wc_list_orders', 'wp_wc_get_customer', 'wp_wc_list_customers', 'wp_wc_list_coupons', 'wp_wc_get_coupon', 'wp_wc_list_order_notes', 'wp_wc_list_order_refunds', 'wp_wc_list_payment_gateways', 'wp_wc_list_shipping_methods', 'wp_wc_list_shipping_zones', 'wp_wc_list_tax_rates', 'wp_wc_list_webhooks', 'wp_wc_list_product_categories', 'wp_wc_list_product_variations', 'wp_wc_get_product_variation', 'wp_wc_list_product_attributes', 'wp_wc_report_sales', 'wp_wc_report_orders', 'wp_wc_report_products', 'wp_wc_report_customers', 'wp_wc_report_top_sellers', 'wp_wc_list_logs', 'wp_wc_get_log', 'wp_wc_get_store_settings', 'wp_wc_list_countries', 'wp_wc_list_shipping_classes', 'wp_wc_list_tax_classes' ),
         'mcp:woocommerce:write'  => array( 'wp_wc_create_product', 'wp_wc_update_product', 'wp_wc_delete_product', 'wp_wc_create_order', 'wp_wc_update_order', 'wp_wc_create_order_note', 'wp_wc_create_customer', 'wp_wc_update_customer', 'wp_wc_delete_customer', 'wp_wc_create_coupon', 'wp_wc_update_coupon', 'wp_wc_delete_coupon', 'wp_wc_create_product_variation', 'wp_wc_update_product_variation', 'wp_wc_delete_product_variation', 'wp_wc_batch_update_products', 'wp_wc_batch_update_orders', 'wp_wc_batch_update_variations', 'wp_wc_create_product_attribute', 'wp_wc_set_product_attributes' ),
