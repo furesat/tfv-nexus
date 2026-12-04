@@ -252,6 +252,7 @@ final class Capability_Intelligence {
 						'block'        => $entry['block'],
 						'status'       => $entry['status'],
 						'source_ids'   => $entry['source_ids'] ?? array(),
+						'contract'     => $entry['contract'] ?? '',
 						'content'      => $entry['content'],
 						'presentation' => $entry['presentation'],
 						'checks'       => $entry['checks'],
