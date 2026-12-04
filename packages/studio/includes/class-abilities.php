@@ -690,6 +690,19 @@ final class Abilities {
 				'input'       => array(),
 				'callback'    => 'component_contract_schema',
 			),
+			'plan-capability-expansion'     => array(
+				'label'       => 'Plan a capability selected for creation',
+				'description' => 'Read-only: validate a typed Design Forge component contract for a CREATE decision in the owner-selected project direction. Reports actual registered alternatives, editor fields, implementation gaps and test requirements. Never creates or installs code. Get the component contract schema first.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(
+					'run_id'         => self::str( 'Current project skill run on the target site.' ),
+					'decision_index' => self::int( 'Zero-based CREATE decision index in the selected direction.' ),
+					'contract'       => self::obj( 'Bounded typed component contract from get-component-contract-schema.' ),
+				),
+				'required'    => array( 'run_id', 'decision_index', 'contract' ),
+				'callback'    => 'plan_capability_expansion',
+			),
 			'plan-adaptive-component'       => array(
 				'label'       => 'Validate and plan an editable design component',
 				'description' => 'Read-only Design Forge stage 3. Validate an AI-proposed editable component contract against a whitelist; compare its feature with actually registered blocks; report a safe implementation plan and missing approvals. Never creates blocks, writes PHP/CSS/JS, or claims visual or editability validation.',
@@ -1723,6 +1736,16 @@ final class Abilities {
 	 */
 	private static function plan_adaptive_component( $input ) {
 		return Design_Contract::validate_and_plan( $input['contract'] );
+	}
+
+	/**
+	 * Plan one selected project capability gap without implementation.
+	 *
+	 * @param array $input Scoped run and typed contract.
+	 * @return array|\WP_Error
+	 */
+	private static function plan_capability_expansion( $input ) {
+		return Capability_Choices::plan_expansion( $input );
 	}
 
 	/**
