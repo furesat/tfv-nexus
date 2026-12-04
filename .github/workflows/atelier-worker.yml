@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/nexus-atelier-foundation
+      - feature/atelier-composition-qa
     paths:
       - 'scripts/atelier/**'
       - 'packages/studio/includes/class-creative-compiler.php'
@@ -39,3 +40,19 @@ jobs:
           php -l packages/studio/tests/php/test-atelier-runs.php
           php -l packages/studio/includes/class-abilities.php
           php -l packages/studio/tests/php/test-creative-compiler.php
+  browser-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install same pinned Playwright as the Native MCP test matrix
+        run: |
+          npm install --no-save --package-lock=false playwright@1.61.0
+          npx playwright install --with-deps chromium
+      - name: Run real local Chromium composition regression
+        env:
+          TFV_REQUIRE_BROWSER: '1'
+        run: node --test scripts/atelier/composition-browser.test.mjs
