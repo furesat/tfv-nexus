@@ -11,7 +11,7 @@ $switches['atelier'] = true;
 update_option( Modules::OPTION, $switches );
 try {
 	$catalog = Atelier_Components::discover();
-	T::ok( is_array( $catalog ) && count( $catalog['components'] ) === 5, 'Reviewed catalogue is available' );
+	T::ok( is_array( $catalog ) && count( $catalog['components'] ) === 8, 'Reviewed catalogue is available' );
 	T::same( 'NOT_GRANTED', $catalog['publish_authority'], 'Catalogue is read only' );
 	foreach ( $catalog['components'] as $entry ) {
 		T::same( 'NOT_RUN', $entry['editor_status'], 'Runtime registration never claims editor evidence' );
