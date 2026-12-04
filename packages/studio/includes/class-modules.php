@@ -29,6 +29,7 @@ final class Modules {
 		'block-tree'        => array(),
 		'design-knowledge'  => array( 'design-knowledge-data' ),
 		'guarded-files'     => array(),
+		'atelier'           => array(),
 	);
 
 	/**
@@ -66,6 +67,10 @@ final class Modules {
 			'design-knowledge'  => array(
 				'label'       => __( 'Design knowledge', 'tfv-dynamic-studio' ),
 				'description' => __( 'Optional research, font and palette resources and contrast calculation for agents.', 'tfv-dynamic-studio' ),
+			),
+			'atelier'           => array(
+				'label'       => __( 'Nexus Atelier', 'tfv-dynamic-studio' ),
+				'description' => __( 'Creative exploration protocol and advisory design fingerprint comparison.', 'tfv-dynamic-studio' ),
 			),
 			'guarded-files'     => array(
 				'label'       => __( 'Guarded Files (opt-in)', 'tfv-dynamic-studio' ),

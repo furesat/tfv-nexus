@@ -1,0 +1,41 @@
+name: Atelier worker focused tests
+on:
+  push:
+    branches:
+      - feature/nexus-atelier-foundation
+    paths:
+      - 'scripts/atelier/**'
+      - 'packages/studio/includes/class-creative-compiler.php'
+      - 'packages/studio/includes/class-atelier*.php'
+      - 'packages/studio/tests/php/test-creative-compiler.php'
+      - 'packages/studio/tests/php/test-atelier*.php'
+      - '.github/workflows/atelier-worker.yml'
+  pull_request:
+    paths:
+      - 'scripts/atelier/**'
+      - 'packages/studio/includes/class-creative-compiler.php'
+      - 'packages/studio/includes/class-atelier*.php'
+      - 'packages/studio/tests/php/test-creative-compiler.php'
+      - 'packages/studio/tests/php/test-atelier*.php'
+      - '.github/workflows/atelier-worker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline evidence and capture policy tests
+        run: node --test scripts/atelier/*.test.mjs
+      - name: PHP syntax checks (not WordPress integration)
+        run: |
+          php -l packages/studio/includes/class-creative-compiler.php
+          php -l packages/studio/includes/class-atelier-runs.php
+          php -l packages/studio/includes/class-atelier.php
+          php -l packages/studio/includes/class-atelier-components.php
+          php -l packages/studio/tests/php/test-atelier-components.php
+          php -l packages/studio/tests/php/test-atelier-runs.php
+          php -l packages/studio/includes/class-abilities.php
+          php -l packages/studio/tests/php/test-creative-compiler.php

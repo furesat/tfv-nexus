@@ -150,7 +150,13 @@
       "abilities": [
         "tfv-studio/list-design-presets",
         "tfv-studio/get-site-context",
-        "tfv-studio/list-site-kits"
+        "tfv-studio/list-site-kits",
+        "tfv-studio/atelier",
+        "tfv-studio/atelier-status",
+        "tfv-studio/atelier-transition",
+        "tfv-studio/atelier-memory",
+        "tfv-studio/atelier-preview-creative",
+        "tfv-studio/atelier-components"
       ],
       "aliases": [
         "art director",
@@ -203,7 +209,13 @@
         "tfv-studio/list-design-presets",
         "tfv-studio/list-blocks",
         "tfv-studio/audit-editability",
-        "tfv-studio/get-page-outline"
+        "tfv-studio/get-page-outline",
+        "tfv-studio/atelier",
+        "tfv-studio/atelier-status",
+        "tfv-studio/atelier-transition",
+        "tfv-studio/atelier-memory",
+        "tfv-studio/atelier-preview-creative",
+        "tfv-studio/atelier-components"
       ],
       "aliases": [
         "design architecture director",
@@ -397,7 +409,8 @@
         "tfv-studio/connect-collection",
         "tfv-studio/set-responsive",
         "tfv-network/fix-media",
-        "tfv-network/upload-media"
+        "tfv-network/upload-media",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "pattern designer",
@@ -444,7 +457,9 @@
         "tfv-studio/update-block",
         "tfv-studio/insert-section",
         "tfv-studio/set-responsive",
-        "tfv-studio/save-component-styles"
+        "tfv-studio/save-component-styles",
+        "tfv-studio/atelier-components",
+        "tfv-studio/atelier-preview-creative"
       ],
       "aliases": [
         "interactive block architect",

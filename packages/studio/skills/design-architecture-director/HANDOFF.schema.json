@@ -136,7 +136,7 @@
       },
       "source_coverage": {
         "type": "array",
-        "minItems": 27,
+        "minItems": 0,
         "maxItems": 27,
         "items": {
           "type": "object",
@@ -164,7 +164,8 @@
               "minLength": 15
             }
           }
-        }
+        },
+        "description": "All 27 source decisions required by runtime outside design-first Atelier mode; optional actual consulted sources only in Atelier creative freedom."
       },
       "directions": {
         "type": "array",

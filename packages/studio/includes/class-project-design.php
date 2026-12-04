@@ -21,14 +21,16 @@ final class Project_Design {
 	 * Start the project selection after the owner has chosen the priority.
 	 *
 	 * @param string $method Manual or delegated priority selection.
+	 * @param string $priority Owner design priority.
 	 * @return array
 	 */
-	public static function initial( $method ) {
+	public static function initial( $method, $priority = 'editability-first' ) {
 		return array(
-			'stage'           => 'PALETTES_REQUIRED',
-			'revision'        => 0,
-			'priority_method' => $method,
-			'instructions'    => 'Research the brand, audience, objectives, assets and constraints with Nexus Design Knowledge. First propose exactly four source-based palettes. Do not design or build the pages yet.',
+			'stage'            => 'PALETTES_REQUIRED',
+			'revision'         => 0,
+			'priority_method'  => $method,
+			'creative_freedom' => 'design-first' === $priority && Modules::active( 'atelier' ),
+			'instructions'     => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
 		);
 	}
 
@@ -83,14 +85,19 @@ final class Project_Design {
 	 * @return bool
 	 */
 	private static function legible( $foreground, $background ) {
-		$result = Design_Knowledge::run(
-			array(
-				'mode'       => 'contrast',
-				'foreground' => $foreground,
-				'background' => $background,
-			)
-		);
-		return ! is_wp_error( $result ) && ! empty( $result['contrast']['aa_normal'] );
+		// WCAG sRGB contrast is a computation, not a required research source.
+		$luminance = static function ( $color ) {
+			$rgb = array_map( 'hexdec', str_split( substr( $color, 1 ), 2 ) );
+			foreach ( $rgb as &$channel ) {
+				$channel = $channel / 255;
+				$channel = $channel <= 0.04045 ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 );
+			}
+			unset( $channel );
+			return 0.2126 * $rgb[0] + 0.7152 * $rgb[1] + 0.0722 * $rgb[2];
+		};
+		$a         = $luminance( $foreground );
+		$b         = $luminance( $background );
+		return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 ) >= 4.5;
 	}
 
 	/**
@@ -98,9 +105,10 @@ final class Project_Design {
 	 *
 	 * @param array $options    Numbered candidates.
 	 * @param bool  $directions Whether these are design routes.
+	 * @param bool  $freedom Whether Atelier creative freedom applies.
 	 * @return array|\WP_Error
 	 */
-	private static function options( array $options, $directions ) {
+	private static function options( array $options, $directions, $freedom = false ) {
 		if ( self::COUNT !== count( $options ) || array_keys( $options ) !== range( 0, self::COUNT - 1 ) || strlen( (string) wp_json_encode( $options ) ) > 32000 ) {
 			return self::error( 'Submit exactly four numbered, bounded candidates.' );
 		}
@@ -118,15 +126,26 @@ final class Project_Design {
 			}
 			$names[ $name ] = true;
 
-			$source = self::source( $option );
-			if ( is_wp_error( $source ) ) {
-				return $source;
+			$basis = $option['creative_basis'] ?? 'research';
+			if ( ! in_array( $basis, array( 'research', 'intuition' ), true ) ) {
+				return self::error( 'Creative basis must be research or intuition.' );
 			}
-			if ( $directions ) {
-				if ( isset( $sources[ $option['source_path'] ] ) ) {
-					return self::error( 'Each direction needs a different primary research source; shared secondary research is welcome.' );
+			if ( 'intuition' === $basis ) {
+				if ( ! $freedom || ! empty( $option['source_path'] ) || ! empty( $option['source_application'] ) ) {
+					return self::error( 'Source-free intuition is available only in the owner-selected design-first Atelier mode; do not attach invented sources.' );
+				}
+			} else {
+				$source = self::source( $option );
+				if ( is_wp_error( $source ) ) {
+					return $source;
+				}
+				if ( $directions && isset( $sources[ $option['source_path'] ] ) ) {
+					return self::error( 'Each researched direction needs a different primary research source; shared secondary research is welcome.' );
 				}
 				$sources[ $option['source_path'] ] = true;
+			}
+			$options[ $i ]['creative_basis'] = $basis;
+			if ( $directions ) {
 				foreach ( array( 'composition', 'typography', 'imagery', 'interaction', 'tradeoff', 'wireframe', 'palette_application' ) as $key ) {
 					if ( ! self::valid_text( $option[ $key ] ?? '', 800 ) ) {
 						return self::error( 'Direction ' . ( $i + 1 ) . ' needs ' . $key . '.' );
@@ -216,7 +235,7 @@ final class Project_Design {
 					}
 				}
 			}
-			$options = self::options( $input['options'], 'directions' === $key );
+			$options = self::options( $input['options'], 'directions' === $key, ! empty( $state['creative_freedom'] ) && Modules::active( 'atelier' ) );
 			if ( is_wp_error( $options ) ) {
 				return $options;
 			}
@@ -226,7 +245,7 @@ final class Project_Design {
 				'recommendation_reason' => $input['recommendation_reason'],
 			);
 			$state['stage']        = $to;
-			$state['instructions'] = 'Show all four numbered candidates in the owner’s language. For palettes show labeled swatches/hex colors and usage; for directions show distinct concept thumbnails or wireframes if available, typography, media, composition, interactions, tradeoffs and actual source applications. Clearly label conceptual previews. Show the recommendation and 0 = automatic. Wait for 0, 1, 2, 3 or 4; do not infer consent.';
+			$state['instructions'] = 'Show all four numbered candidates in the owner’s language. For palettes show labeled swatches/hex colors and usage; for directions show distinct concept thumbnails or wireframes if available, typography, media, composition, interactions, tradeoffs and actual source applications or clearly labeled creative intuition. Clearly label conceptual previews. Show the recommendation and 0 = automatic. Wait for 0, 1, 2, 3 or 4; do not infer consent.';
 		} elseif ( isset( $choose[ $action ] ) ) {
 			list( $from, $to, $key, $singular ) = $choose[ $action ];
 
@@ -242,7 +261,7 @@ final class Project_Design {
 				'option' => $state[ $key ]['options'][ $number - 1 ],
 			);
 			$state['stage']                   = $to;
-			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each direction must cite a different primary source and a concrete application.';
+			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each researched direction must cite a different primary source and concrete application. In design-first Atelier mode a direction may instead declare intuition without a source; preserve real structural differences.';
 		} else {
 			return self::error( 'Unknown project design action.' );
 		}

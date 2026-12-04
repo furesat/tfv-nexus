@@ -24,6 +24,64 @@ final class Abilities {
 	const CATEGORY = 'tfv-studio';
 
 	/**
+	 * Return the creative protocol or advisory fingerprint comparison.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	public static function atelier( $input ) {
+		return Atelier::run( $input );
+	}
+
+	/**
+	 * Discover component adapters for the current site.
+	 *
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_components() {
+		return Atelier_Components::discover();
+	}
+
+	/**
+	 * Compile creative presentation without writing a site.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_preview_creative( $input ) {
+		return Creative_Compiler::preview( $input );
+	}
+
+	/**
+	 * Retrieve bounded past creative lessons.
+	 *
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_memory() {
+		return Atelier_Runs::memory();
+	}
+
+	/**
+	 * Read a project journal.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_status( $input ) {
+		return Atelier_Runs::status( $input );
+	}
+
+	/**
+	 * Record a revisioned planning step.
+	 *
+	 * @param array $input Ability input.
+	 * @return array|\WP_Error
+	 */
+	private static function atelier_transition( $input ) {
+		return Atelier_Runs::transition( $input );
+	}
+
+	/**
 	 * Registers hooks.
 	 */
 	public static function init() {
@@ -126,6 +184,76 @@ final class Abilities {
 		$position = self::str( 'Where to insert: "start", "end" (default) or a 0-based top-level index as a string.' );
 
 		return array(
+			'atelier-components'            => array(
+				'label'       => 'Discover reviewed interactive component adapters',
+				'description' => 'Read-only catalogue of explicit Atelier adapters and actual registered block schema. No runtime registration or source execution. Editor and interaction tests remain required.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'atelier_components',
+			),
+			'atelier-preview-creative'      => array(
+				'label'       => 'Preview a creative layout with editable content',
+				'description' => 'Read-only design-first compiler for tfv.creative-layout.v1. Requires completed owner choices. Returns separate native Gutenberg markup, scoped responsive CSS, content map and capability blockers. No source code execution, site changes or publish authority.',
+				'capability'  => 'edit_pages',
+				'readonly'    => true,
+				'input'       => array(
+					'run_id'   => self::str( 'Existing owner-selected design-first run.' ),
+					'document' => self::obj( 'schema, layout tree, native content regions, unresolved_features. See Creative Compiler documentation.' ),
+				),
+				'required'    => array( 'run_id', 'document' ),
+				'callback'    => 'atelier_preview_creative',
+			),
+			'atelier-memory'                => array(
+				'label'       => 'Read past Atelier lessons',
+				'description' => 'Read bounded actor-reported lessons from recent Atelier journals on this site. No cross-site data, model training or design-template reuse.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(),
+				'callback'    => 'atelier_memory',
+			),
+			'atelier-status'                => array(
+				'label'       => 'Read the Atelier project journal',
+				'description' => 'Read the originating actor’s site-local creative journal or a limited mirror packet without concept intent. The packet does not prove reviewer independence.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'run_id' => self::str( 'Existing select-skills run ID.' ),
+					'view'   => self::str( 'full or mirror.', array( 'enum' => array( 'full', 'mirror' ) ) ),
+				),
+				'required'    => array( 'run_id' ),
+				'callback'    => 'atelier_status',
+			),
+			'atelier-transition'            => array(
+				'label'       => 'Record an Atelier creative decision',
+				'description' => 'Advance the site-local planning journal with current revision and exact ATELIER ACTION revision confirmation. Actions: start, intuition, prototype, critique, decide, handoff, build-review, repair-plan, finish-review, feedback. No page writes, code execution, model calls or publishing.',
+				'capability'  => 'edit_posts',
+				'input'       => array(
+					'run_id'       => self::str( 'Existing select-skills run ID.' ),
+					'action'       => self::str( 'Planning step.', array( 'enum' => array( 'start', 'intuition', 'prototype', 'critique', 'decide', 'handoff', 'build-review', 'repair-plan', 'finish-review', 'feedback' ) ) ),
+					'revision'     => self::int( 'Current revision from atelier-status.' ),
+					'confirmation' => self::str( 'ATELIER ACTION revision, e.g. ATELIER START 0.' ),
+					'data'         => self::obj( 'intuition: vision; prototype: attachment_id; critique: observation; decide: decision (KEEP/REFINE/REIMAGINE), reason; handoff: implementation, content_map, capability_gaps, route (native-compiler/creative-compiler/reviewed-component-needed/unresolved), design_ir when native, creative_layout when creative; build-review: page_id, attachment_id, observation; repair-plan: reason, fixes (1-12 strings); finish-review: reason; feedback: lesson.' ),
+				),
+				'required'    => array( 'run_id', 'action', 'revision', 'confirmation' ),
+				'callback'    => 'atelier_transition',
+			),
+			'atelier'                       => array(
+				'label'       => 'Nexus Atelier creative exploration',
+				'description' => 'Read-only creative freedom protocol or advisory comparison of supplied design DNA. No model invocation, visual inspection, execution or site mutation. Existing project selection gates still apply.',
+				'capability'  => 'edit_posts',
+				'readonly'    => true,
+				'input'       => array(
+					'action'     => self::str( 'protocol or compare.', array( 'enum' => array( 'protocol', 'compare' ) ) ),
+					'candidate'  => self::obj( 'Fingerprint with id, composition, reading_path, first_decision, proof, typography, imagery, interaction, rhythm.' ),
+					'references' => array(
+						'type'     => 'array',
+						'maxItems' => 20,
+						'items'    => self::obj( 'Reference fingerprint with the same fields.' ),
+					),
+				),
+				'callback'    => 'atelier',
+			),
 			'get-design-elements'           => array(
 				'label'       => 'Discover FuresArt design elements',
 				'description' => 'Discover named native Gutenberg design blocks with source CSS selectors, JS behaviors and editor control mappings. Use these reusable elements in NEW designs; never paste the original page code into WordPress.',
@@ -179,7 +307,7 @@ final class Abilities {
 			),
 			'project-design-choice'         => array(
 				'label'       => 'Research and select the project design',
-				'description' => 'Initial design flow after select-skills: propose four sourced palettes, wait for a numbered choice, propose four structurally different sourced designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Use actual Design Knowledge source paths. Get architecture signature/visual_dna schema with get-skill.',
+				'description' => 'Initial design flow after select-skills: propose four palettes, wait for a numbered choice, propose four structurally different designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
 					'run_id'                => self::str( 'Project skill run on the target site.' ),
@@ -189,7 +317,7 @@ final class Abilities {
 						'type'     => 'array',
 						'minItems' => 4,
 						'maxItems' => 4,
-						'items'    => self::obj( 'number (1-4), name, rationale, source_path, source_application. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+						'items'    => self::obj( 'number (1-4), name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
 					),
 					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
 					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),

@@ -1,0 +1,117 @@
+# Nexus Atelier Visual Lab
+
+Connected-agent workflow only. No separate paid model API, key, API account,
+or autonomous external model worker. WordPress remains the authority for site
+selection, customer content, skill gates and deployment.
+
+## Creative and review flow
+
+The active ChatGPT or Claude client performs Genesis and Director roles,
+using its existing tools and subscription limits. Generate a visual prototype
+only when actual image tools are available. Otherwise create a local visual
+prototype with existing authorized design tools and mark unavailable evidence.
+Never substitute an invented screenshot.
+
+For a separate review, open a fresh client conversation with just the image
+and the review packet. This can be done by the operator or a client that
+actually supports separate contexts. Nexus does not open conversations.
+If the same context performs both roles, report a single-model-role-procedure.
+
+Prepare an image-only packet offline (Node 20+):
+
+    node scripts/atelier/worker.mjs --mirror /private/path/prototype.png --out /private/path/mirror-01
+
+The script copies actual PNG bytes and records their hash and dimensions.
+It never calls a model, generates images, or claims reviewer independence.
+No additional model API fees are introduced; existing client limits apply.
+
+
+## Creative Sandbox: local HTML, CSS and JavaScript exploration
+
+The connected artist writes a standalone HTML document with inline CSS/JS and
+embedded data assets. No fixed layout or aesthetic vocabulary is required.
+The document is a disposable experiment, not a WordPress import or a
+production component.
+
+    node scripts/atelier/sandbox.mjs --html concept.html --image LOCAL_RENDERER@sha256:VERIFIED_DIGEST --out /private/path/experiment-01
+
+Prerequisites: an operator-managed trusted local Docker engine and an audited
+renderer image, already present and pinned by digest. The image must contain
+Node.js, Playwright (including routeWebSocket), Chromium and required OS
+libraries, with Playwright resolvable in /opt/atelier and a browser usable
+as UID/GID 10001 with Chromium sandboxing enabled. Do not mount the Docker
+socket into a WordPress service or grant the plugin container-management
+permissions. A reproducible image build and actual compatibility/security
+tests are still required; no verified renderer image is supplied here.
+
+The controller uses no host mounts, no automatic image pulls, no host
+credential forwarding, a read-only container filesystem, a private
+temporary filesystem, no network, a non-root identity, dropped capabilities,
+no-new-privileges, bounded memory/CPU/processes, a 90-second deadline and
+bounded input/output. Chromium runs with sandboxing explicitly enabled.
+A synthetic document origin, CSP and browser interception further restrict
+prototype access; only inline scripts/styles and embedded media are supported.
+This is defense in depth, not a proof of absolute containment. Use an
+isolated machine for untrusted code. If Chromium fails under the host's
+security policy, stop rather than disabling its sandbox or granting extra
+capabilities. No source code executes on the WordPress server.
+
+On success: desktop/tablet/mobile PNGs, source hash, renderer identity, capture
+hashes and basic layout measurements. The visual status is NOT_REVIEWED until
+a connected agent actually sees the images. On failure: a failed-evidence
+record, no claim of successful rendering. Each experiment has a new output
+directory; previous attempts remain unchanged. The artist can refine or
+discard experiments without touching existing sites. Transfer only
+authorized, non-confidential evidence to the Atelier journal.
+
+The offline unit tests use mocked renderer output and test the command and
+evidence contract; they do not prove that Docker or Chromium actually runs.
+No additional model API is used.
+
+## Capture implemented draft
+
+Requires Playwright with Chromium and routeWebSocket support. Run only on an
+authorized, trusted staging URL, with no privileged browsing session. Optionally
+provide an existing locally secured TFV_BROWSER_STATE file for a restricted
+test user. Do not commit storage state.
+
+    node scripts/atelier/capture.mjs --url 'https://staging.example.org/draft-preview' --out /private/path/capture-01
+
+Captures first-viewport desktop, tablet and mobile PNGs plus measured overflow,
+headings and broken-image signals. It blocks intercepted cross-origin traffic,
+non-read methods and WebSockets; this is **not a security sandbox**. Redirects
+and GET-side effects remain possible; use staging only. External resources
+may be missing because of the network policy. Never use to run unknown code.
+Full-page capture, keyboard and form tests remain separate requirements.
+
+## Compare concept and implementation
+
+    node scripts/atelier/worker.mjs --review-build /private/path/attempt-01/02-prototype.png /private/path/capture-01 --out /private/path/review-01
+
+The script checks file hashes and prepares a local review packet. Supply its images to the connected client for actual visual evaluation. The packet itself contains no model judgment. Fix the draft and capture again in a new directory.
+
+## Connect to the WordPress journal
+
+1. Start a site-scoped select-skills run and follow owner priority choices.
+2. Read atelier-status. Use atelier-transition with start, then intuition;
+   each transition requires its current revision and exact confirmation.
+3. Attach the actual concept image through authorized site media operations
+   only if disclosure is acceptable. Media Library uploads may have public
+   URLs even when the page is private; never upload confidential previews to
+   production.
+4. Record prototype, critique and decide using actual connected-client output. Report whether review occurred in a separate context or the same conversation; never claim server-verified calls.
+5. After KEEP and owner choices, record handoff with editable content map and
+   native compiler IR (where supported). Missing components require reviewed
+   staging implementation; do not silently flatten or substitute the design.
+6. Build a draft using existing authorized Nexus operations. Capture and
+   compare. Record the actual draft page ID and separate screenshot in
+   build-review. Repeat fixes and capture if necessary.
+7. Record feedback and inspect normal editor, accessibility, functional and
+   publication gates. No Atelier action grants release permission.
+
+## Tests
+
+    node --test scripts/atelier/*.test.mjs
+
+Offline tests exercise image-only packet preparation, evidence hashes, no model API transport and overwrite refusal. Capture policy tests exercise URL and method filtering. They do not run Chromium or Docker. Run Studio PHP single/multisite,
+MCP, browser editor tests and PHPCS separately before release.
