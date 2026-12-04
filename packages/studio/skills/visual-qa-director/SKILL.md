@@ -35,6 +35,25 @@ For "ready to ship" require real observations and evidence for responsive, inter
 7. **Performance/content truth:** image size, LCP, layout shifts, alt text, verified contact/location/ratings, valid links, no false claims.
 8. **Gutenberg editability:** if target is WordPress, verify registered blocks, native editor fields, customer-role edit/save/reopen; don't treat source-only HTML as an editable production block.
 
+## Whole-site composition review
+
+For complete sites, inspect representative top, middle and final sections of
+every distinct route at desktop and mobile. Compare the intended frontend
+prototype to the actual implementation, not just its hero. Look for lost
+content insets, clipped text, controls touching edges, abrupt CTA/footer
+joins, unreadably wide text, inconsistent visual rhythm and repeated section
+structures across routes. Establish the project's own alignment references;
+do not impose a universal container width or suppress intentional full-bleed
+art direction. Keep strong typography if it works.
+
+When the connected client has the repository and a trusted browser runtime,
+use scripts/atelier/capture.mjs per route, worker.mjs for image review packets,
+and site-qa.mjs for measured composition signals across pages. These are
+advisory local tools; the WordPress server does not run Chromium. Record
+reviewed route/viewport coverage, evidence and intentional exceptions. If no
+runtime exists, mark NOT_RUN. Feed confirmed defects into repair-plan and
+review fresh same-draft captures before claiming a completed review.
+
 ## Evidence taxonomy
 - SOURCE_OBSERVED: exists in code and can be reasoned about statically; not proof of runtime behavior.
 - SCREENSHOT_OBSERVED: visible in a supplied screenshot; does not prove interactivity or viewport rules.
