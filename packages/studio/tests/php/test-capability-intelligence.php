@@ -34,6 +34,22 @@ if ( isset( $gap_ids['tfv.mil24.vehicle-picker.v1'] ) ) {
 }
 T::ok( ! in_array( 'tfv.mil24.vehicle-picker.v1', array_column( $gap['candidates']['elements'], 'id' ), true ), 'Source-only entries cannot appear as usable element candidates' );
 
+$patterns_result = Capability_Intelligence::discover( array( 'query' => 'hero cinematic', 'limit' => 12 ) );
+$pattern_ids = array_column( $patterns_result['candidates']['patterns'], null, 'id' );
+T::ok( isset( $pattern_ids['pattern:tfv/hero-cinematic'] ), 'Reusable TFV patterns outside FuresArt are discoverable' );
+if ( isset( $pattern_ids['pattern:tfv/hero-cinematic'] ) ) {
+	T::ok( in_array( 'tfv/hero', $pattern_ids['pattern:tfv/hero-cinematic']['blocks'], true ), 'Pattern declares actual parsed block dependencies' );
+	T::ok( empty( $pattern_ids['pattern:tfv/hero-cinematic']['missing_blocks'] ), 'Registered pattern dependencies are available' );
+	T::ok( ! isset( $pattern_ids['pattern:tfv/hero-cinematic']['content'] ), 'Discovery never returns raw pattern content' );
+}
+
+$gallery_result = Capability_Intelligence::discover( array( 'query' => 'gallery lightbox', 'limit' => 12 ) );
+T::ok( in_array( 'native:tfv/gallery', array_column( $gallery_result['candidates']['native'], 'id' ), true ), 'Actual native block registry participates in discovery' );
+if ( \TFV\Studio\Modules::active( 'atelier' ) ) {
+	$gallery_adapter = array_column( $gallery_result['candidates']['adapters'], null, 'id' );
+	T::ok( isset( $gallery_adapter['adapter:gallery.v1'] ), 'Reviewed available gallery adapter is discoverable' );
+}
+
 $bounded = Capability_Intelligence::discover( array( 'query' => 'story gallery photo', 'limit' => 1 ) );
 foreach ( $bounded['candidates'] as $group ) {
 	T::ok( count( $group ) <= 1, 'Result groups honor their requested limit' );
