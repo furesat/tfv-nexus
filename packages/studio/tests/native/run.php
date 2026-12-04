@@ -116,11 +116,37 @@ $unauth=$server->handle_message(array('jsonrpc'=>'2.0','id'=>2,'method'=>'tools/
 $slug='native-qa-'.strtolower(wp_generate_password(6,false));$created=calltool('tfv_network_create_site',array('site_id'=>1,'slug'=>$slug,'title'=>'Native isolation QA'));$data=payload($created);$sid=(int)($data['site_id']??0);ok($sid>1,'Real network site created through MCP',$created);
 if(!$sid){file_put_contents(getenv('TFV_NATIVE_REPORT')?:'/tmp/native-report.json',json_encode($checks));exit(1);}
 ok(Policy::site_allowed($sid),'New site automatically inherits owner policy');
+$diagnostics = array('performance_analyze_database','performance_analyze_plugins','performance_audit_cache','seo_audit_site');
+foreach ($diagnostics as $name) {
+    $tool=$reg->get_tool($name);
+    ok($tool && $tool->get_annotations()['readOnlyHint'] && $tool->get_required_capability()==='manage_options','Read-only diagnostic registered: '.$name);
+    ok(TFV_Native_MCP\OAuth\Scope_Map::scope_for_tool($name)==='mcp:settings:read','Diagnostic OAuth scope: '.$name);
+    $response=calltool($name,array('site_id'=>$sid));
+    $result=payload($response);
+    ok(($result['site_id']??0)===$sid&&!empty($result['scope']),'Diagnostic uses selected blog: '.$name,$response);
+    $denied=calltool($name,array('site_id'=>$sid),array('wp_list_pages'));
+    ok(isset($denied['error'])||!empty($denied['result']['isError']),'Diagnostic refuses unrelated token scope: '.$name);
+}
+$db=payload(calltool('performance_analyze_database',array('site_id'=>$sid)));
+ok(in_array('posts',array_column($db['tables']??array(),'table'),true)&&!in_array('users',array_column($db['tables']??array(),'table'),true)&&in_array(true,array_column($db['tables']??array(),'available'),true),'Database metadata includes site tables and excludes shared users',$db);
+$plugins=payload(calltool('performance_analyze_plugins',array('site_id'=>$sid)));
+ok(in_array('tfv-dynamic-studio/tfv-dynamic-studio.php',array_column($plugins['plugins']??array(),'plugin'),true),'Plugin inventory includes network-active Studio',$plugins);
+$cache=payload(calltool('performance_audit_cache',array('site_id'=>$sid)));
+ok(false===($cache['behavior_tested']??null)&&isset($cache['external_object_cache']),'Cache report distinguishes configuration from measurement',$cache);
+$badAudit=calltool('seo_audit_site',array('site_id'=>$sid,'limit'=>101));
+ok(isset($badAudit['error'])||!empty($badAudit['result']['isError']),'SEO audit rejects out-of-range limit',$badAudit);
 
 switch_to_blog($sid);
 update_option('WPLANG','de_DE');
 $standaloneFixture=wp_insert_post(array('post_type'=>'page','post_title'=>'Standalone audit fixture','post_status'=>'publish','post_content'=>'<!-- wp:paragraph --><p>Standalone page.</p><!-- /wp:paragraph -->'));
+$seoTitle='Duplicate SEO fixture '.wp_generate_password(8,false);
+$seoOne=wp_insert_post(array('post_type'=>'page','post_title'=>$seoTitle,'post_status'=>'publish','post_content'=>'Text'));
+$seoTwo=wp_insert_post(array('post_type'=>'page','post_title'=>$seoTitle,'post_status'=>'publish','post_content'=>''));
+$seoPrivate=wp_insert_post(array('post_type'=>'page','post_title'=>$seoTitle,'post_status'=>'private','post_content'=>''));
 restore_current_blog();
+$seo=payload(calltool('seo_audit_site',array('site_id'=>$sid,'limit'=>100)));
+$seoFindings=$seo['findings']??array();
+ok(in_array($seoTwo,array_column($seoFindings,'post_id'),true)&&in_array('duplicate_title_in_sample',array_column($seoFindings,'issue'),true)&&in_array('empty_stored_content',array_column($seoFindings,'issue'),true)&&!in_array($seoPrivate,array_column($seoFindings,'post_id'),true),'SEO detects duplicate titles and empty stored content without private page leakage',$seo);
 $publishedInventory=\TFV\Studio\Network\Section_Verification::published_page_inventory($sid,1);
 ok(is_array($publishedInventory)&&$publishedInventory['total']>=1&&$publishedInventory['page']===1&&!empty($publishedInventory['pages']),'Standalone network site has bounded published-page inventory',$publishedInventory);
 $siteContext=payload(calltool('wp_ability_tfv_studio_get_site_context',array('site_id'=>$sid)));

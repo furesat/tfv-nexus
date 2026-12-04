@@ -17,6 +17,10 @@ Bu yaşayan uygulama planıdır. Her adım küçük, incelenebilir bir değişik
 - İlk yapıştırılan görünüm 309 toplam araç gösteriyordu ancak 170 ad içeriyordu. İkinci görünüm TFV Lab'de 306 toplam gösteriyor, 202 ad içeriyor. Birlikte 298 farklı ad görülebiliyor; farklı ekran ve zamanlara ait oldukları için tek bir kesin envanter sayılamazlar. Kapalı gruplar açılarak veya kaynak ayarlardan salt okunur dışa aktarımla eksiksiz liste alınmalıdır.
 - Eşleşme ölçümleri ad bazındadır: bağlı Nexus bağlantısında Easy MCP bağlantısının o anda gösterdiği 133 aracın adı görünüyordu. Bu sayı bütün araçları, uygulama eşdeğerliğini, diğer bağlantı izinlerini veya tüm siteleri kanıtlamaz.
 
+### rc14 sonrası Batch 01
+
+Canlı rc14 ağ kurulumu doğrulandı; erişilebilir 19 sitenin araç politikası eşitlendi, 3 site erişim dışında ve 6 harici sağlayıcı bağlı değil. Yeni parti dört yerel araç ekler: veritabanı çekirdek tablo metaverisi, etkin eklenti envanteri (zamanlama ölçümü değil), önbellek yapılandırması (davranış testi değil) ve yayımlanmış sayfa SEO örneklemi (gerçek tarama değil). Hepsi settings/read kapsamında, ağ/site yetkileri korunarak çalışır; üçüncü taraf kodu, ücretli servis veya yeni eklenti yoktur. Bu parti CI tamamlanmadan canlı sayılmaz.
+
 ## 2. Ortak kurallar ve çalışma biçimi
 
 **Sahip kararı: yalnızca ücretsiz araçlar.** Zorunlu ücretli eklenti, Pro lisansı, abonelik, ücretli API veya ödeme duvarı olan işlevler kapsam dışıdır. Freemium projelerde sadece ücretsiz sürümde çalışan işlevler kabul edilir. Yerel açık kaynak uygulamalar tercih edilir; altyapı maliyeti ayrıca belirtilir. Ücretli özellikleri ücretsizmiş gibi gösterme; ücretsiz yol doğrulanamazsa adayı uygulama listesinden çıkar. Ücretsiz üçüncü taraf projeden kod aktarımı için GPL uyumu ayrıca şarttır.
@@ -90,7 +94,7 @@ Gerçek tarayıcı işlemleri bir izolasyon işçisinde çalışır. İzinli hed
 
 Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve dizin servisleri için kendi kimlik bilgileri ve kota/izinleri ayrıca gerekir. SEO sonuçları arama motoru sıralaması garantisi vermez.
 
-- [ ] `seo_audit_site` — kapsam, tarama sınırı, teknik ve içerik bulguları.
+- [~] `seo_audit_site` — kapsam, tarama sınırı, teknik ve içerik bulguları. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `seo_bulk_update` — alan bazlı önizleme, parça parça işlem, yetki ve geri alma.
 - [ ] `seo_manage_schema` — desteklenen şema türleri, doğrulama ve çıktı kontrolü.
 - [~] `seo_serp_preview` — başlık ve açıklama karakter sayıları için yazmasız ilk sürüm kodlandı; arama motorunun gerçek sunumu farklı olabilir.
@@ -111,17 +115,17 @@ Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve d
 
 - [ ] `performance_lighthouse` — gerçek Lighthouse çalıştırıcısı, cihaz ve ölçüm koşulları.
 - [ ] `performance_core_web_vitals` — alan verisi kaynağı ve yeterli veri yoksa açık durum.
-- [ ] `performance_analyze_database` — salt okunur, sınırlı ve gizli veri göstermeyen analiz.
+- [~] `performance_analyze_database` — salt okunur, sınırlı ve gizli veri göstermeyen analiz. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [~] `performance_analyze_autoload` — toplam adet/bayt kodlandı; MySQL, izin ve araç keşfi testleri tamamlanacak.
 - [ ] `performance_detect_slow_queries` — yalnızca güvenle etkinleştirilmiş ölçüm kaynağıyla; yoksa nedenini göster.
-- [ ] `performance_analyze_plugins` — ölçülebilen veriyi tahminden ayır.
+- [~] `performance_analyze_plugins` — ölçülebilen veriyi tahminden ayır. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `performance_optimize_images` — önizleme, kalite/orijinal koruması ve geri alma.
 - [ ] `performance_convert_webp` — sunucu desteği, kalite ve yedek doğrulaması.
 - [ ] `performance_convert_avif` — sunucu desteği, kalite ve yedek doğrulaması.
 - [ ] `performance_find_unused_media` — yalnızca kanıtlanabilir referanslar; silme önerisi için belirsizliği belirt.
 - [ ] `performance_find_duplicate_media` — hash ve boyutla adayları bul; otomatik silme yok.
 - [ ] `performance_critical_css` — gerçek tarayıcı doğrulaması, kapsam ve geri alma.
-- [ ] `performance_audit_cache` — algılanan katmanlar ve test edilen önbellek davranışı.
+- [~] `performance_audit_cache` — algılanan katmanlar ve test edilen önbellek davranışı. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `performance_cleanup_database` — kapsamlı önizleme, yedek, yetki, onay ve geri alma.
 
 ### 4.5 Security & Recovery Engine
@@ -234,7 +238,7 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 
 ### 03. SEO ve GEO
 
-- [ ] 031 · `seo_audit_site`
+- [~] 031 · `seo_audit_site`
 - [ ] 032 · `seo_bulk_update`
 - [ ] 033 · `seo_manage_schema`
 - [~] 034 · `seo_serp_preview`
@@ -253,17 +257,17 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 
 - [ ] 046 · `performance_lighthouse`
 - [ ] 047 · `performance_core_web_vitals`
-- [ ] 048 · `performance_analyze_database`
+- [~] 048 · `performance_analyze_database`
 - [~] 049 · `performance_analyze_autoload`
 - [ ] 050 · `performance_detect_slow_queries`
-- [ ] 051 · `performance_analyze_plugins`
+- [~] 051 · `performance_analyze_plugins`
 - [ ] 052 · `performance_optimize_images`
 - [ ] 053 · `performance_convert_webp`
 - [ ] 054 · `performance_convert_avif`
 - [ ] 055 · `performance_find_unused_media`
 - [ ] 056 · `performance_find_duplicate_media`
 - [ ] 057 · `performance_critical_css`
-- [ ] 058 · `performance_audit_cache`
+- [~] 058 · `performance_audit_cache`
 - [ ] 059 · `performance_cleanup_database`
 - [ ] 060 · `performance_analyze_javascript`
 
