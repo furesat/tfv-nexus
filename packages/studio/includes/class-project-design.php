@@ -26,11 +26,12 @@ final class Project_Design {
 	 */
 	public static function initial( $method, $priority = 'editability-first' ) {
 		return array(
-			'stage'            => 'PALETTES_REQUIRED',
-			'revision'         => 0,
-			'priority_method'  => $method,
-			'creative_freedom' => 'design-first' === $priority && Modules::active( 'atelier' ),
-			'instructions'     => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
+			'stage'                         => 'PALETTES_REQUIRED',
+			'revision'                      => 0,
+			'priority_method'               => $method,
+			'capability_discovery_required' => true,
+			'creative_freedom'              => 'design-first' === $priority && Modules::active( 'atelier' ),
+			'instructions'                  => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
 		);
 	}
 
@@ -211,6 +212,19 @@ final class Project_Design {
 		if ( ! isset( $input['revision'] ) || $state['revision'] !== $input['revision'] ) {
 			return self::error( 'Stale or missing revision. Read status first.' );
 		}
+		if ( 'discover-capabilities' === $action ) {
+			if ( 'DIRECTIONS_REQUIRED' !== $state['stage'] || ! is_array( $input['capability_queries'] ?? null ) ) {
+				return self::error( 'Select the palette first; provide project-specific capability queries before proposing directions.' );
+			}
+			$discovery = Capability_Choices::discover( $input['capability_queries'] );
+			if ( is_wp_error( $discovery ) ) {
+				return $discovery;
+			}
+			$state['capability_discovery'] = $discovery;
+			$state['instructions']         = 'Use the discovered capabilities as creative material. For each of four distinct directions record capability_decisions: action adopt, adapt, combine, create or decline; ids from this discovery and a concrete reason. Decline all if appropriate; do not force any component. Source-only gaps are not ready-to-use. Preserve the selected palette and owner approval.';
+			++$state['revision'];
+			return $state;
+		}
 		$propose = array(
 			'propose-palettes'   => array( 'PALETTES_REQUIRED', 'PALETTE_CHOICE_REQUIRED', 'palettes' ),
 			'propose-directions' => array( 'DIRECTIONS_REQUIRED', 'DIRECTION_CHOICE_REQUIRED', 'directions' ),
@@ -229,6 +243,9 @@ final class Project_Design {
 				return self::error( 'Provide four options, recommended number 1-4 and the recommendation reason.' );
 			}
 			if ( 'directions' === $key ) {
+				if ( ! empty( $state['capability_discovery_required'] ) && empty( $state['capability_discovery'] ) ) {
+					return self::error( 'Run discover-capabilities on this project before proposing directions. Discovery is required; using any component is optional.' );
+				}
 				foreach ( $input['options'] as $candidate ) {
 					if ( ! is_array( $candidate ) || ( $candidate['palette_number'] ?? null ) !== $state['selected_palette']['number'] ) {
 						return self::error( 'Every direction must use the owner-selected palette number and explain its application.' );
@@ -239,6 +256,16 @@ final class Project_Design {
 			if ( is_wp_error( $options ) ) {
 				return $options;
 			}
+			if ( 'directions' === $key && ! empty( $state['capability_discovery'] ) ) {
+				foreach ( $options as $i => $option ) {
+					$decisions = Capability_Choices::validate( $state['capability_discovery'], $option['capability_decisions'] ?? null );
+					if ( is_wp_error( $decisions ) ) {
+						return $decisions;
+					}
+					$options[ $i ]['capability_decisions'] = $decisions;
+				}
+			}
+
 			$state[ $key ]         = array(
 				'options'               => $options,
 				'recommended'           => $recommended,
@@ -261,7 +288,7 @@ final class Project_Design {
 				'option' => $state[ $key ]['options'][ $number - 1 ],
 			);
 			$state['stage']                   = $to;
-			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each researched direction must cite a different primary source and concrete application. In design-first Atelier mode a direction may instead declare intuition without a source; preserve real structural differences.';
+			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'For new runs call project-design-choice discover-capabilities with project-specific visitor tasks first. Then propose four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each researched direction must cite a different primary source and concrete application. In design-first Atelier mode a direction may instead declare intuition without a source; preserve real structural differences.';
 		} else {
 			return self::error( 'Unknown project design action.' );
 		}
