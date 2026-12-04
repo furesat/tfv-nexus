@@ -93,11 +93,30 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 	$bad = $proposal;
 	$bad['options'][1]['source_path'] = $bad['options'][0]['source_path'];
 	T::error( $call( 'propose-directions', $bad ), 'duplicate primary source rejected' );
+	$proposal['options'][3]['capability_decisions'] = array(
+		array( 'action' => 'create', 'ids' => array(), 'reason' => 'Explore an original spatial exhibit with an accessible image fallback.' ),
+		array( 'action' => 'decline', 'ids' => array(), 'reason' => 'No additional interactions are needed.' ),
+	);
+	$expansion = array( 'run_id' => $id, 'decision_index' => 0, 'contract' => \TFV\Studio\Design_Contract::example() );
+	T::error( Abilities::run( 'plan-capability-expansion', $expansion ), 'No expansion planning before actual direction choice' );
 	$offered = $call( 'propose-directions', $proposal );
 	T::same( 'DIRECTION_CHOICE_REQUIRED', $offered['project_design']['stage'], 'pause for numbered direction' );
 	$chosen = $call( 'choose-direction', array( 'revision' => 4, 'choice' => 4, 'confirmation' => 'CHOOSE DIRECTION 4' ) );
 	T::same( 4, $chosen['project_design']['selected_direction']['number'], 'owner choice beats agent recommendation' );
 	T::same( true, $chosen['design_ready'], 'planning choices complete' );
+	$planned = Abilities::run( 'plan-capability-expansion', $expansion );
+	T::ok( is_array( $planned ) && 'PLAN_ONLY' === $planned['status'], 'Selected CREATE decision yields a typed plan' );
+	if ( is_array( $planned ) ) {
+		T::same( 4, $planned['selected_direction'], 'Expansion tied to chosen direction' );
+		T::same( false, $planned['writes_performed'], 'No component code written by planning' );
+		T::same( 'NOT_GRANTED', $planned['publish_authority'], 'Plan does not grant publishing' );
+	}
+	$bad_expansion = $expansion;
+	$bad_expansion['decision_index'] = 1;
+	T::error( Abilities::run( 'plan-capability-expansion', $bad_expansion ), 'Declined capability cannot enter expansion planning' );
+	$bad_expansion = $expansion;
+	$bad_expansion['decision_index'] = 99;
+	T::error( Abilities::run( 'plan-capability-expansion', $bad_expansion ), 'Invented decision index refused' );
 	T::same( false, Skill_Runs::status( $id )['ready'], 'planning complete is not a verified site' );
 	T::error( $call( 'choose-direction', array( 'revision' => 5, 'choice' => 1, 'confirmation' => 'CHOOSE DIRECTION 1' ) ), 'selected direction cannot be silently replaced' );
 }
