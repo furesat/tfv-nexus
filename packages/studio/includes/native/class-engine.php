@@ -207,5 +207,14 @@ final class Engine {
 		foreach ( array( 'sites', 'create_site', 'status', 'tool_inventory', 'performance_analyze_autoload', 'security_audit_permissions', 'project_validate_manifest', 'seo_serp_preview' ) as $operation ) {
 			$registry->register( new Network_Tool( $operation ) );
 		}
+		foreach ( array_keys( Site_Diagnostic_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Site_Diagnostic_Tool( $operation ) );
+		}
+		foreach ( array_keys( Local_Analysis::catalogue() ) as $operation ) {
+			$registry->register( new Local_Analysis_Tool( $operation ) );
+		}
+		foreach ( array_keys( Clone_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Clone_Tool( $operation ) );
+		}
 	}
 }

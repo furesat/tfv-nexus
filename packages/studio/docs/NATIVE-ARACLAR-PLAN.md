@@ -17,6 +17,18 @@ Bu yaşayan uygulama planıdır. Her adım küçük, incelenebilir bir değişik
 - İlk yapıştırılan görünüm 309 toplam araç gösteriyordu ancak 170 ad içeriyordu. İkinci görünüm TFV Lab'de 306 toplam gösteriyor, 202 ad içeriyor. Birlikte 298 farklı ad görülebiliyor; farklı ekran ve zamanlara ait oldukları için tek bir kesin envanter sayılamazlar. Kapalı gruplar açılarak veya kaynak ayarlardan salt okunur dışa aktarımla eksiksiz liste alınmalıdır.
 - Eşleşme ölçümleri ad bazındadır: bağlı Nexus bağlantısında Easy MCP bağlantısının o anda gösterdiği 133 aracın adı görünüyordu. Bu sayı bütün araçları, uygulama eşdeğerliğini, diğer bağlantı izinlerini veya tüm siteleri kanıtlamaz.
 
+### rc14 sonrası Batch 01
+
+Canlı rc14 ağ kurulumu doğrulandı; erişilebilir 19 sitenin araç politikası eşitlendi, 3 site erişim dışında ve 6 harici sağlayıcı bağlı değil. Yeni parti dört yerel araç ekler: veritabanı çekirdek tablo metaverisi, etkin eklenti envanteri (zamanlama ölçümü değil), önbellek yapılandırması (davranış testi değil) ve yayımlanmış sayfa SEO örneklemi (gerçek tarama değil). Hepsi settings/read kapsamında, ağ/site yetkileri korunarak çalışır; üçüncü taraf kodu, ücretli servis veya yeni eklenti yoktur. Bu parti CI tamamlanmadan canlı sayılmaz.
+
+### Yerel 100 araçlık analiz paketi (doğrulama bekliyor)
+
+100 adayın sınırlı, bağımsız, salt okunur algoritmaları ve Native MCP adaptörü hazırlandı. Her işlev kendi girdi ve sonuç sözleşmesine sahiptir. Araçlar sadece çağrıda sağlanan veriler üzerinde çalışır; gerçek site taraması, tarayıcı çalıştırma, veri aktarımı/yazma veya dış servis iddiası yoktur. Tema/Schema.org kontrolleri sınırlı şekil kontrolüdür; gerçek uyumluluk denetimi değildir. Plan durumları [~] olarak işaretlendi, [x] değil. WordPress MySQL/PHP matris ve gerçek MCP yetki testleri geçmeden sürüm canlıya kurulamaz.
+
+### Clone Engine v0.1 (doğrulama bekliyor)
+
+Beş ek Native MCP araç sözleşmesi: `clone_capture_site`, `clone_get_report`, `clone_inspect_page`, `clone_verify_archive`, `clone_preview_gutenberg`. Ayrı özel worker, yalnızca açıkça izinli HTTP(S) kaynakları sabitlenmiş genel IP üzerinden, süre/istek/boyut sınırlarıyla yakalar; HTML/CSS/medya yerel bağlantılara dönüştürülür. Aktif betik, iframe, SVG, form gönderimi ve sunucu kodu aktarılmaz. Gutenberg önizlemesi sınırlı semantik bloklar üretir; görsel bire bir dönüşüm veya otomatik WordPress dağıtımı değildir. Worker kurulumu, gerçek canlı kaynak testi, tarayıcı karşılaştırması, medya içe aktarımı ve yedekli dağıtım ayrı kabul kapılarıdır.
+
 ## 2. Ortak kurallar ve çalışma biçimi
 
 **Sahip kararı: yalnızca ücretsiz araçlar.** Zorunlu ücretli eklenti, Pro lisansı, abonelik, ücretli API veya ödeme duvarı olan işlevler kapsam dışıdır. Freemium projelerde sadece ücretsiz sürümde çalışan işlevler kabul edilir. Yerel açık kaynak uygulamalar tercih edilir; altyapı maliyeti ayrıca belirtilir. Ücretli özellikleri ücretsizmiş gibi gösterme; ücretsiz yol doğrulanamazsa adayı uygulama listesinden çıkar. Ücretsiz üçüncü taraf projeden kod aktarımı için GPL uyumu ayrıca şarttır.
@@ -90,7 +102,7 @@ Gerçek tarayıcı işlemleri bir izolasyon işçisinde çalışır. İzinli hed
 
 Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve dizin servisleri için kendi kimlik bilgileri ve kota/izinleri ayrıca gerekir. SEO sonuçları arama motoru sıralaması garantisi vermez.
 
-- [ ] `seo_audit_site` — kapsam, tarama sınırı, teknik ve içerik bulguları.
+- [~] `seo_audit_site` — kapsam, tarama sınırı, teknik ve içerik bulguları. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `seo_bulk_update` — alan bazlı önizleme, parça parça işlem, yetki ve geri alma.
 - [ ] `seo_manage_schema` — desteklenen şema türleri, doğrulama ve çıktı kontrolü.
 - [~] `seo_serp_preview` — başlık ve açıklama karakter sayıları için yazmasız ilk sürüm kodlandı; arama motorunun gerçek sunumu farklı olabilir.
@@ -111,17 +123,17 @@ Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve d
 
 - [ ] `performance_lighthouse` — gerçek Lighthouse çalıştırıcısı, cihaz ve ölçüm koşulları.
 - [ ] `performance_core_web_vitals` — alan verisi kaynağı ve yeterli veri yoksa açık durum.
-- [ ] `performance_analyze_database` — salt okunur, sınırlı ve gizli veri göstermeyen analiz.
+- [~] `performance_analyze_database` — salt okunur, sınırlı ve gizli veri göstermeyen analiz. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [~] `performance_analyze_autoload` — toplam adet/bayt kodlandı; MySQL, izin ve araç keşfi testleri tamamlanacak.
 - [ ] `performance_detect_slow_queries` — yalnızca güvenle etkinleştirilmiş ölçüm kaynağıyla; yoksa nedenini göster.
-- [ ] `performance_analyze_plugins` — ölçülebilen veriyi tahminden ayır.
+- [~] `performance_analyze_plugins` — ölçülebilen veriyi tahminden ayır. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `performance_optimize_images` — önizleme, kalite/orijinal koruması ve geri alma.
 - [ ] `performance_convert_webp` — sunucu desteği, kalite ve yedek doğrulaması.
 - [ ] `performance_convert_avif` — sunucu desteği, kalite ve yedek doğrulaması.
 - [ ] `performance_find_unused_media` — yalnızca kanıtlanabilir referanslar; silme önerisi için belirsizliği belirt.
 - [ ] `performance_find_duplicate_media` — hash ve boyutla adayları bul; otomatik silme yok.
 - [ ] `performance_critical_css` — gerçek tarayıcı doğrulaması, kapsam ve geri alma.
-- [ ] `performance_audit_cache` — algılanan katmanlar ve test edilen önbellek davranışı.
+- [~] `performance_audit_cache` — algılanan katmanlar ve test edilen önbellek davranışı. (Batch 01: yerel, sınırlı salt okunur kod ve test eklendi; CI bekleniyor.)
 - [ ] `performance_cleanup_database` — kapsamlı önizleme, yedek, yetki, onay ve geri alma.
 
 ### 4.5 Security & Recovery Engine
@@ -234,7 +246,7 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 
 ### 03. SEO ve GEO
 
-- [ ] 031 · `seo_audit_site`
+- [~] 031 · `seo_audit_site`
 - [ ] 032 · `seo_bulk_update`
 - [ ] 033 · `seo_manage_schema`
 - [~] 034 · `seo_serp_preview`
@@ -253,17 +265,17 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 
 - [ ] 046 · `performance_lighthouse`
 - [ ] 047 · `performance_core_web_vitals`
-- [ ] 048 · `performance_analyze_database`
+- [~] 048 · `performance_analyze_database`
 - [~] 049 · `performance_analyze_autoload`
 - [ ] 050 · `performance_detect_slow_queries`
-- [ ] 051 · `performance_analyze_plugins`
+- [~] 051 · `performance_analyze_plugins`
 - [ ] 052 · `performance_optimize_images`
 - [ ] 053 · `performance_convert_webp`
 - [ ] 054 · `performance_convert_avif`
 - [ ] 055 · `performance_find_unused_media`
 - [ ] 056 · `performance_find_duplicate_media`
 - [ ] 057 · `performance_critical_css`
-- [ ] 058 · `performance_audit_cache`
+- [~] 058 · `performance_audit_cache`
 - [ ] 059 · `performance_cleanup_database`
 - [ ] 060 · `performance_analyze_javascript`
 
@@ -497,8 +509,8 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 273 · `design_generate_component_from_reference`
 - [ ] 274 · `design_extract_tokens_from_website`
 - [ ] 275 · `design_extract_layout_from_screenshot`
-- [ ] 276 · `design_generate_fluid_typography`
-- [ ] 277 · `design_create_css_grid_system`
+- [~] 276 · `design_generate_fluid_typography`
+- [~] 277 · `design_create_css_grid_system`
 - [ ] 278 · `design_create_scroll_animation`
 - [ ] 279 · `design_create_parallax_scene`
 - [ ] 280 · `design_create_svg_animation`
@@ -574,20 +586,20 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
 
-- [ ] 331 · `themejson_validate_schema`
-- [ ] 332 · `themejson_diff_theme_layers`
+- [~] 331 · `themejson_validate_schema`
+- [~] 332 · `themejson_diff_theme_layers`
 - [ ] 333 · `themejson_inspect_origin_precedence`
-- [ ] 334 · `themejson_inspect_spacing_scale`
-- [ ] 335 · `themejson_inspect_typography_scale`
-- [ ] 336 · `themejson_inspect_palette_collisions`
-- [ ] 337 · `themejson_audit_unused_presets`
-- [ ] 338 · `themejson_audit_font_fallbacks`
+- [~] 334 · `themejson_inspect_spacing_scale`
+- [~] 335 · `themejson_inspect_typography_scale`
+- [~] 336 · `themejson_inspect_palette_collisions`
+- [~] 337 · `themejson_audit_unused_presets`
+- [~] 338 · `themejson_audit_font_fallbacks`
 - [ ] 339 · `themejson_audit_local_font_licenses`
 - [ ] 340 · `themejson_inspect_template_hierarchy`
 - [ ] 341 · `themejson_resolve_template_for_url`
 - [ ] 342 · `themejson_audit_block_style_inheritance`
 - [ ] 343 · `themejson_preview_style_variation`
-- [ ] 344 · `themejson_export_style_token_map`
+- [~] 344 · `themejson_export_style_token_map`
 - [ ] 345 · `themejson_audit_editor_frontend_parity`
 
 ### 24. İçerik kalitesi ve yayın akışı
@@ -894,20 +906,20 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/WordPress/plugin-check-action
 
-- [ ] 571 · `releaseqa_inspect_package_manifest`
-- [ ] 572 · `releaseqa_audit_archive_paths`
-- [ ] 573 · `releaseqa_audit_archive_duplicate_files`
-- [ ] 574 · `releaseqa_audit_build_artifact_hashes`
-- [ ] 575 · `releaseqa_audit_version_consistency`
+- [~] 571 · `releaseqa_inspect_package_manifest`
+- [~] 572 · `releaseqa_audit_archive_paths`
+- [~] 573 · `releaseqa_audit_archive_duplicate_files`
+- [~] 574 · `releaseqa_audit_build_artifact_hashes`
+- [~] 575 · `releaseqa_audit_version_consistency`
 - [ ] 576 · `releaseqa_audit_changelog_consistency`
-- [ ] 577 · `releaseqa_audit_asset_manifest`
+- [~] 577 · `releaseqa_audit_asset_manifest`
 - [ ] 578 · `releaseqa_audit_dependency_lockfiles`
 - [ ] 579 · `releaseqa_audit_bundled_license_inventory`
-- [ ] 580 · `releaseqa_audit_build_reproducibility`
-- [ ] 581 · `releaseqa_audit_source_map_exposure`
-- [ ] 582 · `releaseqa_audit_debug_artifacts`
+- [~] 580 · `releaseqa_audit_build_reproducibility`
+- [~] 581 · `releaseqa_audit_source_map_exposure`
+- [~] 582 · `releaseqa_audit_debug_artifacts`
 - [ ] 583 · `releaseqa_audit_release_upgrade_path`
-- [ ] 584 · `releaseqa_preview_release_diff`
+- [~] 584 · `releaseqa_preview_release_diff`
 - [ ] 585 · `releaseqa_export_release_evidence`
 
 ### 40. İşlem güvenliği ve MCP yönetimi
@@ -998,21 +1010,21 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/mholt/PapaParse
 
-- [ ] 646 · `csvdata_inspect_delimiter`
-- [ ] 647 · `csvdata_inspect_encoding`
-- [ ] 648 · `csvdata_profile_columns`
-- [ ] 649 · `csvdata_infer_column_types`
-- [ ] 650 · `csvdata_detect_duplicate_keys`
-- [ ] 651 · `csvdata_detect_missing_required_columns`
-- [ ] 652 · `csvdata_validate_column_mapping`
-- [ ] 653 · `csvdata_preview_row_transform`
+- [~] 646 · `csvdata_inspect_delimiter`
+- [~] 647 · `csvdata_inspect_encoding`
+- [~] 648 · `csvdata_profile_columns`
+- [~] 649 · `csvdata_infer_column_types`
+- [~] 650 · `csvdata_detect_duplicate_keys`
+- [~] 651 · `csvdata_detect_missing_required_columns`
+- [~] 652 · `csvdata_validate_column_mapping`
+- [~] 653 · `csvdata_preview_row_transform`
 - [ ] 654 · `csvdata_preview_upsert_conflicts`
 - [ ] 655 · `csvdata_preview_taxonomy_mapping`
 - [ ] 656 · `csvdata_preview_relationship_mapping`
 - [ ] 657 · `csvdata_preview_attachment_mapping`
-- [ ] 658 · `csvdata_quarantine_invalid_rows`
-- [ ] 659 · `csvdata_export_rejected_rows`
-- [ ] 660 · `csvdata_generate_import_checkpoint`
+- [~] 658 · `csvdata_quarantine_invalid_rows`
+- [~] 659 · `csvdata_export_rejected_rows`
+- [~] 660 · `csvdata_generate_import_checkpoint`
 
 ### 45. İçerik dışa aktarımı ve taşınabilirlik
 
@@ -1100,14 +1112,14 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 - [ ] 721 · `staticweb_plan_static_crawl`
 - [ ] 722 · `staticweb_inspect_static_eligible_routes`
-- [ ] 723 · `staticweb_preview_static_url_rewrite`
+- [~] 723 · `staticweb_preview_static_url_rewrite`
 - [ ] 724 · `staticweb_detect_dynamic_route_dependencies`
 - [ ] 725 · `staticweb_detect_server_form_dependencies`
 - [ ] 726 · `staticweb_detect_authenticated_route_dependencies`
 - [ ] 727 · `staticweb_preview_static_asset_collection`
-- [ ] 728 · `staticweb_validate_static_relative_links`
-- [ ] 729 · `staticweb_validate_static_external_links`
-- [ ] 730 · `staticweb_validate_static_canonical_urls`
+- [~] 728 · `staticweb_validate_static_relative_links`
+- [~] 729 · `staticweb_validate_static_external_links`
+- [~] 730 · `staticweb_validate_static_canonical_urls`
 - [ ] 731 · `staticweb_preview_static_404_page`
 - [ ] 732 · `staticweb_generate_static_snapshot_archive`
 - [ ] 733 · `staticweb_compare_static_snapshot_manifests`
@@ -1178,40 +1190,40 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/Leaflet/Leaflet
 
-- [ ] 781 · `geodata_validate_geojson_geometry`
-- [ ] 782 · `geodata_inspect_geojson_properties`
-- [ ] 783 · `geodata_preview_marker_dataset`
+- [~] 781 · `geodata_validate_geojson_geometry`
+- [~] 782 · `geodata_inspect_geojson_properties`
+- [~] 783 · `geodata_preview_marker_dataset`
 - [ ] 784 · `geodata_preview_marker_clustering`
-- [ ] 785 · `geodata_preview_polyline_dataset`
-- [ ] 786 · `geodata_preview_polygon_dataset`
-- [ ] 787 · `geodata_calculate_dataset_bounds`
-- [ ] 788 · `geodata_validate_coordinate_ranges`
-- [ ] 789 · `geodata_detect_duplicate_locations`
-- [ ] 790 · `geodata_preview_map_accessible_list`
+- [~] 785 · `geodata_preview_polyline_dataset`
+- [~] 786 · `geodata_preview_polygon_dataset`
+- [~] 787 · `geodata_calculate_dataset_bounds`
+- [~] 788 · `geodata_validate_coordinate_ranges`
+- [~] 789 · `geodata_detect_duplicate_locations`
+- [~] 790 · `geodata_preview_map_accessible_list`
 - [ ] 791 · `geodata_preview_map_keyboard_controls`
 - [ ] 792 · `geodata_preview_geojson_simplification`
 - [ ] 793 · `geodata_inspect_tile_attribution`
 - [ ] 794 · `geodata_preview_local_map_assets`
-- [ ] 795 · `geodata_export_geojson_collection`
+- [~] 795 · `geodata_export_geojson_collection`
 
 ### 54. Veri tabloları ve grafikler
 
 Ücretsiz araştırma referansı: https://github.com/chartjs/Chart.js
 
-- [ ] 796 · `dataviz_infer_numeric_series`
-- [ ] 797 · `dataviz_validate_chart_data`
-- [ ] 798 · `dataviz_preview_line_chart`
-- [ ] 799 · `dataviz_preview_bar_chart`
-- [ ] 800 · `dataviz_preview_scatter_chart`
-- [ ] 801 · `dataviz_preview_stacked_chart`
-- [ ] 802 · `dataviz_preview_doughnut_chart`
-- [ ] 803 · `dataviz_preview_data_table`
+- [~] 796 · `dataviz_infer_numeric_series`
+- [~] 797 · `dataviz_validate_chart_data`
+- [~] 798 · `dataviz_preview_line_chart`
+- [~] 799 · `dataviz_preview_bar_chart`
+- [~] 800 · `dataviz_preview_scatter_chart`
+- [~] 801 · `dataviz_preview_stacked_chart`
+- [~] 802 · `dataviz_preview_doughnut_chart`
+- [~] 803 · `dataviz_preview_data_table`
 - [ ] 804 · `dataviz_preview_sortable_table`
 - [ ] 805 · `dataviz_preview_filterable_table`
 - [ ] 806 · `dataviz_preview_responsive_table`
-- [ ] 807 · `dataviz_preview_accessible_chart_summary`
+- [~] 807 · `dataviz_preview_accessible_chart_summary`
 - [ ] 808 · `dataviz_preview_chart_print_layout`
-- [ ] 809 · `dataviz_validate_chart_label_units`
+- [~] 809 · `dataviz_validate_chart_label_units`
 - [ ] 810 · `dataviz_export_chart_data_contract`
 
 ### 55. Ücretsiz form giriş kutusu
@@ -1422,20 +1434,20 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/SubtitleEdit/subtitleedit
 
-- [ ] 961 · `captionqa_parse_srt_cues`
-- [ ] 962 · `captionqa_parse_vtt_cues`
-- [ ] 963 · `captionqa_validate_cue_sequence`
-- [ ] 964 · `captionqa_detect_overlapping_cues`
-- [ ] 965 · `captionqa_detect_caption_reading_speed`
-- [ ] 966 · `captionqa_detect_caption_line_length`
-- [ ] 967 · `captionqa_detect_missing_speaker_labels`
+- [~] 961 · `captionqa_parse_srt_cues`
+- [~] 962 · `captionqa_parse_vtt_cues`
+- [~] 963 · `captionqa_validate_cue_sequence`
+- [~] 964 · `captionqa_detect_overlapping_cues`
+- [~] 965 · `captionqa_detect_caption_reading_speed`
+- [~] 966 · `captionqa_detect_caption_line_length`
+- [~] 967 · `captionqa_detect_missing_speaker_labels`
 - [ ] 968 · `captionqa_inspect_caption_language`
-- [ ] 969 · `captionqa_preview_caption_time_shift`
+- [~] 969 · `captionqa_preview_caption_time_shift`
 - [ ] 970 · `captionqa_preview_caption_split`
 - [ ] 971 · `captionqa_preview_caption_merge`
-- [ ] 972 · `captionqa_preview_srt_to_vtt`
-- [ ] 973 · `captionqa_preview_vtt_to_srt`
-- [ ] 974 · `captionqa_preview_transcript_html`
+- [~] 972 · `captionqa_preview_srt_to_vtt`
+- [~] 973 · `captionqa_preview_vtt_to_srt`
+- [~] 974 · `captionqa_preview_transcript_html`
 - [ ] 975 · `captionqa_export_caption_quality_report`
 
 ### 66. WordPress medya oynatıcıları
@@ -1482,21 +1494,21 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/schemaorg/schemaorg
 
-- [ ] 1006 · `structured_inspect_jsonld_nodes`
-- [ ] 1007 · `structured_validate_jsonld_context`
-- [ ] 1008 · `structured_validate_jsonld_type_names`
-- [ ] 1009 · `structured_detect_duplicate_entity_ids`
-- [ ] 1010 · `structured_validate_breadcrumb_schema`
-- [ ] 1011 · `structured_validate_organization_schema`
-- [ ] 1012 · `structured_validate_local_business_schema`
-- [ ] 1013 · `structured_validate_article_schema`
-- [ ] 1014 · `structured_validate_product_schema`
-- [ ] 1015 · `structured_validate_offer_schema`
-- [ ] 1016 · `structured_validate_event_schema`
-- [ ] 1017 · `structured_validate_faq_schema`
-- [ ] 1018 · `structured_validate_recipe_schema`
-- [ ] 1019 · `structured_preview_schema_graph_merge`
-- [ ] 1020 · `structured_export_structured_data_findings`
+- [~] 1006 · `structured_inspect_jsonld_nodes`
+- [~] 1007 · `structured_validate_jsonld_context`
+- [~] 1008 · `structured_validate_jsonld_type_names`
+- [~] 1009 · `structured_detect_duplicate_entity_ids`
+- [~] 1010 · `structured_validate_breadcrumb_schema`
+- [~] 1011 · `structured_validate_organization_schema`
+- [~] 1012 · `structured_validate_local_business_schema`
+- [~] 1013 · `structured_validate_article_schema`
+- [~] 1014 · `structured_validate_product_schema`
+- [~] 1015 · `structured_validate_offer_schema`
+- [~] 1016 · `structured_validate_event_schema`
+- [~] 1017 · `structured_validate_faq_schema`
+- [~] 1018 · `structured_validate_recipe_schema`
+- [~] 1019 · `structured_preview_schema_graph_merge`
+- [~] 1020 · `structured_export_structured_data_findings`
 
 ### 69. Ücretsiz etkinlik takvimi ve iCalendar
 
@@ -1605,18 +1617,18 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 - [ ] 1096 · `assetbuild_inspect_module_entrypoints`
 - [ ] 1097 · `assetbuild_map_javascript_import_graph`
 - [ ] 1098 · `assetbuild_map_css_import_graph`
-- [ ] 1099 · `assetbuild_detect_circular_module_imports`
-- [ ] 1100 · `assetbuild_detect_unresolved_imports`
+- [~] 1099 · `assetbuild_detect_circular_module_imports`
+- [~] 1100 · `assetbuild_detect_unresolved_imports`
 - [ ] 1101 · `assetbuild_inspect_bundle_dependency_sizes`
 - [ ] 1102 · `assetbuild_preview_js_minification`
 - [ ] 1103 · `assetbuild_preview_css_minification`
 - [ ] 1104 · `assetbuild_preview_tree_shaking`
 - [ ] 1105 · `assetbuild_preview_code_splitting`
-- [ ] 1106 · `assetbuild_preview_content_hash_filenames`
-- [ ] 1107 · `assetbuild_preview_asset_dependency_manifest`
-- [ ] 1108 · `assetbuild_validate_asset_public_paths`
+- [~] 1106 · `assetbuild_preview_content_hash_filenames`
+- [~] 1107 · `assetbuild_preview_asset_dependency_manifest`
+- [~] 1108 · `assetbuild_validate_asset_public_paths`
 - [ ] 1109 · `assetbuild_validate_browser_target_compatibility`
-- [ ] 1110 · `assetbuild_export_bundle_analysis`
+- [~] 1110 · `assetbuild_export_bundle_analysis`
 
 ### 75. Ücretsiz eklenti bağımlılık ve güncelleme planı
 
@@ -1682,19 +1694,19 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 
 Ücretsiz araştırma referansı: https://github.com/culori/culori
 
-- [ ] 1156 · `colorqa_convert_color_spaces`
-- [ ] 1157 · `colorqa_calculate_relative_luminance`
-- [ ] 1158 · `colorqa_calculate_palette_contrast_matrix`
-- [ ] 1159 · `colorqa_detect_out_of_gamut_colors`
-- [ ] 1160 · `colorqa_preview_oklch_palette_steps`
+- [~] 1156 · `colorqa_convert_color_spaces`
+- [~] 1157 · `colorqa_calculate_relative_luminance`
+- [~] 1158 · `colorqa_calculate_palette_contrast_matrix`
+- [~] 1159 · `colorqa_detect_out_of_gamut_colors`
+- [~] 1160 · `colorqa_preview_oklch_palette_steps`
 - [ ] 1161 · `colorqa_preview_color_temperature_variants`
 - [ ] 1162 · `colorqa_preview_semantic_color_roles`
 - [ ] 1163 · `colorqa_preview_dark_theme_palette`
 - [ ] 1164 · `colorqa_preview_color_vision_simulation`
-- [ ] 1165 · `colorqa_inspect_gradient_stop_contrast`
-- [ ] 1166 · `colorqa_preview_color_token_aliases`
-- [ ] 1167 · `colorqa_validate_color_token_references`
-- [ ] 1168 · `colorqa_compare_palette_perceptual_distance`
+- [~] 1165 · `colorqa_inspect_gradient_stop_contrast`
+- [~] 1166 · `colorqa_preview_color_token_aliases`
+- [~] 1167 · `colorqa_validate_color_token_references`
+- [~] 1168 · `colorqa_compare_palette_perceptual_distance`
 - [ ] 1169 · `colorqa_preview_contrast_preserving_color_adjustments`
 - [ ] 1170 · `colorqa_export_color_accessibility_manifest`
 
@@ -1725,13 +1737,13 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 - [ ] 1186 · `semanticlocal_inspect_local_model_availability`
 - [ ] 1187 · `semanticlocal_inspect_local_model_license_metadata`
 - [ ] 1188 · `semanticlocal_inspect_embedding_dimension`
-- [ ] 1189 · `semanticlocal_validate_embedding_input_limits`
-- [ ] 1190 · `semanticlocal_preview_content_chunking`
-- [ ] 1191 · `semanticlocal_preview_heading_aware_chunking`
+- [~] 1189 · `semanticlocal_validate_embedding_input_limits`
+- [~] 1190 · `semanticlocal_preview_content_chunking`
+- [~] 1191 · `semanticlocal_preview_heading_aware_chunking`
 - [ ] 1192 · `semanticlocal_preview_metadata_filter_mapping`
 - [ ] 1193 · `semanticlocal_inspect_local_index_storage`
 - [ ] 1194 · `semanticlocal_estimate_local_embedding_resource_usage`
-- [ ] 1195 · `semanticlocal_compare_chunk_overlap_settings`
+- [~] 1195 · `semanticlocal_compare_chunk_overlap_settings`
 - [ ] 1196 · `semanticlocal_test_semantic_query_fixture`
 - [ ] 1197 · `semanticlocal_inspect_embedding_version_drift`
 - [ ] 1198 · `semanticlocal_preview_incremental_reindex_plan`
