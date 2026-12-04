@@ -2,6 +2,9 @@ name: Native MCP release validation
 on:
   workflow_dispatch:
   workflow_call:
+  push:
+    branches:
+      - feature/nexus-atelier-foundation
   pull_request:
     paths:
       - 'packages/studio/includes/native/**'
