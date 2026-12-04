@@ -87,10 +87,10 @@ final class Expansion_Components {
 	public static function discover() {
 		$out = array();
 		foreach ( self::catalog() as $id => $entry ) {
-			$type                       = self::runtime( $entry );
-			$entry['id']                = $id;
-			$entry['status']            = $type ? 'RUNTIME_REGISTERED_UNVERIFIED' : 'MISSING_OR_SCHEMA_DRIFT';
-			$entry['attributes']        = $type ? array_intersect_key( $type->attributes, array_flip( array_merge( $entry['content'], $entry['presentation'] ) ) ) : array();
+			$type                = self::runtime( $entry );
+			$entry['id']         = $id;
+			$entry['status']     = $type ? 'RUNTIME_REGISTERED_UNVERIFIED' : 'MISSING_OR_SCHEMA_DRIFT';
+			$entry['attributes'] = $type ? array_intersect_key( $type->attributes, array_flip( array_merge( $entry['content'], $entry['presentation'] ) ) ) : array();
 			// Do not return demo defaults as proposed project content.
 			foreach ( $entry['attributes'] as &$schema ) {
 				unset( $schema['default'] );
