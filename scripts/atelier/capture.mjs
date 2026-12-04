@@ -81,11 +81,12 @@ export async function capture({url, out, storageState, chromium}) {
 				const maxY=Math.max(0,measurement.documentHeight-viewport.height);
 				const offsets=[...new Set([Math.round(maxY/3),Math.round(maxY*2/3),maxY])].filter(y=>y>0);
 				const samples=[];
-				for(const [i,y] of offsets.entries()){
+				for(const y of offsets){
 					await page.evaluate(value=>window.scrollTo({top:value,behavior:'instant'}),y);
 					const actualY=await page.evaluate(()=>Math.round(scrollY));
+					if(actualY<=0||samples.some(s=>s.scrollY===actualY))continue;
 					const sample=await page.screenshot({fullPage:false,animations:'disabled',timeout:30000});
-					const name=viewport.name+'-section-'+(i+1)+'.png';
+					const name=viewport.name+'-section-'+(samples.length+1)+'.png';
 					await writeFile(join(out,name),sample,{mode:0o600,flag:'wx'});
 					samples.push({file:name,sha256:createHash('sha256').update(sample).digest('hex'),scrollY:actualY});
 				}
