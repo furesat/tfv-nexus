@@ -9,7 +9,7 @@ export function collectComposition(){
 	const h=document.documentElement.scrollHeight;
 	const visible=el=>{
 		const r=el.getBoundingClientRect(),s=getComputedStyle(el);
-		return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0'&&!el.closest('[hidden],[aria-hidden="true"]');
+		return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0'&&!el.closest('[hidden]');
 	};
 	const rect=r=>({x:Math.round(r.left),right:Math.round(r.right),y:Math.round(r.top+scrollY),bottom:Math.round(r.bottom+scrollY),width:Math.round(r.width),height:Math.round(r.height)});
 	const identify=(el,i)=>({index:i,tag:el.tagName.toLowerCase(),label:(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,100)});
@@ -26,7 +26,7 @@ export function collectComposition(){
 	});
 	const shell=[...document.querySelectorAll('header,footer,[role="banner"],[role="contentinfo"]')].filter(visible).filter(el=>!root.contains(el)||el===root).slice(0,12).map(el=>{
 		const r=el.getBoundingClientRect();
-		const content=[...el.querySelectorAll('h1,h2,h3,p,a,button')].filter(visible).map(x=>textBounds(x)).filter(x=>x.width>0);
+		const content=[...el.querySelectorAll('h1,h2,h3,p,a,button')].filter(visible).slice(0,200).map(x=>textBounds(x)).filter(x=>x.width>0);
 		return {tag:el.tagName.toLowerCase(),...rect(r),contentLeft:content.length?Math.round(Math.min(...content.map(x=>x.left))):null};
 	});
 	// Inspect actual first-level semantic sections, not arbitrary nested wrappers.
