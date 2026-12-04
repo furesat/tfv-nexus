@@ -59,6 +59,30 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 		$dirs[] = array( 'number' => $i + 1, 'name' => 'Direction ' . ( $i + 1 ), 'rationale' => 'A distinct route for the same audience.', 'source_path' => $refs[$i], 'source_application' => 'Apply the source to the composition.', 'palette_number' => 2, 'palette_application' => 'Use the selected palette as the foundation.', 'composition' => 'Distinct composition.', 'typography' => 'Distinct type voice.', 'imagery' => 'Distinct visual narrative.', 'interaction' => 'Distinct interaction.', 'tradeoff' => 'Explain design tradeoffs.', 'wireframe' => 'Conceptual layout zones.', 'signature' => $signature, 'visual_dna' => $dna );
 	}
 	$proposal = array( 'revision' => 2, 'recommended' => 1, 'recommendation_reason' => 'Strong information hierarchy.', 'options' => $dirs );
+	T::error( $call( 'propose-directions', $proposal ), 'Discovery is required before design directions' );
+	T::error( $call( 'discover-capabilities', array( 'revision' => 2, 'capability_queries' => array() ) ), 'Empty discovery refused' );
+	$discovered = $call( 'discover-capabilities', array( 'revision' => 2, 'capability_queries' => array( 'Feeling Explorer cinematic storytelling', 'mil24 vehicle picker' ) ) );
+	T::same( 3, $discovered['project_design']['revision'], 'Discovery advances the project revision' );
+	T::same( 'DIRECTIONS_REQUIRED', $discovered['project_design']['stage'], 'Discovery preserves palette and owner direction gates' );
+	$known = array_column( $discovered['project_design']['capability_discovery']['candidates'], null, 'id' );
+	T::ok( isset( $known['tfv.feeling-explorer.v1'] ), 'Discovery contains real CCT element' );
+	T::ok( isset( $known['tfv.mil24.vehicle-picker.v1'] ), 'Discovery contains source-only gap' );
+	foreach ( $dirs as &$dir ) {
+		$dir['capability_decisions'] = array( array( 'action' => 'decline', 'ids' => array(), 'reason' => 'This route intentionally uses a quiet editorial composition without additional interactions.' ) );
+	}
+	unset( $dir );
+	$proposal['revision'] = 3;
+	$proposal['options'] = $dirs;
+	$bad = $proposal;
+	unset( $bad['options'][0]['capability_decisions'] );
+	T::error( $call( 'propose-directions', $bad ), 'Every direction must record a capability decision' );
+	$bad = $proposal;
+	$bad['options'][0]['capability_decisions'] = array( array( 'action' => 'adopt', 'ids' => array( 'invented-component' ), 'reason' => 'Invalid ID.' ) );
+	T::error( $call( 'propose-directions', $bad ), 'Invented discovery ID rejected' );
+	$bad['options'][0]['capability_decisions'][0]['ids'] = array( 'tfv.mil24.vehicle-picker.v1' );
+	T::error( $call( 'propose-directions', $bad ), 'Source-only gap cannot be adopted' );
+	$proposal['options'][0]['capability_decisions'] = array( array( 'action' => 'adapt', 'ids' => array( 'tfv.feeling-explorer.v1' ), 'reason' => 'Adapt the choice and photo story to hotel experiences.' ) );
+
 	$bad = $proposal;
 	$bad['options'][0]['palette_number'] = 1;
 	T::error( $call( 'propose-directions', $bad ), 'chosen palette cannot be replaced' );
@@ -71,11 +95,11 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 	T::error( $call( 'propose-directions', $bad ), 'duplicate primary source rejected' );
 	$offered = $call( 'propose-directions', $proposal );
 	T::same( 'DIRECTION_CHOICE_REQUIRED', $offered['project_design']['stage'], 'pause for numbered direction' );
-	$chosen = $call( 'choose-direction', array( 'revision' => 3, 'choice' => 4, 'confirmation' => 'CHOOSE DIRECTION 4' ) );
+	$chosen = $call( 'choose-direction', array( 'revision' => 4, 'choice' => 4, 'confirmation' => 'CHOOSE DIRECTION 4' ) );
 	T::same( 4, $chosen['project_design']['selected_direction']['number'], 'owner choice beats agent recommendation' );
 	T::same( true, $chosen['design_ready'], 'planning choices complete' );
 	T::same( false, Skill_Runs::status( $id )['ready'], 'planning complete is not a verified site' );
-	T::error( $call( 'choose-direction', array( 'revision' => 4, 'choice' => 1, 'confirmation' => 'CHOOSE DIRECTION 1' ) ), 'selected direction cannot be silently replaced' );
+	T::error( $call( 'choose-direction', array( 'revision' => 5, 'choice' => 1, 'confirmation' => 'CHOOSE DIRECTION 1' ) ), 'selected direction cannot be silently replaced' );
 }
 $routine = Abilities::run( 'select-skills', array( 'task' => 'Update contact phone', 'project_phase' => 'routine' ) );
 T::same( null, $routine['project_design'], 'routine content changes need no new design selection' );
