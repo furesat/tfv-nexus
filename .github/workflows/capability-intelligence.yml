@@ -7,6 +7,8 @@ on:
       - 'packages/studio/includes/class-capability-intelligence.php'
       - 'packages/studio/includes/class-capability-choices.php'
       - 'packages/studio/includes/class-fusion-components.php'
+      - 'packages/studio/includes/class-expansion-components.php'
+      - 'packages/studio/tests/php/test-expansion-components.php'
       - 'packages/studio/includes/class-atelier-components.php'
       - 'packages/studio/tests/php/test-fusion-components.php'
       - 'packages/studio/tests/php/test-atelier-components.php'
@@ -49,6 +51,8 @@ jobs:
           php -l includes/class-capability-intelligence.php
           php -l includes/class-capability-choices.php
           php -l includes/class-fusion-components.php
+          php -l includes/class-expansion-components.php
+          php -l tests/php/test-expansion-components.php
           php -l includes/class-atelier-components.php
           php -l tests/php/test-fusion-components.php
           php -l includes/class-project-design.php
@@ -56,7 +60,7 @@ jobs:
           php -l includes/class-abilities.php
           php -l tests/php/test-capability-intelligence.php
           composer install --no-interaction --prefer-dist
-          vendor/bin/phpcs includes/class-fusion-components.php includes/class-atelier-components.php includes/class-capability-intelligence.php includes/class-capability-choices.php includes/class-project-design.php includes/class-abilities.php
+          vendor/bin/phpcs includes/class-expansion-components.php includes/class-fusion-components.php includes/class-atelier-components.php includes/class-capability-intelligence.php includes/class-capability-choices.php includes/class-project-design.php includes/class-abilities.php
       - name: Build disposable test package
         working-directory: packages/studio
         run: npm ci --no-audit --no-fund && npm run build && npm run zip
@@ -85,5 +89,6 @@ jobs:
             WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-capability-intelligence
             WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-project-design
             WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-fusion-components
+            WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-expansion-components
             WP_ROOT="$root" WP_HOST="localhost:$port" php packages/studio/tests/php/run.php test-atelier-components
           done
