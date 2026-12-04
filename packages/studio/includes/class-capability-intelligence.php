@@ -110,6 +110,25 @@ final class Capability_Intelligence {
 	}
 
 	/**
+	 * Inspect actual names in a reusable pattern without returning its markup.
+	 *
+	 * @param array $tree Parsed blocks.
+	 * @return array
+	 */
+	private static function pattern_blocks( array $tree ) {
+		$names = array();
+		foreach ( $tree as $node ) {
+			if ( ! empty( $node['blockName'] ) ) {
+				$names[] = $node['blockName'];
+			}
+			if ( ! empty( $node['innerBlocks'] ) ) {
+				$names = array_merge( $names, self::pattern_blocks( $node['innerBlocks'] ) );
+			}
+		}
+		return array_values( array_unique( $names ) );
+	}
+
+	/**
 	 * Discover against current server registrations and pinned source metadata.
 	 * No site content, external network requests, code execution or writes.
 	 *
@@ -136,6 +155,7 @@ final class Capability_Intelligence {
 		$groups   = array(
 			'native'   => array(),
 			'elements' => array(),
+			'patterns' => array(),
 			'adapters' => array(),
 			'gaps'     => array(),
 		);
@@ -159,11 +179,38 @@ final class Capability_Intelligence {
 				$groups['native'][] = $match;
 			}
 		}
+		foreach ( Patterns::library() as $slug => $definition ) {
+			$name    = 'tfv/' . $slug;
+			$blocks  = self::pattern_blocks( parse_blocks( $definition['content'] ?? '' ) );
+			$missing = array();
+			foreach ( $blocks as $block_name ) {
+				if ( ! $registry->is_registered( $block_name ) ) {
+					$missing[] = $block_name;
+				}
+			}
+			$available = $patterns->is_registered( $name ) && $blocks && ! $missing;
+			$row       = array(
+				'id'             => 'pattern:' . $name,
+				'title'          => $definition['title'] ?? $name,
+				'block'          => '',
+				'pattern'        => $name,
+				'blocks'         => $blocks,
+				'missing_blocks' => $missing,
+				'status'         => $available ? 'REGISTERED_QA_REQUIRED' : 'MISSING_REGISTRATION',
+				'next'           => 'Inspect the reusable structure; replace demonstration content and assets, adapt the composition, then verify actual editor and browser evidence.',
+			);
+			$details = ( $definition['description'] ?? '' ) . ' ' . implode( ' ', (array) ( $definition['categories'] ?? array() ) ) . ' ' . implode( ' ', $blocks );
+			$match   = self::match( $row, $details, $terms, $expanded );
+			if ( $match ) {
+				$group = $available ? 'patterns' : 'gaps';
+				$groups[ $group ][] = $match;
+			}
+		}
 		foreach ( $catalog['elements'] as $element ) {
 			$status      = $element['status'];
 			$block       = $element['block'] ?? '';
 			$pattern     = $element['pattern'] ?? '';
-			$source_only = 0 === strpos( $status, 'source-reconnaissance' ) || 0 === strpos( $status, 'source-audited' );
+			$source_only = ! preg_match( '/^(implemented|source-implemented|native-demo-basket-implemented|existing-block-mapping)/', $status );
 			$mapped      = 0 === strpos( $status, 'existing-block-mapping' );
 			$available   = ( $block || $pattern ) && ( ! $block || $registry->is_registered( $block ) ) && ( ! $pattern || $patterns->is_registered( $pattern ) ) && ( empty( $element['child_block'] ) || $registry->is_registered( $element['child_block'] ) );
 			if ( $source_only ) {
@@ -228,7 +275,7 @@ final class Capability_Intelligence {
 			'match_counts'      => $counts,
 			'candidates'        => $groups,
 			'status'            => array_sum( $counts ) ? 'MATCHES_FOUND' : 'NO_MATCHES',
-			'method'            => 'Deterministic token and explicit synonym ranking of local metadata. Groups distinguish registrations, mappings, adapters and gaps. No semantic AI ranking, audience-fit proof or editor availability guarantee.',
+			'method'            => 'Deterministic token and explicit synonym ranking of local metadata. Groups distinguish registrations, reusable patterns, mappings, adapters and gaps. No semantic AI ranking, audience-fit proof or editor availability guarantee.',
 			'decision'          => 'Adopt, adapt, combine, create or decline after reviewing the visitor task, audience, editability and accessibility. No required component count. Research is optional in creative freedom; capability discovery is separate.',
 			'visual_status'     => 'NOT_RUN',
 			'publish_authority' => 'NOT_GRANTED',
