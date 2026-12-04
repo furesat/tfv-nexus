@@ -73,7 +73,7 @@ final class Capability_Intelligence {
 		if ( ! $exact && ! $related ) {
 			return null;
 		}
-		$row['score'] = 5 * count( $exact ) + 3 * count( array_intersect( $terms, $names ) ) + count( $related );
+		$row['score']         = 5 * count( $exact ) + 3 * count( array_intersect( $terms, $names ) ) + count( $related );
 		$row['matched_terms'] = $exact;
 		$row['related_terms'] = $related;
 		return $row;
@@ -101,7 +101,7 @@ final class Capability_Intelligence {
 				continue;
 			}
 			$seen[ $key ] = ( $seen[ $key ] ?? 0 ) + 1;
-			$out[] = $row;
+			$out[]        = $row;
 			if ( count( $out ) >= $limit ) {
 				break;
 			}
