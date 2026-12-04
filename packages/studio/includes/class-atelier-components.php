@@ -139,7 +139,7 @@ final class Atelier_Components {
 		}
 		return array(
 			'schema'            => self::VERSION,
-			'components'        => array_merge( $out, Fusion_Components::discover() ),
+			'components'        => array_merge( $out, Fusion_Components::discover(), Expansion_Components::discover() ),
 			'extension'         => 'For other interactions implement a reviewed native component in the repository, register an explicit adapter with field validators and test it in disposable staging. No arbitrary JS/PHP import.',
 			'publish_authority' => 'NOT_GRANTED',
 		);
@@ -158,6 +158,9 @@ final class Atelier_Components {
 		}
 		if ( Fusion_Components::supports( $spec['id'] ) ) {
 			return Fusion_Components::compile( $spec );
+		}
+		if ( Expansion_Components::supports( $spec['id'] ) ) {
+			return Expansion_Components::compile( $spec );
 		}
 		$id         = $spec['id'];
 		$definition = self::catalog()[ $id ] ?? null;
