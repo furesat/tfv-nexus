@@ -143,7 +143,6 @@ final class Tool_State {
     }
 
     public static function is_enabled( Base_Tool $tool ) {
-        if ( \TFV\Studio\Native\Policy::autopilot() && null === self::override_of( $tool->get_name() ) && ! in_array( $tool->get_name(), self::disabled_list(), true ) ) { return true; }
         Tool_Policy::observe( $tool );
         return self::resolve_tool( $tool )[0];
     }

@@ -1491,7 +1491,7 @@ class Server {
     }
 
     private function evaluate_approval( $tool, array $arguments, $token_id, array $params ) {
-        if ( \TFV\Studio\Native\Policy::autopilot() || ! \TFV_Native_MCP\Approvals\Approval_Gate::requires_approval( $tool, $arguments ) ) {
+        if ( ! \TFV_Native_MCP\Approvals\Approval_Gate::requires_approval( $tool, $arguments ) ) {
             return array( 'kind' => 'run' );
         }
         try {

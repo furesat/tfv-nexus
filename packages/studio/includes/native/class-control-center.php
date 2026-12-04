@@ -190,7 +190,7 @@ final class Control_Center {
 		echo '<label><input type="checkbox" name="enabled" value="1" ' . checked( Engine::enabled(), true, false ) . '> Enable native engine on the main site</label> ';
 		submit_button( 'Save engine state', 'secondary', 'submit', false );
 		echo '</form>';
-		echo '<h2>Owner Autopilot & delegated access</h2><p>Authorised tools run without a secondary human approval step. WordPress capabilities, OAuth scopes, delegated site access and tool restrictions still apply.</p>';
+		echo '<h2>Owner & delegated access</h2><p>Tool settings and required approvals apply to every connection, including owners. WordPress capabilities, OAuth scopes and delegated site access also apply.</p>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only owner view; saving still requires the signed browser and nonce.
 		$actor = isset( $_GET['actor'] ) ? absint( $_GET['actor'] ) : get_current_user_id();
 		if ( ! get_user_by( 'id', $actor ) ) {
