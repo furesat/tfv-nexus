@@ -19,6 +19,8 @@ Bu yaşayan uygulama planıdır. Her adım küçük, incelenebilir bir değişik
 
 ## 2. Ortak kurallar ve çalışma biçimi
 
+**Sahip kararı: yalnızca ücretsiz araçlar.** Zorunlu ücretli eklenti, Pro lisansı, abonelik, ücretli API veya ödeme duvarı olan işlevler kapsam dışıdır. Freemium projelerde sadece ücretsiz sürümde çalışan işlevler kabul edilir. Yerel açık kaynak uygulamalar tercih edilir; altyapı maliyeti ayrıca belirtilir. Ücretli özellikleri ücretsizmiş gibi gösterme; ücretsiz yol doğrulanamazsa adayı uygulama listesinden çıkar. Ücretsiz üçüncü taraf projeden kod aktarımı için GPL uyumu ayrıca şarttır.
+
 1. Yeni bir WordPress eklentisi veya ikinci bir MCP sunucusu kurma. Araçlar mevcut Studio/Nexus modüllerine bağlanır; bağlantı ve sağlayıcı bağımlılıkları açıkça gösterilir.
 2. Her araç için bir kayıt oluştur: kesin ad ve açıklama; hedef site; girdi/çıktı şeması; salt okuma/yazma/yıkıcı sınıfı; gerekli WordPress yetkisi; OAuth kapsamı; modül ve varsa eklenti/servis bağımlılığı; varsayılan durum; onay; denetim; hata ve geri alma davranışı.
 3. Yeni tehlikeli veya sınırsız araçlar varsayılan kapalıdır. `Enable all`, bağlantı/rol/site/izin kontrollerini aşmaz; silme, dosya, WP-CLI, dağıtım, geri yükleme ve toplu değişiklikler ayrıca yetkilendirilir. Kullanıcıların mevcut daraltıcı ayarlarını koru.
@@ -101,7 +103,6 @@ Analizler önce salt okunur gelir. Harici Google, Analytics, anahtar kelime ve d
 - [ ] `seo_indexnow_submit` — açık kullanıcı eylemi, servis anahtarı ve sonuç kaydı.
 - [ ] `seo_search_console` — bağlı hesap, yetki kapsamı ve kullanım kotası.
 - [ ] `seo_google_analytics` — bağlı mülk, veri kapsamı ve gizlilik kontrolleri.
-- [ ] `seo_track_keywords` — sağlayıcı bağımlılığı, sorgu maliyeti ve zamanlanmış iş ayrımı.
 - [ ] `seo_analyze_content_gaps` — veri kaynağı ve çıkarımın güven sınırlarını belirt.
 
 ### 4.4 Performance Engine
@@ -191,9 +192,9 @@ Aşağıdaki bilgiler kaynakların açıklamaları ve 4 Aralık 2026'da görüle
 
 ## 9. Genişletilmiş 300 araçlık ana liste
 
-Bu bölüm kullanıcının en son verdiği 300 adı eksiksiz korur. Yukarıdaki açıklamalarla birlikte okunur. `[ ]` planlandı; `[~]` kod var ancak tamamlanma doğrulaması bekliyor. Aynı işlev farklı adlarla mevcut olabilir; eşdeğerlik test edilmeden tamamlandı sayılmaz.
+Bu bölüm ilk 300 adayın sabit kimliklerini korur; zorunlu ücretli veya ücretsiz yolu belirsiz olan adaylar sahip talimatıyla çıkarılmıştır. Silinen numaralar yeniden kullanılmaz. Yukarıdaki açıklamalarla birlikte okunur. `[ ]` planlandı; `[~]` kod var ancak tamamlanma doğrulaması bekliyor. Aynı işlev farklı adlarla mevcut olabilir; eşdeğerlik test edilmeden tamamlandı sayılmaz.
 
-WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özellikle işlem yetkisi, mali sonuç, gizlilik ve açık eylem gerektirir. Harici mesaj veya kampanya gönderimi yalnızca ayrıca açık talimatla yapılır. ACF, builder ve form araçları ilgili eklentilerin sürümüne ve lisansına bağlıdır; AI medya, çeviri ve otomasyon araçları sağlayıcı izni/maliyeti ve veri kapsamını göstermelidir. Sandbox ve ajan araçları izolasyon, yetki sınırı, bütçe, durdurma ve denetim olmadan çalıştırılmaz.
+WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özellikle işlem yetkisi, mali sonuç, gizlilik ve açık eylem gerektirir. Harici mesaj veya kampanya gönderimi yalnızca ayrıca açık talimatla yapılır. ACF, builder ve form araçları ilgili eklentilerin sürümüne ve lisansına bağlıdır; AI medya, çeviri ve otomasyon araçları yalnızca yerel açık kaynak veya zorunlu ücret olmadan çalışan sağlayıcılarla uygulanır; sağlayıcı izni ve veri kapsamı gösterilir. Ücretsiz kota bitince ücretli moda geçilmez. Sandbox ve ajan araçları izolasyon, yetki sınırı, bütçe, durdurma ve denetim olmadan çalıştırılmaz.
 
 ### 01. Project Deployment
 
@@ -246,7 +247,6 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 041 · `seo_indexnow_submit`
 - [ ] 042 · `seo_search_console`
 - [ ] 043 · `seo_google_analytics`
-- [ ] 044 · `seo_track_keywords`
 - [ ] 045 · `seo_analyze_content_gaps`
 
 ### 04. Performance
@@ -315,7 +315,6 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 098 · `commerce_bulk_update_prices`
 - [ ] 099 · `commerce_schedule_discount`
 - [ ] 100 · `commerce_manage_product_gallery`
-- [ ] 101 · `commerce_create_product_bundle`
 - [ ] 102 · `commerce_manage_downloadable_product`
 - [ ] 103 · `commerce_manage_related_products`
 - [ ] 104 · `commerce_manage_product_reviews`
@@ -333,10 +332,6 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 113 · `commerce_manage_shipping_zones`
 - [ ] 114 · `commerce_manage_tax_rates`
 - [ ] 115 · `commerce_manage_payment_gateways`
-- [ ] 116 · `commerce_manage_subscriptions`
-- [ ] 117 · `commerce_manage_bookings`
-- [ ] 118 · `commerce_manage_memberships`
-- [ ] 119 · `commerce_analyze_abandoned_carts`
 - [ ] 120 · `commerce_get_store_health`
 
 ### 09. Advanced Custom Fields
@@ -345,10 +340,7 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 122 · `acf_update_field_group`
 - [ ] 123 · `acf_delete_field_group`
 - [ ] 124 · `acf_create_field`
-- [ ] 125 · `acf_create_repeater`
-- [ ] 126 · `acf_create_flexible_content`
 - [ ] 127 · `acf_create_relationship`
-- [ ] 128 · `acf_create_options_page`
 - [ ] 129 · `acf_manage_conditional_logic`
 - [ ] 130 · `acf_import_field_groups`
 - [ ] 131 · `acf_export_field_groups`
@@ -369,43 +361,25 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 143 · `elementor_manage_containers`
 - [ ] 144 · `elementor_manage_global_colors`
 - [ ] 145 · `elementor_manage_global_fonts`
-- [ ] 146 · `elementor_manage_dynamic_tags`
-- [ ] 147 · `elementor_create_popup`
-- [ ] 148 · `elementor_create_theme_template`
 - [ ] 149 · `elementor_import_template`
 - [ ] 150 · `elementor_export_template`
 
 ### 11. Universal Page Builder
 
 - [ ] 151 · `builder_detect_active`
-- [ ] 152 · `builder_read_bricks`
-- [ ] 153 · `builder_write_bricks`
-- [ ] 154 · `builder_read_divi`
-- [ ] 155 · `builder_write_divi`
-- [ ] 156 · `builder_read_oxygen`
-- [ ] 157 · `builder_write_oxygen`
 - [ ] 158 · `builder_read_beaver`
 - [ ] 159 · `builder_write_beaver`
-- [ ] 160 · `builder_read_wpbakery`
-- [ ] 161 · `builder_write_wpbakery`
-- [ ] 162 · `builder_read_breakdance`
-- [ ] 163 · `builder_write_breakdance`
 - [ ] 164 · `builder_migrate_to_gutenberg`
 - [ ] 165 · `builder_convert_between_platforms`
 
 ### 12. Form ve Interaction
 
-- [ ] 166 · `form_create_gravity`
 - [ ] 167 · `form_create_wpforms`
 - [ ] 168 · `form_create_fluent`
 - [ ] 169 · `form_create_cf7`
 - [ ] 170 · `form_create_formidable`
 - [ ] 171 · `form_create_forminator`
 - [ ] 172 · `form_create_ninja`
-- [ ] 173 · `form_create_wsform`
-- [ ] 174 · `form_manage_conditional_logic`
-- [ ] 175 · `form_create_multistep`
-- [ ] 176 · `form_create_calculator`
 - [ ] 177 · `form_manage_notifications`
 - [ ] 178 · `form_export_submissions`
 - [ ] 179 · `form_configure_spam_protection`
@@ -443,7 +417,6 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 205 · `translation_detect_mixed_language`
 - [ ] 206 · `translation_import_xliff`
 - [ ] 207 · `translation_export_xliff`
-- [ ] 208 · `translation_integrate_wpml`
 - [ ] 209 · `translation_integrate_polylang`
 - [ ] 210 · `translation_integrate_translatepress`
 
@@ -515,8 +488,6 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 265 · `automation_test_webhook`
 - [ ] 266 · `automation_manage_event_triggers`
 - [ ] 267 · `automation_connect_n8n`
-- [ ] 268 · `automation_connect_make`
-- [ ] 269 · `automation_connect_zapier`
 - [ ] 270 · `automation_manage_action_queue`
 
 ### 19. Advanced Creative ve Design
@@ -554,3 +525,407 @@ WooCommerce iadeleri, ödemeler, müşteri verileri ve CRM kampanyaları özelli
 - [ ] 298 · `agent_handoff_specialist`
 - [ ] 299 · `agent_resume_interrupted_project`
 - [ ] 300 · `agent_generate_delivery_evidence`
+
+## 10. Ücretsiz / açık kaynak genişleme partisi 2 (301–600)
+
+Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrulanmış bire bir eksik değildir. Kaynaklar ilgili ücretsiz API, eklenti veya yöntem için araştırma referansıdır; her önerilen adın kaynakta aynı isimle var olduğu iddia edilmez. Aynı işlev yerel vendor ağacında, devre dışı araçlarda, mevcut genel REST/CLI veya başka bir dalda bulunursa yeniden geliştirme yerine eşdeğerlik kaydı, güvenli adaptör veya etkinleştirme değerlendirilir. Her modülün ücretsiz çalışma yolu, bağımlılık lisansı ve gerçek izin testleri kabul kapısıdır. Analiz araçları önce salt okunur; önizlemeler yazmasız; değişiklikler ayrı onaylı işlemlerdir.
+
+### 21. Native block bindings
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 301 · `binding_discover_sources`
+- [ ] 302 · `binding_inspect_source`
+- [ ] 303 · `binding_inspect_supported_attributes`
+- [ ] 304 · `binding_validate_binding_map`
+- [ ] 305 · `binding_preview_resolved_values`
+- [ ] 306 · `binding_audit_missing_values`
+- [ ] 307 · `binding_audit_invalid_sources`
+- [ ] 308 · `binding_audit_binding_permissions`
+- [ ] 309 · `binding_map_postmeta_to_attributes`
+- [ ] 310 · `binding_map_collection_to_attributes`
+- [ ] 311 · `binding_inspect_context_dependencies`
+- [ ] 312 · `binding_detect_stale_bindings`
+- [ ] 313 · `binding_preview_binding_migration`
+- [ ] 314 · `binding_validate_editor_binding_ui`
+- [ ] 315 · `binding_export_binding_contract`
+
+### 22. Interactivity API
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 316 · `interactive_inspect_directives`
+- [ ] 317 · `interactive_validate_store_schema`
+- [ ] 318 · `interactive_inspect_context_tree`
+- [ ] 319 · `interactive_detect_duplicate_store_names`
+- [ ] 320 · `interactive_audit_server_state_serialization`
+- [ ] 321 · `interactive_audit_keyboard_behavior`
+- [ ] 322 · `interactive_audit_focus_restoration`
+- [ ] 323 · `interactive_audit_history_navigation`
+- [ ] 324 · `interactive_audit_router_fallback`
+- [ ] 325 · `interactive_audit_loading_states`
+- [ ] 326 · `interactive_audit_error_states`
+- [ ] 327 · `interactive_audit_no_js_fallback`
+- [ ] 328 · `interactive_audit_reduced_motion`
+- [ ] 329 · `interactive_validate_script_module_dependencies`
+- [ ] 330 · `interactive_export_interaction_contract`
+
+### 23. Theme JSON ve tipografi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 331 · `themejson_validate_schema`
+- [ ] 332 · `themejson_diff_theme_layers`
+- [ ] 333 · `themejson_inspect_origin_precedence`
+- [ ] 334 · `themejson_inspect_spacing_scale`
+- [ ] 335 · `themejson_inspect_typography_scale`
+- [ ] 336 · `themejson_inspect_palette_collisions`
+- [ ] 337 · `themejson_audit_unused_presets`
+- [ ] 338 · `themejson_audit_font_fallbacks`
+- [ ] 339 · `themejson_audit_local_font_licenses`
+- [ ] 340 · `themejson_inspect_template_hierarchy`
+- [ ] 341 · `themejson_resolve_template_for_url`
+- [ ] 342 · `themejson_audit_block_style_inheritance`
+- [ ] 343 · `themejson_preview_style_variation`
+- [ ] 344 · `themejson_export_style_token_map`
+- [ ] 345 · `themejson_audit_editor_frontend_parity`
+
+### 24. İçerik kalitesi ve yayın akışı
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 346 · `editorial_audit_heading_hierarchy`
+- [ ] 347 · `editorial_audit_duplicate_titles`
+- [ ] 348 · `editorial_audit_duplicate_slugs`
+- [ ] 349 · `editorial_audit_empty_excerpt`
+- [ ] 350 · `editorial_audit_missing_featured_image`
+- [ ] 351 · `editorial_audit_readability`
+- [ ] 352 · `editorial_audit_stale_content`
+- [ ] 353 · `editorial_detect_placeholder_copy`
+- [ ] 354 · `editorial_inspect_scheduled_publish_conflicts`
+- [ ] 355 · `editorial_inspect_revision_density`
+- [ ] 356 · `editorial_audit_author_attribution`
+- [ ] 357 · `editorial_preview_content_expiry`
+- [ ] 358 · `editorial_audit_embedded_links`
+- [ ] 359 · `editorial_audit_publication_timezone`
+- [ ] 360 · `editorial_export_editorial_inventory`
+
+### 25. Özel içerik modeli (Pods / core)
+
+Ücretsiz araştırma referansı: https://wordpress.org/plugins/pods/
+
+- [ ] 361 · `contentmodel_inspect_registered_model`
+- [ ] 362 · `contentmodel_validate_field_schema`
+- [ ] 363 · `contentmodel_inspect_relationship_graph`
+- [ ] 364 · `contentmodel_detect_circular_relationships`
+- [ ] 365 · `contentmodel_audit_required_fields`
+- [ ] 366 · `contentmodel_audit_invalid_field_types`
+- [ ] 367 · `contentmodel_audit_orphan_relationships`
+- [ ] 368 · `contentmodel_preview_field_rename`
+- [ ] 369 · `contentmodel_preview_model_migration`
+- [ ] 370 · `contentmodel_inspect_rest_visibility`
+- [ ] 371 · `contentmodel_inspect_revision_support`
+- [ ] 372 · `contentmodel_inspect_archive_behavior`
+- [ ] 373 · `contentmodel_export_schema`
+- [ ] 374 · `contentmodel_diff_schema`
+- [ ] 375 · `contentmodel_audit_field_edit_permissions`
+
+### 26. WooCommerce ücretsiz çekirdek
+
+Ücretsiz araştırma referansı: https://github.com/woocommerce/woocommerce
+
+- [ ] 376 · `wc_core_inspect_hpos_status`
+- [ ] 377 · `wc_core_audit_hpos_compatibility`
+- [ ] 378 · `wc_core_audit_catalog_visibility`
+- [ ] 379 · `wc_core_detect_missing_skus`
+- [ ] 380 · `wc_core_detect_duplicate_skus`
+- [ ] 381 · `wc_core_audit_variation_completeness`
+- [ ] 382 · `wc_core_audit_product_tax_class`
+- [ ] 383 · `wc_core_audit_order_status_consistency`
+- [ ] 384 · `wc_core_audit_checkout_blocks`
+- [ ] 385 · `wc_core_audit_cart_blocks`
+- [ ] 386 · `wc_core_audit_shipping_class_coverage`
+- [ ] 387 · `wc_core_inspect_webhook_delivery_status`
+- [ ] 388 · `wc_core_audit_stock_consistency`
+- [ ] 389 · `wc_core_audit_download_permissions`
+- [ ] 390 · `wc_core_export_anonymized_order_stats`
+
+### 27. Medya bütünlüğü (yerel)
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 391 · `asset_audit_missing_originals`
+- [ ] 392 · `asset_audit_missing_thumbnails`
+- [ ] 393 · `asset_inspect_attachment_references`
+- [ ] 394 · `asset_inspect_srcset_candidates`
+- [ ] 395 · `asset_audit_image_dimensions`
+- [ ] 396 · `asset_audit_orientation_metadata`
+- [ ] 397 · `asset_audit_exif_privacy`
+- [ ] 398 · `asset_audit_mime_mismatch`
+- [ ] 399 · `asset_audit_external_hotlinks`
+- [ ] 400 · `asset_audit_media_path_collisions`
+- [ ] 401 · `asset_audit_svg_safety`
+- [ ] 402 · `asset_inspect_image_editor_support`
+- [ ] 403 · `asset_preview_alt_text_import`
+- [ ] 404 · `asset_export_attachment_hashes`
+- [ ] 405 · `asset_audit_responsive_image_sizes`
+
+### 28. Erişilebilirlik
+
+Ücretsiz araştırma referansı: https://github.com/dequelabs/axe-core
+
+- [ ] 406 · `a11y_audit_landmarks`
+- [ ] 407 · `a11y_audit_form_labels`
+- [ ] 408 · `a11y_audit_link_names`
+- [ ] 409 · `a11y_audit_button_names`
+- [ ] 410 · `a11y_audit_tab_order`
+- [ ] 411 · `a11y_audit_focus_visibility`
+- [ ] 412 · `a11y_audit_modal_focus_trap`
+- [ ] 413 · `a11y_audit_skip_links`
+- [ ] 414 · `a11y_audit_language_attributes`
+- [ ] 415 · `a11y_audit_table_headers`
+- [ ] 416 · `a11y_audit_touch_target_sizes`
+- [ ] 417 · `a11y_audit_zoom_reflow`
+- [ ] 418 · `a11y_audit_live_regions`
+- [ ] 419 · `a11y_audit_image_decorative_semantics`
+- [ ] 420 · `a11y_export_wcag_findings`
+
+### 29. HTTP ve yönlendirme
+
+Ücretsiz araştırma referansı: https://github.com/johngodley/redirection
+
+- [ ] 421 · `http_inspect_redirect_chain`
+- [ ] 422 · `http_detect_redirect_loops`
+- [ ] 423 · `http_audit_mixed_content`
+- [ ] 424 · `http_audit_canonical_conflicts`
+- [ ] 425 · `http_audit_www_consistency`
+- [ ] 426 · `http_audit_trailing_slash_consistency`
+- [ ] 427 · `http_audit_http_to_https`
+- [ ] 428 · `http_audit_response_status_distribution`
+- [ ] 429 · `http_audit_soft_404_candidates`
+- [ ] 430 · `http_audit_404_patterns`
+- [ ] 431 · `http_audit_external_redirect_targets`
+- [ ] 432 · `http_audit_hsts_consistency`
+- [ ] 433 · `http_inspect_response_cache_headers`
+- [ ] 434 · `http_preview_redirect_map`
+- [ ] 435 · `http_export_redirect_inventory`
+
+### 30. Yerel performans ölçümü
+
+Ücretsiz araştırma referansı: https://github.com/GoogleChrome/lighthouse
+
+- [ ] 436 · `perf_local_audit_render_blocking_resources`
+- [ ] 437 · `perf_local_audit_unused_css`
+- [ ] 438 · `perf_local_audit_unused_js`
+- [ ] 439 · `perf_local_audit_font_loading`
+- [ ] 440 · `perf_local_audit_layout_shift_sources`
+- [ ] 441 · `perf_local_audit_long_tasks`
+- [ ] 442 · `perf_local_audit_third_party_requests`
+- [ ] 443 · `perf_local_audit_lazy_loading`
+- [ ] 444 · `perf_local_audit_preload_usage`
+- [ ] 445 · `perf_local_audit_resource_priority`
+- [ ] 446 · `perf_local_audit_dom_complexity`
+- [ ] 447 · `perf_local_audit_request_waterfall`
+- [ ] 448 · `perf_local_audit_compression`
+- [ ] 449 · `perf_local_audit_static_asset_cacheability`
+- [ ] 450 · `perf_local_export_trace_summary`
+
+### 31. WordPress plugin ve tema kalite kontrolü
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/plugin-check
+
+- [ ] 451 · `codeqa_inspect_plugin_headers`
+- [ ] 452 · `codeqa_inspect_theme_headers`
+- [ ] 453 · `codeqa_audit_text_domain_consistency`
+- [ ] 454 · `codeqa_audit_deprecated_wp_functions`
+- [ ] 455 · `codeqa_audit_translation_escaping`
+- [ ] 456 · `codeqa_audit_input_sanitization`
+- [ ] 457 · `codeqa_audit_output_escaping`
+- [ ] 458 · `codeqa_audit_nonce_coverage`
+- [ ] 459 · `codeqa_audit_capability_checks`
+- [ ] 460 · `codeqa_audit_rest_permission_callbacks`
+- [ ] 461 · `codeqa_audit_uninstall_behavior`
+- [ ] 462 · `codeqa_audit_php_compatibility`
+- [ ] 463 · `codeqa_audit_plugin_dependency_headers`
+- [ ] 464 · `codeqa_audit_asset_enqueue_policy`
+- [ ] 465 · `codeqa_export_static_analysis_findings`
+
+### 32. Cron ve Action Scheduler
+
+Ücretsiz araştırma referansı: https://github.com/woocommerce/action-scheduler
+
+- [ ] 466 · `queue_inspect_scheduler_backend`
+- [ ] 467 · `queue_inspect_queue_depth`
+- [ ] 468 · `queue_inspect_failed_actions`
+- [ ] 469 · `queue_inspect_overdue_actions`
+- [ ] 470 · `queue_inspect_action_groups`
+- [ ] 471 · `queue_inspect_action_attempts`
+- [ ] 472 · `queue_inspect_recurring_intervals`
+- [ ] 473 · `queue_audit_duplicate_scheduled_hooks`
+- [ ] 474 · `queue_audit_stuck_claims`
+- [ ] 475 · `queue_audit_queue_retention`
+- [ ] 476 · `queue_preview_retry_action`
+- [ ] 477 · `queue_preview_cancel_action`
+- [ ] 478 · `queue_audit_worker_health`
+- [ ] 479 · `queue_inspect_job_duration_stats`
+- [ ] 480 · `queue_export_redacted_queue_report`
+
+### 33. Yerel e-posta testi
+
+Ücretsiz araştırma referansı: https://github.com/axllent/mailpit
+
+- [ ] 481 · `mailqa_inspect_mail_transport`
+- [ ] 482 · `mailqa_audit_sender_domain_alignment`
+- [ ] 483 · `mailqa_validate_email_template`
+- [ ] 484 · `mailqa_preview_html_email`
+- [ ] 485 · `mailqa_audit_plaintext_alternative`
+- [ ] 486 · `mailqa_audit_email_links`
+- [ ] 487 · `mailqa_audit_email_accessibility`
+- [ ] 488 · `mailqa_inspect_test_inbox`
+- [ ] 489 · `mailqa_list_test_messages`
+- [ ] 490 · `mailqa_inspect_test_message_headers`
+- [ ] 491 · `mailqa_inspect_test_message_attachments`
+- [ ] 492 · `mailqa_audit_notification_triggers`
+- [ ] 493 · `mailqa_preview_recipient_routing`
+- [ ] 494 · `mailqa_audit_mail_secret_redaction`
+- [ ] 495 · `mailqa_export_test_delivery_evidence`
+
+### 34. Self-hosted analitik (Matomo)
+
+Ücretsiz araştırma referansı: https://github.com/matomo-org/matomo-for-wordpress
+
+- [ ] 496 · `analytics_local_inspect_tracking_configuration`
+- [ ] 497 · `analytics_local_audit_tracking_tag_duplication`
+- [ ] 498 · `analytics_local_audit_consent_configuration`
+- [ ] 499 · `analytics_local_inspect_anonymization_settings`
+- [ ] 500 · `analytics_local_get_aggregate_pageviews`
+- [ ] 501 · `analytics_local_get_aggregate_referrers`
+- [ ] 502 · `analytics_local_get_aggregate_device_stats`
+- [ ] 503 · `analytics_local_get_aggregate_entry_pages`
+- [ ] 504 · `analytics_local_get_aggregate_exit_pages`
+- [ ] 505 · `analytics_local_get_aggregate_campaign_stats`
+- [ ] 506 · `analytics_local_get_aggregate_site_search_stats`
+- [ ] 507 · `analytics_local_get_aggregate_event_stats`
+- [ ] 508 · `analytics_local_audit_goal_configuration`
+- [ ] 509 · `analytics_local_audit_data_retention`
+- [ ] 510 · `analytics_local_export_aggregate_report`
+
+### 35. Gizlilik ve veri yönetimi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 511 · `privacy_inventory_personal_data_fields`
+- [ ] 512 · `privacy_inspect_registered_exporters`
+- [ ] 513 · `privacy_inspect_registered_erasers`
+- [ ] 514 · `privacy_audit_privacy_policy_links`
+- [ ] 515 · `privacy_audit_cookie_categories`
+- [ ] 516 · `privacy_audit_third_party_embeds`
+- [ ] 517 · `privacy_audit_consent_before_tracking`
+- [ ] 518 · `privacy_audit_retention_configuration`
+- [ ] 519 · `privacy_audit_user_meta_exposure`
+- [ ] 520 · `privacy_audit_public_rest_personal_data`
+- [ ] 521 · `privacy_audit_comment_privacy`
+- [ ] 522 · `privacy_audit_form_data_retention`
+- [ ] 523 · `privacy_preview_data_export_scope`
+- [ ] 524 · `privacy_preview_erasure_scope`
+- [ ] 525 · `privacy_export_privacy_audit`
+
+### 36. Multisite ağ denetimi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 526 · `networkqa_audit_site_domain_collisions`
+- [ ] 527 · `networkqa_audit_site_path_collisions`
+- [ ] 528 · `networkqa_inspect_network_upload_quotas`
+- [ ] 529 · `networkqa_inspect_site_storage_usage`
+- [ ] 530 · `networkqa_audit_network_plugin_compatibility`
+- [ ] 531 · `networkqa_audit_network_theme_availability`
+- [ ] 532 · `networkqa_audit_site_role_drift`
+- [ ] 533 · `networkqa_audit_super_admin_inventory`
+- [ ] 534 · `networkqa_audit_cross_site_media_references`
+- [ ] 535 · `networkqa_audit_network_cron_distribution`
+- [ ] 536 · `networkqa_audit_cross_site_canonical_urls`
+- [ ] 537 · `networkqa_audit_site_language_mismatch`
+- [ ] 538 · `networkqa_audit_site_visibility_settings`
+- [ ] 539 · `networkqa_preview_network_configuration_diff`
+- [ ] 540 · `networkqa_export_network_inventory`
+
+### 37. REST ve Abilities sözleşmeleri
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 541 · `contract_inspect_rest_namespace_schema`
+- [ ] 542 · `contract_validate_rest_request_schema`
+- [ ] 543 · `contract_validate_rest_response_schema`
+- [ ] 544 · `contract_audit_rest_pagination`
+- [ ] 545 · `contract_audit_rest_error_shapes`
+- [ ] 546 · `contract_audit_rest_readonly_permissions`
+- [ ] 547 · `contract_audit_rest_write_permissions`
+- [ ] 548 · `contract_inspect_ability_categories`
+- [ ] 549 · `contract_inspect_ability_schema`
+- [ ] 550 · `contract_validate_ability_input_schema`
+- [ ] 551 · `contract_validate_ability_output_schema`
+- [ ] 552 · `contract_audit_ability_name_collisions`
+- [ ] 553 · `contract_audit_ability_scope_mapping`
+- [ ] 554 · `contract_audit_ability_dependency_declarations`
+- [ ] 555 · `contract_export_capability_contracts`
+
+### 38. Yerel arama ve indeks
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 556 · `search_local_audit_search_index_coverage`
+- [ ] 557 · `search_local_inspect_searchable_post_types`
+- [ ] 558 · `search_local_audit_search_exclusion_rules`
+- [ ] 559 · `search_local_audit_empty_search_results`
+- [ ] 560 · `search_local_test_exact_phrase_search`
+- [ ] 561 · `search_local_test_multilingual_search`
+- [ ] 562 · `search_local_test_search_pagination`
+- [ ] 563 · `search_local_test_search_special_characters`
+- [ ] 564 · `search_local_audit_search_result_visibility`
+- [ ] 565 · `search_local_audit_search_query_performance`
+- [ ] 566 · `search_local_inspect_search_relevance_samples`
+- [ ] 567 · `search_local_audit_search_accessibility`
+- [ ] 568 · `search_local_audit_search_result_snippets`
+- [ ] 569 · `search_local_preview_search_configuration`
+- [ ] 570 · `search_local_export_search_test_cases`
+
+### 39. Git ve sürüm kalite kapıları
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/plugin-check-action
+
+- [ ] 571 · `releaseqa_inspect_package_manifest`
+- [ ] 572 · `releaseqa_audit_archive_paths`
+- [ ] 573 · `releaseqa_audit_archive_duplicate_files`
+- [ ] 574 · `releaseqa_audit_build_artifact_hashes`
+- [ ] 575 · `releaseqa_audit_version_consistency`
+- [ ] 576 · `releaseqa_audit_changelog_consistency`
+- [ ] 577 · `releaseqa_audit_asset_manifest`
+- [ ] 578 · `releaseqa_audit_dependency_lockfiles`
+- [ ] 579 · `releaseqa_audit_bundled_license_inventory`
+- [ ] 580 · `releaseqa_audit_build_reproducibility`
+- [ ] 581 · `releaseqa_audit_source_map_exposure`
+- [ ] 582 · `releaseqa_audit_debug_artifacts`
+- [ ] 583 · `releaseqa_audit_release_upgrade_path`
+- [ ] 584 · `releaseqa_preview_release_diff`
+- [ ] 585 · `releaseqa_export_release_evidence`
+
+### 40. İşlem güvenliği ve MCP yönetimi
+
+Ücretsiz araştırma referansı: https://github.com/februality/cowboy-mcp
+
+- [ ] 586 · `mcpqa_audit_tool_schema_drift`
+- [ ] 587 · `mcpqa_audit_tool_alias_collisions`
+- [ ] 588 · `mcpqa_audit_tool_risk_classification`
+- [ ] 589 · `mcpqa_audit_disabled_tool_visibility`
+- [ ] 590 · `mcpqa_audit_readonly_scope_behavior`
+- [ ] 591 · `mcpqa_audit_drafts_only_scope`
+- [ ] 592 · `mcpqa_audit_site_scope_isolation`
+- [ ] 593 · `mcpqa_audit_approval_expiration`
+- [ ] 594 · `mcpqa_audit_approval_replay_protection`
+- [ ] 595 · `mcpqa_audit_rate_limit_configuration`
+- [ ] 596 · `mcpqa_audit_dry_run_side_effects`
+- [ ] 597 · `mcpqa_audit_rollback_conflicts`
+- [ ] 598 · `mcpqa_audit_idempotency_keys`
+- [ ] 599 · `mcpqa_audit_secret_redaction`
+- [ ] 600 · `mcpqa_export_tool_coverage_matrix`
