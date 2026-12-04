@@ -1333,3 +1333,407 @@ Bu 300 kayıt **uygulama ve eşdeğerlik adayıdır**, kurulu araç veya doğrul
 - [ ] 898 · `locale_preview_language_pack_install`
 - [ ] 899 · `locale_preview_user_locale_change`
 - [ ] 900 · `locale_export_translation_coverage_report`
+
+## 12. Ücretsiz / açık kaynak genişleme partisi 4 (901–1200)
+
+300 yeni aday; ücretsiz çekirdek veya yerel açık kaynak uygulamalarla sınırlıdır. Referanslar ilgili proje ve API araştırması içindir; adlar önerilen Nexus yetenekleridir, kaynak projelerin bire bir MCP araç adları değildir. Bu liste eksiklerin davranış bazında doğrulanması ve mevcut araçlarla birleştirilmesi öncesindeki planlama envanteridir. Mevcut native vendor, kapalı araçlar, WP-CLI/REST ve diğer dallarla eşdeğerlik kontrolü şarttır. Ücretsiz yol ve lisans doğrulanamazsa aday çıkarılır. Harici hizmet aboneliği veya ücretli Pro özelliği zorunlu tutulmaz; self-hosted altyapı ve işlem kaynakları ayrıca değerlendirilir. FFmpeg derleme seçenekleri, PDF fontları, medya/codec hakları ve yerel model ağırlıklarının lisansları ayrı incelenir. İzinli hedef, veri maskeleme, süre/boyut sınırı, onay, revizyon ve geri alma kuralları geçerlidir; önizlemeler canlı nesneleri değiştirmez. Bu parti kurulum veya başarılı test iddiası taşımaz.
+
+### 61. WordPress komut satırı ve veri geçişi
+
+Ücretsiz araştırma referansı: https://github.com/wp-cli/wp-cli
+
+- [ ] 901 · `wpops_preview_serialized_search_replace`
+- [ ] 902 · `wpops_inspect_serialized_value_types`
+- [ ] 903 · `wpops_detect_serialization_corruption`
+- [ ] 904 · `wpops_preview_url_migration`
+- [ ] 905 · `wpops_preview_domain_migration`
+- [ ] 906 · `wpops_preview_upload_path_migration`
+- [ ] 907 · `wpops_inspect_rewrite_rule_matches`
+- [ ] 908 · `wpops_inspect_registered_query_vars`
+- [ ] 909 · `wpops_preview_permalink_migration`
+- [ ] 910 · `wpops_inspect_rewrite_endpoints`
+- [ ] 911 · `wpops_inspect_transient_expiration_distribution`
+- [ ] 912 · `wpops_inspect_option_type_distribution`
+- [ ] 913 · `wpops_inspect_term_count_drift`
+- [ ] 914 · `wpops_preview_term_recount`
+- [ ] 915 · `wpops_export_migration_dryrun_report`
+
+### 62. WordPress HTTP API ve dış bağlantı teşhisi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 916 · `wphttp_inspect_http_api_transport`
+- [ ] 917 · `wphttp_inspect_proxy_configuration_redacted`
+- [ ] 918 · `wphttp_inspect_http_timeout_policy`
+- [ ] 919 · `wphttp_inspect_ssl_verification_policy`
+- [ ] 920 · `wphttp_inspect_blocked_external_hosts`
+- [ ] 921 · `wphttp_audit_loopback_requests`
+- [ ] 922 · `wphttp_inspect_dns_resolution_for_allowed_host`
+- [ ] 923 · `wphttp_test_http_head_request`
+- [ ] 924 · `wphttp_test_http_range_support`
+- [ ] 925 · `wphttp_inspect_content_encoding_support`
+- [ ] 926 · `wphttp_audit_http_retry_policy`
+- [ ] 927 · `wphttp_inspect_http_error_distribution`
+- [ ] 928 · `wphttp_inspect_oembed_provider_allowlist`
+- [ ] 929 · `wphttp_audit_outbound_request_destinations`
+- [ ] 930 · `wphttp_export_http_transport_diagnostics`
+
+### 63. Ücretsiz PDF ve baskı üretimi
+
+Ücretsiz araştırma referansı: https://github.com/dompdf/dompdf
+
+- [ ] 931 · `printdoc_preview_post_print_styles`
+- [ ] 932 · `printdoc_preview_page_breaks`
+- [ ] 933 · `printdoc_preview_print_header_footer`
+- [ ] 934 · `printdoc_preview_document_page_size`
+- [ ] 935 · `printdoc_preview_document_margins`
+- [ ] 936 · `printdoc_preview_document_page_numbers`
+- [ ] 937 · `printdoc_inspect_pdf_font_support`
+- [ ] 938 · `printdoc_validate_pdf_image_references`
+- [ ] 939 · `printdoc_render_local_pdf_preview`
+- [ ] 940 · `printdoc_inspect_pdf_metadata`
+- [ ] 941 · `printdoc_validate_pdf_text_extraction`
+- [ ] 942 · `printdoc_audit_pdf_link_targets`
+- [ ] 943 · `printdoc_preview_print_table_pagination`
+- [ ] 944 · `printdoc_compare_print_screen_content`
+- [ ] 945 · `printdoc_export_pdf_render_report`
+
+### 64. Yerel video ve ses işleme
+
+Ücretsiz araştırma referansı: https://github.com/FFmpeg/FFmpeg
+
+- [ ] 946 · `avpipe_inspect_video_codec`
+- [ ] 947 · `avpipe_inspect_audio_codec`
+- [ ] 948 · `avpipe_inspect_media_duration`
+- [ ] 949 · `avpipe_inspect_video_frame_rate`
+- [ ] 950 · `avpipe_inspect_audio_channel_layout`
+- [ ] 951 · `avpipe_detect_video_black_frames`
+- [ ] 952 · `avpipe_detect_audio_silence`
+- [ ] 953 · `avpipe_preview_video_trim`
+- [ ] 954 · `avpipe_preview_audio_normalization`
+- [ ] 955 · `avpipe_preview_video_transcode`
+- [ ] 956 · `avpipe_preview_audio_transcode`
+- [ ] 957 · `avpipe_generate_waveform_preview`
+- [ ] 958 · `avpipe_generate_video_contact_sheet`
+- [ ] 959 · `avpipe_validate_caption_timestamps`
+- [ ] 960 · `avpipe_export_av_processing_manifest`
+
+### 65. Altyazı ve transkript erişilebilirliği
+
+Ücretsiz araştırma referansı: https://github.com/SubtitleEdit/subtitleedit
+
+- [ ] 961 · `captionqa_parse_srt_cues`
+- [ ] 962 · `captionqa_parse_vtt_cues`
+- [ ] 963 · `captionqa_validate_cue_sequence`
+- [ ] 964 · `captionqa_detect_overlapping_cues`
+- [ ] 965 · `captionqa_detect_caption_reading_speed`
+- [ ] 966 · `captionqa_detect_caption_line_length`
+- [ ] 967 · `captionqa_detect_missing_speaker_labels`
+- [ ] 968 · `captionqa_inspect_caption_language`
+- [ ] 969 · `captionqa_preview_caption_time_shift`
+- [ ] 970 · `captionqa_preview_caption_split`
+- [ ] 971 · `captionqa_preview_caption_merge`
+- [ ] 972 · `captionqa_preview_srt_to_vtt`
+- [ ] 973 · `captionqa_preview_vtt_to_srt`
+- [ ] 974 · `captionqa_preview_transcript_html`
+- [ ] 975 · `captionqa_export_caption_quality_report`
+
+### 66. WordPress medya oynatıcıları
+
+Ücretsiz araştırma referansı: https://github.com/videojs/video.js
+
+- [ ] 976 · `player_inspect_video_source_variants`
+- [ ] 977 · `player_validate_mime_source_mapping`
+- [ ] 978 · `player_inspect_audio_source_variants`
+- [ ] 979 · `player_preview_video_player_skin`
+- [ ] 980 · `player_preview_audio_playlist`
+- [ ] 981 · `player_preview_video_chapter_navigation`
+- [ ] 982 · `player_preview_caption_track_selector`
+- [ ] 983 · `player_audit_player_keyboard_controls`
+- [ ] 984 · `player_audit_player_autoplay_policy`
+- [ ] 985 · `player_audit_player_poster_loading`
+- [ ] 986 · `player_audit_player_fullscreen_behavior`
+- [ ] 987 · `player_audit_player_mobile_layout`
+- [ ] 988 · `player_audit_player_fallback_links`
+- [ ] 989 · `player_validate_local_hls_manifest`
+- [ ] 990 · `player_export_player_configuration`
+
+### 67. İçerik araması ve açık kaynak arama sunucusu
+
+Ücretsiz araştırma referansı: https://github.com/meilisearch/meilisearch
+
+- [ ] 991 · `searchinfra_inspect_index_settings`
+- [ ] 992 · `searchinfra_inspect_index_document_counts`
+- [ ] 993 · `searchinfra_preview_index_document_mapping`
+- [ ] 994 · `searchinfra_preview_filterable_attributes`
+- [ ] 995 · `searchinfra_preview_sortable_attributes`
+- [ ] 996 · `searchinfra_preview_synonym_dictionary`
+- [ ] 997 · `searchinfra_preview_stopword_dictionary`
+- [ ] 998 · `searchinfra_preview_typo_tolerance_settings`
+- [ ] 999 · `searchinfra_inspect_index_task_status`
+- [ ] 1000 · `searchinfra_test_index_filter_queries`
+- [ ] 1001 · `searchinfra_test_index_sort_queries`
+- [ ] 1002 · `searchinfra_compare_index_and_wp_counts`
+- [ ] 1003 · `searchinfra_preview_index_rebuild`
+- [ ] 1004 · `searchinfra_export_search_index_schema`
+- [ ] 1005 · `searchinfra_export_index_task_diagnostics`
+
+### 68. JSON-LD ve ürün yapılandırılmış verisi
+
+Ücretsiz araştırma referansı: https://github.com/schemaorg/schemaorg
+
+- [ ] 1006 · `structured_inspect_jsonld_nodes`
+- [ ] 1007 · `structured_validate_jsonld_context`
+- [ ] 1008 · `structured_validate_jsonld_type_names`
+- [ ] 1009 · `structured_detect_duplicate_entity_ids`
+- [ ] 1010 · `structured_validate_breadcrumb_schema`
+- [ ] 1011 · `structured_validate_organization_schema`
+- [ ] 1012 · `structured_validate_local_business_schema`
+- [ ] 1013 · `structured_validate_article_schema`
+- [ ] 1014 · `structured_validate_product_schema`
+- [ ] 1015 · `structured_validate_offer_schema`
+- [ ] 1016 · `structured_validate_event_schema`
+- [ ] 1017 · `structured_validate_faq_schema`
+- [ ] 1018 · `structured_validate_recipe_schema`
+- [ ] 1019 · `structured_preview_schema_graph_merge`
+- [ ] 1020 · `structured_export_structured_data_findings`
+
+### 69. Ücretsiz etkinlik takvimi ve iCalendar
+
+Ücretsiz araştırma referansı: https://github.com/ical4j/ical4j
+
+- [ ] 1021 · `ical_parse_ics_calendar`
+- [ ] 1022 · `ical_validate_ics_syntax`
+- [ ] 1023 · `ical_inspect_event_timezone`
+- [ ] 1024 · `ical_inspect_recurrence_rule`
+- [ ] 1025 · `ical_preview_recurrence_expansion`
+- [ ] 1026 · `ical_detect_calendar_overlaps`
+- [ ] 1027 · `ical_detect_duplicate_event_uid`
+- [ ] 1028 · `ical_preview_ics_import_mapping`
+- [ ] 1029 · `ical_preview_ics_export_selection`
+- [ ] 1030 · `ical_preview_recurring_event_exceptions`
+- [ ] 1031 · `ical_validate_all_day_event_dates`
+- [ ] 1032 · `ical_validate_event_duration`
+- [ ] 1033 · `ical_preview_calendar_month_grid`
+- [ ] 1034 · `ical_preview_calendar_agenda`
+- [ ] 1035 · `ical_export_calendar_feed_diagnostics`
+
+### 70. Yerel e-ticaret belge ve vergi denetimi
+
+Ücretsiz araştırma referansı: https://github.com/woocommerce/woocommerce
+
+- [ ] 1036 · `shopdoc_inspect_order_item_tax_breakdown`
+- [ ] 1037 · `shopdoc_inspect_order_rounding_policy`
+- [ ] 1038 · `shopdoc_validate_currency_precision`
+- [ ] 1039 · `shopdoc_detect_inconsistent_order_totals`
+- [ ] 1040 · `shopdoc_inspect_shipping_tax_totals`
+- [ ] 1041 · `shopdoc_inspect_coupon_application_order`
+- [ ] 1042 · `shopdoc_inspect_order_fee_breakdown`
+- [ ] 1043 · `shopdoc_inspect_refund_balance`
+- [ ] 1044 · `shopdoc_preview_order_receipt_layout`
+- [ ] 1045 · `shopdoc_preview_order_packing_list`
+- [ ] 1046 · `shopdoc_preview_product_price_display`
+- [ ] 1047 · `shopdoc_preview_tax_display_comparison`
+- [ ] 1048 · `shopdoc_validate_checkout_address_fields`
+- [ ] 1049 · `shopdoc_audit_guest_checkout_policy`
+- [ ] 1050 · `shopdoc_export_redacted_tax_summary`
+
+### 71. WordPress yorum ve moderasyon
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 1051 · `commentqa_inspect_comment_thread_depth`
+- [ ] 1052 · `commentqa_detect_orphan_comment_parents`
+- [ ] 1053 · `commentqa_detect_duplicate_comment_candidates`
+- [ ] 1054 · `commentqa_inspect_comment_link_count_distribution`
+- [ ] 1055 · `commentqa_inspect_comment_moderation_policy`
+- [ ] 1056 · `commentqa_audit_comment_author_url_safety`
+- [ ] 1057 · `commentqa_audit_comment_reply_visibility`
+- [ ] 1058 · `commentqa_preview_comment_thread_reparenting`
+- [ ] 1059 · `commentqa_preview_comment_bulk_status_change`
+- [ ] 1060 · `commentqa_preview_comment_anonymization`
+- [ ] 1061 · `commentqa_preview_comment_retention_cleanup`
+- [ ] 1062 · `commentqa_inspect_pingback_configuration`
+- [ ] 1063 · `commentqa_inspect_trackback_configuration`
+- [ ] 1064 · `commentqa_inspect_comment_notification_rules`
+- [ ] 1065 · `commentqa_export_comment_moderation_summary`
+
+### 72. Ücretsiz WP-CLI paketleri ve sağlık kontrolleri
+
+Ücretsiz araştırma referansı: https://github.com/wp-cli/doctor-command
+
+- [ ] 1066 · `healthops_inspect_available_doctor_checks`
+- [ ] 1067 · `healthops_evaluate_cron_health`
+- [ ] 1068 · `healthops_evaluate_disk_space_health`
+- [ ] 1069 · `healthops_evaluate_database_connection_health`
+- [ ] 1070 · `healthops_evaluate_object_cache_health`
+- [ ] 1071 · `healthops_evaluate_php_extension_requirements`
+- [ ] 1072 · `healthops_evaluate_php_memory_limit_health`
+- [ ] 1073 · `healthops_evaluate_upload_limits_health`
+- [ ] 1074 · `healthops_evaluate_temp_directory_health`
+- [ ] 1075 · `healthops_evaluate_filesystem_writeability_health`
+- [ ] 1076 · `healthops_evaluate_core_update_health`
+- [ ] 1077 · `healthops_evaluate_plugin_update_health`
+- [ ] 1078 · `healthops_evaluate_theme_update_health`
+- [ ] 1079 · `healthops_evaluate_timezone_configuration_health`
+- [ ] 1080 · `healthops_export_doctor_check_results`
+
+### 73. Redis ve nesne önbelleği
+
+Ücretsiz araştırma referansı: https://github.com/rhubarbgroup/redis-cache
+
+- [ ] 1081 · `objectcache_inspect_cache_backend_version`
+- [ ] 1082 · `objectcache_inspect_cache_connection_status`
+- [ ] 1083 · `objectcache_inspect_cache_key_prefix`
+- [ ] 1084 · `objectcache_inspect_cache_group_configuration`
+- [ ] 1085 · `objectcache_inspect_cache_memory_usage`
+- [ ] 1086 · `objectcache_inspect_cache_eviction_policy`
+- [ ] 1087 · `objectcache_inspect_cache_hit_ratio`
+- [ ] 1088 · `objectcache_inspect_cache_expiration_policy`
+- [ ] 1089 · `objectcache_inspect_cache_serialization_support`
+- [ ] 1090 · `objectcache_inspect_cache_compression_support`
+- [ ] 1091 · `objectcache_detect_cache_prefix_collision`
+- [ ] 1092 · `objectcache_preview_cache_group_invalidation`
+- [ ] 1093 · `objectcache_preview_cache_namespace_flush`
+- [ ] 1094 · `objectcache_compare_cached_uncached_response`
+- [ ] 1095 · `objectcache_export_cache_backend_diagnostics`
+
+### 74. CDN olmadan yerel asset derleme
+
+Ücretsiz araştırma referansı: https://github.com/evanw/esbuild
+
+- [ ] 1096 · `assetbuild_inspect_module_entrypoints`
+- [ ] 1097 · `assetbuild_map_javascript_import_graph`
+- [ ] 1098 · `assetbuild_map_css_import_graph`
+- [ ] 1099 · `assetbuild_detect_circular_module_imports`
+- [ ] 1100 · `assetbuild_detect_unresolved_imports`
+- [ ] 1101 · `assetbuild_inspect_bundle_dependency_sizes`
+- [ ] 1102 · `assetbuild_preview_js_minification`
+- [ ] 1103 · `assetbuild_preview_css_minification`
+- [ ] 1104 · `assetbuild_preview_tree_shaking`
+- [ ] 1105 · `assetbuild_preview_code_splitting`
+- [ ] 1106 · `assetbuild_preview_content_hash_filenames`
+- [ ] 1107 · `assetbuild_preview_asset_dependency_manifest`
+- [ ] 1108 · `assetbuild_validate_asset_public_paths`
+- [ ] 1109 · `assetbuild_validate_browser_target_compatibility`
+- [ ] 1110 · `assetbuild_export_bundle_analysis`
+
+### 75. Ücretsiz eklenti bağımlılık ve güncelleme planı
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/wordpress-develop
+
+- [ ] 1111 · `pluginlife_inspect_plugin_required_wp_version`
+- [ ] 1112 · `pluginlife_inspect_plugin_required_php_version`
+- [ ] 1113 · `pluginlife_inspect_plugin_dependency_graph`
+- [ ] 1114 · `pluginlife_detect_plugin_dependency_cycles`
+- [ ] 1115 · `pluginlife_detect_missing_plugin_dependencies`
+- [ ] 1116 · `pluginlife_preview_plugin_activation_order`
+- [ ] 1117 · `pluginlife_preview_plugin_deactivation_impact`
+- [ ] 1118 · `pluginlife_inspect_plugin_update_changelog`
+- [ ] 1119 · `pluginlife_inspect_plugin_update_requirements`
+- [ ] 1120 · `pluginlife_preview_plugin_upgrade_plan`
+- [ ] 1121 · `pluginlife_preview_plugin_rollback_plan`
+- [ ] 1122 · `pluginlife_inspect_plugin_network_activation_impact`
+- [ ] 1123 · `pluginlife_detect_duplicate_plugin_slugs`
+- [ ] 1124 · `pluginlife_inspect_plugin_mu_status`
+- [ ] 1125 · `pluginlife_export_plugin_dependency_inventory`
+
+### 76. Ücretsiz tema geliştirme ve şablon denetimi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/theme-check
+
+- [ ] 1126 · `templatelife_inspect_child_theme_parent_mapping`
+- [ ] 1127 · `templatelife_inspect_template_file_references`
+- [ ] 1128 · `templatelife_detect_missing_template_parts`
+- [ ] 1129 · `templatelife_detect_duplicate_template_slugs`
+- [ ] 1130 · `templatelife_inspect_template_post_type_scope`
+- [ ] 1131 · `templatelife_preview_template_assignment_changes`
+- [ ] 1132 · `templatelife_preview_template_part_replacement`
+- [ ] 1133 · `templatelife_inspect_template_customization_status`
+- [ ] 1134 · `templatelife_preview_template_reset_to_theme`
+- [ ] 1135 · `templatelife_preview_child_theme_override_diff`
+- [ ] 1136 · `templatelife_inspect_classic_theme_support_flags`
+- [ ] 1137 · `templatelife_inspect_theme_script_dependencies`
+- [ ] 1138 · `templatelife_validate_theme_screenshot_metadata`
+- [ ] 1139 · `templatelife_audit_theme_textdomain_loading`
+- [ ] 1140 · `templatelife_export_template_override_manifest`
+
+### 77. Yerel tarayıcı ağ ve hata teşhisi
+
+Ücretsiz araştırma referansı: https://github.com/microsoft/playwright
+
+- [ ] 1141 · `browserqa_capture_console_errors`
+- [ ] 1142 · `browserqa_capture_unhandled_page_errors`
+- [ ] 1143 · `browserqa_capture_failed_network_requests`
+- [ ] 1144 · `browserqa_inspect_document_ready_state`
+- [ ] 1145 · `browserqa_inspect_dynamic_import_failures`
+- [ ] 1146 · `browserqa_inspect_csp_violation_events`
+- [ ] 1147 · `browserqa_detect_duplicate_dom_ids`
+- [ ] 1148 · `browserqa_inspect_iframe_load_status`
+- [ ] 1149 · `browserqa_inspect_local_storage_usage`
+- [ ] 1150 · `browserqa_inspect_session_storage_usage`
+- [ ] 1151 · `browserqa_inspect_service_worker_registration`
+- [ ] 1152 · `browserqa_inspect_browser_permission_requests`
+- [ ] 1153 · `browserqa_test_page_with_javascript_disabled`
+- [ ] 1154 · `browserqa_test_page_under_slow_connection`
+- [ ] 1155 · `browserqa_export_sanitized_browser_trace`
+
+### 78. Erişilebilir renk ve tasarım token hesabı
+
+Ücretsiz araştırma referansı: https://github.com/culori/culori
+
+- [ ] 1156 · `colorqa_convert_color_spaces`
+- [ ] 1157 · `colorqa_calculate_relative_luminance`
+- [ ] 1158 · `colorqa_calculate_palette_contrast_matrix`
+- [ ] 1159 · `colorqa_detect_out_of_gamut_colors`
+- [ ] 1160 · `colorqa_preview_oklch_palette_steps`
+- [ ] 1161 · `colorqa_preview_color_temperature_variants`
+- [ ] 1162 · `colorqa_preview_semantic_color_roles`
+- [ ] 1163 · `colorqa_preview_dark_theme_palette`
+- [ ] 1164 · `colorqa_preview_color_vision_simulation`
+- [ ] 1165 · `colorqa_inspect_gradient_stop_contrast`
+- [ ] 1166 · `colorqa_preview_color_token_aliases`
+- [ ] 1167 · `colorqa_validate_color_token_references`
+- [ ] 1168 · `colorqa_compare_palette_perceptual_distance`
+- [ ] 1169 · `colorqa_preview_contrast_preserving_color_adjustments`
+- [ ] 1170 · `colorqa_export_color_accessibility_manifest`
+
+### 79. Müşteri düzenleme alanı ve önizleme sözleşmesi
+
+Ücretsiz araştırma referansı: https://github.com/WordPress/gutenberg
+
+- [ ] 1171 · `editcontract_inspect_block_content_attributes`
+- [ ] 1172 · `editcontract_inspect_block_presentation_attributes`
+- [ ] 1173 · `editcontract_inspect_content_only_editing_support`
+- [ ] 1174 · `editcontract_inspect_block_lock_inheritance`
+- [ ] 1175 · `editcontract_inspect_template_lock_inheritance`
+- [ ] 1176 · `editcontract_preview_content_only_mode`
+- [ ] 1177 · `editcontract_preview_allowed_blocks_policy`
+- [ ] 1178 · `editcontract_preview_customer_editor_role_policy`
+- [ ] 1179 · `editcontract_detect_hardcoded_customer_text`
+- [ ] 1180 · `editcontract_detect_hardcoded_customer_image_urls`
+- [ ] 1181 · `editcontract_detect_unbound_dynamic_business_values`
+- [ ] 1182 · `editcontract_inspect_editor_placeholder_behavior`
+- [ ] 1183 · `editcontract_inspect_editor_help_text_coverage`
+- [ ] 1184 · `editcontract_validate_content_presentation_separation`
+- [ ] 1185 · `editcontract_export_customer_editing_contract`
+
+### 80. Yerel semantik içerik keşfi
+
+Ücretsiz araştırma referansı: https://github.com/ggml-org/llama.cpp
+
+- [ ] 1186 · `semanticlocal_inspect_local_model_availability`
+- [ ] 1187 · `semanticlocal_inspect_local_model_license_metadata`
+- [ ] 1188 · `semanticlocal_inspect_embedding_dimension`
+- [ ] 1189 · `semanticlocal_validate_embedding_input_limits`
+- [ ] 1190 · `semanticlocal_preview_content_chunking`
+- [ ] 1191 · `semanticlocal_preview_heading_aware_chunking`
+- [ ] 1192 · `semanticlocal_preview_metadata_filter_mapping`
+- [ ] 1193 · `semanticlocal_inspect_local_index_storage`
+- [ ] 1194 · `semanticlocal_estimate_local_embedding_resource_usage`
+- [ ] 1195 · `semanticlocal_compare_chunk_overlap_settings`
+- [ ] 1196 · `semanticlocal_test_semantic_query_fixture`
+- [ ] 1197 · `semanticlocal_inspect_embedding_version_drift`
+- [ ] 1198 · `semanticlocal_preview_incremental_reindex_plan`
+- [ ] 1199 · `semanticlocal_preview_index_delete_scope`
+- [ ] 1200 · `semanticlocal_export_local_retrieval_diagnostics`
