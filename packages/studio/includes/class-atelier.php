@@ -48,7 +48,7 @@ final class Atelier {
 					'limitations' => 'Requires a verified pinned renderer image and trusted Docker host. WordPress does not execute the experiment or manage containers. Never claim rendered evidence without a successful real run.',
 				),
 				'implementation'    => 'Use existing capability discovery, preview-design and compile-design for supported native structures. For owner-selected design-first runs use atelier-preview-creative for original scoped layouts with native content. Discover reviewed interactive adapters with atelier-components. Other interactions require reviewed component code and staging tests. Record draft review, repair-plan, new capture and finish-review; never execute arbitrary code or publish from the journal.',
-				'composition_qa'   => array(
+				'composition_qa'    => array(
 					'status' => 'EXTERNAL_BROWSER_RUNTIME_REQUIRED',
 					'tools'  => 'scripts/atelier/capture.mjs, worker.mjs and site-qa.mjs',
 					'focus'  => 'Inspect lower-page samples, edge-aligned text and controls, CTA/footer joins, reading measure and cross-page alignment/rhythm. Treat signals as advisory; preserve intentional full-bleed and varied compositions. Record real evidence and retest after repairs.',
