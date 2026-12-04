@@ -58,11 +58,12 @@ final class Capability_Choices {
 			foreach ( $result['candidates'] as $group => $rows ) {
 				foreach ( $rows as $row ) {
 					$candidates[ $row['id'] ] = array(
-						'id'     => $row['id'],
-						'title'  => $row['title'],
-						'status' => $row['status'],
-						'group'  => $group,
-						'block'  => $row['block'],
+						'id'         => $row['id'],
+						'title'      => $row['title'],
+						'status'     => $row['status'],
+						'group'      => $group,
+						'block'      => $row['block'],
+						'source_ids' => $row['source_ids'] ?? array(),
 					);
 				}
 			}
