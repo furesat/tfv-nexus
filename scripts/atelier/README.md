@@ -77,18 +77,30 @@ test user. Do not commit storage state.
 
     node scripts/atelier/capture.mjs --url 'https://staging.example.org/draft-preview' --out /private/path/capture-01
 
-Captures first-viewport desktop, tablet and mobile PNGs plus measured overflow,
-headings and broken-image signals. It blocks intercepted cross-origin traffic,
+Captures first-viewport desktop, tablet and mobile PNGs, up to three lower-page scroll samples per viewport, measured DOM composition geometry, headings and broken-image signals. The capture records advisory edge-aligned text/buttons, CTA/footer joins, long text measures and heading scale. Preserve intentional full-bleed art direction; inspect findings in actual screenshots. It blocks intercepted cross-origin traffic,
 non-read methods and WebSockets; this is **not a security sandbox**. Redirects
 and GET-side effects remain possible; use staging only. External resources
 may be missing because of the network policy. Never use to run unknown code.
-Full-page capture, keyboard and form tests remain separate requirements.
+Scroll samples are not exhaustive full-page coverage; inspect unsampled sections, keyboard and forms separately.
 
 ## Compare concept and implementation
 
     node scripts/atelier/worker.mjs --review-build /private/path/attempt-01/02-prototype.png /private/path/capture-01 --out /private/path/review-01
 
 The script checks file hashes and prepares a local review packet. Supply its images to the connected client for actual visual evaluation. The packet itself contains no model judgment. Fix the draft and capture again in a new directory.
+
+## Whole-site composition review
+
+Capture each authorized staging route separately. Then compare explicit page
+captures with:
+
+    node scripts/atelier/site-qa.mjs --out /private/path/site-review-01 --page home /private/path/home-capture --page technology /private/path/technology-capture
+
+The report highlights coarse repeated section rhythm and content-inset drift
+at each viewport, not aesthetic quality or a clone verdict. Inspect all page
+screens and distinguish deliberate variation from missing wrappers. Route
+labels and manifests are operator-supplied, not signed proof of page identity.
+Never equate a report with visual review, accessibility or release approval.
 
 ## Connect to the WordPress journal
 
