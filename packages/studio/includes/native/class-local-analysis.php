@@ -4,13 +4,18 @@
  *
  * @package TFV\Studio
  */
+
 namespace TFV\Studio\Native;
 
 defined( 'ABSPATH' ) || exit;
 
 /** No file paths, network requests, database queries or content writes. */
 final class Local_Analysis {
-    /** @return array Tool contracts. */
+    /**
+     * List the stable local tool contracts.
+     *
+     * @return array Tool contracts.
+     */
     public static function catalogue() {
         return array(
 			'csvdata_inspect_delimiter' => array('description'=>'Determine candidate delimiter from consistent record widths; no import.','fields'=>array('csv'=>'s')),
@@ -115,13 +120,21 @@ final class Local_Analysis {
 			'csvdata_export_rejected_rows' => array('description'=>'Export explicitly selected CSV data record numbers as CSV, neutralizing formula-like cells; no file saved.','fields'=>array('csv'=>'s','rows'=>'a')),
 		);
     }
-    /** Validate bounded JSON-compatible arguments and execute the named operation. */
+    /**
+     * Validate bounded arguments, run one named analysis, and bound its JSON result.
+     *
+     * @param mixed $name Stable operation name.
+     * @param array $a Validated operation arguments.
+     * @return mixed Result of the local operation.
+     * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+     * @throws \RuntimeException If the supplied input is invalid or exceeds an operation limit.
+     */
     public static function run( $name, array $a ) {
         $spec = self::catalogue()[ $name ] ?? null;
         if ( ! $spec || array_diff_key( $a, $spec['fields'] ) || array_diff_key( $spec['fields'], $a ) ) {
             throw new \InvalidArgumentException( 'Unknown operation or missing/unknown input.' );
         }
-        $json = json_encode( $a, JSON_UNESCAPED_UNICODE, 32 );
+        $json = self::encode_json( $a );
         if ( ! is_string( $json ) || strlen( $json ) > 262144 ) {
             throw new \InvalidArgumentException( 'Input must be JSON-compatible and at most 256 KiB.' );
         }
@@ -131,16 +144,24 @@ final class Local_Analysis {
             if ( ! $valid ) { throw new \InvalidArgumentException( 'Invalid argument type or size.' ); }
         }
         $out = self::dispatch( $name, $a );
-        $encoded = json_encode( $out, JSON_UNESCAPED_UNICODE, 32 );
+        $encoded = self::encode_json( $out );
         if ( ! is_string( $encoded ) || strlen( $encoded ) > 524288 ) { throw new \RuntimeException( 'Output exceeds safe size or cannot be encoded.' ); }
         return $out;
     }
+    /**
+     * Dispatch a validated operation to its local algorithm.
+     *
+     * @param mixed $name Stable operation name.
+     * @param array $a Validated operation arguments.
+     * @return mixed Result of the local operation.
+     * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+     */
     private static function dispatch( $name, array $a ) {
         switch ( $name ) {
             case 'csvdata_inspect_delimiter':
                 $scores = array(); foreach (array(',', ';', "\t", '|') as $delimiter) { try { $rows = self::csv($a['csv'], $delimiter); } catch (\InvalidArgumentException $e) { $scores[$delimiter] = 0; continue; } $widths = array_map('count', $rows); $scores[$delimiter] = count($widths) > 1 && count(array_unique($widths)) === 1 ? $widths[0] : 0; } arsort($scores); $best = max($scores); $matches = array_keys($scores, $best, true); return array('delimiter' => $best > 1 && count($matches) === 1 ? $matches[0] : null, 'scores' => $scores);
             case 'csvdata_inspect_encoding':
-                $bytes = base64_decode($a['base64'], true); if ($bytes === false) { throw new \InvalidArgumentException('Invalid base64.'); } $bom = substr($bytes,0,3) === "\xef\xbb\xbf" ? 'UTF-8' : (substr($bytes,0,2) === "\xff\xfe" ? 'UTF-16LE' : (substr($bytes,0,2) === "\xfe\xff" ? 'UTF-16BE' : null)); return array('bom'=>$bom,'valid_utf8'=>preg_match('//u',$bytes)===1,'bytes'=>strlen($bytes));
+                $bytes = self::decode_base64( $a['base64'] ); if ($bytes === false) { throw new \InvalidArgumentException('Invalid base64.'); } $bom = substr($bytes,0,3) === "\xef\xbb\xbf" ? 'UTF-8' : (substr($bytes,0,2) === "\xff\xfe" ? 'UTF-16LE' : (substr($bytes,0,2) === "\xfe\xff" ? 'UTF-16BE' : null)); return array('bom'=>$bom,'valid_utf8'=>preg_match('//u',$bytes)===1,'bytes'=>strlen($bytes));
             case 'csvdata_profile_columns':
                 list($headers,$rows)=self::table($a['csv']); $out=array(); foreach($headers as $i=>$h){$values=array_column($rows,$i);$nonempty=array_values(array_filter($values,static function($v){return $v!=='';}));$out[$h]=array('empty'=>count($values)-count($nonempty),'nonempty'=>count($nonempty),'distinct'=>count(array_unique($nonempty,SORT_STRING)));} return array('rows'=>count($rows),'columns'=>$out);
             case 'csvdata_infer_column_types':
@@ -204,9 +225,9 @@ final class Local_Analysis {
             case 'captionqa_detect_overlapping_cues':
                 $c=self::cue_records($a['cues']);$out=array();foreach($c as $i=>$x){foreach(array_slice($c,$i+1,null,true) as $j=>$y){$overlap=min($x['end_ms'],$y['end_ms'])-max($x['start_ms'],$y['start_ms']);if($overlap>0)$out[]=array('first'=>$i,'second'=>$j,'overlap_ms'=>$overlap);if(count($out)>=5000)return array('overlaps'=>$out,'truncated'=>true);}}return array('overlaps'=>$out,'truncated'=>false);
             case 'captionqa_detect_caption_reading_speed':
-                if($a['max_cps']<=0)throw new \InvalidArgumentException('Positive threshold required.');$out=array();foreach(self::cue_records($a['cues']) as $i=>$v){$d=$v['end_ms']-$v['start_ms'];$cps=$d>0?self::chars(trim(strip_tags($v['text'])))*1000/$d:null;if($cps===null||$cps>$a['max_cps'])$out[]=array('index'=>$i,'cps'=>$cps);}return array('flagged'=>$out);
+                if($a['max_cps']<=0)throw new \InvalidArgumentException('Positive threshold required.');$out=array();foreach(self::cue_records($a['cues']) as $i=>$v){$d=$v['end_ms']-$v['start_ms'];$cps=$d>0?self::chars(trim(self::caption_text($v['text'])))*1000/$d:null;if($cps===null||$cps>$a['max_cps'])$out[]=array('index'=>$i,'cps'=>$cps);}return array('flagged'=>$out);
             case 'captionqa_detect_caption_line_length':
-                if($a['max_chars']<1||$a['max_chars']>1000)throw new \InvalidArgumentException('Invalid threshold.');$out=array();foreach(self::cue_records($a['cues']) as $i=>$v){foreach(explode("\n",strip_tags($v['text'])) as $j=>$line){$n=self::chars($line);if($n>$a['max_chars'])$out[]=array('index'=>$i,'line'=>$j+1,'characters'=>$n);}}return array('flagged'=>$out);
+                if($a['max_chars']<1||$a['max_chars']>1000)throw new \InvalidArgumentException('Invalid threshold.');$out=array();foreach(self::cue_records($a['cues']) as $i=>$v){foreach(explode("\n",self::caption_text($v['text'])) as $j=>$line){$n=self::chars($line);if($n>$a['max_chars'])$out[]=array('index'=>$i,'line'=>$j+1,'characters'=>$n);}}return array('flagged'=>$out);
             case 'captionqa_detect_missing_speaker_labels':
                 $out=array();foreach(self::cue_records($a['cues']) as $i=>$v){if(!preg_match('/^(?:<v[ \t]+[^>]+>|[\p{L}\p{N} _-]{1,40}:)/u',trim($v['text'])))$out[]=$i;}return array('unlabelled_indices'=>$out,'heuristic'=>true);
             case 'captionqa_preview_caption_time_shift':
@@ -334,109 +355,492 @@ final class Local_Analysis {
             case 'staticweb_validate_static_external_links':
                 self::strings($a['urls']);$bad=array();foreach($a['urls'] as $i=>$v){if(!self::http_url($v))$bad[]=$i;}return array('invalid_indices'=>$bad,'reachability_checked'=>false);
             case 'staticweb_validate_static_canonical_urls':
-                $bad=array();$targets=array();foreach($a['canonicals'] as $path=>$url){if(!self::public_path($path)||!is_string($url)||!self::http_url($url)||strtolower((string)parse_url($url,PHP_URL_HOST))!==strtolower($a['host'])||parse_url($url,PHP_URL_FRAGMENT)!==null)$bad[]=$path;else $targets[]=$url;}return array('invalid_pages'=>$bad,'repeated_targets'=>self::duplicates($targets),'network_checked'=>false);
+                $bad=array();$targets=array();foreach($a['canonicals'] as $path=>$url){if(!self::public_path($path)||!is_string($url)||!self::http_url($url)||strtolower((string)self::url_parts($url,PHP_URL_HOST))!==strtolower($a['host'])||self::url_parts($url,PHP_URL_FRAGMENT)!==null)$bad[]=$path;else $targets[]=$url;}return array('invalid_pages'=>$bad,'repeated_targets'=>self::duplicates($targets),'network_checked'=>false);
             case 'csvdata_export_rejected_rows':
-                list($headers,$rows)=self::table($a['csv']);$selected=array();foreach($a['rows'] as $i){if(!is_int($i)||$i<2||$i>count($rows)+1)throw new \InvalidArgumentException('Invalid record number.');$selected[$i]=$rows[$i-2];}ksort($selected);$stream=fopen('php://memory','r+');$neutralized=0;try{foreach(array_merge(array($headers),array_values($selected)) as $row){foreach($row as &$v){if(preg_match('/^[\s]*[=+@-]/',$v)||preg_match('/^[\t\r]/',$v)){$v="'".$v;$neutralized++;}}unset($v);fputcsv($stream,$row,',','"','');}rewind($stream);$text=stream_get_contents($stream);}finally{fclose($stream);}return array('csv'=>$text,'records'=>count($selected),'neutralized_cells'=>$neutralized);
+                list($headers,$rows)=self::table($a['csv']);$selected=array();foreach($a['rows'] as $i){if(!is_int($i)||$i<2||$i>count($rows)+1)throw new \InvalidArgumentException('Invalid record number.');$selected[$i]=$rows[$i-2];}ksort($selected);$stream=self::open_memory();$neutralized=0;try{foreach(array_merge(array($headers),array_values($selected)) as $row){foreach($row as &$v){if(preg_match('/^[\s]*[=+@-]/',$v)||preg_match('/^[\t\r]/',$v)){$v="'".$v;$neutralized++;}}unset($v);fputcsv($stream,$row,',','"','');}rewind($stream);$text=stream_get_contents($stream);}finally{self::close_memory( $stream );}return array('csv'=>$text,'records'=>count($selected),'neutralized_cells'=>$neutralized);
             default: throw new \InvalidArgumentException( 'Unknown analysis.' );
         }
     }
-	/** Parse a bounded CSV using explicit RFC-style quote handling. */
+	/**
+	 * Parse a bounded UTF-8 CSV using explicit quote checks.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @param mixed $delimiter Single CSV delimiter.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function csv( $text, $delimiter = ',' ) {
 		if ( substr( $text, 0, 3 ) === "\xef\xbb\xbf" ) { $text = substr( $text, 3 ); }
 		if ( preg_match( '//u', $text ) !== 1 || strpos( $text, "\0" ) !== false ) { throw new \InvalidArgumentException( 'CSV must contain UTF-8 text without NUL.' ); }
 		self::csv_quotes( $text, $delimiter );
-		$stream = fopen( 'php://memory', 'r+' );
+		$stream = self::open_memory();
 		try {
-			fwrite( $stream, $text ); rewind( $stream ); $rows = array();
-			while ( ( $row = fgetcsv( $stream, 0, $delimiter, '"', '' ) ) !== false ) {
+			self::write_memory( $stream, $text );
+			rewind( $stream );
+			$rows = array();
+			while ( true ) {
+				$row = fgetcsv( $stream, 0, $delimiter, '"', '' );
+				if ( false === $row ) {
+					break;
+				}
 				if ( $row === array( null ) ) { continue; }
 				if ( count( $row ) > 100 || count( $rows ) >= 1001 ) { throw new \InvalidArgumentException( 'CSV exceeds 100 columns or 1000 data records.' ); }
 				$rows[] = $row;
 			}
 			return $rows;
-		} finally { fclose( $stream ); }
+		} finally { self::close_memory( $stream ); }
 	}
+	/**
+	 * Return unique CSV headers and consistently sized records.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function table( $text ) {
 		$rows = self::csv( $text ); $headers = array_shift( $rows );
 		if ( ! $headers || in_array( '', $headers, true ) || count( array_unique( $headers, SORT_STRING ) ) !== count( $headers ) ) { throw new \InvalidArgumentException( 'CSV requires nonempty, unique headers.' ); }
 		foreach ( $rows as $row ) { if ( count( $row ) !== count( $headers ) ) { throw new \InvalidArgumentException( 'Inconsistent CSV record widths.' ); } }
 		return array( $headers, $rows );
 	}
+	/**
+	 * Resolve a column name to its exact position.
+	 *
+	 * @param mixed $headers CSV header labels.
+	 * @param mixed $key Property or column key.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function column( $headers, $key ) { $i = array_search( $key, $headers, true ); if ( $i === false ) { throw new \InvalidArgumentException( 'Unknown column.' ); } return $i; }
+	/**
+	 * Validate a bounded list of nonempty strings.
+	 *
+	 * @param mixed $values Supplied values.
+	 * @param mixed $max Maximum accepted items.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function strings( $values, $max = 1000 ) { if ( ! is_array( $values ) || array_values( $values ) !== $values || count( $values ) > $max ) { throw new \InvalidArgumentException( 'Invalid string list.' ); } foreach ( $values as $v ) { if ( ! is_string( $v ) || $v === '' ) { throw new \InvalidArgumentException( 'Nonempty string required.' ); } } }
+	/**
+	 * Validate a bounded list of finite numbers.
+	 *
+	 * @param mixed $values Supplied values.
+	 * @param mixed $max Maximum accepted items.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function numbers( $values, $max = 1000 ) { if ( ! is_array( $values ) || count( $values ) > $max || array_values( $values ) !== $values ) { throw new \InvalidArgumentException( 'Invalid numeric list.' ); } foreach ( $values as $v ) { if ( ! self::number( $v ) ) { throw new \InvalidArgumentException( 'Finite number required.' ); } } }
+	/**
+	 * Determine whether a value is a finite numeric primitive.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function number( $v ) { return ( is_int( $v ) || is_float( $v ) ) && is_finite( (float) $v ); }
+	/**
+	 * Count UTF-8 code points without changing the input.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function chars( $text ) { $n = preg_match_all( '/./us', $text ); if ( $n === false ) { throw new \InvalidArgumentException( 'Invalid UTF-8.' ); } return $n; }
+	/**
+	 * Convert an opaque hexadecimal color to normalized RGB.
+	 *
+	 * @param mixed $s Supplied string or color.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function rgb( $s ) { if ( ! preg_match( '/^#[0-9a-f]{6}$/iD', $s ) ) { throw new \InvalidArgumentException( 'Expected opaque #RRGGBB.' ); } return array( hexdec( substr( $s, 1, 2 ) ) / 255, hexdec( substr( $s, 3, 2 ) ) / 255, hexdec( substr( $s, 5, 2 ) ) / 255 ); }
+	/**
+	 * Convert normalized sRGB components to linear RGB.
+	 *
+	 * @param mixed $rgb RGB color components.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function linear( $rgb ) { return array_map( static function ( $v ) { return $v <= 0.04045 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 ); }, $rgb ); }
+	/**
+	 * Calculate WCAG relative luminance from RGB.
+	 *
+	 * @param mixed $rgb RGB color components.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function lum( $rgb ) { list( $r, $g, $b ) = self::linear( $rgb ); return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b; }
+	/**
+	 * Calculate the luminance contrast ratio between two colors.
+	 *
+	 * @param mixed $x First color or value.
+	 * @param mixed $y Second color or value.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function contrast( $x, $y ) { $a = self::lum( $x ); $b = self::lum( $y ); return ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 ); }
+	/**
+	 * Convert an RGB color into OKLab coordinates.
+	 *
+	 * @param mixed $rgb RGB color components.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function oklab( $rgb ) { list( $r, $g, $b ) = self::linear( $rgb ); $l = pow( 0.4122214708*$r+0.5363325363*$g+0.0514459929*$b, 1/3 ); $m = pow( 0.2119034982*$r+0.6806995451*$g+0.1073969566*$b, 1/3 ); $s = pow( 0.0883024619*$r+0.2817188376*$g+0.6299787005*$b, 1/3 ); return array( 0.2104542553*$l+0.7936177850*$m-0.0040720468*$s, 1.9779984951*$l-2.4285922050*$m+0.4505937099*$s, 0.0259040371*$l+0.7827717662*$m-0.8086757660*$s ); }
+	/**
+	 * Convert OKLab coordinates to linear RGB.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function inverse_oklab( $v ) { list( $l, $a, $b ) = $v; if ( max( abs($l), abs($a), abs($b) ) > 10 ) { throw new \InvalidArgumentException( 'OKLab coordinates outside supported range.' ); } $x=pow($l+0.3963377774*$a+0.2158037573*$b,3);$y=pow($l-0.1055613458*$a-0.0638541728*$b,3);$z=pow($l-0.0894841775*$a-1.2914855480*$b,3);return array(4.0767416621*$x-3.3077115913*$y+0.2309699292*$z,-1.2684380046*$x+2.6097574011*$y-0.3413193965*$z,-0.0041960863*$x-0.7034186147*$y+1.7076147010*$z); }
+	/**
+	 * Encode a linear RGB color as a hexadecimal color.
+	 *
+	 * @param mixed $rgb RGB color components.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function hex_linear( $rgb ) { $out='#';foreach($rgb as $v){$v=max(0,min(1,$v));$s=$v<=0.0031308?12.92*$v:1.055*pow($v,1/2.4)-0.055;$out.=sprintf('%02x',(int)round(255*$s));}return $out; }
+	/**
+	 * Validate and resolve supplied color token definitions.
+	 *
+	 * @param mixed $tokens Supplied token definitions.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function tokens( $tokens ) {
 		if ( count( $tokens ) > 128 ) { throw new \InvalidArgumentException( 'Too many tokens.' ); }
 		$resolved=array();$errors=array();foreach($tokens as $name=>$value){$key=$name;$seen=array();while(true){if(isset($seen[$key])){$errors[$name]='cycle';break;}$seen[$key]=true;if(!array_key_exists($key,$tokens)){$errors[$name]='missing_reference';break;}$v=$tokens[$key];if(!is_string($v)){$errors[$name]='invalid_value';break;}if(preg_match('/^\{([A-Za-z0-9_.-]+)\}$/D',$v,$m)){$key=$m[1];continue;}try{self::rgb($v);$resolved[$name]=strtolower($v);}catch(\InvalidArgumentException $e){$errors[$name]='invalid_color';}break;}}
 		return array('valid'=>!$errors,'resolved'=>$resolved,'errors'=>$errors);
 	}
+	/**
+	 * Validate a geographic coordinate position.
+	 *
+	 * @param mixed $p Supplied position or path.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function position( $p ) { self::numbers($p,3);if(count($p)<2||$p[0]<-180||$p[0]>180||$p[1]<-90||$p[1]>90){throw new \InvalidArgumentException('Invalid longitude/latitude position.');}return $p; }
+	/**
+	 * Validate nested coordinate arrays and collect positions.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @param mixed $depth Current nesting depth.
+	 * @param mixed $positions Collected coordinate positions.
+	 * @param mixed $minimum Minimum positions per list.
+	 * @param mixed $ring Whether the coordinates describe a closed ring.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function coordinate_tree( $v, $depth, &$positions, $minimum = 1, $ring = false ) {
 		if($depth===0){$positions[]=self::position($v);if(count($positions)>3000)throw new \InvalidArgumentException('Too many positions.');return;}
 		if(!is_array($v)||array_values($v)!==$v||count($v)<($depth===1?$minimum:1))throw new \InvalidArgumentException('Invalid coordinate nesting or minimum length.');
 		if($depth===1&&$ring&&$v[0]!=$v[count($v)-1])throw new \InvalidArgumentException('Polygon ring must be closed.');
 		foreach($v as $item)self::coordinate_tree($item,$depth-1,$positions,$minimum,$ring);
 	}
+	/**
+	 * Validate a supplied GeoJSON geometry and collect its coordinates.
+	 *
+	 * @param mixed $g Supplied geometry or graph.
+	 * @param mixed $positions Collected coordinate positions.
+	 * @param mixed $geometries Collected geometry metadata.
+	 * @param mixed $depth Current nesting depth.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function geo_geometry( $g, &$positions, &$geometries, $depth=0 ) {
 		if(!is_array($g)||$depth>8)throw new \InvalidArgumentException('Invalid geometry or nesting.');$type=$g['type']??'';
 		if($type==='GeometryCollection'){if(!isset($g['geometries'])||!is_array($g['geometries'])||array_values($g['geometries'])!==$g['geometries'])throw new \InvalidArgumentException('Invalid geometry collection.');foreach($g['geometries'] as $x)self::geo_geometry($x,$positions,$geometries,$depth+1);return;}
 		$depths=array('Point'=>0,'MultiPoint'=>1,'LineString'=>1,'MultiLineString'=>2,'Polygon'=>2,'MultiPolygon'=>3);if(!is_string($type)||!isset($depths[$type])||!isset($g['coordinates']))throw new \InvalidArgumentException('Unsupported geometry.');$ring=in_array($type,array('Polygon','MultiPolygon'),true);$min=$ring?4:(in_array($type,array('LineString','MultiLineString'),true)?2:1);self::coordinate_tree($g['coordinates'],$depths[$type],$positions,$min,$ring);$geometries[]=$g;if(count($geometries)>1000)throw new \InvalidArgumentException('Too many geometries.');
 	}
+	/**
+	 * Inspect bounded GeoJSON input and return its geometry inventory.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function geo( $v ) {
 		$type=$v['type']??'';$features=$type==='FeatureCollection'?($v['features']??null):($type==='Feature'?array($v):array(array('type'=>'Feature','geometry'=>$v,'properties'=>null)));
 		if(!is_array($features)||array_values($features)!==$features||count($features)>1000)throw new \InvalidArgumentException('Invalid feature collection.');$positions=array();$geometries=array();foreach($features as $f){if(!is_array($f)||($f['type']??'')!=='Feature'||!array_key_exists('geometry',$f)||!array_key_exists('properties',$f)||($f['properties']!==null&&!is_array($f['properties'])))throw new \InvalidArgumentException('Invalid feature.');if($f['geometry']!==null)self::geo_geometry($f['geometry'],$positions,$geometries);}return array('features'=>$features,'geometries'=>$geometries,'positions'=>$positions);
 	}
+	/**
+	 * Validate a bounded marker dataset.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function markers( $v ) { $out=array();foreach(self::geo($v)['features'] as $i=>$f){$g=$f['geometry'];if(($g['type']??'')!=='Point')continue;$label=$f['properties']['name']??('Point '.($i+1));$out[]=array('index'=>$i,'longitude'=>$g['coordinates'][0],'latitude'=>$g['coordinates'][1],'label'=>is_string($label)?$label:'Point '.($i+1));}return $out; }
+	/**
+	 * Validate normalized timed caption records.
+	 *
+	 * @param mixed $c Normalized caption records.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function cue_records( $c ) { if(!is_array($c)||array_values($c)!==$c||count($c)>500)throw new \InvalidArgumentException('At most 500 cues required.');foreach($c as $v){if(!is_array($v)||!isset($v['start_ms'],$v['end_ms'],$v['text'])||!is_int($v['start_ms'])||!is_int($v['end_ms'])||$v['start_ms']<0||$v['end_ms']<0||$v['start_ms']>359999999||$v['end_ms']>359999999||!is_string($v['text'])||preg_match('//u',$v['text'])!==1)throw new \InvalidArgumentException('Invalid cue record.');}return $c; }
+	/**
+	 * Convert a caption time string to milliseconds.
+	 *
+	 * @param mixed $s Supplied string or color.
+	 * @param mixed $sep Timecode separator.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function ms( $s, $sep ) { $escaped=preg_quote($sep,'/');if(!preg_match('/^(\d{2}):([0-5]\d):([0-5]\d)'.$escaped.'(\d{3})$/D',$s,$m))throw new \InvalidArgumentException('Expected HH:MM:SS timestamp.');return ((int)$m[1]*3600+(int)$m[2]*60+(int)$m[3])*1000+(int)$m[4]; }
+	/**
+	 * Parse supplied SRT or WebVTT caption text.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @param mixed $format Caption format.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function cues( $text, $format ) {
 		$text=str_replace(array("\r\n","\r"),"\n",$text);if(substr($text,0,3)==="\xef\xbb\xbf")$text=substr($text,3);$text=trim($text);if($format==='vtt'){if(!preg_match('/^WEBVTT(?:[ \t][^\n]*)?\n\n/',$text,$m))throw new \InvalidArgumentException('Expected WEBVTT header and text cues.');$text=substr($text,strlen($m[0]));}$out=array();$sep=$format==='srt'?',':'.';foreach(preg_split('/\n[ \t]*\n/',$text) as $block){$lines=explode("\n",$block);if($format==='srt'){if(!preg_match('/^\d+$/D',array_shift($lines)))throw new \InvalidArgumentException('Expected SRT cue number.');}elseif(strpos($lines[0],' --> ')===false){if(preg_match('/^(NOTE|STYLE|REGION)(?:\s|$)/',$lines[0]))throw new \InvalidArgumentException('Metadata blocks not supported.');array_shift($lines);}$time=array_shift($lines);if(!is_string($time)||!preg_match('/^(\S+) --> (\S+)$/D',$time,$m))throw new \InvalidArgumentException('Unsupported cue timing or settings.');$start=self::ms($m[1],$sep);$end=self::ms($m[2],$sep);if($end<=$start||!$lines)throw new \InvalidArgumentException('Invalid cue duration or text.');$out[]=array('start_ms'=>$start,'end_ms'=>$end,'text'=>implode("\n",$lines));}return self::cue_records($out);
 	}
+	/**
+	 * Format a millisecond caption timecode.
+	 *
+	 * @param mixed $ms Time in milliseconds.
+	 * @param mixed $sep Timecode separator.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function timecode( $ms, $sep ) { return sprintf('%02d:%02d:%02d%s%03d',intdiv($ms,3600000),intdiv($ms,60000)%60,intdiv($ms,1000)%60,$sep,$ms%1000); }
+	/**
+	 * Serialize caption records in the requested text format.
+	 *
+	 * @param mixed $c Normalized caption records.
+	 * @param mixed $format Caption format.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function format_cues( $c, $format ) { $out=$format==='vtt'?"WEBVTT\n\n":'';$sep=$format==='srt'?',':'.';foreach(self::cue_records($c) as $i=>$v){if($v['end_ms']<=$v['start_ms'])throw new \InvalidArgumentException('Invalid cue duration.');if($format==='srt')$out.=($i+1)."\n";$out.=self::timecode($v['start_ms'],$sep).' --> '.self::timecode($v['end_ms'],$sep)."\n".$v['text']."\n\n";}return $out; }
+	/**
+	 * Extract JSON-LD nodes from supplied structured data.
+	 *
+	 * @param mixed $d Supplied structured data.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function ld_nodes( $d ) { $nodes = isset($d['@graph']) ? $d['@graph'] : array($d);if(!is_array($nodes)||array_values($nodes)!==$nodes||count($nodes)>500)throw new \InvalidArgumentException('Expected bounded JSON-LD graph list.');foreach($nodes as $n){if(!is_array($n)||($n&&array_values($n)===$n))throw new \InvalidArgumentException('Expected JSON-LD node object.');}return $nodes; }
+	/**
+	 * Check required properties on a structured data node.
+	 *
+	 * @param mixed $n Node or numeric value.
+	 * @param mixed $type Expected node type.
+	 * @param mixed $keys Required property names.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function ld_required( $n, $type, $keys ) { $errors=array();$types=$n['@type']??null;if($types!==$type&&!(is_array($types)&&in_array($type,$types,true)))$errors[]='Expected '.$type;foreach($keys as $k){if(!array_key_exists($k,$n)||$n[$k]===null||$n[$k]===''||$n[$k]===array())$errors[]='Missing '.$k;}return $errors; }
+	/**
+	 * Validate a supplied structured data string property.
+	 *
+	 * @param mixed $n Node or numeric value.
+	 * @param mixed $key Property or column key.
+	 * @param mixed $errors Collected validation findings.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function ld_string( $n, $key, &$errors ) { if(!isset($n[$key])||!is_string($n[$key])||trim($n[$key])==='')$errors[]='Expected nonempty '.$key; }
-	private static function ld_url( $n, $key, &$errors ) { if(isset($n[$key])&&(!is_string($n[$key])||!filter_var($n[$key],FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($n[$key],PHP_URL_SCHEME)),array('http','https'),true)))$errors[]='Invalid HTTP(S) URL '.$key; }
+	/**
+	 * Validate the syntax of a supplied HTTP(S) structured data URL.
+	 *
+	 * @param mixed $n Node or numeric value.
+	 * @param mixed $key Property or column key.
+	 * @param mixed $errors Collected validation findings.
+	 * @return mixed Result of the local operation.
+	 */
+	private static function ld_url( $n, $key, &$errors ) { if(isset($n[$key])&&(!is_string($n[$key])||!filter_var($n[$key],FILTER_VALIDATE_URL)||!in_array(strtolower((string)self::url_parts($n[$key],PHP_URL_SCHEME)),array('http','https'),true)))$errors[]='Invalid HTTP(S) URL '.$key; }
+	/**
+	 * Validate a supplied ISO date string.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function iso_date( $v ) { if(!is_string($v)||!preg_match('/^(\d{4})-(\d{2})-(\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)?)?$/D',$v,$m))return false;return checkdate((int)$m[2],(int)$m[3],(int)$m[1]); }
+	/**
+	 * Flatten nested supplied token values into dotted keys.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @param mixed $prefix Prefix for flattened keys.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function flatten( $v, $prefix='' ) { if(!is_array($v)||!$v)return array($prefix=>$v);$out=array();foreach($v as $k=>$value){$key=$prefix.'/'.str_replace(array('~','/'),array('~0','~1'),(string)$k);$out+=self::flatten($value,$key);if(count($out)>2000)throw new \InvalidArgumentException('Too many JSON leaves.');}return $out; }
+	/**
+	 * Collect named preset definitions from supplied rows.
+	 *
+	 * @param mixed $rows Supplied rows.
+	 * @param mixed $key Property or column key.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function presets( $rows, $key ) { if(!is_array($rows)||array_values($rows)!==$rows||count($rows)>200)throw new \InvalidArgumentException('Invalid preset list.');$out=array();foreach($rows as $v){if(!is_array($v)||!is_string($v['slug']??null)||!preg_match('/^[a-zA-Z0-9_-]+$/D',$v['slug'])||!is_string($v[$key]??null))throw new \InvalidArgumentException('Invalid preset slug or value.');$out[]=array('slug'=>$v['slug'],'value'=>$v[$key]);}return $out; }
+	/**
+	 * Identify repeated supplied values.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function duplicates( $v ) { return array_keys(array_filter(array_count_values($v),static function($n){return $n>1;})); }
+	/**
+	 * Validate a relative path without accessing a filesystem.
+	 *
+	 * @param mixed $p Supplied position or path.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function safe_path( $p ) { if(!is_string($p)||$p===''||strlen($p)>512||preg_match('~[\x00-\x1f\\\\:]~',$p)||$p[0]==='/'||preg_match('~(?:^|/)\.{1,2}(?:/|$)~',$p)||strpos($p,'//')!==false)return false;return true; }
+	/**
+	 * Validate a bounded supplied file inventory.
+	 *
+	 * @param mixed $f File inventory.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function files( $f ) { if(!is_array($f)||array_values($f)!==$f||count($f)>1000)throw new \InvalidArgumentException('Bounded file manifest list required.');foreach($f as $v){if(!is_array($v)||!self::safe_path($v['path']??null)|| (isset($v['bytes'])&&(!is_int($v['bytes'])||$v['bytes']<0||$v['bytes']>100000000000)) || (isset($v['sha256'])&&(!is_string($v['sha256'])||!preg_match('/^[0-9a-f]{64}$/iD',$v['sha256']))))throw new \InvalidArgumentException('Invalid manifest entry.');}return $f; }
+	/**
+	 * Index the supplied file inventory by path.
+	 *
+	 * @param mixed $f File inventory.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function file_map( $f ) { $out=array();foreach(self::files($f) as $v){if(isset($out[$v['path']]))throw new \InvalidArgumentException('Duplicate manifest path.');if(isset($v['sha256']))$v['sha256']=strtolower($v['sha256']);$out[$v['path']]=$v;}return $out; }
+	/**
+	 * Escape caller text for a generated markup preview.
+	 *
+	 * @param mixed $s Supplied string or color.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function html( $s ) { return htmlspecialchars( $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ); }
+	/**
+	 * Validate supplied labels and numeric chart series.
+	 *
+	 * @param mixed $labels Chart labels.
+	 * @param mixed $series Numeric chart series.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function chart_data( $labels, $series ) {
 		self::strings($labels,40);if(!$labels||!is_array($series)||array_values($series)!==$series||!$series||count($series)>8)throw new \InvalidArgumentException('Expected 1..40 labels and 1..8 series.');$seen=array();foreach($series as $v){if(!is_array($v)||!is_string($v['name']??null)||trim($v['name'])===''||isset($seen[$v['name']])||!isset($v['values'])||(isset($v['unit'])&&!is_string($v['unit'])))throw new \InvalidArgumentException('Invalid or duplicate series name.');$seen[$v['name']]=true;self::numbers($v['values'],40);if(count($v['values'])!==count($labels))throw new \InvalidArgumentException('Label/value count mismatch.');foreach($v['values'] as $n){if(abs($n)>1e12)throw new \InvalidArgumentException('Value exceeds chart range.');}}return array('labels'=>$labels,'series'=>$series);
 	}
+	/**
+	 * Format a finite chart coordinate.
+	 *
+	 * @param mixed $n Node or numeric value.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function chart_num( $n ) { return number_format($n,3,'.',''); }
+	/**
+	 * Create an SVG chart wrapper for local preview.
+	 *
+	 * @param mixed $title Chart title.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function chart_start( $title ) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img"><title>'.self::html($title).'</title><g font-family="sans-serif" font-size="12" fill="#222">'; }
+	/**
+	 * Generate a local line, bar or stacked chart SVG.
+	 *
+	 * @param mixed $kind Chart type.
+	 * @param mixed $data Validated chart data.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function chart_svg( $kind, $data ) {
 		$labels=$data['labels'];$series=$data['series'];$colors=array('#2166ac','#b2182b','#1b7837','#762a83','#a65a00','#008c95','#8b5a2b','#444');$n=count($labels);$m=count($series);$values=array(0);foreach($series as $s)$values=array_merge($values,$s['values']);$lo=min($values);$hi=max($values);if($kind==='stacked'){if($lo<0)throw new \InvalidArgumentException('Stacked preview requires nonnegative values.');$hi=0;for($i=0;$i<$n;$i++){$total=0;foreach($series as $s)$total+=$s['values'][$i];$hi=max($hi,$total);}}if($hi==$lo){$hi=$lo+1;}$left=90;$top=24;$width=760;$height=300;$step=$width/$n;$y=static function($v)use($lo,$hi,$top,$height){return $top+$height*($hi-$v)/($hi-$lo);};$fmt=array(__CLASS__,'chart_num');$svg=self::chart_start(ucfirst($kind).' chart');for($t=0;$t<=4;$t++){$value=$lo+($hi-$lo)*$t/4;$yy=$y($value);$svg.='<line x1="90" y1="'.$fmt($yy).'" x2="850" y2="'.$fmt($yy).'" stroke="#ddd"/><text x="82" y="'.$fmt($yy+4).'" text-anchor="end">'.self::html(sprintf('%.4g',$value)).'</text>';}$svg.='<line x1="90" y1="'.$fmt($y(0)).'" x2="850" y2="'.$fmt($y(0)).'" stroke="#555"/>';
 		$stack=array_fill(0,$n,0);foreach($series as $j=>$s){$points=array();foreach($s['values'] as $i=>$v){$cx=$left+($i+0.5)*$step;if($kind==='line'){$points[]=$fmt($cx).','.$fmt($y($v));continue;}$barw=$kind==='stacked'?$step*.65:($step*.8)/$m;$base=$kind==='stacked'?$stack[$i]:0;$end=$base+$v;$x=$kind==='stacked'?$cx-$barw/2:$cx-$step*.4+$j*$barw;$svg.='<rect x="'.$fmt($x).'" y="'.$fmt(min($y($base),$y($end))).'" width="'.$fmt($barw).'" height="'.$fmt(abs($y($base)-$y($end))).'" fill="'.$colors[$j].'"><title>'.self::html($labels[$i].' / '.$s['name'].': '.$v).'</title></rect>';if($kind==='stacked')$stack[$i]=$end;}if($kind==='line'){$svg.='<polyline fill="none" stroke="'.$colors[$j].'" stroke-width="2" points="'.implode(' ',$points).'"/>';foreach($s['values'] as $i=>$v){$svg.='<circle cx="'.$fmt($left+($i+.5)*$step).'" cy="'.$fmt($y($v)).'" r="3" fill="'.$colors[$j].'"><title>'.self::html($labels[$i].' / '.$s['name'].': '.$v).'</title></circle>';}}$lx=90+($j%4)*190;$ly=391+intdiv($j,4)*20;$svg.='<circle cx="'.$lx.'" cy="'.$ly.'" r="5" fill="'.$colors[$j].'"/><text x="'.($lx+10).'" y="'.($ly+4).'">'.self::html(self::short_label($s['name'],24)).'</text>';}
 		foreach($labels as $i=>$label){if($i%max(1,(int)ceil($n/12))!==0)continue;$svg.='<text x="'.$fmt($left+($i+.5)*$step).'" y="343" text-anchor="middle">'.self::html(self::short_label($label,16)).'</text>';}return $svg.'</g></svg>';
 	}
+	/**
+	 * Truncate a UTF-8 chart label by code points.
+	 *
+	 * @param mixed $s Supplied string or color.
+	 * @param mixed $n Node or numeric value.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function short_label( $s, $n ) { $chars=preg_split('//u',$s,-1,PREG_SPLIT_NO_EMPTY);return count($chars)>$n?implode('',array_slice($chars,0,$n-1)).'…':$s; }
-	private static function scatter_svg( $points ) { if(!$points||count($points)>500)throw new \InvalidArgumentException('Expected 1..500 point pairs.');foreach($points as $p){self::numbers($p,2);if(count($p)!==2||max(abs($p[0]),abs($p[1]))>1e12)throw new \InvalidArgumentException('Invalid point.');}$xs=array_column($points,0);$ys=array_column($points,1);$xmin=min($xs);$xmax=max($xs);$ymin=min($ys);$ymax=max($ys);$dx=$xmax-$xmin?:1;$dy=$ymax-$ymin?:1;$svg=self::chart_start('Scatter plot').'<path d="M90 24 V324 H850" fill="none" stroke="#555"/>';foreach($points as $p){$svg.='<circle cx="'.self::chart_num(90+760*($p[0]-$xmin)/$dx).'" cy="'.self::chart_num(324-300*($p[1]-$ymin)/$dy).'" r="4" fill="#2166ac"><title>'.self::html($p[0].', '.$p[1]).'</title></circle>';}$svg.='<text x="90" y="345">'.self::html((string)$xmin).'</text><text x="850" y="345" text-anchor="end">'.self::html((string)$xmax).'</text><text x="82" y="28" text-anchor="end">'.self::html((string)$ymax).'</text><text x="82" y="324" text-anchor="end">'.self::html((string)$ymin).'</text>';return $svg.'</g></svg>'; }
+	/**
+	 * Generate a scatter chart SVG from validated points.
+	 *
+	 * @param mixed $points Coordinate pairs.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
+	private static function scatter_svg( $points ) { if(!$points||count($points)>500)throw new \InvalidArgumentException('Expected 1..500 point pairs.');foreach($points as $p){self::numbers($p,2);if(count($p)!==2||max(abs($p[0]),abs($p[1]))>1e12)throw new \InvalidArgumentException('Invalid point.');}$xs=array_column($points,0);$ys=array_column($points,1);$xmin=min($xs);$xmax=max($xs);$ymin=min($ys);$ymax=max($ys);$dx = ( $xmax - $xmin ) ? ( $xmax - $xmin ) : 1;
+		$dy = ( $ymax - $ymin ) ? ( $ymax - $ymin ) : 1;
+		$svg=self::chart_start('Scatter plot').'<path d="M90 24 V324 H850" fill="none" stroke="#555"/>';foreach($points as $p){$svg.='<circle cx="'.self::chart_num(90+760*($p[0]-$xmin)/$dx).'" cy="'.self::chart_num(324-300*($p[1]-$ymin)/$dy).'" r="4" fill="#2166ac"><title>'.self::html($p[0].', '.$p[1]).'</title></circle>';}$svg.='<text x="90" y="345">'.self::html((string)$xmin).'</text><text x="850" y="345" text-anchor="end">'.self::html((string)$xmax).'</text><text x="82" y="28" text-anchor="end">'.self::html((string)$ymax).'</text><text x="82" y="324" text-anchor="end">'.self::html((string)$ymin).'</text>';return $svg.'</g></svg>'; }
+	/**
+	 * Generate a doughnut chart SVG from nonnegative values.
+	 *
+	 * @param mixed $labels Chart labels.
+	 * @param mixed $values Supplied values.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function doughnut_svg( $labels, $values ) { self::strings($labels,8);self::numbers($values,8);if(!$values||count($labels)!==count($values)||min($values)<0||max($values)>1e12||array_sum($values)<=0)throw new \InvalidArgumentException('Invalid doughnut data.');$colors=array('#2166ac','#b2182b','#1b7837','#762a83','#a65a00','#008c95','#8b5a2b','#444');$sum=array_sum($values);$circ=2*M_PI*110;$offset=0;$svg=self::chart_start('Doughnut chart');foreach($values as $i=>$v){$len=$circ*$v/$sum;if($v>0){$svg.='<circle cx="280" cy="220" r="110" fill="none" stroke="'.$colors[$i].'" stroke-width="48" stroke-dasharray="'.self::chart_num($len).' '.self::chart_num(max(0,$circ-$len)).'" stroke-dashoffset="'.self::chart_num(-$offset).'" transform="rotate(-90 280 220)"><title>'.self::html($labels[$i].': '.$v).'</title></circle>';}$offset+=$len;$y=65+40*$i;$svg.='<circle cx="490" cy="'.$y.'" r="5" fill="'.$colors[$i].'"/><text x="505" y="'.($y+4).'">'.self::html(self::short_label($labels[$i],28).' ('.number_format(100*$v/$sum,1,'.','').'%)').'</text>';}return $svg.'</g></svg>'; }
+	/**
+	 * Validate a bounded module dependency graph.
+	 *
+	 * @param mixed $g Supplied geometry or graph.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function graph( $g ) { if(count($g)>200)throw new \InvalidArgumentException('Graph exceeds 200 modules.');$count=0;foreach($g as $key=>$deps){if(!is_string($key)||$key==='')throw new \InvalidArgumentException('Module key required.');self::strings($deps,200);$count+=count($deps);if($count>2000)throw new \InvalidArgumentException('Graph exceeds 2000 edges.');}return $g; }
+	/**
+	 * Detect cycles in a supplied dependency graph.
+	 *
+	 * @param mixed $g Supplied geometry or graph.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function graph_cycles( $g ) { $state=array();$path=array();$out=array();$visit=static function($k)use(&$visit,&$state,&$path,&$out,$g){if(($state[$k]??0)===1){$i=array_search($k,$path,true);$out[]=array_merge(array_slice($path,$i),array($k));return;}if(($state[$k]??0)===2||!isset($g[$k]))return;$state[$k]=1;$path[]=$k;foreach($g[$k] as $dep)$visit($dep);array_pop($path);$state[$k]=2;};foreach(array_keys($g) as $k)$visit($k);return $out; }
+	/**
+	 * Validate a public route path without requesting it.
+	 *
+	 * @param mixed $p Supplied position or path.
+	 * @return mixed Result of the local operation.
+	 */
 	private static function public_path( $p ) { if(!is_string($p)||$p===''||$p[0]!=='/'||strpos($p,'//')!==false||preg_match('~[\x00-\x20\\\\:]~',$p)||preg_match('/%(?:2f|5c|2e|00|25)/i',$p))return false;$path=preg_split('/[?#]/',$p,2)[0];return $path==='/'||self::safe_path(substr($path,1)); }
-	private static function http_url( $v ) { if(!is_string($v)||strlen($v)>2000||!filter_var($v,FILTER_VALIDATE_URL))return false;$p=parse_url($v);return is_array($p)&&in_array(strtolower($p['scheme']??''),array('http','https'),true)&&!empty($p['host'])&&!isset($p['user'])&&!isset($p['pass']); }
+	/**
+	 * Validate public HTTP(S) URL syntax without network access.
+	 *
+	 * @param mixed $v Value to inspect.
+	 * @return mixed Result of the local operation.
+	 */
+	private static function http_url( $v ) { if(!is_string($v)||strlen($v)>2000||!filter_var($v,FILTER_VALIDATE_URL))return false;$p=self::url_parts($v);return is_array($p)&&in_array(strtolower($p['scheme']??''),array('http','https'),true)&&!empty($p['host'])&&!isset($p['user'])&&!isset($p['pass']); }
+	/**
+	 * Resolve a relative link within a supplied static path inventory.
+	 *
+	 * @param mixed $source Source path.
+	 * @param mixed $link Relative link.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function resolve_link( $source, $link ) { if(preg_match('~^(?:[a-z][a-z0-9+.-]*:|//)~i',$link))return null;$p=preg_split('/[?#]/',$link,2)[0];if($p==='')return $source;if(preg_match('~[\x00-\x20\\\\:]~',$p)||preg_match('/%(?:2f|5c|2e|00|25)/i',$p))throw new \InvalidArgumentException('Ambiguous link path.');$base=$p[0]==='/'?ltrim($p,'/'):(dirname($source)==='.'?'':dirname($source).'/').$p;$parts=array();foreach(explode('/',$base) as $part){if($part===''||$part==='.')continue;if($part==='..'){if(!$parts)throw new \InvalidArgumentException('Link escapes root.');array_pop($parts);}else $parts[]=$part;}return $parts?implode('/',$parts).(substr($p,-1)==='/'?'/':''):'index.html'; }
+	/**
+	 * Split bounded UTF-8 content into overlapping chunks.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @param mixed $size Maximum chunk size.
+	 * @param mixed $overlap Number of overlapping code points.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function chunks( $text, $size, $overlap ) { if($size<1||$size>10000||$overlap<0||$overlap>=$size)throw new \InvalidArgumentException('Invalid chunk and overlap sizes.');$chars=preg_split('//u',$text,-1,PREG_SPLIT_NO_EMPTY);if($chars===false)throw new \InvalidArgumentException('Invalid UTF-8 text.');$len=count($chars);$out=array();for($i=0;$i<$len;$i+=$size-$overlap){if(count($out)>=500)throw new \InvalidArgumentException('Chunk count exceeds 500.');$n=min($size,$len-$i);$out[]=array('start'=>$i,'end'=>$i+$n,'text'=>implode('',array_slice($chars,$i,$n)));if($i+$n===$len)break;}return $out; }
+	/**
+	 * Split Markdown text into heading-aware overlapping chunks.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @param mixed $size Maximum chunk size.
+	 * @param mixed $overlap Number of overlapping code points.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function heading_chunks( $text, $size, $overlap ) { $sections=array();$title='';$body=array();$fence=null;foreach(preg_split('/\r\n|\r|\n/',$text) as $line){if(preg_match('/^\s*(`{3,}|~{3,})/',$line,$m)){$mark=$m[1][0];if($fence===null)$fence=$mark;elseif($fence===$mark)$fence=null;}if($fence===null&&preg_match('/^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$/u',$line,$m)){if($body)$sections[]=array($title,implode("\n",$body));$title=$m[1];$body=array();}else $body[]=$line;}if($body)$sections[]=array($title,implode("\n",$body));$out=array();foreach($sections as $section){foreach(self::chunks($section[1],$size,$overlap) as $c){$c['heading']=$section[0];$out[]=$c;if(count($out)>500)throw new \InvalidArgumentException('Too many chunks.');}}return $out; }
 
-	/** Reject malformed quotes before passing the bytes to the native CSV parser. */
+	/**
+	 * Reject malformed CSV quoting before parsing.
+	 *
+	 * @param mixed $text Caller-supplied text.
+	 * @param mixed $delimiter Single CSV delimiter.
+	 * @return mixed Result of the local operation.
+	 * @throws \InvalidArgumentException If the supplied input is invalid or exceeds an operation limit.
+	 */
 	private static function csv_quotes( $text, $delimiter ) {
 		$state = 'start'; $length = strlen( $text );
 		for ( $i = 0; $i < $length; $i++ ) {
@@ -451,5 +855,95 @@ final class Local_Analysis {
 			else { $state = 'unquoted'; }
 		}
 		if ( $state === 'quoted' ) { throw new \InvalidArgumentException( 'Unclosed CSV quote.' ); }
+	}
+
+	/**
+	 * Encode strictly without WordPress's invalid UTF-8 repair fallback.
+	 *
+	 * @param mixed $value JSON-compatible caller data.
+	 * @return string|false Encoded bytes or failure.
+	 */
+	private static function encode_json( $value ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- Strict native encoder preserves the input rejection and standalone test contract.
+		return json_encode( $value, JSON_UNESCAPED_UNICODE, 32 );
+	}
+
+	/**
+	 * Decode supplied CSV bytes for encoding inspection only.
+	 *
+	 * @param string $value Base64-encoded data, never executed.
+	 * @return string|false Decoded bytes or failure.
+	 */
+	private static function decode_base64( $value ) {
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Strict decoding of caller-supplied data for BOM and UTF-8 detection; no code execution.
+		return base64_decode( $value, true );
+	}
+
+	/**
+	 * Remove caption styling tags for text-length metrics.
+	 *
+	 * @param string $value Caption text.
+	 * @return string Text used for character counting.
+	 */
+	private static function caption_text( $value ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Pure caption parser strips tag delimiters without WordPress HTML-content sanitization semantics.
+		return strip_tags( $value );
+	}
+
+	/**
+	 * Parse supplied URL syntax without sending a request.
+	 *
+	 * @param string $value URL string.
+	 * @param int    $component Requested URL component.
+	 * @return mixed URL parts or failure.
+	 */
+	private static function url_parts( $value, $component = -1 ) {
+		if ( function_exists( 'wp_parse_url' ) ) {
+			return wp_parse_url( $value, $component );
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Standalone tests of a pure syntax parser do not load WordPress.
+		return parse_url( $value, $component );
+	}
+
+	/**
+	 * Open an isolated in-memory stream for PHP CSV parsing.
+	 *
+	 * @return resource Memory stream.
+	 * @throws \RuntimeException If the stream cannot be opened.
+	 */
+	private static function open_memory() {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Fixed php://memory stream; never a caller-controlled path or a disk file.
+		$stream = fopen( 'php://memory', 'r+' );
+		if ( false === $stream ) {
+			throw new \RuntimeException( 'Cannot open CSV memory stream.' );
+		}
+		return $stream;
+	}
+
+	/**
+	 * Write bounded caller data into the in-memory CSV stream.
+	 *
+	 * @param resource $stream Internal memory stream.
+	 * @param string   $text   Bounded CSV data.
+	 * @return void
+	 * @throws \RuntimeException If the complete input cannot be written.
+	 */
+	private static function write_memory( $stream, $text ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Internal memory stream created by open_memory().
+		$written = fwrite( $stream, $text );
+		if ( strlen( $text ) !== $written ) {
+			throw new \RuntimeException( 'Incomplete CSV memory write.' );
+		}
+	}
+
+	/**
+	 * Release the internal CSV memory stream.
+	 *
+	 * @param resource $stream Internal memory stream.
+	 * @return void
+	 */
+	private static function close_memory( $stream ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Internal memory stream created by open_memory().
+		fclose( $stream );
 	}
 }

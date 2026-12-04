@@ -78,7 +78,12 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 		return true;
 	}
 
-	/** {@inheritdoc} */
+	/**
+	 * Return the legacy approval policy for the selected operation.
+	 *
+	 * @param array $arguments Operation arguments.
+	 * @return string Policy name.
+	 */
 	public function get_approval_policy( array $arguments ) {
 		return 'clone_capture_site' === $this->operation ? 'always' : 'inherit';
 	}
