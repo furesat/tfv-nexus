@@ -47,7 +47,7 @@ final class Capability_Intelligence {
 			array( 'timeline', 'chronological', 'chronicle', 'zeitstrahl', 'kronoloji' ),
 			array( 'editorial', 'asymmetric', 'split', 'triptych', 'asymmetrical', 'asymmetrisch', 'asimetrik' ),
 		);
-		$out = $terms;
+		$out    = $terms;
 		foreach ( $groups as $group ) {
 			if ( array_intersect( $terms, $group ) ) {
 				$out = array_merge( $out, $group );
@@ -90,13 +90,13 @@ final class Capability_Intelligence {
 		usort(
 			$rows,
 			static function ( $a, $b ) {
-				return ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['id'], $b['id'] );
+				return $b['score'] !== $a['score'] ? $b['score'] <=> $a['score'] : strcmp( $a['id'], $b['id'] );
 			}
 		);
 		$out  = array();
 		$seen = array();
 		foreach ( $rows as $row ) {
-			$key = $row['block'] ?: $row['id'];
+			$key = $row['block'] ? $row['block'] : $row['id'];
 			if ( ( $seen[ $key ] ?? 0 ) >= 2 ) {
 				continue;
 			}
@@ -159,14 +159,14 @@ final class Capability_Intelligence {
 			'adapters' => array(),
 			'gaps'     => array(),
 		);
-		$core = array( 'core/details', 'core/gallery', 'core/cover', 'core/media-text', 'core/columns', 'core/navigation', 'core/query', 'core/search', 'core/table', 'core/video', 'core/buttons' );
+		$core     = array( 'core/details', 'core/gallery', 'core/cover', 'core/media-text', 'core/columns', 'core/navigation', 'core/query', 'core/search', 'core/table', 'core/video', 'core/buttons' );
 		foreach ( $registry->get_all_registered() as $name => $type ) {
 			if ( 0 !== strpos( $name, 'tfv/' ) && ! in_array( $name, $core, true ) ) {
 				continue;
 			}
-			$row = array(
+			$row   = array(
 				'id'         => 'native:' . $name,
-				'title'      => $type->title ?: $name,
+				'title'      => $type->title ? $type->title : $name,
 				'block'      => $name,
 				'status'     => 'REGISTERED_QA_REQUIRED',
 				'parents'    => (array) $type->parent,
@@ -199,10 +199,10 @@ final class Capability_Intelligence {
 				'status'         => $available ? 'REGISTERED_QA_REQUIRED' : 'MISSING_REGISTRATION',
 				'next'           => 'Inspect the reusable structure; replace demonstration content and assets, adapt the composition, then verify actual editor and browser evidence.',
 			);
-			$details = ( $definition['description'] ?? '' ) . ' ' . implode( ' ', (array) ( $definition['categories'] ?? array() ) ) . ' ' . implode( ' ', $blocks );
-			$match   = self::match( $row, $details, $terms, $expanded );
+			$details   = ( $definition['description'] ?? '' ) . ' ' . implode( ' ', (array) ( $definition['categories'] ?? array() ) ) . ' ' . implode( ' ', $blocks );
+			$match     = self::match( $row, $details, $terms, $expanded );
 			if ( $match ) {
-				$group = $available ? 'patterns' : 'gaps';
+				$group              = $available ? 'patterns' : 'gaps';
 				$groups[ $group ][] = $match;
 			}
 		}
@@ -222,7 +222,7 @@ final class Capability_Intelligence {
 			} else {
 				$state = 'REGISTERED_QA_REQUIRED';
 			}
-			$row = array(
+			$row   = array(
 				'id'                => $element['id'],
 				'title'             => $element['title'],
 				'block'             => $block,
@@ -238,7 +238,7 @@ final class Capability_Intelligence {
 			);
 			$match = self::match( $row, $element['design_role'] . ' ' . implode( ' ', $element['editable'] ), $terms, $expanded );
 			if ( $match ) {
-				$group = in_array( $state, array( 'SOURCE_ONLY', 'MISSING_REGISTRATION' ), true ) ? 'gaps' : 'elements';
+				$group              = in_array( $state, array( 'SOURCE_ONLY', 'MISSING_REGISTRATION' ), true ) ? 'gaps' : 'elements';
 				$groups[ $group ][] = $match;
 			}
 		}
@@ -246,7 +246,7 @@ final class Capability_Intelligence {
 			$adapters = Atelier_Components::discover();
 			if ( ! is_wp_error( $adapters ) ) {
 				foreach ( $adapters['components'] as $entry ) {
-					$row = array(
+					$row   = array(
 						'id'           => 'adapter:' . $entry['id'],
 						'title'        => $entry['id'],
 						'block'        => $entry['block'],
@@ -258,7 +258,7 @@ final class Capability_Intelligence {
 					);
 					$match = self::match( $row, implode( ' ', array_merge( $entry['content'], $entry['checks'] ) ), $terms, $expanded );
 					if ( $match ) {
-						$group = 'RUNTIME_REGISTERED_UNVERIFIED' === $entry['status'] ? 'adapters' : 'gaps';
+						$group              = 'RUNTIME_REGISTERED_UNVERIFIED' === $entry['status'] ? 'adapters' : 'gaps';
 						$groups[ $group ][] = $match;
 					}
 				}
