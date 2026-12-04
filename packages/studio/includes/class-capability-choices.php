@@ -125,4 +125,50 @@ final class Capability_Choices {
 		}
 		return $out;
 	}
+
+	/**
+	 * Plan one missing capability from the actual selected design.
+	 * Reuse existing Forge validation instead of writing or registering code.
+	 *
+	 * @param array $input Scoped run, decision index and typed component contract.
+	 * @return array|\WP_Error
+	 */
+	public static function plan_expansion( array $input ) {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return self::error( 'Page editing permission is required.' );
+		}
+		$run = Skill_Runs::get( $input['run_id'] ?? '' );
+		if ( is_wp_error( $run ) ) {
+			return $run;
+		}
+		$project = $run['project_design'] ?? array();
+		if ( (int) $run['site_id'] !== get_current_blog_id() || (int) $run['user'] !== get_current_user_id() || 'SELECTED' !== ( $project['stage'] ?? '' ) || empty( $project['capability_discovery'] ) ) {
+			return self::error( 'Select the project direction on this site under the current actor first.' );
+		}
+		$index    = $input['decision_index'] ?? null;
+		$contract = $input['contract'] ?? null;
+		if ( ! is_int( $index ) || $index < 0 || ! is_array( $contract ) || strlen( (string) wp_json_encode( $contract ) ) > 16000 ) {
+			return self::error( 'Provide a zero-based decision_index and a bounded typed component contract.' );
+		}
+		$selected = $project['selected_direction'];
+		$decision = $selected['option']['capability_decisions'][ $index ] ?? null;
+		if ( ! is_array( $decision ) || 'create' !== $decision['action'] ) {
+			return self::error( 'Only a CREATE decision in the owner-selected direction can enter the expansion plan.' );
+		}
+		$plan = Design_Contract::validate_and_plan( $contract );
+		return array(
+			'run_id'             => $run['id'],
+			'site_id'            => get_current_blog_id(),
+			'selected_direction' => $selected['number'],
+			'decision_index'     => $index,
+			'discovered_ids'     => $decision['ids'],
+			'design_reason'      => $decision['reason'],
+			'plan'               => $plan,
+			'status'             => empty( $plan['valid'] ) ? 'INVALID_CONTRACT' : 'PLAN_ONLY',
+			'approval_required'  => true,
+			'writes_performed'   => false,
+			'publish_authority'  => 'NOT_GRANTED',
+			'next'               => 'If an existing capability fits, review its real contract and adjust the plan with the owner. Otherwise implement a separately reviewed native block and explicit adapter in a feature branch; test editor, responsive and interaction behavior before release. A valid plan does not create a component.',
+		);
+	}
 }
