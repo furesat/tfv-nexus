@@ -373,7 +373,10 @@ $handoff_run = Studio::run(
 	array( 'task' => 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form', 'project_phase' => 'initial-design', 'design_priority' => 'editability-first' )
 );
 T::ok( is_array( $handoff_run ) && isset( $handoff_run['run_id'] ), 'Fresh full-site run exists for all handoff fixtures' );
-$run = $handoff_run['run_id'];
+$pending = Studio::run( 'submit-skill-handoff', array( 'run_id' => $handoff_run['run_id'], 'skill' => 'design-architecture-director', 'handoff_json' => file_get_contents( Skills::dir() . 'design-architecture-director/EXAMPLE.json' ) ) );
+T::code( 'tfv_project_design_pending', $pending, 'Architecture handoff waits for owner choices' );
+// Validate the fixtures independently on a legacy run; the project-choice gate is tested above.
+$run = Skills::select( 'Build a new premium website for a boutique hotel with rooms, a gallery slider and an enquiry form' )['run_id'];
 foreach ( $ids as $id ) {
 	$res = Studio::run( 'submit-skill-handoff', array( 'run_id' => $run, 'skill' => $id, 'handoff_json' => file_get_contents( Skills::dir() . $id . '/EXAMPLE.json' ) ) );
 	T::ok( is_array( $res ) && $res['accepted'], $id . ': example handoff accepted' . ( is_array( $res ) && ! $res['accepted'] ? ' (' . implode( '; ', $res['errors'] ) . ')' : '' ) );
