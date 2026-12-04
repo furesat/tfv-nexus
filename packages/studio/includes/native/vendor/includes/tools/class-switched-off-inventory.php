@@ -44,7 +44,9 @@ final class Switched_Off_Inventory {
         return array_merge(
             self::integrations(),
             self::integration_tools(),
-            self::abilities(),
+            // Abilities are registered in the same catalogue as other tools;
+            // tools() evaluates their effective policy instead of the legacy
+            // enabled-abilities option, which no longer governs registration.
             self::providers(),
             self::tools( $registry )
         );

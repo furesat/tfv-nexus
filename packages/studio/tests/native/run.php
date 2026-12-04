@@ -140,12 +140,16 @@ $centralOff=calltool('wp_list_pages',array('site_id'=>$sid));
 ok(true===$saved && isset($centralOff['error']),'Central registry disables tool on a different site for the owner',$centralOff);
 $abilityOff=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));
 ok(isset($abilityOff['error']),'Central registry disables an ability on a different site for the owner',$abilityOff);
+$offInventory=TFV_Native_MCP\Tools\Switched_Off_Inventory::all($reg);
+ok(in_array('wp_ability_tfv_studio_get_status',array_column($offInventory,'name'),true),'Disabled ability appears in the effective tool inventory');
 TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>true),'wp_delete_page'=>array('enabled'=>true,'requireApproval'=>true)));
 $pendingDelete=calltool('wp_delete_page',array('site_id'=>$sid,'page_id'=>$postid));
 if(getenv('TFV_APPROVAL_FIXTURE')){file_put_contents(getenv('TFV_APPROVAL_FIXTURE'),wp_json_encode(array('url'=>$pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['approve_url']??'')));}
 switch_to_blog($sid);$stillThere=get_post($postid);restore_current_blog();
 ok($stillThere && $stillThere->post_status!=='trash' && ($pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['status']??'')==='pending','Central approval pauses an owner delete on a different site',$pendingDelete);
 if(null===$policyBefore){delete_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION);}else{update_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,$policyBefore);}
+$onInventory=TFV_Native_MCP\Tools\Switched_Off_Inventory::all($reg);
+ok(!in_array('wp_ability_tfv_studio_get_status',array_column($onInventory,'name'),true),'Enabled ability is not falsely reported disabled');
 switch_to_blog($sid);$local=get_post($postid);restore_current_blog();ok($local&&$local->post_title===$marker,'Selected site holds the page');switch_to_blog($sid);$editability=TFV\Studio\Editability::audit(array('post_id'=>$postid));restore_current_blog();ok(is_array($editability)&&$editability['score']===100,'Native Gutenberg fixture preserves editability score 100',$editability);$main=get_post($postid);ok(!$main||$main->post_title!==$marker,'Main site was not written');
 global $wpdb;$mainAudit=$wpdb->get_blog_prefix(1).'tfv_native_mcp_audit_log';$siteAudit=$wpdb->get_blog_prefix($sid).'tfv_native_mcp_audit_log';
 $foreign=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $mainAudit WHERE arguments LIKE %s",'%'.$wpdb->esc_like($marker).'%'));
