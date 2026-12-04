@@ -823,9 +823,25 @@ class Server {
             return JSON_RPC::error_response( $id, Error_Codes::UNAUTHORIZED, 'Authentication required' );
         }
         $name = isset( $params['name'] ) && is_string( $params['name'] ) ? $params['name'] : '';
-        return \TFV\Studio\Native\Gateway::run( $id, $params, $this->tool_registry->get_tool( $name ), function ( $local_params ) use ( $id, $token_id, $allowed_tools ) {
-            return $this->handle_tools_call_at_site( $id, $local_params, $token_id, $allowed_tools );
-        } );
+        $tool = $this->tool_registry->get_tool( $name );
+        // The gateway changes the current blog. Enforce the central registry
+        // before switching, as well as the target site's local restrictions.
+        if ( $tool && ! Tool_State::is_enabled( $tool ) ) {
+            return JSON_RPC::error_response( $id, Error_Codes::FORBIDDEN, 'This tool is switched off in the central registry.' );
+        }
+        $args = isset( $params['arguments'] ) && is_array( $params['arguments'] ) ? $params['arguments'] : array();
+        $central_approval = $tool && \TFV_Native_MCP\Approvals\Approval_Gate::requires_approval( $tool, $args );
+        $require_central_approval = static function ( $required ) use ( $central_approval ) {
+            return $required || $central_approval;
+        };
+        \add_filter( 'tfv_native_mcp_requires_approval', $require_central_approval, PHP_INT_MAX );
+        try {
+            return \TFV\Studio\Native\Gateway::run( $id, $params, $tool, function ( $local_params ) use ( $id, $token_id, $allowed_tools ) {
+                return $this->handle_tools_call_at_site( $id, $local_params, $token_id, $allowed_tools );
+            } );
+        } finally {
+            \remove_filter( 'tfv_native_mcp_requires_approval', $require_central_approval, PHP_INT_MAX );
+        }
     }
 
     private function handle_tools_call_at_site( $id, $params, $token_id, ?array $allowed_tools = null ): array {

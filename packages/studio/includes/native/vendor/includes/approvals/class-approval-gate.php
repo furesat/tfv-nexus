@@ -179,7 +179,7 @@ class Approval_Gate {
             return (bool) \apply_filters( 'tfv_native_mcp_requires_approval', $required, $tool_name, $arguments, $reason );
         }
         if ( ! self::enabled() ) {
-            return false;
+            return (bool) \apply_filters( 'tfv_native_mcp_requires_approval', false, $tool_name, $arguments, 'disabled' );
         }
         $route = method_exists( $tool, 'approval_route' ) ? $tool->approval_route( $arguments ) : null;
         if ( self::matches_any( $tool_name, (array) \TFV_Native_MCP\Config::get( 'approval_always' ), $route ) ) {

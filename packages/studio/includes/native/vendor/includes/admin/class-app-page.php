@@ -143,8 +143,8 @@ class App_Page {
 
     public function register_menus() {
         $this->hooks[] = \add_menu_page(
-            \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
-            \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
+            \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
+            \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
             'manage_options',
             self::SLUG_PREFIX,
             array( $this, 'render_app' ),
@@ -385,7 +385,7 @@ class App_Page {
             'adminUrl'          => \admin_url( 'admin.php' ),
             'timezone'          => self::site_timezone(),
             'dateFormat'        => self::site_date_format(),
-            'brandName'         => \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
+            'brandName'         => \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
             'whiteLabel'        => \TFV_Native_MCP\Config::is_white_labelled(),
             'asidePages'        => self::ASIDE_PAGES,
         );

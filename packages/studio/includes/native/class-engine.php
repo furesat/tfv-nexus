@@ -21,7 +21,14 @@ final class Engine {
 	 */
 	public static function init() {
 		Control_Center::init();
-		if ( ! self::enabled() || ( is_multisite() && get_current_blog_id() !== get_main_site_id() ) ) {
+		if ( ! self::enabled() ) {
+			return;
+		}
+		$subsite = is_multisite() && get_current_blog_id() !== get_main_site_id();
+		// Approval records are site-local. Load the signed approval page on a
+		// subsite only for that explicit request, without exposing another server.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Routing only; the approval page verifies the signed-in actor and POST nonce.
+		if ( $subsite && ! isset( $_GET['tfv_native_mcp_approve'] ) && ! isset( $_POST['tfv_native_mcp_approve'] ) ) {
 			return;
 		}
 		$dir = TFV_STUDIO_DIR . 'includes/native/vendor/';
@@ -37,8 +44,9 @@ final class Engine {
 		// The vendor bootstrap registers early plugins_loaded callbacks. Run it
 		// before that hook, including on replacement upgrades without activation.
 		\TFV_Native_MCP\Plugin::instance();
-		add_filter( 'option_tfv_native_mcp_enabled_abilities', array( __CLASS__, 'abilities' ) );
-		add_filter( 'default_option_tfv_native_mcp_enabled_abilities', array( __CLASS__, 'abilities' ) );
+		if ( $subsite ) {
+			return;
+		}
 		add_filter( 'tfv_native_mcp_oauth_enabled', '__return_true' );
 		add_filter( 'tfv_native_mcp_user_can_connect', array( __CLASS__, 'can_connect' ), 20, 3 );
 		add_filter( 'tfv_native_mcp_server_instructions', array( __CLASS__, 'instructions' ) );
@@ -134,19 +142,6 @@ final class Engine {
 		Policy::schema();
 		\TFV_Native_MCP\Activator::maybe_upgrade();
 		\TFV_Native_MCP\OAuth\OAuth_Schema::maybe_upgrade();
-	}
-
-	/**
-	 * Expose the registered WordPress ability catalogue.
-	 *
-	 * @param mixed $stored Operation stored.
-	 * @return mixed
-	 */
-	public static function abilities( $stored ) {
-		if ( ! did_action( 'init' ) || ! function_exists( 'wp_get_abilities' ) ) {
-			return $stored;
-		}
-		return array_keys( wp_get_abilities() );
 	}
 
 	/**
