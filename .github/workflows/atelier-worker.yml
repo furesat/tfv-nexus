@@ -4,6 +4,7 @@ on:
     branches:
       - feature/nexus-atelier-foundation
       - feature/atelier-composition-qa
+      - release/0.24.0-rc11
     paths:
       - 'scripts/atelier/**'
       - 'packages/studio/includes/class-creative-compiler.php'

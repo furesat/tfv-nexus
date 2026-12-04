@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - feature/nexus-atelier-foundation
+      - release/0.24.0-rc11
   pull_request:
     paths:
       - 'packages/studio/includes/native/**'
