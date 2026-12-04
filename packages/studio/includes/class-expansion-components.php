@@ -298,6 +298,11 @@ final class Expansion_Components {
 		if ( is_wp_error( $prepared ) ) {
 			return $prepared;
 		}
+		foreach ( $content as $field => $value ) {
+			if ( ! array_key_exists( $field, $prepared ) || wp_json_encode( $value ) !== wp_json_encode( $prepared[ $field ] ) ) {
+				return self::error( 'Native preparation changed editable content: ' . $field );
+			}
+		}
 		return array(
 			'markup'            => Markup::block( $entry['block'], $prepared ),
 			'blockers'          => array(),
