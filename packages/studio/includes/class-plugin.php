@@ -57,6 +57,9 @@ final class Plugin {
 		Network\Manager::init();
 		Network\Plugin_Installer::init();
 		Native\Package_Stager::init();
+		if ( function_exists( 'wp_register_ability' ) ) {
+			Project\Staging::init();
+		}
 
 		if ( is_admin() ) {
 			Admin\Admin::init();
