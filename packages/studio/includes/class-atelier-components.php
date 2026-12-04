@@ -139,7 +139,7 @@ final class Atelier_Components {
 		}
 		return array(
 			'schema'            => self::VERSION,
-			'components'        => $out,
+			'components'        => array_merge( $out, Fusion_Components::discover() ),
 			'extension'         => 'For other interactions implement a reviewed native component in the repository, register an explicit adapter with field validators and test it in disposable staging. No arbitrary JS/PHP import.',
 			'publish_authority' => 'NOT_GRANTED',
 		);
@@ -155,6 +155,9 @@ final class Atelier_Components {
 	public static function compile( $spec ) {
 		if ( ! is_array( $spec ) || array_diff( array_keys( $spec ), array( 'id', 'content', 'presentation' ) ) || ! is_string( $spec['id'] ?? null ) || ! is_array( $spec['content'] ?? null ) || ! is_array( $spec['presentation'] ?? null ) || strlen( (string) wp_json_encode( $spec ) ) > 48000 ) {
 			return self::error( 'Invalid bounded component contract.' );
+		}
+		if ( Fusion_Components::supports( $spec['id'] ) ) {
+			return Fusion_Components::compile( $spec );
 		}
 		$id         = $spec['id'];
 		$definition = self::catalog()[ $id ] ?? null;
