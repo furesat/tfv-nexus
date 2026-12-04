@@ -26,8 +26,8 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	const OPERATIONS = array(
 		'performance_analyze_database' => 'Inspect size and estimated rows of selected site core database tables. MySQL metadata only; no row values, shared user tables or optimization.',
 		'performance_analyze_plugins'  => 'Inventory active site and network plugins, versions and activation scope. Does not measure runtime cost or query latency.',
-		'performance_audit_cache'       => 'Report local WordPress cache configuration and drop-in presence. Does not test HTTP cache hits, CDN or eviction behavior.',
-		'seo_audit_site'                => 'Check a bounded sample of published pages for missing or duplicate titles, empty content and site search visibility. Not a rendered crawl or search ranking assessment.',
+		'performance_audit_cache'      => 'Report local WordPress cache configuration and drop-in presence. Does not test HTTP cache hits, CDN or eviction behavior.',
+		'seo_audit_site'               => 'Check a bounded sample of published pages for missing or duplicate titles, empty content and site search visibility. Not a rendered crawl or search ranking assessment.',
 	);
 
 	/**
@@ -132,7 +132,10 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Fresh metadata only; exact escaped WordPress-owned table name.
 			$row = $wpdb->get_row( $wpdb->prepare( 'SHOW TABLE STATUS LIKE %s', $wpdb->esc_like( $table ) ), ARRAY_A );
 			if ( ! is_array( $row ) || ( $row['Name'] ?? '' ) !== $table ) {
-				$rows[] = array( 'table' => $logical, 'available' => false );
+				$rows[] = array(
+					'table'     => $logical,
+					'available' => false,
+				);
 				continue;
 			}
 			$rows[] = array(
@@ -188,13 +191,13 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 */
 	private static function cache() {
 		return array(
-			'wp_cache_constant'        => defined( 'WP_CACHE' ) && WP_CACHE,
-			'external_object_cache'    => wp_using_ext_object_cache(),
-			'object_cache_dropin'      => is_file( WP_CONTENT_DIR . '/object-cache.php' ),
-			'advanced_cache_dropin'    => is_file( WP_CONTENT_DIR . '/advanced-cache.php' ),
-			'runtime_scope'            => 'Current PHP process; switch_to_blog does not reload cache implementations.',
-			'behavior_tested'          => false,
-			'scope'                    => 'Configuration indicators only. Page caching, CDN, hit rate and latency have not been tested.',
+			'wp_cache_constant'     => defined( 'WP_CACHE' ) && WP_CACHE,
+			'external_object_cache' => wp_using_ext_object_cache(),
+			'object_cache_dropin'   => is_file( WP_CONTENT_DIR . '/object-cache.php' ),
+			'advanced_cache_dropin' => is_file( WP_CONTENT_DIR . '/advanced-cache.php' ),
+			'runtime_scope'         => 'Current PHP process; switch_to_blog does not reload cache implementations.',
+			'behavior_tested'       => false,
+			'scope'                 => 'Configuration indicators only. Page caching, CDN, hit rate and latency have not been tested.',
 		);
 	}
 
@@ -205,7 +208,7 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @return array
 	 */
 	private static function seo( $limit ) {
-		$posts = get_posts(
+		$posts     = get_posts(
 			array(
 				'post_type'        => 'page',
 				'post_status'      => 'publish',
@@ -223,7 +226,10 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 		foreach ( $posts as $post ) {
 			$title = trim( wp_strip_all_tags( $post->post_title ) );
 			if ( '' === $title ) {
-				$findings[] = array( 'post_id' => (int) $post->ID, 'issue' => 'empty_title' );
+				$findings[] = array(
+					'post_id' => (int) $post->ID,
+					'issue'   => 'empty_title',
+				);
 			} else {
 				$key = strtolower( $title );
 				if ( isset( $seen[ $key ] ) ) {
@@ -237,7 +243,10 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 				}
 			}
 			if ( '' === trim( $post->post_content ) ) {
-				$findings[] = array( 'post_id' => (int) $post->ID, 'issue' => 'empty_stored_content' );
+				$findings[] = array(
+					'post_id' => (int) $post->ID,
+					'issue'   => 'empty_stored_content',
+				);
 			}
 		}
 		return array(
