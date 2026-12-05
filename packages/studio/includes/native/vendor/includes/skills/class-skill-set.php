@@ -103,7 +103,17 @@ final class Skill_Set {
                 return $skill;
             }
         }
-        return null;
+        // Only resolve exact paths from the already served catalogue.
+        $match = null;
+        foreach ( $this->skills as $skill ) {
+            if ( ( $skill['path'] ?? '' ) === $name ) {
+                if ( null !== $match ) {
+                    return null;
+                }
+                $match = $skill;
+            }
+        }
+        return $match;
     }
 
     public function find_file_by_uri( string $uri ): ?array {

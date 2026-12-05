@@ -14,7 +14,7 @@ class Get_Template extends Base_Tool {
     }
 
     public function get_description() {
-        return 'Gets a single block template or template part by ID with full content. `type` selects `template` (default) or `template_part` (header, footer and other reusable areas); the ID format is `theme-slug//slug` for both. Returns { id, slug, title, content, description, type, area, status, has_theme_file }; `area` is `header`, `footer` or `uncategorized` for template parts and an empty string for templates. Requires an active block theme (Full Site Editing).';
+        return 'Gets a single block template or template part by ID with full content. `type` selects `template` (default) or `template_part` (header, footer and other reusable areas); the ID format is `theme-slug//slug` for both. Returns { id, slug, title, raw_content, description, type, area, status, has_theme_file }; `area` is `header`, `footer` or `uncategorized` for template parts and an empty string for templates. Requires an active block theme (Full Site Editing).';
     }
 
     public function get_category() {
@@ -87,7 +87,7 @@ class Get_Template extends Base_Tool {
             'id'             => $data['id'],
             'slug'           => $data['slug'],
             'title'          => $data['title']['raw'] ?? wp_strip_all_tags( $data['title']['rendered'] ?? '' ),
-            'content'        => $data['content']['raw'] ?? $data['content']['rendered'] ?? '',
+            'raw_content'        => $data['content']['raw'] ?? $data['content']['rendered'] ?? '',
             'description'    => $data['description'] ?? '',
             'type'           => $data['type'] ?? '',
             'area'           => Template_Type::area_of( $data ),

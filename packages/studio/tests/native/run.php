@@ -216,6 +216,25 @@ switch_to_blog($sid);
 ok(true===TFV_Native_MCP\Tools\Tool_Policy::enabled_choice('wp_list_pages'),'Network enable overrides old subsite preference');
 ok(true===TFV_Native_MCP\Tools\Tool_Policy::approval_choice('wp_delete_page'),'Central approval choice inherited after blog switch');
 restore_current_blog();
+$readPage=payload(calltool('wp_get_page',array('site_id'=>$sid,'page_id'=>$postid)));
+ok(($readPage['id']??0)===$postid&&strpos($readPage['raw_content']??'','Only in selected site.')!==false&&!isset($readPage['content']),'Page read has nonempty raw markup without MCP envelope key',$readPage);
+$readPostFixture=calltool('wp_create_post',array('site_id'=>$sid,'title'=>'Native read contract fixture','content'=>'<!-- wp:paragraph --><p>Post raw contract.</p><!-- /wp:paragraph -->','status'=>'draft'));
+$readPostId=(int)(payload($readPostFixture)['id']??0);
+$readPost=payload(calltool('wp_get_post',array('site_id'=>$sid,'post_id'=>$readPostId)));
+ok($readPostId>0&&($readPost['id']??0)===$readPostId&&strpos($readPost['raw_content']??'','Post raw contract.')!==false&&!isset($readPost['content']),'Post read returns raw content without envelope collision',$readPost);
+$settings=payload(calltool('wp_get_site_settings',array('site_id'=>$sid)));
+switch_to_blog($sid);$expectedSiteUrl=site_url();restore_current_blog();
+ok(($settings['url']??null)===$expectedSiteUrl,'Multisite site-settings URL is populated for selected blog',$settings);
+switch_to_blog($sid);$guardBefore=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());TFV\Studio\Guard\Editability_Guard::after_tool_call('wp_create_category',array(),array('status'=>'success','result'=>array('id'=>$postid)));$guardAfter=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());restore_current_blog();
+ok($guardBefore===$guardAfter,'Taxonomy ID collision cannot produce false content audit entry');
+$skillAlias=calltool('wp_get_skill',array('site_id'=>$sid,'name'=>'wordpress/site-health-review'));
+ok(!isset($skillAlias['error'])&&empty($skillAlias['result']['isError'])&&strpos($skillAlias['result']['content'][0]['text']??'','SKILL.md: site-health-review')!==false,'Advertised skill path resolves to served skill',$skillAlias);
+$templateList=payload(calltool('wp_list_templates',array('site_id'=>$sid,'per_page'=>10)));
+$templates=$templateList['templates']??array();
+if(!empty($templates[0]['id'])){$templateDetail=payload(calltool('wp_get_template',array('site_id'=>$sid,'template_id'=>$templates[0]['id'])));ok(($templateDetail['id']??null)===$templates[0]['id']&&is_string($templateDetail['raw_content']??null)&&!isset($templateDetail['content']),'Template detail has raw markup outside the MCP envelope',$templateDetail);}
+$patternList=payload(calltool('wp_list_patterns',array('site_id'=>$sid,'per_page'=>3)));
+$patterns=$patternList['patterns']??array();
+if(!empty($patterns[0]['slug'])){$patternDetail=payload(calltool('wp_list_patterns',array('site_id'=>$sid,'slug'=>$patterns[0]['slug'])));ok(($patternDetail['slug']??null)===$patterns[0]['slug']&&is_string($patternDetail['raw_content']??null)&&!isset($patternDetail['content']),'Pattern detail preserves raw markup',$patternDetail);}
 $onAgain=calltool('wp_list_pages',array('site_id'=>$sid));
 ok(!isset($onAgain['error'])&&empty($onAgain['result']['isError']),'Network re-enable restores real subsite call',$onAgain);
 // Real owner writes must not be paused by inherited legacy approval choices.
@@ -227,6 +246,10 @@ $directDelete=$deleteId>0&&$deleteId!==$postid?calltool('wp_delete_page',array('
 switch_to_blog($sid);$trashed=$deleteId?get_post($deleteId):null;restore_current_blog();
 ok($trashed&&$trashed->post_status==='trash'&&!isset($directDelete['result']['_meta']['tfv-nexus-mcp/approval'])&&!empty(payload($directDelete)['deleted']),'Owner delete executes directly despite legacy requireApproval',$directDelete);
 $mainCss=wp_get_custom_css();
+$strictCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>'.qa-strict { color: red; }','mode'=>'replace'));
+ok((isset($strictCss['error'])||!empty($strictCss['result']['isError']))&&!isset($strictCss['result']['_meta']['tfv-nexus-mcp/approval']),'Strict editability refuses CSS without asking for manual approval',$strictCss);
+switch_to_blog($sid);$oldDesignPriority=get_option(TFV\Studio\Design_Priority::OPTION,null);$designChoice=TFV\Studio\Design_Priority::save(array('design_priority'=>'design-first','confirmation'=>'SET DESIGN PRIORITY design-first'));restore_current_blog();
+ok(!is_wp_error($designChoice),'Disposable site explicitly selects design-first');
 $cssFixture=str_repeat("/* disposable Nexus CSS regression */\n",1000).".tfv-native-qa-owner-direct { color: #123456; }";
 $directCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>$cssFixture,'mode'=>'replace'));
 switch_to_blog($sid);$savedCss=wp_get_custom_css();restore_current_blog();
@@ -237,6 +260,7 @@ ok((isset($invalidCss['error'])||!empty($invalidCss['result']['isError']))&&$css
 $deniedCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>'.qa-denied { color: red; }','mode'=>'replace'),array('wp_list_pages'));
 switch_to_blog($sid);$cssAfterDenied=wp_get_custom_css();restore_current_blog();
 ok((isset($deniedCss['error'])||!empty($deniedCss['result']['isError']))&&$cssAfterDenied===$savedCss,'Direct mode does not expand read-only credential scopes',$deniedCss);
+switch_to_blog($sid);if(null===$oldDesignPriority){delete_option(TFV\Studio\Design_Priority::OPTION);}else{update_option(TFV\Studio\Design_Priority::OPTION,$oldDesignPriority);}restore_current_blog();
 $directReplace=calltool('wp_replace_in_post',array('site_id'=>$sid,'id'=>$postid,'field'=>'post_content','search'=>'Only in selected site.','replace'=>'Only in selected site. Updated.','expected_count'=>1));
 switch_to_blog($sid);$replaced=get_post($postid);restore_current_blog();
 ok(!isset($directReplace['error'])&&empty($directReplace['result']['isError'])&&!isset($directReplace['result']['_meta']['tfv-nexus-mcp/approval'])&&$replaced&&strpos($replaced->post_content,'Only in selected site. Updated.')!==false,'Owner content replacement runs without another approval',$directReplace);

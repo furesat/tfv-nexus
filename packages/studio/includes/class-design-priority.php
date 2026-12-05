@@ -41,10 +41,10 @@ final class Design_Priority {
 			'content_editability'   => 'Required in BOTH modes: all customer-owned copy, media, links, navigation, contact details, forms and structured business data must remain editable by the actual customer in normal WordPress UI without code.',
 			'design_editability'    => 'design-first' === $mode ? 'Optional for presentation only: customer need not edit layout, visual styling or decorative motion. Use original composition, scoped CSS via existing guarded style tools, and reviewed custom components when native capabilities are insufficient.' : 'Required: customer-editable presentation controls and native audit-editability target 100.',
 			'knowledge'             => 'Use the full Nexus design knowledge, typography, palette, composition, imagery and audience resources in either mode, selecting relevant material without generic template dependence.',
-			'priority_rule'         => 'The explicit project priority determines the scope of design editability requirements in skill guidance. It never waives content editing, accessibility, truthful content, working links/forms, security, site isolation, approvals, or evidence.',
+			'priority_rule'         => 'The explicit project priority determines the scope of design editability requirements in skill guidance. It never waives content editing, accessibility, truthful content, working links/forms, security, site isolation or evidence. Owner Autopilot may save validated Additional CSS directly in an explicitly saved design-first project; independent guarded-file and deployment safeguards remain.',
 			'full_audit_100_needed' => 'editability-first' === $mode,
 			'content_scope'         => 'design-first' === $mode ? 'content' : 'full',
-			'write_permissions'     => 'Unchanged. Custom CSS through existing preview, hash and rollback tools. New executable code, plugin/theme files, and publication require separate authorized paths. Do not put customer content in raw HTML, CSS pseudo-elements or scripts.',
+			'write_permissions'     => 'Unchanged. Custom CSS through the validated site-scoped tool, with revisions; direct Owner Autopilot use requires saved design-first priority. New executable code, plugin/theme files, and publication require separate authorized paths. Do not put customer content in raw HTML, CSS pseudo-elements or scripts.',
 		);
 	}
 
