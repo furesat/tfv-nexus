@@ -11,6 +11,7 @@ require $native . 'class-network-tool.php';
 require $native . 'class-local-analysis.php';
 require $native . 'class-local-analysis-tool.php';
 require $native . 'class-clone-tool.php';
+require $native . 'class-clone-project-tool.php';
 require $native . 'class-engine.php';
 if ( is_file( $native . 'class-site-diagnostic-tool.php' ) ) { require $native . 'class-site-diagnostic-tool.php'; }
 function get_option( $key, $default = false ) { return $default; }
@@ -30,6 +31,14 @@ $specs=\TFV\Studio\Native\Local_Analysis::catalogue();
 if(count($specs)!==100)throw new RuntimeException('Expected exactly 100 tools.');
 $checks=0;
 foreach(\TFV\Studio\Native\Clone_Tool::OPERATIONS as $cloneName=>$description){if(!isset($registry->tools[$cloneName])||!$registry->tools[$cloneName] instanceof \TFV\Studio\Native\Clone_Tool)throw new RuntimeException('Missing registered clone tool: '.$cloneName);$checks++;}
+foreach(\TFV\Studio\Native\Clone_Project_Tool::OPERATIONS as $name=>$description){
+    $tool=$registry->tools[$name]??null;
+    $read=in_array($name,array('clone_project_status','clone_project_verify'),true);
+    if(!$tool instanceof \TFV\Studio\Native\Clone_Project_Tool)throw new RuntimeException('Missing registered project adapter: '.$name);
+    if($tool->is_read_only_call(array())!==$read||!$tool->is_disabled_by_default())throw new RuntimeException('Incorrect project policy: '.$name);
+    if(\TFV_Native_MCP\OAuth\Scope_Map::scope_for_tool($name)!==($read?'mcp:settings:read':'mcp:settings:write'))throw new RuntimeException('Incorrect project scope: '.$name);
+    $checks+=3;
+}
 foreach($specs as $name=>$spec){
     $tool=$registry->tools[$name]??null;
     if(!$tool instanceof \TFV\Studio\Native\Local_Analysis_Tool)throw new RuntimeException('Missing registered adapter: '.$name);

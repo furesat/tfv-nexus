@@ -87,6 +87,27 @@ final class Clone_Local {
 	private $item_count = 0;
 
 	/**
+	 * Discovered public source URLs for the resumable project frontier.
+	 *
+	 * @var array
+	 */
+	private $discovered = array();
+
+	/**
+	 * Project captures checkpoint independently of the three legacy slots.
+	 *
+	 * @var bool
+	 */
+	private $project_batch = false;
+
+	/**
+	 * Active trusted internal project lease.
+	 *
+	 * @var bool
+	 */
+	private static $project_lease = false;
+
+	/**
 	 * Initialize a capture.
 	 *
 	 * @param callable $transport Internal transport, not a caller parameter.
@@ -198,6 +219,48 @@ final class Clone_Local {
 	}
 
 	/**
+	 * Run one trusted project unit under the same network-wide resource lease.
+	 *
+	 * @param callable $work Internal project operation.
+	 * @return mixed
+	 * @throws \RuntimeException On nested lease use.
+	 */
+	public static function project_unit( callable $work ) {
+		if ( self::$project_lease ) {
+			throw new \RuntimeException( 'Nested clone project unit refused.' );
+		}
+		$lease               = self::acquire_capture_lock();
+		self::$project_lease = true;
+		try {
+			return $work();
+		} finally {
+			self::$project_lease = false;
+			self::release_capture_lock( $lease );
+		}
+	}
+
+	/**
+	 * Capture exactly one queued source page without consuming legacy slots.
+	 * Only callable from a trusted project unit; no caller-supplied transport.
+	 *
+	 * @param array         $body Gateway-built source and identity.
+	 * @param callable|null $fixture Trusted PHP-only test transport.
+	 * @return array
+	 * @throws \RuntimeException Invalid authorization or missing dependencies.
+	 */
+	public static function project_capture( array $body, $fixture = null ) {
+		self::identity( $body );
+		if ( ! self::$project_lease || true !== ( $body['authorized'] ?? false ) ) {
+			throw new \RuntimeException( 'Authorized project capture lease required.' );
+		}
+		if ( ! class_exists( '\DOMDocument' ) || ! class_exists( '\DOMXPath' ) || ! function_exists( 'getimagesizefromstring' ) || ! function_exists( 'gzdeflate' ) || ( null === $fixture && ( ! function_exists( 'curl_init' ) || ! function_exists( 'dns_get_record' ) ) ) ) {
+			throw new \RuntimeException( 'Native clone PHP dependencies are unavailable.' );
+		}
+		$body['max_pages'] = 1;
+		return self::capture_locked( $body, $fixture, true );
+	}
+
+	/**
 	 * Acquire a network-wide capture lease using a fresh atomic SQL insert.
 	 *
 	 * @return array Lease table and exact token.
@@ -238,19 +301,21 @@ final class Clone_Local {
 	 *
 	 * @param array         $body Gateway request.
 	 * @param callable|null $fixture Trusted test transport.
+	 * @param bool          $project_batch Return a private batch record without using legacy slots.
 	 * @return array
 	 * @throws \RuntimeException Invalid capture or storage failure.
 	 */
-	private static function capture_locked( array $body, $fixture ) {
+	private static function capture_locked( array $body, $fixture, $project_batch = false ) {
 		$start = Clone_Http::parse( $body['url'] ?? '' );
 		$max   = $body['max_pages'] ?? 12;
 		if ( ! is_int( $max ) || $max < 1 || $max > 40 ) {
 			throw new \RuntimeException( 'Invalid page budget.' );
 		}
-		$self              = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
-		$self->page_hosts  = self::hosts( $start, $body['alias_hosts'] ?? array() );
-		$self->asset_hosts = array_values( array_unique( array_merge( $self->page_hosts, self::hosts( $start, $body['asset_hosts'] ?? array() ) ) ) );
-		$pages             = $self->crawl( $start['url'], $max );
+		$self                = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
+		$self->project_batch = $project_batch;
+		$self->page_hosts    = self::hosts( $start, $body['alias_hosts'] ?? array() );
+		$self->asset_hosts   = array_values( array_unique( array_merge( $self->page_hosts, self::hosts( $start, $body['asset_hosts'] ?? array() ) ) ) );
+		$pages               = $self->crawl( $start['url'], $max );
 		if ( ! $pages ) {
 			throw new \RuntimeException( 'No authorized public HTML page could be captured. Check the URL, allowed redirect host and hosting transport.' );
 		}
@@ -292,6 +357,10 @@ final class Clone_Local {
 			// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Store binary ZIP in a non-autoloaded private DB option.
 			'archive_b64'    => base64_encode( $zip ),
 		);
+		if ( $project_batch ) {
+			$job['discovered'] = $self->discovered;
+			return $job;
+		}
 		self::store( $job );
 		return self::report( $job );
 	}
@@ -456,9 +525,9 @@ final class Clone_Local {
 					'doc'     => $doc,
 					'path'    => 'pages/p-' . substr( hash( 'sha256', $url ), 0, 32 ) . '.html',
 				);
-				foreach ( self::nodes( $doc, '//body//a[@href]', 400 ) as $link ) {
+				foreach ( self::nodes( $doc, '//body//a[@href]', $this->project_batch ? 800 : 400 ) as $link ) {
 					$next = Clone_Http::relative( $r['url'], $link->getAttribute( 'href' ) );
-					if ( '' === $next || isset( $seen[ $next ] ) || count( $seen ) >= 200 ) {
+					if ( '' === $next || isset( $seen[ $next ] ) || count( $seen ) >= ( $this->project_batch ? 501 : 200 ) ) {
 						continue;
 					}
 					$p = Clone_Http::parse( $next );
@@ -473,7 +542,8 @@ final class Clone_Local {
 				$this->issue( 'Page refused or unavailable within the capture limits.', $url );
 			}
 		}
-		if ( $queue ) {
+		$this->discovered = array_keys( $seen );
+		if ( $queue && ! $this->project_batch ) {
 			$this->issue( 'Some discovered pages were not captured; page, request, byte or time limit reached.' );
 		}
 		return $pages;
