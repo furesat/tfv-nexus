@@ -192,7 +192,7 @@ final class Site_Diagnostic_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	private static function cache() {
 		return array(
 			'wp_cache_constant'     => defined( 'WP_CACHE' ) && WP_CACHE,
-			'external_object_cache' => wp_using_ext_object_cache(),
+			'external_object_cache' => (bool) wp_using_ext_object_cache(),
 			'object_cache_dropin'   => is_file( WP_CONTENT_DIR . '/object-cache.php' ),
 			'advanced_cache_dropin' => is_file( WP_CONTENT_DIR . '/advanced-cache.php' ),
 			'runtime_scope'         => 'Current PHP process; switch_to_blog does not reload cache implementations.',

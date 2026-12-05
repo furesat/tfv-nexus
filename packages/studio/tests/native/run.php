@@ -156,7 +156,7 @@ ok(in_array('posts',array_column($db['tables']??array(),'table'),true)&&!in_arra
 $plugins=payload(calltool('performance_analyze_plugins',array('site_id'=>$sid)));
 ok(in_array('tfv-dynamic-studio/tfv-dynamic-studio.php',array_column($plugins['plugins']??array(),'plugin'),true),'Plugin inventory includes network-active Studio',$plugins);
 $cache=payload(calltool('performance_audit_cache',array('site_id'=>$sid)));
-ok(false===($cache['behavior_tested']??null)&&isset($cache['external_object_cache']),'Cache report distinguishes configuration from measurement',$cache);
+ok(false===($cache['behavior_tested']??null)&&is_bool($cache['external_object_cache']??null),'Cache report distinguishes configuration from measurement',$cache);
 $badAudit=calltool('seo_audit_site',array('site_id'=>$sid,'limit'=>101));
 ok(isset($badAudit['error'])||!empty($badAudit['result']['isError']),'SEO audit rejects out-of-range limit',$badAudit);
 
