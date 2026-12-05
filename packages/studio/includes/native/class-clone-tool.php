@@ -17,11 +17,11 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @var array
 	 */
 	const OPERATIONS = array(
-		'clone_capture_site'      => 'Capture an authorized public URL into a private, sanitized, multi-page HTML/CSS/media snapshot on the configured clone worker. No WordPress content is modified; scripts and server-side behavior are not copied.',
+		'clone_capture_site'      => 'Capture an authorized public URL into a private, sanitized, multi-page HTML/CSS/media snapshot using the native PHP engine (or an explicitly configured private worker). No WordPress content is modified; scripts and server-side behavior are not copied.',
 		'clone_get_report'        => 'Read the capture report for your selected site and actor. Reports missing assets, unsupported features and archive hash.',
 		'clone_inspect_page'      => 'Read a bounded window of extracted semantic page content from a capture owned by the selected site and actor.',
 		'clone_verify_archive'    => 'Verify the stored snapshot archive byte length and SHA-256. Not a visual fidelity or deployment check.',
-		'clone_preview_gutenberg' => 'Preview safe editable Gutenberg heading, paragraph, list and mapped image blocks for captured content. Does not recreate the source layout or publish anything.',
+		'clone_preview_gutenberg' => 'Preview safe editable Gutenberg heading, paragraph, list and mapped image blocks in raw_content for captured content. Does not recreate the source layout or publish anything.',
 	);
 
 	/**
@@ -250,7 +250,7 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	}
 
 	/**
-	 * Call only an operator-configured worker. User input never selects its endpoint.
+	 * Dispatch to native PHP by default, or an explicitly configured worker. User input never selects a worker endpoint.
 	 *
 	 * @param string $route Fixed API operation.
 	 * @param array  $body Request body.
@@ -258,8 +258,11 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @throws \RuntimeException When configuration or transport fails.
 	 */
 	private static function request( $route, array $body ) {
+		if ( ! defined( 'TFV_NEXUS_CLONE_WORKER_URL' ) && ! defined( 'TFV_NEXUS_CLONE_WORKER_TOKEN' ) ) {
+			return Clone_Local::dispatch( $route, $body );
+		}
 		if ( ! defined( 'TFV_NEXUS_CLONE_WORKER_URL' ) || ! defined( 'TFV_NEXUS_CLONE_WORKER_TOKEN' ) || ! is_string( TFV_NEXUS_CLONE_WORKER_TOKEN ) || strlen( TFV_NEXUS_CLONE_WORKER_TOKEN ) < 32 ) {
-			throw new \RuntimeException( 'Private clone worker is not configured.' );
+			throw new \RuntimeException( 'Incomplete explicit clone worker configuration. Configure both constants, or remove both to use native PHP.' );
 		}
 		$base = rtrim( TFV_NEXUS_CLONE_WORKER_URL, '/' );
 		$url  = wp_parse_url( $base );
@@ -340,7 +343,7 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 			'page_index'     => $page['page_index'] ?? 0,
 			'offset'         => $page['offset'] ?? 0,
 			'total_items'    => $page['total_items'] ?? 0,
-			'content'        => implode( "\n\n", $blocks ),
+			'raw_content'    => implode( "\n\n", $blocks ),
 			'missing_assets' => array_values( array_unique( $missing ) ),
 			'published'      => false,
 			'scope'          => 'Safe semantic block preview only. Original CSS, layout, interactive behavior and visual parity require a separate deployment and browser verification workflow.',
