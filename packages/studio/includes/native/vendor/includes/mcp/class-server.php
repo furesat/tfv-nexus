@@ -963,7 +963,9 @@ class Server {
         }
 
         if ( 'skip' !== $this->approval_mode && method_exists( $tool, 'precheck' ) ) {
-            if ( \TFV_Native_MCP\Approvals\Approval_Gate::requires_approval( $tool, $approval_subject ) ) {
+            // Preserve the original validation precheck even when an owner
+            // has opted out of the additional human approval workflow.
+            if ( \TFV_Native_MCP\Approvals\Approval_Gate::requires_approval( $tool, $approval_subject, false ) ) {
                 $caller_before     = self::$active_call;
                 self::$active_call = array(
                     'server'        => $this,

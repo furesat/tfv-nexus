@@ -142,6 +142,14 @@ final class Editability_Guard {
 		if ( ! self::flagged( (string) $tool_name, $arguments ) ) {
 			return;
 		}
+		// Only validated site CSS in a saved design-first project may take
+		// the direct owner path. Never waive content editing or file checks.
+		if ( doing_action( 'tfv_native_mcp_before_tool_call' ) && \TFV_Native_MCP\Approvals\Approval_Gate::owner_direct() ) {
+			if ( 'wp_update_custom_css' === $tool_name && 'design-first' === \TFV\Studio\Design_Priority::current() ) {
+				return;
+			}
+			throw new \RuntimeException( 'Nothing was changed. The current editability policy prohibits this markup. Use editable blocks or an explicitly saved design-first presentation choice for Additional CSS. Customer content must remain editable.' );
+		}
 		throw new \RuntimeException(
 			'Nothing was changed. This call would write content the customer cannot edit in the WordPress editor (Custom HTML, classic content, <style>/<script>, !important, per-block CSS or hand-written site CSS). '
 			. 'Build the same result with core or TFV blocks, design tokens, palette colors or a saved block style; check markup with wp_ability_tfv_studio_lint_content first. '
@@ -163,9 +171,10 @@ final class Editability_Guard {
 		if ( ! class_exists( '\\TFV\\Studio\\Editability' ) ) {
 			return;
 		}
-		$post_id = self::post_id_from( is_array( $arguments ) ? $arguments : array(), isset( $context['result'] ) ? $context['result'] : null );
+		$types   = self::target_types( (string) $tool_name );
+		$post_id = $types ? self::post_id_from( (string) $tool_name, is_array( $arguments ) ? $arguments : array(), isset( $context['result'] ) ? $context['result'] : null ) : 0;
 		$post    = $post_id ? get_post( $post_id ) : null;
-		if ( ! $post || ! in_array( $post->post_type, self::AUDITED_TYPES, true ) ) {
+		if ( ! $post || ! in_array( $post->post_type, $types, true ) ) {
 			return;
 		}
 		$audit = \TFV\Studio\Editability::audit( array( 'post_id' => $post_id ) );
@@ -184,6 +193,7 @@ final class Editability_Guard {
 				'time'    => gmdate( 'c' ),
 				'tool'    => (string) $tool_name,
 				'post_id' => (int) $post_id,
+				'site_id' => get_current_blog_id(),
 				'type'    => $post->post_type,
 				'user_id' => isset( $context['user_id'] ) ? (int) $context['user_id'] : get_current_user_id(),
 				'score'   => isset( $audit['score'] ) ? (int) $audit['score'] : null,
@@ -194,22 +204,50 @@ final class Editability_Guard {
 	}
 
 	/**
-	 * Find the post a call wrote to.
+	 * Known content-write targets. Generic IDs from terms, users, settings
+	 * and media must not be interpreted as post IDs.
 	 *
-	 * @param array $arguments Tool arguments.
-	 * @param mixed $result    Tool result.
+	 * @param string $tool_name Tool contract name.
+	 * @return array Allowed post types.
+	 */
+	private static function target_types( $tool_name ) {
+		$pages   = array( 'wp_create_page', 'wp_update_page', 'wp_ability_tfv_studio_create_page', 'wp_ability_tfv_studio_design_page', 'wp_ability_tfv_studio_compile_design', 'wp_ability_tfv_studio_set_page_template' );
+		$posts   = array( 'wp_create_post', 'wp_update_post' );
+		$blocks  = array( 'wp_create_block', 'wp_update_block' );
+		$content = array( 'wp_replace_in_post', 'wp_update_post_blocks', 'wp_duplicate_post', 'wp_ability_tfv_studio_edit_block_tree', 'wp_ability_tfv_studio_insert_section', 'wp_ability_tfv_studio_insert_pattern', 'wp_ability_tfv_studio_update_block', 'wp_ability_tfv_studio_remove_block', 'wp_ability_tfv_studio_create_gallery', 'wp_ability_tfv_studio_add_cards' );
+		if ( in_array( $tool_name, $pages, true ) ) {
+			return array( 'page' );
+		}
+		if ( in_array( $tool_name, $posts, true ) ) {
+			return array( 'post' );
+		}
+		if ( in_array( $tool_name, $blocks, true ) ) {
+			return array( 'wp_block' );
+		}
+		return in_array( $tool_name, $content, true ) ? self::AUDITED_TYPES : array();
+	}
+
+	/**
+	 * Find the changed content object of a known write contract.
+	 *
+	 * @param string $tool_name Tool name.
+	 * @param array  $arguments Tool arguments.
+	 * @param mixed  $result    Tool result.
 	 * @return int
 	 */
-	private static function post_id_from( array $arguments, $result ) {
-		foreach ( array( 'post_id', 'page_id', 'id' ) as $key ) {
-			if ( isset( $arguments[ $key ] ) && is_numeric( $arguments[ $key ] ) && (int) $arguments[ $key ] > 0 ) {
-				return (int) $arguments[ $key ];
-			}
+	private static function post_id_from( $tool_name, array $arguments, $result ) {
+		if ( 0 === strpos( $tool_name, 'wp_create_' ) || 'wp_duplicate_post' === $tool_name || in_array( $tool_name, array( 'wp_ability_tfv_studio_create_page', 'wp_ability_tfv_studio_compile_design' ), true ) ) {
+			$sources = array( $result );
+		} else {
+			$sources = array( $arguments, $result );
 		}
-		if ( is_array( $result ) ) {
+		foreach ( $sources as $source ) {
+			if ( ! is_array( $source ) ) {
+				continue;
+			}
 			foreach ( array( 'post_id', 'page_id', 'id' ) as $key ) {
-				if ( isset( $result[ $key ] ) && is_numeric( $result[ $key ] ) && (int) $result[ $key ] > 0 ) {
-					return (int) $result[ $key ];
+				if ( isset( $source[ $key ] ) && is_numeric( $source[ $key ] ) && (int) $source[ $key ] > 0 ) {
+					return (int) $source[ $key ];
 				}
 			}
 		}
@@ -236,7 +274,17 @@ final class Editability_Guard {
 	 */
 	public static function report( $limit = 20 ) {
 		$log    = get_option( self::LOG_OPTION, array() );
-		$log    = is_array( $log ) ? array_slice( $log, 0, max( 1, min( self::LOG_LIMIT, (int) $limit ) ) ) : array();
+		$log    = is_array( $log ) ? array_values(
+			array_filter(
+				$log,
+				static function ( $entry ) {
+					return is_array( $entry ) && isset( $entry['tool'], $entry['type'] )
+						&& in_array( $entry['type'], self::target_types( (string) $entry['tool'] ), true )
+						&& ( ! isset( $entry['site_id'] ) || get_current_blog_id() === (int) $entry['site_id'] );
+				}
+			)
+		) : array();
+		$log    = array_slice( $log, 0, max( 1, min( self::LOG_LIMIT, (int) $limit ) ) );
 		$latest = array();
 		$below  = array();
 		foreach ( $log as $entry ) {

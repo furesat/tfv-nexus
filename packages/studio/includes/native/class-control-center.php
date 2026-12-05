@@ -234,13 +234,13 @@ final class Control_Center {
 		echo '<p><strong>MCP endpoint:</strong> <code>' . esc_html( get_rest_url( get_main_site_id(), 'tfv-nexus-mcp/v1/mcp' ) ) . '</code></p>';
 		echo '<p>Native: ' . ( Engine::enabled() ? 'enabled' : 'disabled' ) . ' · Legacy: ' . ( defined( 'EASY_MCP_AI_VERSION' ) ? esc_html( EASY_MCP_AI_VERSION ) : 'inactive' ) . ' · Studio: ' . esc_html( TFV_STUDIO_VERSION ) . '</p>';
 		if ( Engine::enabled() ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( network_admin_url( 'admin.php?page=tfv-nexus-mcp-tools' ) ) . '">Manage network tools</a> Manage tool groups, individual tools and approvals for every existing and future site. Plugin availability and connection permissions still apply.</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( network_admin_url( 'admin.php?page=tfv-nexus-mcp-tools' ) ) . '">Manage network tools</a> Manage tool groups and individual tools for every existing and future site. Authorised Owner Autopilot calls do not require a separate MCP approval. Plugin availability and connection permissions still apply.</p>';
 		}
 		self::start_form( 'engine' );
 		echo '<label><input type="checkbox" name="enabled" value="1" ' . checked( Engine::enabled(), true, false ) . '> Enable native engine on the main site</label> ';
 		submit_button( 'Save engine state', 'secondary', 'submit', false );
 		echo '</form>';
-		echo '<h2>Owner & delegated access</h2><p>Tool settings and required approvals apply to every connection, including owners. WordPress capabilities, OAuth scopes and delegated site access also apply.</p>';
+		echo '<h2>Owner & delegated access</h2><p>Owner Autopilot runs authorised native tool calls directly; delegated users and host-enforced approval policy retain their restrictions. WordPress capabilities, OAuth scopes, delegated site access and tool-specific safeguards still apply.</p>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only owner view; saving still requires the signed browser and nonce.
 		$actor = isset( $_GET['actor'] ) ? absint( $_GET['actor'] ) : get_current_user_id();
 		if ( ! get_user_by( 'id', $actor ) ) {

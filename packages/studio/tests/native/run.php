@@ -200,7 +200,7 @@ foreach ( $networkOptionFixtures as $option => $conflict ) {
     restore_current_blog();
 }
 $policyBefore=get_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,null);
-TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_list_pages'=>'read','wp_delete_page'=>'destructive','wp_ability_tfv_studio_get_status'=>'read'));
+TFV_Native_MCP\Tools\Tool_Policy::synchronize(array('wp_list_pages'=>'read','wp_delete_page'=>'destructive','wp_update_custom_css'=>'destructive','wp_replace_in_post'=>'write','wp_ability_tfv_studio_get_status'=>'read'));
 $saved=TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>false),'wp_ability_tfv_studio_get_status'=>array('enabled'=>false)));
 switch_to_blog($sid);
 ok(false===TFV_Native_MCP\Tools\Tool_Policy::enabled_choice('wp_list_pages'),'Network policy denial visible after switch_to_blog');
@@ -211,17 +211,61 @@ $abilityOff=calltool('wp_ability_tfv_studio_get_status',array('site_id'=>$sid));
 ok(isset($abilityOff['error']),'Central registry disables an ability on a different site for the owner',$abilityOff);
 $offInventory=TFV_Native_MCP\Tools\Switched_Off_Inventory::all($reg);
 ok(in_array('wp_ability_tfv_studio_get_status',array_column($offInventory,'name'),true),'Disabled ability appears in the effective tool inventory');
-TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>true),'wp_delete_page'=>array('enabled'=>true,'requireApproval'=>true)));
+TFV_Native_MCP\Tools\Tool_Policy::save(array('wp_list_pages'=>array('enabled'=>true),'wp_delete_page'=>array('enabled'=>true,'requireApproval'=>true),'wp_update_custom_css'=>array('enabled'=>true,'requireApproval'=>true),'wp_replace_in_post'=>array('enabled'=>true,'requireApproval'=>true)));
 switch_to_blog($sid);
 ok(true===TFV_Native_MCP\Tools\Tool_Policy::enabled_choice('wp_list_pages'),'Network enable overrides old subsite preference');
 ok(true===TFV_Native_MCP\Tools\Tool_Policy::approval_choice('wp_delete_page'),'Central approval choice inherited after blog switch');
 restore_current_blog();
+$readPage=payload(calltool('wp_get_page',array('site_id'=>$sid,'page_id'=>$postid)));
+ok(($readPage['id']??0)===$postid&&strpos($readPage['raw_content']??'','Only in selected site.')!==false&&!isset($readPage['content']),'Page read has nonempty raw markup without MCP envelope key',$readPage);
+$readPostFixture=calltool('wp_create_post',array('site_id'=>$sid,'title'=>'Native read contract fixture','content'=>'<!-- wp:paragraph --><p>Post raw contract.</p><!-- /wp:paragraph -->','status'=>'draft'));
+$readPostId=(int)(payload($readPostFixture)['id']??0);
+$readPost=payload(calltool('wp_get_post',array('site_id'=>$sid,'post_id'=>$readPostId)));
+ok($readPostId>0&&($readPost['id']??0)===$readPostId&&strpos($readPost['raw_content']??'','Post raw contract.')!==false&&!isset($readPost['content']),'Post read returns raw content without envelope collision',$readPost);
+$settings=payload(calltool('wp_get_site_settings',array('site_id'=>$sid)));
+switch_to_blog($sid);$expectedSiteUrl=site_url();restore_current_blog();
+ok(($settings['url']??null)===$expectedSiteUrl,'Multisite site-settings URL is populated for selected blog',$settings);
+switch_to_blog($sid);$guardBefore=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());TFV\Studio\Guard\Editability_Guard::after_tool_call('wp_create_category',array(),array('status'=>'success','result'=>array('id'=>$postid)));$guardAfter=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());restore_current_blog();
+ok($guardBefore===$guardAfter,'Taxonomy ID collision cannot produce false content audit entry');
+$skillByName=calltool('wp_get_skill',array('site_id'=>$sid,'name'=>'site-health-review'));
+ok(!isset($skillByName['error'])&&empty($skillByName['result']['isError'])&&strpos($skillByName['result']['content'][0]['text']??'','SKILL.md: site-health-review')!==false,'Native-only mirror retains verified bundled skill',$skillByName);
+$skillAlias=calltool('wp_get_skill',array('site_id'=>$sid,'name'=>'wordpress/site-health-review'));
+ok(!isset($skillAlias['error'])&&empty($skillAlias['result']['isError'])&&strpos($skillAlias['result']['content'][0]['text']??'','SKILL.md: site-health-review')!==false,'Advertised skill path resolves to served skill',$skillAlias);
+$templateList=payload(calltool('wp_list_templates',array('site_id'=>$sid,'per_page'=>10)));
+$templates=$templateList['templates']??array();
+if(!empty($templates[0]['id'])){$templateDetail=payload(calltool('wp_get_template',array('site_id'=>$sid,'template_id'=>$templates[0]['id'])));ok(($templateDetail['id']??null)===$templates[0]['id']&&is_string($templateDetail['raw_content']??null)&&!isset($templateDetail['content']),'Template detail has raw markup outside the MCP envelope',$templateDetail);}
+$patternList=payload(calltool('wp_list_patterns',array('site_id'=>$sid,'per_page'=>3)));
+$patterns=$patternList['patterns']??array();
+if(!empty($patterns[0]['slug'])){$patternDetail=payload(calltool('wp_list_patterns',array('site_id'=>$sid,'slug'=>$patterns[0]['slug'])));ok(($patternDetail['slug']??null)===$patterns[0]['slug']&&is_string($patternDetail['raw_content']??null)&&!isset($patternDetail['content']),'Pattern detail preserves raw markup',$patternDetail);}
 $onAgain=calltool('wp_list_pages',array('site_id'=>$sid));
 ok(!isset($onAgain['error'])&&empty($onAgain['result']['isError']),'Network re-enable restores real subsite call',$onAgain);
-$pendingDelete=calltool('wp_delete_page',array('site_id'=>$sid,'page_id'=>$postid));
-if(getenv('TFV_APPROVAL_FIXTURE')){file_put_contents(getenv('TFV_APPROVAL_FIXTURE'),wp_json_encode(array('url'=>$pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['approve_url']??'')));}
-switch_to_blog($sid);$stillThere=get_post($postid);restore_current_blog();
-ok($stillThere && $stillThere->post_status!=='trash' && ($pendingDelete['result']['_meta']['tfv-nexus-mcp/approval']['status']??'')==='pending','Central approval pauses an owner delete on a different site',$pendingDelete);
+// Real owner writes must not be paused by inherited legacy approval choices.
+ok(TFV_Native_MCP\Approvals\Approval_Gate::owner_direct(),'Explicit Network Owner Autopilot selects direct native execution');
+$deleteFixture=calltool('wp_create_page',array('site_id'=>$sid,'title'=>'Disposable direct trash fixture','content'=>'','status'=>'draft'));
+$deleteId=(int)(payload($deleteFixture)['id']??0);
+ok($deleteId>0&&$deleteId!==$postid,'Create separate disposable page for direct delete',$deleteFixture);
+$directDelete=$deleteId>0&&$deleteId!==$postid?calltool('wp_delete_page',array('site_id'=>$sid,'page_id'=>$deleteId,'force'=>false)):array();
+switch_to_blog($sid);$trashed=$deleteId?get_post($deleteId):null;restore_current_blog();
+ok($trashed&&$trashed->post_status==='trash'&&!isset($directDelete['result']['_meta']['tfv-nexus-mcp/approval'])&&!empty(payload($directDelete)['deleted']),'Owner delete executes directly despite legacy requireApproval',$directDelete);
+$mainCss=wp_get_custom_css();
+$strictCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>'.qa-strict { color: red; }','mode'=>'replace'));
+ok((isset($strictCss['error'])||!empty($strictCss['result']['isError']))&&!isset($strictCss['result']['_meta']['tfv-nexus-mcp/approval']),'Strict editability refuses CSS without asking for manual approval',$strictCss);
+switch_to_blog($sid);$oldDesignPriority=get_option(TFV\Studio\Design_Priority::OPTION,null);$designChoice=TFV\Studio\Design_Priority::save(array('design_priority'=>'design-first','confirmation'=>'SET DESIGN PRIORITY design-first'));restore_current_blog();
+ok(!is_wp_error($designChoice),'Disposable site explicitly selects design-first');
+$cssFixture=str_repeat("/* disposable Nexus CSS regression */\n",1000).".tfv-native-qa-owner-direct { color: #123456; }";
+$directCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>$cssFixture,'mode'=>'replace'));
+switch_to_blog($sid);$savedCss=wp_get_custom_css();restore_current_blog();
+ok(!isset($directCss['error'])&&empty($directCss['result']['isError'])&&!isset($directCss['result']['_meta']['tfv-nexus-mcp/approval'])&&$savedCss===$cssFixture&&wp_get_custom_css()===$mainCss,'Owner large CSS replacement executes directly and preserves main-site isolation',$directCss);
+$invalidCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>'</style><script>qa</script>','mode'=>'replace'));
+switch_to_blog($sid);$cssAfterInvalid=wp_get_custom_css();restore_current_blog();
+ok((isset($invalidCss['error'])||!empty($invalidCss['result']['isError']))&&$cssAfterInvalid===$savedCss,'Direct mode still refuses unsafe CSS without changing storage',$invalidCss);
+$deniedCss=calltool('wp_update_custom_css',array('site_id'=>$sid,'css'=>'.qa-denied { color: red; }','mode'=>'replace'),array('wp_list_pages'));
+switch_to_blog($sid);$cssAfterDenied=wp_get_custom_css();restore_current_blog();
+ok((isset($deniedCss['error'])||!empty($deniedCss['result']['isError']))&&$cssAfterDenied===$savedCss,'Direct mode does not expand read-only credential scopes',$deniedCss);
+switch_to_blog($sid);if(null===$oldDesignPriority){delete_option(TFV\Studio\Design_Priority::OPTION);}else{update_option(TFV\Studio\Design_Priority::OPTION,$oldDesignPriority);}restore_current_blog();
+$directReplace=calltool('wp_replace_in_post',array('site_id'=>$sid,'id'=>$postid,'field'=>'post_content','search'=>'Only in selected site.','replace'=>'Only in selected site. Updated.','expected_count'=>1));
+switch_to_blog($sid);$replaced=get_post($postid);restore_current_blog();
+ok(!isset($directReplace['error'])&&empty($directReplace['result']['isError'])&&!isset($directReplace['result']['_meta']['tfv-nexus-mcp/approval'])&&$replaced&&strpos($replaced->post_content,'Only in selected site. Updated.')!==false,'Owner content replacement runs without another approval',$directReplace);
 if(null===$policyBefore){delete_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION);}else{update_option(TFV_Native_MCP\Tools\Tool_Policy::OPTION,$policyBefore);}
 $onInventory=TFV_Native_MCP\Tools\Switched_Off_Inventory::all($reg);
 ok(!in_array('wp_ability_tfv_studio_get_status',array_column($onInventory,'name'),true),'Enabled ability is not falsely reported disabled');
@@ -241,7 +285,7 @@ ok(!Policy::site_allowed(1)&&Policy::site_allowed($sid),'Ordinary admin only see
 wp_set_current_user($uid);$sensitiveDiagnostic=calltool('security_audit_permissions',array('site_id'=>$sid));wp_set_current_user(1);ok(isset($sensitiveDiagnostic['error'])||!empty($sensitiveDiagnostic['result']['isError']),'Delegated site admin cannot bypass central settings-tool restrictions');
 $grants[1]['denied_tools']=array('wp_list_pages');update_site_option(Policy::OPTION,$grants);$off=calltool('wp_list_pages',array('site_id'=>$sid));ok(isset($off['error']),'Central tool off switch enforced');$grants[1]=$grant;update_site_option(Policy::OPTION,$grants);
 $rest=calltool('wp_rest_write',array('site_id'=>1,'route'=>'/tfv-nexus-deploy/v1/install-plugin','body'=>array()));ok(isset($rest['error']),'Generic REST cannot bypass deployment gate');
-$critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(true===$critical,'Owner delegation permits the operation before the separate approval gate');
+$critical=Policy::authorize($sid,'wp_delete_page',array('id'=>$postid),$reg->get_tool('wp_delete_page'));ok(true===$critical,'Owner delegation authorizes the operation within existing scope');
 ok(TFV\Studio\Native\Deploy_Lock::acquire(),'Atomic deployment lock acquired');ok(!TFV\Studio\Native\Deploy_Lock::acquire(),'Concurrent deployment lock refused');TFV\Studio\Native\Deploy_Lock::release();
 $discovery=rest_do_request(new WP_REST_Request('GET','/tfv-nexus-mcp/v1/discovery/oauth-protected-resource'));ok($discovery->get_status()===200,'Real REST OAuth discovery',$discovery->get_data());
 $inventory=calltool('tfv_network_tool_inventory',array('site_id'=>$sid,'limit'=>10));$inventoryData=payload($inventory);

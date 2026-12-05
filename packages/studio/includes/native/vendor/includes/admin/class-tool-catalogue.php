@@ -412,6 +412,10 @@ class Tool_Catalogue {
             }
             $item['lock'] = self::policy_lock( $name, $patterns );
             $item['locked'] = null !== $item['lock'];
+            if ( \TFV_Native_MCP\Approvals\Approval_Gate::owner_direct() ) {
+                $item['requireApproval'] = false;
+                $item['recommended']['requireApproval'] = false;
+            }
             $item['approvalLock'] = $approval_lock;
             $item['approvalLocked'] = null !== $approval_lock;
         }
@@ -508,6 +512,9 @@ class Tool_Catalogue {
     }
 
     public static function approval_lock() {
+        if ( \TFV_Native_MCP\Approvals\Approval_Gate::owner_direct() ) {
+            return array( 'setting' => 'Owner Autopilot', 'source' => 'network', 'reason' => \__( 'Authorised Owner Autopilot calls run without an additional MCP approval. Delegated actors and host-enforced policy retain their restrictions.', 'tfv-nexus-mcp' ) );
+        }
         if ( ! \TFV_Native_MCP\Approvals\Approval_Gate::settings_deployed() ) {
             return null;
         }

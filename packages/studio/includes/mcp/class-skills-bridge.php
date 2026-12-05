@@ -74,10 +74,16 @@ final class Skills_Bridge {
 			}
 		}
 
-		if ( class_exists( '\\Easy_MCP_AI\\Skills\\Skills' ) ) {
+		// Native-only installations must retain the verified upstream skills.
+		// Do not fall back to a legacy copy if the native release is revoked.
+		$native = class_exists( '\\TFV_Native_MCP\\Skills\\Skills' );
+		if ( $native || class_exists( '\\Easy_MCP_AI\\Skills\\Skills' ) ) {
 			try {
-				$bundled = \Easy_MCP_AI\Skills\Skills::bundled();
+				$bundled = $native ? \TFV_Native_MCP\Skills\Skills::bundled() : \Easy_MCP_AI\Skills\Skills::bundled();
 				foreach ( $bundled ? $bundled->skills() : array() as $skill ) {
+					if ( $native && ! \TFV_Native_MCP\Skills\Skills::requirements_met( $skill ) ) {
+						continue;
+					}
 					if ( empty( $skill['path'] ) || empty( $skill['files'] ) || isset( $out[ $skill['path'] ] ) ) {
 						continue;
 					}
