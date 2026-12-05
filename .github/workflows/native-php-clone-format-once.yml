@@ -21,7 +21,7 @@ jobs:
       - name: Confirm exact reviewed parent
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = 2e2d71b8f10154c1fa229055596937e28632b6dc
+          test "$(git rev-parse HEAD^)" = 88da5ccd72372b53aea9c4fc91de3d8c80a7f3b2
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'

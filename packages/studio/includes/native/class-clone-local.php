@@ -25,25 +25,65 @@ final class Clone_Local {
 	const MAX_SECONDS = 22;
 	const MAX_ITEMS = 200;
 
-	/** @var float Capture deadline. */
+	/**
+	 * Capture deadline.
+	 *
+	 * @var float
+	 */
 	private $deadline;
-	/** @var int Remaining decoded bytes. */
+	/**
+	 * Remaining decoded bytes.
+	 *
+	 * @var int
+	 */
 	private $remaining = self::MAX_BYTES;
-	/** @var int Number of attempted resource fetches. */
+	/**
+	 * Number of attempted resource fetches.
+	 *
+	 * @var int
+	 */
 	private $requests = 0;
-	/** @var array Bounded diagnostics. */
+	/**
+	 * Bounded diagnostics.
+	 *
+	 * @var array
+	 */
 	private $issues = array();
-	/** @var array Captured ZIP members. */
+	/**
+	 * Captured ZIP members.
+	 *
+	 * @var array
+	 */
 	private $files = array();
-	/** @var array Assets keyed by source URL. */
+	/**
+	 * Assets keyed by source URL.
+	 *
+	 * @var array
+	 */
 	private $assets = array();
-	/** @var array Explicit page host allowlist. */
+	/**
+	 * Explicit page host allowlist.
+	 *
+	 * @var array
+	 */
 	private $page_hosts = array();
-	/** @var array Explicit asset host allowlist. */
+	/**
+	 * Explicit asset host allowlist.
+	 *
+	 * @var array
+	 */
 	private $asset_hosts = array();
-	/** @var callable Trusted internal transport (production always uses Clone_Http). */
+	/**
+	 * Trusted internal transport (production always uses Clone_Http).
+	 *
+	 * @var callable
+	 */
 	private $transport;
-	/** @var int Total semantic items retained. */
+	/**
+	 * Total semantic items retained.
+	 *
+	 * @var int
+	 */
 	private $item_count = 0;
 
 	/**
@@ -329,7 +369,9 @@ final class Clone_Local {
 		$doc = new \DOMDocument();
 		$old = libxml_use_internal_errors( true );
 		try {
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$doc->resolveExternals = false;
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$doc->substituteEntities = false;
 			if ( ! $doc->loadHTML( '<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_COMPACT ) ) {
 				throw new \RuntimeException( 'HTML parsing failed.' );
@@ -381,6 +423,7 @@ final class Clone_Local {
 	 * @param string $start Entry URL.
 	 * @param int    $max Maximum pages.
 	 * @return array
+	 * @throws \RuntimeException If source parsing fails.
 	 */
 	private function crawl( $start, $max ) {
 		$queue = array( $start );
@@ -388,7 +431,10 @@ final class Clone_Local {
 		$pages = array();
 		$final = array();
 		$bytes = 0;
-		while ( $queue && count( $pages ) < $max && $bytes < 1048576 && $this->requests < 16 && microtime( true ) < $this->deadline ) {
+		while ( $queue && $bytes < 1048576 && $this->requests < 16 && microtime( true ) < $this->deadline ) {
+			if ( count( $pages ) >= $max ) {
+				break;
+			}
 			$url = array_shift( $queue );
 			try {
 				$r = $this->get( $url, $this->page_hosts, min( 393216, 1048576 - $bytes ) );
@@ -451,12 +497,15 @@ final class Clone_Local {
 	 * Collect linked CSS as inert evidence and bounded raster images.
 	 *
 	 * @param array $pages Captured documents.
+	 * @throws \RuntimeException If a resource cannot be validated.
 	 */
 	private function collect_assets( array $pages ) {
 		$pending = array();
 		foreach ( $pages as $page ) {
 			foreach ( self::nodes( $page['doc'], '//link[@href]|//style', 50 ) as $node ) {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				if ( 'style' === $node->tagName ) {
+					// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 					$css = substr( (string) $node->textContent, 0, 65536 );
 					if ( '' !== $css && count( $this->files ) < 60 ) {
 						$path = 'styles/inline-' . substr( hash( 'sha256', $css ), 0, 32 ) . '.css.txt';
@@ -529,6 +578,7 @@ final class Clone_Local {
 		foreach ( $pages as $page ) {
 			$doc = $page['doc'];
 			$title_node = $doc->getElementsByTagName( 'title' )->item( 0 );
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$title = $title_node ? self::short_text( $title_node->textContent, 300 ) : '';
 			$this->sanitize( $doc, $page['url'], $links );
 			$body = $doc->getElementsByTagName( 'body' )->item( 0 );
@@ -565,30 +615,39 @@ final class Clone_Local {
 			while ( $body && $body->attributes->length ) {
 				$body->removeAttributeNode( $body->attributes->item( 0 ) );
 			}
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			while ( $body && $body->firstChild ) {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				$body->removeChild( $body->firstChild );
 			}
 			$this->issue( 'An oversized HTML tree was omitted from the sanitized snapshot.', $base );
 			return;
 		}
 		foreach ( $nodes as $node ) {
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			if ( ! $node->parentNode ) {
 				continue;
 			}
 			if ( ! $node instanceof \DOMElement ) {
 				if ( ! $node instanceof \DOMText ) {
+					// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 					$node->parentNode->removeChild( $node );
 				}
 				continue;
 			}
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$tag = strtolower( $node->tagName );
 			if ( isset( $drop[ $tag ] ) ) {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				$node->parentNode->removeChild( $node );
 				continue;
 			}
 			if ( ! isset( $allowed[ $tag ] ) ) {
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				$parent = $node->parentNode;
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				while ( $node->firstChild ) {
+					// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 					$parent->insertBefore( $node->firstChild, $node );
 				}
 				$parent->removeChild( $node );
@@ -629,11 +688,13 @@ final class Clone_Local {
 	 */
 	private static function inert_markup( \DOMNode $node ) {
 		if ( $node instanceof \DOMText ) {
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			return esc_html( $node->textContent );
 		}
 		if ( ! $node instanceof \DOMElement ) {
 			return '';
 		}
+		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 		$tag = strtolower( $node->tagName );
 		$allowed = explode( ' ', 'body div section article header footer main nav aside h1 h2 h3 h4 h5 h6 p span strong b em i u s small sub sup br hr ul ol li dl dt dd blockquote pre code figure figcaption table thead tbody tfoot tr th td caption a img time address details summary' );
 		if ( ! in_array( $tag, $allowed, true ) ) {
@@ -656,6 +717,7 @@ final class Clone_Local {
 		if ( in_array( $tag, array( 'br', 'hr', 'img' ), true ) ) {
 			return $out;
 		}
+		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 		foreach ( $node->childNodes as $child ) {
 			$out .= self::inert_markup( $child );
 		}
@@ -675,7 +737,9 @@ final class Clone_Local {
 				$this->issue( 'Semantic content item limit reached.' );
 				break;
 			}
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$tag = strtolower( $node->tagName );
+			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$text = self::short_text( $node->textContent );
 			if ( 'img' === $tag ) {
 				$src = $node->getAttribute( 'src' );
@@ -686,8 +750,11 @@ final class Clone_Local {
 				);
 			} elseif ( in_array( $tag, array( 'ul', 'ol' ), true ) ) {
 				$list = array();
+				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 				foreach ( $node->childNodes as $child ) {
+					// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 					if ( $child instanceof \DOMElement && 'li' === strtolower( $child->tagName ) && count( $list ) < 20 ) {
+						// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 						$list[] = self::short_text( $child->textContent, 300 );
 					}
 				}
@@ -788,7 +855,13 @@ final class Clone_Local {
 		}
 		for ( $slot = 0; $slot < self::SLOTS; ++$slot ) {
 			$job = get_option( self::SLOT_PREFIX . $slot, null );
-			if ( is_array( $job ) && $id === ( $job['job_id'] ?? '' ) && $body['site_id'] === ( $job['site_id'] ?? 0 ) && $body['actor_id'] === ( $job['actor_id'] ?? 0 ) && (int) $job['created'] > time() - self::TTL ) {
+			if ( ! is_array( $job ) ) {
+				continue;
+			}
+			$job_id = $job['job_id'] ?? '';
+			$site_id = $job['site_id'] ?? 0;
+			$actor_id = $job['actor_id'] ?? 0;
+			if ( $id === $job_id && $body['site_id'] === $site_id && $body['actor_id'] === $actor_id && (int) $job['created'] > time() - self::TTL ) {
 				return $job;
 			}
 		}

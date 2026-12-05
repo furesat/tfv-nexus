@@ -272,7 +272,8 @@ final class Clone_Http {
 			}
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_getinfo -- Verify the actual connected peer.
 			$info = curl_getinfo( $ch );
-			if ( $ip !== ( $info['primary_ip'] ?? '' ) ) {
+			$peer = $info['primary_ip'] ?? '';
+			if ( $ip !== $peer ) {
 				throw new \RuntimeException( 'Pinned source peer mismatch.' );
 			}
 			return array(
