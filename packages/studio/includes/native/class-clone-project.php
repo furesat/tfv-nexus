@@ -314,7 +314,8 @@ final class Clone_Project {
 			$final = $page['url'];
 			$row['final_url'] = $final;
 			foreach ( $state['rows'] as $other_key => $other ) {
-				if ( $key !== $other_key && in_array( $other['state'], array( 'verified', 'partial', 'alias' ), true ) && $final === ( $other['final_url'] ?? '' ) ) {
+				$other_url = $other['final_url'] ?? '';
+				if ( $key !== $other_key && in_array( $other['state'], array( 'verified', 'partial', 'alias' ), true ) && $final === $other_url ) {
 					$row['state'] = 'alias';
 					$row['post_id'] = $other['post_id'];
 					$row['draft_sha256'] = $other['draft_sha256'];
@@ -552,7 +553,8 @@ final class Clone_Project {
 		}
 		// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Untrusted image metadata failure is explicitly checked.
 		$info = @getimagesizefromstring( $bytes );
-		if ( ! is_array( $info ) || $asset['mime'] !== ( $info['mime'] ?? '' ) || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > 8000000 ) {
+		$mime = is_array( $info ) ? ( $info['mime'] ?? '' ) : '';
+		if ( ! is_array( $info ) || $asset['mime'] !== $mime || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > 8000000 ) {
 			throw new \RuntimeException( 'Image exceeds the bounded media processing budget.' );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -623,10 +625,11 @@ final class Clone_Project {
 			throw new \RuntimeException( 'Unknown project page key.' );
 		}
 		$row = &$state['rows'][ $key ];
+		$active_key = $state['active']['key'] ?? '';
 		if ( 'failed' === $row['state'] ) {
 			$row['state'] = 'queued';
 			$row['attempts'] = 0;
-		} elseif ( 'blocked' === $row['state'] && $key === ( $state['active']['key'] ?? '' ) ) {
+		} elseif ( 'blocked' === $row['state'] && $key === $active_key ) {
 			if ( true === ( $args['skip'] ?? false ) ) {
 				$row['state'] = 'failed';
 				$state['active'] = null;

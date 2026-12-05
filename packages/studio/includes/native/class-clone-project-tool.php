@@ -128,7 +128,13 @@ final class Clone_Project_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 		return array( 'type' => 'object', 'properties' => $p, 'required' => $required, 'additionalProperties' => false );
 	}
 
-	/** {@inheritdoc} */
+	/**
+	 * Execute the selected project operation through the native gateway.
+	 *
+	 * @param array $arguments Validated tool arguments.
+	 * @return array
+	 * @throws \InvalidArgumentException Missing or unexpected arguments.
+	 */
 	public function execute( array $arguments ) {
 		$schema = $this->get_input_schema();
 		if ( array_diff( array_keys( $arguments ), array_keys( $schema['properties'] ) ) || array_diff( $schema['required'], array_keys( $arguments ) ) ) {
