@@ -55,7 +55,9 @@ try {
  $projectAfterCapture=get_option(Clone_Project::OPTION);
  // A transfer can succeed while the checkpoint is lost. Replaying the same
  // checkpoint must find the original attachment, then the original page.
- $projectAssetStep=Clone_Project::execute('step',array('project_id'=>$projectId));
+ restore_current_blog();
+ $projectAssetStep=payload(calltool('clone_project_step',array('site_id'=>$sid,'project_id'=>$projectId)));
+ switch_to_blog($sid);
  $projectAfterAsset=get_option(Clone_Project::OPTION);
  $projectMediaIds=array_values($projectAfterAsset['active']['map']??array());
  ok(count($projectMediaIds)===1&&wp_attachment_is_image($projectMediaIds[0]),'Verified captured PNG imported through WordPress media API',$projectAssetStep);
@@ -64,7 +66,9 @@ try {
  $projectAssetReplay=get_option(Clone_Project::OPTION);
  ok(array_values($projectAssetReplay['active']['map']??array())===$projectMediaIds,'Interrupted asset checkpoint reuses original attachment');
  $projectBeforeDraft=get_option(Clone_Project::OPTION);
- $projectFirst=Clone_Project::execute('step',array('project_id'=>$projectId));
+ restore_current_blog();
+ $projectFirst=payload(calltool('clone_project_step',array('site_id'=>$sid,'project_id'=>$projectId)));
+ switch_to_blog($sid);
  $projectAfterDraft=get_option(Clone_Project::OPTION);
  $projectFirstRows=array_values($projectAfterDraft['rows']);
  $projectFirstId=(int)($projectFirstRows[0]['post_id']??0);
