@@ -59,7 +59,7 @@ final class Clone_Project {
 					return self::retry( $state, $args );
 				}
 				if ( 'step' === $operation ) {
-					return self::step( $state, $fixture );
+					return self::run_units( $state, $args, $fixture );
 				}
 				throw new \RuntimeException( 'Unknown clone project operation.' );
 			}
@@ -206,6 +206,43 @@ final class Clone_Project {
 		if ( ! is_string( $encoded ) || strlen( $encoded ) > self::MAX_STATE || ! update_option( self::OPTION, $state, false ) ) {
 			throw new \RuntimeException( 'Project checkpoint could not be saved within the database budget. Prior checkpoint retained; retry safely.' );
 		}
+	}
+
+	/**
+	 * Batch several small units of the same page while keeping one capture
+	 * maximum per request and checkpointing after every unit. PHP/media hooks
+	 * may still hit the host's own hard timeout; no new work starts late.
+	 *
+	 * @param array         $state Project checkpoint.
+	 * @param array         $args Bounded batch size.
+	 * @param callable|null $fixture Trusted test transport.
+	 * @return array
+	 * @throws \RuntimeException Invalid unit budget.
+	 */
+	private static function run_units( array $state, array $args, $fixture ) {
+		$max = $args['max_units'] ?? 1;
+		if ( ! is_int( $max ) || $max < 1 || $max > 5 ) {
+			throw new \RuntimeException( 'max_units must be between 1 and 5.' );
+		}
+		$deadline = microtime( true ) + Clone_Local::MAX_SECONDS;
+		$units = 0;
+		while ( $units < $max ) {
+			if ( $units && ( ! is_array( $state['active'] ) || microtime( true ) + 8 > $deadline ) ) {
+				break;
+			}
+			if ( is_array( $state['active'] ) && 'blocked' === $state['rows'][ $state['active']['key'] ]['state'] ) {
+				break;
+			}
+			$before = $state['revision'];
+			$result = self::step( $state, $fixture );
+			$after = $result['revision'];
+			if ( $before === $after ) {
+				break;
+			}
+			++$units;
+			$state = self::load( $state['project_id'] );
+		}
+		return self::status( $state, array() ) + array( 'units_run' => $units, 'max_units' => $max );
 	}
 
 	/**
@@ -404,16 +441,12 @@ final class Clone_Project {
 	 * @throws \RuntimeException Conflicting object.
 	 */
 	private static function existing( $slug, $type, $marker ) {
-		$ids = get_posts(
-			array(
-				'name' => $slug,
-				'post_type' => $type,
-				'post_status' => array( 'draft', 'pending', 'publish', 'private', 'future', 'inherit', 'trash' ),
-				'numberposts' => 2,
-				'fields' => 'ids',
-				'suppress_filters' => true,
-			)
-		);
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Exact site-local ownership/slug lookup includes trash and manually renamed objects. All values prepared.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND (post_name = %s OR post_content_filtered = %s) LIMIT 3", $type, $slug, $marker ) );
+		if ( ! is_array( $ids ) ) {
+			throw new \RuntimeException( 'Destination ownership lookup failed.' );
+		}
 		if ( ! $ids ) {
 			return 0;
 		}
@@ -437,7 +470,7 @@ final class Clone_Project {
 			$file = get_attached_file( $id );
 		}
 		$upload = wp_get_upload_dir();
-		$base = realpath( $upload['basedir'] ?? '' );
+		$base = ! empty( $upload['basedir'] ) ? realpath( $upload['basedir'] ) : false;
 		$real = is_string( $file ) ? realpath( $file ) : false;
 		return wp_attachment_is_image( $id ) && is_string( $base ) && is_string( $real ) && 0 === strpos( $real, rtrim( $base, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) && is_file( $real ) && is_readable( $real ) && hash_equals( $sha, (string) hash_file( 'sha256', $real ) );
 	}
@@ -614,7 +647,7 @@ final class Clone_Project {
 			'rows' => $rows,
 			'published' => false,
 			'fidelity_verified' => false,
-			'scope' => 'Resumable semantic draft migration only; one bounded unit per step. Missing images, layout, CSS application, link/menu reconstruction and JS behavior are not certified. Uploaded public-source images use normal WordPress media URLs. No background scheduler.',
+			'scope' => 'Resumable semantic draft migration only; one page maximum per step and up to five checkpointed units. Missing images, layout, CSS application, link/menu reconstruction and JS behavior are not certified. Uploaded public-source images use normal WordPress media URLs. No background scheduler.',
 		);
 	}
 
