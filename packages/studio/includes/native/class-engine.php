@@ -216,5 +216,8 @@ final class Engine {
 		foreach ( array_keys( Clone_Tool::OPERATIONS ) as $operation ) {
 			$registry->register( new Clone_Tool( $operation ) );
 		}
+		foreach ( array_keys( Clone_Project_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Clone_Project_Tool( $operation ) );
+		}
 	}
 }
