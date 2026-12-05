@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Never overwrite an existing post, execute source code, or publish a page.
  */
 final class Clone_Project {
-	const OPTION = 'tfv_studio_clone_project_v1';
+	const OPTION    = 'tfv_studio_clone_project_v1';
 	const MAX_PAGES = 500;
 	const MAX_STATE = 4194304;
 
@@ -50,7 +50,7 @@ final class Clone_Project {
 					if ( ! delete_option( self::OPTION ) ) {
 						throw new \RuntimeException( 'Project cleanup failed.' );
 					}
-					$report['closed'] = true;
+					$report['closed']          = true;
 					$report['drafts_retained'] = true;
 					return $report;
 				}
@@ -128,18 +128,18 @@ final class Clone_Project {
 			throw new \RuntimeException( 'Invalid project page or seed budget.' );
 		}
 		$state = array(
-			'project_id' => bin2hex( random_bytes( 16 ) ),
-			'site_id' => (int) get_current_blog_id(),
-			'actor_id' => (int) get_current_user_id(),
-			'source' => $source['url'],
-			'alias_hosts' => array_values( array_diff( self::hosts( $args['alias_hosts'] ?? array() ), array( $source['host'] ) ) ),
-			'asset_hosts' => self::hosts( $args['asset_hosts'] ?? array() ),
-			'max_pages' => $max,
-			'created' => time(),
-			'revision' => 0,
+			'project_id'         => bin2hex( random_bytes( 16 ) ),
+			'site_id'            => (int) get_current_blog_id(),
+			'actor_id'           => (int) get_current_user_id(),
+			'source'             => $source['url'],
+			'alias_hosts'        => array_values( array_diff( self::hosts( $args['alias_hosts'] ?? array() ), array( $source['host'] ) ) ),
+			'asset_hosts'        => self::hosts( $args['asset_hosts'] ?? array() ),
+			'max_pages'          => $max,
+			'created'            => time(),
+			'revision'           => 0,
 			'frontier_truncated' => false,
-			'rows' => array(),
-			'active' => null,
+			'rows'               => array(),
+			'active'             => null,
 		);
 		if ( count( $state['alias_hosts'] ) > 14 ) {
 			throw new \RuntimeException( 'At most 14 alias hosts plus the source host may be used in a project.' );
@@ -161,7 +161,7 @@ final class Clone_Project {
 	 */
 	private static function enqueue( array &$state, $url, $strict = false ) {
 		try {
-			$p = Clone_Http::parse( $url );
+			$p     = Clone_Http::parse( $url );
 			$hosts = array_merge( array( Clone_Http::parse( $state['source'] )['host'] ), $state['alias_hosts'] );
 			if ( strlen( $p['url'] ) > 1024 || false !== strpos( $p['url'], '?' ) || ! in_array( $p['host'], $hosts, true ) ) {
 				throw new \RuntimeException( 'Project URLs must be approved public pages without a query string, at most 1024 bytes.' );
@@ -180,7 +180,11 @@ final class Clone_Project {
 			$state['frontier_truncated'] = true;
 			return;
 		}
-		$state['rows'][ $key ] = array( 'url' => $p['url'], 'state' => 'queued', 'attempts' => 0 );
+		$state['rows'][ $key ] = array(
+			'url'      => $p['url'],
+			'state'    => 'queued',
+			'attempts' => 0,
+		);
 	}
 
 	/**
@@ -200,8 +204,8 @@ final class Clone_Project {
 			throw new \RuntimeException( 'Project not found.' );
 		}
 		$stored_id = $state['project_id'] ?? '';
-		$site_id = $state['site_id'] ?? 0;
-		$actor_id = $state['actor_id'] ?? 0;
+		$site_id   = $state['site_id'] ?? 0;
+		$actor_id  = $state['actor_id'] ?? 0;
 		if ( $id !== $stored_id || (int) get_current_blog_id() !== $site_id || (int) get_current_user_id() !== $actor_id ) {
 			throw new \RuntimeException( 'Project not found.' );
 		}
@@ -217,7 +221,7 @@ final class Clone_Project {
 	private static function save( array &$state ) {
 		++$state['revision'];
 		$state['updated'] = time();
-		$encoded = wp_json_encode( $state );
+		$encoded          = wp_json_encode( $state );
 		if ( ! is_string( $encoded ) || strlen( $encoded ) > self::MAX_STATE || ! update_option( self::OPTION, $state, false ) ) {
 			throw new \RuntimeException( 'Project checkpoint could not be saved within the database budget. Prior checkpoint retained; retry safely.' );
 		}
@@ -240,7 +244,7 @@ final class Clone_Project {
 			throw new \RuntimeException( 'max_units must be between 1 and 5.' );
 		}
 		$deadline = microtime( true ) + Clone_Local::MAX_SECONDS;
-		$units = 0;
+		$units    = 0;
 		while ( $units < $max ) {
 			if ( $units && ( ! is_array( $state['active'] ) || microtime( true ) + 8 > $deadline ) ) {
 				break;
@@ -250,14 +254,17 @@ final class Clone_Project {
 			}
 			$before = $state['revision'];
 			$result = self::step( $state, $fixture );
-			$after = $result['revision'];
+			$after  = $result['revision'];
 			if ( $before === $after ) {
 				break;
 			}
 			++$units;
 			$state = self::load( $state['project_id'] );
 		}
-		return self::status( $state, array() ) + array( 'units_run' => $units, 'max_units' => $max );
+		return self::status( $state, array() ) + array(
+			'units_run' => $units,
+			'max_units' => $max,
+		);
 	}
 
 	/**
@@ -298,10 +305,10 @@ final class Clone_Project {
 		try {
 			$record = Clone_Local::project_capture(
 				array(
-					'site_id' => $state['site_id'],
-					'actor_id' => $state['actor_id'],
-					'url' => $row['url'],
-					'authorized' => true,
+					'site_id'     => $state['site_id'],
+					'actor_id'    => $state['actor_id'],
+					'url'         => $row['url'],
+					'authorized'  => true,
 					'alias_hosts' => array_values( array_unique( array_merge( array( Clone_Http::parse( $state['source'] )['host'] ), $state['alias_hosts'] ) ) ),
 					'asset_hosts' => $state['asset_hosts'],
 				),
@@ -310,24 +317,24 @@ final class Clone_Project {
 			foreach ( $record['discovered'] as $url ) {
 				self::enqueue( $state, $url );
 			}
-			$page = $record['pages'][0];
-			$final = $page['url'];
+			$page             = $record['pages'][0];
+			$final            = $page['url'];
 			$row['final_url'] = $final;
 			foreach ( $state['rows'] as $other_key => $other ) {
 				$other_url = $other['final_url'] ?? '';
 				if ( $key !== $other_key && in_array( $other['state'], array( 'verified', 'partial', 'alias' ), true ) && $final === $other_url ) {
-					$row['state'] = 'alias';
-					$row['post_id'] = $other['post_id'];
-					$row['draft_sha256'] = $other['draft_sha256'];
-					$row['draft_title'] = $other['draft_title'];
-					$row['marker'] = $other['marker'];
+					$row['state']          = 'alias';
+					$row['post_id']        = $other['post_id'];
+					$row['draft_sha256']   = $other['draft_sha256'];
+					$row['draft_title']    = $other['draft_title'];
+					$row['marker']         = $other['marker'];
 					$state['rows'][ $key ] = $row;
 					self::save( $state );
 					return self::status( $state, array() );
 				}
 			}
 			$assets = array();
-			$paths = array();
+			$paths  = array();
 			foreach ( $page['items'] as $item ) {
 				if ( 'image' === ( $item['kind'] ?? '' ) && ! empty( $item['asset_path'] ) ) {
 					$paths[ $item['asset_path'] ] = true;
@@ -339,16 +346,16 @@ final class Clone_Project {
 				}
 			}
 			unset( $record['discovered'] );
-			$row['state'] = 'captured';
+			$row['state']          = 'captured';
 			$row['archive_sha256'] = $record['archive_sha256'];
-			$row['issue_count'] = count( $record['issues'] );
+			$row['issue_count']    = count( $record['issues'] );
 			unset( $row['error'] );
 			$state['active'] = array(
-				'key' => $key,
-				'record' => $record,
-				'assets' => array_values( $assets ),
-				'cursor' => 0,
-				'map' => array(),
+				'key'            => $key,
+				'record'         => $record,
+				'assets'         => array_values( $assets ),
+				'cursor'         => 0,
+				'map'            => array(),
 				'asset_failures' => 0,
 			);
 		} catch ( \RuntimeException $e ) {
@@ -370,7 +377,7 @@ final class Clone_Project {
 	 */
 	private static function advance( array &$state ) {
 		$active = &$state['active'];
-		$key = $active['key'];
+		$key    = $active['key'];
 		if ( 'blocked' === $state['rows'][ $key ]['state'] ) {
 			throw new \RuntimeException( 'Explicit retry or skip required.' );
 		}
@@ -399,8 +406,8 @@ final class Clone_Project {
 				++$active['asset_failures'];
 			}
 		}
-		$page = $record['pages'][0];
-		$parts = array();
+		$page    = $record['pages'][0];
+		$parts   = array();
 		$missing = 0;
 		foreach ( array_chunk( $page['items'], 25 ) as $items ) {
 			$preview = Clone_Tool::blocks( array( 'items' => $items ), $active['map'] );
@@ -420,17 +427,17 @@ final class Clone_Project {
 			$title = 'Captured page ' . substr( $key, 0, 12 );
 		}
 		$marker = 'tfv-clone-page:' . $state['project_id'] . ':' . $key;
-		$slug = 'tfv-clone-' . substr( hash( 'sha256', $marker ), 0, 32 );
-		$id = self::existing( $slug, 'page', $marker );
+		$slug   = 'tfv-clone-' . substr( hash( 'sha256', $marker ), 0, 32 );
+		$id     = self::existing( $slug, 'page', $marker );
 		if ( ! $id ) {
 			$id = wp_insert_post(
 				wp_slash(
 					array(
-						'post_type' => 'page',
-						'post_status' => 'draft',
-						'post_title' => $title,
-						'post_name' => $slug,
-						'post_content' => $markup,
+						'post_type'             => 'page',
+						'post_status'           => 'draft',
+						'post_title'            => $title,
+						'post_name'             => $slug,
+						'post_content'          => $markup,
 						'post_content_filtered' => $marker,
 					)
 				),
@@ -440,17 +447,17 @@ final class Clone_Project {
 				throw new \RuntimeException( 'Draft insert failed.' );
 			}
 		}
-		$row = &$state['rows'][ $key ];
-		$row['post_id'] = (int) $id;
-		$row['draft_title'] = $title;
+		$row                 = &$state['rows'][ $key ];
+		$row['post_id']      = (int) $id;
+		$row['draft_title']  = $title;
 		$row['draft_sha256'] = hash( 'sha256', $markup );
-		$row['marker'] = $marker;
+		$row['marker']       = $marker;
 		if ( ! self::check_draft( $row ) ) {
 			throw new \RuntimeException( 'Draft changed or failed stored-content verification. No existing draft is overwritten.' );
 		}
 		$row['missing_images'] = $missing;
 		$row['asset_failures'] = $active['asset_failures'];
-		$row['state'] = $missing || $row['issue_count'] || $active['asset_failures'] ? 'partial' : 'verified';
+		$row['state']          = $missing || $row['issue_count'] || $active['asset_failures'] ? 'partial' : 'verified';
 		unset( $row['error'] );
 		$state['active'] = null; // Release the large batch after durable transfer and verification.
 	}
@@ -495,8 +502,8 @@ final class Clone_Project {
 			$file = get_attached_file( $id );
 		}
 		$upload = wp_get_upload_dir();
-		$base = ! empty( $upload['basedir'] ) ? realpath( $upload['basedir'] ) : false;
-		$real = is_string( $file ) ? realpath( $file ) : false;
+		$base   = ! empty( $upload['basedir'] ) ? realpath( $upload['basedir'] ) : false;
+		$real   = is_string( $file ) ? realpath( $file ) : false;
 		return wp_attachment_is_image( $id ) && is_string( $base ) && is_string( $real ) && 0 === strpos( $real, rtrim( $base, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) && is_file( $real ) && is_readable( $real ) && hash_equals( $sha, (string) hash_file( 'sha256', $real ) );
 	}
 
@@ -511,13 +518,13 @@ final class Clone_Project {
 	 */
 	private static function image( $zip, array $asset ) {
 		$path = $asset['path'];
-		$sha = $asset['sha256'];
+		$sha  = $asset['sha256'];
 		if ( ! class_exists( '\ZipArchive' ) || ! preg_match( '#^assets/[a-f0-9]{32}\.(?:png|jpg|webp|gif|avif)$#D', $path ) || ! preg_match( '/^[a-f0-9]{64}$/D', $sha ) || $asset['bytes'] > 262144 ) {
 			throw new \RuntimeException( 'Unsupported private image member.' );
 		}
 		$marker = 'tfv-clone-image:' . $sha;
-		$slug = 'tfv-clone-img-' . substr( $sha, 0, 32 );
-		$id = self::existing( $slug, 'attachment', $marker );
+		$slug   = 'tfv-clone-img-' . substr( $sha, 0, 32 );
+		$id     = self::existing( $slug, 'attachment', $marker );
 		if ( $id ) {
 			if ( ! self::image_matches( $id, $sha ) ) {
 				throw new \RuntimeException( 'Existing image bytes changed.' );
@@ -534,7 +541,7 @@ final class Clone_Project {
 			if ( strlen( $zip ) !== fwrite( $temp, $zip ) ) {
 				throw new \RuntimeException( 'Temporary archive write failed.' );
 			}
-			$meta = stream_get_meta_data( $temp );
+			$meta    = stream_get_meta_data( $temp );
 			$archive = new \ZipArchive();
 			if ( true !== $archive->open( $meta['uri'] ) ) {
 				throw new \RuntimeException( 'Private archive cannot be opened.' );
@@ -571,15 +578,18 @@ final class Clone_Project {
 				throw new \RuntimeException( 'Temporary image write failed.' );
 			}
 			$meta = stream_get_meta_data( $temp );
-			$id = media_handle_sideload(
-				array( 'name' => basename( $path ), 'tmp_name' => $meta['uri'] ),
+			$id   = media_handle_sideload(
+				array(
+					'name'     => basename( $path ),
+					'tmp_name' => $meta['uri'],
+				),
 				0,
 				'Clone image ' . substr( $sha, 0, 12 ),
 				array(
-					'post_name' => $slug,
-					'post_title' => 'Clone image ' . substr( $sha, 0, 12 ),
-					'post_content' => '',
-					'post_excerpt' => '',
+					'post_name'             => $slug,
+					'post_title'            => 'Clone image ' . substr( $sha, 0, 12 ),
+					'post_content'          => '',
+					'post_excerpt'          => '',
 					'post_content_filtered' => $marker,
 				)
 			);
@@ -600,14 +610,14 @@ final class Clone_Project {
 	 * @return bool
 	 */
 	private static function check_draft( array $row ) {
-		$id = (int) ( $row['post_id'] ?? 0 );
+		$id   = (int) ( $row['post_id'] ?? 0 );
 		$post = $id > 0 ? get_post( $id ) : null;
 		if ( ! $post || 'page' !== $post->post_type || 'draft' !== $post->post_status ) {
 			return false;
 		}
 		$marker = $row['marker'] ?? '';
-		$title = $row['draft_title'] ?? '';
-		$sha = $row['draft_sha256'] ?? '';
+		$title  = $row['draft_title'] ?? '';
+		$sha    = $row['draft_sha256'] ?? '';
 		return $marker === $post->post_content_filtered && $title === $post->post_title && hash_equals( $sha, hash( 'sha256', $post->post_content ) );
 	}
 
@@ -624,14 +634,14 @@ final class Clone_Project {
 		if ( ! is_string( $key ) || ! isset( $state['rows'][ $key ] ) ) {
 			throw new \RuntimeException( 'Unknown project page key.' );
 		}
-		$row = &$state['rows'][ $key ];
+		$row        = &$state['rows'][ $key ];
 		$active_key = $state['active']['key'] ?? '';
 		if ( 'failed' === $row['state'] ) {
-			$row['state'] = 'queued';
+			$row['state']    = 'queued';
 			$row['attempts'] = 0;
 		} elseif ( 'blocked' === $row['state'] && $key === $active_key ) {
 			if ( true === ( $args['skip'] ?? false ) ) {
-				$row['state'] = 'failed';
+				$row['state']    = 'failed';
 				$state['active'] = null;
 			} else {
 				$row['state'] = 'captured';
@@ -657,30 +667,34 @@ final class Clone_Project {
 			++$counts[ $row['state'] ];
 		}
 		$offset = max( 0, min( self::MAX_PAGES, (int) ( $args['offset'] ?? 0 ) ) );
-		$limit = max( 1, min( 25, (int) ( $args['limit'] ?? 10 ) ) );
-		$rows = array();
+		$limit  = max( 1, min( 25, (int) ( $args['limit'] ?? 10 ) ) );
+		$rows   = array();
 		foreach ( array_slice( $state['rows'], $offset, $limit, true ) as $key => $row ) {
 			unset( $row['marker'] );
 			$rows[] = array( 'page_key' => $key ) + $row;
 		}
 		$active = $state['active'];
-		$done = ! $counts['queued'] && ! $counts['captured'] && ! $counts['blocked'];
+		$done   = ! $counts['queued'] && ! $counts['captured'] && ! $counts['blocked'];
 		return array(
-			'project_id' => $state['project_id'],
-			'site_id' => $state['site_id'],
-			'source' => $state['source'],
-			'revision' => $state['revision'],
-			'max_pages' => $state['max_pages'],
-			'discovered' => count( $state['rows'] ),
-			'counts' => $counts,
+			'project_id'         => $state['project_id'],
+			'site_id'            => $state['site_id'],
+			'source'             => $state['source'],
+			'revision'           => $state['revision'],
+			'max_pages'          => $state['max_pages'],
+			'discovered'         => count( $state['rows'] ),
+			'counts'             => $counts,
 			'frontier_truncated' => $state['frontier_truncated'],
-			'queue_drained' => $done,
-			'active' => is_array( $active ) ? array( 'page_key' => $active['key'], 'images_processed' => $active['cursor'], 'images_total' => count( $active['assets'] ) ) : null,
-			'offset' => $offset,
-			'rows' => $rows,
-			'published' => false,
-			'fidelity_verified' => false,
-			'scope' => 'Resumable semantic draft migration only; one page maximum per step and up to five checkpointed units. Missing images, layout, CSS application, link/menu reconstruction and JS behavior are not certified. Uploaded public-source images use normal WordPress media URLs. No background scheduler.',
+			'queue_drained'      => $done,
+			'active'             => is_array( $active ) ? array(
+				'page_key'         => $active['key'],
+				'images_processed' => $active['cursor'],
+				'images_total'     => count( $active['assets'] ),
+			) : null,
+			'offset'             => $offset,
+			'rows'               => $rows,
+			'published'          => false,
+			'fidelity_verified'  => false,
+			'scope'              => 'Resumable semantic draft migration only; one page maximum per step and up to five checkpointed units. Missing images, layout, CSS application, link/menu reconstruction and JS behavior are not certified. Uploaded public-source images use normal WordPress media URLs. No background scheduler.',
 		);
 	}
 
@@ -693,19 +707,23 @@ final class Clone_Project {
 	 */
 	private static function verify( array $state, array $args ) {
 		$offset = max( 0, min( self::MAX_PAGES, (int) ( $args['offset'] ?? 0 ) ) );
-		$limit = max( 1, min( 25, (int) ( $args['limit'] ?? 10 ) ) );
+		$limit  = max( 1, min( 25, (int) ( $args['limit'] ?? 10 ) ) );
 		$checks = array();
 		foreach ( array_slice( $state['rows'], $offset, $limit, true ) as $key => $row ) {
 			if ( in_array( $row['state'], array( 'verified', 'partial', 'alias' ), true ) ) {
-				$checks[] = array( 'page_key' => $key, 'post_id' => $row['post_id'], 'draft_valid' => self::check_draft( $row ) );
+				$checks[] = array(
+					'page_key'    => $key,
+					'post_id'     => $row['post_id'],
+					'draft_valid' => self::check_draft( $row ),
+				);
 			}
 		}
 		return array(
-			'project_id' => $state['project_id'],
-			'offset' => $offset,
+			'project_id'  => $state['project_id'],
+			'offset'      => $offset,
 			'next_offset' => $offset + $limit < count( $state['rows'] ) ? $offset + $limit : null,
-			'checks' => $checks,
-			'scope' => 'Stored draft title, content hash, ownership and unpublished status; not a visual or complete media integrity check.',
+			'checks'      => $checks,
+			'scope'       => 'Stored draft title, content hash, ownership and unpublished status; not a visual or complete media integrity check.',
 		);
 	}
 }

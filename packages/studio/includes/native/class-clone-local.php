@@ -229,7 +229,7 @@ final class Clone_Local {
 		if ( self::$project_lease ) {
 			throw new \RuntimeException( 'Nested clone project unit refused.' );
 		}
-		$lease = self::acquire_capture_lock();
+		$lease               = self::acquire_capture_lock();
 		self::$project_lease = true;
 		try {
 			return $work();
@@ -311,11 +311,11 @@ final class Clone_Local {
 		if ( ! is_int( $max ) || $max < 1 || $max > 40 ) {
 			throw new \RuntimeException( 'Invalid page budget.' );
 		}
-		$self              = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
+		$self                = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
 		$self->project_batch = $project_batch;
-		$self->page_hosts  = self::hosts( $start, $body['alias_hosts'] ?? array() );
-		$self->asset_hosts = array_values( array_unique( array_merge( $self->page_hosts, self::hosts( $start, $body['asset_hosts'] ?? array() ) ) ) );
-		$pages             = $self->crawl( $start['url'], $max );
+		$self->page_hosts    = self::hosts( $start, $body['alias_hosts'] ?? array() );
+		$self->asset_hosts   = array_values( array_unique( array_merge( $self->page_hosts, self::hosts( $start, $body['asset_hosts'] ?? array() ) ) ) );
+		$pages               = $self->crawl( $start['url'], $max );
 		if ( ! $pages ) {
 			throw new \RuntimeException( 'No authorized public HTML page could be captured. Check the URL, allowed redirect host and hosting transport.' );
 		}
