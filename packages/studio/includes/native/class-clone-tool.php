@@ -303,7 +303,7 @@ final class Clone_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	 * @param array $map  Local attachment mapping.
 	 * @return array
 	 */
-	private static function blocks( array $page, array $map ) {
+	public static function blocks( array $page, array $map ) {
 		$blocks  = array();
 		$missing = array();
 		foreach ( array_slice( (array) ( $page['items'] ?? array() ), 0, 25 ) as $item ) {
