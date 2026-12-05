@@ -83,12 +83,25 @@ final class Clone_Http {
 			return false;
 		}
 		$ranges = array(
-			'0.0.0.0' => 8, '10.0.0.0' => 8, '100.64.0.0' => 10,
-			'127.0.0.0' => 8, '169.254.0.0' => 16, '172.16.0.0' => 12,
-			'192.0.0.0' => 24, '192.0.2.0' => 24, '192.88.99.0' => 24,
-			'192.168.0.0' => 16, '198.18.0.0' => 15, '198.51.100.0' => 24,
-			'203.0.113.0' => 24, '224.0.0.0' => 4, '240.0.0.0' => 4,
-			'2001::' => 23, '2001:db8::' => 32, '2002::' => 16, '3fff::' => 20,
+			'0.0.0.0'      => 8,
+			'10.0.0.0'     => 8,
+			'100.64.0.0'   => 10,
+			'127.0.0.0'    => 8,
+			'169.254.0.0'  => 16,
+			'172.16.0.0'   => 12,
+			'192.0.0.0'    => 24,
+			'192.0.2.0'    => 24,
+			'192.88.99.0'  => 24,
+			'192.168.0.0'  => 16,
+			'198.18.0.0'   => 15,
+			'198.51.100.0' => 24,
+			'203.0.113.0'  => 24,
+			'224.0.0.0'    => 4,
+			'240.0.0.0'    => 4,
+			'2001::'       => 23,
+			'2001:db8::'   => 32,
+			'2002::'       => 16,
+			'3fff::'       => 20,
 		);
 		if ( 16 === strlen( $bin ) && ! self::in_range( $bin, '2000::', 3 ) ) {
 			return false;
@@ -222,22 +235,22 @@ final class Clone_Http {
 		}
 		try {
 			$options = array(
-				CURLOPT_HTTPGET        => true,
-				CURLOPT_FOLLOWLOCATION => false,
-				CURLOPT_RESOLVE        => array( $p['host'] . ':' . $p['port'] . ':' . $ip ),
-				CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
-				CURLOPT_PROXY          => '',
-				CURLOPT_NOPROXY        => '*',
-				CURLOPT_NETRC          => CURL_NETRC_IGNORED,
-				CURLOPT_HTTPAUTH       => CURLAUTH_NONE,
-				CURLOPT_SSL_VERIFYPEER => true,
-				CURLOPT_SSL_VERIFYHOST => 2,
-				CURLOPT_TIMEOUT_MS     => $ms,
+				CURLOPT_HTTPGET           => true,
+				CURLOPT_FOLLOWLOCATION    => false,
+				CURLOPT_RESOLVE           => array( $p['host'] . ':' . $p['port'] . ':' . $ip ),
+				CURLOPT_IPRESOLVE         => CURL_IPRESOLVE_V4,
+				CURLOPT_PROXY             => '',
+				CURLOPT_NOPROXY           => '*',
+				CURLOPT_NETRC             => CURL_NETRC_IGNORED,
+				CURLOPT_HTTPAUTH          => CURLAUTH_NONE,
+				CURLOPT_SSL_VERIFYPEER    => true,
+				CURLOPT_SSL_VERIFYHOST    => 2,
+				CURLOPT_TIMEOUT_MS        => $ms,
 				CURLOPT_CONNECTTIMEOUT_MS => min( 2000, $ms ),
-				CURLOPT_NOSIGNAL       => true,
-				CURLOPT_ENCODING       => '',
-				CURLOPT_USERAGENT      => 'TFV-Nexus-Authorized-Clone/1.0',
-				CURLOPT_HEADERFUNCTION => static function ( $handle, $line ) use ( &$location, &$header_bytes ) {
+				CURLOPT_NOSIGNAL          => true,
+				CURLOPT_ENCODING          => '',
+				CURLOPT_USERAGENT         => 'TFV-Nexus-Authorized-Clone/1.0',
+				CURLOPT_HEADERFUNCTION    => static function ( $handle, $line ) use ( &$location, &$header_bytes ) {
 					$header_bytes += strlen( $line );
 					if ( $header_bytes > 32768 ) {
 						return 0;
@@ -249,7 +262,7 @@ final class Clone_Http {
 					}
 					return strlen( $line );
 				},
-				CURLOPT_WRITEFUNCTION  => static function ( $handle, $chunk ) use ( &$body, $limit ) {
+				CURLOPT_WRITEFUNCTION     => static function ( $handle, $chunk ) use ( &$body, $limit ) {
 					if ( strlen( $body ) + strlen( $chunk ) > $limit ) {
 						return 0;
 					}

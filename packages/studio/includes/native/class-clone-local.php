@@ -14,16 +14,16 @@ defined( 'ABSPATH' ) || exit;
  * A snapshot is evidence for migration, not a published WordPress clone.
  */
 final class Clone_Local {
-	const SLOT_PREFIX = 'tfv_studio_clone_snapshot_';
+	const SLOT_PREFIX  = 'tfv_studio_clone_snapshot_';
 	const CAPTURE_LOCK = 'tfv_studio_clone_capture_lock';
-	const LOCK = 'tfv_studio_clone_snapshot_lock';
-	const SLOTS = 3;
-	const TTL = 86400;
-	const MAX_BYTES = 2621440;
-	const MAX_ARCHIVE = 2097152;
+	const LOCK         = 'tfv_studio_clone_snapshot_lock';
+	const SLOTS        = 3;
+	const TTL          = 86400;
+	const MAX_BYTES    = 2621440;
+	const MAX_ARCHIVE  = 2097152;
 	const MAX_REQUESTS = 24;
-	const MAX_SECONDS = 22;
-	const MAX_ITEMS = 200;
+	const MAX_SECONDS  = 22;
+	const MAX_ITEMS    = 200;
 
 	/**
 	 * Capture deadline.
@@ -247,16 +247,16 @@ final class Clone_Local {
 		if ( ! is_int( $max ) || $max < 1 || $max > 40 ) {
 			throw new \RuntimeException( 'Invalid page budget.' );
 		}
-		$self = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
+		$self              = new self( null === $fixture ? array( Clone_Http::class, 'fetch' ) : $fixture );
 		$self->page_hosts  = self::hosts( $start, $body['alias_hosts'] ?? array() );
 		$self->asset_hosts = array_values( array_unique( array_merge( $self->page_hosts, self::hosts( $start, $body['asset_hosts'] ?? array() ) ) ) );
-		$pages = $self->crawl( $start['url'], $max );
+		$pages             = $self->crawl( $start['url'], $max );
 		if ( ! $pages ) {
 			throw new \RuntimeException( 'No authorized public HTML page could be captured. Check the URL, allowed redirect host and hosting transport.' );
 		}
 		$self->collect_assets( $pages );
-		$metadata = $self->render_pages( $pages );
-		$manifest = array(
+		$metadata                     = $self->render_pages( $pages );
+		$manifest                     = array(
 			'format'      => 'tfv-native-php-snapshot-v1',
 			'source'      => $start['url'],
 			'pages'       => array_map(
@@ -327,7 +327,10 @@ final class Clone_Local {
 	 */
 	private function issue( $message, $url = '' ) {
 		if ( count( $this->issues ) < 100 ) {
-			$this->issues[] = array( 'reason' => $message, 'url' => substr( $url, 0, 2048 ) );
+			$this->issues[] = array(
+				'reason' => $message,
+				'url'    => substr( $url, 0, 2048 ),
+			);
 		}
 	}
 
@@ -445,9 +448,9 @@ final class Clone_Local {
 					continue;
 				}
 				$final[ $r['url'] ] = true;
-				$bytes += strlen( $r['body'] );
-				$doc = self::document( $r['body'] );
-				$pages[] = array(
+				$bytes             += strlen( $r['body'] );
+				$doc                = self::document( $r['body'] );
+				$pages[]            = array(
 					'request' => $url,
 					'url'     => $r['url'],
 					'doc'     => $doc,
@@ -508,7 +511,7 @@ final class Clone_Local {
 					// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 					$css = substr( (string) $node->textContent, 0, 65536 );
 					if ( '' !== $css && count( $this->files ) < 60 ) {
-						$path = 'styles/inline-' . substr( hash( 'sha256', $css ), 0, 32 ) . '.css.txt';
+						$path                 = 'styles/inline-' . substr( hash( 'sha256', $css ), 0, 32 ) . '.css.txt';
 						$this->files[ $path ] = $css;
 					}
 				} elseif ( in_array( 'stylesheet', preg_split( '/\s+/', strtolower( $node->getAttribute( 'rel' ) ) ), true ) ) {
@@ -538,7 +541,13 @@ final class Clone_Local {
 					}
 					$path = 'styles/' . substr( hash( 'sha256', $r['body'] ), 0, 32 ) . '.css.txt';
 				} else {
-					$exts = array( 'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp', 'image/avif' => 'avif' );
+					$exts = array(
+						'image/jpeg' => 'jpg',
+						'image/png'  => 'png',
+						'image/gif'  => 'gif',
+						'image/webp' => 'webp',
+						'image/avif' => 'avif',
+					);
 					// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Untrusted image metadata failure is handled explicitly.
 					$info = @getimagesizefromstring( $r['body'] );
 					$mime = is_array( $info ) ? ( $info['mime'] ?? '' ) : '';
@@ -576,17 +585,17 @@ final class Clone_Local {
 		}
 		$result = array();
 		foreach ( $pages as $page ) {
-			$doc = $page['doc'];
+			$doc        = $page['doc'];
 			$title_node = $doc->getElementsByTagName( 'title' )->item( 0 );
 			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$title = $title_node ? self::short_text( $title_node->textContent, 300 ) : '';
 			$this->sanitize( $doc, $page['url'], $links );
-			$body = $doc->getElementsByTagName( 'body' )->item( 0 );
-			$html = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src ' . "'none'; img-src 'self'; base-uri 'none'; form-action 'none'" . '"><title>' . esc_html( $title ) . '</title></head>';
-			$html .= $body ? self::inert_markup( $body ) : '<body></body>';
-			$html .= '</html>';
+			$body                         = $doc->getElementsByTagName( 'body' )->item( 0 );
+			$html                         = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src ' . "'none'; img-src 'self'; base-uri 'none'; form-action 'none'" . '"><title>' . esc_html( $title ) . '</title></head>';
+			$html                        .= $body ? self::inert_markup( $body ) : '<body></body>';
+			$html                        .= '</html>';
 			$this->files[ $page['path'] ] = $html;
-			$result[] = array(
+			$result[]                     = array(
 				'path'   => $page['path'],
 				'url'    => $page['url'],
 				'title'  => $title,
@@ -607,7 +616,7 @@ final class Clone_Local {
 	 */
 	private function sanitize( \DOMDocument $doc, $base, array $links ) {
 		$allowed = array_fill_keys( explode( ' ', 'body div section article header footer main nav aside h1 h2 h3 h4 h5 h6 p span strong b em i u s small sub sup br hr ul ol li dl dt dd blockquote pre code figure figcaption table thead tbody tfoot tr th td caption a img time address details summary' ), true );
-		$drop = array_fill_keys( explode( ' ', 'script style iframe frame frameset object embed applet svg math template noscript form input button select textarea canvas video audio source track link meta base' ), true );
+		$drop    = array_fill_keys( explode( ' ', 'script style iframe frame frameset object embed applet svg math template noscript form input button select textarea canvas video audio source track link meta base' ), true );
 		// If DOM is unusually large, fail closed instead of leaving unsanitized nodes.
 		$nodes = self::nodes( $doc, '//body/descendant-or-self::node()', 12001 );
 		if ( count( $nodes ) > 12000 ) {
@@ -653,9 +662,9 @@ final class Clone_Local {
 				$parent->removeChild( $node );
 				continue;
 			}
-			$href = 'a' === $tag ? Clone_Http::relative( $base, $node->getAttribute( 'href' ) ) : '';
-			$img  = 'img' === $tag ? self::image_url( $node, $base ) : '';
-			$alt  = 'img' === $tag ? self::short_text( $node->getAttribute( 'alt' ), 300 ) : '';
+			$href  = 'a' === $tag ? Clone_Http::relative( $base, $node->getAttribute( 'href' ) ) : '';
+			$img   = 'img' === $tag ? self::image_url( $node, $base ) : '';
+			$alt   = 'img' === $tag ? self::short_text( $node->getAttribute( 'alt' ), 300 ) : '';
 			$class = $node->getAttribute( 'class' );
 			$id    = $node->getAttribute( 'id' );
 			while ( $node->attributes->length ) {
@@ -695,7 +704,7 @@ final class Clone_Local {
 			return '';
 		}
 		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
-		$tag = strtolower( $node->tagName );
+		$tag     = strtolower( $node->tagName );
 		$allowed = explode( ' ', 'body div section article header footer main nav aside h1 h2 h3 h4 h5 h6 p span strong b em i u s small sub sup br hr ul ol li dl dt dd blockquote pre code figure figcaption table thead tbody tfoot tr th td caption a img time address details summary' );
 		if ( ! in_array( $tag, $allowed, true ) ) {
 			return '';
@@ -742,7 +751,7 @@ final class Clone_Local {
 			// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Native DOM extension property name.
 			$text = self::short_text( $node->textContent );
 			if ( 'img' === $tag ) {
-				$src = $node->getAttribute( 'src' );
+				$src  = $node->getAttribute( 'src' );
 				$item = array(
 					'kind'       => 'image',
 					'asset_path' => 0 === strpos( $src, '../assets/' ) ? substr( $src, 3 ) : '',
@@ -758,13 +767,24 @@ final class Clone_Local {
 						$list[] = self::short_text( $child->textContent, 300 );
 					}
 				}
-				$item = array( 'kind' => 'list', 'ordered' => 'ol' === $tag, 'items' => $list );
+				$item = array(
+					'kind'    => 'list',
+					'ordered' => 'ol' === $tag,
+					'items'   => $list,
+				);
 			} elseif ( '' === $text ) {
 				continue;
 			} elseif ( 'p' === $tag ) {
-				$item = array( 'kind' => 'paragraph', 'text' => $text );
+				$item = array(
+					'kind' => 'paragraph',
+					'text' => $text,
+				);
 			} else {
-				$item = array( 'kind' => 'heading', 'level' => (int) substr( $tag, 1 ), 'text' => $text );
+				$item = array(
+					'kind'  => 'heading',
+					'level' => (int) substr( $tag, 1 ),
+					'text'  => $text,
+				);
 			}
 			$out[] = $item;
 			++$this->item_count;
@@ -858,8 +878,8 @@ final class Clone_Local {
 			if ( ! is_array( $job ) ) {
 				continue;
 			}
-			$job_id = $job['job_id'] ?? '';
-			$site_id = $job['site_id'] ?? 0;
+			$job_id   = $job['job_id'] ?? '';
+			$site_id  = $job['site_id'] ?? 0;
 			$actor_id = $job['actor_id'] ?? 0;
 			if ( $id === $job_id && $body['site_id'] === $site_id && $body['actor_id'] === $actor_id && (int) $job['created'] > time() - self::TTL ) {
 				return $job;
