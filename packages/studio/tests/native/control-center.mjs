@@ -45,6 +45,10 @@ try {
   const response = await page.request.get(endpoint,{headers});
   if (!response.ok()) throw Error('Network tools catalogue request failed: '+response.status());
   const catalogue = (await response.json()).data.policy.tools;
+  for (const name of ['wp_update_custom_css','wp_replace_in_post','wp_delete_page']) {
+    const row = catalogue.find(item=>item.name===name);
+    if (!row || row.requireApproval !== false || row.approvalLocked !== true) throw Error('Owner direct approval policy not reflected for '+name);
+  }
   const tool = catalogue.find(row=>row.name==='wp_list_pages');
   if (!tool || !tool.available || tool.locked) throw Error('Expected editable read tool is missing');
   try {

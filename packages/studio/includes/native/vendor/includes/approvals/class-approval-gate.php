@@ -165,7 +165,21 @@ class Approval_Gate {
             || \TFV_Native_MCP\Config::is_locked( 'approval_never' );
     }
 
-    public static function requires_approval( $tool, array $arguments ) {
+    /**
+     * Owner Autopilot is an explicit Network Owner grant, not an anonymous
+     * credential or an alternative to OAuth, capability and site checks.
+     * Host-enforced deployment settings retain their precedence.
+     */
+    public static function owner_direct(): bool {
+        return ! self::settings_deployed()
+            && class_exists( '\TFV\Studio\Native\Policy' )
+            && \TFV\Studio\Native\Policy::autopilot();
+    }
+
+    public static function requires_approval( $tool, array $arguments, bool $check_owner_direct = true ) {
+        if ( $check_owner_direct && self::owner_direct() ) {
+            return false;
+        }
         $tool_name = $tool->get_name();
         $reason    = '';
         $choice = \TFV_Native_MCP\Tools\Tool_Policy::approval_choice( $tool_name );
