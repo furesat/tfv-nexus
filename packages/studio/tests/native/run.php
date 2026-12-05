@@ -227,6 +227,8 @@ switch_to_blog($sid);$expectedSiteUrl=site_url();restore_current_blog();
 ok(($settings['url']??null)===$expectedSiteUrl,'Multisite site-settings URL is populated for selected blog',$settings);
 switch_to_blog($sid);$guardBefore=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());TFV\Studio\Guard\Editability_Guard::after_tool_call('wp_create_category',array(),array('status'=>'success','result'=>array('id'=>$postid)));$guardAfter=get_option(TFV\Studio\Guard\Editability_Guard::LOG_OPTION,array());restore_current_blog();
 ok($guardBefore===$guardAfter,'Taxonomy ID collision cannot produce false content audit entry');
+$skillByName=calltool('wp_get_skill',array('site_id'=>$sid,'name'=>'site-health-review'));
+ok(!isset($skillByName['error'])&&empty($skillByName['result']['isError'])&&strpos($skillByName['result']['content'][0]['text']??'','SKILL.md: site-health-review')!==false,'Native-only mirror retains verified bundled skill',$skillByName);
 $skillAlias=calltool('wp_get_skill',array('site_id'=>$sid,'name'=>'wordpress/site-health-review'));
 ok(!isset($skillAlias['error'])&&empty($skillAlias['result']['isError'])&&strpos($skillAlias['result']['content'][0]['text']??'','SKILL.md: site-health-review')!==false,'Advertised skill path resolves to served skill',$skillAlias);
 $templateList=payload(calltool('wp_list_templates',array('site_id'=>$sid,'per_page'=>10)));
