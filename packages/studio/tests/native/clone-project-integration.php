@@ -36,6 +36,10 @@ ok(isset($projectForeignSeed['error'])||!empty($projectForeignSeed['result']['is
 $project=payload(calltool('clone_project_start',$projectStartArgs));
 $projectId=$project['project_id']??'';
 ok(strlen($projectId)===32&&($project['counts']['queued']??0)===1&&($project['max_pages']??0)===500,'MCP starts durable 500-page queue',$project);
+$projectRecovered=payload(calltool('clone_project_status',array('site_id'=>$sid)));
+ok(($projectRecovered['project_id']??'')===$projectId,'Owner can recover current project ID without remembering it',$projectRecovered);
+$projectSeed=payload(calltool('clone_project_enqueue',array('site_id'=>$sid,'project_id'=>$projectId,'seed_urls'=>array('https://project.example.com/'))));
+ok(($projectSeed['discovered']??0)===1,'Enqueue deduplicates already queued source',$projectSeed);
 $projectDup=calltool('clone_project_start',$projectStartArgs);
 ok(isset($projectDup['error'])||!empty($projectDup['result']['isError']),'Second active project refused without deleting first');
 $projectDenied=calltool('clone_project_status',array('site_id'=>$sid,'project_id'=>$projectId),array('wp_list_pages'));
@@ -102,5 +106,31 @@ try{
  ok(get_post($projectFirstId)!==null&&get_option(Clone_Project::OPTION,false)===false,'Close retains draft and removes checkpoint');
  foreach($projectIds as $id)wp_delete_post($id,true);
  foreach($projectMediaIds as $id)wp_delete_attachment($id,true);
+ // A single discovery fixture can fill the durable 500-URL frontier without
+ // issuing 500 requests or creating any posts.
+ $projectLarge=Clone_Project::execute('start',array('url'=>'https://project.example.com/','authorized'=>true,'max_pages'=>500));
+ $projectLargeId=$projectLarge['project_id'];
+ $projectLargeFixture=static function($url,$hosts,$limit,$deadline){
+  $html='<html><head><title>Large frontier</title></head><body><h1>Root</h1>';
+  for($n=1;$n<=501;$n++)$html.='<a href="/leaf-'.$n.'/">Leaf</a>';
+  $html.='</body></html>';
+  return array('status'=>200,'url'=>$url,'type'=>'text/html','body'=>$html);
+ };
+ $projectLargeStep=Clone_Project::execute('step',array('project_id'=>$projectLargeId),$projectLargeFixture);
+ ok(($projectLargeStep['discovered']??0)===500&&($projectLargeStep['counts']['queued']??0)===499&&!empty($projectLargeStep['frontier_truncated']),'500-address frontier is durable and excess discovery is explicitly reported',$projectLargeStep);
+ Clone_Project::execute('close',array('project_id'=>$projectLargeId,'confirm'=>true));
+ $projectFail=Clone_Project::execute('start',array('url'=>'https://project.example.com/','authorized'=>true,'max_pages'=>1));
+ $projectFailId=$projectFail['project_id'];
+ $projectBadTransport=static function(){throw new RuntimeException('fixture unavailable');};
+ for($n=0;$n<3;$n++)$projectFailed=Clone_Project::execute('step',array('project_id'=>$projectFailId,'max_units'=>5),$projectBadTransport);
+ ok(($projectFailed['counts']['failed']??0)===1&&!empty($projectFailed['queue_drained']),'Failed page is retained after three bounded capture attempts',$projectFailed);
+ $projectReset=Clone_Project::execute('retry',array('project_id'=>$projectFailId,'page_key'=>$projectFailed['rows'][0]['page_key']));
+ ok(($projectReset['counts']['queued']??0)===1&&($projectReset['rows'][0]['attempts']??-1)===0,'Failed page explicitly requeued without restarting project',$projectReset);
+ update_option('blog_public','1');
+ $projectPublicDenied=false;
+ try{Clone_Project::execute('step',array('project_id'=>$projectFailId),$projectTransport);}catch(RuntimeException $e){$projectPublicDenied=true;}
+ ok($projectPublicDenied,'Project stops before writing if destination becomes indexable');
+ update_option('blog_public','0');
+ Clone_Project::execute('close',array('project_id'=>$projectFailId,'confirm'=>true));
  update_option('blog_public',$projectOldPublic);
 }finally{restore_current_blog();}

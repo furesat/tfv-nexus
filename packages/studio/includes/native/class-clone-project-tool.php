@@ -14,6 +14,7 @@ final class Clone_Project_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 	const OPERATIONS = array(
 		'clone_project_start' => 'Start an authorized resumable migration to the selected non-main noindex site, up to 500 public page URLs. One active project per site, no daily snapshot count limit. Does not publish.',
 		'clone_project_step' => 'Advance one to five checkpointed units of one page: capture, verified raster import, or editable draft transfer and verification. Call repeatedly until the queue drains; no background scheduler. Does not overwrite or publish pages.',
+		'clone_project_enqueue' => 'Add up to 100 further explicitly authorized same-source/alias page URLs to the existing project frontier, deduplicated and within its 500-URL capacity.',
 		'clone_project_status' => 'Read the selected site and actor owned clone project checkpoint, queue counts and paginated source rows. Does not expose private archive bytes.',
 		'clone_project_verify' => 'Recheck saved draft ownership, title, content hash and draft status for a bounded window of project pages. Not a visual parity check.',
 		'clone_project_retry' => 'Retry a failed source capture or blocked transfer; optionally skip the blocked unit and continue. Never overwrites verified drafts.',
@@ -105,9 +106,15 @@ final class Clone_Project_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 				'seed_urls' => array( 'type' => 'array', 'maxItems' => 100, 'items' => array( 'type' => 'string', 'maxLength' => 1024 ) ),
 			);
 			$required = array( 'url', 'authorized' );
+		} elseif ( 'clone_project_enqueue' === $this->operation ) {
+			$p['seed_urls'] = array( 'type' => 'array', 'minItems' => 1, 'maxItems' => 100, 'items' => array( 'type' => 'string', 'maxLength' => 1024 ) );
+			$required[] = 'seed_urls';
 		} elseif ( 'clone_project_step' === $this->operation ) {
 			$p['max_units'] = array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 5, 'default' => 1 );
 		} elseif ( in_array( $this->operation, array( 'clone_project_status', 'clone_project_verify' ), true ) ) {
+			if ( 'clone_project_status' === $this->operation ) {
+				$required = array();
+			}
 			$p['offset'] = array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 500 );
 			$p['limit'] = array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 25 );
 		} elseif ( 'clone_project_retry' === $this->operation ) {

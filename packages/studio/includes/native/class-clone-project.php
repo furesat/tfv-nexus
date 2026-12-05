@@ -33,7 +33,7 @@ final class Clone_Project {
 			throw new \RuntimeException( 'Network Owner required.' );
 		}
 		if ( in_array( $operation, array( 'status', 'verify' ), true ) ) {
-			$state = self::load( $args['project_id'] ?? '' );
+			$state = self::load( $args['project_id'] ?? '', 'status' === $operation );
 			return 'status' === $operation ? self::status( $state, $args ) : self::verify( $state, $args );
 		}
 		return Clone_Local::project_unit(
@@ -55,6 +55,17 @@ final class Clone_Project {
 					return $report;
 				}
 				self::staging();
+				if ( 'enqueue' === $operation ) {
+					$urls = $args['seed_urls'] ?? array();
+					if ( ! is_array( $urls ) || ! $urls || count( $urls ) > 100 || array_values( $urls ) !== $urls ) {
+						throw new \RuntimeException( 'Supply between one and 100 additional approved page URLs.' );
+					}
+					foreach ( $urls as $url ) {
+						self::enqueue( $state, $url, true );
+					}
+					self::save( $state );
+					return self::status( $state, array() );
+				}
 				if ( 'retry' === $operation ) {
 					return self::retry( $state, $args );
 				}
@@ -176,11 +187,15 @@ final class Clone_Project {
 	 * Read a project only for its selected site and actor.
 	 *
 	 * @param string $id Project identifier.
+	 * @param bool   $allow_current Allow the owning actor to recover the current ID via status.
 	 * @return array
 	 * @throws \RuntimeException Missing or foreign project.
 	 */
-	private static function load( $id ) {
+	private static function load( $id, $allow_current = false ) {
 		$state = get_option( self::OPTION, false );
+		if ( $allow_current && '' === $id && is_array( $state ) ) {
+			$id = $state['project_id'] ?? '';
+		}
 		if ( ! is_string( $id ) || ! preg_match( '/^[a-f0-9]{32}$/D', $id ) || ! is_array( $state ) ) {
 			throw new \RuntimeException( 'Project not found.' );
 		}
@@ -374,6 +389,15 @@ final class Clone_Project {
 			++$active['cursor'];
 			return;
 		}
+		// Recheck previously imported images before building the draft, in case
+		// a separate editor deleted or changed them after their checkpoint.
+		foreach ( $active['assets'] as $asset ) {
+			$path = $asset['path'];
+			if ( isset( $active['map'][ $path ] ) && ! self::image_matches( $active['map'][ $path ], $asset['sha256'] ) ) {
+				unset( $active['map'][ $path ] );
+				++$active['asset_failures'];
+			}
+		}
 		$page = $record['pages'][0];
 		$parts = array();
 		$missing = 0;
@@ -444,7 +468,7 @@ final class Clone_Project {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Exact site-local ownership/slug lookup includes trash and manually renamed objects. All values prepared.
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND (post_name = %s OR post_content_filtered = %s) LIMIT 3", $type, $slug, $marker ) );
-		if ( ! is_array( $ids ) ) {
+		if ( ! is_array( $ids ) || ! empty( $wpdb->last_error ) ) {
 			throw new \RuntimeException( 'Destination ownership lookup failed.' );
 		}
 		if ( ! $ids ) {
@@ -549,7 +573,13 @@ final class Clone_Project {
 				array( 'name' => basename( $path ), 'tmp_name' => $meta['uri'] ),
 				0,
 				'Clone image ' . substr( $sha, 0, 12 ),
-				array( 'post_name' => $slug, 'post_content_filtered' => $marker )
+				array(
+					'post_name' => $slug,
+					'post_title' => 'Clone image ' . substr( $sha, 0, 12 ),
+					'post_content' => '',
+					'post_excerpt' => '',
+					'post_content_filtered' => $marker,
+				)
 			);
 		} finally {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close and remove private temp handle.
