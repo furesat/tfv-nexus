@@ -121,7 +121,7 @@ final class Clone_Project {
 			'site_id' => (int) get_current_blog_id(),
 			'actor_id' => (int) get_current_user_id(),
 			'source' => $source['url'],
-			'alias_hosts' => self::hosts( $args['alias_hosts'] ?? array() ),
+			'alias_hosts' => array_values( array_diff( self::hosts( $args['alias_hosts'] ?? array() ), array( $source['host'] ) ) ),
 			'asset_hosts' => self::hosts( $args['asset_hosts'] ?? array() ),
 			'max_pages' => $max,
 			'created' => time(),
@@ -130,6 +130,9 @@ final class Clone_Project {
 			'rows' => array(),
 			'active' => null,
 		);
+		if ( count( $state['alias_hosts'] ) > 14 ) {
+			throw new \RuntimeException( 'At most 14 alias hosts plus the source host may be used in a project.' );
+		}
 		foreach ( array_merge( array( $source['url'] ), $seeds ) as $url ) {
 			self::enqueue( $state, $url, true );
 		}
@@ -433,7 +436,10 @@ final class Clone_Project {
 		if ( ! $file ) {
 			$file = get_attached_file( $id );
 		}
-		return wp_attachment_is_image( $id ) && is_string( $file ) && is_file( $file ) && is_readable( $file ) && hash_equals( $sha, (string) hash_file( 'sha256', $file ) );
+		$upload = wp_get_upload_dir();
+		$base = realpath( $upload['basedir'] ?? '' );
+		$real = is_string( $file ) ? realpath( $file ) : false;
+		return wp_attachment_is_image( $id ) && is_string( $base ) && is_string( $real ) && 0 === strpos( $real, rtrim( $base, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR ) && is_file( $real ) && is_readable( $real ) && hash_equals( $sha, (string) hash_file( 'sha256', $real ) );
 	}
 
 	/**
@@ -516,7 +522,7 @@ final class Clone_Project {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Close and remove private temp handle.
 			fclose( $temp );
 		}
-		if ( is_wp_error( $id ) || ! $id || ! self::image_matches( $id, $sha ) ) {
+		if ( is_wp_error( $id ) || ! $id || ! self::image_matches( $id, $sha ) || self::existing( $slug, 'attachment', $marker ) !== (int) $id ) {
 			throw new \RuntimeException( 'Media import or original-byte verification failed.' );
 		}
 		return (int) $id;
@@ -529,7 +535,8 @@ final class Clone_Project {
 	 * @return bool
 	 */
 	private static function check_draft( array $row ) {
-		$post = get_post( $row['post_id'] ?? 0 );
+		$id = (int) ( $row['post_id'] ?? 0 );
+		$post = $id > 0 ? get_post( $id ) : null;
 		if ( ! $post || 'page' !== $post->post_type || 'draft' !== $post->post_status ) {
 			return false;
 		}
