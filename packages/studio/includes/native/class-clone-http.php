@@ -172,11 +172,13 @@ final class Clone_Http {
 	 */
 	public static function fetch( $url, array $hosts, $limit, $deadline ) {
 		$original = self::parse( $url );
+		$https    = 'https' === $original['scheme'];
 		for ( $hop = 0; $hop < 4; ++$hop ) {
 			$p = self::parse( $url );
-			if ( ! in_array( $p['host'], $hosts, true ) || ( 'https' === $original['scheme'] && 'https' !== $p['scheme'] ) || microtime( true ) >= $deadline ) {
+			if ( ! in_array( $p['host'], $hosts, true ) || ( $https && 'https' !== $p['scheme'] ) || microtime( true ) >= $deadline ) {
 				throw new \RuntimeException( 'Source host, redirect or time budget refused.' );
 			}
+			$https  = $https || 'https' === $p['scheme'];
 			$result = self::pinned_get( $p, self::resolve( $p['host'] ), $limit, $deadline );
 			if ( in_array( $result['status'], array( 301, 302, 303, 307, 308 ), true ) ) {
 				$url = self::relative( $p['url'], $result['location'] );

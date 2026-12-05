@@ -62,7 +62,7 @@ final class Clone_Local {
 	 * @throws \RuntimeException Invalid identity.
 	 */
 	private static function identity( array $body ) {
-		if ( (int) get_current_blog_id() !== ( $body['site_id'] ?? 0 ) || (int) get_current_user_id() !== ( $body['actor_id'] ?? 0 ) || ! current_user_can( 'manage_options' ) || ! is_super_admin( get_current_user_id() ) ) {
+		if ( get_current_user_id() <= 0 || (int) get_current_blog_id() !== ( $body['site_id'] ?? 0 ) || (int) get_current_user_id() !== ( $body['actor_id'] ?? 0 ) || ! current_user_can( 'manage_options' ) || ! is_super_admin( get_current_user_id() ) ) {
 			throw new \RuntimeException( 'Selected site and Network Owner required.' );
 		}
 	}
@@ -164,6 +164,9 @@ final class Clone_Local {
 			'limitations' => self::limitations(),
 		);
 		$self->files['manifest.json'] = wp_json_encode( $manifest, JSON_UNESCAPED_SLASHES );
+		if ( ! is_string( $self->files['manifest.json'] ) ) {
+			throw new \RuntimeException( 'Snapshot manifest encoding failed.' );
+		}
 		$zip = self::zip( $self->files );
 		if ( strlen( $zip ) > self::MAX_ARCHIVE ) {
 			throw new \RuntimeException( 'Snapshot exceeds private archive budget; reduce the page count.' );
@@ -492,6 +495,9 @@ final class Clone_Local {
 		$nodes = self::nodes( $doc, '//body/descendant-or-self::node()', 12001 );
 		if ( count( $nodes ) > 12000 ) {
 			$body = $doc->getElementsByTagName( 'body' )->item( 0 );
+			while ( $body && $body->attributes->length ) {
+				$body->removeAttributeNode( $body->attributes->item( 0 ) );
+			}
 			while ( $body && $body->firstChild ) {
 				$body->removeChild( $body->firstChild );
 			}

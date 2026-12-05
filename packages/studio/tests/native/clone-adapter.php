@@ -64,11 +64,11 @@ ok($url==='http://127.0.0.1:8793/v1/capture'&&$opts['redirection']===0&&$opts['s
 ok($body['site_id']===22&&$body['actor_id']===7,'site/actor passed by gateway context');
 $preview=new \TFV\Studio\Native\Clone_Tool('clone_preview_gutenberg');$input=array('job_id'=>str_repeat('a',32),'page_index'=>0);
 ok(refuses(fn()=>$preview->execute(array('job_id'=>'../../etc/passwd','page_index'=>0))),'invalid job');
-$unmapped=$preview->execute($input);ok(count($unmapped['missing_assets'])===1&&!str_contains($unmapped['content'],'wp:image'),'missing image not linked to external source');
+$unmapped=$preview->execute($input);ok(count($unmapped['missing_assets'])===1&&!str_contains($unmapped['raw_content'],'wp:image'),'missing image not linked to external source');
 $mapped=$preview->execute($input+array('asset_map'=>array('assets/'.str_repeat('b',32).'.jpg'=>17)));
-ok(str_contains($mapped['content'],'wp:heading')&&str_contains($mapped['content'],'wp:list-item')&&str_contains($mapped['content'],'wp:image'),'core blocks');
-ok(!str_contains($mapped['content'],'<script>')&&str_contains($mapped['content'],'&lt;script&gt;'),'unsafe text escaped');
-ok(!str_contains($mapped['content'],'alt="" onerror=')&&str_contains($mapped['content'],'&quot; onerror=&quot;'),'image alt escaped');
+ok(str_contains($mapped['raw_content'],'wp:heading')&&str_contains($mapped['raw_content'],'wp:list-item')&&str_contains($mapped['raw_content'],'wp:image'),'core blocks');
+ok(!str_contains($mapped['raw_content'],'<script>')&&str_contains($mapped['raw_content'],'&lt;script&gt;'),'unsafe text escaped');
+ok(!str_contains($mapped['raw_content'],'alt="" onerror=')&&str_contains($mapped['raw_content'],'&quot; onerror=&quot;'),'image alt escaped');
 ok($mapped['site_id']===22&&$mapped['published']===false,'preview does not publish');
 foreach(array('clone_get_report','clone_verify_archive','clone_inspect_page') as $name){$tool=new \TFV\Studio\Native\Clone_Tool($name);$args=array('job_id'=>str_repeat('a',32));if($name==='clone_inspect_page')$args['page_index']=0;ok($tool->execute($args)['job_id']===$args['job_id'],'worker operation '.$name);}
 echo json_encode(array('tools'=>5,'adapter_checks'=>$checks,'failed'=>0))."\n";
