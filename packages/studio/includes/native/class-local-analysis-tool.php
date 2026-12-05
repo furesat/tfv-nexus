@@ -70,7 +70,7 @@ final class Local_Analysis_Tool extends \TFV_Native_MCP\Tools\Base_Tool {
 
 	/** {@inheritdoc} */
 	public function get_input_schema() {
-		$types = array(
+		$types      = array(
 			's' => 'string',
 			'i' => 'integer',
 			'n' => 'number',
