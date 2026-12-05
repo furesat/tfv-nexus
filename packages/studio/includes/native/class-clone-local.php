@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Clone_Local {
 	const SLOT_PREFIX = 'tfv_studio_clone_snapshot_';
+	const CAPTURE_LOCK = 'tfv_studio_clone_capture_lock';
 	const LOCK = 'tfv_studio_clone_snapshot_lock';
 	const SLOTS = 3;
 	const TTL = 86400;
@@ -135,6 +136,72 @@ final class Clone_Local {
 		if ( ! class_exists( '\DOMDocument' ) || ! class_exists( '\DOMXPath' ) || ! function_exists( 'getimagesizefromstring' ) || ! function_exists( 'gzdeflate' ) || ( null === $fixture && ( ! function_exists( 'curl_init' ) || ! function_exists( 'dns_get_record' ) ) ) ) {
 			throw new \RuntimeException( 'Native clone requires DOM, cURL, DNS, image metadata and zlib PHP support.' );
 		}
+		// Check capacity before any external request. The network-wide lease
+		// keeps simultaneous agents from overwhelming the shared PHP host.
+		$lease = self::acquire_capture_lock();
+		try {
+			$has_room = false;
+			for ( $slot = 0; $slot < self::SLOTS; ++$slot ) {
+				$old = get_option( self::SLOT_PREFIX . $slot, null );
+				if ( ! is_array( $old ) || (int) ( $old['created'] ?? 0 ) <= time() - self::TTL ) {
+					$has_room = true;
+					break;
+				}
+			}
+			if ( ! $has_room ) {
+				throw new \RuntimeException( 'Three recent snapshots already exist on this site; slots expire after 24 hours.' );
+			}
+			return self::capture_locked( $body, $fixture );
+		} finally {
+			self::release_capture_lock( $lease );
+		}
+	}
+
+	/**
+	 * Acquire a network-wide capture lease using a fresh atomic SQL insert.
+	 *
+	 * @return array Lease table and exact token.
+	 * @throws \RuntimeException Another capture is active.
+	 */
+	private static function acquire_capture_lock() {
+		global $wpdb;
+		$table = $wpdb->get_blog_prefix( is_multisite() ? get_main_site_id() : get_current_blog_id() ) . 'options';
+		$token = time() . ':' . bin2hex( random_bytes( 16 ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Internal network lease; prepared values, no stale object-cache reads.
+		$acquired = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $table (option_name, option_value, autoload) VALUES (%s,%s,'no')", self::CAPTURE_LOCK, $token ) );
+		if ( 1 !== $acquired ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Read exact lease without cache.
+			$old = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM $table WHERE option_name=%s", self::CAPTURE_LOCK ) );
+			if ( is_string( $old ) && preg_match( '/^([0-9]+):[a-f0-9]{32}$/D', $old, $m ) && (int) $m[1] < time() - 300 ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Remove only an expired exact lease; next request may acquire.
+				$wpdb->query( $wpdb->prepare( "DELETE FROM $table WHERE option_name=%s AND option_value=%s", self::CAPTURE_LOCK, $old ) );
+			}
+			throw new \RuntimeException( 'Another capture is active on this network; retry later.' );
+		}
+		return array( $table, $token );
+	}
+
+	/**
+	 * Release only this request's exact network lease.
+	 *
+	 * @param array $lease Lease table and token.
+	 */
+	private static function release_capture_lock( array $lease ) {
+		global $wpdb;
+		list( $table, $token ) = $lease;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Exact token comparison prevents releasing another request's lease.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM $table WHERE option_name=%s AND option_value=%s", self::CAPTURE_LOCK, $token ) );
+	}
+
+	/**
+	 * Capture while holding the network resource lease.
+	 *
+	 * @param array         $body Gateway request.
+	 * @param callable|null $fixture Trusted test transport.
+	 * @return array
+	 * @throws \RuntimeException Invalid capture or storage failure.
+	 */
+	private static function capture_locked( array $body, $fixture ) {
 		$start = Clone_Http::parse( $body['url'] ?? '' );
 		$max   = $body['max_pages'] ?? 12;
 		if ( ! is_int( $max ) || $max < 1 || $max > 40 ) {
@@ -466,7 +533,7 @@ final class Clone_Local {
 			$this->sanitize( $doc, $page['url'], $links );
 			$body = $doc->getElementsByTagName( 'body' )->item( 0 );
 			$html = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src ' . "'none'; img-src 'self'; base-uri 'none'; form-action 'none'" . '"><title>' . esc_html( $title ) . '</title></head>';
-			$html .= $body ? $doc->saveHTML( $body ) : '<body></body>';
+			$html .= $body ? self::inert_markup( $body ) : '<body></body>';
 			$html .= '</html>';
 			$this->files[ $page['path'] ] = $html;
 			$result[] = array(
@@ -551,6 +618,48 @@ final class Clone_Local {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Reconstruct markup from the sanitized tree. Do not serialize arbitrary
+	 * source DOM nodes, CDATA, comments or special HTML parsing contexts.
+	 *
+	 * @param \DOMNode $node Sanitized DOM node.
+	 * @return string
+	 */
+	private static function inert_markup( \DOMNode $node ) {
+		if ( $node instanceof \DOMText ) {
+			return esc_html( $node->textContent );
+		}
+		if ( ! $node instanceof \DOMElement ) {
+			return '';
+		}
+		$tag = strtolower( $node->tagName );
+		$allowed = explode( ' ', 'body div section article header footer main nav aside h1 h2 h3 h4 h5 h6 p span strong b em i u s small sub sup br hr ul ol li dl dt dd blockquote pre code figure figcaption table thead tbody tfoot tr th td caption a img time address details summary' );
+		if ( ! in_array( $tag, $allowed, true ) ) {
+			return '';
+		}
+		$out = '<' . $tag;
+		foreach ( array( 'id', 'class', 'alt', 'href', 'src' ) as $attr ) {
+			if ( $node->hasAttribute( $attr ) ) {
+				$value = $node->getAttribute( $attr );
+				if ( 'href' === $attr && ! preg_match( '/^p-[a-f0-9]{32}\.html$/D', $value ) ) {
+					continue;
+				}
+				if ( 'src' === $attr && ! preg_match( '#^\.\./assets/[a-f0-9]{32}\.(?:jpg|png|gif|webp|avif)$#D', $value ) ) {
+					continue;
+				}
+				$out .= ' ' . $attr . '="' . esc_attr( $value ) . '"';
+			}
+		}
+		$out .= '>';
+		if ( in_array( $tag, array( 'br', 'hr', 'img' ), true ) ) {
+			return $out;
+		}
+		foreach ( $node->childNodes as $child ) {
+			$out .= self::inert_markup( $child );
+		}
+		return $out . '</' . $tag . '>';
 	}
 
 	/**
@@ -727,7 +836,7 @@ final class Clone_Local {
 			'Bounded public static HTML crawl; no source cookies, JavaScript execution, login, payment or server-side code.',
 			'Linked and inline CSS are inert .css.txt evidence, not applied to snapshots; CSS imports, CSS URLs, fonts and srcset variants are not recursively fetched.',
 			'Only verified, bounded raster images and links between captured pages are referenced; forms and active content are stripped.',
-			'Up to 24 resource fetch attempts, 22-second application deadline, 2.5 MiB decoded data and 2 MiB ZIP; the host DNS resolver and PHP time limits still apply.',
+			'One capture at a time per network; up to 24 resource fetch attempts, 22-second application deadline, 2.5 MiB decoded data and 2 MiB ZIP; the host DNS resolver and PHP time limits still apply.',
 			'Three private database snapshots per site; readable for 24 hours by the same site and actor, then eligible for slot reuse. No public archive URL.',
 			'No automatic media upload, editable layout reconstruction, preview publication or fidelity verification.',
 		);

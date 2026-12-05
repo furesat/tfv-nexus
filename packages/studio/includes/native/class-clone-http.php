@@ -224,7 +224,6 @@ final class Clone_Http {
 			$options = array(
 				CURLOPT_HTTPGET        => true,
 				CURLOPT_FOLLOWLOCATION => false,
-				CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
 				CURLOPT_RESOLVE        => array( $p['host'] . ':' . $p['port'] . ':' . $ip ),
 				CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
 				CURLOPT_PROXY          => '',
@@ -258,6 +257,11 @@ final class Clone_Http {
 					return strlen( $chunk );
 				},
 			);
+			if ( defined( 'CURLOPT_PROTOCOLS_STR' ) ) {
+				$options[ constant( 'CURLOPT_PROTOCOLS_STR' ) ] = 'http,https';
+			} else {
+				$options[ CURLOPT_PROTOCOLS ] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+			}
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt_array -- Security-sensitive transport options must all be applied.
 			if ( ! curl_setopt_array( $ch, $options ) ) {
 				throw new \RuntimeException( 'Pinned transport configuration refused.' );
@@ -278,8 +282,11 @@ final class Clone_Http {
 				'location' => $location,
 			);
 		} finally {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_close -- Release the pinned transport handle.
-			curl_close( $ch );
+			if ( is_resource( $ch ) ) {
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_close -- Release PHP 7.4 resource; PHP 8 objects release automatically.
+				curl_close( $ch );
+			}
+			unset( $ch );
 		}
 	}
 }

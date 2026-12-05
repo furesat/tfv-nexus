@@ -140,6 +140,8 @@ foreach(\TFV\Studio\Native\Clone_Tool::OPERATIONS as $cloneName=>$cloneDescripti
     ok(\TFV_Native_MCP\OAuth\Scope_Map::scope_for_tool($cloneName)===$expectedScope,'Clone OAuth scope: '.$cloneName);
 }
 
+require __DIR__ . '/clone-local-integration.php';
+
 $diagnostics = array('performance_analyze_database','performance_analyze_plugins','performance_audit_cache','seo_audit_site');
 foreach ($diagnostics as $name) {
     $tool=$reg->get_tool($name);
