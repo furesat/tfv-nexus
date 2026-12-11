@@ -1,0 +1,43 @@
+name: Commercial Free smoke
+on:
+  pull_request:
+    paths:
+      - 'packages/nexus-free/**'
+      - 'tests/commercial/**'
+      - 'scripts/build-nexus-free.py'
+      - '.github/workflows/commercial-free.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - name: PHP syntax and isolated checks
+        run: |
+          php -l packages/nexus-free/tfv-nexus-free.php
+          php -l packages/nexus-free/mcp.php
+          php tests/commercial/free-smoke.php
+          php tests/commercial/free-mcp-smoke.php
+      - name: Package boundary and reproducibility
+        run: |
+          python3 scripts/build-nexus-free.py --output /tmp/free-a.zip
+          python3 scripts/build-nexus-free.py --output /tmp/free-b.zip
+          cmp /tmp/free-a.zip /tmp/free-b.zip
+          unzip -t /tmp/free-a.zip
+          mkdir -p dist
+          cp /tmp/free-a.zip dist/tfv-nexus-free-alpha.zip
+          sha256sum dist/tfv-nexus-free-alpha.zip > dist/tfv-nexus-free-alpha.zip.sha256
+      - uses: actions/upload-artifact@v4
+        if: matrix.php == '8.4'
+        with:
+          name: nexus-free-alpha
+          path: dist/tfv-nexus-free-alpha.zip*
