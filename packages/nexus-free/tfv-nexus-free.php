@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TFV Nexus Free
  * Description: Read-only page inventory, structural editability diagnostics and a native Gutenberg starter pattern.
- * Version: 0.1.0-alpha.1
+ * Version: 0.1.0-alpha.2
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: TFV
@@ -143,3 +143,5 @@ function register_pattern() {
 
 add_action( 'rest_api_init', __NAMESPACE__ . '\\register_routes' );
 add_action( 'init', __NAMESPACE__ . '\\register_pattern' );
+
+require_once __DIR__ . '/mcp.php';
