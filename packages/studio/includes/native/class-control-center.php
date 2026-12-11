@@ -76,6 +76,28 @@ final class Control_Center {
 			if ( ! is_plugin_active_for_network( \TFV\Studio\Plugin::basename() ) ) {
 				wp_die( 'Studio must be network active.', 409 ); }
 			update_site_option( Engine::OPTION, ! empty( $_POST['enabled'] ) );
+		} elseif ( 'import-legacy-off' === $operation ) {
+			if ( ! Engine::enabled() ) {
+				wp_die( 'Enable the native engine first.', 409 );
+			}
+			switch_to_blog( get_main_site_id() );
+			try {
+				$names   = self::legacy_disabled_tools();
+				$choices = array();
+				foreach ( $names as $name ) {
+					if ( true !== \TFV_Native_MCP\Tools\Tool_State::override_of( $name ) ) {
+						$choices[ $name ] = array( 'enabled' => false );
+					}
+				}
+				\TFV_Native_MCP\Tools\Tool_Policy::synchronize( array() );
+				$result = \TFV_Native_MCP\Tools\Tool_Policy::save( $choices );
+				if ( is_wp_error( $result ) ) {
+					wp_die( 'The legacy tool restrictions could not be saved.', 500 );
+				}
+				Policy::audit( get_main_site_id(), 'tfv_native_import_legacy_off', array( 'count' => count( $choices ) ), 'success' );
+			} finally {
+				restore_current_blog();
+			}
 		} elseif ( 'provider' === $operation ) {
 			if ( ! Engine::enabled() ) {
 				wp_die( 'Enable the native engine first.', 409 ); }
@@ -137,6 +159,31 @@ final class Control_Center {
 	}
 
 	/**
+	 * Read legacy explicit denials without copying credentials or grants.
+	 *
+	 * @return string[] Tool names.
+	 */
+	public static function legacy_disabled_tools() {
+		$names = array();
+		foreach ( array( 'tools', 'plugin_tools', 'gsc_tools', 'ga_tools', 'dfs_tools', 'semrush_tools', 'seranking_tools' ) as $suffix ) {
+			foreach ( (array) get_blog_option( get_main_site_id(), 'easy_mcp_ai_disabled_' . $suffix, array() ) as $name ) {
+				if ( is_string( $name ) && preg_match( '/^[a-zA-Z0-9_\-]+$/D', $name ) ) {
+					$names[] = $name;
+				}
+			}
+		}
+		$policy = get_blog_option( get_main_site_id(), 'easy_mcp_ai_tool_policy', array() );
+		foreach ( (array) ( $policy['choices'] ?? array() ) as $name => $choice ) {
+			if ( is_string( $name ) && preg_match( '/^[a-zA-Z0-9_\-]+$/D', $name ) && isset( $choice['enabled'] ) && false === $choice['enabled'] ) {
+				$names[] = $name;
+			}
+		}
+		$names = array_values( array_unique( $names ) );
+		sort( $names );
+		return $names;
+	}
+
+	/**
 	 * Validate optional narrowing policies keyed by site ID.
 	 *
 	 * @return array
@@ -186,11 +233,14 @@ final class Control_Center {
 		echo '<div class="wrap tfv-native-control"><h1>TFV Nexus · AI Control Center</h1><p>One native server for this network. Authority is the intersection of OAuth scopes, current WordPress capabilities and the delegation below.</p>';
 		echo '<p><strong>MCP endpoint:</strong> <code>' . esc_html( get_rest_url( get_main_site_id(), 'tfv-nexus-mcp/v1/mcp' ) ) . '</code></p>';
 		echo '<p>Native: ' . ( Engine::enabled() ? 'enabled' : 'disabled' ) . ' · Legacy: ' . ( defined( 'EASY_MCP_AI_VERSION' ) ? esc_html( EASY_MCP_AI_VERSION ) : 'inactive' ) . ' · Studio: ' . esc_html( TFV_STUDIO_VERSION ) . '</p>';
+		if ( Engine::enabled() ) {
+			echo '<p><a class="button button-primary" href="' . esc_url( network_admin_url( 'admin.php?page=tfv-nexus-mcp-tools' ) ) . '">Manage network tools</a> Manage tool groups and individual tools for every existing and future site. Authorised Owner Autopilot calls do not require a separate MCP approval. Plugin availability and connection permissions still apply.</p>';
+		}
 		self::start_form( 'engine' );
 		echo '<label><input type="checkbox" name="enabled" value="1" ' . checked( Engine::enabled(), true, false ) . '> Enable native engine on the main site</label> ';
 		submit_button( 'Save engine state', 'secondary', 'submit', false );
 		echo '</form>';
-		echo '<h2>Owner Autopilot & delegated access</h2><p>Authorised tools run without a secondary human approval step. WordPress capabilities, OAuth scopes, delegated site access and tool restrictions still apply.</p>';
+		echo '<h2>Owner & delegated access</h2><p>Owner Autopilot runs authorised native tool calls directly; delegated users and host-enforced approval policy retain their restrictions. WordPress capabilities, OAuth scopes, delegated site access and tool-specific safeguards still apply.</p>';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only owner view; saving still requires the signed browser and nonce.
 		$actor = isset( $_GET['actor'] ) ? absint( $_GET['actor'] ) : get_current_user_id();
 		if ( ! get_user_by( 'id', $actor ) ) {
@@ -272,7 +322,15 @@ final class Control_Center {
 				} echo '</tr>';
 			}
 		}
-		echo '</table></div><h2>Safe migration</h2><p>Connect a second client to the native URL and call tfv_network_status. Test discovery, OAuth, writes, isolation and rollback first. Existing Easy MCP OAuth records remain intact. This checkbox is an owner declaration of completed validation.</p>';
+		echo '</table></div><h2>Safe migration</h2><p>Import explicit Easy MCP tool denials into the native registry. This only disables tools; it does not copy credentials, grant access, or change Easy MCP. Deployment overrides still take precedence.</p>';
+		$legacy_off = self::legacy_disabled_tools();
+		echo '<p>Legacy explicitly disabled tools (' . esc_html( count( $legacy_off ) ) . '): <code>' . esc_html( $legacy_off ? implode( ', ', $legacy_off ) : 'none found' ) . '</code></p>';
+		if ( Engine::enabled() && $legacy_off ) {
+			self::start_form( 'import-legacy-off' );
+			submit_button( 'Import disabled tools', 'secondary', 'submit', false );
+			echo '</form>';
+		}
+		echo '<p>Connect a second client to the native URL and call tfv_network_status. Test discovery, OAuth, writes, isolation and rollback first. Existing Easy MCP OAuth records remain intact. This checkbox is an owner declaration of completed validation.</p>';
 		foreach ( array(
 			'mark-validated' => 'Record completed native validation',
 			'retire-legacy'  => 'Deactivate legacy Easy MCP (retain all records)',

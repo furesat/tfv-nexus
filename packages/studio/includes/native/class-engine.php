@@ -21,7 +21,15 @@ final class Engine {
 	 */
 	public static function init() {
 		Control_Center::init();
-		if ( ! self::enabled() || ( is_multisite() && get_current_blog_id() !== get_main_site_id() ) ) {
+		if ( ! self::enabled() ) {
+			return;
+		}
+		self::register_network_tool_options();
+		$subsite = is_multisite() && get_current_blog_id() !== get_main_site_id();
+		// Approval records are site-local. Load the signed approval page on a
+		// subsite only for that explicit request, without exposing another server.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing -- Routing only; the approval page verifies the signed-in actor and POST nonce.
+		if ( $subsite && ! isset( $_GET['tfv_native_mcp_approve'] ) && ! isset( $_POST['tfv_native_mcp_approve'] ) ) {
 			return;
 		}
 		$dir = TFV_STUDIO_DIR . 'includes/native/vendor/';
@@ -37,14 +45,44 @@ final class Engine {
 		// The vendor bootstrap registers early plugins_loaded callbacks. Run it
 		// before that hook, including on replacement upgrades without activation.
 		\TFV_Native_MCP\Plugin::instance();
-		add_filter( 'option_tfv_native_mcp_enabled_abilities', array( __CLASS__, 'abilities' ) );
-		add_filter( 'default_option_tfv_native_mcp_enabled_abilities', array( __CLASS__, 'abilities' ) );
+		if ( $subsite ) {
+			return;
+		}
 		add_filter( 'tfv_native_mcp_oauth_enabled', '__return_true' );
 		add_filter( 'tfv_native_mcp_user_can_connect', array( __CLASS__, 'can_connect' ), 20, 3 );
 		add_filter( 'tfv_native_mcp_server_instructions', array( __CLASS__, 'instructions' ) );
 		add_action( 'init', array( __CLASS__, 'schema' ), 2 );
 		// Canonical path-specific discovery must precede legacy root discovery.
 		add_action( 'init', array( __CLASS__, 'discovery' ), -10 );
+	}
+
+	/**
+	 * Tool preferences belong to the network's canonical main site.
+	 * Keep existing settings and approval choices without copying credentials,
+	 * content, user grants or site-local options to any other blog.
+	 *
+	 * @return void
+	 */
+	private static function register_network_tool_options() {
+		$options = array(
+			'tfv_native_mcp_tool_policy'           => null,
+			'tfv_native_mcp_disabled_tools'        => array(),
+			'tfv_native_mcp_enabled_tools'         => array(),
+			'tfv_native_mcp_allowed_tool_patterns' => array(),
+			'tfv_native_mcp_enabled_plugin_groups' => array(),
+			'tfv_native_mcp_disabled_plugin_tools' => array(),
+			'tfv_native_mcp_approval_required'     => false,
+			'tfv_native_mcp_approval_always'       => array(),
+			'tfv_native_mcp_approval_never'        => array(),
+		);
+		foreach ( $options as $option => $default ) {
+			$read = static function ( $value ) use ( $option, $default ) {
+				$main = get_main_site_id();
+				return get_current_blog_id() === $main ? $value : get_blog_option( $main, $option, $default );
+			};
+			add_filter( 'option_' . $option, $read, 20 );
+			add_filter( 'default_option_' . $option, $read, 20 );
+		}
 	}
 
 	/**
@@ -137,26 +175,13 @@ final class Engine {
 	}
 
 	/**
-	 * Expose the registered WordPress ability catalogue.
-	 *
-	 * @param mixed $stored Operation stored.
-	 * @return mixed
-	 */
-	public static function abilities( $stored ) {
-		if ( ! did_action( 'init' ) || ! function_exists( 'wp_get_abilities' ) ) {
-			return $stored;
-		}
-		return array_keys( wp_get_abilities() );
-	}
-
-	/**
 	 * Append explicit network isolation instructions.
 	 *
 	 * @param mixed $text Operation text.
 	 * @return mixed
 	 */
 	public static function instructions( $text ) {
-		return $text . "\nFor a TFV Studio design, content or site-building task, first call wp_get_skill with name tfv-studio (the Studio router skill). Follow its order of work, then call the scoped TFV abilities. The design-elements catalogue contains Gutenberg-editable components, not scripts to inject. The native Design Compiler uses the registered tfv-studio/preview-design read-only ability for no-write fidelity checks; tfv-studio/compile-design is a write-scoped, new-draft-only ability. Both require explicit site_id via the Nexus gateway, and only appear after this Studio build is installed.\nTFV Native Network: site_id is mandatory on EVERY tool call. List authorised sites with tfv_network_sites first. Never infer a site from an object ID. Owner Autopilot applies only to browser-enrolled actors and allowed sites. Authorised calls run without a separate Network AI Control Center approval prompt. WordPress capabilities, OAuth scopes and site delegation still apply. Never send credentials or secrets to model context.";
+		return $text . "\nFor a TFV Studio design, content or site-building task, first call wp_get_skill with name tfv-studio (the Studio router skill). Follow its order of work, then call the scoped TFV abilities. The design-elements catalogue contains Gutenberg-editable components, not scripts to inject. The native Design Compiler uses the registered tfv-studio/preview-design read-only ability for no-write fidelity checks; tfv-studio/compile-design is a write-scoped, new-draft-only ability. Both require explicit site_id via the Nexus gateway, and only appear after this Studio build is installed.\nTFV Native Network: site_id is mandatory on EVERY tool call. List authorised sites with tfv_network_sites first. Never infer a site from an object ID. Owner Autopilot runs authorised native calls without a separate human MCP approval unless hosting configuration enforces approval. WordPress capabilities, OAuth scopes, site delegation, tool availability and tool-specific validation still apply. Guarded file changes and deployment retain their independent safeguards. Never send credentials or secrets to model context.";
 	}
 
 	/**
@@ -179,8 +204,20 @@ final class Engine {
 	 * @return mixed
 	 */
 	public static function register_tools( $registry ) {
-		foreach ( array( 'sites', 'create_site', 'status' ) as $operation ) {
+		foreach ( array( 'sites', 'create_site', 'status', 'tool_inventory', 'performance_analyze_autoload', 'security_audit_permissions', 'project_validate_manifest', 'seo_serp_preview' ) as $operation ) {
 			$registry->register( new Network_Tool( $operation ) );
+		}
+		foreach ( array_keys( Site_Diagnostic_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Site_Diagnostic_Tool( $operation ) );
+		}
+		foreach ( array_keys( Local_Analysis::catalogue() ) as $operation ) {
+			$registry->register( new Local_Analysis_Tool( $operation ) );
+		}
+		foreach ( array_keys( Clone_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Clone_Tool( $operation ) );
+		}
+		foreach ( array_keys( Clone_Project_Tool::OPERATIONS ) as $operation ) {
+			$registry->register( new Clone_Project_Tool( $operation ) );
 		}
 	}
 }

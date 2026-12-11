@@ -28,6 +28,7 @@ class App_Page {
 
     public function __construct() {
         \add_action( 'admin_menu', array( $this, 'register_menus' ), 9 );
+        \add_action( 'network_admin_menu', array( $this, 'register_menus' ), 60 );
         \add_action( 'admin_head', array( $this, 'hide_menu_entries' ) );
         \add_action( 'admin_init', array( $this, 'maybe_redirect' ) );
         \add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
@@ -71,7 +72,8 @@ class App_Page {
 
     public static function url_for( $key ) {
         $pages = self::pages();
-        return \admin_url( 'admin.php?page=' . self::SLUG_PREFIX . ( isset( $pages[ $key ] ) ? $pages[ $key ][0] : '' ) );
+        $path = 'admin.php?page=' . self::SLUG_PREFIX . ( isset( $pages[ $key ] ) ? $pages[ $key ][0] : '' );
+        return \is_network_admin() ? \network_admin_url( $path ) : \admin_url( $path );
     }
 
     public static function canvas_css() {
@@ -142,9 +144,30 @@ class App_Page {
     }
 
     public function register_menus() {
+        if ( \is_network_admin() ) {
+            if ( ! \TFV\Studio\Native\Control_Center::browser_owner() ) {
+                return;
+            }
+            foreach ( self::pages() as $key => $page ) {
+                $hook = \add_submenu_page(
+                    'tfv-nexus',
+                    $page[1],
+                    $page[1],
+                    'manage_network_options',
+                    self::SLUG_PREFIX . $page[0],
+                    array( $this, 'render_app' )
+                );
+                $this->hooks[] = $hook;
+                if ( 'setup' === $key ) {
+                    $this->setup_hook = (string) $hook;
+                }
+            }
+            $this->hooks = array_values( array_unique( array_filter( $this->hooks ) ) );
+            return;
+        }
         $this->hooks[] = \add_menu_page(
-            \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
-            \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
+            \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
+            \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
             'manage_options',
             self::SLUG_PREFIX,
             array( $this, 'render_app' ),
@@ -200,16 +223,17 @@ class App_Page {
     }
 
     public function hide_menu_entries() {
+        $parent = \is_network_admin() ? 'tfv-nexus' : self::SLUG_PREFIX;
         $setup_pending = ! Setup_State::is_complete();
         foreach ( self::pages() as $key => $page ) {
             if ( self::is_hidden_page( $key ) || ( $setup_pending ? 'setup' !== $key : 'setup' === $key ) ) {
-                \remove_submenu_page( self::SLUG_PREFIX, self::SLUG_PREFIX . $page[0] );
+                \remove_submenu_page( $parent, self::SLUG_PREFIX . $page[0] );
             }
         }
         if ( $setup_pending ) {
-            \remove_submenu_page( self::SLUG_PREFIX, self::change_history_slug() );
+            \remove_submenu_page( $parent, self::change_history_slug() );
             if ( class_exists( \TFV_Native_MCP\Themeisle_SDK::class ) ) {
-                \remove_submenu_page( self::SLUG_PREFIX, \TFV_Native_MCP\Themeisle_SDK::ABOUT_US_MENU_SLUG );
+                \remove_submenu_page( $parent, \TFV_Native_MCP\Themeisle_SDK::ABOUT_US_MENU_SLUG );
             }
         }
     }
@@ -239,6 +263,9 @@ class App_Page {
     }
 
     public function render_app() {
+        if ( \is_multisite() && ! \TFV\Studio\Native\Control_Center::browser_owner() ) {
+            \wp_die( 'Network Owner required.', 403 );
+        }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only routing; mutates nothing.
         $slug = isset( $_GET['page'] ) ? \sanitize_key( \wp_unslash( $_GET['page'] ) ) : '';
         $key  = self::page_key_for_slug( $slug );
@@ -382,10 +409,10 @@ class App_Page {
             'isRtl'             => \is_rtl(),
             'version'           => TFV_NATIVE_MCP_VERSION,
             'userDisplayName'   => isset( $user->display_name ) ? (string) $user->display_name : '',
-            'adminUrl'          => \admin_url( 'admin.php' ),
+            'adminUrl'          => \is_network_admin() ? \network_admin_url( 'admin.php' ) : \admin_url( 'admin.php' ),
             'timezone'          => self::site_timezone(),
             'dateFormat'        => self::site_date_format(),
-            'brandName'         => \__( 'Easy MCP AI', 'tfv-nexus-mcp' ),
+            'brandName'         => \__( 'TFV Nexus Native MCP', 'tfv-nexus-mcp' ),
             'whiteLabel'        => \TFV_Native_MCP\Config::is_white_labelled(),
             'asidePages'        => self::ASIDE_PAGES,
         );

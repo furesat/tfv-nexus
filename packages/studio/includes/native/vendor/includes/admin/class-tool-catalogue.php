@@ -259,7 +259,6 @@ class Tool_Catalogue {
         }
         $disabled = $this->disabled_tools();
         $patterns = $this->allowed_patterns();
-        $enabled  = (array) \get_option( 'tfv_native_mcp_enabled_abilities', array() );
         $grouped  = array();
         foreach ( \TFV_Native_MCP\Tools\Excluded_Abilities::without( (array) \wp_get_abilities() ) as $ability ) {
             $slug        = (string) $ability->get_name();
@@ -276,7 +275,7 @@ class Tool_Catalogue {
                 'access'             => ! empty( $annotations['readonly'] ) ? 'read' : 'write',
                 'requiredCapability' => $this->capability_of( $name ),
                 'provenance'         => 'ability',
-                'enabled'            => in_array( $slug, $enabled, true ) && false !== $override,
+                'enabled'            => false !== \TFV_Native_MCP\Tools\Tool_Policy::enabled_choice( $name ) && false !== $override,
                 'pluginRestApi'      => false,
                 'override'           => $override,
             );
@@ -399,7 +398,7 @@ class Tool_Catalogue {
             if ( null === $choice && ! $item['enabled'] ) {
                 $enabled = false;
             }
-            if ( ! empty( $state['known'][ $name ]['held'] ) && ! isset( $state['choices'][ $name ]['enabled'] ) && null === self::override_of( $name ) && ! \TFV_Native_MCP\Config::is_locked( 'disabled_tools' ) ) {
+            if ( ! \TFV\Studio\Native\Policy::autopilot() && ! empty( $state['known'][ $name ]['held'] ) && ! isset( $state['choices'][ $name ]['enabled'] ) && null === self::override_of( $name ) && ! \TFV_Native_MCP\Config::is_locked( 'disabled_tools' ) ) {
                 $enabled = false;
             }
             $item['enabled'] = $item['available'] && $enabled && \TFV_Native_MCP\MCP\Server::matches_tool_patterns( $name, $patterns );
@@ -413,6 +412,10 @@ class Tool_Catalogue {
             }
             $item['lock'] = self::policy_lock( $name, $patterns );
             $item['locked'] = null !== $item['lock'];
+            if ( \TFV_Native_MCP\Approvals\Approval_Gate::owner_direct() ) {
+                $item['requireApproval'] = false;
+                $item['recommended']['requireApproval'] = false;
+            }
             $item['approvalLock'] = $approval_lock;
             $item['approvalLocked'] = null !== $approval_lock;
         }
@@ -509,6 +512,9 @@ class Tool_Catalogue {
     }
 
     public static function approval_lock() {
+        if ( \TFV_Native_MCP\Approvals\Approval_Gate::owner_direct() ) {
+            return array( 'setting' => 'Owner Autopilot', 'source' => 'network', 'reason' => \__( 'Authorised Owner Autopilot calls run without an additional MCP approval. Delegated actors and host-enforced policy retain their restrictions.', 'tfv-nexus-mcp' ) );
+        }
         if ( ! \TFV_Native_MCP\Approvals\Approval_Gate::settings_deployed() ) {
             return null;
         }

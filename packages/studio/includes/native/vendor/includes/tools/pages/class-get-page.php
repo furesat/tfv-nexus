@@ -14,7 +14,7 @@ class Get_Page extends Base_Tool {
     }
 
     public function get_description() {
-        return 'Gets a single WordPress page by ID. Returns { id, title, content, excerpt, status, date, modified, slug, link, parent (0 if top-level), menu_order, template, author, meta }. Content returned as raw Gutenberg/HTML markup. For CPT items use `wp_get_cpt_item` instead.';
+        return 'Gets a single WordPress page by ID. Returns { id, title, raw_content, excerpt, status, date, modified, slug, link, parent (0 if top-level), menu_order, template, author, meta }. `raw_content` contains raw Gutenberg/HTML markup. For CPT items use `wp_get_cpt_item` instead.';
     }
 
     public function get_category() {
@@ -58,7 +58,7 @@ class Get_Page extends Base_Tool {
         return array(
             'id'         => $data['id'],
             'title'      => $data['title']['raw'],
-            'content'    => $data['content']['raw'],
+            'raw_content'    => $data['content']['raw'],
             'excerpt'    => $data['excerpt']['raw'],
             'status'     => $data['status'],
             'date'       => $data['date'],

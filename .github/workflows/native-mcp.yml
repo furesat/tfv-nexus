@@ -25,6 +25,7 @@ on:
       - 'packages/studio/readme.txt'
       - 'packages/studio/includes/class-delivery.php'
       - 'packages/studio/tests/native/**'
+      - 'packages/studio/clone-engine/**'
       - 'packages/studio/tests/php/**'
       - 'packages/studio/tests/e2e/**'
       - '.github/workflows/native-mcp.yml'
@@ -59,6 +60,18 @@ jobs:
           node --check bin/capture-design.mjs
           node --check bin/compare-design.mjs
           node --check tests/e2e/acht-editor-roundtrip.mjs
+      - name: Run local analysis algorithm and adapter tests
+        working-directory: packages/studio
+        run: |
+          php tests/native/local-analysis-unit.php
+          php tests/native/local-analysis-adapter.php
+          php tests/native/clone-adapter.php
+          php tests/native/clone-http-unit.php
+      - name: Test private clone worker (offline fixtures)
+        working-directory: packages/studio/clone-engine
+        run: |
+          python3 -m pip install -r requirements.txt
+          python3 -m unittest discover -s tests -v
       - run: composer install --no-interaction --prefer-dist && vendor/bin/phpcs
         working-directory: packages/studio
       - run: sha256sum tfv-dynamic-studio.zip > tfv-dynamic-studio.zip.sha256
@@ -84,7 +97,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: mysqli, zip, gd, mbstring
+          extensions: mysqli, zip, gd, mbstring, dom, curl
           tools: wp-cli
       - uses: actions/download-artifact@v4
         with:
@@ -125,7 +138,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mysqli, zip, gd, mbstring
+          extensions: mysqli, zip, gd, mbstring, dom, curl
           tools: wp-cli
       - uses: actions/download-artifact@v4
         with:

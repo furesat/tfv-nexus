@@ -14,7 +14,7 @@ class List_Patterns extends Base_Tool {
     }
 
     public function get_description() {
-        return 'Lists the block patterns registered on the site — the ready-made block layouts from core, the active theme and plugins that the editor offers in its Patterns inserter (not synced patterns / reusable blocks, which wp_list_blocks covers). Optional filters, all applied locally: `category` (a pattern category slug such as `featured`, `text`, `call-to-action`, `banner`, `posts`), `keyword` (case-insensitive match on title, description and keywords), `source` (where the pattern comes from — `core`, `theme`, `plugin`, `pattern-directory/core`, `pattern-directory/theme`, `pattern-directory/featured`; WordPress records a source only for core and pattern-directory patterns, so for the rest it is derived from the slug prefix: the active theme or its parent → `theme`, anything else → `plugin`), `per_page` (default 20, max 100), `page`. Returns { patterns: [{ slug, title, description, categories, block_types, post_types, source }], total, total_pages, page, per_page } without the block markup. Pass `slug` (a pattern `name`, e.g. `twentytwentyfour/banner-hero`) to get that one pattern with its `content` (block markup ready to insert into a post, page or template) and `required_blocks: [{ name, registered }]` — every block type the markup uses and whether it is registered on this site, so a pattern that depends on a plugin block can be spotted before it is inserted.';
+        return 'Lists the block patterns registered on the site — the ready-made block layouts from core, the active theme and plugins that the editor offers in its Patterns inserter (not synced patterns / reusable blocks, which wp_list_blocks covers). Optional filters, all applied locally: `category` (a pattern category slug such as `featured`, `text`, `call-to-action`, `banner`, `posts`), `keyword` (case-insensitive match on title, description and keywords), `source` (where the pattern comes from — `core`, `theme`, `plugin`, `pattern-directory/core`, `pattern-directory/theme`, `pattern-directory/featured`; WordPress records a source only for core and pattern-directory patterns, so for the rest it is derived from the slug prefix: the active theme or its parent → `theme`, anything else → `plugin`), `per_page` (default 20, max 100), `page`. Returns { patterns: [{ slug, title, description, categories, block_types, post_types, source }], total, total_pages, page, per_page } without the block markup. Pass `slug` (a pattern `name`, e.g. `twentytwentyfour/banner-hero`) to get that one pattern with its `raw_content` (block markup ready to insert into a post, page or template) and `required_blocks: [{ name, registered }]` — every block type the markup uses and whether it is registered on this site, so a pattern that depends on a plugin block can be spotted before it is inserted.';
     }
 
     public function get_category() {
@@ -40,7 +40,7 @@ class List_Patterns extends Base_Tool {
             'properties' => array(
                 'slug'     => array(
                     'type'        => 'string',
-                    'description' => 'A pattern name (e.g. `core/query-standard-posts`, `twentytwentyfour/banner-hero`). Returns that single pattern with its content and required_blocks instead of a list.',
+                    'description' => 'A pattern name (e.g. `core/query-standard-posts`, `twentytwentyfour/banner-hero`). Returns that single pattern with its raw_content and required_blocks instead of a list.',
                 ),
                 'category' => array(
                     'type'        => 'string',
@@ -165,7 +165,7 @@ class List_Patterns extends Base_Tool {
             array(
                 'keywords'        => $this->string_list( $pattern['keywords'] ?? array() ),
                 'inserter'        => ! isset( $pattern['inserter'] ) || (bool) $pattern['inserter'],
-                'content'         => $content,
+                'raw_content'         => $content,
                 'required_blocks' => $this->required_blocks( $content ),
             )
         );

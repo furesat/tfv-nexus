@@ -64,9 +64,11 @@ class Plugin {
             \add_action( 'wp_initialize_site', array( $this, 'on_new_site' ), 10, 1 );
             \add_filter( 'wpmu_drop_tables', array( $this, 'on_drop_subsite_tables' ), 10, 1 );
         }
-        if ( false ) { // Managed only through TFV Network AI Control Center.
-            \add_action( 'init', array( $this, 'init_admin' ) );
-        }
+        \add_action( 'init', static function () {
+            if ( \is_admin() && \TFV\Studio\Native\Control_Center::browser_owner() ) {
+                new Admin\App_Page();
+            }
+        } );
     }
 
     public function init_admin() {
@@ -545,6 +547,12 @@ class Plugin {
 
         $this->register_tools( $this->tool_registry );
         $this->register_resources();
+        $admin = new Admin\Rest\Admin_Routes( $this->tool_registry, function () {
+            $registry = new Tools\Tool_Registry();
+            $this->register_tools( $registry );
+            return $registry;
+        } );
+        $admin->register();
 
         if ( \TFV_Native_MCP\Config::get( 'tfv_native_mcp_change_log_enabled', true ) ) {
             $change_recorder = new \TFV_Native_MCP\History\Change_Recorder(

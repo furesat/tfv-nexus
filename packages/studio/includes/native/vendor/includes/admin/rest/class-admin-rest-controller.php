@@ -24,7 +24,7 @@ abstract class Admin_Rest_Controller {
                 403
             );
         }
-        if ( \current_user_can( self::CAPABILITY ) ) {
+        if ( \current_user_can( self::CAPABILITY ) && ( ! \is_multisite() || \TFV\Studio\Native\Control_Center::browser_owner() ) ) {
             return true;
         }
         return $this->fail(

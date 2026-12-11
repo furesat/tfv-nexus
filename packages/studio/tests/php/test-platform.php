@@ -110,9 +110,11 @@ T::same( true, apply_filters( 'easy_mcp_ai_requires_approval', false, 'wp_update
 
 delete_option( Editability_Guard::LOG_OPTION );
 $pages[] = $guard_page = T::page( '<!-- wp:html --><div>raw</div><!-- /wp:html -->' );
-do_action( 'easy_mcp_ai_after_tool_call', 'wp_update_post', array( 'id' => $guard_page ), array( 'status' => 'success', 'read_only' => false, 'user_id' => $admin, 'result' => array() ) );
-do_action( 'easy_mcp_ai_after_tool_call', 'wp_get_post', array( 'id' => $guard_page ), array( 'status' => 'success', 'read_only' => true ) );
-do_action( 'easy_mcp_ai_after_tool_call', 'wp_update_post', array( 'id' => $guard_page ), array( 'status' => 'error', 'read_only' => false ) );
+do_action( 'easy_mcp_ai_after_tool_call', 'wp_update_page', array( 'page_id' => $guard_page ), array( 'status' => 'success', 'read_only' => false, 'user_id' => $admin, 'result' => array() ) );
+do_action( 'easy_mcp_ai_after_tool_call', 'wp_get_page', array( 'page_id' => $guard_page ), array( 'status' => 'success', 'read_only' => true ) );
+do_action( 'easy_mcp_ai_after_tool_call', 'wp_update_page', array( 'page_id' => $guard_page ), array( 'status' => 'error', 'read_only' => false ) );
+do_action( 'easy_mcp_ai_after_tool_call', 'wp_update_post', array( 'post_id' => $guard_page ), array( 'status' => 'success', 'read_only' => false ) );
+do_action( 'easy_mcp_ai_after_tool_call', 'wp_create_category', array(), array( 'status' => 'success', 'read_only' => false, 'result' => array( 'id' => $guard_page ) ) );
 $report = Editability_Guard::report();
 if ( $has_studio ) {
 	T::same( 1, count( $report['entries'] ), 'only the successful write is audited' );
