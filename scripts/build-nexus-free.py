@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "packages" / "nexus-free"
-FILES = ("LICENSE", "readme.txt", "tfv-nexus-free.php")
+FILES = ("LICENSE", "mcp.php", "readme.txt", "tfv-nexus-free.php")
 
 
 def build(output):
