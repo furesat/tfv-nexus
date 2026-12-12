@@ -61,6 +61,15 @@ try {
 				if ( 3 === count( $review_attachments ) && is_int( $review_attachments[0] ) && is_int( $review_attachments[1] ) ) {
 					$first_review = array( 'page_id' => $page, 'attachment_id' => $review_attachments[0], 'observation' => 'Fixture observation.' );
 					T::same( 'BUILD_REVIEWED', $call( 'build-review', 7, $first_review )['stage'], 'Initial build review recorded' );
+					$token_filter = static function () {
+						return array( 'overrides' => array( 'color' => '#345678' ) );
+					};
+					add_filter( 'pre_option_tfv_studio_design', $token_filter );
+					try {
+						T::error( $call( 'finish-review', 8, array( 'reason' => 'Stale tokens.' ) ), 'Design tokens invalidate a review' );
+					} finally {
+						remove_filter( 'pre_option_tfv_studio_design', $token_filter );
+					}
 					$marker = wp_insert_post( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Atelier shared fixture' ) );
 					try {
 						T::error( $call( 'repair-plan', 8, array( 'reason' => 'Stale shell.', 'fixes' => array( 'Change menu.' ) ) ), 'Shared navigation invalidates a repair plan' );

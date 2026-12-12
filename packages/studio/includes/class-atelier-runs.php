@@ -243,6 +243,10 @@ final class Atelier_Runs {
 					$theme->get_stylesheet(),
 					$theme->get( 'Version' ),
 					get_theme_mods(),
+					get_option( Design_System::OPTION ),
+					get_option( Design_System::CUSTOM_OPTION ),
+					get_option( Component_Styles::OPTION ),
+					get_option( Block_Styles::OPTION ),
 				)
 			)
 		);
