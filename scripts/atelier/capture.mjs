@@ -8,6 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { inspectPixels, inspectSurface } from './critic.mjs';
 import { collectComposition, auditComposition } from './composition.mjs';
 
 export const VIEWPORTS = Object.freeze([
@@ -59,6 +60,10 @@ export async function capture({url, out, storageState, chromium}) {
 				if (!response || !response.ok() || new URL(page.url()).origin!==target.origin || /\/wp-login\.php/i.test(new URL(page.url()).pathname)) throw new Error('Draft unavailable or authorization required.');
 				await page.locator('body').waitFor({state:'visible',timeout:15000});
 				await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]));
+				await page.evaluate(()=>Promise.race([
+					Promise.allSettled([...document.images].filter(el=>el.loading!=='lazy').map(el=>el.decode())),
+					new Promise(resolve=>setTimeout(resolve,3000)),
+				]));
 				const evidence=await page.evaluate(()=>{
 					const doc=document.documentElement;
 					return {
@@ -72,6 +77,9 @@ export async function capture({url, out, storageState, chromium}) {
 					};
 				});
 				const bytes=await page.screenshot({fullPage:false,animations:'disabled',timeout:30000});
+				const pixelPage=await context.newPage();
+				const pixels=await pixelPage.evaluate(inspectPixels,bytes.toString('base64'));
+				const surface=await page.evaluate(inspectSurface);
 				const file=viewport.name+'.png';
 				await writeFile(join(out,file),bytes,{mode:0o600,flag:'wx'});
 				const measurement=await page.evaluate(collectComposition);
@@ -88,9 +96,9 @@ export async function capture({url, out, storageState, chromium}) {
 					const sample=await page.screenshot({fullPage:false,animations:'disabled',timeout:30000});
 					const name=viewport.name+'-section-'+(samples.length+1)+'.png';
 					await writeFile(join(out,name),sample,{mode:0o600,flag:'wx'});
-					samples.push({file:name,sha256:createHash('sha256').update(sample).digest('hex'),scrollY:actualY});
+					samples.push({file:name,pixels:await pixelPage.evaluate(inspectPixels,sample.toString('base64')),sha256:createHash('sha256').update(sample).digest('hex'),scrollY:actualY});
 				}
-				results.push({viewport,file,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence,measurement,composition,samples});
+				results.push({viewport,file,pixels,surface,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence,measurement,composition,samples});
 			} finally { await context.close(); }
 		}
 	} finally {
