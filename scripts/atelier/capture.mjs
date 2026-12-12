@@ -8,6 +8,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { measureRegions } from './art-direction.mjs';
 import { inspectPixels, inspectSurface } from './critic.mjs';
 import { collectComposition, auditComposition } from './composition.mjs';
 
@@ -89,6 +90,7 @@ export async function capture({url, out, storageState, chromium, signal, expecte
 				const pixelPage=await context.newPage();
 				const pixels=await pixelPage.evaluate(inspectPixels,bytes.toString('base64'));
 				const surface=await page.evaluate(inspectSurface);
+				const regions=await page.evaluate(measureRegions);
 				const file=viewport.name+'.png';
 				await writeFile(join(out,file),bytes,{mode:0o600,flag:'wx'});
 				const measurement=await page.evaluate(collectComposition);
@@ -107,7 +109,7 @@ export async function capture({url, out, storageState, chromium, signal, expecte
 					await writeFile(join(out,name),sample,{mode:0o600,flag:'wx'});
 					samples.push({file:name,pixels:await pixelPage.evaluate(inspectPixels,sample.toString('base64')),sha256:createHash('sha256').update(sample).digest('hex'),scrollY:actualY});
 				}
-				results.push({viewport,file,pixels,surface,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence,measurement,composition,samples});
+				results.push({viewport,file,pixels,surface,regions,sha256:createHash('sha256').update(bytes).digest('hex'),blockedRequests:blocked,evidence,measurement,composition,samples});
 			} finally { await context.close(); }
 		}
 	} finally {

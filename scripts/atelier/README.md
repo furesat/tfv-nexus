@@ -211,3 +211,31 @@ No production screenshots or client inputs belong in logs or Git.
 The browser repair and lease tests exercise real Chromium with controlled
 fixtures. The latter uses a stub ability transport. Test the actual connected
 client adapter separately before relying on its isolation or cleanup.
+
+## Perceptual review
+
+Pass an optional intent to reflect or reflectHandoff. Map slot IDs to roles.
+For example a headline role can specify leads (the body slot ID), displaySize,
+family, minSize, accent, readableInk and inset. For an action, near, maxGap
+and align describe its intended relationship to the text. Use viewport names
+to override these fields. A viewport may declare an order of slot IDs and
+varyRhythm. These are brief-specific hypotheses. No style is imposed by default.
+
+Use geometry(previousViews) in intent.avoid only for real layouts you want
+to challenge. For composition, rhythm or order, provide an array of alternatives
+with for (issue codes) and layout (a new Creative Compiler tree). Only the layout
+is tried. Content and blockers stay in the original document. For a complete
+restart, supply intent.reimagine with a reason and images mapping viewport
+names to the current SHA-256 values. The code never chooses a layout from
+a previous client's history.
+
+A fresh review is mandatory for subjective changes. Inside the critique
+callback, use blindPair from blind.mjs with the two capture directories and
+a new private output path. Show only X, Y and task.txt to the reviewer.
+Return the result of the private decoder called with choice and observation.
+The callback gets hashes plus the trial round, and can resolve the earlier
+round from the hashes. Ties, timeouts, missing reviews, unchanged pixels,
+new findings and damage to protected larger views keep the earlier document.
+A callback cannot certify reviewer independence. The journal and site still
+need their existing separate checks. Lessons prioritize previously useful
+issue, slot and viewport combinations within scope, never prior page layouts.

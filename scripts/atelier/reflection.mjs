@@ -1,3 +1,4 @@
+import { diagnose, propose } from './art-direction.mjs'
 import { createHash } from 'node:crypto'
 import { VIEWPORTS } from './capture.mjs'
 import { changedCells } from './critic.mjs'
@@ -98,21 +99,6 @@ export function findings(views) {
   })
 }
 
-function fix(document, issue) {
-  const copy = structuredClone(document)
-  const find = (node) => (node.id === issue.slot ? node : node.children?.map(find).find(Boolean))
-  const node = find(copy.layout)
-  if (node?.kind !== 'slot' || issue.code !== 'TEXT_OVERFLOW') return
-  const level = issue.view === 'desktop' ? 'base' : issue.view
-  node.styles ??= {}
-  node.styles[level] = {
-    ...node.styles[level],
-    'min-width': '0',
-    'white-space': 'normal',
-    'overflow-wrap': 'anywhere',
-  }
-  return copy
-}
 function regression(before, after, issue) {
   const known = new Set(findings(before).map(fingerprint))
   if (findings(after).some((x) => !known.has(fingerprint(x)))) return 'NEW_ISSUE'
@@ -143,7 +129,16 @@ function regression(before, after, issue) {
 
 // render must be an isolated preview adapter. No writes to an existing WP page.
 // Each attempt is immutable. A failed trial just leaves the best snapshot selected.
-export async function reflect({ document, render, scope, memory = [], budget = 2, deadlineMs = 120000 }) {
+export async function reflect({
+  document,
+  render,
+  scope,
+  memory = [],
+  budget = 2,
+  deadlineMs = 120000,
+  intent = {},
+  critique,
+}) {
   if (
     !Number.isInteger(budget) ||
     budget < 0 ||
@@ -157,7 +152,10 @@ export async function reflect({ document, render, scope, memory = [], budget = 2
     throw Error('Missing memory scope')
   const key = fingerprint([scope.site, scope.actor, scope.brand])
   const lessons = memory
-    .filter((x) => x.key === key && x.rule === 'wrap' && typeof x.slot === 'string')
+    .filter(
+      (x) =>
+        x.key === key && typeof x.rule === 'string' && Array.isArray(x.after) && Array.isArray(x.before),
+    )
     .slice(-30)
   const log = [],
     seen = new Set(),
@@ -176,7 +174,15 @@ export async function reflect({ document, render, scope, memory = [], budget = 2
       ),
     ])
     signal.throwIfAborted()
-    return { document: doc, sha, views, issues: findings(views), round }
+    const issues = [...findings(views), ...diagnose(views, intent)]
+    if (
+      round === 0 &&
+      intent.reimagine?.reason?.trim() &&
+      views.every((v) => intent.reimagine.images?.[v.viewport.name] === v.sha256)
+    ) {
+      issues.push({ code: 'REIMAGINE', view: 'desktop' })
+    }
+    return { document: doc, sha, views, issues, round }
   }
   let best = await capture(structuredClone(document), 0)
   function stop(reason) {
@@ -190,12 +196,19 @@ export async function reflect({ document, render, scope, memory = [], budget = 2
     }
   }
   for (let n = 1; n <= budget; n++) {
-    const candidates = best.issues.filter((x) => x.code === 'TEXT_OVERFLOW' && x.slot)
-    const issue =
-      candidates.find((x) => lessons.some((l) => l.slot === x.slot && l.view === x.view)) || candidates[0]
-    if (!issue) return stop(best.issues.length ? 'DIRECTOR_REVIEW' : 'NO_MEASURED_DEFECT')
-    const proposed = fix(best.document, issue)
-    if (!proposed || seen.has(fingerprint(proposed))) return stop('NO_PROGRESS')
+    const candidates = best.issues
+      .map((issue) => ({
+        issue,
+        proposal: propose(best.document, issue, intent, (doc) => seen.has(fingerprint(doc))),
+      }))
+      .filter((c) => c.proposal)
+    const preferred =
+      candidates.find(({ issue }) =>
+        lessons.some((l) => l.rule === issue.code && l.slot === issue.slot && l.view === issue.view),
+      ) || candidates[0]
+    if (!preferred) return stop(best.issues.length ? 'DIRECTOR_REVIEW' : 'NO_MEASURED_DEFECT')
+    const { issue, proposal: proposed } = preferred
+    if (seen.has(fingerprint(proposed))) return stop('NO_PROGRESS')
     const entry = { before: best.sha, issue, round: n }
     log.push(entry)
     let trial
@@ -208,6 +221,47 @@ export async function reflect({ document, render, scope, memory = [], budget = 2
     }
     entry.after = trial.sha
     entry.regression = regression(best.views, trial.views, issue)
+    const prior = new Set(best.issues.map(fingerprint))
+    if (trial.issues.some((x) => !prior.has(fingerprint(x)))) entry.regression = 'NEW_ISSUE'
+    if (
+      !entry.regression &&
+      [
+        'REIMAGINE',
+        'REPEATED_COMPOSITION',
+        'UNIFORM_RHYTHM',
+        'READING_ORDER',
+        'DETACHED_ACTION',
+        'LOST_HIERARCHY',
+        'TYPE_VOICE',
+        'BRAND_COLOR',
+      ].includes(issue.code)
+    ) {
+      // An aesthetic change needs a separate visual decision tied to both capture sets.
+      const images = (x) => x.views.map((v) => v.sha256)
+      const remaining = deadlineMs - (Date.now() - start)
+      let decision
+      if (critique && remaining > 0) {
+        const signal = AbortSignal.timeout(Math.ceil(remaining))
+        try {
+          decision = await Promise.race([
+            critique({ before: images(best), after: images(trial), round: n, signal }),
+            new Promise((resolve) => signal.addEventListener('abort', () => resolve(null), { once: true })),
+          ])
+        } catch {
+          decision = null
+        }
+      }
+      if (
+        decision?.keep !== 'after' ||
+        typeof decision.observation !== 'string' ||
+        !decision.observation.trim() ||
+        !images(trial).every(
+          (sha, i) => sha === decision.after?.[i] && images(best)[i] === decision.before?.[i],
+        )
+      )
+        entry.regression = 'VISUAL_REVIEW_REQUIRED'
+      else entry.observation = decision.observation.slice(0, 1000)
+    }
     if (entry.regression || trial.issues.some((x) => fingerprint(x) === fingerprint(issue))) {
       entry.rollback = best.sha
       return stop('ROLLBACK')
@@ -215,7 +269,7 @@ export async function reflect({ document, render, scope, memory = [], budget = 2
     const proof = (x) => x.views.map((v) => v.sha256)
     lessons.push({
       key,
-      rule: 'wrap',
+      rule: issue.code,
       slot: issue.slot,
       view: issue.view,
       before: proof(best),
