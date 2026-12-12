@@ -7,9 +7,9 @@ import { compose } from './compose.mjs'
 import { explore, contrast } from './reflection.mjs'
 
 export function direct({ dna, choices, references = [], palettes = [] }) {
-  if (!Array.isArray(choices) || choices.length !== 4)
-    throw Error('Provide the four owner-facing directions')
-  if (!Array.isArray(palettes) || palettes.length > 16) throw Error('Palette budget exceeded')
+  if (!Array.isArray(choices) || !choices.length)
+    throw Error('Supply at least one proposal')
+  if (!Array.isArray(palettes) || palettes.length > 32) throw Error('Palette budget exceeded')
   const candidates = choices.map((c) => ({ ...c, document: c.document ?? compose(c.composition) }))
   const notes = explore(dna, candidates, references)
   return {

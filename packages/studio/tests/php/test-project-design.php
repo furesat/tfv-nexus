@@ -36,7 +36,8 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 	T::error( $call( 'propose-palettes', $bad ), 'illegible palette rejected' );
 	$bad = $proposal;
 	array_pop( $bad['options'] );
-	T::error( $call( 'propose-palettes', $bad ), 'must present exactly four palettes' );
+	$bad['recommended'] = 4;
+	T::error( $call( 'propose-palettes', $bad ), 'cannot recommend an absent fourth palette' );
 	$offered = $call( 'propose-palettes', $proposal );
 	T::same( 'PALETTE_CHOICE_REQUIRED', $offered['project_design']['stage'], 'pause for owner palette choice' );
 	T::error( $call( 'choose-palette', array( 'revision' => 0, 'choice' => 0, 'confirmation' => 'CHOOSE PALETTE 0' ) ), 'stale revision refused' );
@@ -69,6 +70,34 @@ if ( \TFV\Studio\Modules::active( 'design-knowledge' ) ) {
 	$bad = $proposal;
 	$bad['options'][1]['source_path'] = $bad['options'][0]['source_path'];
 	T::error( $call( 'propose-directions', $bad ), 'duplicate primary source rejected' );
+	$state = $chosen['project_design'];
+	foreach ( array( 1, 2, 5 ) as $size ) {
+		$trial = $proposal;
+		$trial['options'] = array_slice( $dirs, 0, $size );
+		if ( 5 === $size ) {
+			$extra = $dirs[0];
+			$extra['number'] = 5;
+			$extra['name'] = 'Fifth route';
+			$extra['source_path'] = 'references/TYPOGRAPHY_COLOR.md';
+			foreach ( array( 'signature', 'visual_dna' ) as $field ) {
+				$k = 0;
+				foreach ( $extra[$field] as $axis => $value ) {
+					$extra[$field][$axis] = $dirs[ $k++ % 4 ][$field][$axis];
+				}
+			}
+			$trial['options'][] = $extra;
+		}
+		$trial['recommended'] = $size;
+		$off = Project_Design::advance( $state, array( 'action' => 'propose-directions' ) + $trial );
+		T::ok( is_array( $off ), 'Supports a batch of ' . $size . ' actual directions' );
+		if ( is_array( $off ) ) {
+			$select = array( 'action' => 'choose-direction', 'revision' => 3, 'choice' => 0, 'confirmation' => 'CHOOSE DIRECTION 0' );
+			T::same( $size, Project_Design::advance( $off, $select )['selected_direction']['number'], 'Delegation resolves to the actual recommendation' );
+			$select['choice'] = $size + 1;
+			$select['confirmation'] = 'CHOOSE DIRECTION ' . $select['choice'];
+			T::error( Project_Design::advance( $off, $select ), 'Reject a choice outside the offered set' );
+		}
+	}
 	$offered = $call( 'propose-directions', $proposal );
 	T::same( 'DIRECTION_CHOICE_REQUIRED', $offered['project_design']['stage'], 'pause for numbered direction' );
 	$chosen = $call( 'choose-direction', array( 'revision' => 3, 'choice' => 4, 'confirmation' => 'CHOOSE DIRECTION 4' ) );

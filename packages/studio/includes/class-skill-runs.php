@@ -419,8 +419,8 @@ final class Skill_Runs {
 			if ( isset( $run['project_design']['selected_direction'] ) ) {
 				$project = $run['project_design'];
 				$chosen  = 'direction-' . $project['selected_direction']['number'];
-				if ( Project_Design::COUNT !== count( $directions ) || $chosen !== $data['selected_direction'] ) {
-					$errors[] = '$.selected_direction: use all four owner-reviewed directions and the actual chosen direction ID.';
+				if ( count( $project['directions']['options'] ) !== count( $directions ) || $chosen !== $data['selected_direction'] ) {
+					$errors[] = '$.selected_direction: use all owner-reviewed directions and the actual chosen direction ID.';
 				}
 				foreach ( $project['directions']['options'] as $option ) {
 					$id = 'direction-' . $option['number'];
@@ -457,7 +457,7 @@ final class Skill_Runs {
 							}
 						}
 					}
-					if ( $structural_delta < 2 || $full_delta < 4 ) {
+					if ( ! $freedom && ( $structural_delta < 2 || $full_delta < 4 ) ) {
 						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: signatures are too similar; change at least two structural choices and four signature fields.';
 					}
 				}
@@ -476,7 +476,7 @@ final class Skill_Runs {
 							++$dna_diff;
 						}
 					}
-					if ( $dna_diff < 3 ) {
+					if ( ! $freedom && $dna_diff < 3 ) {
 						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: visual DNA too similar; vary at least three type/color/rhythm systems beyond font names and hex colors.';
 					}
 				}
@@ -577,7 +577,9 @@ final class Skill_Runs {
 							}
 						}
 					}
-					if ( $differences < 3 || ! $structural ) {
+					if ( $freedom && ( ! $structural || $differences < 3 ) ) {
+						$warnings[] = 'Compare the actual wireframes and task paths for ' . $first['id'] . ' and ' . $second['id'] . '. Shared axes may indicate a repeated composition.';
+					} elseif ( $differences < 3 || ! $structural ) {
 						$errors[] = '$.directions[' . $i . '] and [' . $j . ']: routes must differ on at least three axes, including spatial grammar or typography voice.';
 					}
 				}

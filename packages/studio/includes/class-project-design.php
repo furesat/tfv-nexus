@@ -14,8 +14,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Project_Design {
 
-	const COUNT  = 4;
-	const COLORS = array( 'surface', 'surface_alt', 'ink', 'primary', 'on_primary', 'accent' );
+	// Legacy default retained for callers. Only the submitted set determines valid choices.
+	const COUNT     = 4;
+	const MAX_BATCH = 32;
+	const COLORS    = array( 'surface', 'surface_alt', 'ink', 'primary', 'on_primary', 'accent' );
 
 	/**
 	 * Start the project selection after the owner has chosen the priority.
@@ -30,7 +32,7 @@ final class Project_Design {
 			'revision'         => 0,
 			'priority_method'  => $method,
 			'creative_freedom' => 'design-first' === $priority && Modules::active( 'atelier' ),
-			'instructions'     => 'Understand the brand, audience, objectives, assets and constraints. First propose exactly four palettes. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
+			'instructions'     => 'Understand the brand, audience, objectives, assets and constraints. Offer a project-specific number of palettes. Do not pad the set. In design-first Atelier mode, research is optional; label each candidate research or intuition. Otherwise use actual Design Knowledge sources. Do not design or build the pages yet.',
 		);
 	}
 
@@ -109,8 +111,9 @@ final class Project_Design {
 	 * @return array|\WP_Error
 	 */
 	private static function options( array $options, $directions, $freedom = false ) {
-		if ( self::COUNT !== count( $options ) || array_keys( $options ) !== range( 0, self::COUNT - 1 ) || strlen( (string) wp_json_encode( $options ) ) > 32000 ) {
-			return self::error( 'Submit exactly four numbered, bounded candidates.' );
+		$size = count( $options );
+		if ( ! $size || $size > self::MAX_BATCH || array_keys( $options ) !== range( 0, $size - 1 ) || strlen( (string) wp_json_encode( $options ) ) > 32000 ) {
+			return self::error( 'Submit a nonempty numbered set within the planning budget (32 entries and 32 KB per batch).' );
 		}
 		$names   = array();
 		$sources = array();
@@ -185,8 +188,8 @@ final class Project_Design {
 							++$delta;
 						}
 					}
-					if ( $delta < 2 || count( array_diff_assoc( $first['signature'], $second['signature'] ) ) < 4 || count( array_diff_assoc( $first['visual_dna'], $second['visual_dna'] ) ) < 3 ) {
-						return self::error( 'Directions ' . ( $i + 1 ) . ' and ' . ( $j + 1 ) . ' are too similar. Vary at least two structural, four signature and three visual DNA fields; color swaps do not count.' );
+					if ( ( ! $freedom && ( $delta < 2 || count( array_diff_assoc( $first['signature'], $second['signature'] ) ) < 4 || count( array_diff_assoc( $first['visual_dna'], $second['visual_dna'] ) ) < 3 ) ) || ( $freedom && 0 === $delta && $first['composition'] === $second['composition'] && $first['interaction'] === $second['interaction'] ) ) {
+						return self::error( 'Directions ' . ( $i + 1 ) . ' and ' . ( $j + 1 ) . ' repeat the composition. Vary the visitor path or spatial structure. Strict mode also checks signature and visual DNA diversity.' );
 					}
 				} elseif ( count( array_diff_assoc( $first['colors'], $second['colors'] ) ) < 2 ) {
 					return self::error( 'Palettes ' . ( $i + 1 ) . ' and ' . ( $j + 1 ) . ' are too similar.' );
@@ -225,8 +228,8 @@ final class Project_Design {
 				return self::error( 'Finish the previous selection before proposing the next set.' );
 			}
 			$recommended = $input['recommended'] ?? 0;
-			if ( ! is_int( $recommended ) || $recommended < 1 || $recommended > self::COUNT || ! self::valid_text( $input['recommendation_reason'] ?? '', 800 ) || ! is_array( $input['options'] ?? null ) ) {
-				return self::error( 'Provide four options, recommended number 1-4 and the recommendation reason.' );
+			if ( ! is_int( $recommended ) || $recommended < 1 || ! is_array( $input['options'] ?? null ) || $recommended > count( $input['options'] ) || ! self::valid_text( $input['recommendation_reason'] ?? '', 800 ) ) {
+				return self::error( 'Recommend an offered option and explain the choice.' );
 			}
 			if ( 'directions' === $key ) {
 				foreach ( $input['options'] as $candidate ) {
@@ -245,12 +248,12 @@ final class Project_Design {
 				'recommendation_reason' => $input['recommendation_reason'],
 			);
 			$state['stage']        = $to;
-			$state['instructions'] = 'Show all four numbered candidates in the owner’s language. For palettes show labeled swatches/hex colors and usage; for directions show distinct concept thumbnails or wireframes if available, typography, media, composition, interactions, tradeoffs and actual source applications or clearly labeled creative intuition. Clearly label conceptual previews. Show the recommendation and 0 = automatic. Wait for 0, 1, 2, 3 or 4; do not infer consent.';
+			$state['instructions'] = 'Show all numbered candidates in the owner’s language. For palettes show labeled swatches/hex colors and usage; for directions show distinct concept thumbnails or wireframes if available, typography, media, composition, interactions, tradeoffs and actual source applications or clearly labeled creative intuition. Clearly label conceptual previews. Show the recommendation and 0 = automatic. Wait for an offered number or explicit delegation; do not infer consent.';
 		} elseif ( isset( $choose[ $action ] ) ) {
 			list( $from, $to, $key, $singular ) = $choose[ $action ];
 
 			$choice = $input['choice'] ?? -1;
-			if ( $from !== $state['stage'] || ! is_int( $choice ) || $choice < 0 || $choice > self::COUNT || ( 'CHOOSE ' . strtoupper( $singular ) . ' ' . $choice ) !== ( $input['confirmation'] ?? '' ) ) {
+			if ( $from !== $state['stage'] || ! is_int( $choice ) || $choice < 0 || $choice > count( $state[ $key ]['options'] ) || ( 'CHOOSE ' . strtoupper( $singular ) . ' ' . $choice ) !== ( $input['confirmation'] ?? '' ) ) {
 				return self::error( 'Wait for the owner’s numbered choice and pass exact CHOOSE PALETTE n or CHOOSE DIRECTION n confirmation. 0 requires explicit delegation.' );
 			}
 			$number = 0 === $choice ? $state[ $key ]['recommended'] : $choice;
@@ -261,7 +264,7 @@ final class Project_Design {
 				'option' => $state[ $key ]['options'][ $number - 1 ],
 			);
 			$state['stage']                   = $to;
-			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-1 to direction-4 IDs in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Research four genuinely different design directions using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each researched direction must cite a different primary source and concrete application. In design-first Atelier mode a direction may instead declare intuition without a source; preserve real structural differences.';
+			$state['instructions']            = 'SELECTED' === $to ? 'Build only the selected direction and palette; use direction-N IDs matching the offered numbers in the architecture handoff. Preserve all customer content editing. Check actual responsive/functional/editor evidence and existing permissions before release.' : 'Explore as many genuinely different design directions as the brief warrants using the chosen palette as the brand foundation. Keep that palette; vary layout, typography, media grammar, rhythm and interactions, not just colors. Each researched direction must cite a different primary source and concrete application. In design-first Atelier mode a direction may instead declare intuition without a source; preserve real structural differences.';
 		} else {
 			return self::error( 'Unknown project design action.' );
 		}

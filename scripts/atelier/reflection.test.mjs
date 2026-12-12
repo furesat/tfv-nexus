@@ -108,5 +108,9 @@ test('owner-facing handoff keeps four IDs, preview documents and contrast eviden
   assert.match(packet.directions[0].structure_sha256, /^[a-f0-9]{64}$/)
   assert.ok(packet.paletteChecks[0].text > 4.5)
   assert.equal(packet.visual_status, 'NOT_RUN')
-  assert.throws(() => direct({ dna, choices: choices.slice(1) }))
+  for (const n of [1, 2, 3, 5, 9]) {
+    const packet=direct({dna, choices:Array.from({length:n},(_,i)=>choices[i%choices.length])})
+    assert.equal(packet.directions.length,n)
+  }
+  assert.throws(() => direct({ dna, choices: [] }))
 })

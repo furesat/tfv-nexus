@@ -307,7 +307,7 @@ final class Abilities {
 			),
 			'project-design-choice'         => array(
 				'label'       => 'Research and select the project design',
-				'description' => 'Initial design flow after select-skills: propose four palettes, wait for a numbered choice, propose four structurally different designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
+				'description' => 'Initial design flow after select-skills: propose palettes, wait for a numbered choice, propose structurally different designs using the chosen palette, wait for a numbered choice, then build. 0 delegates a choice to the recommendation. Status is read-only; transitions save planning state only. Outside design-first Atelier mode use actual Design Knowledge source paths. In Atelier creative freedom, label candidates creative_basis: intuition or research. Get architecture signature/visual_dna schema with get-skill.',
 				'capability'  => 'edit_posts',
 				'input'       => array(
 					'run_id'                => self::str( 'Project skill run on the target site.' ),
@@ -315,13 +315,13 @@ final class Abilities {
 					'revision'              => self::int( 'Current project revision from status; required for transitions.' ),
 					'options'               => array(
 						'type'     => 'array',
-						'minItems' => 4,
-						'maxItems' => 4,
-						'items'    => self::obj( 'number (1-4), name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
+						'minItems' => 1,
+						'maxItems' => Project_Design::MAX_BATCH,
+						'items'    => self::obj( 'sequential number, name, rationale, creative_basis (research or intuition); source_path and source_application required for research. Palettes: colors object {surface,surface_alt,ink,primary,on_primary,accent}. Directions: palette_number (selected number), palette_application, composition, typography, imagery, interaction, tradeoff, wireframe, signature and visual_dna from architecture schema.' ),
 					),
-					'recommended'           => self::int( 'Recommended candidate number 1-4.' ),
+					'recommended'           => self::int( 'Recommended offered number.' ),
 					'recommendation_reason' => self::str( 'Evidence-based reason for recommendation.' ),
-					'choice'                => self::int( 'Actual owner choice 1-4, or 0 for explicitly delegated automatic choice.' ),
+					'choice'                => self::int( 'Actual offered number, or 0 for explicitly delegated automatic choice.' ),
 					'confirmation'          => self::str( 'After owner response only: CHOOSE PALETTE n or CHOOSE DIRECTION n.' ),
 				),
 				'required'    => array( 'run_id', 'action' ),
@@ -1491,7 +1491,7 @@ final class Abilities {
 			'version'   => TFV_STUDIO_VERSION,
 			'multisite' => is_multisite(),
 			'topics'    => array_keys( $map ),
-			'start'     => 'Before initial design or complete redesign, ask 1 editability-first, 2 design-first or 0 automatic (all content editable). Call select-skills; stop on OWNER_CHOICE_REQUIRED. Use project-design-choice for four palettes and four distinct design directions; wait for both numbered choices before building. Routine edits use the saved site policy.',
+			'start'     => 'Before initial design or complete redesign, ask 1 editability-first, 2 design-first or 0 automatic (all content editable). Call select-skills; stop on OWNER_CHOICE_REQUIRED. Use project-design-choice for a brief-specific set of palettes and distinct directions; wait for both numbered choices before building. Routine edits use the saved site policy.',
 			'skills'    => $skills,
 			'guide'     => $guide,
 		);
