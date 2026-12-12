@@ -1,0 +1,112 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { arrange, compose, displayScale } from './compose.mjs'
+import { contrast, explore, reflect, findings } from './reflection.mjs'
+import { VIEWPORTS } from './capture.mjs'
+import { changedCells } from './critic.mjs'
+import { briefs, concepts } from './lab/briefs.mjs'
+
+const document = compose({ regions: [{ id: 'title' }], plans: { base: ['title'] } })
+const scope = { site: 'site', actor: 'editor', brand: 'brand' }
+function views(broken = false) {
+  return VIEWPORTS.map((viewport, i) => ({
+    viewport,
+    sha256: String(i + (broken && i === 2 ? 3 : 0)).repeat(64),
+    samples: [],
+    blockedRequests: 0,
+    pixels: { range: 100, grid: Array(108).fill(24) },
+    composition: { findings: [] },
+    evidence: { brokenImages: 0 },
+    surface: {
+      images: 1,
+      controls: 1,
+      h1: 1,
+      issues: broken && i === 2 ? [{ code: 'TEXT_OVERFLOW', slot: 'title', index: 0 }] : [],
+    },
+  }))
+}
+test('matrix allows voids but rejects collisions, partial scores and non-rectangular cells', () => {
+  assert.equal(arrange(['a .', 'a b'], ['a', 'b']).placements.a['grid-row'], '1 / 3')
+  for (const rows of [['a b', 'a a'], ['a'], ['a b', 'b'], ['a c']])
+    assert.throws(() => arrange(rows, ['a', 'b']))
+  assert.throws(() => displayScale({ text: '', share: 1 }))
+  assert.notEqual(displayScale({ text: 'Leaf', share: 1 }), displayScale({ text: 'Leaf', share: 0.5 }))
+})
+test('actual placements survive relabeling and recoloring', () => {
+  const d = briefs[0],
+    options = concepts(d, 1),
+    clone = structuredClone(options[0])
+  clone.document.layout.styles.base.background = '#fff'
+  clone.story = 'different words'
+  assert.deepEqual(explore(d, [options[0], clone])[1].signals, ['REPEATED_STRUCTURE'])
+  for (const brief of briefs)
+    assert.equal(new Set(explore(brief, concepts(brief, 1)).map((x) => x.structure)).size, 4)
+  assert.equal(contrast('#ffffff', '#000000'), 21)
+  assert.throws(() => contrast('red', '#111111'))
+})
+test('pixel grid marks the changed cell, missing and truncated evidence fail closed', () => {
+  const v = views()
+  v[1].pixels.grid[3] = 56
+  assert.deepEqual(changedCells(v[0].pixels, v[1].pixels), [1])
+  assert.throws(() => findings(v.slice(1)))
+  v[0].surface.truncated = true
+  assert.throws(() => findings(v))
+})
+test('measured improvement, preserved input, scoped memory and no obligatory iteration', async () => {
+  const r = await reflect({ document, scope, render: async (_, n) => views(n === 0) })
+  assert.equal(r.best.round, 1)
+  assert.equal(r.best.document.layout.children[0].styles.mobile['overflow-wrap'], 'anywhere')
+  assert.deepEqual(document.layout.children[0].styles.mobile, {})
+  assert.equal(r.memory.length, 1)
+  assert.equal(r.publish_authority, 'NOT_GRANTED')
+  let count = 0
+  const keep = await reflect({
+    document,
+    scope: { ...scope, site: 'other' },
+    memory: r.memory,
+    render: async () => {
+      count++
+      return views()
+    },
+  })
+  assert.equal(count, 1)
+  assert.equal(keep.memory.length, 0)
+})
+test('failed render, layout regressions, missing pixels and stagnation restore original', async () => {
+  for (const type of ['exception', 'desktop', 'lost', 'new', 'stale', 'unchanged']) {
+    const r = await reflect({
+      document,
+      scope,
+      render: async (_, n) => {
+        if (!n) return views(true)
+        if (type === 'exception') throw Error('preview')
+        const v = views()
+        if (type === 'desktop') v[0].sha256 = 'a'.repeat(64)
+        if (type === 'lost') v[1].surface.controls = 0
+        if (type === 'new') v[1].surface.issues.push({ code: 'BROKEN_IMAGE' })
+        if (type === 'stale') v[2].sha256 = '5'.repeat(64)
+        if (type === 'unchanged') return views(true)
+        return v
+      },
+    })
+    assert.equal(r.best.round, 0)
+    assert.equal(r.memory.length, 0)
+    assert.equal(r.log[0].rollback, r.best.sha)
+  }
+  await assert.rejects(reflect({ document, scope, budget: 5 }))
+  const result = await reflect({ document, scope, budget: 0, render: async () => views(true) })
+  assert.equal(result.reason, 'BUDGET')
+})
+
+import { direct } from './direct.mjs'
+test('owner-facing handoff keeps four IDs, preview documents and contrast evidence', () => {
+  const dna = briefs[1],
+    choices = concepts(dna, 12)
+  const packet = direct({ dna, choices, palettes: [dna] })
+  assert.equal(packet.directions[3].id, 'direction-4')
+  assert.equal(packet.directions[1].document.content[1].document.nodes[0].media_id, 12)
+  assert.match(packet.directions[0].structure_sha256, /^[a-f0-9]{64}$/)
+  assert.ok(packet.paletteChecks[0].text > 4.5)
+  assert.equal(packet.visual_status, 'NOT_RUN')
+  assert.throws(() => direct({ dna, choices: choices.slice(1) }))
+})

@@ -32,6 +32,13 @@ try {
 	T::same( 'NO_REFERENCE_DATA', $out['status'], 'No reference data cannot be a pass' );
 	T::code( 'tfv_atelier_fingerprint', Atelier::run( array( 'action' => 'compare', 'candidate' => array() ) ), 'Reject missing fingerprint' );
 	T::code( 'tfv_atelier_reference_limit', Atelier::run( array( 'action' => 'compare', 'candidate' => $a, 'references' => array_fill( 0, 21, $a ) ) ), 'Bound reference count' );
+	$a['structure_sha256'] = hash( 'sha256', 'fixture' );
+	$b['structure_sha256'] = $a['structure_sha256'];
+	$out = Atelier::run( array( 'action' => 'compare', 'candidate' => $a, 'references' => array( $b ) ) );
+	T::same( true, $out['comparisons'][0]['geometry_match'], 'Reported responsive placement match survives relabeling' );
+	T::same( 'REVIEW_STRUCTURAL_REPETITION', $out['comparisons'][0]['review'], 'Repeated placement merits review' );
+	$a['structure_sha256'] = 'malformed';
+	T::code( 'tfv_atelier_fingerprint', Atelier::run( array( 'action' => 'compare', 'candidate' => $a ) ), 'Invalid structure rejected' );
 	$switches['atelier'] = false;
 	update_option( Modules::OPTION, $switches );
 	T::code( 'tfv_atelier_disabled', Atelier::run( array() ), 'Owner switch disables module' );

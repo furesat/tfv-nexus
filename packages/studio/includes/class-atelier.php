@@ -29,7 +29,7 @@ final class Atelier {
 			return array(
 				'version'           => 'tfv.atelier.v1',
 				'resources'         => 'OPTIONAL_DURING_EXPLORATION',
-				'execution'         => 'CONNECTED_CLIENT_ONLY: use the existing ChatGPT or Claude session and available MCP tools. No separate paid model API, key or autonomous provider calls.',
+				'execution'         => 'CONNECTED_CLIENT_ONLY: use the connected client session and available MCP tools. No separate paid model API, key or autonomous provider calls.',
 				'roles'             => array(
 					'genesis'   => 'Explore freely; preserve the first intuition; no required palette, layout, source quota or style during exploration.',
 					'mirror'    => 'Observe actual prototype without its intent where possible. Record visible problems and structural repetition; no invented visual evidence.',
@@ -47,10 +47,15 @@ final class Atelier {
 					'usage'       => 'Explore standalone HTML/CSS/JS with embedded assets in an audited, isolated local container. Import actual visual evidence through authorized journal tools only. No fixed layouts or source quotas.',
 					'limitations' => 'Requires a verified pinned renderer image and trusted Docker host. WordPress does not execute the experiment or manage containers. Never claim rendered evidence without a successful real run.',
 				),
+				'reflection'        => array(
+					'planning'  => 'Use scripts/atelier/direct.mjs to inspect the brief, surface contrast, and actual responsive placements of creative layouts. Supply structure_sha256 from each result in the corresponding compare fingerprint. Owner selection still applies.',
+					'preview'   => 'Use atelier-preview-creative for the selected document. Inspect real screenshots with the mirror and compare the build. In an isolated adapter, reflect can try a targeted wrap, then remeasure all three widths and discard regressions. Use the existing journal for review, repair-plan and feedback.',
+					'authority' => 'Nothing is installed or published. A structural match or a pixel change alone cannot establish aesthetic quality.',
+				),
 				'implementation'    => 'Use existing capability discovery, preview-design and compile-design for supported native structures. For owner-selected design-first runs use atelier-preview-creative for original scoped layouts with native content. Discover reviewed interactive adapters with atelier-components. Other interactions require reviewed component code and staging tests. Record draft review, repair-plan, new capture and finish-review; never execute arbitrary code or publish from the journal.',
 				'composition_qa'    => array(
 					'status' => 'EXTERNAL_BROWSER_RUNTIME_REQUIRED',
-					'tools'  => 'scripts/atelier/capture.mjs, worker.mjs and site-qa.mjs',
+					'tools'  => 'scripts/atelier/capture.mjs, worker.mjs, reflection.mjs and site-qa.mjs',
 					'focus'  => 'Inspect lower-page samples, edge-aligned text and controls, CTA/footer joins, reading measure and cross-page alignment/rhythm. Treat signals as advisory; preserve intentional full-bleed and varied compositions. Record real evidence and retest after repairs.',
 				),
 				'publish_authority' => 'NOT_GRANTED',
@@ -80,18 +85,20 @@ final class Atelier {
 				}
 			}
 			$structure = array( 'composition', 'reading_path', 'first_decision', 'proof', 'interaction' );
+			$geometry  = isset( $candidate['structure_sha256'], $other['structure_sha256'] ) ? $candidate['structure_sha256'] === $other['structure_sha256'] : null;
 			$results[] = array(
+				'geometry_match' => $geometry,
 				'id'             => $other['id'],
 				'matching_axes'  => $same,
 				'different_axes' => $different,
-				'review'         => count( array_intersect( $structure, $same ) ) >= 4 ? 'REVIEW_STRUCTURAL_REPETITION' : 'MANUAL_REVIEW',
+				'review'         => $geometry || count( array_intersect( $structure, $same ) ) >= 4 ? 'REVIEW_STRUCTURAL_REPETITION' : 'MANUAL_REVIEW',
 			);
 		}
 		return array(
 			'candidate'         => $candidate['id'],
 			'comparisons'       => $results,
 			'status'            => empty( $results ) ? 'NO_REFERENCE_DATA' : 'ADVISORY_ONLY',
-			'method'            => 'Exact normalized agent-supplied labels; not image analysis or semantic similarity. Different wording may hide a clone. Verify real wireframes, interaction paths and screenshots independently.',
+			'method'            => 'Normalized labels and optional client-reported responsive structure hashes. No server-side visual verification. Different wording may hide a clone. Verify real wireframes, interaction paths and screenshots independently.',
 			'visual_status'     => 'NOT_RUN',
 			'publish_authority' => 'NOT_GRANTED',
 		);
@@ -117,6 +124,12 @@ final class Atelier {
 				return new \WP_Error( 'tfv_atelier_fingerprint', 'Empty fingerprint field: ' . $key, array( 'status' => 400 ) );
 			}
 			$out[ $key ] = $normalized;
+		}
+		if ( array_key_exists( 'structure_sha256', $value ) ) {
+			if ( ! is_string( $value['structure_sha256'] ) || ! preg_match( '/^[a-f0-9]{64}$/D', $value['structure_sha256'] ) ) {
+				return new \WP_Error( 'tfv_atelier_fingerprint', 'Expected a lowercase SHA-256 structure fingerprint.' );
+			}
+			$out['structure_sha256'] = $value['structure_sha256'];
 		}
 		return $out;
 	}
