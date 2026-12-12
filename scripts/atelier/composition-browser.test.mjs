@@ -36,3 +36,29 @@ test('Chromium measures actual edge-aligned text and CTA, captures lower section
 		await rm(dir,{recursive:true,force:true});
 	}
 });
+
+test('actual mobile overflow is repaired without desktop or tablet drift',{skip:process.env.TFV_REQUIRE_BROWSER!=='1',timeout:120000},async()=>{
+  const {chromium}=await import('playwright')
+  const {reflect}=await import('./reflection.mjs')
+  const dir=await mkdtemp(join(tmpdir(),'atelier-repair-'))
+  let styles
+  const server=createServer((req,res)=>{
+    res.setHeader('content-type','text/html; charset=utf-8')
+    res.end('<!doctype html><style>body{margin:30px;background:white} h1{font:30px sans-serif}@media(max-width:600px){h1{white-space:inherit}section{'+styles+'}}</style><main><section class="tfv-atelier-0123456789abcdef0123-title"><h1>Small gatherings at the edge of the woods</h1></section></main>')
+  })
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  try {
+    const url='http://127.0.0.1:'+server.address().port
+    const document={layout:{children:[{kind:'slot',id:'title',styles:{mobile:{'white-space':'nowrap'}}}]}}
+    const result=await reflect({document,scope:{brand:'test',site:'local',actor:'lab'},render:async(doc,n)=>{
+      styles=Object.entries(doc.layout.children[0].styles.mobile).map(pair=>pair.join(':')).join(';')
+      return capture({url,out:join(dir,String(n)),chromium})
+    }})
+    assert.equal(result.best.round,1,JSON.stringify(result.log))
+    assert.ok(!result.best.issues.some(x=>x.code==='TEXT_OVERFLOW'))
+    assert.equal(result.memory.length,1)
+  } finally {
+    await new Promise(resolve=>server.close(resolve))
+    await rm(dir,{recursive:true,force:true})
+  }
+})

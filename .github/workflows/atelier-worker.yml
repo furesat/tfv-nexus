@@ -76,6 +76,8 @@ jobs:
       WP_USER: lab-editor
       WP_PASS: disposable-editor-only
       TFV_LAB: disposable
+      TFV_LAB_SHEETS: 1
+      TFV_REFERENCE_ROOT: /tmp/atelier-reference
       TREE_JSON: /tmp/lab-editor.json
     steps:
       - uses: actions/checkout@v4
@@ -87,12 +89,18 @@ jobs:
           php-version: '8.3'
           extensions: mysqli, gd, mbstring, dom
           tools: wp-cli
+      - uses: actions/checkout@v4
+        with:
+          ref: 067587e7ab3cfaf40281a5da4c1bf157f4dc81d3
+          path: reference
+          persist-credentials: false
       - name: Prepare disposable WordPress and browser
         run: |
           npm install --no-save --package-lock=false playwright@1.61.0
           npx playwright install --with-deps chromium
           mkdir "$WP_ROOT"
           wp core download --version=6.9.8 --path="$WP_ROOT"
+          cp -R "$WP_ROOT" "$TFV_REFERENCE_ROOT"
           wp config create --path="$WP_ROOT" --dbname=lab --dbuser=root --dbpass=disposable --dbhost=127.0.0.1
           wp config set WP_ENVIRONMENT_TYPE local --path="$WP_ROOT"
           wp config set DISABLE_WP_CRON true --raw --path="$WP_ROOT"
@@ -101,12 +109,20 @@ jobs:
           wp user create "$WP_USER" editor@example.test --role=editor --user_pass="$WP_PASS" --path="$WP_ROOT"
           ln -s "$PWD/packages/studio" "$WP_ROOT/wp-content/plugins/tfv-dynamic-studio"
           wp plugin activate tfv-dynamic-studio --path="$WP_ROOT"
+          wp config create --path="$TFV_REFERENCE_ROOT" --dbname=reference_db --dbuser=root --dbpass=disposable --dbhost=127.0.0.1
+          wp config set WP_ENVIRONMENT_TYPE local --path="$TFV_REFERENCE_ROOT"
+          wp config set DISABLE_WP_CRON true --raw --path="$TFV_REFERENCE_ROOT"
+          wp db create --path="$TFV_REFERENCE_ROOT"
+          wp core install --path="$TFV_REFERENCE_ROOT" --url=http://localhost:18997 --title=Atelier --admin_user=lab-owner --admin_password=disposable-owner-only --admin_email=lab@example.test --skip-email
+          ln -s "$PWD/reference/packages/studio" "$TFV_REFERENCE_ROOT/wp-content/plugins/tfv-dynamic-studio"
+          wp plugin activate tfv-dynamic-studio --path="$TFV_REFERENCE_ROOT"
       - name: Compare seven briefs and verify native markup
         run: |
           php -S localhost:18996 -t "$WP_ROOT" >/tmp/lab-server.log 2>&1 &
           trap 'kill "$!"' EXIT
           node scripts/atelier/lab/run.mjs /tmp/atelier-results
           node packages/studio/tests/e2e/tree-editor.mjs
+          node scripts/atelier/lab/editor.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
