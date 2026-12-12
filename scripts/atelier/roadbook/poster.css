@@ -155,3 +155,15 @@
     font-size: 0.8em;
   }
 }
+
+/* Drivers scan route notes on a narrow screen. Keep the poster lettering
+   on the cover and use upright sentence case for the actual roadbook. */
+@media (max-width: 600px) {
+  .wp-site-blocks .intro:has(+ .leg) h1,
+  .wp-site-blocks .leg h2 {
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+  }
+}
