@@ -7,7 +7,10 @@ import { compose } from '../compose.mjs'
 import { direct } from '../direct.mjs'
 
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
-const dna = briefs.find((x) => x.id === 'automotive')
+const dna = {
+  ...briefs.find((x) => x.id === 'automotive'),
+  proof: 'From the Julian Alps to the Adriatic. Three days of switchbacks, long lunches and a final run beside the water.',
+}
 const reference = concepts(dna, 1)[1]
 const revised = compose({
   regions: reference.document.content,
@@ -38,7 +41,7 @@ const revised = compose({
     b: { base: { 'font-size': 'clamp(18px, 1.5vw, 26px)', 'max-width': '31ch', 'line-height': '1.4' } },
     i: {
       base: { 'align-self': 'stretch', 'min-height': '390px', 'border-bottom': '10px solid #ba331a' },
-      tablet: { height: '41vw', 'min-height': '280px' },
+      tablet: { height: '48vw', 'min-height': '280px' },
       mobile: { height: '55vw', 'min-height': '180px', 'border-bottom': '5px solid #ba331a' },
     },
     a: {
@@ -66,6 +69,7 @@ for (const [arm, direction] of [
     accent = next ? '#b82f16' : dna.accent
   const doc = direct({ dna: { ...dna, paper, ink, accent }, choices: [direction] }).directions[0].document
   const raw = execFileSync('php', [fileURLToPath(new URL('compile.php', import.meta.url))], {
+    env: { ...process.env, WP_ROOT: next ? process.env.WP_ROOT : process.env.TFV_REFERENCE_ROOT },
     input: JSON.stringify(doc),
     encoding: 'utf8',
     timeout: 30000,

@@ -37,9 +37,9 @@ try {
  $result=Creative_Compiler::compile($doc);
  if(is_wp_error($result)||!$result['ready_for_guarded_draft_preview'])throw new Exception(is_wp_error($result)?$result->get_error_message():'blocked');
  $stops = [
-  ['01','bergpass','Over the pass','84 km','Start early, while the mist is still lifting. The old switchbacks rise above the tree line before the road opens onto a long green valley.','Leave time for a coffee at the summit and a walk to the lookout.'],
-  ['02','weinberge','Into the vines','112 km','Follow the river past stone farmhouses. Leave the car in the village square and take the short footpath between the vines.','Pick up bread and cheese at the market before lunch under the plane trees.'],
-  ['03','altstadt-hafen','Down to the harbour','76 km','The first glimpse of blue comes between two cypresses. Park outside the old town and follow the sound of the boats into the harbour.','Set aside the last hour for a walk along the quay at sunset.'],
+  ['01','bergpass','Over the pass','84 km','Start early, while the mist is still lifting. The Vršič switchbacks climb through the larches before the road opens onto a long green valley.','Leave time for a coffee at the summit and a walk to the lookout.'],
+  ['02','weinberge','Into the vines','112 km','Follow the road into Brda past stone farmhouses. Leave the car in the village square and take the short footpath between the vines.','Pick up bread and cheese at the market before lunch under the plane trees.'],
+  ['03','altstadt-hafen','Down to the harbour','76 km','The first glimpse of blue comes between two cypresses. Park outside Piran and follow the sound of the boats into the harbour.','Set aside the last hour for a walk along the quay at sunset.'],
  ];
  $home=$result['markup'];
  $road=M::group(M::paragraph('272 km / 3 days','folio').M::heading('The roadbook',1).M::paragraph('One pass, a quiet valley and a finish by the sea. Open each stop for a detour on foot.'),['class'=>'intro']);
@@ -53,7 +53,7 @@ try {
  }
  $home.=M::group(M::heading('Three days on the road',2).$summary.M::buttons([['text'=>'Prepare for the drive','url'=>'#plan']]),['class'=>'summary','tag'=>'section']);
  $road.=M::group(M::buttons([['text'=>'Prepare for the drive','url'=>'#plan']]),['class'=>'next']);
- $plan=M::group(M::paragraph('Before you leave','folio').M::heading('Pack for the drive',1).M::paragraph('Tick off your kit as you go. Your list stays in this browser when local storage is available.'),['class'=>'intro']);
+ $plan=M::group(M::paragraph('Before you leave','folio').M::heading('Pack for the drive',1).M::paragraph('Tick off your kit as you go. This browser can remember what you packed.'),['class'=>'intro']);
  $plan.=M::group(M::heading('Your checklist',2).M::bullets(['Paper roadbook and pencil','A warm layer for the pass','Walking shoes for the village','Water and a picnic blanket','A camera for the harbour']).
  M::paragraph('Sample itinerary for a fictional tour. No booking or payment is required.','notice').M::buttons([['text'=>'Return to the route','url'=>'#details']]),['class'=>'kit']);
  $pages=['Start'=>$home,'Route'=>$road,'Plan'=>$plan];
@@ -70,7 +70,7 @@ try {
   $pages[$title]=$content;
  }
  // Scope names are presentation-only. Normalize to avoid fixture ID churn between databases.
- $normalized=str_replace($result['scope_class'],'tfv-atelier-'.substr(hash('sha256',$pages['Start'].$result['scoped_css'][0]),0,20),wp_json_encode(['css'=>$result['scoped_css'],'pages'=>$pages,'alts'=>$alts],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));
+ $normalized=str_replace($result['scope_class'],'tfv-atelier-'.substr(hash('sha256',str_replace($result['scope_class'],'scope',$pages['Start'].$result['scoped_css'])),0,20),wp_json_encode(['css'=>$result['scoped_css'],'pages'=>$pages,'alts'=>$alts],JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE));
  echo $normalized;
 } finally {
  foreach($drafts as $id)wp_delete_post($id,true);

@@ -103,3 +103,55 @@
     display: none;
   }
 }
+
+/* Match the line endings of the two phrases without changing the editable title. */
+.wp-site-blocks h1 {
+  text-wrap: balance;
+}
+.wp-site-blocks [class*='tfv-atelier-'] h1 {
+  letter-spacing: -0.055em;
+}
+.wp-site-blocks :is(.intro, .line, .kit) > * {
+  margin-inline: 0 !important;
+  justify-self: stretch;
+}
+.wp-site-blocks .kit {
+  grid-template-rows: auto auto 1fr auto;
+  row-gap: 18px;
+}
+.wp-site-blocks .kit ul {
+  grid-area: 1 / 2 / 5 / 3;
+  width: 100%;
+}
+.wp-site-blocks .kit .notice {
+  align-self: end;
+}
+.wp-site-blocks .kit .folio {
+  grid-row: 2;
+}
+@media (max-width: 800px) {
+  .wp-site-blocks .kit {
+    grid-template-rows: auto;
+  }
+  .wp-site-blocks .kit ul {
+    grid-area: auto;
+  }
+  .wp-site-blocks .kit .notice {
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 700px) {
+  .wp-site-blocks .intro {
+    gap: 18px;
+  }
+  .wp-site-blocks .line {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+}
+@media (min-width: 366px) and (max-width: 450px) {
+  .wp-block-site-title a:before {
+    display: block;
+    font-size: 0.8em;
+  }
+}

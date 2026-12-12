@@ -54,6 +54,14 @@ try {
       })
       console.log('MEASURE', file, JSON.stringify(facts))
       const surface = await page.evaluate(inspectSurface)
+      console.log('SURFACE', file, JSON.stringify(surface))
+      assert.equal(surface.h1, 1)
+      assert.ok(!surface.issues.some((i) => ['MISSING_ALT', 'BROKEN_IMAGE', 'CHECK_CONTRAST', 'CHECK_FRAGMENT'].includes(i.code)))
+      for (const w of [320, 600, 820, 1080]) {
+        await page.setViewportSize({ width: w, height })
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), file + ' overflows at ' + w)
+      }
+      await page.setViewportSize({ width, height })
       observations.push({
         file,
         ...facts,
