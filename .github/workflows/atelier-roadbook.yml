@@ -1,0 +1,46 @@
+name: WordPress roadbook comparison
+on:
+  pull_request:
+    paths:
+      - 'scripts/atelier/roadbook/**'
+      - '.github/workflows/atelier-roadbook.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [reference, proposal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser and local WordPress runtime
+        run: |
+          npm install --no-save --package-lock=false playwright@1.61.0 @wp-playground/cli
+          npx playwright install --with-deps chromium
+      - name: Open the portable WordPress site and exercise three pages
+        run: |
+          BUNDLE=scripts/atelier/roadbook/previews/${{ matrix.arm }}.json
+          npx @wp-playground/cli server --blueprint="$BUNDLE" --port=9411 > /tmp/roadbook.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in {1..90}; do
+            if ! kill -0 "$server" 2>/dev/null; then tail -c 3000 /tmp/roadbook.log; exit 1; fi
+            if curl -sf --max-time 8 http://127.0.0.1:9411/ | grep -qi 'take the long way'; then break; fi
+            sleep 2
+          done
+          tail -c 1500 /tmp/roadbook.log
+          node scripts/atelier/roadbook/check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: roadbook-${{ matrix.arm }}
+          path: /tmp/roadbook-artifacts/
+          retention-days: 14
