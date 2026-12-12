@@ -40,3 +40,28 @@ export async function blindPair({ before, after, out }) {
     observation,
   })
 }
+
+// Resolve the exact private capture pair in the controller. Never give the
+// evaluator the before/after order, version identifiers or the attempts array.
+export function blindReviewer({ out, attempts, review }) {
+  if (typeof review !== 'function') throw Error('A separate reviewer is required')
+  return async ({ before, after, round, signal }) => {
+    signal.throwIfAborted()
+    const find = (hashes) => {
+      const match = attempts.find(
+        (a) => a.images.length === VIEWPORTS.length && a.images.every((hash, i) => hash === hashes[i]),
+      )
+      if (!match) throw Error('No matching capture for review')
+      return join(out, 'capture-' + match.round)
+    }
+    const dir = join(out, 'blind-' + round)
+    const decode = await blindPair({ before: find(before), after: find(after), out: dir })
+    const expected = decode({ choice: 'tie' })
+    if (!expected.before.every((hash, i) => hash === before[i] && expected.after[i] === after[i]))
+      throw Error('Review packet drift')
+    signal.throwIfAborted()
+    const vote = await review({ dir, signal })
+    signal.throwIfAborted()
+    return decode(vote)
+  }
+}

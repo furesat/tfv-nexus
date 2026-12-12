@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { capture, targetURL } from './capture.mjs'
 import { prepareMirror, prepareBuildReview } from './worker.mjs'
 import { reflect } from './reflection.mjs'
+import { blindReviewer } from './blind.mjs'
 
 const validHash = (s) => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s)
 
@@ -49,10 +50,12 @@ export async function reflectHandoff({
   out,
   intent,
   critique,
+  reviewPair,
   memory = [],
   budget = 2,
   deadlineMs = 120000,
 }) {
+  if (reviewPair && critique) throw Error('Choose a single review adapter')
   const { site_id, run_id, actor, brand } = request
   const allowed = targetURL(origin).origin
   const read = async () =>
@@ -67,7 +70,7 @@ export async function reflectHandoff({
     document: handoff.creative_layout,
     scope: { site: String(site_id), actor: String(actor), brand },
     intent,
-    critique,
+    critique: reviewPair ? blindReviewer({ out, attempts, review: reviewPair }) : critique,
     memory,
     budget,
     deadlineMs,

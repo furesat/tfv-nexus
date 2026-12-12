@@ -156,18 +156,28 @@ test('measured one-word ending changes only the requested viewport and waits for
     try {
       const url = 'http://127.0.0.1:' + server.address().port
       const document = {layout:{children:[{kind:'slot',id:'title',styles:{mobile:{}}}]}}
+      const { blindReviewer } = await import('./blind.mjs')
+      const { readdir } = await import('node:fs/promises')
+      const attempts = []
       const lines = []
+      let files
       const result = await reflect({
         document, scope: {brand:'test',site:'local',actor:'lab'},
         intent: {roles:{title:{mobile:{balance:true}}}},
+        critique: blindReviewer({out:dir, attempts, review: async ({dir:packet}) => {
+          files = (await readdir(packet)).sort()
+          return {choice:'tie', observation:'Fixture only'}
+        }}),
         render: async (doc, n) => {
           maxWidth = doc.layout.children[0].styles.mobile['max-width'] || 'none'
-          const v = await capture({url,out:join(dir,String(n)),chromium})
+          const v = await capture({url,out:join(dir,'capture-'+n),chromium})
+          attempts.push({round:n,images:v.map(x => x.sha256)})
           lines.push(v[2].regions[0].lineWords)
           return v
         }
       })
       assert.deepEqual(lines, [[3,1],[2,2]])
+      assert.deepEqual(files, ['X','Y','task.txt'])
       assert.equal(result.log[0].regression, 'VISUAL_REVIEW_REQUIRED')
       assert.equal(result.best.round, 0)
     } finally {

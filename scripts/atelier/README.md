@@ -256,3 +256,10 @@ DOM sequence in place. Nested scenes need a supplied alternative. The pass
 only runs after a relevant finding or an evidence-bound request to reimagine.
 No supplied template is required. Check reading and tab order in the result.
 Both word balance and composition still require fresh paired visual review.
+
+For the connected path pass `reviewPair: async ({dir, signal}) => ...` to
+reflectHandoff instead of building packets in a critique callback. The bridge
+resolves captures against the attempt log and checks the hashes. Forward only
+the contents of dir to a fresh evaluator. The trusted adapter must isolate
+the evaluator from the parent directory and return a choice (X, Y, tie) and
+an observation. No missing or indecisive review can promote a subjective edit.
