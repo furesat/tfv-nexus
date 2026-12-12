@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, hotel, travel, patterns
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.24.0-rc18
+Stable tag: 0.24.0-rc19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ TFV blocks are rendered by the plugin. While it is inactive they are hidden on t
 No. All fonts ship with the plugin and are served from your own site.
 
 == Changelog ==
+
+= 0.24.0-rc19 =
+* Atelier checks the reviewed site state before accepting repairs and allows a brief-specific number of design options.
+* Connected clients can preview the selected creative layout. Browser analysis and blind review run separately in the repository tools.
 
 = 0.24.0-rc1 =
 * Bundled independent Native MCP Engine, central Network AI Control Center and actor/site/tool delegation.
