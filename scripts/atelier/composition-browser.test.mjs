@@ -62,3 +62,52 @@ test('actual mobile overflow is repaired without desktop or tablet drift',{skip:
     await rm(dir,{recursive:true,force:true})
   }
 })
+
+test('connected preview checks the rendered scope and disposes a mismatched preview',{skip:process.env.TFV_REQUIRE_BROWSER!=='1',timeout:120000},async()=>{
+  const {chromium}=await import('playwright')
+  const {reflectHandoff}=await import('./handoff.mjs')
+  const {createHash}=await import('node:crypto')
+  const {writeFile}=await import('node:fs/promises')
+  const dir=await mkdtemp(join(tmpdir(),'atelier-handoff-'))
+  const sha='a'.repeat(64), scope='tfv-atelier-'+sha.slice(0,20)
+  const server=createServer((req,res)=>{
+    res.setHeader('content-type','text/html; charset=utf-8')
+    res.end('<!doctype html><main class="'+(req.url==='/preview'?scope:'other')+'"><h1>Review a draft</h1></main>')
+  })
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  try {
+    const origin='http://127.0.0.1:'+server.address().port
+    const prototype=join(dir,'concept.png')
+    const browser=await chromium.launch()
+    try {
+      const page=await browser.newPage()
+      await page.setContent('<h1>Separate concept art</h1>')
+      await writeFile(prototype,await page.screenshot())
+    } finally {await browser.close()}
+    const request={site_id:4,actor:8,run_id:'run_123456abcdef',revision:7,brand:'studio'}
+    const journal={...request,stage:'HANDED_OFF',decision:{decision:'KEEP'},handoff:{
+      route:'creative-compiler',priority:'design-first',implementation_status:'CREATIVE_PREVIEW_READY_NOT_BUILT',
+      selected_direction:2,selected_palette:1,creative_layout:{layout:{}},creative_layout_sha256:sha,
+      prototype_sha256:createHash('sha256').update(await readFile(prototype)).digest('hex')
+    }}
+    let disposed=0
+    const attempt=path=>reflectHandoff({
+      prototype,origin,request,chromium,out:join(dir,path),
+      ability:async name=>{
+        if(name==='tfv-studio/atelier-status')return journal
+        assert.equal(name,'tfv-studio/atelier-preview-creative')
+        return {ready_for_guarded_draft_preview:true,publish_authority:'NOT_GRANTED',document_sha256:sha,scope_class:scope}
+      },
+      preview:async()=>({site_id:4,url:origin+'/'+path,dispose:async()=>{disposed++}})
+    })
+    await assert.rejects(attempt('mismatch'),/expected compiled layout/)
+    const result=await attempt('preview')
+    assert.equal(disposed,2)
+    assert.equal(result.publish_authority,'NOT_GRANTED')
+    assert.equal(result.attempts[0].images.length,3)
+    assert.equal(result.independence,'NOT_VERIFIED')
+  }finally{
+    await new Promise(resolve=>server.close(resolve))
+    await rm(dir,{recursive:true,force:true})
+  }
+})
