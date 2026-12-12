@@ -33,8 +33,7 @@ export function verifyJournal(journal, request) {
     !h.creative_layout ||
     !validHash(h.creative_layout_sha256) ||
     !validHash(h.prototype_sha256) ||
-    ![1, 2, 3, 4].includes(h.selected_direction) ||
-    ![1, 2, 3, 4].includes(h.selected_palette)
+    ![h.selected_direction, h.selected_palette].every(n => Number.isInteger(n) && n > 0 && n <= 32)
   )
     throw Error('Missing, stale or mismatched owner-selected Atelier handoff')
   return h

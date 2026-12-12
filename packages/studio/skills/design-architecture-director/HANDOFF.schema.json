@@ -169,8 +169,8 @@
       },
       "directions": {
         "type": "array",
-        "minItems": 3,
-        "maxItems": 4,
+        "minItems": 1,
+        "maxItems": 32,
         "items": {
           "type": "object",
           "additionalProperties": false,

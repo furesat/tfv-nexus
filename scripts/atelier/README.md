@@ -132,13 +132,13 @@ MCP, browser editor tests and PHPCS separately before release.
 
 Node 20+ and the existing Playwright setup suffice. Use the existing
 select-skills, get-design-knowledge and project-design-choice flow on the
-authorized target. Keep the four palette checks and owner decisions.
+authorized target. Keep the palette contrast checks and owner decisions.
 The worker never creates a site, grants permissions or calls a model.
 
     node scripts/atelier/direct.mjs private-brief.json > private-directions.json
 
 Input fields are dna (brand, audience, feeling, task, proof, basis, paper,
-ink, accent), choices (four objects with signature, story, interaction and
+ink, accent), choices (one or more objects with signature, story, interaction and
 a Creative Compiler document), optional references (structure hashes) and
 palettes (paper, ink, accent triples, six-digit RGB). Record the real basis
 and sources separately. Emotional impact remains a hypothesis. A choice
