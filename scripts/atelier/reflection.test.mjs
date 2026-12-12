@@ -109,8 +109,103 @@ test('owner-facing handoff keeps four IDs, preview documents and contrast eviden
   assert.ok(packet.paletteChecks[0].text > 4.5)
   assert.equal(packet.visual_status, 'NOT_RUN')
   for (const n of [1, 2, 3, 5, 9]) {
-    const packet=direct({dna, choices:Array.from({length:n},(_,i)=>choices[i%choices.length])})
-    assert.equal(packet.directions.length,n)
+    const packet = direct({
+      dna,
+      choices: Array.from({ length: n }, (_, i) => choices[i % choices.length]),
+    })
+    assert.equal(packet.directions.length, n)
   }
   assert.throws(() => direct({ dna, choices: [] }))
+})
+
+import { diagnose, geometry, propose } from './art-direction.mjs'
+test('brief-specific diagnosis and reversible changes cover hierarchy, rhythm, composition and brand', () => {
+  const v = views()
+  for (const item of v)
+    item.regions = Array.from({ length: 4 }, (_, i) => ({
+      slot: ['title', 'text', 'image', 'action'][i],
+      tag: 'p',
+      x: 0,
+      y: 50 * i,
+      w: 200,
+      h: 30,
+      size: 14,
+      family: 'Body',
+      color: 'rgb(0, 0, 0)',
+    }))
+  const intent = {
+    roles: {
+      title: {
+        leads: 'text',
+        minSize: 25,
+        family: 'Poster',
+        displaySize: '3em',
+        inset: 20,
+        accent: '#224466',
+        near: 'action',
+        maxGap: 40,
+        align: 'end',
+      },
+    },
+    avoid: [geometry(v)],
+    mobile: { order: ['text', 'title'], varyRhythm: true },
+  }
+  const issues = diagnose(v, intent)
+  const codes = new Set(issues.map((x) => x.code))
+  assert.deepEqual(
+    [...codes].sort(),
+    [
+      'TYPE_TOO_SMALL',
+      'TYPE_VOICE',
+      'BRAND_COLOR',
+      'LOST_HIERARCHY',
+      'DETACHED_ACTION',
+      'MISSING_MARGIN',
+      'READING_ORDER',
+      'UNIFORM_RHYTHM',
+      'REPEATED_COMPOSITION',
+    ].sort(),
+  )
+  intent.alternatives = [{ for: [...codes], layout: { ...document.layout, id: 'replacement' } }]
+  for (const issue of issues) {
+    const trial = propose(document, issue, intent)
+    assert.deepEqual(trial.content, document.content)
+    assert.notDeepEqual(trial.layout, document.layout)
+  }
+  assert.deepEqual(diagnose(v), [])
+})
+test('complete reimagination requires exact evidence and a second decision, cannot replace copy', async () => {
+  const first = views()
+  const intent = {
+    reimagine: {
+      reason: 'Opening obscures the purpose',
+      images: Object.fromEntries(first.map((v) => [v.viewport.name, v.sha256])),
+    },
+    alternatives: [{ for: ['REIMAGINE'], layout: { ...document.layout, id: 'alternative' }, content: [] }],
+  }
+  const render = async (_, n) => {
+    const v = views()
+    if (n) v[0].sha256 = 'a'.repeat(64)
+    return v
+  }
+  for (const keep of ['before', 'after', null]) {
+    const r = await reflect({
+      document,
+      scope,
+      render,
+      intent,
+      critique: keep
+        ? async ({ before, after }) => ({
+            before,
+            after,
+            keep,
+            observation: 'Synthetic vote for test only',
+          })
+        : undefined,
+    })
+    assert.equal(r.best.round, keep === 'after' ? 1 : 0)
+    assert.deepEqual(r.best.document.content, document.content)
+  }
+  intent.reimagine.images.mobile = 'wrong'
+  assert.equal((await reflect({ document, scope, render, intent })).log.length, 0)
 })

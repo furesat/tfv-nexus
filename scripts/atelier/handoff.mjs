@@ -33,7 +33,7 @@ export function verifyJournal(journal, request) {
     !h.creative_layout ||
     !validHash(h.creative_layout_sha256) ||
     !validHash(h.prototype_sha256) ||
-    ![h.selected_direction, h.selected_palette].every(n => Number.isInteger(n) && n > 0 && n <= 32)
+    ![h.selected_direction, h.selected_palette].every((n) => Number.isInteger(n) && n > 0 && n <= 32)
   )
     throw Error('Missing, stale or mismatched owner-selected Atelier handoff')
   return h
@@ -47,6 +47,8 @@ export async function reflectHandoff({
   chromium,
   prototype,
   out,
+  intent,
+  critique,
   memory = [],
   budget = 2,
   deadlineMs = 120000,
@@ -64,6 +66,8 @@ export async function reflectHandoff({
   const result = await reflect({
     document: handoff.creative_layout,
     scope: { site: String(site_id), actor: String(actor), brand },
+    intent,
+    critique,
     memory,
     budget,
     deadlineMs,

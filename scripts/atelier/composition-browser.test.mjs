@@ -111,3 +111,32 @@ test('connected preview checks the rendered scope and disposes a mismatched prev
     await rm(dir,{recursive:true,force:true})
   }
 })
+
+test('actual low contrast is corrected and remeasured, blind packets omit the key',{skip:process.env.TFV_REQUIRE_BROWSER!=='1',timeout:120000},async()=>{
+  const {chromium}=await import('playwright')
+  const {reflect}=await import('./reflection.mjs')
+  const {blindPair}=await import('./blind.mjs')
+  const dir=await mkdtemp(join(tmpdir(),'atelier-ink-'))
+  let color
+  const server=createServer((req,res)=>{
+    res.setHeader('content-type','text/html; charset=utf-8')
+    res.end('<!doctype html><body style="background:white"><main><section class="tfv-atelier-0123456789abcdef0123-copy" style="color:'+color+'"><p>Details of the journey</p></section></main>')
+  })
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  try{
+    const url='http://127.0.0.1:'+server.address().port
+    const document={layout:{children:[{kind:'slot',id:'copy',styles:{base:{color:'#cccccc'}}}]}}
+    const result=await reflect({document,scope:{brand:'test',site:'local',actor:'lab'},intent:{roles:{copy:{readableInk:'#202020'}}},render:async(doc,n)=>{
+      color=doc.layout.children[0].styles.base.color
+      return capture({url,out:join(dir,String(n)),chromium})
+    }})
+    assert.equal(result.best.round,1)
+    assert.ok(!result.best.issues.some(x=>x.code==='CHECK_CONTRAST'))
+    const decode=await blindPair({before:join(dir,'0'),after:join(dir,'1'),out:join(dir,'pair')})
+    assert.equal(decode({choice:'tie'}).keep,'before')
+    assert.notEqual(decode({choice:'X'}).keep,decode({choice:'Y'}).keep)
+  }finally{
+    await new Promise(resolve=>server.close(resolve))
+    await rm(dir,{recursive:true,force:true})
+  }
+})
