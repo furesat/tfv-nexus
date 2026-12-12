@@ -74,7 +74,7 @@ jobs:
           python3 -m unittest discover -s tests -v
       - run: composer install --no-interaction --prefer-dist && vendor/bin/phpcs
         working-directory: packages/studio
-      - run: sha256sum tfv-dynamic-studio.zip > tfv-dynamic-studio.zip.sha256
+      - run: sha256sum tfv-dynamic-studio.zip | tee tfv-dynamic-studio.zip.sha256
         working-directory: packages/studio/dist
       - uses: actions/upload-artifact@v4
         with:
