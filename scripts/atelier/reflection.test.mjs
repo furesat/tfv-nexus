@@ -209,3 +209,48 @@ test('complete reimagination requires exact evidence and a second decision, cann
   intent.reimagine.images.mobile = 'wrong'
   assert.equal((await reflect({ document, scope, render, intent })).log.length, 0)
 })
+
+test('the measured layout pass recomposes a repeated scene without a supplied alternative', () => {
+  const regions = ['lead', 'photo', 'detail', 'action'].map((id, i) => ({
+    id,
+    slot: id,
+    w: [320, 600, 400, 150][i],
+  }))
+  const doc = compose({ regions, plans: { base: regions.map((r) => r.id) } })
+  const issue = { code: 'REPEATED_COMPOSITION', view: 'desktop' }
+  const config = { width: 1000, gap: 20 }
+  assert.equal(propose(doc, issue, {}, undefined, regions), undefined)
+  const result = propose(doc, issue, { desktop: { reflow: config } }, undefined, regions)
+  assert.deepEqual(result.content, doc.content)
+  const slots = result.layout.children
+  assert.deepEqual(
+    slots.map((s) => s.id),
+    regions.map((r) => r.id),
+  )
+  assert.deepEqual(
+    slots.map((s) => s.styles.base['grid-row']),
+    ['1 / 2', '1 / 2', '2 / 3', '2 / 3'],
+  )
+  assert.deepEqual(
+    slots.map((s) => s.styles.base['grid-column']),
+    ['1 / 9', '9 / 25', '1 / 18', '18 / 25'],
+  )
+  for (const order of [['photo'], ['lead', 'lead', 'detail', 'action']])
+    assert.equal(propose(doc, issue, { desktop: { order, reflow: config } }, undefined, regions), undefined)
+  assert.equal(propose(doc, issue, { desktop: { reflow: config } }, undefined, regions.slice(1)), undefined)
+  assert.equal(doc.layout.children[0].styles.base['grid-column'], '1 / 2')
+})
+
+test('a visual trial cannot hide a measured paragraph to fix overflow', async () => {
+  const result = await reflect({
+    document,
+    scope,
+    render: async (_, n) => {
+      const v = views(!n)
+      v[2].regions = n ? [] : [{ slot: 'title', tag: 'p' }]
+      return v
+    },
+  })
+  assert.equal(result.log[0].regression, 'REGION_DRIFT')
+  assert.equal(result.best.round, 0)
+})

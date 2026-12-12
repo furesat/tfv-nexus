@@ -239,3 +239,20 @@ new findings and damage to protected larger views keep the earlier document.
 A callback cannot certify reviewer independence. The journal and site still
 need their existing separate checks. Lessons prioritize previously useful
 issue, slot and viewport combinations within scope, never prior page layouts.
+
+### From observation to a new composition
+
+Set a heading role's mobile.balance to true to flag a final word stranded
+after a line of three or more words. The browser measures words with Range
+without saving text. A width adjustment is tried only on a measured finding.
+Leave intentional solitary words alone by omitting the preference.
+
+For flat scenes, set a viewport's reflow to an object such as
+`{ "width": 980, "gap": 28, "measures": { "photo": 520 }, "breakBefore": ["notes"] }`.
+Width is available content width in CSS pixels. The pass packs the actual
+measured regions in order, allocating proportional spans. Optional measures
+express desired emphasis. Use an order containing all slot IDs or leave the
+DOM sequence in place. Nested scenes need a supplied alternative. The pass
+only runs after a relevant finding or an evidence-bound request to reimagine.
+No supplied template is required. Check reading and tab order in the result.
+Both word balance and composition still require fresh paired visual review.

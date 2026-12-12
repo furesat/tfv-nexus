@@ -13,7 +13,32 @@ export function measureRegions() {
     const range = document.createRange()
     range.selectNodeContents(el)
     const r = el.matches('p,h1,h2,h3') ? range.getBoundingClientRect() : box
+    // Count actual word fragments on rendered lines without retaining the text.
+    let lineWords
+    if (
+      el.matches('h1,h2,h3') &&
+      !el.children.length &&
+      el.firstChild?.nodeType === 3 &&
+      el.childNodes.length === 1 &&
+      el.textContent.length <= 256 &&
+      style.writingMode === 'horizontal-tb'
+    ) {
+      const lines = new Map()
+      for (const word of el.textContent.matchAll(/\S+/gu)) {
+        range.setStart(el.firstChild, word.index)
+        range.setEnd(el.firstChild, word.index + word[0].length)
+        const rects = range.getClientRects()
+        if (rects.length !== 1) {
+          lines.clear()
+          break
+        }
+        const y = Math.round(rects[0].top)
+        lines.set(y, (lines.get(y) || 0) + 1)
+      }
+      lineWords = [...lines.values()]
+    }
     regions.push({
+      lineWords,
       slot,
       tag: el.tagName.toLowerCase(),
       x: Math.round(r.x),
@@ -31,11 +56,17 @@ export function measureRegions() {
 
 function shape(regions, width) {
   // Coarse positional relationships. Ignore labels, actual text and palette.
-  return regions.map((r) => [
-    r.tag,
-    Math.round(((r.x + r.w / 2) * 4) / width),
-    Math.round((r.w * 4) / width),
-  ])
+  return regions.map((r, i) => {
+    const prev = regions[i - 1]
+    const relation = !prev
+      ? 'first'
+      : r.y >= prev.y + prev.h
+      ? 'below'
+      : r.y + r.h <= prev.y
+      ? 'above'
+      : 'beside'
+    return [r.tag, relation, Math.round(((r.x + r.w / 2) * 4) / width), Math.round((r.w * 4) / width)]
+  })
 }
 export function geometry(views) {
   return views.map((v) => shape(v.regions || [], v.viewport.width))
@@ -70,12 +101,13 @@ export function diagnose(views, intent = {}) {
         continue
       }
       const target = { ...role, ...role[view] }
+      if (target.balance && el.lineWords?.length > 1 && el.lineWords.at(-1) === 1 && el.lineWords.at(-2) >= 3)
+        note('STRANDED_WORD', slot)
       if (target.minSize && el.size < target.minSize) note('TYPE_TOO_SMALL', slot)
       if (target.family && el.family !== target.family) note('TYPE_VOICE', slot)
       if (target.accent && /^#[a-f0-9]{6}$/i.test(target.accent) && el.color !== rgb(target.accent))
         note('BRAND_COLOR', slot)
-      if (target.leads && get(target.leads) && el.size <= get(target.leads).size)
-        note('LOST_HIERARCHY', slot)
+      if (target.leads && get(target.leads) && el.size <= get(target.leads).size) note('LOST_HIERARCHY', slot)
       const partner = get(target.near)
       if (partner && distance(el, partner) > target.maxGap) note('DETACHED_ACTION', slot)
       if (el.x < target.inset || v.viewport.width - el.x - el.w < target.inset) note('MISSING_MARGIN', slot)
@@ -95,7 +127,7 @@ export function diagnose(views, intent = {}) {
   }
   return issues
 }
-export function propose(document, issue, intent = {}, seen = () => false) {
+export function propose(document, issue, intent = {}, seen = () => false, regions = []) {
   const { code, slot, view } = issue
   const level = view === 'desktop' ? 'base' : view
   const next = structuredClone(document)
@@ -109,6 +141,13 @@ export function propose(document, issue, intent = {}, seen = () => false) {
     return next
   }
   if (node?.kind === 'slot') {
+    if (code === 'STRANDED_WORD') {
+      const rect = regions.find((r) => r.slot === slot)
+      if (rect?.w > 0) {
+        const words = rect.lineWords.at(-2)
+        return apply(node, { 'max-width': Math.ceil((rect.w * (words - 0.5)) / words) + 'px' })
+      }
+    }
     if (code === 'TEXT_OVERFLOW')
       return apply(node, { 'min-width': '0', 'white-space': 'normal', 'overflow-wrap': 'anywhere' })
     if (code === 'CHECK_CONTRAST' && target.readableInk) return apply(node, { color: target.readableInk })
@@ -143,4 +182,83 @@ export function propose(document, issue, intent = {}, seen = () => false) {
     const trial = { ...next, layout: structuredClone(alternative.layout) }
     if (!seen(trial)) return trial
   }
+  return reflow(next, view, intent, regions)
+}
+
+// A responsive packing pass for flat scenes. Preserve semantic order and use
+// measured region footprints instead of selecting a saved layout by industry.
+function reflow(next, view, intent, regions) {
+  const root = next.layout
+  const children = root.children || []
+  const config = intent[view]?.reflow
+  if (
+    !config ||
+    children.length < 2 ||
+    children.length > 63 ||
+    children.some((n) => n.kind !== 'slot') ||
+    regions.length !== children.length
+  )
+    return
+  const { width, gap = 0 } = config
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(gap) || gap < 0 || gap >= width) return
+  const ids = children.map((n) => n.id)
+  const order = intent[view].order || ids
+  if (
+    order.length !== ids.length ||
+    new Set(order).size !== ids.length ||
+    ids.some((id) => !order.includes(id))
+  )
+    return
+  const rows = []
+  let used = 0
+  for (const id of order) {
+    const rect = regions.find((r) => r.slot === id)
+    if (!rect || !(rect.w > 0)) return
+    const preferred = config.measures?.[id] ?? rect.w
+    if (!Number.isFinite(preferred) || preferred <= 0) return
+    const size = Math.min(width, preferred)
+    if (!rows.length || used + gap + size > width || config.breakBefore?.includes(id)) {
+      rows.push([])
+      used = 0
+    }
+    const row = rows.at(-1)
+    used += size + (row.length ? gap : 0)
+    row.push({ id, size })
+  }
+  // Round proportional boundaries to a shared track grid for all rows.
+  // Keep the numeric grid within the compiler's declaration budget.
+  const level = view === 'desktop' ? 'base' : view
+  const tracks = 24
+  if (rows.some((row) => row.length > tracks)) return
+  root.styles ??= {}
+  root.styles[level] = {
+    ...root.styles[level],
+    display: 'grid',
+    'grid-template-columns': 'repeat(24, minmax(0, 1fr))',
+    'grid-template-rows': 'none',
+    'column-gap': '0px',
+    'row-gap': gap + 'px',
+  }
+  for (const [y, row] of rows.entries()) {
+    const total = row.reduce((sum, r) => sum + r.size, 0)
+    let cursor = 1,
+      cumulative = 0
+    for (const [i, { id, size }] of row.entries()) {
+      cumulative += size
+      const end = Math.min(
+        tracks + 1 - (row.length - i - 1),
+        Math.max(cursor + 1, 1 + Math.round((cumulative * tracks) / total)),
+      )
+      const child = children.find((n) => n.id === id)
+      child.styles ??= {}
+      child.styles[level] = {
+        ...child.styles[level],
+        'grid-column': cursor + ' / ' + end,
+        'grid-row': y + 1 + ' / ' + (y + 2),
+        'margin-right': i === row.length - 1 ? '0px' : gap + 'px',
+      }
+      cursor = end
+    }
+  }
+  return next
 }

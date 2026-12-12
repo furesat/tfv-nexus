@@ -105,6 +105,8 @@ function regression(before, after, issue) {
   for (const [i, v] of before.entries()) {
     const next = after[i]
     if (['controls', 'h1', 'images'].some((k) => v.surface[k] !== next.surface[k])) return 'CONTENT_DRIFT'
+    const slots = (view) => (view.regions || []).map((r) => [r.slot, r.tag]).sort()
+    if (fingerprint(slots(v)) !== fingerprint(slots(next))) return 'REGION_DRIFT'
     if (v.blockedRequests || next.blockedRequests) return 'INCOMPLETE_RESOURCES'
     const changed = changedCells(v.pixels, next.pixels)
     const protectedView = issue.view === 'mobile' ? i < 2 : issue.view === 'tablet' && i === 0
@@ -153,8 +155,7 @@ export async function reflect({
   const key = fingerprint([scope.site, scope.actor, scope.brand])
   const lessons = memory
     .filter(
-      (x) =>
-        x.key === key && typeof x.rule === 'string' && Array.isArray(x.after) && Array.isArray(x.before),
+      (x) => x.key === key && typeof x.rule === 'string' && Array.isArray(x.after) && Array.isArray(x.before),
     )
     .slice(-30)
   const log = [],
@@ -199,7 +200,13 @@ export async function reflect({
     const candidates = best.issues
       .map((issue) => ({
         issue,
-        proposal: propose(best.document, issue, intent, (doc) => seen.has(fingerprint(doc))),
+        proposal: propose(
+          best.document,
+          issue,
+          intent,
+          (doc) => seen.has(fingerprint(doc)),
+          best.views.find((v) => v.viewport.name === issue.view)?.regions,
+        ),
       }))
       .filter((c) => c.proposal)
     const preferred =
@@ -232,6 +239,7 @@ export async function reflect({
         'READING_ORDER',
         'DETACHED_ACTION',
         'LOST_HIERARCHY',
+        'STRANDED_WORD',
         'TYPE_VOICE',
         'BRAND_COLOR',
       ].includes(issue.code)

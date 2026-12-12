@@ -140,3 +140,38 @@ test('actual low contrast is corrected and remeasured, blind packets omit the ke
     await rm(dir,{recursive:true,force:true})
   }
 })
+
+test('measured one-word ending changes only the requested viewport and waits for review',
+  { skip: process.env.TFV_REQUIRE_BROWSER !== '1', timeout: 120000 }, async () => {
+    const { chromium } = await import('playwright')
+    const { reflect } = await import('./reflection.mjs')
+    const dir = await mkdtemp(join(tmpdir(), 'atelier-title-'))
+    let maxWidth
+    const server = createServer((req, res) => {
+      res.setHeader('content-type', 'text/html; charset=utf-8')
+      res.end('<!doctype html><style>body{margin:40px}h1{font:26px monospace;margin:0}@media(max-width:600px){section{font:26px monospace;width:14.5ch;max-width:' +
+        maxWidth + '}}</style><main><section class="tfv-atelier-0123456789abcdef0123-title"><h1>Blue Lake Club Tour</h1></section></main>')
+    })
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+    try {
+      const url = 'http://127.0.0.1:' + server.address().port
+      const document = {layout:{children:[{kind:'slot',id:'title',styles:{mobile:{}}}]}}
+      const lines = []
+      const result = await reflect({
+        document, scope: {brand:'test',site:'local',actor:'lab'},
+        intent: {roles:{title:{mobile:{balance:true}}}},
+        render: async (doc, n) => {
+          maxWidth = doc.layout.children[0].styles.mobile['max-width'] || 'none'
+          const v = await capture({url,out:join(dir,String(n)),chromium})
+          lines.push(v[2].regions[0].lineWords)
+          return v
+        }
+      })
+      assert.deepEqual(lines, [[3,1],[2,2]])
+      assert.equal(result.log[0].regression, 'VISUAL_REVIEW_REQUIRED')
+      assert.equal(result.best.round, 0)
+    } finally {
+      await new Promise(resolve => server.close(resolve))
+      await rm(dir, {recursive:true,force:true})
+    }
+  })
