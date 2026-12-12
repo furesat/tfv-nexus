@@ -127,3 +127,87 @@ Never equate a report with visual review, accessibility or release approval.
 
 Offline tests exercise image-only packet preparation, evidence hashes, no model API transport and overwrite refusal. Capture policy tests exercise URL and method filtering. They do not run Chromium or Docker. Run Studio PHP single/multisite,
 MCP, browser editor tests and PHPCS separately before release.
+
+## Responsive direction and reflection
+
+Node 20+ and the existing Playwright setup suffice. Use the existing
+select-skills, get-design-knowledge and project-design-choice flow on the
+authorized target. Keep the four palette checks and owner decisions.
+The worker never creates a site, grants permissions or calls a model.
+
+    node scripts/atelier/direct.mjs private-brief.json > private-directions.json
+
+Input fields are dna (brand, audience, feeling, task, proof, basis, paper,
+ink, accent), choices (four objects with signature, story, interaction and
+a Creative Compiler document), optional references (structure hashes) and
+palettes (paper, ink, accent triples, six-digit RGB). Record the real basis
+and sources separately. Emotional impact remains a hypothesis. A choice
+can instead use composition with regions, plans, surface and styles.
+See lab/briefs.mjs for executable examples. The grid rows use space-separated
+region IDs and dots for empty space. DOM order stays in regions. Each
+breakpoint uses the same content exactly once. Arbitrary nested documents
+can bypass this generator and go directly to the existing compiler.
+
+Pass each structure_sha256 alongside the existing eight advisory axes in
+atelier compare. It detects some superficial variations despite renaming.
+No fingerprint can establish originality. Check actual responsive reading
+and focus order. Do not select or publish based on hashes.
+
+### Run a connected review
+
+After an actual prototype, independent critique when available, KEEP and
+creative handoff, use the exported reflectHandoff in handoff.mjs. Supply
+the authorized run_id, numeric site_id, actor, current revision and brand
+in request. The client provides two trusted functions, never from project
+content. For example, in the connected client:
+
+```js
+import { reflectHandoff } from './scripts/atelier/handoff.mjs'
+import { chromium } from 'playwright'
+const receipt = await reflectHandoff({
+  request, prototype, out, chromium, origin: isolatedPreviewOrigin,
+  ability: (name, args) => client.callAbility(name, args),
+  preview: (compiled, signal) => staging.openDisposablePreview(compiled, signal),
+  budget: 2, deadlineMs: 120000, memory: priorReceipt?.memory || []
+})
+```
+
+The example names client and staging are host interfaces, not bundled
+services. ability returns the unwrapped WordPress response. preview leases
+a private isolated rendering of the supplied native markup and scoped CSS
+and returns site_id, url, and async dispose(). Keep the preview ephemeral,
+use the supplied AbortSignal and implement expiry on the host. A timeout
+cannot force a non-cooperative adapter to stop. Never pass a public page
+writer. The browser has no privileged session. Keep outputs private.
+A new receipt requires a new output directory. Failed initial checks stop
+the run. Failed repairs leave the previous selected document intact.
+
+Inspect review-N PNGs in a fresh context. The blind packet in mirror
+contains only a prototype and neutral task. A separate context is not
+guaranteed. Recheck functionality, editor persistence, template parts,
+global styles and any excluded assets on the actual staged site. Only
+after real checks use the existing journal transitions build-review,
+repair-plan, another build-review, finish-review and feedback as appropriate.
+The worker never advances a journal. preview rollback means choosing an
+earlier immutable document, not restoring an active WordPress database.
+Memory stores only measured wrap outcomes and ranks matching issues
+within the supplied site, actor and brand. Scope is not access control.
+Do not share receipt files between tenants.
+
+### Reproduce the laboratory
+
+Use the disposable MySQL, WordPress and Playwright job in
+.github/workflows/atelier-worker.yml. Never point TFV_LAB at a working
+site. lab/check.mjs additionally compiles all four proposals per brief
+when run with TFV_LAB=disposable, WP_HOST and WP_ROOT on the local fixture.
+The laboratory saves and removes its drafts and attachment fixtures.
+The editor check leaves only disposable draft copies in the CI database.
+All output in this job is synthetic. Disable TFV_LAB_SHEETS outside CI.
+No production screenshots or client inputs belong in logs or Git.
+
+    node --test scripts/atelier/*.test.mjs
+    TFV_REQUIRE_BROWSER=1 node --test scripts/atelier/composition-browser.test.mjs
+
+The browser repair and lease tests exercise real Chromium with controlled
+fixtures. The latter uses a stub ability transport. Test the actual connected
+client adapter separately before relying on its isolation or cleanup.

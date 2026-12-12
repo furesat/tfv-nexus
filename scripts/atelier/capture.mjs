@@ -29,14 +29,19 @@ export function allowedRequest(target, value, method) {
 		return url.origin===target.origin && ['GET','HEAD'].includes(method);
 	} catch { return false; }
 }
-export async function capture({url, out, storageState, chromium}) {
+export async function capture({url, out, storageState, chromium, signal, expectedScope}) {
 	const target=targetURL(url);
+	signal?.throwIfAborted();
+	if(expectedScope!==undefined&&!/^tfv-atelier-[a-f0-9]{20}$/.test(expectedScope))throw Error('Invalid scope');
 	await mkdir(out,{mode:0o700});
 	const results=[];
 	let browser;
+	const abort=()=>{browser?.close().catch(()=>{});};
 	try {
 		browser=await chromium.launch({headless:true});
+		signal?.addEventListener('abort',abort,{once:true});
 		for (const viewport of VIEWPORTS) {
+			signal?.throwIfAborted();
 			const context=await browser.newContext({
 				viewport:{width:viewport.width,height:viewport.height},
 				deviceScaleFactor:1,
@@ -64,6 +69,10 @@ export async function capture({url, out, storageState, chromium}) {
 					Promise.allSettled([...document.images].filter(el=>el.loading!=='lazy').map(el=>el.decode())),
 					new Promise(resolve=>setTimeout(resolve,3000)),
 				]));
+				if(expectedScope){
+					const root=page.locator('.'+expectedScope);
+					if(await root.count()!==1 || !await root.isVisible())throw Error('Draft lacks the expected compiled layout');
+				}
 				const evidence=await page.evaluate(()=>{
 					const doc=document.documentElement;
 					return {
@@ -102,6 +111,7 @@ export async function capture({url, out, storageState, chromium}) {
 			} finally { await context.close(); }
 		}
 	} finally {
+		signal?.removeEventListener('abort',abort);
 		if(browser) await browser.close();
 		await writeFile(join(out,'capture.json'),JSON.stringify({
 			status:results.length===VIEWPORTS.length?'CAPTURED':'INCOMPLETE',
