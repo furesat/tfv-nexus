@@ -101,7 +101,7 @@ final class Atelier_Runs {
 			$result = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $key, $after ) );
 		} else {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic byte-exact revision check.
-			$result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND BINARY option_value = %s", $after, $key, $before ) );
+			$result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND HEX(option_value) = HEX(%s)", $after, $key, $before ) );
 		}
 		if ( 1 !== $result ) {
 			return self::error( 'Journal write failed or revision changed. Read status before retrying.', 409 );
@@ -215,6 +215,73 @@ final class Atelier_Runs {
 			'revision'          => 0,
 			'publish_authority' => 'NOT_GRANTED',
 		);
+	}
+
+	/**
+	 * Fingerprint site-local presentation inputs without persisting their contents.
+	 * Deliberately conservative for shared templates and menus. Files, external
+	 * assets and runtime filters still require fresh browser evidence.
+	 *
+	 * @param \WP_Post $page Reviewed page.
+	 * @return string
+	 */
+	private static function snapshot( $page ) {
+		$theme = wp_get_theme();
+		$hash  = hash_init( 'sha256' );
+		hash_update(
+			$hash,
+			wp_json_encode(
+				array(
+					get_current_blog_id(),
+					$page->ID,
+					$page->post_title,
+					$page->post_content,
+					$page->post_modified_gmt,
+					$page->post_status,
+					get_page_template_slug( $page ),
+					get_post_thumbnail_id( $page ),
+					$theme->get_stylesheet(),
+					$theme->get( 'Version' ),
+					get_theme_mods(),
+				)
+			)
+		);
+		$batch = 1;
+		do {
+			$shared = get_posts(
+				array(
+					'post_type'              => array( 'wp_global_styles', 'wp_template', 'wp_template_part', 'wp_navigation', 'custom_css', 'wp_block' ),
+					'post_status'            => 'publish',
+					'numberposts'            => 50,
+					'paged'                  => $batch,
+					'orderby'                => 'ID',
+					'order'                  => 'ASC',
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+				)
+			);
+			foreach ( $shared as $part ) {
+				hash_update( $hash, wp_json_encode( array( $part->ID, $part->post_name, $part->post_title, $part->post_content ) ) );
+			}
+			++$batch;
+			$more = 50 === count( $shared );
+		} while ( $more );
+		return hash_final( $hash );
+	}
+
+	/**
+	 * Recheck the same inputs before planning a repair or closing a review.
+	 *
+	 * @param array $review Last recorded review.
+	 * @return bool
+	 */
+	private static function current_review( $review ) {
+		$page = get_post( $review['page_id'] );
+		if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->post_status, array( 'draft', 'pending', 'private' ), true ) || ! current_user_can( 'edit_post', $page->ID ) || self::snapshot( $page ) !== ( $review['snapshot_sha256'] ?? null ) ) {
+			return false;
+		}
+		$artifact = self::artifact( $review['artifact']['attachment_id'] );
+		return ! is_wp_error( $artifact ) && $artifact['sha256'] === $review['artifact']['sha256'];
 	}
 
 	/**
@@ -389,6 +456,11 @@ final class Atelier_Runs {
 				if ( (int) ( $state['repair_round'] ?? 0 ) >= 4 ) {
 					return self::error( 'Repair budget exhausted; return unresolved issues to the owner.', 409 );
 				}
+				if ( ! self::current_review( $state['build_review'] ) ) {
+					return self::error( 'Draft, shared presentation or capture changed. Review again before repair.', 409 );
+				}
+				$event['before_snapshot_sha256'] = $state['build_review']['snapshot_sha256'];
+				$event['before_revision_id']     = $state['build_review']['wp_revision_id'];
 				foreach ( $data['fixes'] as $fix ) {
 					if ( ! self::text( $fix, 1200 ) ) {
 						return self::error( 'Corrections must be bounded plain-text observations.' );
@@ -418,6 +490,19 @@ final class Atelier_Runs {
 				if ( $artifact['sha256'] === $state['handoff']['prototype_sha256'] ) {
 					return self::error( 'A prototype image cannot be reused as implementation evidence.' );
 				}
+				if ( isset( $state['build_review'] ) && $page_id !== $state['build_review']['page_id'] ) {
+					return self::error( 'Keep the same draft throughout a review.', 409 );
+				}
+				$snapshot = self::snapshot( $page );
+				foreach ( $state['history'] as $entry ) {
+					if ( ( $entry['artifact']['sha256'] ?? '' ) === $artifact['sha256'] && ( 'REPAIR_REQUIRED' === $stage || 'prototype' === $entry['action'] || ( $entry['snapshot_sha256'] ?? '' ) !== $snapshot ) ) {
+						return self::error( 'Capture already used for another state. Supply fresh evidence.', 409 );
+					}
+				}
+				$revisions                = wp_get_post_revisions( $page_id, array( 'posts_per_page' => 1 ) );
+				$latest                   = reset( $revisions );
+				$event['wp_revision_id']  = $latest && $latest->post_content === $page->post_content && ! wp_is_post_autosave( $latest ) ? $latest->ID : null;
+				$event['snapshot_sha256'] = $snapshot;
 				if ( 'REPAIR_REQUIRED' === $stage ) {
 					if ( $page_id !== $state['repair_plan']['page_id'] || $artifact['sha256'] === $state['repair_plan']['previous_capture_sha256'] ) {
 						return self::error( 'Repair review needs a fresh capture of the same draft, not reused evidence.', 409 );
@@ -438,10 +523,7 @@ final class Atelier_Runs {
 				if ( 'BUILD_REVIEWED' !== $stage || ! self::text( $data['reason'] ?? null ) ) {
 					return self::error( 'Record the director review conclusion after reviewing the draft.' );
 				}
-				$review   = $state['build_review'];
-				$page     = get_post( $review['page_id'] );
-				$artifact = self::artifact( $review['artifact']['attachment_id'] );
-				if ( ! $page || 'page' !== $page->post_type || ! in_array( $page->post_status, array( 'draft', 'pending', 'private' ), true ) || ! current_user_can( 'edit_post', $page->ID ) || hash( 'sha256', $page->post_content ) !== $review['page_content_sha256'] || $page->post_modified_gmt !== $review['page_modified_gmt'] || is_wp_error( $artifact ) || $artifact['sha256'] !== $review['artifact']['sha256'] ) {
+				if ( ! self::current_review( $state['build_review'] ) ) {
 					return self::error( 'Reviewed draft or capture changed; record a fresh build review first.', 409 );
 				}
 				$event['reason']            = $data['reason'];

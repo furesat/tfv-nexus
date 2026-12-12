@@ -51,16 +51,23 @@ try {
 				T::error( $call( 'build-review', 6, array( 'page_id' => $page, 'attachment_id' => $attachment, 'observation' => 'Reused prototype.' ) ), 'Reject prototype reused as screenshot evidence' );
 				T::same( 'ACTOR_REPORTED_FEEDBACK', $call( 'feedback', 6, array( 'lesson' => 'Preserve the visual thesis, not the exact style.' ) )['history'][5]['provenance'], 'Feedback stored with honest attribution' );
 				// Byte-distinct image fixtures only; no actual visual quality claim.
-				foreach ( array( 'first', 'second' ) as $label ) {
+				foreach ( array( 'first', 'second', 'third' ) as $label ) {
 					$fixture = wp_upload_bits( 'atelier-review-' . $label . '-' . wp_generate_password( 6, false ) . '.png', null, $png . $label );
 					if ( empty( $fixture['error'] ) ) {
 						$review_attachments[] = wp_insert_attachment( array( 'post_title' => 'Review fixture', 'post_mime_type' => 'image/png', 'post_status' => 'inherit' ), $fixture['file'], 0, true );
 					}
 				}
-				T::same( 2, count( $review_attachments ), 'Distinct review fixtures uploaded' );
-				if ( 2 === count( $review_attachments ) && is_int( $review_attachments[0] ) && is_int( $review_attachments[1] ) ) {
+				T::same( 3, count( $review_attachments ), 'Distinct review fixtures uploaded' );
+				if ( 3 === count( $review_attachments ) && is_int( $review_attachments[0] ) && is_int( $review_attachments[1] ) ) {
 					$first_review = array( 'page_id' => $page, 'attachment_id' => $review_attachments[0], 'observation' => 'Fixture observation.' );
 					T::same( 'BUILD_REVIEWED', $call( 'build-review', 7, $first_review )['stage'], 'Initial build review recorded' );
+					$marker = wp_insert_post( array( 'post_type' => 'wp_navigation', 'post_status' => 'publish', 'post_title' => 'Atelier shared fixture' ) );
+					try {
+						T::error( $call( 'repair-plan', 8, array( 'reason' => 'Stale shell.', 'fixes' => array( 'Change menu.' ) ) ), 'Shared navigation invalidates a repair plan' );
+						T::error( $call( 'finish-review', 8, array( 'reason' => 'Stale shell.' ) ), 'Shared navigation invalidates finish' );
+					} finally {
+						wp_delete_post( $marker, true );
+					}
 					T::same( 'REPAIR_REQUIRED', $call( 'repair-plan', 8, array( 'reason' => 'Improve hierarchy.', 'fixes' => array( 'Increase spacing.' ) ) )['stage'], 'Specific correction plan recorded' );
 					T::error( $call( 'build-review', 9, $first_review ), 'Repair cannot reuse previous capture' );
 					T::error( $call( 'finish-review', 9, array( 'reason' => 'Premature finish.' ) ), 'Cannot close while repair pending' );
@@ -69,6 +76,8 @@ try {
 					T::same( 'BUILD_REVIEWED', $call( 'build-review', 9, $second_review )['stage'], 'New capture permits another review' );
 					wp_update_post( array( 'ID' => $page, 'post_content' => '<!-- wp:paragraph --><p>Changed fixture</p><!-- /wp:paragraph -->' ) );
 					T::error( $call( 'finish-review', 10, array( 'reason' => 'Stale review.' ) ), 'Changed draft invalidates conclusion' );
+					T::error( $call( 'build-review', 10, $second_review ), 'Reject a capture replay across draft revisions' );
+					$second_review['attachment_id'] = $review_attachments[2];
 					T::same( 'BUILD_REVIEWED', $call( 'build-review', 10, $second_review )['stage'], 'Review new draft revision' );
 					$finished = $call( 'finish-review', 11, array( 'reason' => 'Test conclusion only.' ) );
 					T::same( 'REVIEW_COMPLETE', $finished['stage'], 'Director conclusion recorded' );

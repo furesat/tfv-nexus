@@ -297,7 +297,7 @@ final class Clone_Http {
 			);
 		} finally {
 			if ( is_resource( $ch ) ) {
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_close -- Release PHP 7.4 resource; PHP 8 objects release automatically.
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_close, Generic.PHP.DeprecatedFunctions.Deprecated -- Release PHP 7.4 resource; PHP 8 objects release automatically.
 				curl_close( $ch );
 			}
 			unset( $ch );
