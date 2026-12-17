@@ -1,3 +1,7 @@
+<!-- ZERO-FRICTION-GLOBAL:2026-12-17 -->
+## Zorunlu proje standardı
+Her görevden önce [AGENTS.md](AGENTS.md) içindeki ZERO-FRICTION standardını oku ve uygula. Mevcut proje kurallarını koru.
+
 # Claude Agent Entry Point | TFV Nexus
 
 Read **[AGENTS.md](./AGENTS.md)** before any changes. AGENTS.md and package-specific AGENTS.md are authoritative, including safe permissions and approval requirements.
